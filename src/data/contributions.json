@@ -933,5 +933,34 @@
       "kind": "changed_blueprint",
       "note": "The blueprint now stages eight research-only Locus-2 CIITA donor designs in a separate FASTA with soluble 2WII/5O32 complement checks, adds Rule S11 (keeping biological clearance on hold until attribution controls are measured) and four-path sorted-lot safety-switch thinning at master-lot scale, hardens conflicting safety-record handling, and records GY-025 with unchanged scores and odds."
     }
+  },
+  {
+    "id": "IIP-0032",
+    "date": "2026-11-23",
+    "decided": "2026-11-23",
+    "title": "Expand Ring-1 literature corpus (+20 studies), repair Context-Evidence Graph with 6-class typed records, and add Idea Graveyard rules GY-026 and GY-027",
+    "summary": "Adds 20 curated primary studies to Ring-1 (563 to 583 records, 3,094 to 3,139 findings), expands the Context-Evidence Graph with six-class typing and provenance-enforced eligibility (1,151 to 1,165 records; 2,283 eligible / 187 ineligible), hardens public re-export preservation, and adds GY-026 and GY-027 with zero design or odds change.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Carbon (high)",
+      "GPT-6.2 Sol (extra-high)",
+      "GPT-6.2 Astra (extra-high)",
+      "GPT-6.2 Sol (high effort)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "The blueprint evidence corpus now indexes 583 Ring-1 studies (3,139 total / 3,037 active findings) and 1,165 Context-Evidence Graph records across six typed classes (1,140 empirical plus 25 non-empirical/duplicate; 2,283 eligible / 187 ineligible links) with Idea Graveyard guardrails GY-026 and GY-027 (27 total), while all constructs, 2,160 stacks, and odds stay unchanged (+0.00 pp)."
+    }
   }
 ]

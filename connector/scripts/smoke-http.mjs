@@ -26,7 +26,7 @@ const { tools } = await client.listTools();
 expect(tools.length === 13, `lists 13 tools (${tools.map((t) => t.name).join(', ')})`);
 
 let r = await client.callTool({ name: 'get_blueprint_overview', arguments: {} });
-expect(!r.isError && text(r).includes('Islet-1') && r.structuredContent?.counts?.studies === 563 && text(r).includes('study records'), 'get_blueprint_overview answers in plain English');
+expect(!r.isError && text(r).includes('Islet-1') && r.structuredContent?.counts?.studies === 583 && text(r).includes('study records'), 'get_blueprint_overview answers in plain English');
 
 r = await client.callTool({ name: 'search_studies', arguments: { gene: 'CD47', limit: 3 } });
 expect(!r.isError && r.structuredContent.total > 5 && r.structuredContent.results.length === 3, 'search_studies finds CD47 studies');

@@ -1965,7 +1965,7 @@
       "Bhushan A",
       "Hebrok M"
     ],
-    "journal": "Nat Cell Biol",
+    "journal": "Nature cell biology",
     "year": 2019,
     "doi": "10.1038/s41556-018-0271-4"
   },
@@ -3382,7 +3382,7 @@
       "Putnam CW",
       "Papas KK"
     ],
-    "journal": "Front Transplant",
+    "journal": "Frontiers in transplantation",
     "year": 2023,
     "doi": "10.3389/frtra.2023.1257029"
   },
@@ -3471,6 +3471,28 @@
     "journal": "Nature communications",
     "year": 2025,
     "doi": "10.1038/s41467-025-58774-7"
+  },
+  "40320524": {
+    "pmid": "40320524",
+    "title": "Genome editing of TXNIP in human pluripotent stem cells for the generation of hepatocyte-like cells and insulin-producing islet-like aggregates.",
+    "authors": [
+      "Traini L",
+      "Negueruela J",
+      "Elvira B",
+      "St-Pierre-Wijckmans W",
+      "Vandenbempt V",
+      "Buss CE",
+      "Li A",
+      "Pérez-Chávez I",
+      "Ribeiro-Costa F",
+      "Nunes M",
+      "Messens J",
+      "Ezeriņa D",
+      "et al."
+    ],
+    "journal": "Stem cell research & therapy",
+    "year": 2025,
+    "doi": "10.1186/s13287-025-04314-5"
   },
   "40404627": {
     "pmid": "40404627",
@@ -3732,6 +3754,14 @@
     "journal": "EMBO J",
     "year": 2026,
     "doi": "10.1038/s44318-026-00733-z"
+  },
+  "41870990": {
+    "pmid": "41870990",
+    "title": "Enhanced hypoxia resistance distinguishes human pluripotent stem cell-derived islets from primary islets.",
+    "authors": [],
+    "journal": "American journal of physiology. Cell physiology",
+    "year": 2026,
+    "doi": "10.1152/ajpcell.00043.2026"
   },
   "41951603": {
     "pmid": "41951603",

@@ -3899,5 +3899,681 @@
     "journal": "Nat Biomed Eng",
     "year": 2024,
     "doi": "10.1038/s41551-023-01133-y"
+  },
+  "10531307": {
+    "title": "Decay accelerating activity of complement receptor type 1 (CD35). Two active sites are required for dissociating C5 convertases.",
+    "authors": [
+      "Krych-Goldberg M",
+      "Hauhart RE",
+      "Subramanian VB",
+      "Yurcisin BM 2nd",
+      "Crimmins DL",
+      "Hourcade DE",
+      "Atkinson JP"
+    ],
+    "journal": "J Biol Chem",
+    "year": 1999,
+    "doi": "10.1074/jbc.274.44.31160"
+  },
+  "12620238": {
+    "title": "Mechanism of XIAP-mediated inhibition of caspase-9.",
+    "authors": [
+      "Shiozaki EN",
+      "Chai J",
+      "Rigotti DJ",
+      "Riedl SJ",
+      "Li P",
+      "Srinivasula SM",
+      "Alnemri ES",
+      "Fairman R",
+      "Shi Y"
+    ],
+    "journal": "Mol Cell",
+    "year": 2003,
+    "doi": "10.1016/s1097-2765(03)00054-6"
+  },
+  "16177096": {
+    "title": "Synergy between two active sites of human complement receptor type 1 (CD35) in complement regulation: implications for the structure of the classical pathway C3 convertase and generation of more potent inhibitors.",
+    "authors": [
+      "Krych-Goldberg M",
+      "Hauhart RE",
+      "Porzukowiak T",
+      "Atkinson JP"
+    ],
+    "journal": "J Immunol",
+    "year": 2005,
+    "doi": "10.4049/jimmunol.175.7.4528"
+  },
+  "18021279": {
+    "title": "Glucose-stimulated increment in oxygen consumption rate as a standardized test of human islet quality.",
+    "authors": [
+      "Sweet IR",
+      "Gilbert M",
+      "Scott S",
+      "Todorov I",
+      "Jensen R",
+      "Nair I",
+      "Al-Abdullah I",
+      "Rawson J",
+      "Kandeel F",
+      "Ferreri K"
+    ],
+    "journal": "Am J Transplant",
+    "year": 2008,
+    "doi": "10.1111/j.1600-6143.2007.02041.x"
+  },
+  "20855594": {
+    "title": "Complement receptor 1 is the host erythrocyte receptor for Plasmodium falciparum PfRh4 invasion ligand.",
+    "authors": [
+      "Tham WH",
+      "Wilson DW",
+      "Lopaticki S",
+      "Schmidt CQ",
+      "Tetteh-Quarcoo PB",
+      "Barlow PN",
+      "Richard D",
+      "Corbin JE",
+      "Beeson JG",
+      "Cowman AF"
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2010,
+    "doi": "10.1073/pnas.1008151107"
+  },
+  "21402720": {
+    "title": "Cysteine mutant of mammalian GPx4 rescues cell death induced by disruption of the wild-type selenoenzyme.",
+    "authors": [
+      "Mannes AM",
+      "Seiler A",
+      "Bosello V",
+      "Maiorino M",
+      "Conrad M"
+    ],
+    "journal": "FASEB J",
+    "year": 2011,
+    "doi": "10.1096/fj.10-177147"
+  },
+  "21653320": {
+    "title": "A transgene-encoded cell surface polypeptide for selection, in vivo tracking, and ablation of engineered cells.",
+    "authors": [
+      "Wang X",
+      "Chang WC",
+      "Wong CW",
+      "Colcher D",
+      "Sherman M",
+      "Ostberg JR",
+      "Forman SJ",
+      "Riddell SR",
+      "Jensen MC"
+    ],
+    "journal": "Blood",
+    "year": 2011,
+    "doi": "10.1182/blood-2011-02-337360"
+  },
+  "21813778": {
+    "title": "IL-1 blockade attenuates islet amyloid polypeptide-induced proinflammatory cytokine release and pancreatic islet graft dysfunction.",
+    "authors": [
+      "Westwell-Roper C",
+      "Dai DL",
+      "Soukhatcheva G",
+      "Potter KJ",
+      "van Rooijen N",
+      "Ehses JA",
+      "Verchere CB"
+    ],
+    "journal": "J Immunol",
+    "year": 2011,
+    "doi": "10.4049/jimmunol.1002854"
+  },
+  "23416052": {
+    "title": "Human complement receptor type 1/CD35 is an Epstein-Barr Virus receptor.",
+    "authors": [
+      "Ogembo JG",
+      "Kannan L",
+      "Ghiran I",
+      "Nicholson-Weller A",
+      "Finberg RW",
+      "Tsokos GC",
+      "Fingeroth JD"
+    ],
+    "journal": "Cell Rep",
+    "year": 2013,
+    "doi": "10.1016/j.celrep.2013.01.023"
+  },
+  "23562090": {
+    "title": "Interleukin-1 antagonism in type 1 diabetes of recent onset: two multicentre, randomised, double-blind, placebo-controlled trials.",
+    "authors": [
+      "Moran A",
+      "Bundy B",
+      "Becker DJ",
+      "DiMeglio LA",
+      "Gitelman SE",
+      "Goland R",
+      "Greenbaum CJ",
+      "Herold KC",
+      "Marks JB",
+      "Raskin P",
+      "Sanda S",
+      "Schatz D",
+      "et al."
+    ],
+    "journal": "Lancet",
+    "year": 2013,
+    "doi": "10.1016/S0140-6736(13)60023-9"
+  },
+  "24222351": {
+    "title": "Resident macrophages mediate islet amyloid polypeptide-induced islet IL-1β production and β-cell dysfunction.",
+    "authors": [
+      "Westwell-Roper CY",
+      "Ehses JA",
+      "Verchere CB"
+    ],
+    "journal": "Diabetes",
+    "year": 2014,
+    "doi": "10.2337/db13-0863"
+  },
+  "25491100": {
+    "title": "IL-1 mediates amyloid-associated islet dysfunction and inflammation in human islet amyloid polypeptide transgenic mice.",
+    "authors": [
+      "Westwell-Roper CY",
+      "Chehroudi CA",
+      "Denroche HC",
+      "Courtade JA",
+      "Ehses JA",
+      "Verchere CB"
+    ],
+    "journal": "Diabetologia",
+    "year": 2015,
+    "doi": "10.1007/s00125-014-3447-x"
+  },
+  "25782016": {
+    "title": "Controlled aggregation of primary human pancreatic islet cells leads to glucose-responsive pseudoislets comparable to native islets.",
+    "authors": [
+      "Hilderink J",
+      "Spijker S",
+      "Carlotti F",
+      "Lange L",
+      "Engelse M",
+      "van Blitterswijk C",
+      "de Koning E",
+      "Karperien M",
+      "van Apeldoorn A"
+    ],
+    "journal": "J Cell Mol Med",
+    "year": 2015,
+    "doi": "10.1111/jcmm.12555"
+  },
+  "26308506": {
+    "title": "Diabetes Is Reversed in a Murine Model by Marginal Mass Syngeneic Islet Transplantation Using a Subcutaneous Cell Pouch Device.",
+    "authors": [
+      "Pepper AR",
+      "Pawlick R",
+      "Gala-Lopez B",
+      "MacGillivary A",
+      "Mazzuca DM",
+      "White DJ",
+      "Toleikis PM",
+      "Shapiro AM"
+    ],
+    "journal": "Transplantation",
+    "year": 2015,
+    "doi": "10.1097/TP.0000000000000864"
+  },
+  "29695723": {
+    "title": "Long-term viability and function of transplanted islets macroencapsulated at high density are achieved by enhanced oxygen supply.",
+    "authors": [
+      "Evron Y",
+      "Colton CK",
+      "Ludwig B",
+      "Weir GC",
+      "Zimermann B",
+      "Maimon S",
+      "Neufeld T",
+      "Shalev N",
+      "Goldman T",
+      "Leon A",
+      "Yavriyants K",
+      "Shabtay N",
+      "et al."
+    ],
+    "journal": "Sci Rep",
+    "year": 2018,
+    "doi": "10.1038/s41598-018-23862-w"
+  },
+  "29862647": {
+    "title": "Improved outcomes of islet autotransplant after total pancreatectomy by combined blockade of IL-1β and TNFα.",
+    "authors": [
+      "Naziruddin B",
+      "Kanak MA",
+      "Chang CA",
+      "Takita M",
+      "Lawrence MC",
+      "Dennison AR",
+      "Onaca N",
+      "Levy MF"
+    ],
+    "journal": "Am J Transplant",
+    "year": 2018,
+    "doi": "10.1111/ajt.14961"
+  },
+  "30799288": {
+    "title": "Targeted Elimination of Senescent Beta Cells Prevents Type 1 Diabetes.",
+    "authors": [
+      "Thompson PJ",
+      "Shah A",
+      "Ntranos V",
+      "Van Gool F",
+      "Atkinson M",
+      "Bhushan A"
+    ],
+    "journal": "Cell Metab",
+    "year": 2019,
+    "doi": "10.1016/j.cmet.2019.01.021"
+  },
+  "31634899": {
+    "title": "FSP1 is a glutathione-independent ferroptosis suppressor.",
+    "authors": [
+      "Doll S",
+      "Freitas FP",
+      "Shah R",
+      "Aldrovandi M",
+      "da Silva MC",
+      "Ingold I",
+      "Goya Grocin A",
+      "Xavier da Silva TN",
+      "Panzilius E",
+      "Scheel CH",
+      "Mourão A",
+      "Buday K",
+      "et al."
+    ],
+    "journal": "Nature",
+    "year": 2019,
+    "doi": "10.1038/s41586-019-1707-0"
+  },
+  "31634900": {
+    "title": "The CoQ oxidoreductase FSP1 acts parallel to GPX4 to inhibit ferroptosis.",
+    "authors": [
+      "Bersuker K",
+      "Hendricks JM",
+      "Li Z",
+      "Magtanong L",
+      "Ford B",
+      "Tang PH",
+      "Roberts MA",
+      "Tong B",
+      "Maimone TJ",
+      "Zoncu R",
+      "Bassik MC",
+      "Nomura DK",
+      "et al."
+    ],
+    "journal": "Nature",
+    "year": 2019,
+    "doi": "10.1038/s41586-019-1705-2"
+  },
+  "33316848": {
+    "title": "Selection of a novel AAV2/TNFAIP3 vector for local suppression of islet xenograft inflammation.",
+    "authors": [
+      "Zammit NW",
+      "Seeberger KL",
+      "Zamerli J",
+      "Walters SN",
+      "Lisowski L",
+      "Korbutt GS",
+      "Grey ST"
+    ],
+    "journal": "Xenotransplantation",
+    "year": 2021,
+    "doi": "10.1111/xen.12669"
+  },
+  "33990318": {
+    "title": "An inverse-breathing encapsulation system for cell delivery.",
+    "authors": [
+      "Wang LH",
+      "Ernst AU",
+      "Flanders JA",
+      "Liu W",
+      "Wang X",
+      "Datta AK",
+      "Epel B",
+      "Kotecha M",
+      "Papas KK",
+      "Ma M"
+    ],
+    "journal": "Sci Adv",
+    "year": 2021,
+    "doi": "10.1126/sciadv.abd5835"
+  },
+  "34504013": {
+    "title": "A therapeutic convection-enhanced macroencapsulation device for enhancing β cell viability and insulin secretion.",
+    "authors": [
+      "Yang K",
+      "O'Cearbhaill ED",
+      "Liu SS",
+      "Zhou A",
+      "Chitnis GD",
+      "Hamilos AE",
+      "Xu J",
+      "Verma MKS",
+      "Giraldo JA",
+      "Kudo Y",
+      "Lee EA",
+      "Lee Y",
+      "et al."
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2021,
+    "doi": "10.1073/pnas.2101258118"
+  },
+  "34615868": {
+    "title": "A bioinspired scaffold for rapid oxygenation of cell encapsulation systems.",
+    "authors": [
+      "Wang LH",
+      "Ernst AU",
+      "An D",
+      "Datta AK",
+      "Epel B",
+      "Kotecha M",
+      "Ma M"
+    ],
+    "journal": "Nat Commun",
+    "year": 2021,
+    "doi": "10.1038/s41467-021-26126-w"
+  },
+  "36593395": {
+    "title": "Protection of cell therapeutics from antibody-mediated killing by CD64 overexpression.",
+    "authors": [
+      "Gravina A",
+      "Tediashvili G",
+      "Rajalingam R",
+      "Quandt Z",
+      "Deisenroth C",
+      "Schrepfer S",
+      "Deuse T"
+    ],
+    "journal": "Nat Biotechnol",
+    "year": 2023,
+    "doi": "10.1038/s41587-022-01540-7"
+  },
+  "36920087": {
+    "title": "Abatacept for Delay of Type 1 Diabetes Progression in Stage 1 Relatives at Risk: A Randomized, Double-Masked, Controlled Trial.",
+    "authors": [
+      "Russell WE",
+      "Bundy BN",
+      "Anderson MS",
+      "Cooney LA",
+      "Gitelman SE",
+      "Goland RS",
+      "Gottlieb PA",
+      "Greenbaum CJ",
+      "Haller MJ",
+      "Krischer JP",
+      "Libman IM",
+      "Linsley PS",
+      "et al."
+    ],
+    "journal": "Diabetes Care",
+    "year": 2023,
+    "doi": "10.2337/dc22-2200"
+  },
+  "37043559": {
+    "title": "Human hypoimmune primary pancreatic islets avoid rejection and autoimmunity and alleviate diabetes in allogeneic humanized mice.",
+    "authors": [
+      "Hu X",
+      "Gattis C",
+      "Olroyd AG",
+      "Friera AM",
+      "White K",
+      "Young C",
+      "Basco R",
+      "Lamba M",
+      "Wells F",
+      "Ankala R",
+      "Dowdle WE",
+      "Lin A",
+      "et al."
+    ],
+    "journal": "Sci Transl Med",
+    "year": 2023,
+    "doi": "10.1126/scitranslmed.adg5794"
+  },
+  "37922880": {
+    "title": "Synthetic immune checkpoint engagers protect HLA-deficient iPSCs and derivatives from innate immune cell cytotoxicity.",
+    "authors": [
+      "Gravina A",
+      "Tediashvili G",
+      "Zheng Y",
+      "Iwabuchi KA",
+      "Peyrot SM",
+      "Roodsari SZ",
+      "Gargiulo L",
+      "Kaneko S",
+      "Osawa M",
+      "Schrepfer S",
+      "Deuse T"
+    ],
+    "journal": "Cell Stem Cell",
+    "year": 2023,
+    "doi": "10.1016/j.stem.2023.10.003"
+  },
+  "38844131": {
+    "title": "Mechanistic insights into complement pathway inhibition by CR1 domain duplication.",
+    "authors": [
+      "Wymann S",
+      "Nair AG",
+      "Ewert S",
+      "Powers GA",
+      "Wan SS",
+      "Pelzing M",
+      "Baz Morelli A",
+      "Rowe T",
+      "Hardy MP"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2024,
+    "doi": "10.1016/j.jbc.2024.107451"
+  },
+  "40320524": {
+    "title": "Genome editing of TXNIP in human pluripotent stem cells for the generation of hepatocyte-like cells and insulin-producing islet-like aggregates.",
+    "authors": [
+      "Traini L",
+      "Negueruela J",
+      "Elvira B",
+      "St-Pierre-Wijckmans W",
+      "Vandenbempt V",
+      "Buss CE",
+      "Li A",
+      "Pérez-Chávez I",
+      "Ribeiro-Costa F",
+      "Nunes M",
+      "Messens J",
+      "Ezeriņa D",
+      "et al."
+    ],
+    "journal": "Stem Cell Res Ther",
+    "year": 2025,
+    "doi": "10.1186/s13287-025-04314-5"
+  },
+  "40789835": {
+    "title": "A continuously oxygenated macroencapsulation system enables high-density packing and delivery of insulin-secreting cells.",
+    "authors": [
+      "Pham TT",
+      "Tran PL",
+      "Tempelman LA",
+      "Stone SG",
+      "Piccirillo C",
+      "Li A",
+      "Flanders JA",
+      "Ma M"
+    ],
+    "journal": "Nat Commun",
+    "year": 2025,
+    "doi": "10.1038/s41467-025-62271-2"
+  },
+  "40812299": {
+    "title": "Hypoimmune CD19 CAR T cells evade allorejection in patients with cancer and autoimmune disease.",
+    "authors": [
+      "Hu X",
+      "Beauchesne P",
+      "Wang C",
+      "Wong A",
+      "Deuse T",
+      "Schrepfer S",
+      "ARDENT and GLEAM investigators"
+    ],
+    "journal": "Cell Stem Cell",
+    "year": 2025,
+    "doi": "10.1016/j.stem.2025.07.009"
+  },
+  "40976248": {
+    "title": "Minimum effective low dose of antithymocyte globulin in people aged 5-25 years with recent-onset stage 3 type 1 diabetes (MELD-ATG): a phase 2, multicentre, double-blind, randomised, placebo-controlled, adaptive dose-ranging trial.",
+    "authors": [
+      "Mathieu C",
+      "Wych J",
+      "Hendriks AEJ",
+      "Van Ryckeghem L",
+      "Tree T",
+      "Chmura P",
+      "Möller C",
+      "Casteels K",
+      "Danne T",
+      "Reschke F",
+      "Šmigoc Schweiger D",
+      "Battelino T",
+      "et al."
+    ],
+    "journal": "Lancet",
+    "year": 2025,
+    "doi": "10.1016/S0140-6736(25)01674-5"
+  },
+  "41543848": {
+    "title": "Human CD64 Alleviates Antibody-Mediated Rejection in Xenotransplantation.",
+    "authors": [
+      "Gou C",
+      "Zhang H",
+      "Ding R",
+      "Wang Q",
+      "Zhang L",
+      "Hong X",
+      "Zhao L",
+      "Dou K",
+      "Zhang X"
+    ],
+    "journal": "Xenotransplantation",
+    "year": 2026,
+    "doi": "10.1111/xen.70110"
+  },
+  "41595986": {
+    "title": "Low Responsiveness of Macroencapsulated Human Islets Towards Glucose Challenge Despite Excellent Survival in Silicone-Based Oxygen-Delivering Devices.",
+    "authors": [
+      "Brandhorst D",
+      "Brandhorst H",
+      "Domingo-Lopez DA",
+      "O'Cearbhaill E",
+      "Coulter FB",
+      "Spiers R",
+      "Deotti S",
+      "Kelly HM",
+      "Duffy GP",
+      "Johnson PRV"
+    ],
+    "journal": "Bioengineering (Basel)",
+    "year": 2025,
+    "doi": "10.3390/bioengineering13010056"
+  },
+  "41604464": {
+    "title": "Crystallized colony-stimulating factor-1 receptor inhibitor protects immunoisolated allo but not xeno transplants in primates.",
+    "authors": [
+      "Bochenek MA",
+      "Farah S",
+      "Doloff JC",
+      "Han HJ",
+      "Sadraei A",
+      "Jeang WJ",
+      "Shaheen-Mualim M",
+      "Kutner N",
+      "Odeh E",
+      "Facklam A",
+      "DiNardo A",
+      "Engquist EN",
+      "et al."
+    ],
+    "journal": "Sci Transl Med",
+    "year": 2026,
+    "doi": "10.1126/scitranslmed.adt1055"
+  },
+  "41765034": {
+    "title": "Autologous and allogeneic stem cell-derived islet therapy in three recipients with type 1 diabetes and complete loss of endogenous pancreatic β-cell function pretransplant.",
+    "authors": [
+      "Shi Y",
+      "Feng Y",
+      "Li T",
+      "Wu J",
+      "Ling Q",
+      "Guo M",
+      "Fu T",
+      "Nie T",
+      "Ji J",
+      "Meng X",
+      "Liao H",
+      "Xu J",
+      "et al."
+    ],
+    "journal": "Lancet Diabetes Endocrinol",
+    "year": 2026,
+    "doi": "10.1016/S2213-8587(25)00423-1"
+  },
+  "42425151": {
+    "title": "High-density microwell arrays enable controlled pseudoislet engineering for diabetes cell therapy.",
+    "authors": [
+      "Rosenberger C",
+      "Heller C",
+      "Basiewicz TM",
+      "Lehmann S",
+      "Sarangova V",
+      "Abdelgawad H",
+      "Schubert U",
+      "Schmid J",
+      "Werner C",
+      "Bornstein SR",
+      "Welzel PB",
+      "Ludwig B"
+    ],
+    "journal": "Biomed Mater",
+    "year": 2026,
+    "doi": "10.1088/1748-605X/ae88a4"
+  },
+  "42627334": {
+    "title": "β-Cell Function and Diabetes Outcomes 1 Year After Stopping Oral Baricitinib Immunotherapy for Type 1 Diabetes.",
+    "authors": [
+      "So M",
+      "Waibel M",
+      "Couper JJ",
+      "Cameron FJ",
+      "MacIsaac RJ",
+      "Atlas G",
+      "Gorelik A",
+      "Vogrin S",
+      "Litwak S",
+      "Sanz-Villanueva L",
+      "Trivedi P",
+      "Harbison JE",
+      "et al."
+    ],
+    "journal": "Diabetes Care",
+    "year": 2026,
+    "doi": "10.2337/dc26-1072"
+  },
+  "42926365": {
+    "title": "Islet size, cellular composition, and spatial location are interconnected in the human pancreas.",
+    "authors": [
+      "Dufault-Hunter SD",
+      "Periwal V",
+      "Hara M"
+    ],
+    "journal": "bioRxiv",
+    "year": 2026,
+    "doi": "10.64898/2026.10.01.756003"
   }
 }

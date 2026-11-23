@@ -1,9 +1,50 @@
 [
   {
+    "added": "2026-11-21",
+    "check": "Prefer calibrated flow-through 5% O2 perifusion ΔOCR (Sweet 2008 precedent) with measured inlet/outlet oxygen traces, enforce multi-mesh fixed-pitch mixed-size 3D oxygen checks (GY-020) and measured cluster composition/Z-margin QC, and require coupled H2 mass-balance, O2-leak, reflecting-wall insulin kinetics, and drug-free validation before adopting any active oxygenator.",
+    "contribution": "IIP-0032",
+    "id": "GY-027",
+    "idea": "Rely on empty/passive subcutaneous macrodevices, passive gas conduits, refillable oxygen tanks, consumed Li2O2 cartridges, or an uncoupled thin-wall electrochemical oxygenator (Buffered iEOG) to supply 500,000 islet equivalents (IEQ); pack 50 µm clusters into a 1,500 IEQ/cm² square monolayer or 65 µm clusters at 3,000 IEQ/cm² (1,500 IEQ/cm² per face); or qualify 5% oxygen potency on high-loading static Seahorse plates without flow.",
+    "instead": "Hold active electrochemical oxygenators strictly outside canonical Design X with zero blueprint odds change (+0.00 percentage points), cross-link worst-face oxygen limits to GY-020 and betaAir explant findings to GY-023, and test passive geometry and flow-through respirometry separately.",
+    "source": "OFFGRID_GUARD_017_",
+    "tests": [
+      "1",
+      "5"
+    ],
+    "title": "Passive hypoxia-bound macrodevices, gas conduits or tanks, unvented or leaking active oxygenators, reflecting-wall insulin lag, 50 µm monolayer crowding, and uncalibrated static 5% O2 plates",
+    "version": "v0.8.0",
+    "why": "Empty passive subcutaneous sham macrodevices measured a longitudinal 28-day subcutaneous time-averaged internal PO2 of 12 ± 5 mmHg (Day-1 mean 39 ± 9 mmHg declining to near 0 mmHg by Day 4) by 19F-MRS despite external vessels (Einstein 2023), while clinical betaAir recipients showed minute plasma C-peptide alongside explant histology showing thin tissue, fibrosis and amyloid (GY-023), and closed-form transport equations (recorded in IIP-0032 as provisional analytical point cautions without a bundled replay script) indicate large 24-hour tanks, consumed caustic Li2O2 reactant, and severe cathode drops in hypoxic fibrotic pockets. In closed-form active electrochemical oxygenator equations, finite peritoneal vent area traps hydrogen (1,092–10,918 mmHg modeled supersaturation; kept separate from 3/6 rat gas-bubble observations with unmeasured gas composition in Pham 2025), thin walls demand 34.2–39.9 mA total current (18.8–24.6 mA leak plus metabolism; 100.6–117.5 mL/yr water electrolysis) draining a backup canister in 13–22 hours, an impermeable inner wall nearly doubles insulin diffusion delay (54.4% first-phase peak on unencapsulated Nair reference traces; cf. Brandhorst 2025 Fig. 8 where O2-precharged perfluorodecalin beta-gel yielded ~6× the 150-min sampled medium insulin [time-point measurement] of unoxygenated beta-gel while all encapsulated hydrogel groups remained slow/delayed), adding GW2580 breaks drug-free status, and 65 µm clusters at 1,500 IEQ/cm² per face occupy 61.17% disk area — exceeding the 54.7% 2D random sequential adsorption (RSA) jamming limit for random placement (while an ordered square array at fixed 65 µm pitch [73.65 µm per face; 104.16 µm staggered bilayer layer pitch] retains a +8.65 µm edge gap, and a -1.35 µm overlap at 75 µm arises strictly under that fixed 65 µm pitch whereas re-deriving pitch at 75 µm yields a +16.29 µm gap). Separately, VX-264 (NCT05791201, n = 7 enrolled) was stopped by its sponsor on March 28, 2025 for missed Day-90 C-peptide (mechanism unestablished), open-pore thin-lumen designs harm modeled odds under Design A cuff-loss assumptions, 50 µm square lattices overlap (-0.31 µm) with elevated small-cluster dropout risk, and static 37 °C humidified 5% O2 (35.65 mmHg) plates can deplete oxygen at high well loadings depending on plate volume."
+  },
+  {
+    "added": "2026-11-21",
+    "check": "Use 2A-free FSP1 instead of GPX4; test matched 10 nM AP1903 iCasp9 kill non-inferiority before combining any anti-apoptotic gene or CD64t; screen any complement chimera seam for MHC-I/II peptides and membrane-tethered cleavage; require isogenic stem-cell islet benchmarks rather than non-islet lines; and test Treg and CXCL10 responses if exploring local CTLA4-Ig or A20.",
+    "contribution": "IIP-0032",
+    "id": "GY-026",
+    "idea": "Add canonical GPX4 coding sequence without its native SECIS RNA element, overexpress XIAP beside the caspase-9 safety switch, tether a short-stalk CR1(SCR1-10) chimera, promote constitutive TXNIP knockout into active stem-cell islet product stacks, treat finite oral baricitinib as lasting tolerance, or pair CD64t antibody capture with an antibody-triggered kill switch.",
+    "instead": "Pair any CD64t antibody-capture comparator exclusively with OpenIslet's small-molecule AP1903 AAVS1-iCasp9 safety switch (GY-002), retire the short-stalk CR1(SCR1-10) chimera, and keep unproven molecular candidates out of active blueprint designs while holding live odds unchanged (+0.00 percentage points).",
+    "source": "OFFGRID_GUARD_016_",
+    "tests": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "title": "Unqualified GPX4, XIAP, short-stalk CR1 chimeras, promoted TXNIP knockout, off-drug baricitinib, or antibody kill switches paired with CD64t",
+    "version": "v0.8.0",
+    "why": "Evidence tiers vary by item and are stated explicitly: [Sequence/biochemical] Canonical GPX4's active site uses a UGA stop codon that truncates synthetic coding sequences at amino acid 72 without the native 3'-UTR SECIS hairpin (and a murine U73C/U46C cysteine swap shows assay-dependent catalytic loss in vitro). [Structural/biochemical hold] Structural biochemistry (Shiozaki 2003) shows XIAP BIR3 directly binds and inhibits monomeric caspase-9, creating a conservative safety-switch hold beside AAVS1-iCasp9 (GY-002) until tested in the exact product. [In-silico/structural hold] The short-stalk CR1(SCR1-10) splice seam introduces a predicted HLA-C*01:02 (33.75 nM) and HLA-DRB1*03:01 peptide while leaving a 5-amino-acid stalk against soluble PDB 5FO9 geometry. [Direct empirical SC-islet/NOD-SCID] Constitutive CRISPR-Cas12a TXNIP knockout in H1-hESC stem-cell islets (Traini 2025) failed to improve survival or immunodeficient-mouse glycemia while increasing stem-cell proliferation (this Layer-1 off-grid policy guardrail bars product promotion while retaining Design X / HIP-Core X5 subtraction research comparators and making zero Stage-0 executable code changes in IIP-0032; reconciling legacy wetlab_contract.py's S4 LOCK_RNLS_WT_AND_TXNIP_KO string with stage0_decision_tree_v1.json's RNLS-WT plus loading adjustment is an explicit Stage-0 contract follow-up outside Layer-1 IIP-0032 scope). [Direct clinical RCT follow-up] BANDIT 96-week follow-up showed baricitinib's off-drug C-peptide superiority comparison waned to non-significance (week-96 0.43 ± 0.05 vs 0.35 ± 0.06 nmol/L [SEM], two-sided P = 0.336; 58 baricitinib and 30 placebo week-96 completers out of 91 randomized with intention-to-treat imputation; non-significant superiority, not a formal noninferiority test) with resolution of earlier CD8+ T-cell frequency (week 24) and signaling (week 48) shifts by week 96, while separate post-hoc Figure 2 baseline-to-week-48 on-treatment changes were -0.09 nmol/L in treated children (n = 32, P = 0.022) and +0.04 nmol/L in treated adults (n = 28, P = 0.622; not an off-drug age-group interaction test), leaving durable off-drug tolerance unproven. [Mechanistic compatibility hold] Because CD64t neutralizes IgG-Fc antibody killing, pairing CD64t with antibody-based kill switches is a mechanism-supported compatibility hold awaiting direct product testing. Separately, [Direct clinical RCT] TrialNet abatacept (CTLA4-Ig) missed its primary Stage-1 endpoint with transient Treg drops, [Porcine xenograft empirical] porcine xenograft A20 data warrant NF-κB caution (GY-001/GY-007), and BCL2L1/20q11.21 remains covered by GY-018/GY-019."
+  },
+  {
     "id": "GY-025",
     "source": "OFFGRID_GUARD_015_",
     "title": "Deploying unshielded CIITA Locus-2 inserts, undeclared AAV6 repeats, uncontrolled B2M-null miRNAs, or unqualified sorted-lot safety-switch counts",
-    "tests": ["1", "2", "3", "4", "5", "manufacturing"],
+    "tests": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "manufacturing"
+    ],
     "idea": "Insert candidate complement- and immune-shielding cassettes into CIITA Exon 5 without PAM/seed blocking, all-isoform splice checks, or matched attribution controls; place active CD276/PVR microRNAs on HLA-C-intact Design B or Syn_5xISRE-CD200 on Design Y; or certify pre-assembly sorted-lot safety-switch clearance on single-dose cell counts, omitted flow-through fractions, ambiguous fraction labels, or borrowed calibration controls.",
     "why": "Editing CIITA Exon 5 can trigger exon skipping or unexpected transcripts that restore HLA Class II under inflammation, while soluble crystal structures (2WII and 5O32) do not prove that a membrane-tethered CFH–STP–GPI fusion blocks classical or lectin complement or cellular ADCC on cells. Active CD276/PVR knockdown is NK-context-dependent and barred on HLA-C-intact Design B, MANF and CCL22 carry proliferation/NF-κB and effector-chemotaxis risks, and certifying a sorted cell lot on single-dose counts, missing flow-through fractions, ambiguous labels (such as 'depleted enriched'), or borrowed calibrants can hide rare cells able to regrow after AP1903.",
     "check": "Keep all eight Locus-2 Mode-B comparators on research hold (non-executable) until Rule S11 clears phased biallelic CIITA Ex4→Ex6 splicing (all 8 RefSeq transcripts, 16p13.13 SOCS1/DEXI/CLEC16A cis sentinels, and lineage-matched WT HLA-II inducibility >= 50%), post-cuff alternative, classical, and lectin complement plus paired GY-023 ADCC, PLVAP+ iEC and pericyte function, reconciled AAV6 species, dual-promoter 5′-RACE (>= 3,689 UMIs), Stage-0 to Stage-7 methylation/CTCF ChIP, and independent cargo-matched intronless, scramble, CFH-only, empty-carrier, and mock controls. For pre-assembly Stage-7 CD31-/CD144- sorted lots, require exact 3-way simultaneous Clopper–Pearson master-lot thinning (p_lot_U95 <= 3.0e-7 across reconciled unambiguous enriched and flow-through fractions, separate untreated CFU controls, separate hPSC and differentiated calibrants, source-owned multi-observation IDs, and un-downgradeable k >= 1 hard stops across all four contract entry paths).",
@@ -16,7 +57,11 @@
     "id": "GY-024",
     "source": "OFFGRID_GUARD_014_",
     "title": "Keeping ALK5i II during late islet maturation, qualifying maturation on a single glucose pulse, mixing unwashed ZM447439 with blood-vessel cells, or skipping > 138.3 IU burst safety checks",
-    "tests": ["1", "4", "5"],
+    "tests": [
+      "1",
+      "4",
+      "5"
+    ],
     "idea": "Extend Stage-7 maturation with terminal ALK5i II (TGF-beta inhibitor) continuation, co-assemble blood-vessel cells without verifying ZM447439 washout, clear extended maturation on a single glucose pulse or a universal cross-protocol second-pulse ratio, report post-sort gains without sorting recovery, or bypass full Gate 0S safety checks when mature stored insulin exceeds 138.3 IU.",
     "why": "Continuing ALK5i II during late maturation blunts dynamic glucose-stimulated insulin release roughly 8- to 9-fold, and unwashed ZM447439 can impair dividing blood-vessel and support cells during co-assembly. A single glucose pulse misses late-culture second-pulse secretory depletion (-33% to -38%), while a rigid cross-protocol second-pulse floor (such as 80%) falsely rejects most healthy primary adult human islet controls. Likewise, omitting common-denominator sorting recovery exaggerates yield, and high stored-insulin lots above 138.3 IU carry acute insulin-burst risk unless escalated through full atomic-ledger Gate 0S checks.",
     "check": "Run locked-timestamp two-clock and two-pulse microfluidic perifusion (+35-minute second glucose pulse) across independent batches at matched 40 and 100 mmHg with contemporaneous primary adult human islet controls, inert-tracer alignment (tau_chamber at or below 0.50 minutes), common-denominator sorting recovery, analytical LC-MS/MS ZM447439 washout at or below 0.005 µM across at least 3 washes plus endothelial vascular function verification, mature-insulin-specific inventory measurement, and atomic-ledger Gate 0S burst/dump checks whenever stored insulin exceeds 138.3 IU.",
@@ -29,7 +74,13 @@
     "id": "GY-023",
     "source": "OFFGRID_GUARD_013_",
     "title": "Trusting 72-hour amyloid or complement-only antibody checks, pooling coating washout with natural decay, scaling 70:20:10 loading from assumed cell ratios, or splicing unverified BRICHOS fusions",
-    "tests": ["1", "2", "3", "4", "5"],
+    "tests": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
     "idea": "Clear chronically stressed grafts on a single 72-hour amyloid stain, clear sensitised recipients on complement lysis without Fc-receptor killer cells, pool fast washout and natural coating decay or count retained SA-FHL-1 as complete depletion, cut cell loading by 14.3% from a nominal 70:20:10 label without measuring beta-cell output, or splice chimeric INS/PCSK1/Bri2 BRICHOS constructs into active safe-harbour payloads.",
     "why": "Amyloid toxicity in stem-cell and encapsulated islets builds over weeks rather than 72 hours, and non-complement IgG1/IgG3 antibodies can still trigger CD16+ natural-killer ADCC even when complement is quiet—while subtracting high depleted-serum background could hide 30% total killing behind a 1% net difference. Pooling fast washout with aged coatings blurs distinct rebound risks, a 5% drop in per-beta output raises equal-dose oxygen demand past the 0.90 ceiling, and oversized or furin-cleaved Bri2 chimeras exceed the 2,755-bp AAVS1 donor cap or release secreted C-terminal fragments.",
     "check": "Cap both intact-serum killing and IgG-attributable CD16+ ADCC increment at or below 5.0% against FcγRIIIa-158V/V effectors, segregate Arm 2 washout, natural decay and parallel active Arm 3 controls without cross-arm batch borrowing, scale 70:20:10 loading by measured starting per-beta output while holding both insulin and glucagon AUC ratios at or above 0.85, and require concordant 72-hour, Day-28 and Day-84 oligomer ELISA plus colocalized fibril imaging across at least 6 lots alongside viable beta mass.",
@@ -42,7 +93,12 @@
     "id": "GY-022",
     "source": "OFFGRID_GUARD_012_",
     "title": "Inserting protective genes into the insulin (INS) 3′-UTR via an EIF4G2 leader, leaving half the graft unshielded and stretching insulin mRNA 37-fold",
-    "tests": ["1", "2", "4", "5"],
+    "tests": [
+      "1",
+      "2",
+      "4",
+      "5"
+    ],
     "idea": "Drop a bicistronic EIF4G2-driven protective cassette into the 73-nucleotide 3′-UTR of the insulin gene (INS) on chromosome 11p15.5 so beta cells express immune shields without touching another locus.",
     "why": "Nearly half (48.6%) of the cells in a curative graft—alpha, delta, blood-vessel and support cells—do not transcribe INS at all and would be left unshielded. Cutting the 73-nucleotide INS 3′-UTR hits the pyrimidine-rich stability element (ins-PRS) on 8 of 15 Cas9 guides, stretching the 3′-UTR 37-fold to 2,711 nucleotides invites Upf1-mediated mRNA decay, human EIF4G2 leader fragments carry cryptic promoter and upstream start-codon risks, and double-strand breaks at 11p15.5 sit 1.2 kb from imprinted IGF2.",
     "check": "Keep protective transgenes at constitutive or inflammation-responsive safe-harbour loci expressed across every graft cell type, and verify intact INS mRNA stability and 11p15.5 allelic balance (BAF within 0.45 to 0.55) if any point edit touches INS.",
@@ -55,7 +111,12 @@
     "id": "GY-021",
     "source": "OFFGRID_GUARD_011_",
     "title": "Screening guides on reference DNA alone, cutting HLA-A and HLA-B in one pass, reading DT9 staining without an HLA-E control, or skipping mismatch-repair checks on PE4max",
-    "tests": ["2", "3", "5", "manufacturing"],
+    "tests": [
+      "2",
+      "3",
+      "5",
+      "manufacturing"
+    ],
     "idea": "Rely on one reference genome or fixed allele cut-offs for guide off-targets, edit HLA-A and HLA-B simultaneously without checking all HLA-C alleles, read DT9 antibody staining directly as proof of retained HLA-C, or switch TYK2 prime editing to mismatch-repair-inhibited PE4max without microsatellite-instability gates.",
     "why": "Donor variants can create or disrupt CRISPR cut sites missed on GRCh38, simultaneous HLA-A and HLA-B cuts can delete the 1.41 Mb interval holding HLA-E and retained HLA-C, antibody clone DT9 cross-reacts with HLA-E (so HLA-E+ / HLA-C-null cells still stain positive), whole-genome B-allele averages hide balanced reciprocal chromosome losses across edited arms, and transient MLH1 inhibition in PE4max can leave genome-wide repeat indels if unchecked.",
     "check": "Join target variants by normalized coordinates against gnomAD v4.1 plus 30x donor WGS, screen HLA-A/B guides across phased donor HLA-A/B/C/E alleles in separated passes with per-locus phased BAF in [0.45, 0.55], include a matched HLA-E-only (HLA-C-null) specificity control beside DT9 + 3D12, and gate held PE4max on zero microsatellite shifts and a clonal repeat-indel cap.",
@@ -68,7 +129,10 @@
     "id": "GY-020",
     "source": "OFFGRID_GUARD_010_",
     "title": "Passing 3D pouch oxygen on spatial averages instead of worst-face edges, sizing catalase from Day-7 retention alone, or halving dose at fixed microwell pitch",
-    "tests": ["1", "5"],
+    "tests": [
+      "1",
+      "5"
+    ],
     "idea": "Judge 3D pouch oxygenation from the average surface oxygen across all clusters, size the catalase peroxide barrier from 7-day retention alone (or let unrelated device fields skip human catalase checks), or shrink clusters from 100 µm to 80 µm at the old microwell spacing without adjusting pouch area.",
     "why": "A pouch can average over 17 mmHg across its clusters while edge faces on 100 µm clusters dip to 12.6–13.1 mmHg (or 14.3 mmHg on a 30 mmHg bead-free sheet) below the 15 mmHg insulin-secretion threshold. Catalase sized only for 70% retention at Day 7 can also fall below the 14-day 73,800 IU floor if second-week loss continues or if extra loading breaches the 158,300 U pre-cure and 0.50 EU endotoxin caps, and switching to 80 µm clusters at fixed 198.8 µm pitch halves islet dose from 1,500 to 768 IEQ per cm².",
     "check": "Require unrounded worst-face oxygen at or above 15.0 mmHg and core oxygen at or above 5.0 mmHg across both cell bands on 40, 60 and 80 meshes, enforce same-lot Day-7 (at least 70%) and Day-14 (at least 73,800 IU) human P04040 catalase retention with z = 70.0 µm peroxide at or below 2.5 µM and unrounded 0.50 EU total endotoxin on every calcium-peroxide device, and tighten 80 µm microwells to 142.22 µm square / 152.83 µm hexagonal spacing.",
@@ -81,7 +145,11 @@
     "id": "GY-019",
     "source": "OFFGRID_GUARD_009_",
     "title": "Comparing edits across mismatched donor lines, using normal-curve shortcuts on small batch counts, or skipping imprinting, X-inactivation, 1q32.1 MDM4 and mtDNA checks",
-    "tests": ["1", "5", "manufacturing"],
+    "tests": [
+      "1",
+      "5",
+      "manufacturing"
+    ],
     "idea": "Compare candidate gene edits across stem-cell lines from different people, pass six-batch release checks with large-sample normal-curve cut-offs or underpowered 6-versus-3 bank comparisons, or skip DNA imprinting, female X-chromosome silencing, late 1q32.1 MDM4 copy-number and mitochondrial DNA checks.",
     "why": "Differences between human stem-cell donors often outweigh the effect of a single gene edit, while normal-curve cut-offs inflate false passes more than twofold at six batches and 6-versus-3 bank tests miss real equivalence less than half the time. Stem-cell banking and differentiation can also select for silent 1q32.1 MDM4 or 20q11.21 BCL2L1 chromosome gains, disrupt 11p15.5 or 14q32.2 imprinted genes that govern beta-cell maturation, erode X-inactivation in female lines, or expand inherited mitochondrial DNA mutations.",
     "check": "Compare gene edits inside paired batches from the same donor line, confirm agreement across at least two unrelated blood-group O/O seedlines using six batches per bank with exact Student-t and Welch equivalence tests, and run paired bank-and-Stage-7 checks for IC1/IC2/IG-DMR methylation, 46,XX X-inactivation (at least 279 of 300 cells), 1q32.1 MDM4 and 20q11.21 copy number, and 1,000x mitochondrial DNA sequencing with respiration reserve.",
@@ -94,7 +162,11 @@
     "id": "GY-018",
     "source": "OFFGRID_GUARD_008_",
     "title": "Carrying prior-batch test passes onto an untested batch, releasing research-only comparators, or rounding rare-event cell counts",
-    "tests": ["3", "5", "manufacturing"],
+    "tests": [
+      "3",
+      "5",
+      "manufacturing"
+    ],
     "idea": "Let a new cell batch inherit passing lab readouts or old standard errors from an earlier batch of the same cell bank, clear research-only comparators for encapsulation, or shrink rare-event cell counts by a simple recovery fraction or unverified cluster adjustment.",
     "why": "Testing a master cell bank once does not prove that a newly differentiated islet batch or assembled pouch passed potency, sterility, viral persistence or safety-switch checks, and pairing a new batch average with an old batch standard error hides measurement uncertainty. Likewise, fractional cell counts, rounded-down recovery adjustments (such as 0 in 920 cells at 32.5% recovery, whose true 95% upper bound still exceeds 1%) or unlatched safety stops can let clonal escape, persistent viral antigen or unsupported research comparators slip past release.",
     "check": "Bind every measurement to an immutable 4-, 5- or 7-part bank, batch or assembled-device identity, reject fractional or missing cell denominators, require zero observed persistent-virus or shedding events, compute exact binomial/Poisson upper bounds divided by measured recovery, and keep safety stops latched until a verified same-scope root-cause reset.",
@@ -107,7 +179,11 @@
     "id": "GY-017",
     "source": "OFFGRID_GUARD_007_",
     "title": "Using DNA breaks and bacterial plasmids for large multi-gene inserts, or copying rodent adenosine rules to human islets",
-    "tests": ["1", "3", "manufacturing"],
+    "tests": [
+      "1",
+      "3",
+      "manufacturing"
+    ],
     "idea": "Cut both DNA strands with Cas9 to drop in a large plasmid carrying seven genes, use standard Bxb1 landing-pad direction, or assume extracellular adenosine calms immunity without touching human insulin release.",
     "why": "Double-strand breaks with large plasmids often trap bacterial backbone DNA and select for cells with faulty p53 safety brakes. Standard Bxb1 direction inserts less cleanly than inverted attP-in-genome landing pads, dual-deaminase base editors can leave extra A-to-G changes unless fully sequenced, and human beta and alpha cells respond differently to adenosine (via ADORA1 and ADORA2A) than mouse islets.",
     "check": "Verify zero bacterial backbone DNA, exact two-copy insertion, full haplotype sequencing, human islet insulin release with an ADORA1 blocker control, and fewer than 1 in 100 million surviving proliferating cells after AP1903.",
@@ -120,7 +196,10 @@
     "id": "GY-016",
     "source": "OFFGRID_GUARD_002_",
     "title": "Assuming necroptosis blockers protect beta cells and blood-vessel cells the same way, or deleting TNFRSF1A unchecked",
-    "tests": ["4", "5"],
+    "tests": [
+      "4",
+      "5"
+    ],
     "idea": "Assume blocking RIPK3 necroptosis protects beta cells directly, or knock out the TNF receptor TNFRSF1A on CXCL10-driven cells.",
     "why": "Human beta-cell models resist classical RIPK1/RIPK3/MLKL necroptosis (and can show phosphorylated MLKL without dying), whereas blood-vessel cells can die by necroptosis. Meanwhile, people rarely tolerate losing TNFRSF1A, and removing it weakens the TNF signal that helps turn on the CXCL10 protective switch.",
     "check": "Measure survival and drug rescue separately in insulin-making cells and blood-vessel cells over time alongside cell-death markers.",
@@ -133,7 +212,9 @@
     "id": "GY-015",
     "source": "OFFGRID_GUARD_001_",
     "title": "Adding the CD155 Ala67Thr variant to B2M-off cells without testing natural killer cells that carry activating CD226",
-    "tests": ["3"],
+    "tests": [
+      "3"
+    ],
     "idea": "Copy the protective CD155 (PVR) Ala67Thr variant from HLA-intact beta cells straight onto B2M-off cells to calm natural killer cells.",
     "why": "On cells that still keep their normal HLA flags, CD155 Ala67Thr reduced natural killer cell attack. On B2M-off cells with no classical HLA flags, however, CD155 can instead trigger killing through the activating receptor CD226, adds 38 non-reference peptide stretches for nearly 9 in 10 recipients, and makes the B2M repair template too large for one AAV6 virus.",
     "check": "Test sorted TIGIT-low, CD226-high natural killer cells directly against matched B2M-off stem-cell islets.",
@@ -146,7 +227,10 @@
     "id": "GY-014",
     "source": "OFFGRID_GUARD_006_",
     "title": "Relying on standalone M101 hemoglobin for 3-day oxygen, unencapsulated rest drugs, or unwashed Nec-1 conditioning",
-    "tests": ["1", "5"],
+    "tests": [
+      "1",
+      "5"
+    ],
     "idea": "Replace calcium-peroxide oxygen beads with dissolved M101 marine hemoglobin, soak hydrogels in free channel-blocking drugs to lower oxygen use, or pre-treat cells with 100 µM Nec-1 without washing.",
     "why": "In a closed 10 mL graft slab, standalone M101 holds less than 9 seconds of oxygen above 15 mmHg (about 2.2 micromoles versus 5,491 micromoles from calcium peroxide). Free channel blockers wash out of a thin hydrogel in seconds and can blunt alpha-cell glucagon rescue, while unwashed or high-dose Nec-1 carries off-target effects and can interfere with survival readouts.",
     "check": "Time oxygen depletion in a closed chamber, measure 120-hour whole-organoid oxygen use, and confirm washed cell pellets have no leftover drug and normal NQO1 enzyme activity.",
@@ -159,7 +243,11 @@
     "id": "GY-013",
     "source": "OFFGRID_GUARD_005_",
     "title": "Using cow or fungal catalase, bare peroxide beads next to islet cells, or unhydrolysed maleimide FasL linkers",
-    "tests": ["3", "4", "5"],
+    "tests": [
+      "3",
+      "4",
+      "5"
+    ],
     "idea": "Use off-the-shelf bovine or fungal catalase in the oxygen layer, let calcium-peroxide beads sit directly against islet clusters, or attach Fas-ligand gel proteins with standard unhydrolysed maleimide linkers.",
     "why": "Cow and fungal catalases are 51% to 100% foreign to the human immune system. Bare edge beads create 7 to 19.5 µM hydrogen-peroxide plumes right beside beta cells that make almost no catalase of their own, and unhydrolysed maleimide bonds can reverse in body fluids and shed free Fas ligand (which is toxic to the liver), while pre-existing anti-PEG or repeat-dose anti-streptavidin antibodies can coat the gel.",
     "check": "Confirm human catalase (P04040) identity and low shedding, measure 24-hour burst peroxide below 2.5 µM across a 20 µm barrier film, verify at least 98% linker ring-opening by mass spectrometry, and test 72-hour human liver-cell safety.",
@@ -172,7 +260,11 @@
     "id": "GY-012",
     "source": "OFFGRID_GUARD_004_",
     "title": "Secreting soluble IL1R2 decoys alone from blood-vessel cells, or knocking out 16p13 CLEC16A, CASP8 or FADD",
-    "tests": ["1", "2", "4"],
+    "tests": [
+      "1",
+      "2",
+      "4"
+    ],
     "idea": "Have nearby blood-vessel cells secrete soluble IL1R2 decoy receptors to soak up IL-1β, or knock out nearby diabetes-linked genes CLEC16A, CASP8 or FADD.",
     "why": "On the beta-cell surface, IL1R1 pairs straight away with its partner protein IL1RAcP on the same membrane, which soluble IL1R2 alone cannot outcompete without co-secreted soluble IL1RAcP. Meanwhile, at 16p13 the diabetes risk signal loops to DEXI while CLEC16A itself protects beta-cell mitochondria, and knocking out CASP8 or FADD unleashes lytic necroptosis.",
     "check": "Compare beta-cell survival under IL-1β and Fas ligand when IL1R1 and FAS are dialled down inside the beta cell versus soluble IL1R2 conditioning.",
@@ -185,7 +277,9 @@
     "id": "GY-011",
     "source": "OFFGRID_GUARD_003_",
     "title": "Adding the TYK2 P1104A edit to HLA-C-retaining cells without checking for a new foreign peptide, or assuming P2A scars are silent",
-    "tests": ["2"],
+    "tests": [
+      "2"
+    ],
     "idea": "Add the protective TYK2 P1104A variant to Design B's HLA-C-retaining cells and assume recipients will ignore both it and viral P2A linker scars.",
     "why": "Changing proline 1104 to alanine turns an internal peptide (SPPTKFLEL to SAPTKFLEL) into a strong predicted binder on common HLA-C types, and over 90% of people carry normal TYK2 on both chromosomes so their T cells could see SAPTKFLEL as foreign. Likewise, porcine P2A scars have zero human T-cell test records in public databases.",
     "check": "Look for SAPTKFLEL on HLA-C by mass spectrometry and test CD8+ T cells from donors with G/G, G/C and C/C TYK2 genotypes against both islet and blood-vessel cells.",
@@ -198,7 +292,9 @@
     "id": "GY-010",
     "source": "GRAVEYARD_010_",
     "title": "Cells without HLA flags can still be attacked through the patient’s own immune cells",
-    "tests": ["2"],
+    "tests": [
+      "2"
+    ],
     "idea": "Assume cells with no HLA flags cannot trigger memory T cells or antibodies.",
     "why": "Without HLA flags, T cells cannot see the cells directly. But the patient’s own immune cells can still pick up the graft’s debris and restart the attack.",
     "check": "Mix the patient’s immune cells with debris from flag-free islets, and look for T-cell activation and cell damage.",
@@ -211,7 +307,9 @@
     "id": "GY-009",
     "source": "GRAVEYARD_009_",
     "title": "A resting B2M promoter may give too little HLA-E and CD47 in the first hours",
-    "tests": ["3"],
+    "tests": [
+      "3"
+    ],
     "idea": "Assume the natural B2M promoter gives 180,000 to 220,000 CD47 molecules per cell, as seen in cells made with a virus.",
     "why": "Resting beta cells make little B2M, so HLA-E and CD47 may be too low in the first 72 hours, when natural killer cells and macrophages attack.",
     "check": "Count CD47 and HLA-E per cell on resting and inflamed cells, then test the cells against natural killer cells and macrophages.",
@@ -224,7 +322,10 @@
     "id": "GY-008",
     "source": "GRAVEYARD_008_",
     "title": "Constant, unregulated IL-10 production",
-    "tests": ["2", "4"],
+    "tests": [
+      "2",
+      "4"
+    ],
     "idea": "Make the cells produce IL-10 all the time to calm nearby T cells.",
     "why": "This is a cautious project decision rather than a proven failure. The one cited study is about mast cells in the gut, not islets. Better options exist: PD-L1 and SERPINB9.",
     "check": "Examine transplanted grafts for mast cells and other immune cells.",
@@ -237,7 +338,10 @@
     "id": "GY-007",
     "source": "GRAVEYARD_007_",
     "title": "Switching off essential or protective genes: PTPN2, TNFAIP3, CLEC16A and other T1D gene traps",
-    "tests": ["1", "4"],
+    "tests": [
+      "1",
+      "4"
+    ],
     "idea": "Switch off PTPN2, TNFAIP3, GAD2 or nearby type 1 diabetes risk genes such as CLEC16A to avoid autoimmune attack.",
     "why": "People rarely lose these genes and stay healthy. PTPN2 and TNFAIP3 protect beta cells from dying, and GAD2 makes GABA, which keeps glucagon in check. Across 112 germline type 1 diabetes genetic regions triaged in IIP-0018, switching off is likewise ruled out for the 16p13 nearest-gene mitophagy regulator CLEC16A (where risk variants loop to inflammatory DEXI instead), protective survival and identity brakes BACH2, CTSH, SOCS1, GLIS3, DLK1 and INS, and necroptosis-restraining CASP8 and FADD.",
     "check": "Expose the cells to inflammatory signals and count cell death. Measure insulin and glucagon release.",
@@ -250,7 +354,9 @@
     "id": "GY-006",
     "source": "GRAVEYARD_006_",
     "title": "Making several base or prime edits at once",
-    "tests": ["manufacturing"],
+    "tests": [
+      "manufacturing"
+    ],
     "idea": "Assume several base or prime edits at once are risk-free.",
     "why": "Adenine base editors caused DNA rearrangements in the cited study. The project extends that concern to making several base and prime edits at once, as an engineering precaution.",
     "check": "Scan the edited cell lines for DNA rearrangements, using optical mapping, whole-genome sequencing or CAST-seq.",
@@ -263,7 +369,9 @@
     "id": "GY-005",
     "source": "GRAVEYARD_005_",
     "title": "Keeping one HLA-C gene may not calm natural killer cells",
-    "tests": ["3"],
+    "tests": [
+      "3"
+    ],
     "idea": "Assume keeping one HLA-C gene is enough to calm all natural killer cells.",
     "why": "HLA-C is made at about a tenth of the level of HLA-A and HLA-B. Without them, one HLA-C gene may not give enough of the signal that calms natural killer cells.",
     "check": "Test natural killer cells from different donors against the resting cells.",
@@ -276,7 +384,10 @@
     "id": "GY-004",
     "source": "GRAVEYARD_004_",
     "title": "Switching off RNLS: more oxygen use, and no better insulin response",
-    "tests": ["1", "5"],
+    "tests": [
+      "1",
+      "5"
+    ],
     "idea": "Assume switching off RNLS always helps, based on a mouse cell study.",
     "why": "In human cells, RNLS-off cells still released insulin poorly and used more oxygen, which hurts large clusters.",
     "check": "Compare normal and RNLS-off cells for insulin release and oxygen use, in 120 µm and 200 µm clusters.",
@@ -289,7 +400,9 @@
     "id": "GY-003",
     "source": "GRAVEYARD_003_",
     "title": "Switching off G6PC2 may cause low blood sugar between meals",
-    "tests": ["1"],
+    "tests": [
+      "1"
+    ],
     "idea": "Switch off G6PC2 in every design to remove an autoimmune target.",
     "why": "G6PC2 helps set the blood sugar level at which insulin stops. Losing it may lower blood sugar between meals. This has not been seen in grafts, so it is a precaution.",
     "check": "Drop glucose from 16.7 to 2.8 mM and time how fast insulin stops. It must stop within 3 minutes.",
@@ -302,7 +415,9 @@
     "id": "GY-002",
     "source": "GRAVEYARD_002_",
     "title": "Putting the safety switch under a promoter only mature beta cells use",
-    "tests": ["5"],
+    "tests": [
+      "5"
+    ],
     "idea": "Control the safety switch with the G6PC2 or INS promoter, so one edit does two jobs.",
     "why": "Those promoters only work in mature beta cells. Immature or rogue cells would not make the switch and could not be destroyed.",
     "check": "Mix 10% immature stem cells into the islets, add the drug AP1903 for 72 hours and count survivors. The proposed target is fewer than 1 in 100 million cells capable of regrowth.",
@@ -315,7 +430,10 @@
     "id": "GY-001",
     "source": "GRAVEYARD_001_",
     "title": "Switching off STAT1 or JAK1 while relying on an interferon switch",
-    "tests": ["2", "4"],
+    "tests": [
+      "2",
+      "4"
+    ],
     "idea": "Switch off STAT1 or JAK1, and use an interferon-triggered switch to turn on PD-L1 and SERPINB9.",
     "why": "With STAT1 or JAK1 (or upstream IFNGR1 and IRF1) gone, the interferon signal never arrives, so the protection never turns on.",
     "check": "Treat normal and STAT1-off cells with inflammatory signals, then count PD-L1 on each cell.",
