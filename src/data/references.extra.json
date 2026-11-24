@@ -4575,5 +4575,163 @@
     "journal": "bioRxiv",
     "year": 2026,
     "doi": "10.64898/2026.10.01.756003"
+  },
+  "10512353": {
+    "title": "Incompatibility between human blood and isolated islets of Langerhans: a finding with implications for clinical intraportal islet transplantation?",
+    "authors": [
+      "Bennet W",
+      "Sundberg B",
+      "Groth CG",
+      "Brendel MD",
+      "Brandhorst D",
+      "Brandhorst H",
+      "Bretzel RG",
+      "Elgue G",
+      "Larsson R",
+      "Nilsson B",
+      "Korsgren O"
+    ],
+    "journal": "Diabetes",
+    "year": 1999,
+    "doi": "10.2337/diabetes.48.10.1907"
+  },
+  "12504401": {
+    "title": "Production of tissue factor by pancreatic islet cells as a trigger of detrimental thrombotic reactions in clinical islet transplantation.",
+    "authors": [
+      "Moberg L",
+      "Johansson H",
+      "Lukinius A",
+      "Berne C",
+      "Foss A",
+      "Källen R",
+      "Østraat Ø",
+      "Salmela K",
+      "Tibell A",
+      "Tufveson G",
+      "Elgue G",
+      "Nilsson Ekdahl K",
+      "Korsgren O",
+      "Nilsson B"
+    ],
+    "journal": "Lancet",
+    "year": 2002,
+    "doi": "10.1016/s0140-6736(02)12020-4"
+  },
+  "19555051": {
+    "title": "Quantitative microplate-based respirometry with correction for oxygen diffusion.",
+    "authors": [
+      "Gerencser AA",
+      "Neilson A",
+      "Choi SW",
+      "Edman U",
+      "Yadava N",
+      "Oh RJ",
+      "Ferrick DA",
+      "Nicholls DG",
+      "Brand MD"
+    ],
+    "journal": "Anal Chem",
+    "year": 2009,
+    "doi": "10.1021/ac900881z"
+  },
+  "31527312": {
+    "title": "Progenitor-derived human endothelial cells evade alloimmunity by CRISPR/Cas9-mediated complete ablation of MHC expression.",
+    "authors": [
+      "Merola J",
+      "Reschke M",
+      "Pierce RW",
+      "Qin L",
+      "Spindler S",
+      "Baltazar T",
+      "Manes TD",
+      "Lopez-Giraldez F",
+      "Li G",
+      "Bracaglia LG",
+      "Xie C",
+      "Kirkiles-Smith N",
+      "Saltzman WM",
+      "Tietjen GT",
+      "Tellides G",
+      "Pober JS"
+    ],
+    "journal": "JCI Insight",
+    "year": 2019,
+    "doi": "10.1172/jci.insight.129739"
+  },
+  "36591328": {
+    "title": "Successful Islet Transplantation Into a Subcutaneous Polycaprolactone Scaffold in Mice and Pigs.",
+    "authors": [
+      "Smink AM",
+      "Rodriquez S",
+      "Li S",
+      "Ceballos B",
+      "Corrales N",
+      "Alexander M",
+      "Koster T",
+      "de Haan BJ",
+      "Lakey JRT",
+      "de Vos P"
+    ],
+    "journal": "Transplant Direct",
+    "year": 2023,
+    "doi": "10.1097/TXD.0000000000001417"
+  },
+  "41536981": {
+    "title": "Improvement of islet transplantation in prevascularized muscle sinus tracts.",
+    "authors": [
+      "Jin M",
+      "Liu L",
+      "Fu J",
+      "Jiang Z",
+      "Ma X",
+      "Gao Z",
+      "Liu X",
+      "Zhou B",
+      "Li G",
+      "Zhang Y",
+      "Fu H",
+      "Yan S"
+    ],
+    "journal": "iScience",
+    "year": 2026,
+    "doi": "10.1016/j.isci.2025.114274"
+  },
+  "42176117": {
+    "title": "Spatially controlled Islet delivery into a bioengineered vascular Niche improves subcutaneous transplantation.",
+    "authors": [
+      "Balboni E",
+      "Campa-Carranza JN",
+      "Bo T",
+      "Rome GE",
+      "Seaborne H",
+      "Venugopalan A",
+      "Ouni R",
+      "Paez-Mayorga J",
+      "Chua CYX",
+      "Grattoni A"
+    ],
+    "journal": "Biomed Microdevices",
+    "year": 2026,
+    "doi": "10.1007/s10544-026-00826-w"
+  },
+  "42887499": {
+    "title": "Organotypic vascularization improves maturation of human stem cell-derived islets and restores normoglycemia in diabetic mice.",
+    "authors": [
+      "Wang J",
+      "Pelissier A",
+      "Lin JSH",
+      "Quintard C",
+      "Tamakhina A",
+      "Wang J",
+      "Jiao J",
+      "Werschler N",
+      "An M",
+      "Kozieradzki I",
+      "Johnson JD",
+      "Penninger JM"
+    ],
+    "journal": "Cell Stem Cell",
+    "year": 2026,
+    "doi": "10.1016/j.stem.2026.09.011"
   }
 }

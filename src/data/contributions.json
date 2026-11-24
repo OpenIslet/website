@@ -956,11 +956,40 @@
       "Gemini 4 Carbon (high)",
       "GPT-6.2 Sol (extra-high)",
       "GPT-6.2 Astra (extra-high)",
-      "GPT-6.2 Sol (high effort)"
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
       "note": "The blueprint evidence corpus now indexes 583 Ring-1 studies (3,139 total / 3,037 active findings) and 1,165 Context-Evidence Graph records across six typed classes (1,140 empirical plus 25 non-empirical/duplicate; 2,283 eligible / 187 ineligible links) with Idea Graveyard guardrails GY-026 and GY-027 (27 total), while all constructs, 2,160 stacks, and odds stay unchanged (+0.00 pp)."
+    }
+  },
+  {
+    "id": "IIP-0033",
+    "date": "2026-11-24",
+    "decided": "2026-11-24",
+    "title": "Preregister fixed-pitch 65 um bilayer geometry and calibrated KRBH/flow-through respirometry specs, add +6 pre-vascular studies and 7 CEG records, and publish Idea Graveyard rule GY-028",
+    "summary": "Preregisters Stage-0 fixed-pitch 65 um staggered-bilayer and calibrated respirometry qualification specifications with a standalone cross-runtime 3-mesh verification solver, adds 6 primary Ring-1 studies (583 to 589), 7 typed Context-Evidence Graph records (1,165 to 1,172), and provisional guardrail GY-028 at +0.00 pp odds without altering existing LIMS ledger code.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Carbon (high)",
+      "GPT-6.2 Sol (extra-high)",
+      "GPT-6.2 Astra (extra-high)",
+      "GPT-6.2 Sol (Ultra)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Ships standalone 3-mesh bilayer/respirometry verifier (SHA-256 bf581a62...07e) and preregistered Stage-0 specs (wetlab_contract.py untouched at 366 endpoints), expands Ring-1 to 589 studies (3,148 findings) and CEG to 1,172 typed records (2,283 eligible / 195 ineligible), and adds provisional Idea Graveyard rule GY-028 (28 total) at +0.00 pp odds."
     }
   }
 ]

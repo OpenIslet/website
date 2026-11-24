@@ -1,6 +1,27 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-11-24",
+    "title": "Fixed-pitch 65 um bilayer & calibrated respirometry specs, standalone 3-mesh verifier, +6 Ring-1 studies, +7 CEG records, and Idea Graveyard rule GY-028",
+    "summary": "Preregisters Stage-0 fixed-pitch 65 um staggered-bilayer (Gate Bilayer-1) and calibrated KRBH / flow-through respirometry (Gate Resp-1) specifications alongside standalone cross-runtime 3-mesh verifier scripts/verify_iip0033_bilayer_and_resp1.py (SHA-256 bf581a62...07e, byte-identical across Python 3.12 and 3.9.6 / NumPy 2.0.2; zero edits to wetlab_contract.py / ingest_wetlab_results.py at 366 endpoints), adds 6 curated primary Ring-1 studies (583 -> 589 studies, 663 -> 673 arms, 3,139 -> 3,148 total / 3,046 active effects) with a vascular-endothelial MHC non-islet weighting guard preserving all 2,160 stacks, expands the Context-Evidence Graph (1,165 -> 1,172 typed records, 7,725 arms, 14,159 outcomes, 2,478 links [2,283 eligible / 195 ineligible]), and adds provisional Idea Graveyard guardrail GY-028 (27 -> 28 rules) at +0.00 pp live odds.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Shipped standalone cross-runtime 3-mesh verifier scripts/verify_iip0033_bilayer_and_resp1.py (zero wetlab_contract.py dependency), pinned data/extracted/iip0033_bilayer_and_respirometry_verification_v0.8.0.json (SHA-256 bf581a628a69efa41acfc4d5e01de08d36b1c52fc913a0a9c309a27b6b97807e), and 9-test tests/test_iip0033_bilayer_respirometry.py, and preregistered Gate Bilayer-1 (p = 104.1604 um, 1,500 IEQ/cm^2, p05 >= 58, d_rms3 <= 65, p95 <= 68, d_max <= 70 um with exact Type-7 finite-sample cubic-mean bounds, separate pure +10% OCR and coupled +10% OCR + 16.5 um standoff stress >= 15.0 mmHg on chronic Route 1 350/390 um, Chronic Perfused vs Day-0 Avascular split with conservative 40 mmHg Day-0 floor) and Gate Resp-1 (primary Sweet-2008-precedent flow-through 5% O2 perifusion, optional calibrated Agilent 101122-100 static KRBH companion across 9.87-16.87 uL with >= 90% <= 70 um retention over 125 um pores) in stage0_decision_tree_v1.json and docs/STAGE-0-EXECUTION-PLAYBOOK.md section 4.1.18, leaving wetlab_contract.py, ingest_wetlab_results.py, and wetlab_endpoint_contract_v0.8.0.json untouched at 366 endpoints / 77 metadata keys / 122 boolean flags (DEC-112, IIP-0033)."
+      },
+      {
+        "kind": "added",
+        "text": "Added 6 curated primary Ring-1 studies (583 -> 589 records: 574 active deduplicated, 573 active empirical; 663 -> 673 arms [51 reference-control]; 3,139 -> 3,148 total / 3,046 active deduplicated effects; 67 -> 73 curated landmarks: Gerencser 19555051, Pepper 25893782, Merola 31527312, Smink 36591328, Jin 41536981, Balboni 42176117) plus surgical vascular-endothelial MHC weighting guard is_nonislet_vascular_endothelial_mhc in scripts/rank_islet1_stacks.py keeping all 2,160 Layer-1 stacks and Pareto SHA-256 591ddeb9... bit-for-bit unchanged (+0.00 pp)."
+      },
+      {
+        "kind": "added",
+        "text": "Expanded Context-Evidence Graph (1,165 -> 1,172 total records = 1,146 empirical_primary_study + 11 trial_registry_protocol + 7 regulatory + 4 computational + 1 correspondence + 3 superseded preprints, adding M1453, M1422, M1421, M2036, M2449, PMID:19555051, and NCT:NCT03513939; 7,725 arms; 14,159 outcomes; 2,478 links [2,283 eligible / 195 ineligible]; CURATED_INELIGIBLE_EDGE_IDS 33 -> 40; 3,934 screened / 3,259 advanced) and codified provisional Idea Graveyard guardrail GY-028 (OFFGRID_GUARD_018_*, 27 -> 28 entries = 10 grid + 18 off-grid) holding unregistered 160 um aligned backups, unconstrained cluster tails/d_rms3 molds, uncalibrated 22.7 uL V7 static islet-plate loading, and clinical-scale 500,000 IEQ cylindrical pre-vascularized micro-track combs."
+      }
+    ],
+    "contribution": "IIP-0033"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-11-23",
     "title": "Ring-1 evidence expansion (+20 studies), 6-class typed Context-Evidence Graph repairs, and Idea Graveyard rules GY-026 and GY-027",
     "summary": "Expands the Ring-1 corpus by 20 curated primary studies (563 -> 583 Ring-1 records: 568 active deduplicated, 567 active empirical; 663 arms [49 ref-control]; 3,094 -> 3,139 total / 3,037 active deduplicated atomic effects, 9 active typed numeric LRR) with structured non-islet systemic/conditioned clinical guards preserving bit-for-bit Layer-1 Pareto invariance, expands and repairs the Context-Evidence Graph with programmatic 6-class record typing and provenance-enforced eligibility (1,151 -> 1,165 total records: 1,140 empirical_primary_study + 25 non-empirical/duplicate records; 7,710 arms; 14,147 outcomes; 2,470 links [2,283 eligible / 187 ineligible]; 3,932 screened), and adds Idea Graveyard rules GY-026 and GY-027 (25 -> 27 rules) with +0.00 pp change to published odds.",

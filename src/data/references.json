@@ -1103,7 +1103,7 @@
       "Kin T",
       "Shapiro AM"
     ],
-    "journal": "Nat Biotechnol",
+    "journal": "Nature biotechnology",
     "year": 2015,
     "doi": "10.1038/nbt.3211"
   },
@@ -2130,6 +2130,31 @@
     "journal": "Nat Commun",
     "year": 2019,
     "doi": "10.1038/s41467-019-12028-5"
+  },
+  "31527312": {
+    "pmid": "31527312",
+    "title": "Progenitor-derived human endothelial cells evade alloimmunity by CRISPR/Cas9-mediated complete ablation of MHC expression.",
+    "authors": [
+      "Merola J",
+      "Reschke M",
+      "Pierce RW",
+      "Qin L",
+      "Spindler S",
+      "Baltazar T",
+      "Manes TD",
+      "Lopez-Giraldez F",
+      "Li G",
+      "Bracaglia LG",
+      "Xie C",
+      "Kirkiles-Smith N",
+      "Saltzman WM",
+      "Tietjen GT",
+      "Tellides G",
+      "Pober JS"
+    ],
+    "journal": "JCI insight",
+    "year": 2019,
+    "doi": "10.1172/jci.insight.129739"
   },
   "31570731": {
     "pmid": "31570731",
