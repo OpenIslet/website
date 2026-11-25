@@ -159,7 +159,7 @@ describe('check_draft: the automatic checks', () => {
     const original = JSON.parse(fs.readFileSync(path.join(repo, 'data', 'extracted', `${withheld.pmid}.json`), 'utf8')).atomic_effects.find((e: { effect_id: string }) => e.effect_id === withheld.id);
     const quote: string = original?.verbatim_evidence_quote ?? '';
     // A public copy of the repository holds only the redaction placeholder, not the wording: nothing to match against.
-    if (quote.startsWith('[REDACTED_NON_OA_EXCERPT:')) return;
+    if (quote.startsWith('[REDACTED_NON_OA_EXCERPT:') || quote.startsWith('[REDACTED_CONSERVATIVE_EXCERPT:')) return;
     if (quote.length < 30 || /["“”\n]/.test(quote)) return;
     const r = await check({ draft: makeDraft({ evidence: [`${withheld.cite}, PMID ${withheld.pmid}, "${quote}"`] }), review: good().review, consent: true });
     expect(r.structuredContent?.quotes).toMatchObject({ matched: 1 });

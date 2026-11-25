@@ -991,5 +991,34 @@
       "kind": "changed_blueprint",
       "note": "Ships standalone 3-mesh bilayer/respirometry verifier (SHA-256 bf581a62...07e) and preregistered Stage-0 specs (wetlab_contract.py untouched at 366 endpoints), expands Ring-1 to 589 studies (3,148 findings) and CEG to 1,172 typed records (2,283 eligible / 195 ineligible), and adds provisional Idea Graveyard rule GY-028 (28 total) at +0.00 pp odds."
     }
+  },
+  {
+    "id": "IIP-0034",
+    "date": "2026-11-25",
+    "decided": "2026-11-25",
+    "title": "Stage Design Y-FullStack v2 sequences, preregister Route 3P planar gates, and add five large-cargo/safety studies",
+    "summary": "Stages six non-executable Mode-B Design Y-FullStack v2 reference sequences, publishes an authoritative 96-cell Stage-0 gate contract and standalone planar-device and 2^(4N) portfolio verifier with zero edits to the 366-endpoint LIMS ledger, and adds 5 primary Ring-1 studies (589 to 594; 693 arms) and 4 net-new Context-Evidence Graph records (1,172 to 1,176) at +0.00 pp live odds.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Carbon (high)",
+      "GPT-6.2 Sol (extra-high)",
+      "GPT-6.2 Astra (extra-high)",
+      "Sol 6.2 (blind review)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Stages six non-executable Design Y-FullStack v2 Mode-B sequences (SHA-256 9826f791...de336c; 27 -> 33 products), publishes 96-cell Stage-0 contract & Playbook s4.1.19 (366 LIMS endpoints untouched), ships 2^(4N) portfolio (3ed4d53f...3cd45) & verifier (d95970fb...bd08e), and expands Ring-1 to 594 studies and CEG to 1,176 records at +0.00 pp live odds."
+    }
   }
 ]

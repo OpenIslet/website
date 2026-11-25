@@ -339,6 +339,21 @@
     "year": 2006,
     "doi": "10.2337/db06-0400"
   },
+  "17375075": {
+    "pmid": "17375075",
+    "title": "Engineered human tmpk/AZT as a novel enzyme/prodrug axis for suicide gene therapy.",
+    "authors": [
+      "Sato T",
+      "Neschadim A",
+      "Konrad M",
+      "Fowler DH",
+      "Lavie A",
+      "Medin JA"
+    ],
+    "journal": "Molecular therapy : the journal of the American Society of Gene Therapy",
+    "year": 2007,
+    "doi": "10.1038/mt.sj.6300122"
+  },
   "17503968": {
     "pmid": "17503968",
     "title": "A K ATP channel-dependent pathway within alpha cells regulates glucagon release from both rodent and human islets of Langerhans.",
@@ -3481,6 +3496,24 @@
     "year": 2024,
     "doi": "10.1186/s13059-024-03434-0"
   },
+  "39696686": {
+    "pmid": "39696686",
+    "title": "Microfluidic chip systems for characterizing glucose-responsive insulin-secreting cells equipped with FailSafe kill-switch.",
+    "authors": [
+      "Izadifar M",
+      "Massumi M",
+      "Prentice KJ",
+      "Oussenko T",
+      "Li B",
+      "Elbaz J",
+      "Puri M",
+      "Wheeler MB",
+      "Nagy A"
+    ],
+    "journal": "Stem cell research & therapy",
+    "year": 2024,
+    "doi": "10.1186/s13287-024-04059-7"
+  },
   "40112799": {
     "pmid": "40112799",
     "title": "Genetic protection from type 1 diabetes resulting from accelerated insulin mRNA decay.",
@@ -3825,6 +3858,47 @@
     "journal": "Stem Cell Reports",
     "year": 2026,
     "doi": "10.1016/j.stemcr.2026.102892"
+  },
+  "42020736": {
+    "pmid": "42020736",
+    "title": "Quadruple pegRNA enables programmable and efficient large genomic insertion.",
+    "authors": [
+      "Shi YJ",
+      "Ding ZY",
+      "Wu Y",
+      "He Z",
+      "Zhang YZ",
+      "Zhang YL",
+      "Zhang YM",
+      "Huang XR",
+      "Yin H",
+      "Zhang Y"
+    ],
+    "journal": "Nature",
+    "year": 2026,
+    "doi": "10.1038/s41586-026-10395-w"
+  },
+  "42056515": {
+    "pmid": "42056515",
+    "title": "Prime assembly with linear DNA donors enables large genomic insertions.",
+    "authors": [
+      "Liu B",
+      "Petti A",
+      "Zhou X",
+      "Cheng H",
+      "Gao J",
+      "Yee M",
+      "Qiao Y",
+      "Zhang Y",
+      "Zhou L",
+      "Wolfe SA",
+      "Jiang T",
+      "Sontheimer EJ",
+      "Xue W"
+    ],
+    "journal": "Nature",
+    "year": 2026,
+    "doi": "10.1038/s41586-026-10460-4"
   },
   "42182975": {
     "pmid": "42182975",

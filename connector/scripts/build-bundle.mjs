@@ -159,8 +159,8 @@ const AXIS_NAMES = {
 const tidy = (s) => String(s ?? '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
 // The data calls the five tests "gates"; the blueprint and the website call them tests.
 const plainTests = (s) => String(s ?? '').replace(/\bGate\s?(\d)/g, 'Test $1');
-const REDACTED = /^\[REDACTED_NON_OA_EXCERPT: see PMID:(\d+) (.*?)(?: genes=([A-Za-z0-9_,-]+))?(?: pert=(?:GOF_OE|KO_LOF|BOTH|NONE))? quote_sha256=([0-9a-f]{64})\]$/;
-const isRedacted = (s) => typeof s === 'string' && s.startsWith('[REDACTED_NON_OA_EXCERPT:');
+const REDACTED = /^\[REDACTED_(?:NON_OA|CONSERVATIVE)_EXCERPT: see PMID:(\d+) (.*?)(?: genes=([A-Za-z0-9_,-]+))?(?: pert=(?:GOF_OE|KO_LOF|BOTH|NONE))? quote_sha256=([0-9a-f]{64})\]$/;
+const isRedacted = (s) => typeof s === 'string' && (s.startsWith('[REDACTED_NON_OA_EXCERPT:') || s.startsWith('[REDACTED_CONSERVATIVE_EXCERPT:'));
 
 // ---------------------------------------------------------------------------------------------------------------
 // Read the public export

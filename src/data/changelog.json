@@ -1,6 +1,31 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-11-25",
+    "title": "Design Y-FullStack v2 Mode-B sequences, 96-cell Route 3P planar Stage-0 contract, 2^(4N) scenario portfolio & verifier, and +5 studies",
+    "summary": "Stages six non-executable Mode-B Design Y-FullStack v2 reference sequences (SHA-256 9826f791...de336c; 27 -> 33 product definitions bound to ROUTE_3P_MODULAR_PLANAR_ENVELOPE), publishes an authoritative 96-cell (6 x 16) typed Stage-0 gate contract and 30-row DEC-102 crosswalk in stage0_decision_tree_v1.json and Playbook section 4.1.19 (leaving wetlab_contract.py, ingest_wetlab_results.py, and wetlab_endpoint_contract_v0.8.0.json untouched at 366 endpoints / 77 metadata keys / 122 boolean policy keys), ships compatibility-constrained 2^(4N) scenario portfolio data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json (SHA-256 3ed4d53f...3cd45; +0.00 pp live) and standalone cross-runtime verifier scripts/verify_iip0034_planar_and_portfolio.py (SHA-256 d95970fb...bd08e, byte-exact across Python 3.12, 3.9.6, and python -O), adds 5 curated primary Ring-1 studies (589 -> 594 studies, 673 -> 693 arms, 3,148 -> 3,158 total / 3,056 active effects), and expands the Context-Evidence Graph (1,172 -> 1,176 typed records, 7,740 arms, 14,167 outcomes, 2,483 links [2,283 eligible / 200 ineligible]).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Staged six non-executable Mode-B reference sequences in data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta (SHA-256 9826f7917c73f56b62f38db9df0fd61d2ffbf90da3f454392c9f415c16de336c; sequential Bxb1 attP-GT/attP-CA plus independent-chromosome CLYBL::CDK1p::hTMPK-F105Y; physical function unmeasured) and registered all 6 records (27 -> 33 products; execution_supported: false; ROUTE_3P_MODULAR_PLANAR_ENVELOPE) in data/protocols/islet1_product_definitions_v0.8.0.json with whole-record full_record_sha256, mandatory MCB/Design-B policies, and nonfinite/float-overflow JSON guards in scripts/product_contract.py (DEC-113, IIP-0034)."
+      },
+      {
+        "kind": "added",
+        "text": "Published authoritative 96-cell (6 x 16) typed Stage-0 gate contract and 30-row DEC-102 crosswalk in data/protocols/stage0_decision_tree_v1.json (design_y_fullstack_v2_and_route3p_gates_iip_0034; canonical SHA-256 46609af0...c5952) and docs/STAGE-0-EXECUTION-PLAYBOOK.md section 4.1.19 (SHA-256 7511695e...d1004), keeping scripts/wetlab_contract.py, scripts/ingest_wetlab_results.py, and data/protocols/wetlab_endpoint_contract_v0.8.0.json 0-byte-diff untouched at 366 endpoints / 77 metadata keys / 122 boolean policy keys."
+      },
+      {
+        "kind": "added",
+        "text": "Shipped compatibility-constrained 2^(4N) scenario portfolio data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json (SHA-256 3ed4d53f1756b8b8615fbbc4e9a15755b9ab4968d206da61160eeb04d833cd45; 4,096-state incumbent parity <= 1e-12; +0.00 pp live; Pareto SHA-256 591ddeb9...575 and all 2,160 Layer-1 stacks unchanged), standalone cross-runtime verifier scripts/verify_iip0034_planar_and_portfolio.py -> data/extracted/iip0034_planar_and_portfolio_verification_v0.8.0.json (SHA-256 d95970fb9423ff5307e9f481ed7027688fdff7bd558e6c439f91f63c734bd08e; 80-digit sound Decimal R3P-05 rare-event bounds, 3D FVM planar oxygen envelopes, and 5,000-mode Fourier shutoff checks), and 13-test tests/test_iip0034_design_y_and_route3p.py."
+      },
+      {
+        "kind": "added",
+        "text": "Added 5 curated primary Ring-1 studies (589 -> 594 records: 579 active deduplicated, 578 active empirical; 673 -> 693 arms [62 reference-control]; 3,148 -> 3,158 total / 3,056 active deduplicated effects; 73 -> 78 curated landmarks: Sato 17375075, Izadifar 39696686, Shi 42020736, Liu 42056515, Levesque 42749803) and expanded the Context-Evidence Graph (1,172 -> 1,176 typed records = 1,150 empirical_primary_study + 26 non-empirical/duplicate; 7,740 arms; 14,167 outcomes; 2,483 links [2,283 eligible / 200 ineligible]; 40 -> 45 curated ineligible edges; 3,938 screened / 3,263 advanced) with 1,469 repo pins / 788 public pins."
+      }
+    ],
+    "contribution": "IIP-0034"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-11-24",
     "title": "Fixed-pitch 65 um bilayer & calibrated respirometry specs, standalone 3-mesh verifier, +6 Ring-1 studies, +7 CEG records, and Idea Graveyard rule GY-028",
     "summary": "Preregisters Stage-0 fixed-pitch 65 um staggered-bilayer (Gate Bilayer-1) and calibrated KRBH / flow-through respirometry (Gate Resp-1) specifications alongside standalone cross-runtime 3-mesh verifier scripts/verify_iip0033_bilayer_and_resp1.py (SHA-256 bf581a62...07e, byte-identical across Python 3.12 and 3.9.6 / NumPy 2.0.2; zero edits to wetlab_contract.py / ingest_wetlab_results.py at 366 endpoints), adds 6 curated primary Ring-1 studies (583 -> 589 studies, 663 -> 673 arms, 3,139 -> 3,148 total / 3,046 active effects) with a vascular-endothelial MHC non-islet weighting guard preserving all 2,160 stacks, expands the Context-Evidence Graph (1,165 -> 1,172 typed records, 7,725 arms, 14,159 outcomes, 2,478 links [2,283 eligible / 195 ineligible]), and adds provisional Idea Graveyard guardrail GY-028 (27 -> 28 rules) at +0.00 pp live odds.",
