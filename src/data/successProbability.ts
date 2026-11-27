@@ -41,6 +41,16 @@ export interface PortfolioScenarios {
   legacyThreeSlotModularPct: number;
   /** Exact 2^12 common-shock ceiling across all hurdles. */
   commonShockCeilingPct: number;
+  /** Exact 2^20 five-arm staged portfolio locked figure (W_U3: A, B, X + Design Y-FullStack v2 @ Route 3P + autologous D1b-Auto-C v2 @ Route 3P, zero H3 lift, p1 = 0.62, registered routes). */
+  fiveArmStagedLockedPct: number;
+  /** Exact 2^20 five-arm staged portfolio registered-route modular figure (W_U3, K = 100). */
+  fiveArmStagedModularPct: number;
+  /** Exact 2^20 five-arm staged portfolio composite common-shock ceiling (W_U3). */
+  fiveArmStagedCeilingPct: number;
+  /** Exact 2^20 five-arm staged portfolio nested H2/H3 upside locked figure (W_U11, registered routes). */
+  fiveArmNestedLockedPct: number;
+  /** Exact 2^20 five-arm staged portfolio nested H2/H3 upside registered-route modular figure (W_U11, K = 100). */
+  fiveArmNestedModularPct: number;
 }
 
 const KINDS: readonly string[] = ['shown', 'partial', 'unknown'];
@@ -83,6 +93,11 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   legacyThreeSlotLockedPct: percent(rawScenarios?.legacyThreeSlotLockedPct ?? 52.59, 'portfolioScenarios.legacyThreeSlotLockedPct'),
   legacyThreeSlotModularPct: percent(rawScenarios?.legacyThreeSlotModularPct ?? 55.63, 'portfolioScenarios.legacyThreeSlotModularPct'),
   commonShockCeilingPct: percent(rawScenarios?.commonShockCeilingPct ?? 57.92, 'portfolioScenarios.commonShockCeilingPct'),
+  fiveArmStagedLockedPct: percent(rawScenarios?.fiveArmStagedLockedPct ?? 60.64, 'portfolioScenarios.fiveArmStagedLockedPct'),
+  fiveArmStagedModularPct: percent(rawScenarios?.fiveArmStagedModularPct ?? 61.59, 'portfolioScenarios.fiveArmStagedModularPct'),
+  fiveArmStagedCeilingPct: percent(rawScenarios?.fiveArmStagedCeilingPct ?? 66.41, 'portfolioScenarios.fiveArmStagedCeilingPct'),
+  fiveArmNestedLockedPct: percent(rawScenarios?.fiveArmNestedLockedPct ?? 63.41, 'portfolioScenarios.fiveArmNestedLockedPct'),
+  fiveArmNestedModularPct: percent(rawScenarios?.fiveArmNestedModularPct ?? 64.46, 'portfolioScenarios.fiveArmNestedModularPct'),
 };
 
 export const oddsGates: OddsGate[] = data.gates.map((g, i) => {

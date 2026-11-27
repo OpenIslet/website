@@ -93,16 +93,26 @@ test('a hurdle links to PubMed only where its evidence is a paper, and the PubMe
   assert.equal(cloak?.followUpPmid, '42430558');
 });
 
-test('structured two-route and legacy three-slot 2^12 portfolio scenarios are exported and ordered sensibly', () => {
+test('structured two-route, legacy three-slot 2^12, and staged five-arm 2^20 portfolio scenarios are exported and ordered sensibly', () => {
   const s = odds.oddsPortfolioScenarios;
   assert.equal(s.sharedAxLockedPct, 50.78);
   assert.equal(s.sharedAxModularPct, 54.12);
   assert.equal(s.legacyThreeSlotLockedPct, 52.59);
   assert.equal(s.legacyThreeSlotModularPct, 55.63);
   assert.equal(s.commonShockCeilingPct, 57.92);
+  assert.equal(s.fiveArmStagedLockedPct, 60.64);
+  assert.equal(s.fiveArmStagedModularPct, 61.59);
+  assert.equal(s.fiveArmStagedCeilingPct, 66.41);
+  assert.equal(s.fiveArmNestedLockedPct, 63.41);
+  assert.equal(s.fiveArmNestedModularPct, 64.46);
   assert.ok(s.sharedAxLockedPct < s.legacyThreeSlotLockedPct);
   assert.ok(s.sharedAxLockedPct < s.sharedAxModularPct);
   assert.ok(s.legacyThreeSlotModularPct < s.commonShockCeilingPct);
+  assert.ok(s.commonShockCeilingPct < s.fiveArmStagedLockedPct);
+  assert.ok(s.fiveArmStagedLockedPct < s.fiveArmStagedModularPct);
+  assert.ok(s.fiveArmStagedModularPct < s.fiveArmNestedModularPct);
+  assert.ok(s.fiveArmStagedModularPct < s.fiveArmStagedCeilingPct);
+  assert.equal(odds.wholePercent(s.fiveArmStagedModularPct), 62);
 });
 
 test('a slip in the file stops the build with a clear message', async () => {
@@ -127,8 +137,8 @@ test('a slip in the file stops the build with a clear message', async () => {
 test('the page takes its numbers from the file, so none of the figures is typed into the page', async () => {
   const section = await readFile(join(root, 'src/components/Odds.astro'), 'utf8');
   const markup = section.slice(0, section.indexOf('<style>'));
-  assert.ok(!/\b(21|26|27|31|34|36|37|51|53|54|56)\s*%/.test(markup), 'a combined figure is written into the section instead of being worked out');
-  assert.ok(!/\b(50\.78|54\.12|52\.59|55\.63|57\.92)\s*%/.test(markup), 'a portfolio scenario figure is written into the section instead of being worked out');
+  assert.ok(!/\b(21|26|27|31|34|36|37|51|53|54|56|61|62|64)\s*%/.test(markup), 'a combined figure is written into the section instead of being worked out');
+  assert.ok(!/\b(50\.78|54\.12|52\.59|55\.63|57\.92|60\.64|61\.59|66\.41|63\.41|64\.46)\s*%/.test(markup), 'a portfolio scenario figure is written into the section instead of being worked out');
   for (const g of odds.oddsGates) {
     for (const key of ['singleArmPct', 'designBPct', 'designXPct', 'threeArmPct']) {
       assert.ok(!markup.includes(`>${g[key]}%<`), `${g.id} ${key} is written into the section`);

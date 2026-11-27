@@ -337,7 +337,7 @@ describe('open questions, layers and contributions', () => {
     for (const layer of ['evidence', 'dna', 'proteins', 'tissue', 'patient']) {
       const r = await s.call('get_layer_atlas', { layer });
       if (layer === 'evidence') {
-        expect(r.text).toContain('1,176');
+        expect(r.text).toContain('1,182');
       }
       if (layer === 'dna') {
         expect(release.counts.dnaChanges).toBeNull();

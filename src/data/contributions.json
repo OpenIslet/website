@@ -424,10 +424,9 @@
     "models": [
       "AlphaGenome 2",
       "Gemini 4 Carbon (high)",
-      "ChatGPT 6.1 Sol (max)",
+      "ChatGPT 6.1 Sol (Ultra)",
       "ChatGPT 6 Astra (max)",
-      "Claude 5.5 Sonnet (max)",
-      "ChatGPT-6.1 Sol (Ultra)"
+      "Claude 5.5 Sonnet (max)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -454,11 +453,10 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "ChatGPT 6.1 Sol (max)",
+      "ChatGPT 6.1 Sol (Ultra)",
       "ChatGPT 6 Astra (max)",
       "Claude 5.5 Sonnet (max)",
-      "Muse Wonder Full",
-      "ChatGPT-6.1 Sol (Ultra)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -485,10 +483,9 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "ChatGPT 6.1 Sol (max)",
+      "ChatGPT 6.1 Sol (Ultra)",
       "ChatGPT 6 Astra (max)",
-      "Muse Wonder Full",
-      "ChatGPT-6.1 Sol (Ultra)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -515,11 +512,10 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "ChatGPT 6.1 Sol (max)",
+      "ChatGPT 6.1 Sol (Ultra)",
       "ChatGPT 6 Astra (max)",
       "Claude 5.5 Sonnet (max)",
-      "Muse Wonder Full",
-      "ChatGPT-6.1 Sol (Ultra)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -546,11 +542,10 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "ChatGPT 6.1 Sol (max)",
+      "ChatGPT 6.1 Sol (Ultra)",
       "ChatGPT 6 Astra (max)",
       "Claude 5.5 Sonnet (max)",
-      "Muse Wonder Full",
-      "ChatGPT-6.1 Sol (Ultra)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -578,11 +573,10 @@
     "models": [
       "Gemini 4 Carbon (high)",
       "Gemini 4 Hydrogen (extra)",
-      "ChatGPT 6.1 Sol (max)",
+      "ChatGPT 6.1 Sol (Ultra)",
       "ChatGPT 6 Astra (max)",
       "Claude 5.5 Sonnet (max)",
-      "Muse Wonder Full",
-      "ChatGPT-6.1 Sol (Ultra)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -610,11 +604,10 @@
     "models": [
       "Gemini 4 Carbon (high)",
       "Gemini 4 Hydrogen (extra)",
-      "ChatGPT 6.1 Sol (max)",
+      "ChatGPT 6.1 Sol (Ultra)",
       "ChatGPT 6 Astra (max)",
       "Claude 5.5 Sonnet (max)",
-      "Muse Wonder Full",
-      "ChatGPT-6.1 Sol (Ultra)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -642,11 +635,10 @@
     "models": [
       "Gemini 4 Carbon (high)",
       "Gemini 4 Hydrogen (extra)",
-      "ChatGPT 6.1 Sol (max)",
+      "ChatGPT 6.1 Sol (Ultra)",
       "ChatGPT 6 Astra (max)",
       "Claude 5.5 Sonnet (max)",
-      "Muse Wonder Full",
-      "ChatGPT-6.1 Sol (Ultra)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -673,12 +665,11 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "ChatGPT 6.1 Sol (max)",
+      "ChatGPT 6.1 Sol (Ultra)",
       "ChatGPT 6 Astra (max)",
       "Claude 5.5 Sonnet (max)",
       "Gemini 4 Hydrogen (extra)",
-      "Muse Wonder Full",
-      "ChatGPT-6.1 Sol (Ultra)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -705,12 +696,11 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)",
       "Claude Sonnet 5.5 (max)",
       "Gemini 4 Hydrogen (extra)",
-      "Muse Wonder Full",
-      "GPT-6.2 Sol (extra-high effort)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -737,12 +727,11 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)",
       "Claude Sonnet 5.5 (max)",
       "Gemini 4 Hydrogen (extra)",
-      "Muse Wonder Full",
-      "GPT-6.2 Sol (extra-high effort)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -769,12 +758,11 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)",
       "Claude Sonnet 5.5 (max)",
       "Gemini 4 Hydrogen (extra)",
-      "Muse Wonder Full",
-      "GPT-6.2 Sol (extra-high effort)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -828,12 +816,11 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)",
       "Claude Sonnet 5.5 (max)",
       "Gemini 4 Hydrogen (extra)",
-      "Muse Wonder Full",
-      "GPT-6.2 Sol (extra-high effort)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -860,11 +847,10 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)",
       "Claude Sonnet 5.5 (max)",
-      "Muse Wonder Full",
-      "GPT-6.2 Sol (extra-high effort)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -891,11 +877,10 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)",
       "Claude Sonnet 5.5 (max)",
-      "Muse Wonder Full",
-      "GPT-6.2 Sol (extra-high effort)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -923,11 +908,10 @@
     "models": [
       "Gemini 4 Carbon (high)",
       "Gemini 4 Neon (xhigh)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)",
       "Claude Sonnet 5.5 (max)",
-      "Muse Wonder Full",
-      "GPT-6.2 Sol (extra-high effort)"
+      "Muse Wonder Full"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -954,9 +938,8 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
-      "GPT-6.2 Sol (Ultra)"
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -983,9 +966,8 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
-      "GPT-6.2 Sol (Ultra)"
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1012,13 +994,41 @@
     },
     "models": [
       "Gemini 4 Carbon (high)",
-      "GPT-6.2 Sol (extra-high)",
-      "GPT-6.2 Astra (extra-high)",
-      "Sol 6.2 (blind review)"
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
       "note": "Stages six non-executable Design Y-FullStack v2 Mode-B sequences (SHA-256 9826f791...de336c; 27 -> 33 products), publishes 96-cell Stage-0 contract & Playbook s4.1.19 (366 LIMS endpoints untouched), ships 2^(4N) portfolio (3ed4d53f...3cd45) & verifier (d95970fb...bd08e), and expands Ring-1 to 594 studies and CEG to 1,176 records at +0.00 pp live odds."
+    }
+  },
+  {
+    "id": "IIP-0035",
+    "date": "2026-11-27",
+    "decided": "2026-11-27",
+    "title": "Stage autologous D1b-Auto-C v2 donors, preregister 45-cell D1 gates & 5-arm portfolio, and add +10 Ring-1 / +6 CEG studies",
+    "summary": "Stages five non-executable single-AAV6 autologous D1b-Auto-C v2 Mode-B reference donors, publishes a versioned 45-cell Stage-0 gate contract (Playbook s4.1.20) and standalone pure-Python 5-arm portfolio and rare-event verifier with zero edits to the 366-endpoint LIMS ledger or frozen IIP-0033/IIP-0034/Pareto artifacts, and adds 10 primary Ring-1 studies (594 to 604; 708 arms; 3,174 effects) and 6 net-new Context-Evidence Graph records (1,176 to 1,182).",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Carbon (high)",
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (max)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Stages five single-AAV6 autologous D1b-Auto-C v2 Mode-B donors (SHA-256 36b5c381...1974; 33 -> 38 products), publishes 45-cell Stage-0 contract & Playbook s4.1.20 (17 protected files incl. 366-endpoint LIMS untouched), ships 2^20 5-arm portfolio (31320c0e...83ff99) & pure-Python verifier (9361b7ba...a554), and expands Ring-1 to 604 studies and CEG to 1,182 records."
     }
   }
 ]

@@ -114,6 +114,7 @@ const TIERS = {
   Tier_1_Human_InVivo: 'Human, in the body',
   Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse: 'Human cells in animals (monkey or humanised mouse)',
   Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture: 'Human cells in a dish with human immune cells or autoantibodies',
+  Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet: 'Non-human primate cells (allogeneic or autologous, non-islet)',
   Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse: 'Human cells under stress, or in immunodeficient mice',
   Tier_4_Rodent_or_Xenogeneic_Only: 'Rodent or other-species cells only',
 };
@@ -146,6 +147,7 @@ const DOMAIN_TESTS = {
   Granzyme_or_Fas_Apoptosis_Resistance: ['4'],
   Amyloid_hIAPP_or_Enterovirus_Protection: ['4'],
   Hypoxia_72h_or_Vascular_Inosculation: ['5'],
+  Somatic_Mutation_and_Genomic_Stability: ['5'],
   InVivo_Glycemic_Cure_and_Graft_Longevity: [],
 };
 const AXIS_NAMES = {
@@ -629,6 +631,11 @@ put('blueprint/overview.json', {
       legacy_three_slot_locked_pct: site.oddsPortfolioScenarios.legacyThreeSlotLockedPct,
       legacy_three_slot_modular_pct: site.oddsPortfolioScenarios.legacyThreeSlotModularPct,
       common_shock_ceiling_pct: site.oddsPortfolioScenarios.commonShockCeilingPct,
+      five_arm_staged_locked_pct: site.oddsPortfolioScenarios.fiveArmStagedLockedPct,
+      five_arm_staged_modular_pct: site.oddsPortfolioScenarios.fiveArmStagedModularPct,
+      five_arm_staged_ceiling_pct: site.oddsPortfolioScenarios.fiveArmStagedCeilingPct,
+      five_arm_nested_locked_pct: site.oddsPortfolioScenarios.fiveArmNestedLockedPct,
+      five_arm_nested_modular_pct: site.oddsPortfolioScenarios.fiveArmNestedModularPct,
     },
     hurdles: site.oddsGates,
   },

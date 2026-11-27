@@ -29,8 +29,14 @@ describe('cross-surface propagation in the connector', () => {
     expect(odds.portfolio_scenarios?.shared_ax_two_route_modular_pct).toBe(54.12);
     expect(odds.portfolio_scenarios?.legacy_three_slot_locked_pct).toBe(52.59);
     expect(odds.portfolio_scenarios?.common_shock_ceiling_pct).toBe(57.92);
+    expect(odds.portfolio_scenarios?.five_arm_staged_locked_pct).toBe(60.64);
+    expect(odds.portfolio_scenarios?.five_arm_staged_modular_pct).toBe(61.59);
+    expect(odds.portfolio_scenarios?.five_arm_staged_ceiling_pct).toBe(66.41);
     expect(odds.hurdles.find((h: { id: string }) => h.id === 'cloak')?.followUpPmid).toBe('42430558');
     expect(res.text).toContain(`about ${odds.three_designs_pct}%`);
+    expect(res.text).toContain('about 62% (modular');
+    expect(res.text).toContain('60.64%');
+    expect(res.text).toContain('61.59%');
     expect(res.text).toContain('about 54% (modular');
     expect(res.text).toContain('50.78%');
     expect(res.text).toContain('54.12%');

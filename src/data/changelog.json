@@ -1,6 +1,31 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-11-27",
+    "title": "Autologous D1b-Auto-C v2 Mode-B donors, 45-cell D1 Stage-0 contract, 5-arm 2^20 portfolio & pure-Python verifier, +10 Ring-1 / +6 CEG studies, and #odds 5-arm update (~62% modular)",
+    "summary": "Stages five non-executable single-AAV6 autologous D1b-Auto-C v2 Mode-B reference donors (SHA-256 36b5c381...1974; 33 -> 38 product definitions bound to ROUTE_3P_MODULAR_PLANAR_ENVELOPE), publishes a versioned 45-cell (5 x 9) Stage-0 gate contract in stage0_decision_tree_v1.json and Playbook section 4.1.20 (leaving all 17 protected files including wetlab_contract.py, ingest_wetlab_results.py, wetlab_endpoint_contract_v0.8.0.json at 366/77/122, frozen IIP-0033/IIP-0034, Pareto, and 8 prior FASTAs 0-byte untouched), ships 2^20 5-arm autologous portfolio data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json (SHA-256 31320c0e...83ff99) and pure-Python cross-runtime verifier scripts/verify_iip0035_d1b_auto_and_portfolio.py (SHA-256 9361b7ba...a554), adds 10 curated primary Ring-1 studies (594 -> 604 studies, 693 -> 708 arms, 3,158 -> 3,174 effects) and 6 net-new Context-Evidence Graph records (1,176 -> 1,182 records, 7,749 arms, 14,175 outcomes, 2,494 links [2,273 eligible / 221 ineligible]), and updates /blueprint#odds to display the staged 5-arm computational portfolio headline (about 62% modular / 61.59% exact, 60.64% locked, 66.41% ceiling under conservative zero-H3-lift W_U3 at p1 = 0.62) alongside the unchanged core 3-design baseline (about 54% / 54.12% modular, 50.78% locked, 57.92% ceiling).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Staged five non-executable single-AAV6 Mode-B autologous D1b-Auto-C v2 reference donors in data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta (SHA-256 36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974; L1A/L1B CIITA full-panel single-locus references plus L2 CXCL10, L3 AAVS1, and L4 CLYBL tandem switches; physical function unmeasured) and registered all 5 records (33 -> 38 products; execution_supported: false; ROUTE_3P_MODULAR_PLANAR_ENVELOPE) in data/protocols/islet1_product_definitions_v0.8.0.json with hardened product_contract.py and generate_release_manifest.py checks (DEC-114, IIP-0035)."
+      },
+      {
+        "kind": "added",
+        "text": "Published versioned 45-cell (5 x 9) Stage-0 gate contract in data/protocols/stage0_decision_tree_v1.json (autologous_d1b_auto_c_v2_vanguard_gates_iip_0035; canonical SHA-256 1699fa9b...299f) and docs/STAGE-0-EXECUTION-PLAYBOOK.md section 4.1.20 (body SHA-256 e3fb5ec7...26a8), keeping all 17 protected files including wetlab_contract.py, ingest_wetlab_results.py, and wetlab_endpoint_contract_v0.8.0.json (366 / 77 / 122) 0-byte-diff untouched."
+      },
+      {
+        "kind": "added",
+        "text": "Shipped thread-safe 2^20 (1,048,576-state) 5-arm autologous portfolio data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json (SHA-256 31320c0e6ac039773c2ca58160f064e8655d1a58b97050a713dfbf00d283ff99; 4,096-state incumbent parity <= 1e-12; Pareto SHA-256 591ddeb9...48575 and all 2,160 Layer-1 stacks unchanged), standalone pure-Python cross-runtime verifier scripts/verify_iip0035_d1b_auto_and_portfolio.py -> data/extracted/iip0035_d1b_auto_and_portfolio_verification_v0.8.0.json (SHA-256 9361b7ba0c4fa4f8b043a333587b057f3404effc7c3f11d6dc9cbd768c77a554; CommonMark 0.31.2 652/652 parser and 80-digit Clopper-Pearson rare-event bounds), and 9-test tests/test_iip0035_d1b_auto_and_portfolio.py, and updated /blueprint#odds to surface the staged 5-arm W_U3 headline (about 62% modular / 61.59% exact; 60.64% locked; 66.41% ceiling) alongside the unchanged core 3-design baseline (54.12% modular / 50.78% locked / 57.92% ceiling)."
+      },
+      {
+        "kind": "added",
+        "text": "Added 10 curated primary Ring-1 studies (594 -> 604 records: 589 active deduplicated, 588 empirical, 570 peer-reviewed; 693 -> 708 arms [65 reference-control]; 261 raw / 262 expanded edits; 3,158 -> 3,174 total effects; 78 -> 88 curated landmarks: Sutherland 2642862, Deuse 31427818, Rouhani 35953586, Liuyang 36944335, Lin 38843830, Wang 39753706, Fu 41436438, Uenaka 41690310, Amdare 41764741, Cheng 41999746) and expanded the Context-Evidence Graph (1,176 -> 1,182 typed records = 1,156 empirical_primary_study + 26 non-empirical/duplicate; 7,749 arms; 14,175 outcomes; 2,494 links [2,273 eligible / 221 ineligible]; 45 -> 66 curated ineligible edges; 3,942 screened / 3,268 advanced) with 1,505 repo pins / 803 public pins."
+      }
+    ],
+    "contribution": "IIP-0035"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-11-25",
     "title": "Design Y-FullStack v2 Mode-B sequences, 96-cell Route 3P planar Stage-0 contract, 2^(4N) scenario portfolio & verifier, and +5 studies",
     "summary": "Stages six non-executable Mode-B Design Y-FullStack v2 reference sequences (SHA-256 9826f791...de336c; 27 -> 33 product definitions bound to ROUTE_3P_MODULAR_PLANAR_ENVELOPE), publishes an authoritative 96-cell (6 x 16) typed Stage-0 gate contract and 30-row DEC-102 crosswalk in stage0_decision_tree_v1.json and Playbook section 4.1.19 (leaving wetlab_contract.py, ingest_wetlab_results.py, and wetlab_endpoint_contract_v0.8.0.json untouched at 366 endpoints / 77 metadata keys / 122 boolean policy keys), ships compatibility-constrained 2^(4N) scenario portfolio data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json (SHA-256 3ed4d53f...3cd45; +0.00 pp live) and standalone cross-runtime verifier scripts/verify_iip0034_planar_and_portfolio.py (SHA-256 d95970fb...bd08e, byte-exact across Python 3.12, 3.9.6, and python -O), adds 5 curated primary Ring-1 studies (589 -> 594 studies, 673 -> 693 arms, 3,148 -> 3,158 total / 3,056 active effects), and expands the Context-Evidence Graph (1,172 -> 1,176 typed records, 7,740 arms, 14,167 outcomes, 2,483 links [2,283 eligible / 200 ineligible]).",

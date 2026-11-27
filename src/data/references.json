@@ -1,4 +1,16 @@
 {
+  "2642862": {
+    "pmid": "2642862",
+    "title": "Recurrence of disease in pancreas transplants.",
+    "authors": [
+      "Sutherland DE",
+      "Goetz FC",
+      "Sibley RK"
+    ],
+    "journal": "Diabetes",
+    "year": 1989,
+    "doi": "10.2337/diab.38.1.s85"
+  },
   "3891471": {
     "pmid": "3891471",
     "title": "The disposal of an oral glucose load in healthy subjects. A quantitative study.",
@@ -963,6 +975,24 @@
     "year": 2014,
     "doi": "10.1111/ajt.12709"
   },
+  "24848066": {
+    "pmid": "24848066",
+    "title": "Nardilysin-dependent proteolysis of cell-associated VTCN1 (B7-H4) marks type 1 diabetes development.",
+    "authors": [
+      "Radichev IA",
+      "Maneva-Radicheva LV",
+      "Amatya C",
+      "Parker C",
+      "Ellefson J",
+      "Wasserfall C",
+      "Atkinson M",
+      "Burn P",
+      "Savinov AY"
+    ],
+    "journal": "Diabetes",
+    "year": 2014,
+    "doi": "10.2337/db14-0213"
+  },
   "24949970": {
     "pmid": "24949970",
     "title": "The diabetes susceptibility gene Clec16a regulates mitophagy.",
@@ -1170,6 +1200,23 @@
     "journal": "Mol Cell Endocrinol",
     "year": 2016,
     "doi": "10.1016/j.mce.2015.10.002"
+  },
+  "26773144": {
+    "pmid": "26773144",
+    "title": "Loss of Peripheral Protection in Pancreatic Islets by Proteolysis-Driven Impairment of VTCN1 (B7-H4) Presentation Is Associated with the Development of Autoimmune Diabetes.",
+    "authors": [
+      "Radichev IA",
+      "Maneva-Radicheva LV",
+      "Amatya C",
+      "Salehi M",
+      "Parker C",
+      "Ellefson J",
+      "Burn P",
+      "Savinov AY"
+    ],
+    "journal": "J Immunol",
+    "year": 2016,
+    "doi": "10.4049/jimmunol.1403251"
   },
   "26780180": {
     "pmid": "26780180",
@@ -2125,6 +2172,34 @@
     "year": 2019,
     "doi": "10.2337/dci19-0028"
   },
+  "31427818": {
+    "pmid": "31427818",
+    "title": "De novo mutations in mitochondrial DNA of iPSCs produce immunogenic neoepitopes in mice and humans.",
+    "authors": [
+      "Deuse T",
+      "Hu X",
+      "Agbor-Enoh S",
+      "Koch M",
+      "Spitzer MH",
+      "Gravina A",
+      "Alawi M",
+      "Marishta A",
+      "Peters B",
+      "Kosaloglu-Yalcin Z",
+      "Yang Y",
+      "Rajalingam R",
+      "Wang D",
+      "Nashan B",
+      "Kiefmann R",
+      "Reichenspurner H",
+      "Valantine H",
+      "Weissman IL",
+      "Schrepfer S"
+    ],
+    "journal": "Nat Biotechnol",
+    "year": 2019,
+    "doi": "10.1038/s41587-019-0227-7"
+  },
   "31492834": {
     "pmid": "31492834",
     "title": "CRISPR-Cas9-based mutagenesis frequently provokes on-target mRNA misregulation.",
@@ -2756,6 +2831,28 @@
     "year": 2022,
     "doi": "10.1111/cas.15526"
   },
+  "35953586": {
+    "pmid": "35953586",
+    "title": "Substantial somatic genomic variation and selection for BCOR mutations in human induced pluripotent stem cells.",
+    "authors": [
+      "Rouhani FJ",
+      "Zou X",
+      "Danecek P",
+      "Badja C",
+      "Amarante TD",
+      "Koh G",
+      "Wu Q",
+      "Memari Y",
+      "Durbin R",
+      "Martincorena I",
+      "Bassett AR",
+      "Gaffney D",
+      "Nik-Zainal S"
+    ],
+    "journal": "Nat Genet",
+    "year": 2022,
+    "doi": "10.1038/s41588-022-01147-3"
+  },
   "36008610": {
     "pmid": "36008610",
     "title": "High-yield genome engineering in primary cells using a hybrid ssDNA repair template and small-molecule cocktails.",
@@ -2916,6 +3013,30 @@
     "journal": "Mol Metab",
     "year": 2023,
     "doi": "10.1016/j.molmet.2023.101681"
+  },
+  "36944335": {
+    "pmid": "36944335",
+    "title": "Highly efficient and rapid generation of human pluripotent stem cells by chemical reprogramming.",
+    "authors": [
+      "Liuyang S",
+      "Wang G",
+      "Wang Y",
+      "He H",
+      "Lyu Y",
+      "Cheng L",
+      "Yang Z",
+      "Guan J",
+      "Fu Y",
+      "Zhu J",
+      "Zhong X",
+      "Sun S",
+      "Li C",
+      "Wang J",
+      "Deng H"
+    ],
+    "journal": "Cell Stem Cell",
+    "year": 2023,
+    "doi": "10.1016/j.stem.2023.02.008"
   },
   "36971050": {
     "pmid": "36971050",
@@ -3253,6 +3374,42 @@
     "year": 2024,
     "doi": "10.4049/jimmunol.2300743"
   },
+  "38843830": {
+    "pmid": "38843830",
+    "title": "Long-term engraftment and maturation of autologous iPSC-derived cardiomyocytes in two rhesus macaques.",
+    "authors": [
+      "Lin Y",
+      "Sato N",
+      "Hong S",
+      "Nakamura K",
+      "Ferrante EA",
+      "Yu ZX",
+      "Chen MY",
+      "Nakamura DS",
+      "Yang X",
+      "Clevenger RR",
+      "Hunt TJ",
+      "Taylor JL",
+      "Jeffries KR",
+      "Keeran KJ",
+      "Neidig LE",
+      "Mehta A",
+      "Schwartzbeck R",
+      "Yu SJ",
+      "Kelly C",
+      "Navarengom K",
+      "Takeda K",
+      "Adler SS",
+      "Choyke PL",
+      "Zou J",
+      "Murry CE",
+      "Boehm M",
+      "Dunbar CE"
+    ],
+    "journal": "Cell Stem Cell",
+    "year": 2024,
+    "doi": "10.1016/j.stem.2024.05.005"
+  },
   "38858586": {
     "pmid": "38858586",
     "title": "Efficient site-specific integration of large genes in mammalian cells via continuously evolved recombinases and prime editing.",
@@ -3514,6 +3671,34 @@
     "year": 2024,
     "doi": "10.1186/s13287-024-04059-7"
   },
+  "39753706": {
+    "pmid": "39753706",
+    "title": "A rapid chemical reprogramming system to generate human pluripotent stem cells.",
+    "authors": [
+      "Wang Y",
+      "Peng F",
+      "Yang Z",
+      "Cheng L",
+      "Cao J",
+      "Fu X",
+      "He H",
+      "Cai R",
+      "Zeng W",
+      "Dong Y",
+      "Chen G",
+      "Peng G",
+      "Liuyang S",
+      "Wang G",
+      "Wang J",
+      "Mu R",
+      "Li C",
+      "Guan J",
+      "Deng H"
+    ],
+    "journal": "Nat Chem Biol",
+    "year": 2025,
+    "doi": "10.1038/s41589-024-01799-8"
+  },
   "40112799": {
     "pmid": "40112799",
     "title": "Genetic protection from type 1 diabetes resulting from accelerated insulin mRNA decay.",
@@ -3711,6 +3896,32 @@
     "year": 2025,
     "doi": "10.1038/s41467-025-62568-2"
   },
+  "41201433": {
+    "pmid": "41201433",
+    "title": "A differentiated and durable allogeneic strategy applicable to cell therapies.",
+    "authors": [
+      "Jetley U",
+      "Balwani I",
+      "Sharma P",
+      "Miller IC",
+      "Luther A",
+      "Dutta I",
+      "Saravanan N",
+      "Goel S",
+      "Zhang Q",
+      "Zhang B",
+      "Kilic O",
+      "Liu B",
+      "Han BW",
+      "Liu D",
+      "Schultes B",
+      "Prodeus A",
+      "Zhang Y"
+    ],
+    "journal": "Cytotherapy",
+    "year": 2026,
+    "doi": "10.1016/j.jcyt.2025.10.001"
+  },
   "41202120": {
     "pmid": "41202120",
     "title": "Human stem cell-derived β cells expressing an optimized CD155 reduce cytotoxic immune cell function for application in type 1 diabetes.",
@@ -3775,6 +3986,30 @@
     "year": 2025,
     "doi": "10.1038/s41467-025-66022-1"
   },
+  "41436438": {
+    "pmid": "41436438",
+    "title": "Robust generation of clinically applicable human pluripotent stem cells from peripheral blood by chemical reprogramming.",
+    "authors": [
+      "Fu X",
+      "Peng F",
+      "Cai R",
+      "Mao J",
+      "Liu T",
+      "Dong Y",
+      "Cheng R",
+      "Yang Z",
+      "Chen G",
+      "Li C",
+      "Mu R",
+      "Cheng L",
+      "Wang Y",
+      "Guan J",
+      "Deng H"
+    ],
+    "journal": "Cell Discov",
+    "year": 2025,
+    "doi": "10.1038/s41421-025-00852-7"
+  },
   "41642947": {
     "pmid": "41642947",
     "title": "Programmable genome editing in human cells using RNA-guided bridge recombinases.",
@@ -3800,6 +4035,82 @@
     "journal": "Science",
     "year": 2026,
     "doi": "10.1126/science.adz1884"
+  },
+  "41690310": {
+    "pmid": "41690310",
+    "title": "Prevention of transgene silencing during human pluripotent stem cell differentiation.",
+    "authors": [
+      "Uenaka T",
+      "Napole A",
+      "Saha AD",
+      "Sun D",
+      "Singavarapu A",
+      "Calzada E",
+      "Chen J",
+      "Erlebach L",
+      "McQuade A",
+      "Ramos DM",
+      "Rigamonti A",
+      "Salazar L",
+      "Samelson AJ",
+      "Sedov K",
+      "Welsh NJ",
+      "Wild K",
+      "Wu Q",
+      "Arenas E",
+      "Bassett AR",
+      "Kampmann M",
+      "Kronenberg-Versteeg D",
+      "Merkle FT",
+      "Schüle B",
+      "Thompson LM",
+      "Skarnes WC",
+      "Ward ME",
+      "Wernig M"
+    ],
+    "journal": "Cell Stem Cell",
+    "year": 2026,
+    "doi": "10.1016/j.stem.2026.01.007"
+  },
+  "41764741": {
+    "pmid": "41764741",
+    "title": "Islet-derived T cells from both mice and humans recognize conserved insulin A-chain peptides presented by HLA-C*03:04.",
+    "authors": [
+      "Amdare N",
+      "Ali R",
+      "Manganaro A",
+      "Baker JC",
+      "Antal Z",
+      "Smith C",
+      "Santamaria P",
+      "Kent SC",
+      "DiLorenzo TP"
+    ],
+    "journal": "J Immunol",
+    "year": 2026,
+    "doi": "10.1093/jimmun/vkaf381"
+  },
+  "41765034": {
+    "pmid": "41765034",
+    "title": "Autologous and allogeneic stem cell-derived islet therapy in three recipients with type 1 diabetes and complete loss of endogenous pancreatic β-cell function pretransplant.",
+    "authors": [
+      "Shi Y",
+      "Feng Y",
+      "Li T",
+      "Wu J",
+      "Ling Q",
+      "Guo M",
+      "Fu T",
+      "Nie T",
+      "Ji J",
+      "Meng X",
+      "Liao H",
+      "Xu J",
+      "et al."
+    ],
+    "journal": "Lancet Diabetes Endocrinol",
+    "year": 2026,
+    "doi": "10.1016/S2213-8587(25)00423-1"
   },
   "41840058": {
     "pmid": "41840058",
@@ -3858,6 +4169,28 @@
     "journal": "Stem Cell Reports",
     "year": 2026,
     "doi": "10.1016/j.stemcr.2026.102892"
+  },
+  "41999746": {
+    "pmid": "41999746",
+    "title": "p53 safeguards chemical reprogramming of human somatic cells toward pluripotency.",
+    "authors": [
+      "Cheng L",
+      "Wang Y",
+      "Yang Z",
+      "Cao J",
+      "Peng F",
+      "Lan T",
+      "Cheng R",
+      "Liu T",
+      "Xia Z",
+      "Guan J",
+      "Li C",
+      "Sun S",
+      "Deng H"
+    ],
+    "journal": "Cell",
+    "year": 2026,
+    "doi": "10.1016/j.cell.2026.03.038"
   },
   "42020736": {
     "pmid": "42020736",

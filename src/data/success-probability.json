@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-16",
+  "lastUpdated": "2026-11-27",
   "launchBaseline": {
     "singleArmPct": 21,
     "threeArmPct": 37
@@ -9,7 +9,12 @@
     "sharedAxModularPct": 54.12,
     "legacyThreeSlotLockedPct": 52.59,
     "legacyThreeSlotModularPct": 55.63,
-    "commonShockCeilingPct": 57.92
+    "commonShockCeilingPct": 57.92,
+    "fiveArmStagedLockedPct": 60.64,
+    "fiveArmStagedModularPct": 61.59,
+    "fiveArmStagedCeilingPct": 66.41,
+    "fiveArmNestedLockedPct": 63.41,
+    "fiveArmNestedModularPct": 64.46
   },
   "gates": [
     {
