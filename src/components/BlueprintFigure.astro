@@ -48,17 +48,17 @@ const cellX = [
   { n: 5, id: 'spec-designx', title: 'INS', text: 'One base edit: fewer insulin pieces for T cells to target. Insulin itself is unchanged; the effect is unmeasured.', lines: ['One base edit: fewer insulin', 'pieces for T cells to target.', 'Insulin itself is unchanged.'] },
 ];
 const cellY = [
-  { n: 1, id: 'spec-designx', title: 'B2M Half-A', text: '7-TU Bxb1 dock: HLA-E, CD47, CD64t, CD46, SERPINB9, PD-L1, CD200', lines: ['7-TU Bxb1 dock: HLA-E, CD47,', 'CD64t, CD46, SERPINB9, PD-L1'] },
-  { n: 2, id: 'spec-designx', title: 'B2M Half-B', text: '4-TU dock: IL1RN, VTCN1, FSP1 and iCasp9 switch #1', lines: ['4-TU dock: IL1RN, VTCN1,', 'FSP1 + iCasp9 switch #1'] },
-  { n: 3, id: 'spec-designx', title: 'CLYBL (chr13)', text: 'Independent dividing-cell safety switch #2 (CDK1p::hTMPK)', lines: ['Independent chr13 switch #2', '(CDK1p::hTMPK-F105Y)'] },
-  { n: 4, id: 'spec-ciita', title: 'CIITA, CXCL10', text: 'DSB-free TadCBEd base edits switch off HLA-II & CXCL10', lines: ['DSB-free TadCBEd knockouts', '(HLA-II and CXCL10 off)'] },
+  { n: 1, id: 'spec-designx', title: 'B2M · Step 1', text: '7-unit landing-pad insert: HLA-E, CD47, CD64t, CD46, SERPINB9, PD-L1 and CD200', lines: ['7-unit landing-pad insert: HLA-E,', 'CD47, CD64t, CD46, SERPINB9, PD-L1'] },
+  { n: 2, id: 'spec-designx', title: 'B2M · Step 2', text: '4-unit second insert: IL1RN, VTCN1, FSP1 and iCasp9 safety switch #1', lines: ['4-unit second insert: IL1RN,', 'VTCN1, FSP1 + iCasp9 switch #1'] },
+  { n: 3, id: 'spec-designx', title: 'CLYBL (chr13)', text: 'Second dividing-cell safety switch (hTMPK) on a separate chromosome', lines: ['Second safety switch (hTMPK)', 'on a separate chromosome'] },
+  { n: 4, id: 'spec-ciita', title: 'CIITA, CXCL10', text: 'Base edits switch off class II flags and CXCL10 without DNA breaks', lines: ['Base edits switch off class II', 'flags and CXCL10 (no DNA breaks)'] },
 ];
 const cellD1 = [
-  { n: 1, id: 'spec-designb', title: 'HLA-A, B → C', text: 'N=1 phased CBE off; patient’s own HLA-C kept intact', lines: ['N=1 phased CBE off;', 'self HLA-C kept intact'] },
-  { n: 2, id: 'spec-ciita', title: 'CIITA (L1)', text: 'Single-AAV6: CD64t + IL1RN (L1A) or CD46 comparator (L1B)', lines: ['Single-AAV6: CD64t + IL1RN', '(L1A) or CD46 (L1B)'] },
-  { n: 3, id: 'spec-cxcl10', title: 'CXCL10 (L2)', text: 'Single-AAV6: SERPINB9 + PD-L1 switch on with inflammation', lines: ['Single-AAV6: SERPINB9', 'and PD-L1 (2A-free)'] },
-  { n: 4, id: 'spec-aavs1', title: 'AAVS1 (L3)', text: 'Single-AAV6: VTCN1 + splice-hardened iCasp9 switch #1', lines: ['Single-AAV6: VTCN1 +', 'iCasp9 switch #1 (chr19)'] },
-  { n: 5, id: 'spec-designx', title: 'CLYBL (L4)', text: 'Single-AAV6 tandem: FSP1 + 404-bp insulated hTMPK switch #2', lines: ['Single-AAV6: FSP1 +', 'hTMPK switch #2 (chr13)'] },
+  { n: 1, id: 'spec-designb', title: 'HLA-A, B → C', text: 'HLA-A and HLA-B switched off; patient’s own HLA-C kept intact', lines: ['HLA-A and HLA-B off;', 'patient’s own HLA-C kept'] },
+  { n: 2, id: 'spec-ciita', title: 'CIITA', text: 'Class II flags off; adds CD64t and IL1RN (or CD46 comparator)', lines: ['Class II off; adds CD64t +', 'IL1RN (or CD46 comparator)'] },
+  { n: 3, id: 'spec-cxcl10', title: 'CXCL10', text: 'SERPINB9 and PD-L1 switch on with inflammation (2A-free)', lines: ['SERPINB9 and PD-L1 switch on', 'with inflammation (2A-free)'] },
+  { n: 4, id: 'spec-aavs1', title: 'AAVS1', text: 'Adds VTCN1 T-cell brake and iCasp9 safety switch #1 (chr19)', lines: ['VTCN1 shield + iCasp9', 'safety switch #1 (chr19)'] },
+  { n: 5, id: 'spec-designx', title: 'CLYBL (chr13)', text: 'Adds FSP1 stress shield and hTMPK safety switch #2 (chr13)', lines: ['FSP1 stress shield + hTMPK', 'safety switch #2 (chr13)'] },
 ];
 const cells: Record<D, { n: number; id: string; title: string; text: string; lines: string[] }[]> = {
   A: cellA,
@@ -115,22 +115,22 @@ const graftRoute3P = [
     n: 'a',
     id: 'spec-environment',
     title: '65 µm bilayer',
-    text: 'Fixed-pitch staggered 65 µm clusters (104.16 µm pitch) inside dual removable ribbons: beta, alpha and delta cells',
+    text: 'Staggered 65 µm clusters (104 µm pitch) inside dual removable ribbons: beta, alpha and delta cells',
     lines: ['Staggered 65 µm clusters (104 µm pitch)', 'on dual ribbons: beta, alpha, delta'],
   },
   {
     n: 'b',
     id: 'spec-environment',
     title: 'Pre-vascularized wall',
-    text: 'Macroporous host-perfused envelope walls (>= 30–35 mmHg bed; no peroxide beads)',
-    lines: ['Host-perfused macroporous outer walls', '(>= 30–35 mmHg bed; no CaO₂ beads)'],
+    text: 'Macroporous host-perfused envelope walls (≥ 30–35 mmHg bed; no peroxide beads)',
+    lines: ['Host-perfused macroporous outer walls', '(≥ 30–35 mmHg bed; no CaO₂ beads)'],
   },
   {
     n: 'c',
     id: 'spec-environment',
     title: 'Removable ribbon',
-    text: 'SubARS-300 / Hybrid-333 planar slot (180–200 µm; <= 15 N single-ribbon pull-out; <= 3 min shut-off)',
-    lines: ['SubARS-300 / Hybrid-333 slot (180–200 µm,', '<= 15 N single-ribbon pull-out)'],
+    text: 'Planar envelope slot (180–200 µm; ≤ 15 N single-ribbon pull-out; ≤ 3 min shut-off)',
+    lines: ['Planar envelope slot (180–200 µm;', '≤ 15 N single-ribbon pull-out)'],
   },
 ];
 
@@ -278,17 +278,17 @@ const sites: Record<D, Site[]> = {
     { n: 5, label: 'INS', note: 'base edit', elems: locus('X', 'ins').elems },
   ],
   Y: [
-    { n: 1, label: 'B2M Half-A', note: '7-TU Bxb1 dock', elems: locus('Y', 'y-b2m-a').elems },
-    { n: 2, label: 'B2M Half-B', note: '4-TU + iCasp9', elems: locus('Y', 'y-b2m-b').elems },
+    { n: 1, label: 'B2M Step 1', note: '7-unit insert', elems: locus('Y', 'y-b2m-a').elems },
+    { n: 2, label: 'B2M Step 2', note: '4-unit + iCasp9', elems: locus('Y', 'y-b2m-b').elems },
     { n: 3, label: 'CLYBL', note: 'hTMPK switch #2', elems: locus('Y', 'y-clybl').elems },
-    { n: 4, label: 'CIITA/CXCL10', note: 'TadCBEd off', elems: locus('Y', 'y-cbe').elems },
+    { n: 4, label: 'CIITA, CXCL10', note: 'base edits off', elems: locus('Y', 'y-cbe').elems },
   ],
   D1: [
     { n: 1, label: 'HLA-A,B→C', note: 'self C kept', elems: locus('D1', 'd1-hla').elems },
-    { n: 2, label: 'CIITA L1', note: 'CD64t+IL1RN/CD46', elems: locus('D1', 'd1-l1').elems },
-    { n: 3, label: 'CXCL10 L2', note: 'SERPINB9+PD-L1', elems: locus('D1', 'd1-l2').elems },
-    { n: 4, label: 'AAVS1 L3', note: 'VTCN1+iCasp9', elems: locus('D1', 'd1-l3').elems },
-    { n: 5, label: 'CLYBL L4', note: 'FSP1+hTMPK', elems: locus('D1', 'd1-l4').elems },
+    { n: 2, label: 'CIITA', note: 'CD64t + IL1RN', elems: locus('D1', 'd1-l1').elems },
+    { n: 3, label: 'CXCL10', note: 'SERPINB9, PD-L1', elems: locus('D1', 'd1-l2').elems },
+    { n: 4, label: 'AAVS1', note: 'VTCN1 + iCasp9', elems: locus('D1', 'd1-l3').elems },
+    { n: 5, label: 'CLYBL', note: 'FSP1 + hTMPK', elems: locus('D1', 'd1-l4').elems },
   ],
 };
 const SX0 = 60;
@@ -676,7 +676,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       <g class="bp-legend" font-family="IBM Plex Sans, sans-serif" fill="#e9eeff">
         {
           graftCore.map((it, i) => {
-            const baseY = 418 + i * 47;
+            const baseY = 408 + i * 44;
             return (
               <g>
                 <text x="724" y={baseY} font-size="15.5" font-weight="600"><tspan fill="#ffbf47">{it.n}</tspan>  {it.title}</text>
@@ -782,7 +782,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       <g class="bp-legend" font-family="IBM Plex Sans, sans-serif" fill="#e9eeff">
         {
           graftRoute3P.map((it, i) => {
-            const baseY = 418 + i * 47;
+            const baseY = 408 + i * 44;
             return (
               <g>
                 <text x="724" y={baseY} font-size="15.5" font-weight="600"><tspan fill="#ffbf47">{it.n}</tspan>  {it.title}</text>
@@ -806,34 +806,34 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
 
     <!-- title block -->
     <g font-family="IBM Plex Mono, monospace" fill="#e9eeff">
-      <rect x="760" y="552" width="400" height="90" fill="#131f78" fill-opacity="0.7" stroke="#e9eeff" stroke-width="2"></rect>
-      <line x1="760" y1="580" x2="1160" y2="580" stroke="#e9eeff" stroke-opacity="0.6"></line>
+      <rect x="760" y="554" width="400" height="88" fill="#131f78" fill-opacity="0.7" stroke="#e9eeff" stroke-width="2"></rect>
+      <line x1="760" y1="581" x2="1160" y2="581" stroke="#e9eeff" stroke-opacity="0.6"></line>
       <g class="only-A">
-        <text x="774" y="572" font-size="17" font-weight="600">ISLET-1 · DESIGN A</text>
-        <text x="774" y="600" font-size="13.5">Universal design · {A.edits} gene edits</text>
-        <text x="774" y="633" font-size="12.5" fill="#ffbf47">Design stage. Not tested in the lab.</text>
+        <text x="774" y="573" font-size="16.5" font-weight="600">ISLET-1 · DESIGN A</text>
+        <text x="774" y="599" font-size="13.5">Universal design · {A.edits} gene edits</text>
+        <text x="774" y="632" font-size="12.5" fill="#ffbf47">Design stage. Not tested in the lab.</text>
       </g>
       <g class="only-B">
-        <text x="774" y="572" font-size="17" font-weight="600">ISLET-1 · DESIGN B</text>
-        <text x="774" y="600" font-size="13.5">Matched design · {B.edits} gene edits, {B.baseEdits} base edit</text>
-        <text x="774" y="633" font-size="12.5" fill="#ffbf47">Design stage. Not tested in the lab.</text>
+        <text x="774" y="573" font-size="16.5" font-weight="600">ISLET-1 · DESIGN B</text>
+        <text x="774" y="599" font-size="13.5">Matched design · {B.edits} gene edits, {B.baseEdits} base edit</text>
+        <text x="774" y="632" font-size="12.5" fill="#ffbf47">Design stage. Not tested in the lab.</text>
       </g>
       <g class="only-X">
-        <text x="774" y="572" font-size="17" font-weight="600">ISLET-1 · DESIGN X</text>
-        <text x="774" y="600" font-size="13.5">Challenger · {X.edits} gene edits, {X.baseEdits} base edit</text>
-        <text x="774" y="633" font-size="12.5" fill="#ffbf47">Design stage. Not tested in the lab.</text>
+        <text x="774" y="573" font-size="16.5" font-weight="600">ISLET-1 · DESIGN X</text>
+        <text x="774" y="599" font-size="13.5">Challenger · {X.edits} gene edits, {X.baseEdits} base edit</text>
+        <text x="774" y="632" font-size="12.5" fill="#ffbf47">Design stage. Not tested in the lab.</text>
       </g>
       <g class="only-Y">
-        <text x="774" y="572" font-size="16" font-weight="600">ISLET-1 · DESIGN Y (STAGED)</text>
-        <text x="774" y="600" font-size="13">Allogeneic 11-TU Bxb1 + CLYBL · Route 3P</text>
-        <text x="774" y="633" font-size="12" fill="#ffbf47">Staged Mode-B (not on grid). Unmeasured.</text>
+        <text x="774" y="573" font-size="16" font-weight="600">ISLET-1 · DESIGN Y (STAGED)</text>
+        <text x="774" y="599" font-size="13">Universal landing-pad build · Route 3P</text>
+        <text x="774" y="632" font-size="12" fill="#ffbf47">Staged research concept. Not tested in the lab.</text>
       </g>
       <g class="only-D1">
-        <text x="774" y="572" font-size="16" font-weight="600">ISLET-1 · DESIGN D (STAGED)</text>
-        <text x="774" y="600" font-size="13">Autologous D1b-Auto-C v2 · Route 3P</text>
-        <text x="774" y="633" font-size="12" fill="#ffbf47">Staged Mode-B (not on grid). Unmeasured.</text>
+        <text x="774" y="573" font-size="16" font-weight="600">ISLET-1 · DESIGN D (STAGED)</text>
+        <text x="774" y="599" font-size="13">Patient-derived (D1b-Auto-C v2) · Route 3P</text>
+        <text x="774" y="632" font-size="12" fill="#ffbf47">Staged research concept. Not tested in the lab.</text>
       </g>
-      <text x="774" y="617" font-size="13.5">Blueprint {release.version} · {date}</text>
+      <text x="774" y="616" font-size="13.5">Blueprint {release.version} · {date}</text>
     </g>
   </svg>
 

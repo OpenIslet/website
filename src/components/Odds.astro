@@ -56,16 +56,16 @@ const singleDesigns = [
 const stagedSingleDesigns = [
   {
     id: 'Y',
-    name: 'Design Y (FullStack v2)',
-    sub: 'Staged allogeneic Mode-B · Route 3P planar envelope',
+    name: 'Design Y',
+    sub: 'Universal landing-pad build · Route 3P pouch',
     key: 'designYPct' as const,
     formula: formula('designYPct'),
     value: wholePercent(oddsDesignY),
   },
   {
     id: 'D1',
-    name: 'Design D (Autologous D1b-Auto-C v2)',
-    sub: 'Staged autologous Mode-B · Route 3P (screened p1)',
+    name: 'Design D',
+    sub: 'Patient’s own cells · Route 3P pouch',
     key: 'designD1Pct' as const,
     formula: formula('designD1Pct'),
     value: wholePercent(oddsDesignD1),
@@ -137,7 +137,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
                 ))}
               </li>
               <li class="odd__row">
-                <span class="odd__lab">Three side by side</span>
+                <span class="odd__lab">Core three side by side</span>
                 <strong class="mono odd__pct">{g.threeArmPct}%</strong>
                 <span class="bar odd__bar odd__bar--three" aria-hidden="true"><span style={`width:${g.threeArmPct}%`}></span></span>
               </li>
@@ -177,7 +177,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
               ))
             }
           </ul>
-          <p class="res__k res__k--staged"><strong>Staged Mode-B arms (unmeasured, not on grid)</strong> <span>Route 3P comparators in the five-arm W_U3 portfolio</span></p>
+          <p class="res__k res__k--staged"><strong>Staged research designs</strong> <span>Not scored on the grid · paired with the Route 3P pouch</span></p>
           <ul class="res__stack">
             {
               stagedSingleDesigns.map((d) => (
@@ -194,25 +194,25 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
           </ul>
         </div>
         <div class="res res--three">
-          <p class="res__k"><strong>Five designs staged side by side</strong> <span>Designs A, B, X + staged Design Y-FullStack v2 &amp; autologous D1b-Auto-C v2 · three pouch routes</span></p>
+          <p class="res__k"><strong>Five designs staged side by side</strong> <span>Designs A, B and X plus staged Design Y and Design D · three pouch routes</span></p>
           <p class="res__big mono"><span class="res__about">about</span> {fiveArmModularVal}% <span class="res__mod">(modular)</span></p>
           <span class="bar res__bar" aria-hidden="true"><span style={`width:${fiveArmModularVal}%`}></span></span>
-          <p class="res__formula mono">Exact 2<sup>20</sup> model (W_U3, zero H3 lift, screened p1 = 0.62): {fiveArmModularExact}% modular · {fiveArmLockedExact}% locked · {fiveArmCeilingExact}% ceiling</p>
+          <p class="res__formula mono">Five designs across three pouch routes: {fiveArmModularExact}% modular · {fiveArmLockedExact}% locked · {fiveArmCeilingExact}% ceiling</p>
           <p class="res__why pretty">
-            <strong>What modular means:</strong> Designs A and X share the calcium-peroxide + catalase pouch, Design B uses the bead-free pre-vascularized sheet, and the two staged Mode-B comparators (allogeneic Design Y-FullStack v2 and autologous D1b-Auto-C v2) pair with the removable planar Route 3P envelope. <strong>About {fiveArmModularVal}% ({fiveArmModularExact}%)</strong> pairs the winning cell line with its registered compatible pouch once Stage-0 checks pass, or <strong>about {fiveArmLockedVal}% ({fiveArmLockedExact}%) locked</strong> to one fixed blueprint (up to <strong>{fiveArmNestedModularExact}% modular / {fiveArmNestedLockedExact}% locked</strong> under nested H2/H3 upside). Both staged arms remain unmeasured Mode-B comparators (<code>execution_supported: false</code>) and assume cross-hurdle independence.
+            <strong>What modular means:</strong> Designs A and X share the calcium-peroxide + catalase pouch, Design B uses the bead-free pre-vascularized sheet, and Design Y and Design D pair with the removable Route 3P planar pouch. <strong>About {fiveArmModularVal}%</strong> ({fiveArmModularExact}%) pairs the winning cell line with its compatible pouch once lab checks pass, or <strong>about {fiveArmLockedVal}%</strong> ({fiveArmLockedExact}%) if locked to one fixed design (up to {fiveArmNestedModularExact}% modular / {fiveArmNestedLockedExact}% locked under optimistic correlation assumptions). Both staged designs remain unmeasured research concepts.
           </p>
           <p class="res__why pretty">
-            <strong>Core three-design baseline (Designs A, B and X · two pouch routes):</strong> unchanged at <strong>about {sharedAxModularVal}% ({sharedAxModularExact}%) modular</strong> or <strong>about {sharedAxLockedVal}% ({sharedAxLockedExact}%) locked</strong>, with shared biology setting a hard ceiling of <strong>{ceilingExact}%</strong> (legacy three-slot approximation: about {threeVal}% / {legacyThreeLockedExact}% locked via {threeFormula}; about {legacyThreeModularVal}% / {legacyThreeModularExact}% modular).
+            <strong>Core three designs alone (Designs A, B and X · two pouch routes):</strong> unchanged at about {sharedAxModularVal}% ({sharedAxModularExact}%) modular or about {sharedAxLockedVal}% ({sharedAxLockedExact}%) locked, with shared biology setting a {ceilingExact}% ceiling (earlier three-slot estimate: about {threeVal}% / {legacyThreeLockedExact}% locked via {threeFormula}; {legacyThreeModularExact}% modular).
           </p>
         </div>
       </div>
-      <p class="odds__rule">Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. Core three-design odds come from the exact 4,096-state (2<sup>12</sup>) shared-biology model across two pouch routes; five-arm staged portfolio odds come from the exact 1,048,576-state (2<sup>20</sup>) model across registered routes.</p>
+      <p class="odds__rule">Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. Core three-design odds come from an exact 4,096-state (2<sup>12</sup>) shared-biology model across two pouch routes; five-design odds come from an exact 2<sup>20</sup> model across all three routes.</p>
 
       <div class="notes">
         <p><strong>What these numbers are.</strong> Our own computational estimates for each combined design, anchored to human trial data where partial proof exists (hurdles 1 and 2) and to 3D physics and sequence models where it does not yet (hurdles 3 and 4). Layering new untested edits together can shift earlier hurdles too, so none of these figures is a lab measurement or the chance of a cure.</p>
-        <p><strong>Why five designs — and three pouch routes.</strong> Even the highest-scoring simulated core design (Design X, about {xVal}%) faces real biological risk on its own, while Design A (about {aVal}%) keeps the simplest genetic build as a low-risk baseline control and Design B (about {bVal}%) covers an independent HLA-C and chemical-free pouch route. Advancing those three across two pouch routes reaches <strong>about {sharedAxModularVal}% ({sharedAxModularExact}%, modular)</strong> or <strong>about {sharedAxLockedVal}% ({sharedAxLockedExact}%, locked)</strong> up to a <strong>{ceilingExact}%</strong> shared-biology ceiling. Adding staged Mode-B Design Y (Design Y-FullStack v2, about {yVal}% solo, IIP-0034) and Design D (Autologous D1b-Auto-C v2, about {d1Val}% solo, IIP-0035) on the removable Route 3P planar envelope diversifies both immune and oxygen bottlenecks to <strong>about {fiveArmModularVal}% ({fiveArmModularExact}%, registered modular)</strong> or <strong>about {fiveArmLockedVal}% ({fiveArmLockedExact}%, locked)</strong> under conservative zero-H3-lift priors (ceiling {fiveArmCeilingExact}%; see warning 4 in the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>full blueprint</a>).</p>
+        <p><strong>Why five designs — and three pouch routes.</strong> Even the highest-scoring simulated core design (Design X, about {xVal}%) faces real biological risk on its own, while Design A (about {aVal}%) keeps the simplest genetic build as a low-risk baseline control and Design B (about {bVal}%) covers an independent HLA-C and chemical-free pouch route. Advancing those three across two pouch routes reaches about {sharedAxModularVal}% ({sharedAxModularExact}% modular) or about {sharedAxLockedVal}% ({sharedAxLockedExact}% locked) up to a {ceilingExact}% ceiling. Adding staged Design Y (about {yVal}% solo) and patient-derived Design D (about {d1Val}% solo) on the removable Route 3P pouch diversifies both immune and oxygen bottlenecks to <strong>about {fiveArmModularVal}%</strong> ({fiveArmModularExact}% modular) or about {fiveArmLockedVal}% ({fiveArmLockedExact}% locked; ceiling {fiveArmCeilingExact}% — see warning 4 in the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>full blueprint</a>).</p>
         <p><strong>Not the same as the model score.</strong> The 0 to 1 scores on the home page rank fixed-grid designs against each other. They are not percentages, and they are not these odds.</p>
-        <p><strong>Updated as designs and results evolve.</strong> Up from about {oddsLaunchThree}% across three designs (and about {oddsLaunchSingle}% for one design alone) when the open draft opened on {longDate(draft.opens)}, to about {sharedAxModularVal}% ({sharedAxModularExact}% modular) for the core three-design two-route portfolio, and now <strong>about {fiveArmModularVal}% ({fiveArmModularExact}% modular)</strong> across the staged five-arm portfolio after IIP-0034 and IIP-0035. Core A, B and X hurdle numbers stay unchanged; all staged Mode-B arms remain unmeasured pre-wet-lab computational engineering judgements. Portfolio assessment last updated {longDate(oddsLastUpdated)}; checked against the {longDate(latestBlueprintDate)} blueprint.</p>
+        <p><strong>Updated as designs and results evolve.</strong> Up from about {oddsLaunchThree}% across three designs (and about {oddsLaunchSingle}% for one design alone) when the open draft opened on {longDate(draft.opens)}, to about {sharedAxModularVal}% ({sharedAxModularExact}% modular) for the core three designs, and now about {fiveArmModularVal}% ({fiveArmModularExact}% modular) across the staged five-design portfolio. Core A, B and X hurdle numbers stay unchanged; all staged designs remain unmeasured computational estimates. Portfolio assessment last updated {longDate(oddsLastUpdated)}; checked against the {longDate(latestBlueprintDate)} blueprint.</p>
       </div>
     </div>
   </div>

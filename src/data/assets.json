@@ -82,47 +82,47 @@
   },
   {
     "group": "check",
-    "title": "Four-arm Design Y-FullStack v2 & Route 3P portfolio scenarios",
+    "title": "Four-design odds model (with Design Y and Route 3P)",
     "path": "data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Compatibility-constrained 2^(4N) scenario portfolio adding staged allogeneic Design Y-FullStack v2 on the removable Route 3P planar envelope (IIP-0034).",
+    "what": "Exact shared-biology odds scenarios adding staged universal Design Y and the removable Route 3P planar pouch alongside Designs A, B and X.",
     "for": "Scientists and developers"
   },
   {
     "group": "check",
-    "title": "Five-arm autologous D1b-Auto-C v2 & unified 2^20 portfolio",
+    "title": "Five-design odds model (with patient-derived Design D)",
     "path": "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Exact 1,048,576-state (2^20) five-arm computational portfolio adding staged autologous D1b-Auto-C v2 alongside Designs A, B, X and Design Y-FullStack v2 (W_U3: 61.59% registered modular / 60.64% locked; IIP-0035).",
+    "what": "Exact 2²⁰ five-design computational odds model adding staged patient-derived Design D (Autologous D1b-Auto-C v2) alongside Designs A, B, X and Design Y.",
     "for": "Scientists and developers"
   },
   {
     "group": "check",
-    "title": "Design Y-FullStack v2 staged Mode-B donor sequences",
+    "title": "Design Y reference DNA sequences",
     "path": "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "Six non-executable Mode-B reference sequences for sequential Bxb1 B2M docking (Half-A 10,450 bp + Half-B 6,909 bp = 11-TU) and the independent chr13 CLYBL::CDK1p::hTMPK-F105Y switch (IIP-0034).",
+    "what": "Six reference donor sequences for Design Y-FullStack v2: two sequential B2M landing-pad inserts (11 units) and an independent chromosome-13 safety switch.",
     "for": "Wet-lab scientists and developers"
   },
   {
     "group": "check",
-    "title": "Autologous D1b-Auto-C v2 staged single-AAV6 donor sequences",
+    "title": "Design D reference DNA sequences",
     "path": "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "Five non-executable single-AAV6 Mode-B autologous donor references across CIITA (L1A/L1B), CXCL10 (L2), AAVS1 (L3) and CLYBL (L4) for N=1 high-cPRA / allo-refractory patients (IIP-0035).",
+    "what": "Five single-AAV6 reference donor sequences for patient-derived Design D (Autologous D1b-Auto-C v2) across CIITA, CXCL10, AAVS1 and CLYBL.",
     "for": "Wet-lab scientists and developers"
   },
   {
     "group": "check",
-    "title": "Locus-2 CIITA Mode-B research-comparator sequences",
+    "title": "CIITA comparator DNA sequences",
     "path": "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "Eight non-executable Locus-2 CIITA Mode-B research comparators (CFH-STP-GPI, CD200/MANF and miR(CD276+PVR)) held under Rule S11 pending attribution controls (IIP-0031).",
+    "what": "Eight research-comparator donor sequences targeting the CIITA locus (complement, vascular and receptor shields), held on paper pending lab controls.",
     "for": "Wet-lab scientists and developers"
   },
   {

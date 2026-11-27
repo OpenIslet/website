@@ -105,7 +105,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
         <div class="explain__item">
           <p class="explain__k">Why five designs</p>
           <h2>Nobody knows yet which approach works best</h2>
-          <p>Core scored blueprints compare <strong>Design A</strong> (simplest universal lead), <strong>Design B</strong> (matched HLA-C and bead-free sheet) and <strong>Design X</strong> (challenger). Stage 0 also stages two unmeasured Mode-B comparators on the removable Route 3P planar envelope: allogeneic <strong>Design Y</strong> (Design Y-FullStack v2, 11-TU Bxb1 landing pad + chr13 hTMPK switch, IIP-0034) and patient-derived <strong>Design D</strong> (Autologous D1b-Auto-C v2, 5 single-AAV6 donors for high-cPRA / allo-refractory patients, IIP-0035).</p>
+          <p>Designs A, B and X are three off-the-shelf ideas compared side by side. Two newer research concepts—Design Y (a single-site universal build) and Design D (made from the patient’s own cells)—are also staged for early lab comparison.</p>
         </div>
         <div class="explain__item">
           <p class="explain__k">How to read this page</p>
@@ -340,7 +340,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
     <div class="container">
       <p class="eyebrow">Compare</p>
       <h2 class="h2">The five designs, side by side</h2>
-      <p class="lead designs__lead">Three scored core blueprints (Designs A, B and X) plus two staged Stage-0 Mode-B comparators (Design Y-FullStack v2 and autologous D1b-Auto-C v2). Each row is one edit or route, and each column is one of the five tests (with test 2 split in two). The dots show intended roles, not measured results.</p>
+      <p class="lead designs__lead">Three core blueprints (Designs A, B and X) plus two staged research concepts (Design Y and Design D). Each row is one edit or pouch setting, and each column is one of the five tests (with test 2 split in two). The dots show intended roles, not measured results.</p>
 
       {
         allBlueprintDesigns.map((s) => (
@@ -349,9 +349,9 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
 
             {
               s.stagedNotice && (
-                <div class="insight" style="margin-bottom: 1.25rem">
-                  <span class="insight__k">Staged Mode-B comparator (not scored on the 2,160-design grid).</span>
-                  <span>{s.stagedNotice}</span>
+                <div class="stagednote">
+                  <p class="stagednote__k">Staged research concept · not scored on the 2,160-design grid</p>
+                  <p class="pretty">{s.stagedNotice}</p>
                 </div>
               )
             }
@@ -1343,6 +1343,24 @@ npm run build</pre>
     line-height: 1.2;
     font-weight: 600;
     letter-spacing: -0.02em;
+  }
+  .stagednote {
+    margin-top: 0.875rem;
+    padding: 0.875rem 1.125rem;
+    border-left: 3px solid var(--accent);
+    background: var(--paper);
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  .stagednote__k {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .stagednote p:last-child {
+    margin-top: 0.25rem;
+    max-width: 56rem;
+    font-size: 0.9375rem;
+    color: var(--body);
   }
   .matrix {
     margin-top: 1rem;
