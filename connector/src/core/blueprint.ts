@@ -11,7 +11,7 @@ export type Section = (typeof SECTIONS)[number];
 const SPEC: Record<Section, string[]> = {
   summary: ['summary', 'background-and-aim', 'the-evidence-behind-it', 'the-idea-graveyard', 'known-risks-and-open-questions'],
   tests: ['the-five-tests'],
-  designs: ['three-designs', 'the-edits-one-by-one', 'the-environment-oxygen-and-blood-supply', 'how-the-designs-are-scored'],
+  designs: ['five-designs', 'three-designs', 'the-edits-one-by-one', 'the-environment-oxygen-and-blood-supply', 'how-the-designs-are-scored'],
   roadmap: ['what-happens-next'],
   versions: [],
   help: ['what-happens-next'],

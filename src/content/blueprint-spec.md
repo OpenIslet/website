@@ -12,7 +12,7 @@ title: 'Islet-1: an open blueprint for a personalised, drug-free islet cell ther
 
 Type 1 diabetes destroys the beta cells that make insulin. Lab-grown islet cells can replace them, but the immune system rejects them unless patients take immune-suppressing drugs for life. Islet-1 is an open research design for stem-cell-derived islets, combining proposed immune-protection edits, an oxygen-supporting setting and a safety switch. Whether the combined product can avoid immune attack and function safely remains unmeasured.
 
-The blueprint compares **Design A**, a four-locus reference family with two cassette layouts, and **Design B**, a family of HLA-C-retaining hypotheses. B1 has six disruption/insertion loci plus an INS edit; B2 has five loci with an optional TYK2 prime edit. A six-construct 2A-free Design B research-comparator FASTA (binding primary *CXCL10* and divergent *AAVS1* *CD47* + *iCasp9* donors at State 3) is staged openly while keeping Design B strictly on research hold (`execution_supported = false`): the active DNA compiler supports the declared A reference variants, not a release-qualified B product. **Design X** is the challenger: Design A plus one base edit in the insulin gene ({{editsX}} gene edits and {{baseX}} base edit), with further upgrades that are only proposals. Using {{studies}} study records, {{findings}} extracted findings and {{gridRules}} grid-firing Idea Graveyard rules ({{rules}} Idea Graveyard entries in total, including {{offGridRules}} Stage-0 molecular and oxygen guardrails), the model scored {{designs}} combinations. {{blocked}} were blocked by those rules and {{feasible}} remained; the A comparator ranks first in that model, and the X grid challenger second, tied with one other design.
+The blueprint compares three core scored designs: **Design A**, a four-locus reference family with two cassette layouts; **Design B**, a family of HLA-C-retaining hypotheses (B1 has six disruption/insertion loci plus an INS edit; B2 has five loci with an optional TYK2 prime edit, with a six-construct 2A-free research-comparator FASTA staged openly on research hold, `execution_supported = false`); and **Design X**, the challenger (Design A plus one base edit in the insulin gene, {{editsX}} gene edits and {{baseX}} base edit, with further Stage-0 upgrades proposed on paper). Separately, two unmeasured Stage-0 research concepts—universal **Design Y** (Design Y-FullStack v2) and patient-derived **Design D** (Autologous D1b-Auto-C v2)—are staged alongside a removable peroxide-free pouch (Route 3P) and evaluated in the five-design odds. Using {{studies}} study records, {{findings}} extracted findings and {{gridRules}} grid-firing Idea Graveyard rules ({{rules}} Idea Graveyard entries in total, including {{offGridRules}} Stage-0 molecular and oxygen guardrails), the model scored {{designs}} combinations. {{blocked}} were blocked by those rules and {{feasible}} remained; the A comparator ranks first in that model, and the X grid challenger second, tied with one other design.
 
 The scores are model estimates, not predictions. {{assumptions}}% of the spread in scores comes from the team's starting assumptions and only {{findingsShare}}% from published findings. **Nothing in the blueprint has been tested in the lab yet.**
 
@@ -37,9 +37,11 @@ Islet-1 aims for a third route: a personalised therapy whose cells are edited in
 
 *Table 1. The five tests. Test 2 has two parts, so the scoring model has six factors.*
 
-## 3. Three designs
+<a id="3-three-designs"></a>
 
-> **In short.** Nobody knows yet which way of hiding the cells works best, so the blueprint compares three: the lead, a matched alternative and a challenger.
+## 3. Five designs
+
+> **In short.** Nobody knows yet which way of hiding the cells works best, so the blueprint compares three core designs (A, B and X) alongside two staged research concepts: universal Design Y and patient-derived Design D.
 
 <!--figure:blueprint-->
 
@@ -52,11 +54,27 @@ Islet-1 aims for a third route: a personalised therapy whose cells are edited in
 | Main risk | Too little CD47 and HLA-E in the first hours. Attack through the patient's own immune cells | One *HLA-C* gene may not calm natural killer cells. More edits make manufacturing harder | An insulin-only edit cannot hide the other targets of the attack, or stop attack through the patient's own immune cells. One more edit to manufacture |
 | Weakest test in the model | Test {{weakestA}} | Test {{weakestB}} | Test {{weakestX}} |
 
-*Table 2. The three designs. Figure 1 shows Design A as a drawing.*
+*Table 2A. The three core scored designs. Figure 1 above switches across all five designs.*
+
+<a id="spec-designy"></a>
+<a id="spec-designd"></a>
+
+| <span class="sr-only">Aspect</span> | **Design Y** *(staged)* | **Design D** *(staged)* |
+| :-- | :-- | :-- |
+| Idea | Universal off-the-shelf build packing all protective genes into one landing site, paired with a removable peroxide-free pouch (Route 3P) | Patient-derived build made from the person's own cells for people with strong pre-existing donor antibodies, paired with Route 3P |
+| Edits | Two sequential Bxb1 inserts at *B2M* (11 units total), a second safety switch at *CLYBL* (chr13), and base edits switching off *CIITA* and *CXCL10* | Base edits switching off *HLA-A* and *HLA-B* while keeping native *HLA-C*, plus four single-AAV6 inserts at *CIITA*, *CXCL10*, *AAVS1* and *CLYBL* |
+| ID flags | Switch off *B2M* and *CIITA*. Add HLA-E, CD47, CD64t and CD46 | Switch off *HLA-A*, *HLA-B* and *CIITA*. Keep the patient's own *HLA-C* |
+| Other edits | Adds SERPINB9, PD-L1, CD200, IL1RN, VTCN1, FSP1 and two independent safety switches (iCasp9 on chr15 and hTMPK on chr13) | Adds CD64t + IL1RN (or CD46), SERPINB9 + PD-L1, VTCN1 + iCasp9 (chr19), and FSP1 + hTMPK (chr13) |
+| Main risk | Sequential insertion and long-term activity of a 17.2 kb, 11-unit payload are unmeasured; Route 3P requires a well-vascularized host bed | Making personalized cells per patient is slower and harder to standardize; autologous cells still require autoimmune shields |
+| Status | Staged Stage-0 research concept (not scored on the 2,160-design grid; reference sequences under Get the data) | Staged Stage-0 research concept (not scored on the 2,160-design grid; reference sequences under Get the data) |
+
+*Table 2B. Two staged research concepts (Design Y-FullStack v2 and Autologous D1b-Auto-C v2), evaluated in the five-design odds.*
 
 Design A is the lead design in the model and ranks first of {{designs}}. The B family retains matched *HLA-C* as a hypothesis for engaging inhibitory NK receptors ([Lin 2023](#ref-37264229)). The selected B scoring comparator ranks {{rankB}} of {{designs}}; that number is not a prediction for the unresolved 2A-free product.
 
 **Design X is the challenger.** The scored grid version (Design A plus the insulin-gene base edit, on the baseline 119 µm oxygen layer) scores {{scoreX}} against {{scoreA}} for Design A on the overall score (children and adults counted equally; Table 3 shows the children's score) and ranks {{rankX}} of {{designs}}, tied with one other design; the separate Stage-0 upgrade bundle has no score. {{xCompare}} A challenger replaces the lead only if lab results show it is better, in a head-to-head comparison whose rules are written down first. The model's scores cannot settle that.
+
+**Design Y and Design D are staged research concepts.** Neither is scored on the fixed {{designs}}-combination grid or cleared for execution yet. **Design Y** (reference construct family *Design Y-FullStack v2*) tests whether consolidating eleven immune, stress and safety-switch units into one two-step *B2M* landing pad—backed by an independent chromosome-13 *CLYBL* safety switch and the removable peroxide-free Route 3P planar pouch—can simplify multi-edit manufacturing. **Design D** (reference construct family *Autologous D1b-Auto-C v2*) tests starting from the patient's own cells so native *HLA-C* avoids foreign-donor rejection for people with strong pre-existing donor antibodies, pairing four single-AAV6 autoimmune and dual-switch edits with Route 3P. Both are evaluated in the five-design odds model alongside Designs A, B and X.
 
 **Personalisation.** The program checks declared genotype inputs and reference edit instructions. Its population runs explore assumptions; they do not select a proven treatment for a person. A and B variants have separate product definitions and edit counts. Matched clinical products would require manufacturing, safety and regulatory evidence; no shared-platform approval or patient eligibility is established.
 

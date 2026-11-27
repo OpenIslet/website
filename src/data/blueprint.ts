@@ -351,9 +351,9 @@ const designYStaged: StagedScenario = {
   id: 'Y',
   name: 'Design Y',
   summary: 'Staged universal landing-pad build: 11-unit B2M insert, second chr13 safety switch and Route 3P pouch',
-  headline: 'Design Y (FullStack v2): single-site universal build and a removable pouch',
+  headline: 'Design Y: single-site universal build and a removable pouch',
   stagedNotice:
-    'Design Y-FullStack v2 is an unmeasured Stage-0 research concept evaluated in the five-design odds below rather than the 2,160-design grid. Its six reference donor sequences are available under Get the data.',
+    'Design Y is an unmeasured Stage-0 research concept evaluated in the five-design odds below rather than the 2,160-design grid. Its six reference donor sequences are available under Get the data.',
   aim: 'An off-the-shelf universal concept that packs all protective signals into one landing site at B2M, adds a second safety switch on a separate chromosome, and pairs with a removable peroxide-free pouch.',
   risk: 'Two-step insertion of a large 11-unit payload (17.2 kb total) has not yet been shown in stem-cell islets, long-term activity across all 11 units is unmeasured, and the Route 3P pouch needs well-vascularized host tissue.',
   rows: [
@@ -449,9 +449,9 @@ const designD1Staged: StagedScenario = {
   id: 'D1',
   name: 'Design D',
   summary: 'Staged patient-derived build: keeps native HLA-C, four single-AAV6 edits and Route 3P pouch',
-  headline: 'Design D (Autologous D1b-Auto-C v2): patient-derived cells and a removable pouch',
+  headline: 'Design D: patient-derived cells and a removable pouch',
   stagedNotice:
-    'Autologous D1b-Auto-C v2 is an unmeasured Stage-0 research concept evaluated in the five-design odds below rather than the 2,160-design grid. Its five reference donor sequences are available under Get the data.',
+    'Design D is an unmeasured Stage-0 research concept evaluated in the five-design odds below rather than the 2,160-design grid. Its five reference donor sequences are available under Get the data.',
   aim: 'Patients with strong pre-existing donor antibodies who could reject universal donor cells: starting from the patient’s own cells keeps their native HLA-C while adding autoimmune shields and two safety switches.',
   risk: 'Making personalized cells for each patient is slower and harder to standardize than one off-the-shelf bank; autologous cells still face autoimmune attack without the added shields, and some HLA-C types are routed to Design Y instead.',
   rows: [
