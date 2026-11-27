@@ -5,7 +5,7 @@ import VersionsPlan from '../components/VersionsPlan.astro';
 import ProposalArt from '../components/designs/ProposalArt.astro';
 import ChangelogArt from '../components/ChangelogArt.astro';
 import Odds from '../components/Odds.astro';
-import { scenarios, gateColumns, niche, assets, reproduce } from '../data/blueprint';
+import { allBlueprintDesigns, gateColumns, niche, assets, reproduce } from '../data/blueprint';
 import { pubmed, release, longDate, showScenarioIndices, startHref } from '../data/site';
 import { indices, scoresCaption, steppingStones, paretoByEdits, steppingStonesNote } from '../data/scenarios';
 import { testShort } from '../data/gates';
@@ -84,7 +84,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
 
 <Layout
   title="Blueprint"
-  description="The Islet-1 blueprint: three designs for a personalised type 1 diabetes cure, as a clickable drawing, a concise specification, a changelog and the data."
+  description="The Islet-1 blueprint: three core scored designs plus two staged Stage-0 Mode-B comparators (Design Y-FullStack v2 and autologous D1b-Auto-C v2), as interactive drawings, specification, odds, changelog and open data."
   current="blueprint"
   share="blueprint"
 >
@@ -103,14 +103,14 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
           <p>A detailed design for gene-edited, lab-grown islet cells, with an oxygen supply and a safety switch. It is written so scientists can check each claim against its source, and so anyone with an AI assistant can help improve it.</p>
         </div>
         <div class="explain__item">
-          <p class="explain__k">Why three designs</p>
+          <p class="explain__k">Why five designs</p>
           <h2>Nobody knows yet which approach works best</h2>
-          <p>Design A is the simplest idea and the lead design. Design B is a matched HLA-C alternative that also tests a chemical-free pouch route. Design X is the challenger: Design A plus one insulin-gene edit on the scored grid, alongside Stage-0 receptor, cloak and microwell upgrades. The blueprint carries all three, so lab tests can decide instead of a guess.</p>
+          <p>Core scored blueprints compare <strong>Design A</strong> (simplest universal lead), <strong>Design B</strong> (matched HLA-C and bead-free sheet) and <strong>Design X</strong> (challenger). Stage 0 also stages two unmeasured Mode-B comparators on the removable Route 3P planar envelope: allogeneic <strong>Design Y</strong> (Design Y-FullStack v2, 11-TU Bxb1 landing pad + chr13 hTMPK switch, IIP-0034) and patient-derived <strong>Design D</strong> (Autologous D1b-Auto-C v2, 5 single-AAV6 donors for high-cPRA / allo-refractory patients, IIP-0035).</p>
         </div>
         <div class="explain__item">
           <p class="explain__k">How to read this page</p>
           <h2>Look, select, then scroll</h2>
-          <p>Look at the drawing. Select any numbered part to read its section of the specification. Scroll for the three designs side by side, the changelog, and the data.</p>
+          <p>Use the five design buttons below to switch the drawing, test matrix, hurdle odds and edit-by-edit DNA strips together. Select any numbered part on the drawing to jump straight to its section of the specification.</p>
         </div>
       </div>
     </div>
@@ -121,17 +121,19 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
       <ul class="subnav__links" data-sidescroll>
         <li><a href="#drawing">Drawing</a></li>
         <li><a href="#spec">Specification</a></li>
-        <li><a href="#designs">Three designs</a></li>
+        <li><a href="#designs">Five designs</a></li>
         <li><a href="#odds">Odds</a></li>
         <li><a href="#edits">Edit by edit</a></li>
         <li><a href="#changelog">Changelog</a></li>
         <li><a href="#data">Get the data</a></li>
       </ul>
-      <div class="subnav__switch" role="group" aria-label="Choose a design">
+      <div class="subnav__switch" role="group" aria-label="Choose a design" data-sidescroll>
         <span>Showing</span>
         <button type="button" data-scen="A" aria-pressed="true">Design A</button>
         <button type="button" data-scen="B" aria-pressed="false">Design B</button>
         <button type="button" data-scen="X" aria-pressed="false">Design X</button>
+        <button type="button" data-scen="Y" aria-pressed="false">Design Y</button>
+        <button type="button" data-scen="D1" aria-pressed="false">Design D</button>
       </div>
     </div>
   </div>
@@ -188,7 +190,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
                   return (
                     <figure class="paperfig">
                       <BlueprintFigure interactive={false} design="A" idp="bpp" />
-                      <figcaption><strong>Figure 1.</strong> Islet-1 as an engineering drawing. The cell with its gene edits is on the left, and a cross-section of the graft is on the right. Use the Design A, Design B and Design X buttons at the top of the page to switch.</figcaption>
+                      <figcaption><strong>Figure 1.</strong> Islet-1 as an engineering drawing. The cell with its gene edits is on the left, and a cross-section of the graft is on the right. Use the Design A, B, X, Y and D buttons at the top of the page to switch.</figcaption>
                     </figure>
                   );
                 if (p === 'scores')
@@ -333,17 +335,26 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
     </div>
   </section>
 
-  <!-- Two designs side by side -->
+  <!-- Five designs side by side -->
   <section class="designs" id="designs">
     <div class="container">
       <p class="eyebrow">Compare</p>
-      <h2 class="h2">The three designs, side by side</h2>
-      <p class="lead designs__lead">Each row is one edit. Each column is one of the five tests, with test 2 split in two. The dots show which tests each edit is meant to help: its intended role, not a measured result.</p>
+      <h2 class="h2">The five designs, side by side</h2>
+      <p class="lead designs__lead">Three scored core blueprints (Designs A, B and X) plus two staged Stage-0 Mode-B comparators (Design Y-FullStack v2 and autologous D1b-Auto-C v2). Each row is one edit or route, and each column is one of the five tests (with test 2 split in two). The dots show intended roles, not measured results.</p>
 
       {
-        scenarios.map((s) => (
+        allBlueprintDesigns.map((s) => (
           <div data-scen={s.id} hidden={s.id !== 'A'}>
             <h3 class="designs__h">{s.headline}</h3>
+
+            {
+              s.stagedNotice && (
+                <div class="insight" style="margin-bottom: 1.25rem">
+                  <span class="insight__k">Staged Mode-B comparator (not scored on the 2,160-design grid).</span>
+                  <span>{s.stagedNotice}</span>
+                </div>
+              )
+            }
 
             {
               s.twoIdeas && (
@@ -441,7 +452,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
       <p class="lead designs__lead">Pick an edit to see how it is built and the papers behind it.</p>
 
       {
-        scenarios.map((s) => (
+        allBlueprintDesigns.map((s) => (
           <div data-scen={s.id} class="locwrap" hidden={s.id !== 'A'}>
             <div class="row" role="group" aria-label={`Choose an edit in ${s.name}`} style="--gap: 0.5rem">
               {s.loci.map((l, i) => (
@@ -856,34 +867,40 @@ npm run build</pre>
   }
   .subnav__switch {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
     align-items: center;
     gap: 0.375rem;
     padding-block: 0.25rem;
+  }
+  .subnav__switch::-webkit-scrollbar {
+    display: none;
   }
   .subnav__switch span {
     margin-right: 0.25rem;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--muted);
+    white-space: nowrap;
   }
   .subnav__switch button {
+    flex: 0 0 auto;
     min-height: 2.75rem;
-    padding: 0 0.875rem;
+    padding: 0 0.75rem;
     border: 1px solid var(--line-strong);
     border-radius: 0.5rem;
     background: #fff;
     color: var(--ink);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
   }
-  /* On a phone the three design buttons share one row, so the bar that stays at the top is two rows, not three. The group
-     keeps its name ("Choose a design") for screen readers. */
-  @media (max-width: 26em) {
+  /* On a phone the design buttons scroll cleanly on one row instead of wrapping into three rows. */
+  @media (max-width: 36em) {
     .subnav__switch {
       flex: 1 1 100%;
-      flex-wrap: nowrap;
     }
     .subnav__switch span {
       position: absolute;
@@ -894,10 +911,7 @@ npm run build</pre>
       white-space: nowrap;
     }
     .subnav__switch button {
-      flex: 1 1 0;
-      min-width: 0;
-      padding: 0 0.5rem;
-      white-space: nowrap;
+      padding: 0 0.625rem;
     }
   }
   .subnav__switch button[aria-pressed='true'] {

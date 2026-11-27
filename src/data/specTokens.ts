@@ -19,6 +19,8 @@ export const specTokens: Record<string, string> = {
   findings: n(c.findings),
   cegScreened: n(c.cegScreened),
   cegStudies: n(c.cegStudies),
+  cegEmpiricalStudies: n((c as Record<string, number | null | undefined>).cegEmpiricalStudies ?? c.cegStudies),
+  cegNonEmpiricalStudies: n((c as Record<string, number | null | undefined>).cegNonEmpiricalStudies ?? 0),
   cegArms: n(c.cegArms),
   cegOutcomes: n(c.cegOutcomes),
   cegLinks: n(c.cegLinks),

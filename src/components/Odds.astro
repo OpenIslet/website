@@ -1,11 +1,14 @@
 ---
-// "Realistic chance of working": four hurdles, our computational estimate for each design (A, B, X) and for all three side by side,
-// plus the combined head-to-head and portfolio figures. All numbers and per-hurdle wording live in src/data/success-probability.json.
+// "Realistic chance of working": four hurdles, our computational estimate for each core design (A, B, X),
+// staged Mode-B comparators (Design Y-FullStack v2 and autologous D1b-Auto-C v2), and the multi-arm portfolios.
+// All numbers and per-hurdle wording live in src/data/success-probability.json.
 import {
   oddsGates,
   oddsDesignA,
   oddsDesignB,
   oddsDesignX,
+  oddsDesignY,
+  oddsDesignD1,
   oddsThree,
   oddsLastUpdated,
   oddsLaunchSingle,
@@ -20,7 +23,7 @@ import OddsArt from './odds/OddsArt.astro';
 
 const latestBlueprintDate = changelog[0]?.date ?? release.date;
 
-type PctKey = 'singleArmPct' | 'designBPct' | 'designXPct' | 'threeArmPct';
+type PctKey = 'singleArmPct' | 'designBPct' | 'designXPct' | 'designYPct' | 'designD1Pct' | 'threeArmPct';
 const formula = (key: PctKey) => oddsGates.map((g) => `${g[key]}%`).join(' × ');
 
 const singleDesigns = [
@@ -50,15 +53,38 @@ const singleDesigns = [
   },
 ];
 
+const stagedSingleDesigns = [
+  {
+    id: 'Y',
+    name: 'Design Y (FullStack v2)',
+    sub: 'Staged allogeneic Mode-B · Route 3P planar envelope',
+    key: 'designYPct' as const,
+    formula: formula('designYPct'),
+    value: wholePercent(oddsDesignY),
+  },
+  {
+    id: 'D1',
+    name: 'Design D (Autologous D1b-Auto-C v2)',
+    sub: 'Staged autologous Mode-B · Route 3P (screened p1)',
+    key: 'designD1Pct' as const,
+    formula: formula('designD1Pct'),
+    value: wholePercent(oddsDesignD1),
+  },
+];
+
 const scenBars = [
   { id: 'A', label: 'One design (Design A)', key: 'singleArmPct' as const },
   { id: 'B', label: 'One design (Design B)', key: 'designBPct' as const },
   { id: 'X', label: 'One design (Design X)', key: 'designXPct' as const },
+  { id: 'Y', label: 'One design (Design Y, staged)', key: 'designYPct' as const },
+  { id: 'D1', label: 'One design (Design D, staged)', key: 'designD1Pct' as const },
 ];
 
 const aVal = wholePercent(oddsDesignA);
 const bVal = wholePercent(oddsDesignB);
 const xVal = wholePercent(oddsDesignX);
+const yVal = wholePercent(oddsDesignY);
+const d1Val = wholePercent(oddsDesignD1);
 const threeVal = wholePercent(oddsThree);
 const threeFormula = formula('threeArmPct');
 const sharedAxLockedVal = wholePercent(oddsPortfolioScenarios.sharedAxLockedPct);
@@ -86,7 +112,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
     <h2 class="h2">Chance of clearing four hurdles: our rough estimate</h2>
     <p class="lead odds__lead">
       Nobody can know yet, so we show our working instead of one confident number. We split the question into four hurdles a design has to
-      clear, give our best computational estimate for each blueprint (use the Design A, B and X buttons above to switch the hurdle bars),
+      clear, give our best computational estimate for each blueprint (use the Design A, B, X, Y and D buttons above to switch the hurdle bars),
       and multiply them together.
     </p>
 
@@ -136,7 +162,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
       </p>
       <div class="odds__results">
         <div class="res">
-          <p class="res__k"><strong>One design on its own, first try</strong> <span>All three blueprints modelled head to head</span></p>
+          <p class="res__k"><strong>One design on its own, first try</strong> <span>Core blueprints modelled head to head</span></p>
           <ul class="res__stack">
             {
               singleDesigns.map((d) => (
@@ -146,6 +172,21 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
                     <p class="res__mid mono"><span class="res__about">about</span> {d.value}%</p>
                   </div>
                   <span class="bar res__bar" aria-hidden="true"><span style={`width:${d.value}%`}></span></span>
+                  <p class="res__formula mono">{d.formula}</p>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="res__k res__k--staged"><strong>Staged Mode-B arms (unmeasured, not on grid)</strong> <span>Route 3P comparators in the five-arm W_U3 portfolio</span></p>
+          <ul class="res__stack">
+            {
+              stagedSingleDesigns.map((d) => (
+                <li class="res__item">
+                  <div class="res__itemhead">
+                    <p class="res__name"><strong>{d.name}</strong> <span>{d.sub}</span></p>
+                    <p class="res__mid mono"><span class="res__about">about</span> {d.value}%</p>
+                  </div>
+                  <span class="bar res__bar res__bar--staged" aria-hidden="true"><span style={`width:${d.value}%`}></span></span>
                   <p class="res__formula mono">{d.formula}</p>
                 </li>
               ))
@@ -169,7 +210,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
 
       <div class="notes">
         <p><strong>What these numbers are.</strong> Our own computational estimates for each combined design, anchored to human trial data where partial proof exists (hurdles 1 and 2) and to 3D physics and sequence models where it does not yet (hurdles 3 and 4). Layering new untested edits together can shift earlier hurdles too, so none of these figures is a lab measurement or the chance of a cure.</p>
-        <p><strong>Why five designs — and three pouch routes.</strong> Even the highest-scoring simulated core design (Design X, about {xVal}%) faces real biological risk on its own, while Design A (about {aVal}%) keeps the simplest genetic build as a low-risk baseline control and Design B (about {bVal}%) covers an independent HLA-C and chemical-free pouch route. Advancing those three across two pouch routes reaches <strong>about {sharedAxModularVal}% ({sharedAxModularExact}%, modular)</strong> or <strong>about {sharedAxLockedVal}% ({sharedAxLockedExact}%, locked)</strong> up to a <strong>{ceilingExact}%</strong> shared-biology ceiling. Adding staged Mode-B Design Y-FullStack v2 (IIP-0034) and autologous D1b-Auto-C v2 (IIP-0035) on the removable Route 3P planar envelope diversifies both immune and oxygen bottlenecks to <strong>about {fiveArmModularVal}% ({fiveArmModularExact}%, registered modular)</strong> or <strong>about {fiveArmLockedVal}% ({fiveArmLockedExact}%, locked)</strong> under conservative zero-H3-lift priors (ceiling {fiveArmCeilingExact}%; see warning 4 in the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>full blueprint</a>).</p>
+        <p><strong>Why five designs — and three pouch routes.</strong> Even the highest-scoring simulated core design (Design X, about {xVal}%) faces real biological risk on its own, while Design A (about {aVal}%) keeps the simplest genetic build as a low-risk baseline control and Design B (about {bVal}%) covers an independent HLA-C and chemical-free pouch route. Advancing those three across two pouch routes reaches <strong>about {sharedAxModularVal}% ({sharedAxModularExact}%, modular)</strong> or <strong>about {sharedAxLockedVal}% ({sharedAxLockedExact}%, locked)</strong> up to a <strong>{ceilingExact}%</strong> shared-biology ceiling. Adding staged Mode-B Design Y (Design Y-FullStack v2, about {yVal}% solo, IIP-0034) and Design D (Autologous D1b-Auto-C v2, about {d1Val}% solo, IIP-0035) on the removable Route 3P planar envelope diversifies both immune and oxygen bottlenecks to <strong>about {fiveArmModularVal}% ({fiveArmModularExact}%, registered modular)</strong> or <strong>about {fiveArmLockedVal}% ({fiveArmLockedExact}%, locked)</strong> under conservative zero-H3-lift priors (ceiling {fiveArmCeilingExact}%; see warning 4 in the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>full blueprint</a>).</p>
         <p><strong>Not the same as the model score.</strong> The 0 to 1 scores on the home page rank fixed-grid designs against each other. They are not percentages, and they are not these odds.</p>
         <p><strong>Updated as designs and results evolve.</strong> Up from about {oddsLaunchThree}% across three designs (and about {oddsLaunchSingle}% for one design alone) when the open draft opened on {longDate(draft.opens)}, to about {sharedAxModularVal}% ({sharedAxModularExact}% modular) for the core three-design two-route portfolio, and now <strong>about {fiveArmModularVal}% ({fiveArmModularExact}% modular)</strong> across the staged five-arm portfolio after IIP-0034 and IIP-0035. Core A, B and X hurdle numbers stay unchanged; all staged Mode-B arms remain unmeasured pre-wet-lab computational engineering judgements. Portfolio assessment last updated {longDate(oddsLastUpdated)}; checked against the {longDate(latestBlueprintDate)} blueprint.</p>
       </div>
@@ -317,10 +358,18 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
   .res__k {
     font-size: 1rem;
   }
+  .res__k--staged {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--line);
+  }
   .res__k span {
     display: block;
     font-size: 0.875rem;
     color: var(--muted);
+  }
+  .res__bar--staged > span {
+    background: #6b7c88;
   }
   .res__stack {
     list-style: none;

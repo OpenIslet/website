@@ -32,6 +32,8 @@ describe('cross-surface propagation in the connector', () => {
     expect(odds.portfolio_scenarios?.five_arm_staged_locked_pct).toBe(60.64);
     expect(odds.portfolio_scenarios?.five_arm_staged_modular_pct).toBe(61.59);
     expect(odds.portfolio_scenarios?.five_arm_staged_ceiling_pct).toBe(66.41);
+    expect(odds.design_y_pct).toBe(43);
+    expect(odds.design_d1_pct).toBe(28);
     expect(odds.hurdles.find((h: { id: string }) => h.id === 'cloak')?.followUpPmid).toBe('42430558');
     expect(res.text).toContain(`about ${odds.three_designs_pct}%`);
     expect(res.text).toContain('about 62% (modular');
@@ -40,6 +42,12 @@ describe('cross-surface propagation in the connector', () => {
     expect(res.text).toContain('about 54% (modular');
     expect(res.text).toContain('50.78%');
     expect(res.text).toContain('54.12%');
+    expect(res.text).toContain('typed evidence records');
+    expect(res.text).not.toContain('1,151');
+
+    const evidenceLayer = await s.call('get_layer_atlas', { layer: 'evidence' });
+    expect(evidenceLayer.text).toContain('typed evidence records');
+    expect(evidenceLayer.text).not.toContain('1,151');
 
     const x = await s.call('get_blueprint_overview', { design: 'X' });
     expect(x.text).not.toMatch(/HLA-E (?:itself )?stays unchanged/i);

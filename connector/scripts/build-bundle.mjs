@@ -624,6 +624,8 @@ put('blueprint/overview.json', {
     design_a_pct: site.wholePercent(site.oddsDesignA),
     design_b_pct: site.wholePercent(site.oddsDesignB),
     design_x_pct: site.wholePercent(site.oddsDesignX),
+    design_y_pct: site.wholePercent(site.oddsDesignY),
+    design_d1_pct: site.wholePercent(site.oddsDesignD1),
     three_designs_pct: site.wholePercent(site.oddsThree),
     portfolio_scenarios: {
       shared_ax_two_route_locked_pct: site.oddsPortfolioScenarios.sharedAxLockedPct,

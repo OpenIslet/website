@@ -147,10 +147,90 @@ test('Idea Graveyard parity and downloadable protocol/Pareto JSONs stay locked a
     'data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json',
     'data/protocols/hip_core_fractional_factorial_v0.6.2.json',
     'data/protocols/wetlab_endpoint_contract_v0.8.0.json',
+    'data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json',
+    'data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json',
+    'data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta',
+    'data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta',
+    'data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta',
   ]) {
     assert.ok(assetPaths.has(reqPath), `src/data/assets.json must expose ${reqPath} on /blueprint#data`);
     assert.ok(existsSync(join(root, 'public/downloads', reqPath)), `public/downloads/${reqPath} must exist`);
   }
   assert.match(siteTs, /islet1_combinatorial_pareto_and_ladder_v0\.8\.0\.json/, 'src/data/site.ts technicalSources should list the Pareto/ladder summary JSON');
   assert.match(siteTs, /hip_core_fractional_factorial_v0\.6\.2\.json/, 'src/data/site.ts technicalSources should list the 36-run Stage-0 protocol JSON');
+  assert.match(siteTs, /islet1_multiparadigm_portfolio_v0\.8\.0\.json/, 'src/data/site.ts technicalSources should list the 4-arm Design Y portfolio JSON');
+  assert.match(siteTs, /islet1_5arm_autologous_portfolio_v0\.8\.0\.json/, 'src/data/site.ts technicalSources should list the 5-arm autologous D1b-Auto portfolio JSON');
+});
+
+test('zero stale hardcoded CEG or corpus counts remain across website and connector sources', () => {
+  const stalePattern = /\b(?:1,150|1,151|1,165|1,172|1,176|7,659|14,105|2,447|3,922)\b/;
+  for (const rel of [
+    'src/data/assets.json',
+    'src/pages/ceg.astro',
+    'src/components/BuildLayers.astro',
+    'src/data/roadmap.ts',
+    'src/components/Designs.astro',
+    'connector/src/server.ts',
+    'connector/src/core/layers.ts',
+    'connector/src/core/blueprint.ts',
+  ]) {
+    const text = read(rel);
+    const match = stalePattern.exec(text);
+    assert.ok(!match, `${rel} contains stale hardcoded CEG/corpus count "${match?.[0]}" — use release.counts tokens instead`);
+  }
+  const release = readJson('src/data/release.json');
+  assert.ok(Number.isInteger(release.counts.cegEmpiricalStudies) && release.counts.cegEmpiricalStudies > 0, 'release.counts.cegEmpiricalStudies must be populated by sync-data.mjs');
+  assert.ok(Number.isInteger(release.counts.cegNonEmpiricalStudies) && release.counts.cegNonEmpiricalStudies >= 0, 'release.counts.cegNonEmpiricalStudies must be populated by sync-data.mjs');
+  assert.equal(release.counts.cegEmpiricalStudies + release.counts.cegNonEmpiricalStudies, release.counts.cegStudies, 'empirical + non-empirical CEG records must sum to cegStudies');
+});
+
+test('all five blueprint designs (A, B, X, Y, D1) stay wired across drawing, matrix, edit-by-edit, odds and changelog', () => {
+  const blueprintTs = read('src/data/blueprint.ts');
+  const blueprintAstro = read('src/pages/blueprint.astro');
+  const figureAstro = read('src/components/BlueprintFigure.astro');
+  const oddsAstro = read('src/components/Odds.astro');
+  const specMd = read('src/content/blueprint-spec.md');
+  const gyCards = readJson('src/data/graveyard.json');
+  const contributions = readJson('src/data/contributions.json');
+  const changelog = readJson('src/data/changelog.json');
+
+  for (const id of ['A', 'B', 'X', 'Y', 'D1']) {
+    assert.match(blueprintTs, new RegExp(`id:\\s*'${id}'`), `src/data/blueprint.ts must define design ${id}`);
+    assert.match(figureAstro, new RegExp(`\\b${id}\\b`), `src/components/BlueprintFigure.astro must render design ${id}`);
+    assert.match(oddsAstro, new RegExp(`id:\\s*'${id}'`), `src/components/Odds.astro must include hurdle bar scenario ${id}`);
+  }
+  assert.match(blueprintAstro, /allBlueprintDesigns/, 'src/pages/blueprint.astro must render switcher, matrix and edit-by-edit from allBlueprintDesigns');
+  assert.match(figureAstro, /changelog\[0\]\?\.date/, 'src/components/BlueprintFigure.astro must derive its title-block date from changelog[0]?.date');
+
+  const knownGyIds = new Set(gyCards.map((gy) => gy.id));
+  for (const m of specMd.matchAll(/\bGY-\d{3}\b/g)) {
+    assert.ok(knownGyIds.has(m[0]), `src/content/blueprint-spec.md cites unknown Idea Graveyard ID ${m[0]}`);
+  }
+  const changelogIips = new Set(changelog.map((e) => e.contribution).filter(Boolean));
+  for (const rec of contributions) {
+    if (rec.id !== 'IIP-0001' && ['changed_blueprint', 'dead_end', 'evidence', 'open_question'].includes(rec.kind)) {
+      assert.ok(changelogIips.has(rec.id), `merged ${rec.id} (${rec.kind}) in contributions.json must have a changelog entry in changelog.json`);
+    }
+  }
+
+  const bpHtmlPath = join(root, 'dist/blueprint/index.html');
+  if (existsSync(bpHtmlPath)) {
+    const bpHtml = readFileSync(bpHtmlPath, 'utf8');
+    for (const id of ['A', 'B', 'X', 'Y', 'D1']) {
+      assert.ok(bpHtml.includes(`data-scen="${id}"`), `dist/blueprint/index.html missing switcher button for ${id}`);
+    }
+    const dataSection = bpHtml.slice(bpHtml.indexOf('id="data"'));
+    assert.ok(!dataSection.includes('1,151'), 'dist/blueprint/index.html #data must not contain stale 1,151 CEG count');
+    assert.ok(dataSection.includes('typed records'), 'dist/blueprint/index.html #data should render dynamic typed records CEG label');
+  }
+  const gyHtmlPath = join(root, 'dist/idea-graveyard/index.html');
+  const packPath = join(root, 'dist/openislet-starter-pack.md');
+  if (existsSync(gyHtmlPath) && existsSync(packPath)) {
+    const gyHtml = readFileSync(gyHtmlPath, 'utf8');
+    const pack = readFileSync(packPath, 'utf8');
+    for (const gy of gyCards) {
+      assert.ok(gyHtml.includes(gy.id), `dist/idea-graveyard/index.html missing ${gy.id}`);
+      assert.ok(pack.includes(gy.id), `dist/openislet-starter-pack.md missing ${gy.id}`);
+    }
+  }
 });

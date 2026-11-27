@@ -38,10 +38,10 @@ async function load(json) {
 const file = JSON.parse(await readFile(join(root, 'src/data/success-probability.json'), 'utf8'));
 const odds = await load();
 
-test('there are four hurdles, each with percentages for A, B, X and three side by side from 0 to 100 and the words the page needs', () => {
+test('there are four hurdles, each with percentages for A, B, X, Design Y, D1b-Auto and three side by side from 0 to 100 and the words the page needs', () => {
   assert.equal(odds.oddsGates.length, 4);
   for (const g of odds.oddsGates) {
-    for (const key of ['singleArmPct', 'designBPct', 'designXPct', 'threeArmPct']) {
+    for (const key of ['singleArmPct', 'designBPct', 'designXPct', 'designYPct', 'designD1Pct', 'threeArmPct']) {
       assert.ok(g[key] >= 0 && g[key] <= 100, `${g.id} ${key}`);
     }
     for (const key of ['title', 'badge', 'plain', 'evidence']) assert.ok(g[key].trim().length > 0, `${g.id} ${key}`);
@@ -60,13 +60,17 @@ test('the combined figures are the hurdles multiplied together, and shown as who
   assert.ok(Math.abs(odds.oddsDesignA - product('singleArmPct')) < 1e-9);
   assert.ok(Math.abs(odds.oddsDesignB - product('designBPct')) < 1e-9);
   assert.ok(Math.abs(odds.oddsDesignX - product('designXPct')) < 1e-9);
+  assert.ok(Math.abs(odds.oddsDesignY - product('designYPct')) < 1e-9);
+  assert.ok(Math.abs(odds.oddsDesignD1 - product('designD1Pct')) < 1e-9);
   assert.ok(Math.abs(odds.oddsThree - product('threeArmPct')) < 1e-9);
   assert.equal(odds.wholePercent(20.592), 21);
   assert.equal(odds.wholePercent(37.4), 37);
-  // Current 2026-11-16 figures across Designs A, B, X and three side by side:
+  // Current figures across Designs A, B, X, staged Design Y, staged D1b-Auto and three core side by side:
   assert.equal(odds.wholePercent(odds.oddsDesignA), 27);
   assert.equal(odds.wholePercent(odds.oddsDesignB), 31);
   assert.equal(odds.wholePercent(odds.oddsDesignX), 36);
+  assert.equal(odds.wholePercent(odds.oddsDesignY), 43);
+  assert.equal(odds.wholePercent(odds.oddsDesignD1), 28);
   assert.equal(odds.wholePercent(odds.oddsThree), 53);
 });
 
@@ -120,6 +124,8 @@ test('a slip in the file stops the build with a clear message', async () => {
   await assert.rejects(load({ ...file, gates: [{ ...gate, singleArmPct: 120 }] }), /singleArmPct must be a number from 0 to 100/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, designBPct: -5 }] }), /designBPct must be a number from 0 to 100/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, designXPct: '81' }] }), /designXPct must be a number from 0 to 100/);
+  await assert.rejects(load({ ...file, gates: [{ ...gate, designYPct: 101 }] }), /designYPct must be a number from 0 to 100/);
+  await assert.rejects(load({ ...file, gates: [{ ...gate, designD1Pct: -1 }] }), /designD1Pct must be a number from 0 to 100/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, threeArmPct: '88' }] }), /threeArmPct must be a number from 0 to 100/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, badgeKind: 'proven' }] }), /badgeKind must be one of/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, plain: '  ' }] }), /plain must be text and cannot be empty/);
@@ -137,10 +143,10 @@ test('a slip in the file stops the build with a clear message', async () => {
 test('the page takes its numbers from the file, so none of the figures is typed into the page', async () => {
   const section = await readFile(join(root, 'src/components/Odds.astro'), 'utf8');
   const markup = section.slice(0, section.indexOf('<style>'));
-  assert.ok(!/\b(21|26|27|31|34|36|37|51|53|54|56|61|62|64)\s*%/.test(markup), 'a combined figure is written into the section instead of being worked out');
+  assert.ok(!/\b(21|26|27|28|31|34|36|37|43|51|53|54|56|61|62|64)\s*%/.test(markup), 'a combined figure is written into the section instead of being worked out');
   assert.ok(!/\b(50\.78|54\.12|52\.59|55\.63|57\.92|60\.64|61\.59|66\.41|63\.41|64\.46)\s*%/.test(markup), 'a portfolio scenario figure is written into the section instead of being worked out');
   for (const g of odds.oddsGates) {
-    for (const key of ['singleArmPct', 'designBPct', 'designXPct', 'threeArmPct']) {
+    for (const key of ['singleArmPct', 'designBPct', 'designXPct', 'designYPct', 'designD1Pct', 'threeArmPct']) {
       assert.ok(!markup.includes(`>${g[key]}%<`), `${g.id} ${key} is written into the section`);
     }
   }

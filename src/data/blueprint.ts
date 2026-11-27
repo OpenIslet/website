@@ -1,5 +1,6 @@
 import assetList from './assets.json';
 import { release } from './site';
+import { fillTokens } from './specTokens';
 
 // Islet-1 design content, in plain English, from the OpenIslet blueprint.
 // The "helps" marks in the overview table are editorial and should be checked by a scientist.
@@ -59,7 +60,16 @@ export interface Scenario {
   proposals?: Proposal[];
   /** Design X only: what the name covers. */
   twoIdeas?: TwoIdeas;
+  /** Optional status banner for staged Mode-B comparators. */
+  stagedNotice?: string;
 }
+
+export interface StagedScenario extends Omit<Scenario, 'id'> {
+  id: 'Y' | 'D1';
+  stagedNotice: string;
+}
+
+export type BlueprintDesign = Scenario | StagedScenario;
 
 export const gateColumns = [
   { code: '1', name: 'Insulin' },
@@ -103,10 +113,11 @@ const ciita: Locus = {
   ],
   notes: [
     'Removes HLA class II, which helps T cells recognise foreign cells.',
-    'Stage-0 RNA checks verify that switching CIITA off leaves no unintended splice forms or transcripts.',
+    'Stage-0 RNA checks verify that switching CIITA off leaves no unintended exon-skipping splice forms across all 8 RefSeq transcripts.',
+    'An 8-construct non-executable Locus-2 CIITA Mode-B research-comparator FASTA (CFH–STP–GPI, CD200/MANF and miR(CD276 + PVR), referencing soluble 2WII/5O32 complement structures) stays on Rule S11 attribution hold pending phased splicing, 16p13.13 cis-sentinel and control checks (IIP-0031, GY-025).',
     'Does not stop the patient’s own cells passing on cell debris (rule GY-010).',
   ],
-  pmids: ['34407395'],
+  pmids: ['34407395', '28615073', '31492834', '19503104', '28671664', '30032427'],
 };
 
 const named: Scenario[] = [
@@ -336,16 +347,231 @@ const designX: Scenario = {
 
 export const scenarios: Scenario[] = [...named, designX];
 
+const designYStaged: StagedScenario = {
+  id: 'Y',
+  name: 'Design Y-FullStack v2',
+  summary: 'Staged allogeneic Mode-B comparator: sequential Bxb1 11-TU B2M docking + independent chr13 CLYBL hTMPK switch + Route 3P planar envelope',
+  headline: 'Design Y-FullStack v2: staged allogeneic 11-TU landing pad on Route 3P',
+  stagedNotice:
+    'Staged Mode-B comparator (IIP-0034, DEC-113; execution_supported: false). Not scored on the fixed 2,160-combination grid; evaluated in the exact 2^20 five-arm computational portfolio alongside Designs A, B, X and D1b-Auto-C v2. Six donor sequences are published in islet1_design_y_fullstack_v2_v0.8.0.fasta; assembly and function remain unmeasured.',
+  aim: 'An off-the-shelf allogeneic architecture designed to consolidate humoral (CD64t), complement (CD46_WT), autoimmune (IL1RN, VTCN1, FSP1, SERPINB9, PD-L1) and vascular (CD200) shields into two sequential Bxb1 docking steps paired with a second, independent-chromosome safety switch and a removable peroxide-free Route 3P planar envelope.',
+  risk: 'Sequential two-step large-cargo integration (10.5 kb + 6.9 kb = 17.2 kb, 11 transcription units) has not yet been demonstrated in hiPSC islets, 11-TU chromatin insulation and Day-28 retention are unmeasured, and Route 3P requires clean pre-vascularized host beds (>= 30–35 mmHg) with < 10 µm fibrin standoff.',
+  rows: [
+    { name: 'B2M · Step 1 (Half-A)', sub: '7 TUs via Bxb1 attB-GT (HLA-E, CD47, CD64t, CD46_WT, SERPINB9, PD-L1, CD200)', marks: 'spppps' },
+    { name: 'B2M · Step 2 (Half-B)', sub: '4 TUs via Bxb1 attB-CA (IL1RN, VTCN1, FSP1, iCasp9 switch #1)', marks: 'nnsppp' },
+    { name: 'CLYBL (chr13 switch #2)', sub: 'CDK1_300::hTMPK-F105Y (azidothymidine dividing-cell switch)', marks: 'nnnnnp' },
+    { name: 'CIITA & CXCL10', sub: 'DSB-free TadCBEd cytosine base-edit knockouts', marks: 'npnsnn' },
+    { name: 'Route 3P planar envelope', sub: 'Removable dual-ribbon pouch (SubARS-300 / Hybrid-333, 65 µm bilayer, no CaO2)', marks: 'pnsnsp' },
+  ],
+  loci: [
+    {
+      id: 'y-b2m-a',
+      label: 'B2M Half-A',
+      title: 'B2M Step-1 landing donor (Half-A, 10,450 bp, 7 TUs)',
+      gates: 'Tests 2A, 2B, 3, 4',
+      action: 'Disrupt B2M via eePASSIGE attP-GT and dock 7 insulated immune-shield units plus an embedded attP-CA landing site',
+      elems: [
+        { label: 'HLA-E + CD47', sub: 'NK & macrophage shield', kind: 'cds', grow: 2 },
+        { label: 'CTCF', sub: 'insulator', kind: 'ins', grow: 0.7 },
+        { label: 'CD64t + CD46_WT', sub: 'ADCC & complement', kind: 'cds', grow: 2.2 },
+        { label: 'CTCF', sub: 'insulator', kind: 'ins', grow: 0.7 },
+        { label: 'SERPINB9 + PD-L1', sub: 'granzyme & T-cell', kind: 'cds', grow: 2.2 },
+        { label: 'hCDH5::CD200', sub: 'vascular shield', kind: 'cds', grow: 1.8 },
+        { label: 'attP-CA', sub: 'Step-2 dock', kind: 'reg', grow: 1 },
+      ],
+      notes: [
+        'B2M Step-1 donor (DESIGN_Y_FULLSTACK_v2_B2M_HALF_A_ATTB_GT, 10,450 bp, 0x 2A, 1 ectopic GPI client) docks into a 52-bp attP-GT site in B2M exon 1 without double-strand breaks.',
+        'Embeds an orthogonal 48-bp attP-CA site at the Barrier3_HOXA_CTCF_C5 chromatin seam for sequential Step-2 docking.',
+        'CD46_WT is primary (11-TU); a 12-TU CD55 + CFH comparator stays on hold pending a dedicated Step-2 donor and PIGK GPI-competition checks (Y-05, Y-06).',
+      ],
+      pmids: ['38858586', '42749803', '41543848', '35297680', '42020736'],
+    },
+    {
+      id: 'y-b2m-b',
+      label: 'B2M Half-B',
+      title: 'B2M Step-2 landing donor (Half-B, 6,909 bp, 4 TUs)',
+      gates: 'Tests 2B, 4, 5',
+      action: 'Dock 4 sterile-resilience and safety-switch units into Half-A’s embedded attP-CA site to complete the 17,237-bp 11-TU payload',
+      elems: [
+        { label: 'attB-CA', sub: 'docking seam', kind: 'reg', grow: 1 },
+        { label: 'IL1RN', sub: 'IL-1Ra decoy', kind: 'cds', grow: 1.6 },
+        { label: 'VTCN1', sub: 'T-cell brake', kind: 'cds', grow: 1.6 },
+        { label: 'CTCF', sub: 'insulator', kind: 'ins', grow: 0.7 },
+        { label: 'FSP1 / AIFM2', sub: 'ferroptosis shield', kind: 'cds', grow: 1.8 },
+        { label: 'UCOE + iCasp9', sub: 'Switch #1 (AP1903)', kind: 'cds', grow: 2.2 },
+      ],
+      notes: [
+        'Completes the 17,237-bp 11-TU 0x-2A reference payload (5 unique CTCF insulators separating 6 chromatin blocks; junction QC and Day-28 >= 80% retention pending under Y-05).',
+        'IL1RN requires 10–100x molar excess over IL-1beta with < 5% basal leak and conjunctive two-pulse GSIS non-inferiority against CTRL_EQUAL_SPACING and donor-matched controls (Y-07).',
+        'iCasp9 (Switch #1) enforces the exact 1e-8 clonogenic escape bound (U95 <= 1e-8, N_eff >= 299,573,228) alongside independent chr13 Switch #2.',
+      ],
+      pmids: ['21813778', '24848066', '26773144', '35795779', '42056515'],
+    },
+    {
+      id: 'y-clybl',
+      label: 'CLYBL Switch',
+      title: 'CLYBL Intron-2 independent-chromosome safety switch (2,297 bp)',
+      gates: 'Test 5',
+      action: 'Insert a double-insulated dividing-cell azidothymidine switch (CDK1p::hTMPK-F105Y) on chr13q32.3, separate from chr15 B2M',
+      elems: [
+        { label: 'cHS4 (C72T/C73A)', sub: '250-bp insulator', kind: 'ins', grow: 1.5 },
+        { label: 'CDK1_300', sub: 'dividing-cell promoter', kind: 'reg', grow: 1.8 },
+        { label: 'hTMPK-F105Y', sub: 'AZT prodrug switch #2', kind: 'cds', grow: 2.4 },
+        { label: 'DM1 CTCF', sub: '80-bp insulator', kind: 'ins', grow: 1.2 },
+      ],
+      notes: [
+        'Placed on chr13q32.3 CLYBL Intron 2 so loss of chr15 (carrying B2M::iCasp9) cannot simultaneously delete Switch #2 (DEC-053).',
+        'Gate Y-09 requires <= 0.1% quiescent G0 beta-cell leak, >= 4-log10 dividing-cell AZT kill after forced chr15 loss, and verified ZM447439 <= 0.005 µM washout (GY-024).',
+        'Sato 2007 observed hTMPK activity in both dividing and non-dividing cells, so quiescent beta-cell selectivity remains a mandatory Stage-0 gate.',
+      ],
+      pmids: ['17375075', '39696686', '41690310'],
+    },
+    {
+      id: 'y-cbe',
+      label: 'CIITA & CXCL10',
+      title: 'DSB-free TadCBEd knockouts at CIITA and CXCL10',
+      gates: 'Tests 2A, 2B',
+      action: 'Switch off HLA class II (CIITA) and CXCL10 chemokine initiation (M1I) using cytosine base editing without double-strand cuts',
+      elems: [
+        { label: 'CIITA', sub: 'TadCBEd LOF', kind: 'edit', grow: 2 },
+        { label: 'CXCL10', sub: 'TadCBEd M1I off', kind: 'edit', grow: 2 },
+      ],
+      notes: [
+        'Avoids multiplex Cas9 double-strand breaks (which drive chromosomal rearrangements and AAV fragment capture) while eliminating HLA class II and pro-inflammatory CXCL10 secretion.',
+        'Requires full C>T + A>G + indel haplotype sequencing across reconciled CIITA isoforms with off-target U95 <= 0.10% (Y-01) and CAST-Seq < 1e-5.',
+      ],
+      pmids: ['36357719', '31570731', '9184229'],
+    },
+  ],
+};
+
+const designD1Staged: StagedScenario = {
+  id: 'D1',
+  name: 'Design D (Autologous D1b-Auto-C v2)',
+  summary: 'Staged autologous Mode-B rescue arm: patient-derived CiPSC + phased HLA-A/B CBE keeping self HLA-C + 5 single-AAV6 donors + Route 3P',
+  headline: 'Design D (Autologous D1b-Auto-C v2): patient-derived N=1 rescue arm on Route 3P',
+  stagedNotice:
+    'Staged Mode-B comparator (IIP-0035, DEC-114; execution_supported: false). Not scored on the fixed 2,160-combination grid; modeled in the exact 2^20 five-arm portfolio as an orthogonal high-cPRA (> 80%) / allo-refractory rescue arm alongside universal off-the-shelf Designs A, B, X and Design Y-FullStack v2. Five single-AAV6 donor sequences are published in islet1_d1b_auto_v2_v0.8.0.fasta; assembly and function remain unmeasured.',
+  aim: 'A patient-specific autologous CiPSC comparator designed to diversify the allogeneic rejection hurdle (H2) for high-cPRA (> 80%) or allo-refractory recipients, keeping the patient’s own HLA-C while adding an autoimmune shield and dual independent-chromosome safety switches inside single-AAV6 caps (<= 4,700 bp).',
+  risk: 'N=1 GMP reprogramming and 6-locus editing turnaround (modeled 29–41 weeks, screened p1 = 62% / 55% ITT) creates manufacturing attrition; autologous origin alone does not stop autoimmune recurrence (Sutherland 1989; Shi 2026); standalone 4-arm D1b misses 57.92% locked at p1 = 62% (56.71–57.36%); and SP-3C/SP-4C HLA-C homozygotes are routed out under D1-01.',
+  rows: [
+    { name: 'HLA-A & HLA-B (keep self HLA-C)', sub: 'N=1 phased-WGS CBE knockouts; retain patient’s own HLA-C', marks: 'npnpnn' },
+    { name: 'CIITA (L1A / L1B)', sub: 'Single-AAV6: CD64t + IL1RN (L1A) or CD46_WT comparator (L1B)', marks: 'npppsn' },
+    { name: 'CXCL10 (L2)', sub: 'Single-AAV6: endogenous CXCL10::SERPINB9 + CD274p::PD-L1', marks: 'nnsppn' },
+    { name: 'AAVS1 (L3 · chr19)', sub: 'Single-AAV6: VTCN1 + splice-hardened UCOE_2strand_455::iCasp9 (Switch #1)', marks: 'nnspnp' },
+    { name: 'CLYBL (L4 · chr13)', sub: 'Single-AAV6 tandem +/+: FSP1 + 404-bp barrier + CDK1_300::hTMPK (Switch #2)', marks: 'nnnsps' },
+    { name: 'Route 3P planar envelope', sub: 'Removable dual-ribbon pouch (SubARS-300 / Hybrid-333, 65 µm bilayer, no CaO2)', marks: 'pnsnsp' },
+  ],
+  loci: [
+    {
+      id: 'd1-hla',
+      label: 'HLA-A, B & C',
+      title: 'Phased N=1 HLA-A and HLA-B base edits (self HLA-C retained)',
+      gates: 'Tests 2A, 3',
+      action: 'Switch off HLA-A and HLA-B with DSB-free CBE while preserving >= 99.0% intact self HLA-C verified by phased long-read WGS',
+      elems: [
+        { label: 'HLA-A', sub: 'N=1 CBE off', kind: 'edit', grow: 1.5 },
+        { label: 'HLA-B', sub: 'N=1 CBE off', kind: 'edit', grow: 1.5 },
+        { label: 'Self HLA-C', sub: 'patient allele kept', kind: 'keep', grow: 2.2 },
+      ],
+      notes: [
+        'Gate D1-01 requires two-field HLA-A/B/C typing plus KIR genotyping against the 23-allele Lin 2023 Table 1 inventory; SP-3C/SP-4C homozygotes route to Design Y-FullStack v2 or conceptual D1a.',
+        'Gate D1-02 enforces OFFGRID_GUARD_011 phased long-read WGS (>= 3 mismatches to patient HLA-C/E, >= 99.0% WT HLA-C, < 0.5% bystander C>T, 0.0% chr6p21.3 deletion) paired with KIR3DL1+ missing-Bw4 NK lysis <= 8.0% (D1-06).',
+        'Autologous CiPSC starting material uses sun-protected ADSC vs blood comparator WGS rejecting TP53/BCOR/PPM1D/20q11.21/1q32.1 gains and >= 1,000x NUMT-filtered chrM heteroplasmy < 1.0% (D1-03).',
+      ],
+      pmids: ['37264229', '35953586', '31427818', '41999746', '39753706', '41436438'],
+    },
+    {
+      id: 'd1-l1',
+      label: 'CIITA (L1A/L1B)',
+      title: 'CIITA Exon-5 single-AAV6 donor (L1A primary 3,455 bp / L1B comparator 4,100 bp)',
+      gates: 'Tests 2A, 2B, 3',
+      action: 'Disrupt CIITA (HLA class II off) while inserting CD64t[1-313] plus IL1RN (L1A, viral-receptor-clean) or CD46_WT (L1B, Gate-0V screened)',
+      elems: [
+        { label: 'CD274p::IL1RN (L1A)', sub: 'or PGK1::CD46_WT (L1B)', kind: 'cds', grow: 2.4 },
+        { label: 'HOXA CTCF', sub: '80-bp insulator', kind: 'ins', grow: 0.9 },
+        { label: 'EEF1A1::CD64t', sub: 'Fc/ADCC shield', kind: 'cds', grow: 2.2 },
+      ],
+      notes: [
+        'Primary L1A (3,455 bp donor / 3,745 bp AAV6) avoids adding a viral receptor while expressing inducible IL1RN and constitutive CD64t[1-313] (no 2A tags, 0 introns).',
+        'Secondary comparator L1B (4,100 bp / 4,390 bp AAV6) substitutes PGK1_250::CD46_WT and requires a lot-matched Gate 0V viral-clearance record (D1-09); any Gate 0V failure automatically routes back to L1A.',
+      ],
+      pmids: ['41543848', '21813778', '34407395'],
+    },
+    {
+      id: 'd1-l2',
+      label: 'CXCL10 (L2)',
+      title: 'CXCL10 Exon-1 single-AAV6 donor (L2, 3,701 bp / 3,991 bp AAV6)',
+      gates: 'Tests 2B, 4',
+      action: 'Insert native SERPINB9 under the endogenous CXCL10 promoter plus insulated CD274p::PD-L1',
+      elems: [
+        { label: 'Endog. CXCL10', sub: 'NF-kB-preserving', kind: 'reg', grow: 1.5 },
+        { label: 'SERPINB9', sub: 'granzyme B block', kind: 'cds', grow: 2 },
+        { label: 'HBA CTCF', sub: '80-bp insulator', kind: 'ins', grow: 0.8 },
+        { label: 'CD274p::PD-L1', sub: 'T-cell brake', kind: 'cds', grow: 2 },
+      ],
+      notes: [
+        'Fits cleanly inside a single AAV6 capsid (3,991 bp packaged, 709 bp headroom) with zero 2A linkers.',
+        'Gate D1-08 checks allele-conditional CD8+ lysis (including HLA-C*03:04 insulin A11-19 / A13-21 peptide-reactive T cells where present, Amdare 2026) and intact T1D serum C5b-9 (k = 0, N >= 59 for U95 <= 5.0%).',
+      ],
+      pmids: ['41764741', '2642862', '20086230', '41765034'],
+    },
+    {
+      id: 'd1-l3',
+      label: 'AAVS1 (L3)',
+      title: 'AAVS1 Intron-1 single-AAV6 donor (L3, 4,320 bp / 4,610 bp AAV6)',
+      gates: 'Tests 2B, 5',
+      action: 'Insert RPLP0::VTCN1 plus splice-hardened UCOE_2strand_455 + EEF1A1::iCasp9 (Switch #1) on chr19q13.42',
+      elems: [
+        { label: 'DM1 CTCF', sub: 'insulator', kind: 'ins', grow: 0.8 },
+        { label: 'RPLP0::VTCN1', sub: 'B7-H4 T-cell brake', kind: 'cds', grow: 2 },
+        { label: 'HBB 5HS4 + UCOE_2s', sub: 'anti-silencing', kind: 'ins', grow: 1.7 },
+        { label: 'EEF1A1::iCasp9', sub: 'Switch #1 (AP1903)', kind: 'cds', grow: 2.2 },
+      ],
+      notes: [
+        'Uses IIP-0026 two-strand splice-hardened UCOE_2strand_455 to guard iCasp9 expression across Stage-7 maturation (D1-05 requires L3 Day-28 retention >= 80.0%).',
+        'Gate D1-07 caps soluble VTCN1 / NRD1 proteolytic shedding at <= 10.0% (monitoring rationale from Radichev 2014/2016), and Gate D1-04 enforces exact Clopper–Pearson U95 <= 1e-8 (N >= 299,573,226 at unit detection).',
+      ],
+      pmids: ['24848066', '26773144', '35795779', '22696657'],
+    },
+    {
+      id: 'd1-l4',
+      label: 'CLYBL (L4)',
+      title: 'CLYBL Intron-2 tandem single-AAV6 donor (L4, 4,067 bp / 4,357 bp AAV6)',
+      gates: 'Tests 4, 5',
+      action: 'Insert tandem +/+ TUBA1B::FSP1 and 404-bp insulated CDK1_300::hTMPK-F105Y (Switch #2) on chr13q32.3',
+      elems: [
+        { label: 'HBB CTCF', sub: 'insulator', kind: 'ins', grow: 0.8 },
+        { label: 'TUBA1B::FSP1', sub: 'ferroptosis shield', kind: 'cds', grow: 2 },
+        { label: '404-bp barrier', sub: 'SPA+MAZ4+cHS4', kind: 'ins', grow: 1.5 },
+        { label: 'CDK1_300::hTMPK', sub: 'Switch #2 (AZT)', kind: 'cds', grow: 2.2 },
+      ],
+      notes: [
+        'Strictly tandem (+/+) orientation separated by a 404-bp SPA_MAZ4 + cHS4 barrier eliminates divergent promoter bleed while keeping FSP1 Met1-Gly2 myristoylation intact.',
+        'Gate D1-04 requires G0 leak <= 0.1%, HLA-C*07:01/02 RYAFSGVAY ELISpot <= 0.1%, and >= 4.0-log10 AZT kill after forced chr19 loss; Gate D1-05 requires L4 Day-28 retention >= 80.0% and RSL3 survival >= 80.0%.',
+      ],
+      pmids: ['17375075', '41690310', '38843830', '36944335'],
+    },
+  ],
+};
+
+export const stagedScenarios: StagedScenario[] = [designYStaged, designD1Staged];
+export const allBlueprintDesigns: BlueprintDesign[] = [...scenarios, ...stagedScenarios];
+
 export const niche = [
   { k: 'Cell mix', v: '60% beta, 30% alpha, 10% delta by default, matured under ALK5i-free Stage-7 culture (10 nM T3 + 1 mM NAC + logged ZM447439; terminal ALK5i II barred, rule GY-024) and gated on locked-clock two-pulse Readout 2 checks with adult-islet controls, inert-tracer alignment (tau_chamber <= 0.50 min) and automatic Gate 0S escalation above 138.3 IU stored insulin; higher-beta mixes (70:20:10 or 70:25:5) scale loading by measured per-beta insulin output ((6/7) × (out_A / out_B) × 1,500 IEQ/cm²) across n = 8 confirmation blocks and replace 60:30:10 only if OCR <= 0.90×, dual-band worst-face oxygen >= 15.0 mmHg, insulin shut-off and glucagon retention (>= 0.85× AUC, >= 2.0× fold) all pass' },
-  { k: 'Cluster size', v: '120 µm or less in the baseline model (capped at 100 µm in the thinner-core Stage-0 designs, with Stage-0 microwell spacing, unrounded multi-mesh worst-face oxygen checks and dose-matched 80 µm comparisons at 142.22 / 152.83 µm pitch against 12.64–13.05 mmHg edge dips; rule GY-020)' },
+  { k: 'Cluster size', v: '120 µm or less in the baseline model (capped at 100 µm in the thinner-core Stage-0 designs, with Stage-0 microwell spacing, unrounded multi-mesh worst-face oxygen checks and dose-matched 80 µm comparisons at 142.22 / 152.83 µm pitch against 12.64–13.05 mmHg edge dips; rule GY-020), plus a preregistered fixed-pitch 65 µm staggered-bilayer specification (Gate Bilayer-1 at 104.16 µm pitch, d_rms3 <= 65 µm, d_max <= 70 µm) paired with calibrated KRBH / flow-through respirometry (Gate Resp-1; IIP-0033, GY-028)' },
   { k: 'Blood vessels', v: 'Proposed stem-cell-derived blood-vessel fragments (requiring analytical LC-MS/MS <= 0.005 µM ZM447439 washout across >= 3 washes plus verified pre-co-assembly endothelial vascular function before mixing with mitotic iEC/pericyte vessels; rule GY-024); tested in the model across late-connecting and weaker vessels alongside a zero-vessel lower bound, plus Stage-0 zero-primate contrasts comparing omental vs suprafascial perfusion and 140 µm Design Z with and without donor vessel cells, and unmeasured in a graft' },
-  { k: 'Early oxygen support', v: 'Proposed silicone-peroxide layer (791.5 mg CaO2 kept unchanged; standalone closed-slab M101 hemoglobin bounded below 9 seconds above 15 mmHg) product-bound strictly to recombinant human catalase (P04040, disqualifying bovine or fungal xeno-catalases across both Day-7 >= 70% and Day-14 >= 73,800 IU retention within <= 158,300 U pre-cure and unrounded <= 0.50 EU endotoxin caps); Stage-0 tests measure wet-sieved bead size, release law, half-life, >= 20 µm barrier films holding z = 70 µm peroxide <= 2.5 µM, 120-hour assembled-organoid oxygen consumption, 4-arm Nec-1s × Ferrostatin-1 washed-pellet and NQO1-clean pre-conditioning, and hormone recovery after the 14-day low-oxygen window' },
-  { k: 'Layer thickness', v: '350 µm total thickness (central oxygen layer about 119 µm in the scored baseline, thinned to 100 µm in Stage-0 proposals, with primary 390 µm or 2 × 105 µm inside 350 µm barrier-film geometries and a 140 µm bead-free pre-vascularized comparator gated on unrounded >= 15.0 mmHg worst-face oxygen and separated Day-30/90 retrieval vs zero-event shedding in Stage 0); a safe dose, area and oxygen margin remain unvalidated' },
+  { k: 'Early oxygen support', v: 'Route 1 (Designs A & X): silicone-peroxide layer (791.5 mg CaO2 kept unchanged; standalone closed-slab M101 hemoglobin bounded below 9 seconds above 15 mmHg) product-bound strictly to recombinant human catalase (P04040, Day-7 >= 70% and Day-14 >= 73,800 IU retention within <= 158,300 U pre-cure and <= 0.50 EU endotoxin caps, wet-sieved d_99 <= 50 µm beads, >= 20 µm barrier films holding z = 70 µm peroxide <= 2.5 µM, 120-h respirometry / Gate Resp-1 and 4-arm Nec-1s × Ferrostatin-1 conditioning). Route 2 (Design B): 140 µm bead-free pre-vascularized sheet. Route 3P (staged Design Y-FullStack v2 & autologous D1b-Auto-C v2): peroxide-free removable dual-ribbon planar envelopes (SubARS-300 / Hybrid-333, 6 bilateral modules, 180–200 µm slot height, 65 µm bilayer) gated on >= 30–35 mmHg pre-vascularized beds, < 10 µm fibrin standoff, <= 15 N single-ribbon pull-out and <= 3.0 min insulin shut-off (IIP-0034)' },
+  { k: 'Layer thickness', v: '350 µm total thickness in the scored baseline (119 µm central oxygen layer, thinned to 100 µm in Stage-0 proposals with primary 390 µm or 2 × 105 µm barrier-film geometries), 140 µm in the bead-free pre-vascularized comparator (Route 2, gated on unrounded >= 15.0 mmHg worst-face oxygen and separated Day-30/90 retrieval vs zero-event shedding), and 180–200 µm ribbon slots in the staged Route 3P removable planar envelope (SubARS-300 / Hybrid-333; IIP-0034); safe dose, area and oxygen margins remain unvalidated in the lab' },
   { k: 'Gel particles', v: 'Temporary clotting-control and Fas-ligand gel particles (outer boundary ring in Stage-0 Design X, tested across anti-PEG and Day-28 anti-streptavidin human sera alongside a held streptavidin-free human CFH + THBD + ADIPOQ-Hexa-FasL comparator on self-hydrolyzing DPR-maleimide linkers); Stage-0 tests enforce segregated Arm 1/2/3 post-depletion Gate 0d checks, paired intact-plus-increment CD16+ ADCC limits (<= 5.0%; rule GY-023), 72-hour human hepatocyte safety, and an optional CD55 complement shield' },
 ];
 
-export const assets = assetList;
+export const assets = assetList.map((a) => ({
+  ...a,
+  title: fillTokens(a.title),
+  what: fillTokens(a.what),
+}));
 
 export const reproduce = `# in a clone of https://github.com/openislet/openislet (needs Python 3.10 or newer)
 python3 -m venv ../openislet-venv

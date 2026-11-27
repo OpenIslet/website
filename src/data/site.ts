@@ -49,6 +49,8 @@ export const fullBlueprintUrl = repoFile('ISLET-1-BLUEPRINT.md');
 export const technicalSources = [
   { part: 'The Context–Evidence Graph', section: '9.0', data: 'data/extracted/context_evidence_graph_v1.json', code: 'scripts/build_context_evidence_graph.py' },
   { part: 'All 2,160 design scores & stepping stones', section: '10', data: 'data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json', code: 'scripts/rank_islet1_stacks.py' },
+  { part: 'Four-arm Design Y-FullStack v2 & Route 3P portfolio', section: '10', data: 'data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json', code: 'scripts/verify_iip0034_planar_and_portfolio.py' },
+  { part: 'Five-arm autologous D1b-Auto-C v2 portfolio (2^20)', section: '10', data: 'data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json', code: 'scripts/verify_iip0035_d1b_auto_and_portfolio.py' },
   { part: 'Stage-0 36-run dish comparison & pass gates', section: '11', data: 'data/protocols/hip_core_fractional_factorial_v0.6.2.json', code: 'scripts/wetlab_contract.py' },
   { part: 'The DNA edits', section: '9.1', data: 'data/extracted/layer2_regulatory_and_perturbation_atlas.json', code: 'scripts/run_layer2_perturbation_and_regulatory_plane.py' },
   { part: 'The proteins', section: '9.2', data: 'data/extracted/layer3_structural_verification_atlas.json', code: 'scripts/run_layer3_structural_binder_plane.py' },

@@ -208,6 +208,8 @@
     "findings": 3174,
     "cegScreened": 3942,
     "cegStudies": 1182,
+    "cegEmpiricalStudies": 1156,
+    "cegNonEmpiricalStudies": 26,
     "cegArms": 7749,
     "cegOutcomes": 14175,
     "cegLinks": 2494,

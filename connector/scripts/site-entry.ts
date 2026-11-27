@@ -15,6 +15,8 @@ export {
   oddsDesignA,
   oddsDesignB,
   oddsDesignX,
+  oddsDesignY,
+  oddsDesignD1,
   oddsThree,
   oddsLastUpdated,
   oddsLaunchSingle,

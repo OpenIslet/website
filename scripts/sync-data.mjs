@@ -219,6 +219,9 @@ const release = {
     findings: manifest.counts.extracted_atomic_effects_total,
     cegScreened: manifest.counts.ceg_screened_records_total,
     cegStudies: manifest.counts.ceg_studies_total,
+    cegEmpiricalStudies: manifest.counts.ceg_empirical_primary_studies_total ?? manifest.counts.ceg_studies_total,
+    cegNonEmpiricalStudies:
+      manifest.counts.ceg_studies_total - (manifest.counts.ceg_empirical_primary_studies_total ?? manifest.counts.ceg_studies_total),
     cegArms: manifest.counts.ceg_arms_total,
     cegOutcomes: manifest.counts.ceg_outcomes_total,
     cegLinks: manifest.counts.ceg_blueprint_links_total,

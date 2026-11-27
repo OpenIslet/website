@@ -16,6 +16,10 @@ export interface OddsGate {
   designBPct: number;
   /** The estimate for Design X on its own, as a percentage from 0 to 100. */
   designXPct: number;
+  /** The modeled estimate for staged Mode-B Design Y-FullStack v2 @ Route 3P on its own (W_U3). */
+  designYPct: number;
+  /** The modeled estimate for staged Mode-B autologous D1b-Auto-C v2 @ Route 3P on its own (W_U3, screened p1 = 62%). */
+  designD1Pct: number;
   /** The conditional surviving-portfolio estimate when three designs are tested side by side. */
   threeArmPct: number;
   badge: string;
@@ -111,6 +115,8 @@ export const oddsGates: OddsGate[] = data.gates.map((g, i) => {
     singleArmPct: percent(g.singleArmPct, `${where}.singleArmPct`),
     designBPct: percent(g.designBPct, `${where}.designBPct`),
     designXPct: percent(g.designXPct, `${where}.designXPct`),
+    designYPct: percent((g as { designYPct?: unknown }).designYPct ?? g.designXPct, `${where}.designYPct`),
+    designD1Pct: percent((g as { designD1Pct?: unknown }).designD1Pct ?? g.singleArmPct, `${where}.designD1Pct`),
     threeArmPct: percent(g.threeArmPct, `${where}.threeArmPct`),
     badge: words(g.badge, `${where}.badge`),
     badgeKind: g.badgeKind as OddsKind,
@@ -132,6 +138,10 @@ export const oddsDesignA: number = oddsSingle;
 export const oddsDesignB: number = combine(oddsGates.map((g) => g.designBPct));
 /** All four hurdles cleared by Design X on its own. */
 export const oddsDesignX: number = combine(oddsGates.map((g) => g.designXPct));
+/** All four hurdles cleared by staged Mode-B Design Y-FullStack v2 @ Route 3P on its own (W_U3). */
+export const oddsDesignY: number = combine(oddsGates.map((g) => g.designYPct));
+/** All four hurdles cleared by staged Mode-B autologous D1b-Auto-C v2 @ Route 3P on its own (W_U3). */
+export const oddsDesignD1: number = combine(oddsGates.map((g) => g.designD1Pct));
 /** All four hurdles cleared by at least one same design when all three are tested side by side. */
 export const oddsThree: number = combine(oddsGates.map((g) => g.threeArmPct));
 
