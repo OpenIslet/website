@@ -1,0 +1,375 @@
+{
+  "metadata": {
+    "project": "OpenIslet Foundry \u2014 Tier-1 Clean-Room CC-BY-4.0 Target & Counter-Screen Registry",
+    "license": "CC-BY-4.0 (structural templates from wwPDB CC0 1.0; all distributed target ectodomain sequences verified 100% verbatim against public UniProtKB CC-BY-4.0 entries; historical allele cross-references from public IPD-IMGT/HLA outside the staged bundle; epitopes from peer-reviewed IEDB/PubMed literature)",
+    "created_utc": "2026-11-26",
+    "quarantine_policy": "Tier-1 clean-room targets and sequences (v1.1 + v1.3 Islet-SHIELD Component 2, CC-BY-4.0 / CC0 1.0) use 100% open-weights engines (BindCraft-V2, SolubleMPNN, Protenix-v1 Apache-2.0, local Boltz-2 MIT, OpenFold3 Apache-2.0, OpenMM 8.6.1). Inherited v1.2 Tier-2 hosted boltz-2.1 verification outputs (5 files) remain strictly isolated under LICENSE.txt Section 3 (Boltz PBC API ToS \u00a74.3).",
+    "release_version": "v1.3"
+  },
+  "hla_alleles_mature_ectodomains": {
+    "DQA1_05_01": {
+      "imgt_id": "DQA1*05:01:01:01",
+      "uniprot_ccby4": "P01909[24..206]",
+      "source": "UniProtKB P01909[24..206] (CC-BY-4.0); verified identical to HLA-DQA1*05:01 mature ectodomain",
+      "seq": "EDIVADHVASYGVNLYQSYGPSGQYTHEFDGDEQFYVDLGRKETVWCLPVLRQFRFDPQFALTNIAVLKHNLNSLIKRSNSTAATNEVPEVTVFSKSPVTLGQPNILICLVDNIFPPVVNITWLSNGHSVTEGVSETSFLSKSDHSFFKISYLTLLPSAEESYDCKVEHWGLDKPLLKHWEPE"
+    },
+    "DQA1_03_01": {
+      "imgt_id": "DQA1*03:01:01:01",
+      "uniprot_ccby4": "L8E864[24..207]",
+      "source": "UniProtKB L8E864[24..207] (CC-BY-4.0); verified identical to HLA-DQA1*03:01 mature ectodomain",
+      "seq": "EDIVADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATNEVPEVTVFSKSPVTLGQPNTLICLVDNIFPPVVNITWLSNGHSVTEGVSETSFLSKSDHSFFKISYLTFLPSADEIYDCKVEHWGLDEPLLKHWEPE"
+    },
+    "DQA1_02_01": {
+      "imgt_id": "DQA1*02:01:01:01",
+      "uniprot_ccby4": "A0A182DWG7[24..206]",
+      "source": "UniProtKB A0A182DWG7[24..206] (CC-BY-4.0); verified identical to HLA-DQA1*02:01 mature ectodomain",
+      "seq": "EDIVADHVASYGVNLYQSYGPSGQFTHEFDGDEEFYVDLERKETVWKLPLFHRLRFDPQFALTNIAVLKHNLNILIKRSNSTAATNEVPEVTVFSKSPVTLGQPNTLICLVDNIFPPVVNITWLSNGHSVTEGVSETSFLSKSDHSFFKISYLTFLPSADEIYDCKVEHWGLDEPLLKHWEPE"
+    },
+    "DQB1_02_01": {
+      "imgt_id": "DQB1*02:01:01:01",
+      "uniprot_ccby4": "Q5Y7D3[33..224]",
+      "source": "UniProtKB Q5Y7D3[33..224] (CC-BY-4.0); verified identical to HLA-DQB1*02:01 mature ectodomain",
+      "seq": "RDSPEDFVYQFKGMCYFTNGTERVRLVSRSIYNREEIVRFDSDVGEFRAVTLLGLPAAEYWNSQKDILERKRAAVDRVCRHNYQLELRTTLQRRVEPTVTISPSRTEALNHHNLLVCSVTDFYPAQIKVRWFRNDQEETAGVVSTPLIRNGDWTFQILVMLEMTPQRGDVYTCHVEHPSLQSPITVEWRAQS"
+    },
+    "DQB1_02_02": {
+      "imgt_id": "DQB1*02:02:01:01",
+      "uniprot_ccby4": "A0A0U5IHY9[33..224]",
+      "source": "UniProtKB A0A0U5IHY9[33..224] (CC-BY-4.0); verified identical to HLA-DQB1*02:02 mature ectodomain",
+      "seq": "RDSPEDFVYQFKGMCYFTNGTERVRLVSRSIYNREEIVRFDSDVGEFRAVTLLGLPAAEYWNSQKDILERKRAAVDRVCRHNYQLELRTTLQRRVEPTVTISPSRTEALNHHNLLVCSVTDFYPAQIKVRWFRNGQEETAGVVSTPLIRNGDWTFQILVMLEMTPQRGDVYTCHVEHPSLQSPITVEWRAQS"
+    },
+    "DQB1_03_02": {
+      "imgt_id": "DQB1*03:02:01:01",
+      "uniprot_ccby4": "U3PYM0[33..224]",
+      "source": "UniProtKB U3PYM0[33..224] (CC-BY-4.0); verified identical to HLA-DQB1*03:02 mature ectodomain",
+      "seq": "RDSPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRVEPTVTISPSRTEALNHHNLLVCSVTDFYPAQIKVRWFRNDQEETTGVVSTPLIRNGDWTFQILVMLEMTPQRGDVYTCHVEHPSLQNPIIVEWRAQS"
+    }
+  },
+  "hla_heterodimers": {
+    "DQ2_5_cis": {
+      "alpha": "DQA1_05_01",
+      "beta": "DQB1_02_01",
+      "cc0_template": "templates_cc0/1S9V.cif",
+      "clinical_role": "DR3-DQ2.5 primary T1D & celiac risk heterodimer"
+    },
+    "DQ8_cis": {
+      "alpha": "DQA1_03_01",
+      "beta": "DQB1_03_02",
+      "cc0_template": "templates_cc0/8VDU.cif",
+      "clinical_role": "DR4-DQ8 primary T1D risk heterodimer"
+    },
+    "DQ8_trans": {
+      "alpha": "DQA1_05_01",
+      "beta": "DQB1_03_02",
+      "cc0_template": "templates_cc0/8VDU.cif",
+      "clinical_role": "Highest-risk DR3/DR4 heterozygous trans-dimer (odds ratio >16 in T1D)"
+    },
+    "DQ2_5_trans": {
+      "alpha": "DQA1_03_01",
+      "beta": "DQB1_02_01",
+      "cc0_template": "templates_cc0/1S9V.cif",
+      "clinical_role": "DR3/DR4 reciprocal trans-dimer"
+    },
+    "DQ2_2": {
+      "alpha": "DQA1_02_01",
+      "beta": "DQB1_02_02",
+      "cc0_template": "templates_cc0/1S9V.cif",
+      "clinical_role": "DQ2.2 homolog for cross-allotype breadth check"
+    }
+  },
+  "islet_shield_peptides": {
+    "on_target_dq2_and_trans": {
+      "HIP11_15mer": {
+        "seq": "SLQPLALEAEDLQVG",
+        "core_canonical": "PLALEAEDL",
+        "core_gse8e3_shifted": "LQPLALEAE",
+        "source": "Human proinsulin C-peptide/C-peptide hybrid (UniProt P01308 C-pep[20..26] + C-pep[1..8]; Wiles et al., Front. Immunol. 2021, PMID 34113344; E2/DQ2 minimal QPLALEAED, GSE.8E3/DQ8-trans minimal LQPLALEAE)"
+      },
+      "HIP11_E2_gg": {
+        "seq": "GGSLQPLALEAEDLGG",
+        "note": "GSE.8E3 / E2-register flank probe (neutral GG flanks)"
+      },
+      "HIP11_E2_ntrim": {
+        "seq": "QPLALEAEDLQVG",
+        "note": "Forces P1=Q/P1=P canonical PLALEAEDL vs QPLALEAED alignment"
+      },
+      "HIP11_E2_ctrim": {
+        "seq": "SLQPLALEAEGG",
+        "note": "Isolates shifted LQPLALEAE register (removes DLQVG C-term)"
+      },
+      "PI_48_63_Cpep": {
+        "seq": "PGAGSLQPLALEGSLQ",
+        "note": "Proinsulin 48-63 (native C-peptide flanking N-term P48)"
+      },
+      "PI_49_64_Cpep": {
+        "seq": "GAGSLQPLALEGSLQK",
+        "note": "Canonical Proinsulin 49-64 (Mannering / So et al. DQ2.5/DQ8-trans C-peptide epitope)"
+      }
+    },
+    "on_target_dq8": {
+      "HIP6_InsC_IAPP_WT": {
+        "seq": "GQVELGGGNAVEVLK",
+        "core_9mer": "ELGGGNAVE",
+        "source": "InsC-IAPP2 hybrid insulin peptide (HIP6 in Delong/Wiles nomenclature; PDB 8VDU is HLA-DQ8 + engineered Cys14 disulfide-trapped peptide, no TCR; WT is L14)"
+      },
+      "InsB_9_23_WT": {
+        "seq": "SHLVEALYLVCGERG",
+        "core_R2": "EALYLVCGE",
+        "core_R3": "ALYLVCGER",
+        "source": "PDB 1JK8 (InsB:9-23 bound in register B:13-21, EALYLVCGE) / 6DFX (R3 mimotope) \u2014 comparator only for register discrimination"
+      }
+    },
+    "counter_screen_celiac_6": {
+      "gliadin_alpha1a": "LQPFPQPELPY",
+      "gliadin_alpha2": "PQPELPYPQPE",
+      "gliadin_omega1": "QPFPQPEQPFPW",
+      "gliadin_gamma1": "PQQPQQSFPEQEA",
+      "gliadin_gamma2": "IIQPEQPAQLP",
+      "glutenin_L1": "PFSEQEQPVLP"
+    },
+    "counter_screen_viral_and_self": {
+      "CLIP1": "PVSKMRMATPLLMQA",
+      "EBV_EBNA1": "PQGCRLTPLSRLPFG",
+      "Flu_HA_306": "PKYVKQNTLKLAT",
+      "CMV_pp65": "AGILARNLVPMVATV",
+      "GAD65_274": "IAFTSEHSHFSLK"
+    }
+  },
+  "islet_sort_cd49a": {
+    "target_ITGA1_WT_VWFA": {
+      "uniprot": "P56199",
+      "range_uniprot": "161..360",
+      "cc0_template": "templates_cc0/1PT6.cif",
+      "seq": "IAPVQECSTQLDIVIVLDGSNSIYPWDSVTAFLNDLLERMDIGPKQTQVGIVQYGENVTHEFNLNKYSSTEEVLVAAKKIVQRGGRQTMTALGIDTARKEAFTEARGARRGVKKVMVIVTDGESHDNHRLKKVIQDCEDENIQRFSIAILGSYNRGNLSTEKFVEEIKSIASEPTEKHFFNVSDELALVTIVKTLGERIF",
+      "n_glycan_sites_1based_in_construct": [
+        57,
+        157,
+        181
+      ],
+      "n_glycan_sites_uniprot": [
+        217,
+        317,
+        341
+      ],
+      "midas_mg_site_1based_in_construct": [
+        18,
+        20,
+        22,
+        88,
+        121
+      ],
+      "note": "WT human P56199[161..360] I-domain (fixes 1PT6 crystal mutations K198E and T254I in canonical P56199 numbering); Asn217 and Asn341 are experimentally observed N-glycans (PMID 19159218), Asn317 is UniProt sequence-predicted."
+    },
+    "paralogs_counter_screen": {
+      "ITGA2_CD49b_VWFA_full200": {
+        "uniprot": "P17301",
+        "range_uniprot": "163..362",
+        "seq": "SPATQPCPSLIDVVVVCDESNSIYPWDAVKNFLEKFVQGLDIGPTKTQVGLIQYANNPRVVFNLNTYKTKEEMIVATSQTSQYGGDLTNTFGAIQYARKYAYSAASGGRRSATKVMVVVTDGESHDGSMLKAVIDQCNHDNILRFGIAVLGYLNRNALDTKNLIKEIKAIASIPTERYFFNVSDEAALLEKAGTLGEQIF"
+      },
+      "ITGA2_CD49b_VWFA_legacy_trunc178": {
+        "uniprot": "P17301",
+        "range_uniprot": "188..365",
+        "note": "Legacy v1.0 truncated construct (omitted N-term 25 aa & MIDAS DESNS); superseded by ITGA2_CD49b_VWFA_full200.",
+        "seq": "WDAVKNFLEKFVQGLDIGPTKTQVGLIQYANNPRVVFNLNTYKTKEEMIVATSQTSQYGGDLTNTFGAIQYARKYAYSAASGGRRSATKVMVVVTDGESHDGSMLKAVIDQCNHDNILRFGIAVLGYLNRNALDTKNLIKEIKAIASIPTERYFFNVSDEAALLEKAGTLGEQIFSIE"
+      },
+      "ITGA10_VWFA": {
+        "uniprot": "O75578",
+        "range_uniprot": "167..350",
+        "seq": "DVVIVLDGSNSIYPWSEVQTFLRRLVGKLFIDPEQIQVGLVQYGESPVHEWSLGDFRTKEEVVRAAKNLSRREGRETKTAQAIMVACTEGFSQSHGGRPEAARLLVVVTDGESHDGEELPAALKACEAGRVTRYGIAVLGHYLRRQRDPSSFLREIRTIASDPDERFFFNVTDEAALTDIVDAL"
+      },
+      "ITGA11_VWFA": {
+        "uniprot": "Q9UKX5",
+        "range_uniprot": "164..345",
+        "seq": "DIVIVLDGSNSIYPWVEVQHFLINILKKFYIGPGQIQVGVVQYGEDVVHEFHLNDYRSVKDVVEAASHIEQRGGTETRTAFGIEFARSEAFQKGGRKGAKKVMIVITDGESHDSPDLEKVIQQSERDNVTRYAVAVLGYYNRRGINPETFLNEIKYIASDPDDKHFFNVTDEAALKDIVDAL"
+      }
+    }
+  },
+  "islet_guard_thbd_benchmark": {
+    "THBD_EGF4_6_WT": {
+      "uniprot": "P07204",
+      "range_uniprot": "363..480",
+      "cc0_template": "templates_cc0/1DX5.cif",
+      "seq": "VEPVDPCFRANCEYQCQPLNQTSYLCVCAEGFAPIPHEPHRCQMFCNQTACPADCDPNTQASCECPEGYILDDGFICTDIDECENGGFCSGVCHNLPGTFECICGPDSALARHIGTDC",
+      "n_glycan_sites_1based_in_construct": [
+        20,
+        47
+      ],
+      "n_glycan_sites_uniprot": [
+        382,
+        409
+      ],
+      "oxidation_triad_pos_1based": 44,
+      "oxidation_triad_uniprot": 406,
+      "variants": {
+        "WT": "M406 (mature M388)",
+        "M406L": "L406 (mature M388L oxidation-resistant benchmark; Glaser et al. J. Clin. Invest. 1992 PMID 1334978; Clarke et al. J. Biol. Chem. 1993 PMID 8384206 reported ~2x Protein C cofactor gain)",
+        "M406I": "I406 (mature M388I comparator; experimentally tested alongside M388L in Clarke et al., J. Biol. Chem. 1993, PMID 8384206)"
+      }
+    }
+  },
+  "pre_registered_gates": {
+    "G_consensus": {
+      "min_boltz2_iptm": 0.6,
+      "min_protenix_iptm": 0.6,
+      "max_cross_engine_dock_ca_rmsd_A": 3.5,
+      "min_peptide_contact_fraction": 0.35,
+      "max_dq_beta_contact_fraction": 0.9,
+      "min_seed_convergence_cluster": "3/4 or 4/4 within 2.5 A complete-link all-pairs",
+      "max_offtarget_iptm": 0.25,
+      "celiac_6_of_6_required": true,
+      "scrambled_cdr_null_required": true,
+      "explicit_solvent_md_ns": 10.0,
+      "max_md_interface_rmsd_A": 3.5,
+      "min_md_peptide_contact_retention": 0.7
+    }
+  },
+  "islet_shield_comp2_dq8_insb_panel": {
+    "metadata": {
+      "program": "Islet-SHIELD-2",
+      "target": "HLA-DQ8 (DQA1*03:01 + DQB1*03:02) + native human InsB:9-23 (Register-3 diabetogenic frame)",
+      "license": "CC-BY-4.0 / Apache-2.0 / MIT (100% open-weights; zero AlphaFold 3, zero non-commercial models)",
+      "tcr_overlap_reference": "PDB 6DFX (HLA-DQ8 + DQ8-p8E9E InsB-R3 mimotope + human diabetogenic TCR T1D3, wwPDB CC0 1.0)",
+      "register2_comparator": "PDB 1JK8 (HLA-DQ8 + InsB:9-23 in Register-2 EALYLVCGE, wwPDB CC0 1.0)",
+      "critical_guardrail": "Must bind native WT human InsB:9-23 (SHLVEALYLVCGERG) in Register-3 (not only 6DFX p8E9E mimotope) with >=35% peptide contact share, <=90% DQbeta wall share, >=70% T1D3 TCR steric overlap on 6DFX, and <=0.25 off-target iPTM across the full HLA-DQ8 sweep."
+    },
+    "hla_ectodomains_uniprot_ccby4": {
+      "DQA1_03_01": {
+        "uniprot": "L8E864[24..207]",
+        "seq": "EDIVADHVASYGVNLYQSYGPSGQYSHEFDGDEEFYVDLERKETVWQLPLFRRFRRFDPQFALTNIAVLKHNLNIVIKRSNSTAATNEVPEVTVFSKSPVTLGQPNTLICLVDNIFPPVVNITWLSNGHSVTEGVSETSFLSKSDHSFFKISYLTFLPSADEIYDCKVEHWGLDEPLLKHWEPE"
+      },
+      "DQB1_03_02": {
+        "uniprot": "U3PYM0[33..224]",
+        "seq": "RDSPEDFVYQFKGMCYFTNGTERVRLVTRYIYNREEYARFDSDVGVYRAVTPLGPPAAEYWNSQKEVLERTRAELDTVCRHNYQLELRTTLQRRVEPTVTISPSRTEALNHHNLLVCSVTDFYPAQIKVRWFRNDQEETTGVVSTPLIRNGDWTFQILVMLEMTPQRGDVYTCHVEHPSLQNPIIVEWRAQS"
+      },
+      "DQA1_05_01": {
+        "uniprot": "P01909[24..206]",
+        "seq": "EDIVADHVASYGVNLYQSYGPSGQYTHEFDGDEQFYVDLGRKETVWCLPVLRQFRFDPQFALTNIAVLKHNLNSLIKRSNSTAATNEVPEVTVFSKSPVTLGQPNILICLVDNIFPPVVNITWLSNGHSVTEGVSETSFLSKSDHSFFKISYLTLLPSAEESYDCKVEHWGLDKPLLKHWEPE"
+      },
+      "DQB1_02_01": {
+        "uniprot": "Q5Y7D3[33..224]",
+        "seq": "RDSPEDFVYQFKGMCYFTNGTERVRLVSRSIYNREEIVRFDSDVGEFRAVTLLGLPAAEYWNSQKDILERKRAAVDRVCRHNYQLELRTTLQRRVEPTVTISPSRTEALNHHNLLVCSVTDFYPAQIKVRWFRNDQEETAGVVSTPLIRNGDWTFQILVMLEMTPQRGDVYTCHVEHPSLQSPITVEWRAQS"
+      }
+    },
+    "cocktail_partner": {
+      "IsletSHIELD_1_QF09_pI2": "APPHSPMFRAIQRLIESGEFRLYRKTLRENPQSAKMSSTEFMQLVEAGRIEEAIEEMK"
+    },
+    "on_target_peptides": {
+      "InsB_9_23_WT": {
+        "seq": "SHLVEALYLVCGERG",
+        "source": "UniProt P01308[33..47] (verbatim native human Insulin B:9-23)",
+        "target_register": "Register-3 (6DFX frame; native WT core ALYLVCGER / LVEALYLVCGERG)"
+      },
+      "InsB_12_23_WT_trimmed": {
+        "seq": "VEALYLVCGERG",
+        "source": "UniProt P01308[36..47] (native WT 12-mer matching 6DFX resolved groove span)",
+        "target_register": "Register-3 (6DFX frame)"
+      },
+      "InsB_6DFX_p8E9E_mimotope": {
+        "seq": "VEELYLVAGEEG",
+        "source": "PDB 6DFX chain B[1..12] (CC0 1.0; A14E/C19A/R22E Register-3 trapping mimotope for exact T1D3 TCR overlap verification)",
+        "target_register": "Register-3 (exact 6DFX crystal)"
+      }
+    },
+    "off_target_peptides_dq8": {
+      "DQ8_CLIP1": {
+        "seq": "PVSKMRMATPLLMQA",
+        "category": "invariant_chain",
+        "source": "Human CD74 CLIP1 (UniProt P04233)"
+      },
+      "DQ8_self_TFRC": {
+        "seq": "IPVQTISRAAAEKLFG",
+        "category": "eluted_human_self",
+        "source": "MS-eluted HLA-DQ8 self-peptide (Transferrin receptor 1 P02786; IEDB PMID:7865457)"
+      },
+      "DQ8_self_HSP60": {
+        "seq": "IPALDSLTPANEDQK",
+        "category": "eluted_human_self",
+        "source": "MS-eluted HLA-DQ8 acidic self-peptide (Mitochondrial HSP60 P10809; IEDB PMID:26707565)"
+      },
+      "DQ8_self_ACTA2": {
+        "seq": "EEETTALVCDNGSG",
+        "category": "eluted_human_self",
+        "source": "MS-eluted HLA-DQ8 acidic self-peptide (Actin P63267; IEDB PMID:25135637)"
+      },
+      "DQ8_self_F8_acidic": {
+        "seq": "AWAYFSDVDLEKDVH",
+        "category": "eluted_human_self",
+        "source": "MS-eluted HLA-DQ8 acidic self-peptide (Coagulation factor VIII P00451; IEDB PMID:31556206)"
+      },
+      "DQ8_self_IGKC": {
+        "seq": "AAPSVFIFPPSDEQLK",
+        "category": "eluted_human_self",
+        "source": "Human HLA-DQ8 self-peptide (Ig kappa constant P01834; IEDB PMID:9652824)"
+      },
+      "DQ8_InsA_native": {
+        "seq": "GIVEQCCTSICSLYQ",
+        "category": "native_insulin_control",
+        "source": "UniProt P01308[90..104] (native human Insulin A:1-15)"
+      },
+      "DQ8_Cpep_native": {
+        "seq": "EAEDLQVGQVELGGG",
+        "category": "native_proinsulin_control",
+        "source": "UniProt P01308[57..71] (native human proinsulin C-peptide N-term)"
+      },
+      "DQ8_glia_alpha1": {
+        "seq": "SGEGSFQPSQENPQ",
+        "category": "celiac_dq8",
+        "source": "Deamidated celiac DQ8-glia-alpha1 (core EGSFQPSQE; PDB 5KS9 / Sollid et al.)"
+      },
+      "DQ8_glia_gamma1a": {
+        "seq": "PQQEQPQQPFPQQP",
+        "category": "celiac_dq8",
+        "source": "Deamidated celiac DQ8-glia-gamma1a (core EQPQQPFPQ intact; Sollid/Tye-Din nomenclature)"
+      },
+      "DQ8_glia_gamma1b": {
+        "seq": "PQQEQPQQPYPEQPQ",
+        "category": "celiac_dq8",
+        "source": "Deamidated celiac DQ8-glia-gamma1b (core EQPQQPYPE; Sollid/Tye-Din nomenclature)"
+      },
+      "DQ8_EBV_EBNA1": {
+        "seq": "PQGCRLTPLSRLPFG",
+        "category": "viral",
+        "source": "EBV EBNA1 control (matches v1.1 clean-room panel)"
+      },
+      "DQ8_Flu_HA306": {
+        "seq": "PKYVKQNTLKLAT",
+        "category": "viral",
+        "source": "Influenza HA 306-318 control (matches v1.1 clean-room panel)"
+      },
+      "DQ8_CMV_pp65": {
+        "seq": "AGILARNLVPMVATV",
+        "category": "viral",
+        "source": "CMV pp65 control (matches v1.1 clean-room panel)"
+      }
+    },
+    "pre_registered_gates": {
+      "binder_len_range": [
+        50,
+        70
+      ],
+      "max_cys": 0,
+      "forbidden_motifs": [
+        "NG",
+        "NS",
+        "DG",
+        "DS"
+      ],
+      "target_pI_range": [
+        6.5,
+        8.0
+      ],
+      "min_protenix_iptm": 0.6,
+      "min_boltz2_iptm": 0.6,
+      "max_cross_engine_rmsd_A": 3.5,
+      "max_best3_seed_cl_A": 2.5,
+      "max_clashes_lt_2A": 0,
+      "min_peptide_contact_share": 0.35,
+      "max_dqbeta_wall_share": 0.9,
+      "min_6dfx_t1d3_tcr_overlap": 0.7,
+      "max_offtarget_iptm": 0.25,
+      "max_cocktail_dimer_iptm": 0.25,
+      "md_ns": 10.0,
+      "max_md_interface_rmsd_A": 3.5,
+      "min_md_peptide_contact_retention": 0.7
+    }
+  }
+}

@@ -1,6 +1,61 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-11-29",
+    "title": "Kazmi 2026 curated mouse allograft survival record, THBD discovery indexing, and scoped OQ-020 citation",
+    "summary": "Credited to giufra (@frafra013): replaces the caption-only legacy Ring-1 record for Kazmi et al. 2026 (PMID:41842939, PMC13232006) with a curated Tier 4 mouse allograft record restoring primary survival outcomes (8/11 at 120-330 d) and THBD discovery indexing (9 to 10 studies), and adds a scoped OQ-020 reference with zero change to designs, frozen Stage-0 contracts, or live odds (+0.00 pp).",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Registered PMID:41842939 in CURATED_LANDMARK_PMIDS with Tier_4_Rodent_or_Xenogeneic_Only, four mouse allograft arms plus a separate day-3 non-transplant baseline, Results survival outcomes, preserved Fig. 1 viability/GSIS nulls, THBD discovery indexing, cleaned mechanism arrows, and an internal 53/82 d vs 52/108 d date-discrepancy flag (DEC-117; 0 of 2,160 stacks changed)."
+      },
+      {
+        "kind": "changed",
+        "text": "Added PMID:41842939 to OQ-020 strictly as the newer mouse allograft outcome reference alongside Turan 2024 without attributing prior-paper 6 h / 48 h surface persistence half-lives to Kazmi 2026."
+      }
+    ],
+    "contribution": "IIP-0038"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-11-29",
+    "title": "Route 1 peroxide-to-SERPINB9 and induced safety-switch qualification note plus OQ-002/005/012 sync",
+    "summary": "Credited to giufra (@frafra013): publishes docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md (DEC-116), cross-links OQ-002, OQ-005 (Designs A and X only) and OQ-012, syncs OQ-002 with Layer 2/3 ARM6 C341S vs C341S/C342S scope, and repairs OQ-005 2.5 uM citation provenance with zero change to frozen LIMS contracts, ARM6, GY-026 canonical rule, or live odds (+0.00 pp).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published manifest-pinned companion research note docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md scoping cell-free WT, C341S and C341S/C342S granzyme B kinetics across 0-100 uM H2O2 (+ 100 uM DTT) and resting-vs-IFN-induced 10 nM AP1903 bulk-kill parity strictly separate from OQ-012 < 1e-8 MCB regrowth bounds (DEC-116)."
+      },
+      {
+        "kind": "changed",
+        "text": "Cross-linked OQ-002, OQ-005 (scoped strictly to CaO2-bearing Designs A and X), and OQ-012, synced OQ-002 with Layer 2/3 ARM6 scope, and clarified public GY-026 explanatory wording without modifying GY-026 canonical six-item rule."
+      },
+      {
+        "kind": "fixed",
+        "text": "Repaired OQ-005 citation layout so the 2.5 and 5.0 uM H2O2 engineering limits cite their Layer 4 provenance (Neal 2016, Lenzen 1996, Balboa 2022, Matsuoka 2010, Cianciaruso 2017) rather than trailing Demine 2020."
+      }
+    ],
+    "contribution": "IIP-0037"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-11-29",
+    "title": "Oshima 2026 human co-culture tier repair and scoped OQ-003 bystander background note",
+    "summary": "Credited to giufra (@frafra013): fixes the legacy Ring-1 record for Oshima et al. 2026 (PMID:41218919) from rodent Tier 4 to human beta-cell and CD8+ T-cell co-culture Tier 2B (three separated arms) and adds scoped bystander-dysfunction context to OQ-003 with zero change to designs, frozen Stage-0 contracts, or live odds (+0.00 pp).",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Reclassified Oshima et al. 2026 (PMID:41218919) from Tier_4_Rodent_or_Xenogeneic_Only / Rodent_Primary_Islet to Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture / EndoC_betaH1_or_H2_H3 across three separated arms (DEC-115; 0 of 2,160 stacks changed)."
+      },
+      {
+        "kind": "changed",
+        "text": "Added scoped background prose in OQ-003 citing Oshima 2026 for nonlethal bystander dysfunction in human beta cells while keeping indirect recipient HLA-II presentation and IL-1/FasL killing open."
+      }
+    ],
+    "contribution": "IIP-0036"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-11-27",
     "title": "Autologous D1b-Auto-C v2 Mode-B donors, 45-cell D1 Stage-0 contract, 5-arm 2^20 portfolio & pure-Python verifier, +10 Ring-1 / +6 CEG studies, and #odds 5-arm update (~62% modular)",
     "summary": "Stages five non-executable single-AAV6 autologous D1b-Auto-C v2 Mode-B reference donors (SHA-256 36b5c381...1974; 33 -> 38 product definitions bound to ROUTE_3P_MODULAR_PLANAR_ENVELOPE), publishes a versioned 45-cell (5 x 9) Stage-0 gate contract in stage0_decision_tree_v1.json and Playbook section 4.1.20 (leaving all 17 protected files including wetlab_contract.py, ingest_wetlab_results.py, wetlab_endpoint_contract_v0.8.0.json at 366/77/122, frozen IIP-0033/IIP-0034, Pareto, and 8 prior FASTAs 0-byte untouched), ships 2^20 5-arm autologous portfolio data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json (SHA-256 31320c0e...83ff99) and pure-Python cross-runtime verifier scripts/verify_iip0035_d1b_auto_and_portfolio.py (SHA-256 9361b7ba...a554), adds 10 curated primary Ring-1 studies (594 -> 604 studies, 693 -> 708 arms, 3,158 -> 3,174 effects) and 6 net-new Context-Evidence Graph records (1,176 -> 1,182 records, 7,749 arms, 14,175 outcomes, 2,494 links [2,273 eligible / 221 ineligible]), and updates /blueprint#odds to display the staged 5-arm computational portfolio headline (about 62% modular / 61.59% exact, 60.64% locked, 66.41% ceiling under conservative zero-H3-lift W_U3 at p1 = 0.62) alongside the unchanged core 3-design baseline (about 54% / 54.12% modular, 50.78% locked, 57.92% ceiling).",

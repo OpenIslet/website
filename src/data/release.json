@@ -1,6 +1,6 @@
 {
-  "source_manifest_sha256": "23a890677bc581ae987dc36c3ec122f77043f901f9d56e313e9e9987e0a18069",
-  "source_ranking_sha256": "edd3bcee3f961556740bb6fded8e1dc298a01b2eb97248218bdd033ab070081e",
+  "source_manifest_sha256": "b5d0e9ee276ed2f4bb2bed8af2144d0c7ecaeede712c37e648e221196a3cdfe9",
+  "source_ranking_sha256": "b52dada7c5c6aba5c78aca171f284982b5e1ec0b31111b9c5aa4a3400ca41fb6",
   "champion_challenger_portfolio": {
     "slots": {
       "A": {
@@ -204,7 +204,7 @@
   "date": "2026-11-01",
   "counts": {
     "studies": 604,
-    "arms": 708,
+    "arms": 714,
     "findings": 3174,
     "cegScreened": 3942,
     "cegStudies": 1182,
@@ -219,7 +219,7 @@
     "graveyardRules": 28,
     "graveyardGridRules": 10,
     "graveyardOffGridRules": 18,
-    "pinnedFiles": 1505,
+    "pinnedFiles": 1507,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,

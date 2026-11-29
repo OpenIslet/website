@@ -1030,5 +1030,87 @@
       "kind": "changed_blueprint",
       "note": "Stages five single-AAV6 autologous D1b-Auto-C v2 Mode-B donors (SHA-256 36b5c381...1974; 33 -> 38 products), publishes 45-cell Stage-0 contract & Playbook s4.1.20 (17 protected files incl. 366-endpoint LIMS untouched), ships 2^20 5-arm portfolio (31320c0e...83ff99) & pure-Python verifier (9361b7ba...a554), and expands Ring-1 to 604 studies and CEG to 1,182 records."
     }
+  },
+  {
+    "id": "IIP-0036",
+    "date": "2026-11-28",
+    "decided": "2026-11-29",
+    "title": "Oshima 2026 is filed as rodent-only but is a human beta-cell / human CD8+ T-cell coculture",
+    "summary": "Documents that the legacy Ring-1 study card for Oshima et al. 2026 (PMID:41218919) mislabels an all-human beta-cell and CD8+ T-cell co-culture study as rodent-only Tier 4, contradicting its own stored abstract quote.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "evidence",
+      "note": "Reclassified Oshima et al. 2026 (PMID:41218919) in Ring-1 and the website mirror from rodent-only Tier 4 to human beta-cell and CD8+ T-cell co-culture Tier 2B (three separated arms), added scoped nonlethal bystander-dysfunction context to OQ-003, and queued PMID:39626097 for separate curation (0 of 2,160 stacks changed; +0.00 pp)."
+    }
+  },
+  {
+    "id": "IIP-0037",
+    "date": "2026-11-28",
+    "decided": "2026-11-29",
+    "title": "SerpinB9's redox-sensitive loop is never qualified against the graft's own peroxide",
+    "summary": "Flags that Route 1 (Designs A and X) checks CaO2 peroxide limits and resting SERPINB9 kinetics separately without testing SERPINB9 under peroxide or induced-state AP1903 safety-switch parity, and highlights OQ-002/OQ-005/OQ-012 documentation drift.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "open_question",
+      "note": "Published docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md (DEC-116), cross-linked OQ-002, OQ-005 (Designs A and X only) and OQ-012, synced OQ-002 with Layer 2/3 ARM6 C341S vs C341S/C342S scope, repaired OQ-005's 2.5 µM citation provenance, and clarified public GY-026 prose while keeping frozen LIMS, ARM6, GY-026's canonical rule, and live odds unchanged (+0.00 pp)."
+    }
+  },
+  {
+    "id": "IIP-0038",
+    "date": "2026-11-28",
+    "decided": "2026-11-29",
+    "title": "Kazmi 2026 was extracted from figure legends only, dropping thrombomodulin and the paper's primary survival outcome",
+    "summary": "Documents that the legacy Ring-1 extraction for Kazmi et al. 2026 (PMID:41842939) sourced all eight findings from figure captions alone, omitting mouse allograft survival outcomes and THBD discovery indexing while mislabeling the study as Tier 2B.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "evidence",
+      "note": "Registered PMID:41842939 in CURATED_LANDMARK_PMIDS with a curated Tier 4 mouse allograft override capturing transplant survival (8/11 at 120–330 d), THBD discovery indexing (9 to 10 studies), genuine Fig. 1 nulls, cleaned mechanism arrows, and the 53/82 d vs 52/108 d date-discrepancy flag, and cited it in OQ-020 for allograft outcome (0 of 2,160 stacks changed; +0.00 pp)."
+    }
   }
 ]

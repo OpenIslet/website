@@ -36,7 +36,7 @@
   },
   {
     "added": "2026-11-21",
-    "check": "Use 2A-free FSP1 instead of GPX4; test matched 10 nM AP1903 iCasp9 kill non-inferiority before combining any anti-apoptotic gene or CD64t; screen any complement chimera seam for MHC-I/II peptides and membrane-tethered cleavage; require isogenic stem-cell islet benchmarks rather than non-islet lines; and test Treg and CXCL10 responses if exploring local CTLA4-Ig or A20.",
+    "check": "Use 2A-free FSP1 instead of GPX4; test matched 10 nM AP1903 iCasp9 kill non-inferiority before combining any anti-apoptotic gene or CD64t; screen any complement chimera seam for MHC-I/II peptides and membrane-tethered cleavage; require isogenic stem-cell islet benchmarks rather than non-islet lines; and test Treg and CXCL10 responses if exploring local CTLA4-Ig or A20. (Under IIP-0037, the induced-vs-resting 10 nM AP1903 bulk-kill parity check for any promoted SERPINB9 redox variant is tracked as an additive qualification note in OQ-002 and OQ-012 rather than expanding GY-026's canonical six-item block list.)",
     "contribution": "IIP-0032",
     "id": "GY-026",
     "idea": "Add canonical GPX4 coding sequence without its native SECIS RNA element, overexpress XIAP beside the caspase-9 safety switch, tether a short-stalk CR1(SCR1-10) chimera, promote constitutive TXNIP knockout into active stem-cell islet product stacks, treat finite oral baricitinib as lasting tolerance, or pair CD64t antibody capture with an antibody-triggered kill switch.",

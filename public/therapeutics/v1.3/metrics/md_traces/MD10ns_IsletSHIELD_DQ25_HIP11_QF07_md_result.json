@@ -1,0 +1,1018 @@
+{
+  "name": "MD10ns_IsletSHIELD_DQ25_HIP11_QF07",
+  "status": "ok",
+  "engine": "openmm_amber14_tip3pfb_cuda",
+  "license": "MIT/LGPL",
+  "duration_ns": 10.0,
+  "n_atoms_solvated": 145839,
+  "ref_target_res_contacts": 52,
+  "ref_peptide_res_contacts": 11,
+  "ref_peptide_atom_contacts": 82,
+  "last_quarter_mean_binder_rmsd_A": 2.758,
+  "last_quarter_mean_binder_internal_rmsd_A": 1.363,
+  "last_quarter_mean_target_contact_retention": 0.585,
+  "last_quarter_mean_peptide_contact_retention": 0.552,
+  "pass_md_gate": false,
+  "trace": [
+    {
+      "time_ns": 0.1,
+      "complex_ca_rmsd_A": 0.842,
+      "binder_on_target_ca_rmsd_A": 1.012,
+      "binder_internal_ca_rmsd_A": 0.677,
+      "target_contact_retention": 0.846,
+      "peptide_contact_retention": 0.909,
+      "peptide_atom_contact_retention": 0.573,
+      "peptide_atom_contacts_live": 52
+    },
+    {
+      "time_ns": 0.2,
+      "complex_ca_rmsd_A": 1.012,
+      "binder_on_target_ca_rmsd_A": 1.441,
+      "binder_internal_ca_rmsd_A": 0.837,
+      "target_contact_retention": 0.827,
+      "peptide_contact_retention": 0.909,
+      "peptide_atom_contact_retention": 0.707,
+      "peptide_atom_contacts_live": 68
+    },
+    {
+      "time_ns": 0.3,
+      "complex_ca_rmsd_A": 1.228,
+      "binder_on_target_ca_rmsd_A": 1.431,
+      "binder_internal_ca_rmsd_A": 0.994,
+      "target_contact_retention": 0.885,
+      "peptide_contact_retention": 0.909,
+      "peptide_atom_contact_retention": 0.659,
+      "peptide_atom_contacts_live": 59
+    },
+    {
+      "time_ns": 0.4,
+      "complex_ca_rmsd_A": 1.19,
+      "binder_on_target_ca_rmsd_A": 1.62,
+      "binder_internal_ca_rmsd_A": 0.744,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.818,
+      "peptide_atom_contact_retention": 0.622,
+      "peptide_atom_contacts_live": 51
+    },
+    {
+      "time_ns": 0.5,
+      "complex_ca_rmsd_A": 1.059,
+      "binder_on_target_ca_rmsd_A": 1.01,
+      "binder_internal_ca_rmsd_A": 0.761,
+      "target_contact_retention": 0.923,
+      "peptide_contact_retention": 0.909,
+      "peptide_atom_contact_retention": 0.695,
+      "peptide_atom_contacts_live": 60
+    },
+    {
+      "time_ns": 0.6,
+      "complex_ca_rmsd_A": 1.453,
+      "binder_on_target_ca_rmsd_A": 2.11,
+      "binder_internal_ca_rmsd_A": 1.0,
+      "target_contact_retention": 0.846,
+      "peptide_contact_retention": 0.818,
+      "peptide_atom_contact_retention": 0.695,
+      "peptide_atom_contacts_live": 59
+    },
+    {
+      "time_ns": 0.7,
+      "complex_ca_rmsd_A": 1.526,
+      "binder_on_target_ca_rmsd_A": 2.629,
+      "binder_internal_ca_rmsd_A": 0.858,
+      "target_contact_retention": 0.885,
+      "peptide_contact_retention": 0.818,
+      "peptide_atom_contact_retention": 0.61,
+      "peptide_atom_contacts_live": 50
+    },
+    {
+      "time_ns": 0.8,
+      "complex_ca_rmsd_A": 1.595,
+      "binder_on_target_ca_rmsd_A": 3.045,
+      "binder_internal_ca_rmsd_A": 0.979,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.573,
+      "peptide_atom_contacts_live": 52
+    },
+    {
+      "time_ns": 0.9,
+      "complex_ca_rmsd_A": 1.42,
+      "binder_on_target_ca_rmsd_A": 2.111,
+      "binder_internal_ca_rmsd_A": 1.039,
+      "target_contact_retention": 0.827,
+      "peptide_contact_retention": 0.818,
+      "peptide_atom_contact_retention": 0.5,
+      "peptide_atom_contacts_live": 55
+    },
+    {
+      "time_ns": 1.0,
+      "complex_ca_rmsd_A": 1.356,
+      "binder_on_target_ca_rmsd_A": 2.118,
+      "binder_internal_ca_rmsd_A": 1.048,
+      "target_contact_retention": 0.769,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.427,
+      "peptide_atom_contacts_live": 58
+    },
+    {
+      "time_ns": 1.1,
+      "complex_ca_rmsd_A": 1.609,
+      "binder_on_target_ca_rmsd_A": 2.245,
+      "binder_internal_ca_rmsd_A": 1.124,
+      "target_contact_retention": 0.769,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 38
+    },
+    {
+      "time_ns": 1.2,
+      "complex_ca_rmsd_A": 1.447,
+      "binder_on_target_ca_rmsd_A": 2.135,
+      "binder_internal_ca_rmsd_A": 1.067,
+      "target_contact_retention": 0.712,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.293,
+      "peptide_atom_contacts_live": 37
+    },
+    {
+      "time_ns": 1.3,
+      "complex_ca_rmsd_A": 1.543,
+      "binder_on_target_ca_rmsd_A": 1.708,
+      "binder_internal_ca_rmsd_A": 0.936,
+      "target_contact_retention": 0.769,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.232,
+      "peptide_atom_contacts_live": 33
+    },
+    {
+      "time_ns": 1.4,
+      "complex_ca_rmsd_A": 1.715,
+      "binder_on_target_ca_rmsd_A": 2.611,
+      "binder_internal_ca_rmsd_A": 0.998,
+      "target_contact_retention": 0.808,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.28,
+      "peptide_atom_contacts_live": 34
+    },
+    {
+      "time_ns": 1.5,
+      "complex_ca_rmsd_A": 1.943,
+      "binder_on_target_ca_rmsd_A": 2.574,
+      "binder_internal_ca_rmsd_A": 1.001,
+      "target_contact_retention": 0.769,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 1.6,
+      "complex_ca_rmsd_A": 1.984,
+      "binder_on_target_ca_rmsd_A": 2.375,
+      "binder_internal_ca_rmsd_A": 0.983,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.329,
+      "peptide_atom_contacts_live": 46
+    },
+    {
+      "time_ns": 1.7,
+      "complex_ca_rmsd_A": 1.979,
+      "binder_on_target_ca_rmsd_A": 2.546,
+      "binder_internal_ca_rmsd_A": 1.072,
+      "target_contact_retention": 0.827,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.415,
+      "peptide_atom_contacts_live": 55
+    },
+    {
+      "time_ns": 1.8,
+      "complex_ca_rmsd_A": 1.641,
+      "binder_on_target_ca_rmsd_A": 2.234,
+      "binder_internal_ca_rmsd_A": 0.826,
+      "target_contact_retention": 0.827,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.378,
+      "peptide_atom_contacts_live": 44
+    },
+    {
+      "time_ns": 1.9,
+      "complex_ca_rmsd_A": 1.815,
+      "binder_on_target_ca_rmsd_A": 2.803,
+      "binder_internal_ca_rmsd_A": 1.066,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.354,
+      "peptide_atom_contacts_live": 49
+    },
+    {
+      "time_ns": 2.0,
+      "complex_ca_rmsd_A": 1.895,
+      "binder_on_target_ca_rmsd_A": 2.885,
+      "binder_internal_ca_rmsd_A": 0.912,
+      "target_contact_retention": 0.827,
+      "peptide_contact_retention": 0.818,
+      "peptide_atom_contact_retention": 0.39,
+      "peptide_atom_contacts_live": 49
+    },
+    {
+      "time_ns": 2.1,
+      "complex_ca_rmsd_A": 1.951,
+      "binder_on_target_ca_rmsd_A": 2.94,
+      "binder_internal_ca_rmsd_A": 1.031,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.341,
+      "peptide_atom_contacts_live": 46
+    },
+    {
+      "time_ns": 2.2,
+      "complex_ca_rmsd_A": 2.032,
+      "binder_on_target_ca_rmsd_A": 3.226,
+      "binder_internal_ca_rmsd_A": 1.155,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.341,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 2.3,
+      "complex_ca_rmsd_A": 1.862,
+      "binder_on_target_ca_rmsd_A": 2.806,
+      "binder_internal_ca_rmsd_A": 1.236,
+      "target_contact_retention": 0.827,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.354,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 2.4,
+      "complex_ca_rmsd_A": 2.006,
+      "binder_on_target_ca_rmsd_A": 3.152,
+      "binder_internal_ca_rmsd_A": 1.057,
+      "target_contact_retention": 0.769,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.293,
+      "peptide_atom_contacts_live": 36
+    },
+    {
+      "time_ns": 2.5,
+      "complex_ca_rmsd_A": 2.197,
+      "binder_on_target_ca_rmsd_A": 3.464,
+      "binder_internal_ca_rmsd_A": 1.033,
+      "target_contact_retention": 0.846,
+      "peptide_contact_retention": 0.818,
+      "peptide_atom_contact_retention": 0.427,
+      "peptide_atom_contacts_live": 51
+    },
+    {
+      "time_ns": 2.6,
+      "complex_ca_rmsd_A": 1.861,
+      "binder_on_target_ca_rmsd_A": 2.776,
+      "binder_internal_ca_rmsd_A": 1.044,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.268,
+      "peptide_atom_contacts_live": 34
+    },
+    {
+      "time_ns": 2.7,
+      "complex_ca_rmsd_A": 1.634,
+      "binder_on_target_ca_rmsd_A": 2.451,
+      "binder_internal_ca_rmsd_A": 1.124,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.378,
+      "peptide_atom_contacts_live": 42
+    },
+    {
+      "time_ns": 2.8,
+      "complex_ca_rmsd_A": 1.792,
+      "binder_on_target_ca_rmsd_A": 3.589,
+      "binder_internal_ca_rmsd_A": 0.957,
+      "target_contact_retention": 0.712,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.329,
+      "peptide_atom_contacts_live": 44
+    },
+    {
+      "time_ns": 2.9,
+      "complex_ca_rmsd_A": 1.674,
+      "binder_on_target_ca_rmsd_A": 2.817,
+      "binder_internal_ca_rmsd_A": 1.114,
+      "target_contact_retention": 0.769,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.402,
+      "peptide_atom_contacts_live": 58
+    },
+    {
+      "time_ns": 3.0,
+      "complex_ca_rmsd_A": 1.608,
+      "binder_on_target_ca_rmsd_A": 2.142,
+      "binder_internal_ca_rmsd_A": 1.225,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.329,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 3.1,
+      "complex_ca_rmsd_A": 1.701,
+      "binder_on_target_ca_rmsd_A": 2.231,
+      "binder_internal_ca_rmsd_A": 1.011,
+      "target_contact_retention": 0.712,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.378,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 3.2,
+      "complex_ca_rmsd_A": 1.697,
+      "binder_on_target_ca_rmsd_A": 2.347,
+      "binder_internal_ca_rmsd_A": 0.932,
+      "target_contact_retention": 0.731,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 52
+    },
+    {
+      "time_ns": 3.3,
+      "complex_ca_rmsd_A": 1.702,
+      "binder_on_target_ca_rmsd_A": 3.128,
+      "binder_internal_ca_rmsd_A": 1.055,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 37
+    },
+    {
+      "time_ns": 3.4,
+      "complex_ca_rmsd_A": 1.702,
+      "binder_on_target_ca_rmsd_A": 2.911,
+      "binder_internal_ca_rmsd_A": 1.068,
+      "target_contact_retention": 0.673,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.341,
+      "peptide_atom_contacts_live": 38
+    },
+    {
+      "time_ns": 3.5,
+      "complex_ca_rmsd_A": 1.844,
+      "binder_on_target_ca_rmsd_A": 2.883,
+      "binder_internal_ca_rmsd_A": 1.089,
+      "target_contact_retention": 0.731,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 37
+    },
+    {
+      "time_ns": 3.6,
+      "complex_ca_rmsd_A": 1.738,
+      "binder_on_target_ca_rmsd_A": 1.748,
+      "binder_internal_ca_rmsd_A": 0.943,
+      "target_contact_retention": 0.692,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 41
+    },
+    {
+      "time_ns": 3.7,
+      "complex_ca_rmsd_A": 1.455,
+      "binder_on_target_ca_rmsd_A": 1.406,
+      "binder_internal_ca_rmsd_A": 0.888,
+      "target_contact_retention": 0.75,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 35
+    },
+    {
+      "time_ns": 3.8,
+      "complex_ca_rmsd_A": 1.457,
+      "binder_on_target_ca_rmsd_A": 1.737,
+      "binder_internal_ca_rmsd_A": 0.963,
+      "target_contact_retention": 0.712,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 39
+    },
+    {
+      "time_ns": 3.9,
+      "complex_ca_rmsd_A": 1.253,
+      "binder_on_target_ca_rmsd_A": 1.649,
+      "binder_internal_ca_rmsd_A": 0.885,
+      "target_contact_retention": 0.673,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.293,
+      "peptide_atom_contacts_live": 37
+    },
+    {
+      "time_ns": 4.0,
+      "complex_ca_rmsd_A": 1.282,
+      "binder_on_target_ca_rmsd_A": 2.056,
+      "binder_internal_ca_rmsd_A": 1.188,
+      "target_contact_retention": 0.731,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.366,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 4.1,
+      "complex_ca_rmsd_A": 1.321,
+      "binder_on_target_ca_rmsd_A": 1.88,
+      "binder_internal_ca_rmsd_A": 1.132,
+      "target_contact_retention": 0.731,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.329,
+      "peptide_atom_contacts_live": 45
+    },
+    {
+      "time_ns": 4.2,
+      "complex_ca_rmsd_A": 1.291,
+      "binder_on_target_ca_rmsd_A": 1.843,
+      "binder_internal_ca_rmsd_A": 0.948,
+      "target_contact_retention": 0.654,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.268,
+      "peptide_atom_contacts_live": 36
+    },
+    {
+      "time_ns": 4.3,
+      "complex_ca_rmsd_A": 1.347,
+      "binder_on_target_ca_rmsd_A": 1.665,
+      "binder_internal_ca_rmsd_A": 1.1,
+      "target_contact_retention": 0.692,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 41
+    },
+    {
+      "time_ns": 4.4,
+      "complex_ca_rmsd_A": 1.558,
+      "binder_on_target_ca_rmsd_A": 2.737,
+      "binder_internal_ca_rmsd_A": 1.263,
+      "target_contact_retention": 0.654,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 47
+    },
+    {
+      "time_ns": 4.5,
+      "complex_ca_rmsd_A": 1.401,
+      "binder_on_target_ca_rmsd_A": 1.793,
+      "binder_internal_ca_rmsd_A": 1.131,
+      "target_contact_retention": 0.654,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.268,
+      "peptide_atom_contacts_live": 41
+    },
+    {
+      "time_ns": 4.6,
+      "complex_ca_rmsd_A": 1.43,
+      "binder_on_target_ca_rmsd_A": 1.726,
+      "binder_internal_ca_rmsd_A": 1.182,
+      "target_contact_retention": 0.654,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 39
+    },
+    {
+      "time_ns": 4.7,
+      "complex_ca_rmsd_A": 1.597,
+      "binder_on_target_ca_rmsd_A": 1.756,
+      "binder_internal_ca_rmsd_A": 1.192,
+      "target_contact_retention": 0.731,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.28,
+      "peptide_atom_contacts_live": 36
+    },
+    {
+      "time_ns": 4.8,
+      "complex_ca_rmsd_A": 1.633,
+      "binder_on_target_ca_rmsd_A": 1.802,
+      "binder_internal_ca_rmsd_A": 1.144,
+      "target_contact_retention": 0.673,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.28,
+      "peptide_atom_contacts_live": 35
+    },
+    {
+      "time_ns": 4.9,
+      "complex_ca_rmsd_A": 1.525,
+      "binder_on_target_ca_rmsd_A": 2.104,
+      "binder_internal_ca_rmsd_A": 1.225,
+      "target_contact_retention": 0.673,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.354,
+      "peptide_atom_contacts_live": 45
+    },
+    {
+      "time_ns": 5.0,
+      "complex_ca_rmsd_A": 1.59,
+      "binder_on_target_ca_rmsd_A": 1.931,
+      "binder_internal_ca_rmsd_A": 1.144,
+      "target_contact_retention": 0.712,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.329,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 5.1,
+      "complex_ca_rmsd_A": 1.457,
+      "binder_on_target_ca_rmsd_A": 1.53,
+      "binder_internal_ca_rmsd_A": 1.16,
+      "target_contact_retention": 0.731,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 42
+    },
+    {
+      "time_ns": 5.2,
+      "complex_ca_rmsd_A": 1.44,
+      "binder_on_target_ca_rmsd_A": 1.978,
+      "binder_internal_ca_rmsd_A": 1.188,
+      "target_contact_retention": 0.712,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.378,
+      "peptide_atom_contacts_live": 48
+    },
+    {
+      "time_ns": 5.3,
+      "complex_ca_rmsd_A": 1.656,
+      "binder_on_target_ca_rmsd_A": 2.471,
+      "binder_internal_ca_rmsd_A": 1.07,
+      "target_contact_retention": 0.673,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.329,
+      "peptide_atom_contacts_live": 48
+    },
+    {
+      "time_ns": 5.4,
+      "complex_ca_rmsd_A": 1.393,
+      "binder_on_target_ca_rmsd_A": 1.899,
+      "binder_internal_ca_rmsd_A": 0.963,
+      "target_contact_retention": 0.712,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 48
+    },
+    {
+      "time_ns": 5.5,
+      "complex_ca_rmsd_A": 1.506,
+      "binder_on_target_ca_rmsd_A": 2.278,
+      "binder_internal_ca_rmsd_A": 1.024,
+      "target_contact_retention": 0.75,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.329,
+      "peptide_atom_contacts_live": 46
+    },
+    {
+      "time_ns": 5.6,
+      "complex_ca_rmsd_A": 1.781,
+      "binder_on_target_ca_rmsd_A": 3.506,
+      "binder_internal_ca_rmsd_A": 0.951,
+      "target_contact_retention": 0.769,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 37
+    },
+    {
+      "time_ns": 5.7,
+      "complex_ca_rmsd_A": 1.555,
+      "binder_on_target_ca_rmsd_A": 1.915,
+      "binder_internal_ca_rmsd_A": 1.003,
+      "target_contact_retention": 0.731,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.341,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 5.8,
+      "complex_ca_rmsd_A": 1.312,
+      "binder_on_target_ca_rmsd_A": 1.43,
+      "binder_internal_ca_rmsd_A": 0.92,
+      "target_contact_retention": 0.635,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.354,
+      "peptide_atom_contacts_live": 41
+    },
+    {
+      "time_ns": 5.9,
+      "complex_ca_rmsd_A": 1.55,
+      "binder_on_target_ca_rmsd_A": 1.887,
+      "binder_internal_ca_rmsd_A": 0.957,
+      "target_contact_retention": 0.635,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.293,
+      "peptide_atom_contacts_live": 39
+    },
+    {
+      "time_ns": 6.0,
+      "complex_ca_rmsd_A": 1.256,
+      "binder_on_target_ca_rmsd_A": 1.562,
+      "binder_internal_ca_rmsd_A": 0.984,
+      "target_contact_retention": 0.692,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.268,
+      "peptide_atom_contacts_live": 35
+    },
+    {
+      "time_ns": 6.1,
+      "complex_ca_rmsd_A": 1.307,
+      "binder_on_target_ca_rmsd_A": 1.888,
+      "binder_internal_ca_rmsd_A": 0.965,
+      "target_contact_retention": 0.788,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.341,
+      "peptide_atom_contacts_live": 45
+    },
+    {
+      "time_ns": 6.2,
+      "complex_ca_rmsd_A": 1.417,
+      "binder_on_target_ca_rmsd_A": 1.749,
+      "binder_internal_ca_rmsd_A": 0.945,
+      "target_contact_retention": 0.75,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.354,
+      "peptide_atom_contacts_live": 39
+    },
+    {
+      "time_ns": 6.3,
+      "complex_ca_rmsd_A": 1.502,
+      "binder_on_target_ca_rmsd_A": 2.066,
+      "binder_internal_ca_rmsd_A": 0.992,
+      "target_contact_retention": 0.596,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.268,
+      "peptide_atom_contacts_live": 32
+    },
+    {
+      "time_ns": 6.4,
+      "complex_ca_rmsd_A": 1.23,
+      "binder_on_target_ca_rmsd_A": 1.372,
+      "binder_internal_ca_rmsd_A": 1.055,
+      "target_contact_retention": 0.635,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.293,
+      "peptide_atom_contacts_live": 30
+    },
+    {
+      "time_ns": 6.5,
+      "complex_ca_rmsd_A": 1.31,
+      "binder_on_target_ca_rmsd_A": 1.555,
+      "binder_internal_ca_rmsd_A": 1.22,
+      "target_contact_retention": 0.596,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 47
+    },
+    {
+      "time_ns": 6.6,
+      "complex_ca_rmsd_A": 1.405,
+      "binder_on_target_ca_rmsd_A": 1.562,
+      "binder_internal_ca_rmsd_A": 1.244,
+      "target_contact_retention": 0.654,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.268,
+      "peptide_atom_contacts_live": 30
+    },
+    {
+      "time_ns": 6.7,
+      "complex_ca_rmsd_A": 1.473,
+      "binder_on_target_ca_rmsd_A": 2.249,
+      "binder_internal_ca_rmsd_A": 1.198,
+      "target_contact_retention": 0.596,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.268,
+      "peptide_atom_contacts_live": 35
+    },
+    {
+      "time_ns": 6.8,
+      "complex_ca_rmsd_A": 1.576,
+      "binder_on_target_ca_rmsd_A": 2.534,
+      "binder_internal_ca_rmsd_A": 1.348,
+      "target_contact_retention": 0.596,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.293,
+      "peptide_atom_contacts_live": 37
+    },
+    {
+      "time_ns": 6.9,
+      "complex_ca_rmsd_A": 1.376,
+      "binder_on_target_ca_rmsd_A": 1.614,
+      "binder_internal_ca_rmsd_A": 1.307,
+      "target_contact_retention": 0.635,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 35
+    },
+    {
+      "time_ns": 7.0,
+      "complex_ca_rmsd_A": 1.501,
+      "binder_on_target_ca_rmsd_A": 1.604,
+      "binder_internal_ca_rmsd_A": 1.172,
+      "target_contact_retention": 0.654,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 36
+    },
+    {
+      "time_ns": 7.1,
+      "complex_ca_rmsd_A": 1.567,
+      "binder_on_target_ca_rmsd_A": 1.528,
+      "binder_internal_ca_rmsd_A": 1.196,
+      "target_contact_retention": 0.5,
+      "peptide_contact_retention": 0.455,
+      "peptide_atom_contact_retention": 0.244,
+      "peptide_atom_contacts_live": 23
+    },
+    {
+      "time_ns": 7.2,
+      "complex_ca_rmsd_A": 1.574,
+      "binder_on_target_ca_rmsd_A": 2.261,
+      "binder_internal_ca_rmsd_A": 1.31,
+      "target_contact_retention": 0.558,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 36
+    },
+    {
+      "time_ns": 7.3,
+      "complex_ca_rmsd_A": 1.337,
+      "binder_on_target_ca_rmsd_A": 2.103,
+      "binder_internal_ca_rmsd_A": 1.415,
+      "target_contact_retention": 0.558,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.293,
+      "peptide_atom_contacts_live": 45
+    },
+    {
+      "time_ns": 7.4,
+      "complex_ca_rmsd_A": 1.544,
+      "binder_on_target_ca_rmsd_A": 2.432,
+      "binder_internal_ca_rmsd_A": 1.285,
+      "target_contact_retention": 0.577,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 50
+    },
+    {
+      "time_ns": 7.5,
+      "complex_ca_rmsd_A": 1.801,
+      "binder_on_target_ca_rmsd_A": 3.129,
+      "binder_internal_ca_rmsd_A": 1.556,
+      "target_contact_retention": 0.596,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.329,
+      "peptide_atom_contacts_live": 51
+    },
+    {
+      "time_ns": 7.6,
+      "complex_ca_rmsd_A": 1.642,
+      "binder_on_target_ca_rmsd_A": 2.217,
+      "binder_internal_ca_rmsd_A": 1.36,
+      "target_contact_retention": 0.577,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.354,
+      "peptide_atom_contacts_live": 42
+    },
+    {
+      "time_ns": 7.7,
+      "complex_ca_rmsd_A": 1.542,
+      "binder_on_target_ca_rmsd_A": 1.863,
+      "binder_internal_ca_rmsd_A": 1.579,
+      "target_contact_retention": 0.577,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.207,
+      "peptide_atom_contacts_live": 22
+    },
+    {
+      "time_ns": 7.8,
+      "complex_ca_rmsd_A": 1.72,
+      "binder_on_target_ca_rmsd_A": 2.879,
+      "binder_internal_ca_rmsd_A": 1.57,
+      "target_contact_retention": 0.615,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.293,
+      "peptide_atom_contacts_live": 30
+    },
+    {
+      "time_ns": 7.9,
+      "complex_ca_rmsd_A": 1.566,
+      "binder_on_target_ca_rmsd_A": 2.691,
+      "binder_internal_ca_rmsd_A": 1.472,
+      "target_contact_retention": 0.481,
+      "peptide_contact_retention": 0.364,
+      "peptide_atom_contact_retention": 0.232,
+      "peptide_atom_contacts_live": 26
+    },
+    {
+      "time_ns": 8.0,
+      "complex_ca_rmsd_A": 1.792,
+      "binder_on_target_ca_rmsd_A": 3.044,
+      "binder_internal_ca_rmsd_A": 1.702,
+      "target_contact_retention": 0.558,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 37
+    },
+    {
+      "time_ns": 8.1,
+      "complex_ca_rmsd_A": 1.779,
+      "binder_on_target_ca_rmsd_A": 3.515,
+      "binder_internal_ca_rmsd_A": 1.658,
+      "target_contact_retention": 0.5,
+      "peptide_contact_retention": 0.364,
+      "peptide_atom_contact_retention": 0.256,
+      "peptide_atom_contacts_live": 26
+    },
+    {
+      "time_ns": 8.2,
+      "complex_ca_rmsd_A": 2.073,
+      "binder_on_target_ca_rmsd_A": 3.96,
+      "binder_internal_ca_rmsd_A": 1.57,
+      "target_contact_retention": 0.577,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 35
+    },
+    {
+      "time_ns": 8.3,
+      "complex_ca_rmsd_A": 1.852,
+      "binder_on_target_ca_rmsd_A": 3.461,
+      "binder_internal_ca_rmsd_A": 1.634,
+      "target_contact_retention": 0.635,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.268,
+      "peptide_atom_contacts_live": 35
+    },
+    {
+      "time_ns": 8.4,
+      "complex_ca_rmsd_A": 1.955,
+      "binder_on_target_ca_rmsd_A": 3.116,
+      "binder_internal_ca_rmsd_A": 1.545,
+      "target_contact_retention": 0.558,
+      "peptide_contact_retention": 0.455,
+      "peptide_atom_contact_retention": 0.183,
+      "peptide_atom_contacts_live": 23
+    },
+    {
+      "time_ns": 8.5,
+      "complex_ca_rmsd_A": 1.898,
+      "binder_on_target_ca_rmsd_A": 3.832,
+      "binder_internal_ca_rmsd_A": 1.407,
+      "target_contact_retention": 0.673,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.341,
+      "peptide_atom_contacts_live": 36
+    },
+    {
+      "time_ns": 8.6,
+      "complex_ca_rmsd_A": 1.778,
+      "binder_on_target_ca_rmsd_A": 2.763,
+      "binder_internal_ca_rmsd_A": 1.29,
+      "target_contact_retention": 0.673,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.39,
+      "peptide_atom_contacts_live": 46
+    },
+    {
+      "time_ns": 8.7,
+      "complex_ca_rmsd_A": 1.621,
+      "binder_on_target_ca_rmsd_A": 2.668,
+      "binder_internal_ca_rmsd_A": 1.313,
+      "target_contact_retention": 0.692,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.268,
+      "peptide_atom_contacts_live": 32
+    },
+    {
+      "time_ns": 8.8,
+      "complex_ca_rmsd_A": 1.652,
+      "binder_on_target_ca_rmsd_A": 2.647,
+      "binder_internal_ca_rmsd_A": 1.193,
+      "target_contact_retention": 0.654,
+      "peptide_contact_retention": 0.727,
+      "peptide_atom_contact_retention": 0.317,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 8.9,
+      "complex_ca_rmsd_A": 1.448,
+      "binder_on_target_ca_rmsd_A": 2.591,
+      "binder_internal_ca_rmsd_A": 1.435,
+      "target_contact_retention": 0.538,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 43
+    },
+    {
+      "time_ns": 9.0,
+      "complex_ca_rmsd_A": 1.446,
+      "binder_on_target_ca_rmsd_A": 2.4,
+      "binder_internal_ca_rmsd_A": 1.416,
+      "target_contact_retention": 0.596,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.28,
+      "peptide_atom_contacts_live": 42
+    },
+    {
+      "time_ns": 9.1,
+      "complex_ca_rmsd_A": 1.562,
+      "binder_on_target_ca_rmsd_A": 2.946,
+      "binder_internal_ca_rmsd_A": 1.275,
+      "target_contact_retention": 0.577,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.28,
+      "peptide_atom_contacts_live": 31
+    },
+    {
+      "time_ns": 9.2,
+      "complex_ca_rmsd_A": 1.565,
+      "binder_on_target_ca_rmsd_A": 3.307,
+      "binder_internal_ca_rmsd_A": 1.091,
+      "target_contact_retention": 0.596,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.28,
+      "peptide_atom_contacts_live": 39
+    },
+    {
+      "time_ns": 9.3,
+      "complex_ca_rmsd_A": 1.576,
+      "binder_on_target_ca_rmsd_A": 2.898,
+      "binder_internal_ca_rmsd_A": 1.271,
+      "target_contact_retention": 0.596,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.354,
+      "peptide_atom_contacts_live": 51
+    },
+    {
+      "time_ns": 9.4,
+      "complex_ca_rmsd_A": 1.527,
+      "binder_on_target_ca_rmsd_A": 2.234,
+      "binder_internal_ca_rmsd_A": 1.217,
+      "target_contact_retention": 0.538,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.329,
+      "peptide_atom_contacts_live": 36
+    },
+    {
+      "time_ns": 9.5,
+      "complex_ca_rmsd_A": 1.494,
+      "binder_on_target_ca_rmsd_A": 2.033,
+      "binder_internal_ca_rmsd_A": 1.183,
+      "target_contact_retention": 0.615,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 40
+    },
+    {
+      "time_ns": 9.6,
+      "complex_ca_rmsd_A": 1.71,
+      "binder_on_target_ca_rmsd_A": 2.6,
+      "binder_internal_ca_rmsd_A": 1.338,
+      "target_contact_retention": 0.5,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.293,
+      "peptide_atom_contacts_live": 47
+    },
+    {
+      "time_ns": 9.7,
+      "complex_ca_rmsd_A": 1.58,
+      "binder_on_target_ca_rmsd_A": 1.762,
+      "binder_internal_ca_rmsd_A": 1.007,
+      "target_contact_retention": 0.558,
+      "peptide_contact_retention": 0.455,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 39
+    },
+    {
+      "time_ns": 9.8,
+      "complex_ca_rmsd_A": 1.631,
+      "binder_on_target_ca_rmsd_A": 2.283,
+      "binder_internal_ca_rmsd_A": 1.188,
+      "target_contact_retention": 0.577,
+      "peptide_contact_retention": 0.636,
+      "peptide_atom_contact_retention": 0.354,
+      "peptide_atom_contacts_live": 41
+    },
+    {
+      "time_ns": 9.9,
+      "complex_ca_rmsd_A": 1.838,
+      "binder_on_target_ca_rmsd_A": 2.237,
+      "binder_internal_ca_rmsd_A": 1.196,
+      "target_contact_retention": 0.577,
+      "peptide_contact_retention": 0.455,
+      "peptide_atom_contact_retention": 0.244,
+      "peptide_atom_contacts_live": 35
+    },
+    {
+      "time_ns": 10.0,
+      "complex_ca_rmsd_A": 1.884,
+      "binder_on_target_ca_rmsd_A": 2.999,
+      "binder_internal_ca_rmsd_A": 1.169,
+      "target_contact_retention": 0.577,
+      "peptide_contact_retention": 0.545,
+      "peptide_atom_contact_retention": 0.305,
+      "peptide_atom_contacts_live": 35
+    }
+  ]
+}

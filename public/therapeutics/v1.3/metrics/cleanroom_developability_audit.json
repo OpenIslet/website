@@ -1,0 +1,176 @@
+[
+  {
+    "name": "IsletSHIELD_QF09_pI2",
+    "role": "Primary Islet-SHIELD computational hypothesis (local-pKa pI 7.02)",
+    "len": 58,
+    "mw_kda": 6.77,
+    "pI": 7.02,
+    "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+    "net_charge_pH74": -0.16,
+    "GRAVY": -0.671,
+    "Cys": 0,
+    "max_homopolymer": 2,
+    "deamidation_NG_NS": [],
+    "isomerization_DG_DS": [],
+    "N_glyc_NXST": [],
+    "Met_positions": [
+      7,
+      36,
+      42,
+      57
+    ],
+    "Trp_positions": [],
+    "seq": "APPHSPMFRAIQRLIESGEFRLYRKTLRENPQSAKMSSTEFMQLVEAGRIEEAIEEMK"
+  },
+  {
+    "name": "IsletSHIELD_QF07",
+    "role": "Historical Islet-SHIELD comparator (high-pI, DQ8-trans stable)",
+    "len": 58,
+    "mw_kda": 6.75,
+    "pI": 10.56,
+    "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+    "net_charge_pH74": 4.83,
+    "GRAVY": -0.691,
+    "Cys": 0,
+    "max_homopolymer": 2,
+    "deamidation_NG_NS": [],
+    "isomerization_DG_DS": [
+      32
+    ],
+    "N_glyc_NXST": [],
+    "Met_positions": [
+      7,
+      36,
+      42,
+      57
+    ],
+    "Trp_positions": [],
+    "seq": "APPHSPMFRAIQRLIESGEFRLYRKTLKQNPDSAKMSSTEFMKLVEAGRIREAIEKMK"
+  },
+  {
+    "name": "IsletSHIELD_QF09",
+    "role": "Falsified cationic parent construct of QF09_pI2",
+    "len": 58,
+    "mw_kda": 6.79,
+    "pI": 10.71,
+    "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+    "net_charge_pH74": 4.84,
+    "GRAVY": -0.702,
+    "Cys": 0,
+    "max_homopolymer": 2,
+    "deamidation_NG_NS": [],
+    "isomerization_DG_DS": [],
+    "N_glyc_NXST": [],
+    "Met_positions": [
+      7,
+      36,
+      42,
+      57
+    ],
+    "Trp_positions": [],
+    "seq": "APPHSPMFRAIQRLIESGEFRLYRKTLRENPQSAKMSSTEFMKLVEAGRIREAIEKMK"
+  },
+  {
+    "name": "IsletSORT_CD49a_t003_s10",
+    "role": "Primary Islet-SORT isolated I-domain hypothesis (0 NG, 2-seed 3x Man3GlcNAc2)",
+    "len": 72,
+    "mw_kda": 8.56,
+    "pI": 8.51,
+    "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+    "net_charge_pH74": 0.79,
+    "GRAVY": -0.899,
+    "Cys": 0,
+    "max_homopolymer": 2,
+    "deamidation_NG_NS": [],
+    "isomerization_DG_DS": [],
+    "N_glyc_NXST": [],
+    "Met_positions": [
+      58
+    ],
+    "Trp_positions": [
+      52,
+      56
+    ],
+    "seq": "DKEVEEAAKIIEDALKNKADPKVVAEKVPSKVLKPAYLKLYEKYKDDREKRWELSWLMVEVYRLRGDKPFEP"
+  },
+  {
+    "name": "IsletSORT_CD49a_t003_s3",
+    "role": "4-seed Islet-SORT sibling (NG65 motif; 7/12 exact >=0.60 in 3xTri)",
+    "len": 72,
+    "mw_kda": 8.64,
+    "pI": 8.5,
+    "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+    "net_charge_pH74": 0.79,
+    "GRAVY": -0.89,
+    "Cys": 0,
+    "max_homopolymer": 2,
+    "deamidation_NG_NS": [
+      65
+    ],
+    "isomerization_DG_DS": [],
+    "N_glyc_NXST": [],
+    "Met_positions": [
+      1,
+      58
+    ],
+    "Trp_positions": [
+      52,
+      56
+    ],
+    "seq": "MEEVEKAAKIIEEALKNDADPKIVAEKVPSRVLKPAYLKLYEKYKDDREKRWKLSWLMVEYYRLNGDKPFEP"
+  },
+  {
+    "name": "IsletGUARD_THBD_M406L",
+    "role": "Retrospective local Exosite-I geometry benchmark (P07204[363..480] M406L)",
+    "len": 118,
+    "mw_kda": 12.78,
+    "pI": 3.81,
+    "pI_scale": "local Henderson-Hasselbalch pKa constants in build_release_v1.py (EMBOSS iep defaults give 7.55 for QF09_pI2; ~6.8-7.7 across standard scales)",
+    "net_charge_pH74": -17.06,
+    "GRAVY": -0.178,
+    "Cys": 18,
+    "max_homopolymer": 2,
+    "deamidation_NG_NS": [
+      85
+    ],
+    "isomerization_DG_DS": [
+      73,
+      107
+    ],
+    "N_glyc_NXST": [
+      20,
+      47
+    ],
+    "Met_positions": [],
+    "Trp_positions": [],
+    "seq": "VEPVDPCFRANCEYQCQPLNQTSYLCVCAEGFAPIPHEPHRCQLFCNQTACPADCDPNTQASCECPEGYILDDGFICTDIDECENGGFCSGVCHNLPGTFECICGPDSALARHIGTDC"
+  },
+  {
+    "name": "IsletSHIELD_Comp2_T006",
+    "role": "Primary Islet-SHIELD Component 2 computational hypothesis (HLA-DQ8 + native WT InsB:9-23; pI 7.17)",
+    "len": 56,
+    "mw_kda": 6.49,
+    "pI": 7.17,
+    "pI_scale": "analyze_shield2.py Henderson-Hasselbalch pKa constants (K=10.0, R=12.0, H=6.0, D=4.0, E=4.4, C=8.5, Y=10.0; distinct from v1.1 build_release_v1.py K=10.5/R=12.5/D=3.9/E=4.1 \u2014 IsletSHIELD_Comp2_T006 evaluates to pI 7.17 on both scales, whereas comparators differ slightly: SHIELD2_QQ 8.67 vs 8.86, SH2_MP01 5.00 vs 4.81, SH2_MP06 5.04 vs 4.83, SH2_MP08 6.10 vs 6.06)",
+    "net_charge_pH74": -0.13,
+    "GRAVY": -0.529,
+    "Cys": 0,
+    "max_homopolymer": 2,
+    "deamidation_NG_NS": [],
+    "isomerization_DG_DS": [],
+    "N_glyc_NXST": [],
+    "Met_positions": [
+      12,
+      17,
+      24,
+      37,
+      48
+    ],
+    "Trp_positions": [
+      5,
+      8,
+      36
+    ],
+    "seq": "GTDLWIEWYVSMHRIQMLHIQGEMPKDAQGKPSLDWMPDPRTASLQQMVQAAKRAL"
+  }
+]

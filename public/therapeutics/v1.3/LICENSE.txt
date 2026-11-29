@@ -1,0 +1,52 @@
+OpenIslet Foundry Clean-Room Release v1.3 — Two-Tier License & Terms
+
+1. Tier-1 Open-Weights Scientific Data, Sequences & Documentation (CC-BY-4.0)
+   All primary OpenIslet Foundry v1.1 and v1.3 Tier-1 open-weights artifacts — including ALL
+   FASTA sequences (Islet-GUARD, Islet-SHIELD Component 1 QF09_pI2, Islet-SHIELD Component 2
+   IsletSHIELD_Comp2_T006 & comparators, Islet-SORT), all Tier-1 Protenix-v1 (Apache-2.0), local
+   Boltz-2 v2.2.1 (MIT), OpenFold3 0.5.1 / OpenBind-0 (Apache-2.0), SolubleMPNN (MIT), and
+   OpenMM 8.6.1 (MIT/LGPL) structures and metrics:
+     - README.md, CLEANROOM_RELEASE_V1.md, CLEANROOM_RELEASE_V1_2.md, CLEANROOM_RELEASE_V1_3.md
+     - REDTEAM_RESPONSE_LOG.md, REDTEAM_RESPONSE_LOG_V1_2.md, REDTEAM_RESPONSE_LOG_V1_3.md
+     - PROVENANCE.json, configs/t1d_cleanroom_targets.json, fasta/*.fasta
+     - metrics/cleanroom_developability_audit.json, metrics/four_seed_consensus_summary.json,
+       metrics/openmm_10ns_summary.json, metrics/overlays_geometry_audit.json,
+       metrics/sample_level_gate_audit.json, metrics/islet_shield_comp2_v1_3_audit.json,
+       metrics/md_traces/*.json
+     - all structures/*.cif and structures/*.pdb EXCEPT the four *_boltz21_s0.cif files in Section 3
+   are licensed under the Creative Commons Attribution 4.0 International License (CC-BY-4.0).
+   Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+   Zero AlphaFold 3, AlphaGenome, CC-BY-NC-4.0, non-Apache-2.0 Protenix, or commercial Rosetta
+   weights were used anywhere in OpenIslet Foundry.
+
+2. Software & Interactive Viewer Wrapper (MIT License)
+   The custom HTML/JS wrapper in viewer/openislet_foundry_3d_viewer.html (excluding the vendored
+   3Dmol.js library in viewer/3Dmol-min.js, which is BSD-3-Clause; see viewer/3Dmol_LICENSE.txt
+   and THIRD_PARTY_NOTICES.txt) is licensed under the MIT License:
+     Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+     and associated documentation files (the "Software"), to deal in the Software without restriction,
+     including without limitation the rights to use, copy, modify, merge, publish, distribute,
+     sublicense, and/or sell copies of the Software, subject to inclusion of this notice.
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+3. Tier-2 Inherited v1.2 Hosted Boltz API (boltz-2.1) Verification Outputs — Carved Out From CC-BY-4.0
+   Scope (EXACTLY 5 files carried forward from v1.2; zero new hosted API runs in v1.3):
+     (1) metrics/boltz21_v1_2_verification_audit.json
+     (2)-(5) structures/IsletSHIELD_QF09_pI2__DQ25_HIP11_boltz21_s0.cif,
+             structures/IsletSHIELD_QF09_pI2__DQ8trans_HIP11_boltz21_s0.cif,
+             structures/IsletSORT_CD49a_t003_s10__ITGA1_3xMan3_Mg_boltz21_s0.cif,
+             structures/IsletGUARD_THBD_M406L__Thrombin_Ca_2xNAG_boltz21_s0.cif
+   Terms: Governed by Boltz PBC API Terms of Service (Section 4.3, Additional Input and Output
+          Specific Terms). Recipients may inspect and use these outputs for academic research,
+          non-profit translation, and commercial therapeutic R&D, EXCEPT recipients MAY NOT use
+          these Boltz API outputs to develop artificial intelligence or machine learning models
+          that compete with Boltz. Accordingly, these 5 files are NOT licensed under CC-BY-4.0.
+
+4. Bundled & Upstream Third-Party Components
+   Itemized with copyright and license notices in THIRD_PARTY_NOTICES.txt.
+
+DISCLAIMER
+All sequences, structures, and metrics in this release represent unvalidated computational
+hypotheses for open scientific research. No clinical, diagnostic, or therapeutic efficacy
+or safety is claimed or implied.

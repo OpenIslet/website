@@ -1,0 +1,1880 @@
+{
+  "schema_version": "openislet_foundry_boltz21_v1_2",
+  "engine": "Hosted Boltz API (boltz-2.1, https://api.boltz.bio)",
+  "terms_disclosure": "Tier-2 hosted verification outputs governed by Boltz PBC API Terms of Service (Section 4.3 prohibits using Boltz API outputs to develop AI/ML models that compete with Boltz; NOT relicensed under CC-BY-4.0 \u2014 see LICENSE.txt Section 3). Used strictly for post-design independent cross-engine verification (zero sequences were designed or mutated using Boltz-2.1). All 6 FASTA sequences and all 10 pre-registered v1.1 gates remain anchored to Tier-1 open-weights v1.1 (BindCraft-V2 / Protenix-v1 Apache-2.0 / Boltz-2 v2.2.1 MIT / OpenMM 8.6.1 MIT-LGPL).",
+  "n_complexes": 16,
+  "n_models": 48,
+  "peptide_register_cross_engine_audit": {
+    "DQ8trans_HIP11_vs_v11_Protenix": {
+      "s101_s0": {
+        "mhc_aln_rmsd_A": 0.573,
+        "peptide_ca_rmsd_A": 6.33,
+        "binder_ca_rmsd_A": 4.9,
+        "helix1_20_rmsd_A": 1.14,
+        "n_groove_ca_pairs_lt25A": 12,
+        "orientation": "parallel",
+        "register_shift_ptx_minus_b21": -2,
+        "sample_pairs_b21_to_ptx": [
+          [
+            3,
+            1,
+            0.51
+          ],
+          [
+            4,
+            2,
+            0.05
+          ],
+          [
+            5,
+            3,
+            0.2
+          ],
+          [
+            6,
+            4,
+            0.14
+          ],
+          [
+            7,
+            5,
+            0.06
+          ],
+          [
+            8,
+            6,
+            0.42
+          ],
+          [
+            9,
+            7,
+            0.81
+          ],
+          [
+            10,
+            8,
+            0.52
+          ],
+          [
+            11,
+            9,
+            0.56
+          ],
+          [
+            12,
+            10,
+            0.48
+          ],
+          [
+            13,
+            11,
+            0.57
+          ],
+          [
+            15,
+            13,
+            1.24
+          ]
+        ]
+      },
+      "s202_s0": {
+        "mhc_aln_rmsd_A": 0.646,
+        "peptide_ca_rmsd_A": 6.64,
+        "binder_ca_rmsd_A": 5.26,
+        "helix1_20_rmsd_A": 2.63,
+        "n_groove_ca_pairs_lt25A": 11,
+        "orientation": "parallel",
+        "register_shift_ptx_minus_b21": -2,
+        "sample_pairs_b21_to_ptx": [
+          [
+            3,
+            1,
+            0.64
+          ],
+          [
+            4,
+            2,
+            0.36
+          ],
+          [
+            5,
+            3,
+            0.29
+          ],
+          [
+            6,
+            4,
+            0.12
+          ],
+          [
+            7,
+            5,
+            0.02
+          ],
+          [
+            8,
+            6,
+            0.32
+          ],
+          [
+            9,
+            7,
+            0.63
+          ],
+          [
+            10,
+            8,
+            0.33
+          ],
+          [
+            11,
+            9,
+            0.33
+          ],
+          [
+            12,
+            10,
+            0.33
+          ],
+          [
+            13,
+            11,
+            0.37
+          ]
+        ]
+      },
+      "s303_s0": {
+        "mhc_aln_rmsd_A": 0.6,
+        "peptide_ca_rmsd_A": 6.36,
+        "binder_ca_rmsd_A": 5.2,
+        "helix1_20_rmsd_A": 1.22,
+        "n_groove_ca_pairs_lt25A": 13,
+        "orientation": "parallel",
+        "register_shift_ptx_minus_b21": -2,
+        "sample_pairs_b21_to_ptx": [
+          [
+            3,
+            1,
+            0.46
+          ],
+          [
+            4,
+            2,
+            0.12
+          ],
+          [
+            5,
+            3,
+            0.19
+          ],
+          [
+            6,
+            4,
+            0.14
+          ],
+          [
+            7,
+            5,
+            0.12
+          ],
+          [
+            8,
+            6,
+            0.35
+          ],
+          [
+            9,
+            7,
+            0.64
+          ],
+          [
+            10,
+            8,
+            0.33
+          ],
+          [
+            11,
+            9,
+            0.35
+          ],
+          [
+            12,
+            10,
+            0.34
+          ],
+          [
+            13,
+            11,
+            0.37
+          ],
+          [
+            14,
+            14,
+            2.38
+          ]
+        ]
+      }
+    },
+    "DQ8trans_HIP11_b21_vs_DQ25_HIP11_b21": {
+      "mhc_aln_rmsd_A": 0.386,
+      "peptide_ca_rmsd_A": 1.17,
+      "binder_ca_rmsd_A": 3.56,
+      "helix1_20_rmsd_A": 1.14,
+      "n_groove_ca_pairs_lt25A": 13,
+      "orientation": "parallel",
+      "register_shift_ptx_minus_b21": 0,
+      "sample_pairs_b21_to_ptx": [
+        [
+          2,
+          2,
+          1.41
+        ],
+        [
+          3,
+          3,
+          0.27
+        ],
+        [
+          4,
+          4,
+          0.2
+        ],
+        [
+          5,
+          5,
+          0.49
+        ],
+        [
+          6,
+          6,
+          0.71
+        ],
+        [
+          7,
+          7,
+          0.33
+        ],
+        [
+          8,
+          8,
+          0.24
+        ],
+        [
+          9,
+          9,
+          0.33
+        ],
+        [
+          10,
+          10,
+          0.12
+        ],
+        [
+          11,
+          11,
+          0.47
+        ],
+        [
+          12,
+          12,
+          0.26
+        ],
+        [
+          13,
+          13,
+          0.45
+        ]
+      ]
+    },
+    "V12_03_SHIELD_DQ25_gluteninL1_vs_Protenix_s202_s0": {
+      "mhc_aln_rmsd_A": 0.523,
+      "peptide_ca_rmsd_A": 4.21,
+      "binder_ca_rmsd_A": 58.68,
+      "helix1_20_rmsd_A": 54.54,
+      "n_groove_ca_pairs_lt25A": 9,
+      "orientation": "parallel",
+      "register_shift_ptx_minus_b21": 1,
+      "sample_pairs_b21_to_ptx": [
+        [
+          1,
+          2,
+          0.61
+        ],
+        [
+          2,
+          3,
+          1.5
+        ],
+        [
+          4,
+          5,
+          1.46
+        ],
+        [
+          5,
+          6,
+          0.96
+        ],
+        [
+          6,
+          7,
+          0.53
+        ],
+        [
+          7,
+          8,
+          0.74
+        ],
+        [
+          8,
+          9,
+          0.64
+        ],
+        [
+          9,
+          10,
+          0.59
+        ],
+        [
+          10,
+          11,
+          0.94
+        ]
+      ]
+    },
+    "V12_04_SHIELD_DQ25_SelfIGKV2_vs_Protenix_s202_s0": {
+      "mhc_aln_rmsd_A": 0.404,
+      "peptide_ca_rmsd_A": 4.63,
+      "binder_ca_rmsd_A": 58.63,
+      "helix1_20_rmsd_A": 54.12,
+      "n_groove_ca_pairs_lt25A": 11,
+      "orientation": "parallel",
+      "register_shift_ptx_minus_b21": -1,
+      "sample_pairs_b21_to_ptx": [
+        [
+          3,
+          2,
+          0.78
+        ],
+        [
+          4,
+          3,
+          0.44
+        ],
+        [
+          5,
+          4,
+          0.58
+        ],
+        [
+          6,
+          5,
+          0.49
+        ],
+        [
+          7,
+          6,
+          0.39
+        ],
+        [
+          8,
+          7,
+          0.47
+        ],
+        [
+          9,
+          8,
+          0.57
+        ],
+        [
+          10,
+          9,
+          0.69
+        ],
+        [
+          11,
+          10,
+          0.47
+        ],
+        [
+          12,
+          11,
+          0.41
+        ],
+        [
+          13,
+          12,
+          1.01
+        ]
+      ]
+    },
+    "V12_05_SHIELD_DQ8trans_Cpep_vs_Protenix_s101_s0": {
+      "mhc_aln_rmsd_A": 0.586,
+      "peptide_ca_rmsd_A": 26.35,
+      "binder_ca_rmsd_A": 58.49,
+      "helix1_20_rmsd_A": 54.37,
+      "n_groove_ca_pairs_lt25A": 13,
+      "orientation": "antiparallel_inverted",
+      "register_shift_ptx_minus_b21": null,
+      "sample_pairs_b21_to_ptx": [
+        [
+          2,
+          13,
+          2.05
+        ],
+        [
+          3,
+          12,
+          1.01
+        ],
+        [
+          4,
+          11,
+          0.87
+        ],
+        [
+          5,
+          10,
+          0.47
+        ],
+        [
+          6,
+          9,
+          0.38
+        ],
+        [
+          7,
+          8,
+          0.77
+        ],
+        [
+          8,
+          7,
+          0.71
+        ],
+        [
+          9,
+          6,
+          0.3
+        ],
+        [
+          10,
+          5,
+          0.81
+        ],
+        [
+          11,
+          4,
+          0.75
+        ],
+        [
+          12,
+          3,
+          0.36
+        ],
+        [
+          13,
+          2,
+          1.22
+        ]
+      ]
+    }
+  },
+  "jobs": {
+    "V12_01_SHIELD_DQ25_HIP11": {
+      "program": "Islet-SHIELD",
+      "description": "On-target: HLA-DQ2.5 + HIP11 + QF09_pI2",
+      "prediction_id": "sab_pred_tFMTSJ5JeKaJvcVHccy7",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": 0.02584,
+      "binding_confidence_raw": 0.02583741769194603,
+      "binding_confidence_note": null,
+      "internal_3sample_max_binder_ca_rmsd_A": 1.66,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.9663,
+          "protein_iptm": 0.9663,
+          "complex_plddt": 0.9371,
+          "complex_ipde": 0.66,
+          "structure_confidence": 0.9429,
+          "binder_plddt": 78.04,
+          "pep_contacts": 39,
+          "mhc_contacts": 176,
+          "pep_share_pct": 18.1,
+          "dqb_share_pct": 14.9,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.41,
+          "ipae_D_pep": 4.37,
+          "ipae_D_DQa": 4.55,
+          "ipae_D_DQb": 5.74,
+          "binder_ca_rmsd_vs_protenix_s101_A": 7.6,
+          "helix1_20_rmsd_vs_protenix_s101_A": 1.04,
+          "binder_ca_rmsd_vs_boltz2_v221_m0_A": 3.32,
+          "helix1_20_rmsd_vs_boltz2_v221_m0_A": 1.21,
+          "tcr_6dfx_overlap": {
+            "n_aligned_ca": 127,
+            "groove_aln_rmsd_A": 0.399,
+            "pct_binder_atoms_lt30A": 87.3,
+            "pct_binder_atoms_lt40A": 89.8,
+            "atom_pairs_lt25A": 1370,
+            "min_dist_to_tcr_A": 0.26
+          }
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9641,
+          "protein_iptm": 0.9641,
+          "complex_plddt": 0.9259,
+          "complex_ipde": 0.71,
+          "structure_confidence": 0.9335,
+          "binder_plddt": 71.42,
+          "pep_contacts": 44,
+          "mhc_contacts": 190,
+          "pep_share_pct": 18.8,
+          "dqb_share_pct": 17.5,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.48,
+          "ipae_D_pep": 4.64,
+          "ipae_D_DQa": 4.87,
+          "ipae_D_DQb": 6.1,
+          "binder_ca_rmsd_vs_protenix_s101_A": 7.91,
+          "helix1_20_rmsd_vs_protenix_s101_A": 1.19,
+          "binder_ca_rmsd_vs_boltz2_v221_m0_A": 3.46,
+          "helix1_20_rmsd_vs_boltz2_v221_m0_A": 1.01,
+          "tcr_6dfx_overlap": {
+            "n_aligned_ca": 127,
+            "groove_aln_rmsd_A": 0.399,
+            "pct_binder_atoms_lt30A": 86.2,
+            "pct_binder_atoms_lt40A": 89.8,
+            "atom_pairs_lt25A": 1378,
+            "min_dist_to_tcr_A": 0.16
+          }
+        },
+        {
+          "sample": 2,
+          "iptm": 0.9473,
+          "protein_iptm": 0.9473,
+          "complex_plddt": 0.9118,
+          "complex_ipde": 1.146,
+          "structure_confidence": 0.9189,
+          "binder_plddt": 64.03,
+          "pep_contacts": 43,
+          "mhc_contacts": 162,
+          "pep_share_pct": 21.0,
+          "dqb_share_pct": 20.0,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.44,
+          "ipae_D_pep": 6.91,
+          "ipae_D_DQa": 7.21,
+          "ipae_D_DQb": 8.35,
+          "binder_ca_rmsd_vs_protenix_s101_A": 8.59,
+          "helix1_20_rmsd_vs_protenix_s101_A": 1.82,
+          "binder_ca_rmsd_vs_boltz2_v221_m0_A": 4.17,
+          "helix1_20_rmsd_vs_boltz2_v221_m0_A": 1.18,
+          "tcr_6dfx_overlap": {
+            "n_aligned_ca": 127,
+            "groove_aln_rmsd_A": 0.416,
+            "pct_binder_atoms_lt30A": 86.9,
+            "pct_binder_atoms_lt40A": 90.5,
+            "atom_pairs_lt25A": 1368,
+            "min_dist_to_tcr_A": 0.16
+          }
+        }
+      ]
+    },
+    "V12_02_SHIELD_DQ8trans_HIP11": {
+      "program": "Islet-SHIELD",
+      "description": "On-target: HLA-DQ8-trans + HIP11 + QF09_pI2",
+      "prediction_id": "sab_pred_4Asksjz0B889qItCI9hl",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": 0.35197,
+      "binding_confidence_raw": 0.3519662320613861,
+      "binding_confidence_note": null,
+      "internal_3sample_max_binder_ca_rmsd_A": 2.12,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.989,
+          "protein_iptm": 0.989,
+          "complex_plddt": 0.9641,
+          "complex_ipde": 0.284,
+          "structure_confidence": 0.9691,
+          "binder_plddt": 88.49,
+          "pep_contacts": 49,
+          "mhc_contacts": 177,
+          "pep_share_pct": 21.7,
+          "dqb_share_pct": 19.9,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.54,
+          "ipae_D_pep": 1.96,
+          "ipae_D_DQa": 2.08,
+          "ipae_D_DQb": 2.97,
+          "tcr_6dfx_overlap": {
+            "n_aligned_ca": 127,
+            "groove_aln_rmsd_A": 0.341,
+            "pct_binder_atoms_lt30A": 87.1,
+            "pct_binder_atoms_lt40A": 90.7,
+            "atom_pairs_lt25A": 1429,
+            "min_dist_to_tcr_A": 0.25
+          }
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9875,
+          "protein_iptm": 0.9875,
+          "complex_plddt": 0.9679,
+          "complex_ipde": 0.298,
+          "structure_confidence": 0.9718,
+          "binder_plddt": 90.89,
+          "pep_contacts": 44,
+          "mhc_contacts": 207,
+          "pep_share_pct": 17.5,
+          "dqb_share_pct": 22.3,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.47,
+          "ipae_D_pep": 2.1,
+          "ipae_D_DQa": 2.22,
+          "ipae_D_DQb": 3.19,
+          "tcr_6dfx_overlap": {
+            "n_aligned_ca": 127,
+            "groove_aln_rmsd_A": 0.305,
+            "pct_binder_atoms_lt30A": 88.3,
+            "pct_binder_atoms_lt40A": 90.9,
+            "atom_pairs_lt25A": 1394,
+            "min_dist_to_tcr_A": 0.22
+          }
+        },
+        {
+          "sample": 2,
+          "iptm": 0.9854,
+          "protein_iptm": 0.9854,
+          "complex_plddt": 0.97,
+          "complex_ipde": 0.315,
+          "structure_confidence": 0.9731,
+          "binder_plddt": 92.0,
+          "pep_contacts": 47,
+          "mhc_contacts": 169,
+          "pep_share_pct": 21.8,
+          "dqb_share_pct": 13.9,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.42,
+          "ipae_D_pep": 2.43,
+          "ipae_D_DQa": 2.57,
+          "ipae_D_DQb": 3.68,
+          "tcr_6dfx_overlap": {
+            "n_aligned_ca": 127,
+            "groove_aln_rmsd_A": 0.314,
+            "pct_binder_atoms_lt30A": 88.1,
+            "pct_binder_atoms_lt40A": 90.7,
+            "atom_pairs_lt25A": 1432,
+            "min_dist_to_tcr_A": 0.25
+          }
+        }
+      ]
+    },
+    "V12_03_SHIELD_DQ25_gluteninL1": {
+      "program": "Islet-SHIELD",
+      "description": "Off-target (v1.1 Protenix 0.823): DQ2.5 + celiac glutenin_L1 + QF09_pI2",
+      "prediction_id": "sab_pred_Bjh8C0Kd30TVCB3qfuLV",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": 0.00071,
+      "binding_confidence_raw": 0.0007117563509382308,
+      "binding_confidence_note": null,
+      "internal_3sample_max_binder_ca_rmsd_A": 4.02,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.9406,
+          "protein_iptm": 0.9406,
+          "complex_plddt": 0.9085,
+          "complex_ipde": 0.808,
+          "structure_confidence": 0.9149,
+          "binder_plddt": 64.53,
+          "pep_contacts": 0,
+          "mhc_contacts": 204,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 85.3,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.47,
+          "ipae_D_pep": 9.54,
+          "ipae_D_DQa": 6.98,
+          "ipae_D_DQb": 6.8
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9501,
+          "protein_iptm": 0.9501,
+          "complex_plddt": 0.8997,
+          "complex_ipde": 0.666,
+          "structure_confidence": 0.9097,
+          "binder_plddt": 60.46,
+          "pep_contacts": 0,
+          "mhc_contacts": 218,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 72.0,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.48,
+          "ipae_D_pep": 8.43,
+          "ipae_D_DQa": 5.7,
+          "ipae_D_DQb": 5.55
+        },
+        {
+          "sample": 2,
+          "iptm": 0.9454,
+          "protein_iptm": 0.9454,
+          "complex_plddt": 0.902,
+          "complex_ipde": 0.726,
+          "structure_confidence": 0.9106,
+          "binder_plddt": 60.52,
+          "pep_contacts": 0,
+          "mhc_contacts": 209,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 77.5,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.48,
+          "ipae_D_pep": 9.21,
+          "ipae_D_DQa": 6.6,
+          "ipae_D_DQb": 6.39
+        }
+      ]
+    },
+    "V12_04_SHIELD_DQ25_SelfIGKV2": {
+      "program": "Islet-SHIELD",
+      "description": "Off-target (v1.1 Protenix 0.709): DQ2.5 + Self_IGKV2_EAED + QF09_pI2",
+      "prediction_id": "sab_pred_ybW7LqGmKLoTaZF4xzOI",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": 0.00128,
+      "binding_confidence_raw": 0.0012846149038523436,
+      "binding_confidence_note": null,
+      "internal_3sample_max_binder_ca_rmsd_A": 3.28,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.9456,
+          "protein_iptm": 0.9456,
+          "complex_plddt": 0.9071,
+          "complex_ipde": 0.843,
+          "structure_confidence": 0.9148,
+          "binder_plddt": 65.75,
+          "pep_contacts": 0,
+          "mhc_contacts": 166,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 75.3,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.44,
+          "ipae_D_pep": 9.36,
+          "ipae_D_DQa": 6.42,
+          "ipae_D_DQb": 6.36
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9369,
+          "protein_iptm": 0.9369,
+          "complex_plddt": 0.9019,
+          "complex_ipde": 0.926,
+          "structure_confidence": 0.9089,
+          "binder_plddt": 62.94,
+          "pep_contacts": 0,
+          "mhc_contacts": 180,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 79.4,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.42,
+          "ipae_D_pep": 10.35,
+          "ipae_D_DQa": 7.24,
+          "ipae_D_DQb": 7.08
+        },
+        {
+          "sample": 2,
+          "iptm": 0.944,
+          "protein_iptm": 0.944,
+          "complex_plddt": 0.9063,
+          "complex_ipde": 0.829,
+          "structure_confidence": 0.9139,
+          "binder_plddt": 65.7,
+          "pep_contacts": 0,
+          "mhc_contacts": 186,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 70.4,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.47,
+          "ipae_D_pep": 9.44,
+          "ipae_D_DQa": 6.43,
+          "ipae_D_DQb": 6.41
+        }
+      ]
+    },
+    "V12_05_SHIELD_DQ8trans_Cpep": {
+      "program": "Islet-SHIELD",
+      "description": "Off-target (v1.1 Protenix 0.580): DQ8-trans + C-peptide N-term + QF09_pI2",
+      "prediction_id": "sab_pred_Wawm4FWX0E6Ij5VP4jP3",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": 3e-05,
+      "binding_confidence_raw": 2.557992411311716e-05,
+      "binding_confidence_note": null,
+      "internal_3sample_max_binder_ca_rmsd_A": 3.29,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.9794,
+          "protein_iptm": 0.9794,
+          "complex_plddt": 0.9043,
+          "complex_ipde": 0.413,
+          "structure_confidence": 0.9193,
+          "binder_plddt": 60.53,
+          "pep_contacts": 0,
+          "mhc_contacts": 162,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 76.5,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.84,
+          "ipae_D_pep": 5.93,
+          "ipae_D_DQa": 2.84,
+          "ipae_D_DQb": 2.84
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9836,
+          "protein_iptm": 0.9836,
+          "complex_plddt": 0.9087,
+          "complex_ipde": 0.36,
+          "structure_confidence": 0.9237,
+          "binder_plddt": 62.45,
+          "pep_contacts": 0,
+          "mhc_contacts": 211,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 77.7,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.53,
+          "ipae_D_pep": 5.52,
+          "ipae_D_DQa": 2.37,
+          "ipae_D_DQb": 2.35
+        },
+        {
+          "sample": 2,
+          "iptm": 0.9751,
+          "protein_iptm": 0.9751,
+          "complex_plddt": 0.9033,
+          "complex_ipde": 0.48,
+          "structure_confidence": 0.9176,
+          "binder_plddt": 62.55,
+          "pep_contacts": 0,
+          "mhc_contacts": 229,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 80.3,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.47,
+          "ipae_D_pep": 6.64,
+          "ipae_D_DQa": 3.17,
+          "ipae_D_DQb": 3.22
+        }
+      ]
+    },
+    "V12_06_SHIELD_DQ25_CLIP1_neg": {
+      "program": "Islet-SHIELD",
+      "description": "Negative peptide control: DQ2.5 + CLIP1 + QF09_pI2",
+      "prediction_id": "sab_pred_14hpAHRSBcMBs6phcWZJ",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": 0.00113,
+      "binding_confidence_raw": 0.001132904551923275,
+      "binding_confidence_note": null,
+      "internal_3sample_max_binder_ca_rmsd_A": 5.25,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.9549,
+          "protein_iptm": 0.9549,
+          "complex_plddt": 0.9145,
+          "complex_ipde": 0.71,
+          "structure_confidence": 0.9226,
+          "binder_plddt": 70.02,
+          "pep_contacts": 0,
+          "mhc_contacts": 187,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 81.3,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.47,
+          "ipae_D_pep": 9.3,
+          "ipae_D_DQa": 5.26,
+          "ipae_D_DQb": 5.21
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9304,
+          "protein_iptm": 0.9304,
+          "complex_plddt": 0.9055,
+          "complex_ipde": 1.138,
+          "structure_confidence": 0.9105,
+          "binder_plddt": 64.74,
+          "pep_contacts": 0,
+          "mhc_contacts": 195,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 79.5,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.53,
+          "ipae_D_pep": 12.19,
+          "ipae_D_DQa": 8.33,
+          "ipae_D_DQb": 8.25
+        },
+        {
+          "sample": 2,
+          "iptm": 0.9681,
+          "protein_iptm": 0.9681,
+          "complex_plddt": 0.9046,
+          "complex_ipde": 0.528,
+          "structure_confidence": 0.9173,
+          "binder_plddt": 65.66,
+          "pep_contacts": 0,
+          "mhc_contacts": 162,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 82.7,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.46,
+          "ipae_D_pep": 7.72,
+          "ipae_D_DQa": 3.98,
+          "ipae_D_DQb": 3.83
+        }
+      ]
+    },
+    "V12_07_SHIELD_NULL_DQ25_HIP11": {
+      "program": "Islet-SHIELD",
+      "description": "Negative binder control: DQ2.5 + HIP11 + scrambled NULL (QF09_pI2-matched)",
+      "prediction_id": "sab_pred_m25RbbKClClqexzVwYC0",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": 0.00025,
+      "binding_confidence_raw": 0.00024850296904332936,
+      "binding_confidence_note": null,
+      "internal_3sample_max_binder_ca_rmsd_A": 38.19,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.9265,
+          "protein_iptm": 0.9265,
+          "complex_plddt": 0.8496,
+          "complex_ipde": 1.423,
+          "structure_confidence": 0.865,
+          "binder_plddt": 32.53,
+          "pep_contacts": 0,
+          "mhc_contacts": 587,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 66.3,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.42,
+          "ipae_D_pep": 11.6,
+          "ipae_D_DQa": 9.53,
+          "ipae_D_DQb": 9.54
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9875,
+          "protein_iptm": 0.9875,
+          "complex_plddt": 0.8499,
+          "complex_ipde": 0.341,
+          "structure_confidence": 0.8774,
+          "binder_plddt": 36.46,
+          "pep_contacts": 0,
+          "mhc_contacts": 603,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 75.6,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.46,
+          "ipae_D_pep": 4.47,
+          "ipae_D_DQa": 2.01,
+          "ipae_D_DQb": 1.91
+        },
+        {
+          "sample": 2,
+          "iptm": 0.9802,
+          "protein_iptm": 0.9802,
+          "complex_plddt": 0.8473,
+          "complex_ipde": 0.425,
+          "structure_confidence": 0.8738,
+          "binder_plddt": 32.64,
+          "pep_contacts": 9,
+          "mhc_contacts": 533,
+          "pep_share_pct": 1.7,
+          "dqb_share_pct": 48.7,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.43,
+          "ipae_D_pep": 4.72,
+          "ipae_D_DQa": 2.84,
+          "ipae_D_DQb": 3.47
+        }
+      ]
+    },
+    "V12_12_SHIELD_AAA_DQ25_HIP11": {
+      "program": "Islet-SHIELD",
+      "description": "Negative binder control: DQ2.5 + HIP11 + folded R21A/R24A/R28A (AAA)",
+      "prediction_id": "sab_pred_hAyAq6k3LfB99MpNln7q",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": 5e-05,
+      "binding_confidence_raw": 5.0575468776514754e-05,
+      "binding_confidence_note": null,
+      "internal_3sample_max_binder_ca_rmsd_A": 1.28,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.9286,
+          "protein_iptm": 0.9286,
+          "complex_plddt": 0.9331,
+          "complex_ipde": 1.028,
+          "structure_confidence": 0.9322,
+          "binder_plddt": 74.92,
+          "pep_contacts": 0,
+          "mhc_contacts": 179,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 96.1,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.48,
+          "ipae_D_pep": 12.26,
+          "ipae_D_DQa": 8.25,
+          "ipae_D_DQb": 7.82
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9627,
+          "protein_iptm": 0.9627,
+          "complex_plddt": 0.9267,
+          "complex_ipde": 0.569,
+          "structure_confidence": 0.9339,
+          "binder_plddt": 73.46,
+          "pep_contacts": 0,
+          "mhc_contacts": 172,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 88.4,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.41,
+          "ipae_D_pep": 8.28,
+          "ipae_D_DQa": 4.32,
+          "ipae_D_DQb": 4.21
+        },
+        {
+          "sample": 2,
+          "iptm": 0.9644,
+          "protein_iptm": 0.9644,
+          "complex_plddt": 0.9253,
+          "complex_ipde": 0.531,
+          "structure_confidence": 0.9332,
+          "binder_plddt": 71.24,
+          "pep_contacts": 0,
+          "mhc_contacts": 190,
+          "pep_share_pct": 0.0,
+          "dqb_share_pct": 92.1,
+          "clashes_lt2A": 0,
+          "min_interchain_A": 2.53,
+          "ipae_D_pep": 7.81,
+          "ipae_D_DQa": 4.2,
+          "ipae_D_DQb": 4.02
+        }
+      ]
+    },
+    "V12_08_SORT_ITGA1_3xMan3_Mg": {
+      "program": "Islet-SORT",
+      "description": "On-target: WT ITGA1 + 3x Man3GlcNAc2 + Mg2+ + t003_seq10",
+      "prediction_id": "sab_pred_cJxU5Q80gsGs6L37IC0M",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": null,
+      "binding_confidence_raw": null,
+      "binding_confidence_note": "Not computed: Boltz-2.1 protein_protein_binding API rejects inputs containing non-protein entities (ions/glycans).",
+      "internal_3sample_max_binder_ca_rmsd_A": 2.55,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.8675,
+          "protein_iptm": 0.8787,
+          "complex_plddt": 0.8413,
+          "complex_ipde": 1.515,
+          "structure_confidence": 0.8465,
+          "binder_plddt": 89.89,
+          "prot_contacts": 242,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 20,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 2.93,
+          "min_dist_by_glycan_chain_A": {
+            "D": 2.93,
+            "E": 4.29,
+            "F": 13.79
+          },
+          "ipae_A_B": 6.14,
+          "min_mg_to_binder_A": 2.85,
+          "closest_binder_atom_to_mg": "B:TRP52.CZ3",
+          "binder_ca_rmsd_vs_protenix_s101_A": 3.7,
+          "centroid_shift_vs_protenix_s101_A": 3.08,
+          "collagen_2m32_overlap": {
+            "n_aligned_ca": 192,
+            "itga1_aln_rmsd_A": 3.439,
+            "n_collagen_heavy_atoms": 420,
+            "pct_binder_atoms_lt35A": 43.71,
+            "atom_pairs_lt25A": 693,
+            "min_dist_to_collagen_A": 0.24
+          }
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9145,
+          "protein_iptm": 0.9406,
+          "complex_plddt": 0.8198,
+          "complex_ipde": 0.911,
+          "structure_confidence": 0.8388,
+          "binder_plddt": 90.45,
+          "prot_contacts": 217,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 1,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 4.18,
+          "min_dist_by_glycan_chain_A": {
+            "D": 12.84,
+            "E": 4.18,
+            "F": 14.17
+          },
+          "ipae_A_B": 4.08,
+          "min_mg_to_binder_A": 3.38,
+          "closest_binder_atom_to_mg": "B:TRP52.CZ3",
+          "binder_ca_rmsd_vs_protenix_s101_A": 4.32,
+          "centroid_shift_vs_protenix_s101_A": 3.27,
+          "collagen_2m32_overlap": {
+            "n_aligned_ca": 192,
+            "itga1_aln_rmsd_A": 3.463,
+            "n_collagen_heavy_atoms": 420,
+            "pct_binder_atoms_lt35A": 40.4,
+            "atom_pairs_lt25A": 655,
+            "min_dist_to_collagen_A": 0.37
+          }
+        },
+        {
+          "sample": 2,
+          "iptm": 0.8558,
+          "protein_iptm": 0.8835,
+          "complex_plddt": 0.8188,
+          "complex_ipde": 1.429,
+          "structure_confidence": 0.8262,
+          "binder_plddt": 90.09,
+          "prot_contacts": 218,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 1,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 3.82,
+          "min_dist_by_glycan_chain_A": {
+            "D": 13.27,
+            "E": 3.82,
+            "F": 14.18
+          },
+          "ipae_A_B": 5.94,
+          "min_mg_to_binder_A": 3.11,
+          "closest_binder_atom_to_mg": "B:TRP52.CZ3",
+          "binder_ca_rmsd_vs_protenix_s101_A": 4.17,
+          "centroid_shift_vs_protenix_s101_A": 3.5,
+          "collagen_2m32_overlap": {
+            "n_aligned_ca": 192,
+            "itga1_aln_rmsd_A": 3.47,
+            "n_collagen_heavy_atoms": 420,
+            "pct_binder_atoms_lt35A": 40.23,
+            "atom_pairs_lt25A": 679,
+            "min_dist_to_collagen_A": 0.23
+          }
+        }
+      ]
+    },
+    "V12_13_SORT_N317Q_2xMan3_Mg": {
+      "program": "Islet-SORT",
+      "description": "Glycan-removal control: ITGA1 N317Q + 2x Man3GlcNAc2 + Mg2+ + t003_seq10",
+      "prediction_id": "sab_pred_CTtkPQc41wFjEiequq9R",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": null,
+      "binding_confidence_raw": null,
+      "binding_confidence_note": "Not computed: Boltz-2.1 protein_protein_binding API rejects inputs containing non-protein entities (ions/glycans).",
+      "internal_3sample_max_binder_ca_rmsd_A": 3.82,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.9065,
+          "protein_iptm": 0.9103,
+          "complex_plddt": 0.8699,
+          "complex_ipde": 0.824,
+          "structure_confidence": 0.8772,
+          "binder_plddt": 91.1,
+          "prot_contacts": 231,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 0,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 8.85,
+          "min_dist_by_glycan_chain_A": {
+            "D": 8.85,
+            "E": 10.79
+          },
+          "ipae_A_B": 4.81,
+          "min_mg_to_binder_A": 3.17,
+          "closest_binder_atom_to_mg": "B:TRP52.CZ3",
+          "binder_ca_rmsd_vs_protenix_s101_A": 3.06,
+          "centroid_shift_vs_protenix_s101_A": 2.55,
+          "collagen_2m32_overlap": {
+            "n_aligned_ca": 191,
+            "itga1_aln_rmsd_A": 3.45,
+            "n_collagen_heavy_atoms": 420,
+            "pct_binder_atoms_lt35A": 39.07,
+            "atom_pairs_lt25A": 666,
+            "min_dist_to_collagen_A": 0.08
+          }
+        },
+        {
+          "sample": 1,
+          "iptm": 0.9423,
+          "protein_iptm": 0.9281,
+          "complex_plddt": 0.8507,
+          "complex_ipde": 0.661,
+          "structure_confidence": 0.869,
+          "binder_plddt": 86.04,
+          "prot_contacts": 245,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 0,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 7.9,
+          "min_dist_by_glycan_chain_A": {
+            "D": 7.9,
+            "E": 10.9
+          },
+          "ipae_A_B": 4.09,
+          "min_mg_to_binder_A": 2.36,
+          "closest_binder_atom_to_mg": "B:TRP52.CZ3",
+          "binder_ca_rmsd_vs_protenix_s101_A": 5.43,
+          "centroid_shift_vs_protenix_s101_A": 4.98,
+          "collagen_2m32_overlap": {
+            "n_aligned_ca": 191,
+            "itga1_aln_rmsd_A": 3.513,
+            "n_collagen_heavy_atoms": 420,
+            "pct_binder_atoms_lt35A": 43.71,
+            "atom_pairs_lt25A": 713,
+            "min_dist_to_collagen_A": 0.37
+          }
+        },
+        {
+          "sample": 2,
+          "iptm": 0.9078,
+          "protein_iptm": 0.9277,
+          "complex_plddt": 0.8451,
+          "complex_ipde": 0.745,
+          "structure_confidence": 0.8576,
+          "binder_plddt": 90.9,
+          "prot_contacts": 253,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 0,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 9.56,
+          "min_dist_by_glycan_chain_A": {
+            "D": 9.56,
+            "E": 11.19
+          },
+          "ipae_A_B": 4.29,
+          "min_mg_to_binder_A": 2.87,
+          "closest_binder_atom_to_mg": "B:TRP52.CZ3",
+          "binder_ca_rmsd_vs_protenix_s101_A": 3.94,
+          "centroid_shift_vs_protenix_s101_A": 3.09,
+          "collagen_2m32_overlap": {
+            "n_aligned_ca": 191,
+            "itga1_aln_rmsd_A": 3.388,
+            "n_collagen_heavy_atoms": 420,
+            "pct_binder_atoms_lt35A": 42.05,
+            "atom_pairs_lt25A": 680,
+            "min_dist_to_collagen_A": 0.11
+          }
+        }
+      ]
+    },
+    "V12_09_SORT_ITGA2_1xMan3_Mg": {
+      "program": "Islet-SORT",
+      "description": "Paralog counter-screen: full 200-aa ITGA2 + 1x Man3GlcNAc2 + Mg2+ + t003_seq10",
+      "prediction_id": "sab_pred_T6JphjQotkwGqQZd1hOQ",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": null,
+      "binding_confidence_raw": null,
+      "binding_confidence_note": "Not computed: Boltz-2.1 protein_protein_binding API rejects inputs containing non-protein entities (ions/glycans).",
+      "internal_3sample_max_binder_ca_rmsd_A": 11.71,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.9356,
+          "protein_iptm": 0.9282,
+          "complex_plddt": 0.8688,
+          "complex_ipde": 0.608,
+          "structure_confidence": 0.8821,
+          "binder_plddt": 87.31,
+          "prot_contacts": 102,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 0,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 13.8,
+          "min_dist_by_glycan_chain_A": {
+            "D": 13.8
+          },
+          "ipae_A_B": 4.02,
+          "min_mg_to_binder_A": 2.54,
+          "closest_binder_atom_to_mg": "B:GLU71.OE2"
+        },
+        {
+          "sample": 1,
+          "iptm": 0.7348,
+          "protein_iptm": 0.6228,
+          "complex_plddt": 0.829,
+          "complex_ipde": 2.582,
+          "structure_confidence": 0.8102,
+          "binder_plddt": 83.17,
+          "prot_contacts": 173,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 0,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 13.63,
+          "min_dist_by_glycan_chain_A": {
+            "D": 13.63
+          },
+          "ipae_A_B": 11.94,
+          "min_mg_to_binder_A": 6.63,
+          "closest_binder_atom_to_mg": "B:TYR41.OH"
+        },
+        {
+          "sample": 2,
+          "iptm": 0.713,
+          "protein_iptm": 0.5776,
+          "complex_plddt": 0.8248,
+          "complex_ipde": 2.791,
+          "structure_confidence": 0.8024,
+          "binder_plddt": 82.62,
+          "prot_contacts": 172,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 0,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 15.24,
+          "min_dist_by_glycan_chain_A": {
+            "D": 15.24
+          },
+          "ipae_A_B": 12.9,
+          "min_mg_to_binder_A": 5.94,
+          "closest_binder_atom_to_mg": "B:GLU71.OE1"
+        }
+      ]
+    },
+    "V12_10_SORT_NULL_ITGA1_3xMan3_Mg": {
+      "program": "Islet-SORT",
+      "description": "Negative binder control: WT ITGA1 + 3x Man3GlcNAc2 + Mg2+ + scrambled NULL (composition-matched to t003_seq3 only)",
+      "prediction_id": "sab_pred_sT4DPbiGG8PcbAOZl2ai",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": null,
+      "binding_confidence_raw": null,
+      "binding_confidence_note": "Not computed: Boltz-2.1 protein_protein_binding API rejects inputs containing non-protein entities (ions/glycans).",
+      "internal_3sample_max_binder_ca_rmsd_A": 20.2,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.8257,
+          "protein_iptm": 0.7946,
+          "complex_plddt": 0.7275,
+          "complex_ipde": 2.935,
+          "structure_confidence": 0.7471,
+          "binder_plddt": 58.89,
+          "prot_contacts": 157,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 20,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 3.25,
+          "min_dist_by_glycan_chain_A": {
+            "D": 3.25,
+            "E": 4.45,
+            "F": 15.53
+          },
+          "ipae_A_B": 8.92,
+          "min_mg_to_binder_A": 4.07,
+          "closest_binder_atom_to_mg": "B:ASP42.OD2",
+          "collagen_2m32_overlap": {
+            "n_aligned_ca": 192,
+            "itga1_aln_rmsd_A": 3.453,
+            "n_collagen_heavy_atoms": 420,
+            "pct_binder_atoms_lt35A": 51.89,
+            "atom_pairs_lt25A": 773,
+            "min_dist_to_collagen_A": 0.14
+          }
+        },
+        {
+          "sample": 1,
+          "iptm": 0.8061,
+          "protein_iptm": 0.7267,
+          "complex_plddt": 0.7317,
+          "complex_ipde": 3.173,
+          "structure_confidence": 0.7465,
+          "binder_plddt": 55.7,
+          "prot_contacts": 239,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 59,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 2.67,
+          "min_dist_by_glycan_chain_A": {
+            "D": 2.67,
+            "E": 5.46,
+            "F": 12.39
+          },
+          "ipae_A_B": 10.96,
+          "min_mg_to_binder_A": 7.05,
+          "closest_binder_atom_to_mg": "B:ASP42.OD2",
+          "collagen_2m32_overlap": {
+            "n_aligned_ca": 192,
+            "itga1_aln_rmsd_A": 3.502,
+            "n_collagen_heavy_atoms": 420,
+            "pct_binder_atoms_lt35A": 27.91,
+            "atom_pairs_lt25A": 424,
+            "min_dist_to_collagen_A": 0.21
+          }
+        },
+        {
+          "sample": 2,
+          "iptm": 0.7658,
+          "protein_iptm": 0.7148,
+          "complex_plddt": 0.729,
+          "complex_ipde": 4.453,
+          "structure_confidence": 0.7364,
+          "binder_plddt": 51.9,
+          "prot_contacts": 176,
+          "prot_clashes_lt2A": 0,
+          "gly_contacts": 24,
+          "gly_clashes_lt2A": 0,
+          "min_gly_dist_A": 3.38,
+          "min_dist_by_glycan_chain_A": {
+            "D": 3.38,
+            "E": 4.66,
+            "F": 14.16
+          },
+          "ipae_A_B": 13.12,
+          "min_mg_to_binder_A": 3.98,
+          "closest_binder_atom_to_mg": "B:ASP42.OD2",
+          "collagen_2m32_overlap": {
+            "n_aligned_ca": 192,
+            "itga1_aln_rmsd_A": 3.459,
+            "n_collagen_heavy_atoms": 420,
+            "pct_binder_atoms_lt35A": 45.32,
+            "atom_pairs_lt25A": 722,
+            "min_dist_to_collagen_A": 0.19
+          }
+        }
+      ]
+    },
+    "V12_11_GUARD_THBD_M406L_Thrombin_Ca_2xNAG": {
+      "program": "Islet-GUARD",
+      "description": "Variant benchmark: alpha-thrombin + THBD EGF4-6 M406L + Ca2+ + 2x NAG",
+      "prediction_id": "sab_pred_JILj0EfQb2InUeQTCLCk",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": null,
+      "binding_confidence_raw": null,
+      "binding_confidence_note": "Not computed: Boltz-2.1 protein_protein_binding API rejects inputs containing non-protein entities (ions/glycans).",
+      "internal_3sample_max_binder_ca_rmsd_A": 2.11,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.8638,
+          "protein_iptm": 0.8721,
+          "complex_plddt": 0.9453,
+          "complex_ipde": 1.635,
+          "structure_confidence": 0.929,
+          "binder_plddt": 92.96,
+          "contacts_AB": 262,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 17.63,
+          "ipae_A_B": 7.93,
+          "egf5_paired_ca_count": 36,
+          "egf5_rmsd_1dx5_MI_A": 1.21,
+          "full_rmsd_1dx5_MI_A": 4.47,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.19,
+            1.22
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            4.47,
+            4.92
+          ],
+          "ca_min_to_thbd_A": 2.38,
+          "ca_min_to_thrombin_A": 6.84,
+          "pos44_min_to_thrombin_A": 6.81
+        },
+        {
+          "sample": 1,
+          "iptm": 0.8537,
+          "protein_iptm": 0.8618,
+          "complex_plddt": 0.9433,
+          "complex_ipde": 1.691,
+          "structure_confidence": 0.9254,
+          "binder_plddt": 92.24,
+          "contacts_AB": 266,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 18.01,
+          "ipae_A_B": 7.86,
+          "egf5_paired_ca_count": 36,
+          "egf5_rmsd_1dx5_MI_A": 1.36,
+          "full_rmsd_1dx5_MI_A": 4.61,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.34,
+            1.38
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            4.54,
+            4.66
+          ],
+          "ca_min_to_thbd_A": 2.36,
+          "ca_min_to_thrombin_A": 7.08,
+          "pos44_min_to_thrombin_A": 6.59
+        },
+        {
+          "sample": 2,
+          "iptm": 0.8563,
+          "protein_iptm": 0.8653,
+          "complex_plddt": 0.9415,
+          "complex_ipde": 1.678,
+          "structure_confidence": 0.9244,
+          "binder_plddt": 92.0,
+          "contacts_AB": 288,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 16.22,
+          "ipae_A_B": 8.11,
+          "egf5_paired_ca_count": 36,
+          "egf5_rmsd_1dx5_MI_A": 1.08,
+          "full_rmsd_1dx5_MI_A": 4.5,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.05,
+            1.09
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            4.5,
+            4.82
+          ],
+          "ca_min_to_thbd_A": 2.37,
+          "ca_min_to_thrombin_A": 7.05,
+          "pos44_min_to_thrombin_A": 7.12
+        }
+      ],
+      "internal_3sample_max_egf5_ca_rmsd_A": 0.81
+    },
+    "V12_16_GUARD_THBD_M406L_Thrombin_noCa_2xNAG": {
+      "program": "Islet-GUARD",
+      "description": "Minus-Ca2+ ablation: alpha-thrombin + THBD EGF4-6 M406L + 2x NAG (no Ca2+)",
+      "prediction_id": "sab_pred_4A8ilSQMoSlT8uw0AN8X",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": null,
+      "binding_confidence_raw": null,
+      "binding_confidence_note": "Not computed: Boltz-2.1 protein_protein_binding API rejects inputs containing non-protein entities (ions/glycans).",
+      "internal_3sample_max_binder_ca_rmsd_A": 2.66,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.8435,
+          "protein_iptm": 0.8531,
+          "complex_plddt": 0.9382,
+          "complex_ipde": 1.771,
+          "structure_confidence": 0.9193,
+          "binder_plddt": 91.47,
+          "contacts_AB": 280,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 16.67,
+          "ipae_A_B": 8.4,
+          "egf5_paired_ca_count": 36,
+          "egf5_rmsd_1dx5_MI_A": 1.2,
+          "full_rmsd_1dx5_MI_A": 4.59,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.17,
+            1.21
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            4.55,
+            4.66
+          ],
+          "ca_min_to_thbd_A": null,
+          "ca_min_to_thrombin_A": null,
+          "pos44_min_to_thrombin_A": 6.72
+        },
+        {
+          "sample": 1,
+          "iptm": 0.8449,
+          "protein_iptm": 0.8524,
+          "complex_plddt": 0.9372,
+          "complex_ipde": 1.764,
+          "structure_confidence": 0.9187,
+          "binder_plddt": 90.9,
+          "contacts_AB": 254,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 18.43,
+          "ipae_A_B": 8.36,
+          "egf5_paired_ca_count": 36,
+          "egf5_rmsd_1dx5_MI_A": 1.53,
+          "full_rmsd_1dx5_MI_A": 4.45,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.52,
+            1.54
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            4.45,
+            4.92
+          ],
+          "ca_min_to_thbd_A": null,
+          "ca_min_to_thrombin_A": null,
+          "pos44_min_to_thrombin_A": 6.56
+        },
+        {
+          "sample": 2,
+          "iptm": 0.8348,
+          "protein_iptm": 0.8463,
+          "complex_plddt": 0.9365,
+          "complex_ipde": 1.912,
+          "structure_confidence": 0.9161,
+          "binder_plddt": 90.96,
+          "contacts_AB": 268,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 16.68,
+          "ipae_A_B": 8.94,
+          "egf5_paired_ca_count": 36,
+          "egf5_rmsd_1dx5_MI_A": 1.19,
+          "full_rmsd_1dx5_MI_A": 6.19,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.16,
+            1.2
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            6.12,
+            6.37
+          ],
+          "ca_min_to_thbd_A": null,
+          "ca_min_to_thrombin_A": null,
+          "pos44_min_to_thrombin_A": 6.82
+        }
+      ],
+      "internal_3sample_max_egf5_ca_rmsd_A": 1.01
+    },
+    "V12_14_GUARD_THBD_WT_Thrombin_Ca_2xNAG": {
+      "program": "Islet-GUARD",
+      "description": "Wild-type comparator: alpha-thrombin + THBD EGF4-6 WT + Ca2+ + 2x NAG",
+      "prediction_id": "sab_pred_LByFJwqMDNRBL6MQFZPz",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": null,
+      "binding_confidence_raw": null,
+      "binding_confidence_note": "Not computed: Boltz-2.1 protein_protein_binding API rejects inputs containing non-protein entities (ions/glycans).",
+      "internal_3sample_max_binder_ca_rmsd_A": 2.34,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.8611,
+          "protein_iptm": 0.8712,
+          "complex_plddt": 0.9475,
+          "complex_ipde": 1.555,
+          "structure_confidence": 0.9302,
+          "binder_plddt": 93.5,
+          "contacts_AB": 266,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 16.68,
+          "ipae_A_B": 7.83,
+          "egf5_paired_ca_count": 37,
+          "egf5_rmsd_1dx5_MI_A": 1.28,
+          "full_rmsd_1dx5_MI_A": 4.56,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.2,
+            1.3
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            4.56,
+            4.78
+          ],
+          "ca_min_to_thbd_A": 2.36,
+          "ca_min_to_thrombin_A": 7.19,
+          "pos44_min_to_thrombin_A": 8.43
+        },
+        {
+          "sample": 1,
+          "iptm": 0.8635,
+          "protein_iptm": 0.8737,
+          "complex_plddt": 0.9461,
+          "complex_ipde": 1.632,
+          "structure_confidence": 0.9296,
+          "binder_plddt": 93.15,
+          "contacts_AB": 254,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 17.74,
+          "ipae_A_B": 7.87,
+          "egf5_paired_ca_count": 37,
+          "egf5_rmsd_1dx5_MI_A": 1.11,
+          "full_rmsd_1dx5_MI_A": 5.06,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.1,
+            1.12
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            5.05,
+            5.5
+          ],
+          "ca_min_to_thbd_A": 2.37,
+          "ca_min_to_thrombin_A": 7.63,
+          "pos44_min_to_thrombin_A": 8.12
+        },
+        {
+          "sample": 2,
+          "iptm": 0.8566,
+          "protein_iptm": 0.8651,
+          "complex_plddt": 0.943,
+          "complex_ipde": 1.562,
+          "structure_confidence": 0.9258,
+          "binder_plddt": 92.17,
+          "contacts_AB": 260,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 17.3,
+          "ipae_A_B": 8.0,
+          "egf5_paired_ca_count": 37,
+          "egf5_rmsd_1dx5_MI_A": 1.11,
+          "full_rmsd_1dx5_MI_A": 4.22,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.1,
+            1.14
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            4.05,
+            4.34
+          ],
+          "ca_min_to_thbd_A": 2.36,
+          "ca_min_to_thrombin_A": 7.68,
+          "pos44_min_to_thrombin_A": 8.25
+        }
+      ],
+      "internal_3sample_max_egf5_ca_rmsd_A": 0.92
+    },
+    "V12_15_GUARD_THBD_M406I_Thrombin_Ca_2xNAG": {
+      "program": "Islet-GUARD",
+      "description": "Clarke 1993 comparator: alpha-thrombin + THBD EGF4-6 M406I + Ca2+ + 2x NAG",
+      "prediction_id": "sab_pred_JZlh1whlGYzyQyp1SHCZ",
+      "model": "boltz-2.1",
+      "livemode": true,
+      "n_samples": 3,
+      "binding_confidence": null,
+      "binding_confidence_raw": null,
+      "binding_confidence_note": "Not computed: Boltz-2.1 protein_protein_binding API rejects inputs containing non-protein entities (ions/glycans).",
+      "internal_3sample_max_binder_ca_rmsd_A": 1.57,
+      "samples": [
+        {
+          "sample": 0,
+          "iptm": 0.8716,
+          "protein_iptm": 0.8796,
+          "complex_plddt": 0.9494,
+          "complex_ipde": 1.4,
+          "structure_confidence": 0.9338,
+          "binder_plddt": 93.2,
+          "contacts_AB": 250,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 16.66,
+          "ipae_A_B": 7.34,
+          "egf5_paired_ca_count": 36,
+          "egf5_rmsd_1dx5_MI_A": 0.96,
+          "full_rmsd_1dx5_MI_A": 3.87,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            0.95,
+            0.97
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            3.87,
+            4.12
+          ],
+          "ca_min_to_thbd_A": 2.39,
+          "ca_min_to_thrombin_A": 6.37,
+          "pos44_min_to_thrombin_A": 7.4
+        },
+        {
+          "sample": 1,
+          "iptm": 0.8585,
+          "protein_iptm": 0.8651,
+          "complex_plddt": 0.9485,
+          "complex_ipde": 1.421,
+          "structure_confidence": 0.9305,
+          "binder_plddt": 93.01,
+          "contacts_AB": 246,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 17.29,
+          "ipae_A_B": 7.69,
+          "egf5_paired_ca_count": 36,
+          "egf5_rmsd_1dx5_MI_A": 0.92,
+          "full_rmsd_1dx5_MI_A": 4.3,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            0.9,
+            0.93
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            4.3,
+            4.54
+          ],
+          "ca_min_to_thbd_A": 2.36,
+          "ca_min_to_thrombin_A": 7.08,
+          "pos44_min_to_thrombin_A": 8.26
+        },
+        {
+          "sample": 2,
+          "iptm": 0.8639,
+          "protein_iptm": 0.8726,
+          "complex_plddt": 0.9454,
+          "complex_ipde": 1.4,
+          "structure_confidence": 0.9291,
+          "binder_plddt": 92.27,
+          "contacts_AB": 253,
+          "clashes_AB_lt2A": 0,
+          "clashes_NAG_thrombin_lt2A": 0,
+          "min_nag_to_thrombin_A": 16.83,
+          "ipae_A_B": 7.72,
+          "egf5_paired_ca_count": 36,
+          "egf5_rmsd_1dx5_MI_A": 1.38,
+          "full_rmsd_1dx5_MI_A": 4.56,
+          "egf5_rmsd_1dx5_4copy_range_A": [
+            1.35,
+            1.39
+          ],
+          "full_rmsd_1dx5_4copy_range_A": [
+            4.5,
+            4.77
+          ],
+          "ca_min_to_thbd_A": 2.36,
+          "ca_min_to_thrombin_A": 7.29,
+          "pos44_min_to_thrombin_A": 8.03
+        }
+      ],
+      "internal_3sample_max_egf5_ca_rmsd_A": 0.82
+    }
+  }
+}

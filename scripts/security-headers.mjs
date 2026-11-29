@@ -56,6 +56,7 @@ export function securityHeaders({ hashes, origins }) {
     "img-src 'self' data:",
     "font-src 'self'",
     "media-src 'self'",
+    "worker-src 'self' blob:",
     ["connect-src 'self'", ...[...origins].sort()].join(' '),
     "frame-ancestors 'none'",
     "base-uri 'self'",

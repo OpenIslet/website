@@ -56,7 +56,7 @@ const { current } = Astro.props;
   const toggle = document.querySelector<HTMLButtonElement>('.nav__toggle');
   const links = document.getElementById('nav-links');
   if (toggle && links) {
-    const wide = matchMedia('(min-width: 73.01em)');
+    const wide = matchMedia('(min-width: 81.01em)');
     toggle.hidden = false;
     document.documentElement.classList.add('has-menu');
     const set = (open: boolean) => {
@@ -130,7 +130,7 @@ const { current } = Astro.props;
     white-space: nowrap;
     text-decoration: none;
   }
-  @media (min-width: 82em) {
+  @media (min-width: 88em) {
     .nav__link {
       padding: 0 0.75rem;
     }
@@ -195,9 +195,9 @@ const { current } = Astro.props;
     margin: 0 0.25rem 0 0.5rem;
   }
 
-  /* Phones and tablets, where the seven links, the button and the X link do not fit beside the logo: logo, the main button and
+  /* Phones and tablets, where the eight links, the button and the X link do not fit beside the logo: logo, the main button and
      the X link on one row, links in a single swipeable row below. */
-  @media (max-width: 73em) {
+  @media (max-width: 81em) {
     .nav__inner {
       display: grid;
       grid-template-columns: 1fr auto auto;
@@ -236,7 +236,7 @@ const { current } = Astro.props;
   .nav__link--x {
     display: none;
   }
-  @media (max-width: 73em) {
+  @media (max-width: 81em) {
     :global(.has-menu) .nav__inner {
       grid-template-columns: 1fr auto auto;
       padding-block: 0.25rem;

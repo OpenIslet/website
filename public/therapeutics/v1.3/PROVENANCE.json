@@ -1,0 +1,355 @@
+{
+  "project": "OpenIslet Foundry v1.3 \u2014 Two-Tier Clean-Room Release (Tier-1 Open Weights CC-BY-4.0 incl. Islet-SHIELD 2-Component Cocktail + Inherited v1.2 Tier-2 Boltz-2.1 Verification)",
+  "created_utc": "2026-11-26T07:56:52Z",
+  "quarantine_statement": "Clean-room structural templates downloaded directly from public CC0 1.0 RCSB PDB; all HLA ectodomains, native Insulin B:9-23 (UniProt P01308[33..47]), integrin I-domains, and thrombomodulin sequences match verified public UniProtKB (CC-BY-4.0) accessions. All v1.1 and v1.3 Tier-1 design, screening, polishing, cross-engine verification, and MD work uses 100% open-weights engines (BindCraft-V2, SolubleMPNN MIT, Protenix-v1 Apache-2.0, local Boltz-2 v2.2.1 MIT, OpenFold3 0.5.1 / OpenBind-0 Apache-2.0, OpenMM 8.6.1). Inherited v1.2 Tier-2 hosted boltz-2.1 verification outputs (5 files) remain carved out under LICENSE.txt Section 3 (Boltz PBC API Terms of Service \u00a74.3). Zero AlphaFold 3, AlphaGenome, CC-BY-NC-4.0, non-Apache-2.0 Protenix, or commercial Rosetta weights were used.",
+  "rcsb_templates": {
+    "1S9V": {
+      "url": "https://files.rcsb.org/download/1S9V.cif",
+      "license": "CC0 1.0 (RCSB PDB)",
+      "bytes": 667516,
+      "sha256": "191d13e3a77a2f6b7d35245e9f179e96c59ed4b3739140e56dea11e488f07eff",
+      "desc": "HLA-DQ2.5 (DQA1*05:01/DQB1*02:01) + gliadin alpha-1a (2.22 A, CC0)"
+    },
+    "1JK8": {
+      "url": "https://files.rcsb.org/download/1JK8.cif",
+      "license": "CC0 1.0 (RCSB PDB)",
+      "bytes": 405207,
+      "sha256": "63c4ff9d1beb45a9ca27e9b8939b7e579b6436d9fa0333389578455043f35e93",
+      "desc": "HLA-DQ8 (DQA1*03:01/DQB1*03:02) + InsB:9-23 bound in register B:13-21 (2.40 A, CC0)"
+    },
+    "6DFX": {
+      "url": "https://files.rcsb.org/download/6DFX.cif",
+      "license": "CC0 1.0 (RCSB PDB)",
+      "bytes": 2646574,
+      "sha256": "32104260d05c5e7b1b5fbd29d6689ccaf21ba681981611213acee325973c4b22",
+      "desc": "HLA-DQ8 + InsB Register-3 + T1D3 TCR (CC0)"
+    },
+    "8VDU": {
+      "url": "https://files.rcsb.org/download/8VDU.cif",
+      "license": "CC0 1.0 (RCSB PDB)",
+      "bytes": 2559336,
+      "sha256": "99965dfa44daeda7e9d3995e4c56efc32dccfe29d4ef0b7b51bb5295bace386f",
+      "desc": "HLA-DQ8 (DQA1*03:01/DQB1*03:02) + engineered Cys14 InsC-IAPP2 HIP6 peptide (no TCR, CC0 1.0)"
+    },
+    "1PT6": {
+      "url": "https://files.rcsb.org/download/1PT6.cif",
+      "license": "CC0 1.0 (RCSB PDB)",
+      "bytes": 402102,
+      "sha256": "4379a5375d4ca8fdcf688a37f9a158f513d93e4e8dcbf1f9ee3fdd28d84989f2",
+      "desc": "Human CD49a / ITGA1 alpha1-I domain (CC0)"
+    },
+    "1DX5": {
+      "url": "https://files.rcsb.org/download/1DX5.cif",
+      "license": "CC0 1.0 (RCSB PDB)",
+      "bytes": 1567207,
+      "sha256": "79e19c883a735c92a7691fb7d2354d26ca25058fced35361e16d39d40f9a0a69",
+      "desc": "Human Thrombomodulin EGF4-6 (engineered N20D/R112G/H113Q, deglycosylated) + alpha-Thrombin complex (CC0 1.0)"
+    },
+    "6NZP": {
+      "url": "https://files.rcsb.org/download/6NZP.cif",
+      "license": "CC0 1.0 (RCSB PDB)",
+      "bytes": 496246,
+      "sha256": "04ae465c312ac404ec1ea8e105bdff888be7d19f20ae9307e40d1ffcd42c542d",
+      "desc": "Human TYK2 JH2 pseudokinase + Deucravacitinib (CC0)"
+    },
+    "5TX5": {
+      "url": "https://files.rcsb.org/download/5TX5.cif",
+      "license": "CC0 1.0 (RCSB PDB)",
+      "bytes": 480502,
+      "sha256": "f19a7560851f56db671f0f9639db67d42fa18ae226c6d371c2760385477c3be0",
+      "desc": "Human RIPK1 kinase domain + GSK2982772 (CC0)"
+    },
+    "2M32": {
+      "url": "https://files.rcsb.org/download/2M32.cif",
+      "license": "CC0 1.0 (RCSB PDB)",
+      "bytes": 3655675,
+      "sha256": "b518eb5605b55fafdc8271dc5625bfadb20a2a7287d3438e09717c72d739cc6d",
+      "desc": "Human CD49a / ITGA1 I-domain bound to collagen-like GLOGEN peptide (NMR ensemble, CC0 1.0)"
+    }
+  },
+  "imgt_alleles": {
+    "DQA1": {
+      "url": "https://raw.githubusercontent.com/ANHIG/IMGTHLA/Latest/fasta/DQA1_prot.fasta",
+      "sha256": "20257c169b8d78185341a6a94b39830a2b88d4c2fb5afe611626a9119dce065a",
+      "extracted_count": 4,
+      "alleles": [
+        "DQA1*02:01:01:01",
+        "DQA1*03:01:01:01",
+        "DQA1*05:01:01:01",
+        "DQA1*05:05:01:01"
+      ]
+    },
+    "DQB1": {
+      "url": "https://raw.githubusercontent.com/ANHIG/IMGTHLA/Latest/fasta/DQB1_prot.fasta",
+      "sha256": "250654b7cbd87fd8889903711d533bf50221e66e8bcc435336d97ae8af841446",
+      "extracted_count": 4,
+      "alleles": [
+        "DQB1*02:01:01:01",
+        "DQB1*02:02:01:01",
+        "DQB1*03:01:01:01",
+        "DQB1*03:02:01:01"
+      ]
+    }
+  },
+  "uniprot_targets_cc_by_4": {
+    "license": "CC-BY-4.0 (UniProt Consortium, https://www.uniprot.org/help/license)",
+    "verification_scope": "100% verbatim sequence identity verified for all 6 HLA ectodomains (1 Swiss-Prot + 5 TrEMBL), 4 integrin I-domains, proinsulin C-peptide, and WT THBD P07204[363..480] (shipped M406L THBD differs at 1/118 position; alpha-thrombin heavy chain is derived from wwPDB 1DX5, CC0 1.0)",
+    "DQA1_05_01": "P01909[24..206] (Swiss-Prot)",
+    "DQA1_03_01": "L8E864[24..207] (TrEMBL)",
+    "DQA1_02_01": "A0A182DWG7[24..206] (TrEMBL)",
+    "DQB1_02_01": "Q5Y7D3[33..224] (TrEMBL)",
+    "DQB1_02_02": "A0A0U5IHY9[33..224] (TrEMBL)",
+    "DQB1_03_02": "U3PYM0[33..224] (TrEMBL)",
+    "ITGA1_WT": "P56199[161..360]",
+    "ITGA2_WT_full200": "P17301[163..362]",
+    "ITGA10_WT": "O75578[167..350]",
+    "ITGA11_WT": "Q9UKX5[164..345]",
+    "THBD_WT": "P07204[363..480] (WT verbatim; M406L differs at pos 44)",
+    "INS_Cpeptide": "P01308[57..87]",
+    "INS_B9_23_WT": "P01308[33..47] (Swiss-Prot, native human Insulin B:9-23 SHLVEALYLVCGERG)",
+    "INS_A1_15_WT": "P01308[90..104] (Swiss-Prot, native human Insulin A:1-15 control)"
+  },
+  "iedb_eluted_dq_self_ligands": {
+    "source": "IEDB Reference 1029782 / Bergseng et al., Immunogenetics 2015 (PMID 25502872, PMC4297300); note that allele assignments for TLKISRVEAEDVGVY (IGKV2) differ between IEDB curation (DQ2.5 and DQ2.2) and Bergseng supplementary tables (DQ2.2 and DQ7.5)",
+    "ligands": [
+      "TLKISRVEAEDVGVY",
+      "TLTISRLEPEDFAVY",
+      "SGPSLKGEEEPLVASE",
+      "SEAEVEQLLSERAP",
+      "MRYVASYLLAALG"
+    ]
+  },
+  "imgt_alleles_crossref_note": "Historical IPD-IMGT/HLA download checksums are retained for audit traceability only; those FASTAs were used during initial repository setup and remain outside the staged release bundle. Every distributed HLA ectodomain sequence is independently verified 100% verbatim against the public UniProtKB (CC-BY-4.0) accessions above.",
+  "release_version": "v1.3",
+  "runtime_lineage": {
+    "protenix": {
+      "model_name": "protenix_base_20250630_v1.0.0",
+      "license": "Apache-2.0",
+      "enforcement_note": "apps/protenix_af3.py enforces a model-name whitelist before inference and records the cached checkpoint SHA-256 after inference.",
+      "checkpoint_sha256_recorded_r2_only": "e850a6b16b3d254ba9a7f67cefd9b59e111fb2036ae036d2703d050aff6ab611",
+      "scope_note": "Checkpoint SHA-256 (e850a6b16b3d254ba9a7f67cefd9b59e111fb2036ae036d2703d050aff6ab611) was recorded in all 66 Round-2 v1.1 Protenix results AND all v1.3 Component 2 Protenix results; Round-1 v1.1 results (QF07, QF09, t003_s3 3xTri, THBD R1) predate SHA logging.",
+      "checkpoint_sha256_verified_r2_and_v1_3": "e850a6b16b3d254ba9a7f67cefd9b59e111fb2036ae036d2703d050aff6ab611"
+    },
+    "boltz2": {
+      "license": "MIT",
+      "verified_r2_qf09_pi2_version": "2.2.1",
+      "use_msa_server_r2": true,
+      "r1_legacy_note": "Round-1 Boltz runs (QF07, QF09, t003_s3, THBD) carried a hardcoded boltz2_mit_2.1.1 label without dynamic package-version or use_msa_server flag persistence in result.json; apps/boltz2_mit.py now pins boltz[cuda]==2.2.1 and logs importlib.metadata.version('boltz').",
+      "msa_server_note": "Public ColabFold/MMseqs2 MSA server invoked via --use_msa_server.",
+      "verified_v1_3_comp2_runs": "20 runs (4 parent + 4 QQ/QQK + 12 SolubleMPNN polish) verified on boltz==2.2.1 with use_msa_server=true"
+    },
+    "openmm_md": {
+      "forcefield": "AMBER14 (amber14-all.xml) + TIP3P-FB (amber14/tip3pfb.xml)",
+      "openmm_version_r2": "8.6.1",
+      "r1_legacy_note": "OpenMM 8.6.1 logged for the 2 Round-2 v1.1 trajectories AND the 2 v1.3 Component 2 trajectories (4/7 total); 3 Round-1 trajectories predated version logging. Release ships endpoint snapshots (equilibrated + final PDB for R2 and v1.3; final PDB for R1) and 100-frame scalar traces.",
+      "conditions": "310 K NPT, 1 atm MonteCarloBarostat, 0.15 M NaCl, 4 fs HMR, 100 ps equilibration + 10.0 ns production (n=1 trajectory per condition)",
+      "license": "MIT / LGPL",
+      "openmm_version_r2_and_v1_3": "8.6.1"
+    },
+    "backbone_design": {
+      "protocol": "BindCraft-V2 clean-room ColabDesign AF2-multimer + SolubleMPNN (no commercial Rosetta scoring)",
+      "licenses": "MIT (BindCraft, SolubleMPNN), Beer-Ware Rev 42 (ColabDesign), CC-BY-4.0 (AF2 weights)"
+    },
+    "boltz_api_v1_2": {
+      "model": "boltz-2.1",
+      "endpoint": "https://api.boltz.bio",
+      "terms": "Boltz PBC API Terms of Service \u00a74.3 (customer-owned outputs usable for academic, non-profit, and commercial R&D; prohibits developing competing AI/ML models; NOT CC-BY-4.0)",
+      "role": "Tier-2 post-design independent 16-complex (48-model) cross-engine verification and minus-Ca2+ THBD ablation; zero sequence generation",
+      "n_complexes": 16,
+      "n_models": 48,
+      "predictions": [
+        {
+          "job": "V12_01_SHIELD_DQ25_HIP11",
+          "program": "Islet-SHIELD",
+          "prediction_id": "sab_pred_tFMTSJ5JeKaJvcVHccy7",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:46:56.320000Z",
+          "completed_at": "2026-11-27T22:50:08.790000Z"
+        },
+        {
+          "job": "V12_02_SHIELD_DQ8trans_HIP11",
+          "program": "Islet-SHIELD",
+          "prediction_id": "sab_pred_4Asksjz0B889qItCI9hl",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:46:56.326000Z",
+          "completed_at": "2026-11-27T22:48:25.073000Z"
+        },
+        {
+          "job": "V12_03_SHIELD_DQ25_gluteninL1",
+          "program": "Islet-SHIELD",
+          "prediction_id": "sab_pred_Bjh8C0Kd30TVCB3qfuLV",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:46:56.367000Z",
+          "completed_at": "2026-11-27T22:49:42.702000Z"
+        },
+        {
+          "job": "V12_04_SHIELD_DQ25_SelfIGKV2",
+          "program": "Islet-SHIELD",
+          "prediction_id": "sab_pred_ybW7LqGmKLoTaZF4xzOI",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:46:56.323000Z",
+          "completed_at": "2026-11-27T22:48:50.750000Z"
+        },
+        {
+          "job": "V12_05_SHIELD_DQ8trans_Cpep",
+          "program": "Islet-SHIELD",
+          "prediction_id": "sab_pred_Wawm4FWX0E6Ij5VP4jP3",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:46:56.290000Z",
+          "completed_at": "2026-11-27T22:47:59.630000Z"
+        },
+        {
+          "job": "V12_06_SHIELD_DQ25_CLIP1_neg",
+          "program": "Islet-SHIELD",
+          "prediction_id": "sab_pred_14hpAHRSBcMBs6phcWZJ",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:46:56.308000Z",
+          "completed_at": "2026-11-27T22:49:16.979000Z"
+        },
+        {
+          "job": "V12_07_SHIELD_NULL_DQ25_HIP11",
+          "program": "Islet-SHIELD",
+          "prediction_id": "sab_pred_m25RbbKClClqexzVwYC0",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:48:09.733000Z",
+          "completed_at": "2026-11-27T22:49:59.911000Z"
+        },
+        {
+          "job": "V12_12_SHIELD_AAA_DQ25_HIP11",
+          "program": "Islet-SHIELD",
+          "prediction_id": "sab_pred_hAyAq6k3LfB99MpNln7q",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T23:36:19.481000Z",
+          "completed_at": "2026-11-27T23:39:19.219000Z"
+        },
+        {
+          "job": "V12_08_SORT_ITGA1_3xMan3_Mg",
+          "program": "Islet-SORT",
+          "prediction_id": "sab_pred_cJxU5Q80gsGs6L37IC0M",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:48:35.395000Z",
+          "completed_at": "2026-11-27T22:51:01.257000Z"
+        },
+        {
+          "job": "V12_13_SORT_N317Q_2xMan3_Mg",
+          "program": "Islet-SORT",
+          "prediction_id": "sab_pred_CTtkPQc41wFjEiequq9R",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T23:36:19.508000Z",
+          "completed_at": "2026-11-27T23:39:32.520000Z"
+        },
+        {
+          "job": "V12_09_SORT_ITGA2_1xMan3_Mg",
+          "program": "Islet-SORT",
+          "prediction_id": "sab_pred_T6JphjQotkwGqQZd1hOQ",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:49:01.422000Z",
+          "completed_at": "2026-11-27T22:51:46.241000Z"
+        },
+        {
+          "job": "V12_10_SORT_NULL_ITGA1_3xMan3_Mg",
+          "program": "Islet-SORT",
+          "prediction_id": "sab_pred_sT4DPbiGG8PcbAOZl2ai",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:49:28.056000Z",
+          "completed_at": "2026-11-27T22:52:15.729000Z"
+        },
+        {
+          "job": "V12_11_GUARD_THBD_M406L_Thrombin_Ca_2xNAG",
+          "program": "Islet-GUARD",
+          "prediction_id": "sab_pred_JILj0EfQb2InUeQTCLCk",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T22:49:53.182000Z",
+          "completed_at": "2026-11-27T22:50:33.126000Z"
+        },
+        {
+          "job": "V12_16_GUARD_THBD_M406L_Thrombin_noCa_2xNAG",
+          "program": "Islet-GUARD",
+          "prediction_id": "sab_pred_4A8ilSQMoSlT8uw0AN8X",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T23:58:20.012000Z",
+          "completed_at": "2026-11-27T23:59:02.121000Z"
+        },
+        {
+          "job": "V12_14_GUARD_THBD_WT_Thrombin_Ca_2xNAG",
+          "program": "Islet-GUARD",
+          "prediction_id": "sab_pred_LByFJwqMDNRBL6MQFZPz",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T23:36:19.466000Z",
+          "completed_at": "2026-11-27T23:39:36.936000Z"
+        },
+        {
+          "job": "V12_15_GUARD_THBD_M406I_Thrombin_Ca_2xNAG",
+          "program": "Islet-GUARD",
+          "prediction_id": "sab_pred_JZlh1whlGYzyQyp1SHCZ",
+          "model": "boltz-2.1",
+          "livemode": true,
+          "created_at": "2026-11-27T23:36:19.447000Z",
+          "completed_at": "2026-11-27T23:40:45.406000Z"
+        }
+      ]
+    },
+    "openfold3_v1_3": {
+      "package": "openfold3==0.5.1",
+      "checkpoint": "of3-ob-2025-06-30-174k.pt (OpenBind-0)",
+      "checkpoint_sha256": null,
+      "checkpoint_sha256_note": "Unlogged in raw openfold3/*/result.json during v1.3 runs; fetched via official openfold3==0.5.1 setup_openfold OpenBind-0 Apache-2.0 manifest.",
+      "license": "Apache-2.0 (code + weights)",
+      "role": "Tier-1 open-weights 3rd independent AF3-class verification & Islet-SHIELD Component 1 + Component 2 cocktail heterodimer audit (7 jobs / 21 models)"
+    },
+    "soluble_mpnn_polish_v1_3": {
+      "model": "SolubleMPNN v_48_020 (weights=soluble, rm_aa=C)",
+      "license": "MIT (BindCraft/ProteinMPNN) + Beer-Ware Rev 42 (ColabDesign)",
+      "role": "Interface-locked Res 2-20 scaffold/turn polishing on Component 2 (384 raw samples, 149 developability-clean, 12 screened on Boltz-2 MIT and 8 on Protenix-v1)"
+    }
+  },
+  "dq8_14_peptide_off_target_panel": {
+    "iedb_eluted_human_self": {
+      "source": "IEDB MS-eluted HLA-DQ8 human self-peptides (PMIDs 7865457, 26707565, 25135637, 31556206, 9652824)",
+      "peptides": {
+        "DQ8_self_TFRC": "IPVQTISRAAAEKLFG",
+        "DQ8_self_HSP60": "IPALDSLTPANEDQK",
+        "DQ8_self_ACTA2": "EEETTALVCDNGSG",
+        "DQ8_self_F8_acidic": "AWAYFSDVDLEKDVH",
+        "DQ8_self_IGKC": "AAPSVFIFPPSDEQLK"
+      }
+    },
+    "invariant_chain_and_insulin_controls": {
+      "peptides": {
+        "DQ8_CLIP1": "PVSKMRMATPLLMQA",
+        "DQ8_InsA_native": "GIVEQCCTSICSLYQ",
+        "DQ8_Cpep_native": "EAEDLQVGQVELGGG"
+      }
+    },
+    "celiac_dq8_gluten": {
+      "source": "Sollid/Tye-Din deamidated celiac HLA-DQ8 epitopes / PDB 5KS9",
+      "peptides": {
+        "DQ8_glia_alpha1": "SGEGSFQPSQENPQ",
+        "DQ8_glia_gamma1a": "PQQEQPQQPFPQQP",
+        "DQ8_glia_gamma1b": "PQQEQPQQPYPEQPQ"
+      }
+    },
+    "viral_controls": {
+      "peptides": {
+        "DQ8_EBV_EBNA1": "PQGCRLTPLSRLPFG",
+        "DQ8_Flu_HA306": "PKYVKQNTLKLAT",
+        "DQ8_CMV_pp65": "AGILARNLVPMVATV"
+      }
+    }
+  }
+}

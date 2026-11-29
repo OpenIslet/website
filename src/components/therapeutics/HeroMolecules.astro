@@ -1,0 +1,226 @@
+---
+// Visual 3-molecule showcase card displayed beside the /therapeutics hero heading.
+// Clicking any tile scrolls smoothly to #viewer and opens that exact clean-room .cif structure.
+const tiles = [
+  {
+    id: 'qf09_pi2_dq25',
+    name: 'Islet-SHIELD',
+    sub: 'QF09_pI2 · Autoimmune blindfold',
+    dot: '#10b981',
+    img: '/therapeutics/hero/islet-shield.jpg',
+    width: 1200,
+    height: 675,
+    alt: '3D molecular illustration of Islet-SHIELD (emerald three-helix miniprotein) docked over a coral-red HIP11 peptide nestled inside a slate-blue HLA-DQ2.5 groove',
+    featured: true,
+  },
+  {
+    id: 'cd49a_t003_s10',
+    name: 'Islet-SORT',
+    sub: 't003_seq10 · Beta-cell magnet',
+    dot: '#06b6d4',
+    img: '/therapeutics/hero/islet-sort.jpg',
+    width: 800,
+    height: 800,
+    alt: '3D molecular illustration of Islet-SORT (cyan helical binder) docked beside a slate-blue CD49a domain with three amber-gold N-glycan branches and a lime magnesium ion',
+    featured: false,
+  },
+  {
+    id: 'thbd_m406l',
+    name: 'Islet-GUARD',
+    sub: 'THBD M406L · Anti-clot shield',
+    dot: '#a855f7',
+    img: '/therapeutics/hero/islet-guard.jpg',
+    width: 800,
+    height: 800,
+    alt: '3D molecular illustration of Islet-GUARD (violet thrombomodulin EGF4–6 ribbon with emerald M406L highlight) paired along a slate-blue thrombin enzyme',
+    featured: false,
+  },
+] as const;
+---
+
+<figure class="hero-mol on-dark" aria-label="Visual preview of the three OpenIslet protein complexes">
+  <div class="hero-mol__bar">
+    <span class="hero-mol__title">Three clean-room complexes</span>
+    <span class="hero-mol__cta mono">Click any to inspect in 3D</span>
+  </div>
+
+  <div class="hero-mol__grid">
+    {
+      tiles.map((t) => (
+        <a
+          class:list={['hero-mol__tile', t.featured && 'hero-mol__tile--wide']}
+          href="#viewer"
+          data-open-tab={t.id}
+        >
+          <img
+            src={t.img}
+            alt={t.alt}
+            width={t.width}
+            height={t.height}
+            loading="eager"
+            decoding="async"
+            fetchpriority={t.featured ? 'high' : 'auto'}
+          />
+          <span class="hero-mol__overlay">
+            <span class="hero-mol__name">
+              <span class="hero-mol__dot" style={`background:${t.dot}`} aria-hidden="true"></span>
+              {t.name}
+            </span>
+            <span class="hero-mol__sub">{t.sub}</span>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+
+  <figcaption class="hero-mol__cap">
+    Illustrative 3D preview · Click any complex to inspect real atomic coordinates below.
+  </figcaption>
+</figure>
+
+<style>
+  .hero-mol {
+    width: 100%;
+    max-width: 32.5rem;
+    margin-inline: auto;
+    border-radius: 0.875rem;
+    background: var(--ink);
+    border: 1px solid rgba(11, 27, 38, 0.16);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    color: var(--dark-text);
+  }
+
+  .hero-mol__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    padding: 0.5625rem 0.875rem;
+    border-bottom: 1px solid var(--dark-line);
+    background: var(--dark-panel);
+  }
+  .hero-mol__title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #fff;
+  }
+  .hero-mol__cta {
+    font-size: 0.75rem;
+    color: var(--accent-lt);
+  }
+
+  .hero-mol__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    background: var(--dark-line);
+  }
+
+  .hero-mol__tile {
+    position: relative;
+    display: block;
+    background: #061825;
+    aspect-ratio: 1.48 / 1;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+  }
+  .hero-mol__tile--wide {
+    grid-column: 1 / -1;
+    background: #01080f;
+    aspect-ratio: 2.55 / 1;
+  }
+
+  .hero-mol__tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 0.2rem 0.5rem 2.25rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  }
+  .hero-mol__tile--wide img {
+    padding: 0.2rem 0.75rem 2.05rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-mol__tile img {
+      transition: transform 0.25s ease;
+    }
+  }
+  @media (hover: hover) {
+    .hero-mol__tile:hover img {
+      transform: scale(1.04);
+    }
+    .hero-mol__tile:hover .hero-mol__name {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  }
+  .hero-mol__tile:focus-visible {
+    outline: 2px solid var(--accent-lt);
+    outline-offset: -3px;
+    z-index: 2;
+  }
+
+  .hero-mol__overlay {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05rem;
+    padding: 0.9rem 0.75rem 0.5rem;
+    background: linear-gradient(to top, rgba(6, 20, 31, 0.95) 35%, rgba(6, 20, 31, 0.5) 75%, transparent);
+  }
+  .hero-mol__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.84375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .hero-mol__dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    flex: none;
+  }
+  .hero-mol__sub {
+    font-size: 0.71875rem;
+    line-height: 1.25;
+    color: var(--dark-soft);
+  }
+
+  .hero-mol__cap {
+    padding: 0.5rem 0.875rem;
+    border-top: 1px solid var(--dark-line);
+    background: var(--dark-panel);
+    font-size: 0.71875rem;
+    line-height: 1.35;
+    color: var(--dark-muted);
+  }
+
+  @media (max-width: 40em) {
+    .hero-mol__tile {
+      aspect-ratio: 1.05 / 1;
+    }
+    .hero-mol__tile--wide {
+      aspect-ratio: 1.85 / 1;
+    }
+    .hero-mol__overlay {
+      padding: 0.85rem 0.625rem 0.45rem;
+    }
+    .hero-mol__name {
+      font-size: 0.8125rem;
+    }
+    .hero-mol__sub {
+      font-size: 0.6875rem;
+    }
+  }
+</style>

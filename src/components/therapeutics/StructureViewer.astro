@@ -1,0 +1,977 @@
+---
+// Native OpenIslet interactive 3D molecular explorer for /therapeutics.
+// Uses vendored local 3Dmol.js v3.0.0 (`${releaseMeta.bundleBase}/viewer/3Dmol-min.js`) with lazy CIF fetching.
+// Follows retrieved modern-web-guidance patterns for tabs (selection by activation, hidden="until-found",
+// beforematch, scroll fades) and toolbar (role="toolbar", role="group", vertical separators, focusgroup + fallback).
+import type { ViewerStructure } from '../../data/therapeutics';
+import { releaseMeta } from '../../data/therapeutics';
+
+interface Props {
+  structures: ViewerStructure[];
+}
+
+const { structures } = Astro.props;
+const viewerPayload = JSON.stringify(
+  structures.map((s) => ({
+    id: s.id,
+    tabLabel: s.tabLabel,
+    binderSeq: s.binderSeq,
+    cifUrl: s.cifUrl,
+    chains: s.chains,
+    surfaceChains: s.surfaceChains,
+    focusSpec: s.focusSpec,
+  })),
+);
+---
+
+<div class="sv card" id="structure-explorer" data-sv-root data-3dmol-src={`${releaseMeta.bundleBase}/viewer/3Dmol-min.js`}>
+  <div class="sv__head">
+    <div>
+      <p class="eyebrow">Interactive 3D molecular atlas · {releaseMeta.version}</p>
+      <h3 class="sv__title">Inspect every clean-room complex in 3D</h3>
+    </div>
+    <div class="sv__head-links">
+      <a class="btn btn--quiet sv__standalone" href={releaseMeta.standaloneViewerHref} target="_blank" rel="noopener">
+        Open full-screen viewer<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+
+  {/* Single-row scrollable tablist: selection by activation (click / Enter / Space) because switching fetches & renders 3D WebGL geometry. */}
+  <div
+    class="sv__tablist"
+    role="tablist"
+    focusgroup="tablist nomemory"
+    aria-label="Clean-room computational protein complexes"
+    data-sv-tablist
+  >
+    {
+      structures.map((s, idx) => (
+        <button
+          type="button"
+          role="tab"
+          id={`sv-tab-${s.id}`}
+          class="sv__tab"
+          data-sv-tab={s.id}
+          data-sv-idx={String(idx)}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          tabindex={idx === 0 ? 0 : -1}
+          {...(idx === 0 ? { focusgroupstart: '' } : {})}
+        >
+          {s.shortLabel}
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="sv__body">
+    <section class="sv__stage-col" aria-label="3D molecular viewport">
+      {/* Composite toolbar with single tab stop (focusgroup="toolbar wrap" + roving-tabindex fallback when unsupported). */}
+      <div
+        class="sv__toolbar"
+        role="toolbar"
+        focusgroup="toolbar wrap"
+        aria-label="3D viewer controls"
+        aria-controls="sv-canvas"
+        data-sv-toolbar
+      >
+        <div class="sv__group" role="group" aria-label="Representation style">
+          <button type="button" data-style="cartoon" aria-pressed="true">Cartoon</button>
+          <button type="button" data-style="surface" aria-pressed="false">Cartoon + Surface</button>
+          <button type="button" data-style="sticks" aria-pressed="false">All Sticks</button>
+        </div>
+        <span class="sv__sep" role="separator" aria-orientation="vertical"></span>
+        <div class="sv__group" role="group" aria-label="Overlays">
+          <button type="button" data-action="labels" aria-pressed="true">Key Labels</button>
+          <button type="button" data-action="spin" aria-pressed="false">Auto-Spin</button>
+        </div>
+        <span class="sv__sep" role="separator" aria-orientation="vertical"></span>
+        <div class="sv__group" role="group" aria-label="Camera and sequence actions">
+          <button type="button" data-action="focus">Zoom Interface</button>
+          <button type="button" data-action="reset">Reset View</button>
+          <button type="button" data-action="copy">Copy Sequence</button>
+        </div>
+      </div>
+
+      <div class="sv__canvas-wrap">
+        <div
+          id="sv-canvas"
+          class="sv__canvas"
+          tabindex="0"
+          role="application"
+          aria-label="Interactive 3D protein complex canvas. Drag to rotate, scroll to zoom, right-drag to pan."
+        ></div>
+        <div class="sv__loading" data-sv-loading>
+          <span class="mono">Loading 3D structure…</span>
+        </div>
+      </div>
+
+      <div class="sv__stage-foot">
+        <p class="sv__hint">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
+        {/* Live region kept outside the toolbar so screen readers announce action outcomes reliably. */}
+        <p class="sv__status" role="status" aria-live="polite" data-sv-status></p>
+      </div>
+    </section>
+
+    {/* All 6 tabpanels occupy the same grid cell; non-active panels use hidden="until-found" so browser find-in-page works across every complex. */}
+    <div class="sv__panels">
+      {
+        structures.map((s, idx) => (
+          <div
+            class="sv__panel"
+            role="tabpanel"
+            id={`sv-panel-${s.id}`}
+            aria-labelledby={`sv-tab-${s.id}`}
+            data-sv-panel={s.id}
+            data-sv-idx={String(idx)}
+            hidden={idx === 0 ? undefined : ('until-found' as any)}
+          >
+            <div class="sv__panel-inner">
+              <div class="sv__meta-head">
+                <span class="chip chip--quiet">{s.program}</span>
+                <h4 class="sv__meta-title">{s.title}</h4>
+                <p class="sv__meta-sub">{s.subtitle}</p>
+              </div>
+
+              <div class="sv__metrics" aria-label="Programmatic audit metrics">
+                {s.metrics.map((m) => (
+                  <div class="sv__metric">
+                    <span class="sv__mk">{m.k}</span>
+                    <span class={`sv__mv sv__mv--${m.status}`}>{m.v}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div class="sv__legend-block">
+                <p class="sv__kicker">Chain legend</p>
+                <ul class="sv__legend">
+                  {s.chains.map((c) => (
+                    <li>
+                      <span class="sv__swatch" style={`background:${c.color}`} aria-hidden="true"></span>
+                      <span>
+                        <strong>Chain {c.chain}</strong> — {c.name}
+                      </span>
+                    </li>
+                  ))}
+                  {s.hasGlycans && (
+                    <li>
+                      <span class="sv__swatch" style="background:#f59e0b" aria-hidden="true"></span>
+                      <span>
+                        <strong>Gold sticks</strong> — Covalent N-glycans (NAG / BMA / MAN)
+                      </span>
+                    </li>
+                  )}
+                  {s.hasMagnesium && (
+                    <li>
+                      <span class="sv__swatch" style="background:#a3e635" aria-hidden="true"></span>
+                      <span>
+                        <strong>Lime sphere</strong> — MIDAS Mg²⁺ ion
+                      </span>
+                    </li>
+                  )}
+                </ul>
+              </div>
+
+              <div class="sv__notes">
+                <p>{s.notes}</p>
+              </div>
+
+              <div class="sv__seq-block">
+                <div class="sv__seq-head">
+                  <p class="sv__kicker">Designed sequence ({s.binderSeq.length} aa)</p>
+                  <a class="sv__dl-cif" href={s.cifUrl} download>
+                    Download .cif
+                  </a>
+                </div>
+                <pre class="sv__seq mono" tabindex="0"><code>{s.binderSeq}</code></pre>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="sv__attrib footnote">
+    Rendered locally in your browser with vendored <strong>3Dmol.js v3.0.0</strong> (BSD-3-Clause; zero external network requests). Full upstream notices for 3Dmol.js, pako/zlib, iobuffer, netcdfjs, upng-js, Rendu FXAA, EDTSurf, and Mol*/MMTF decoders live in{' '}
+    <a href={releaseMeta.noticesHref}>THIRD_PARTY_NOTICES.txt</a>.
+  </p>
+</div>
+
+<script is:inline id="sv-structures-data" type="application/json" set:html={viewerPayload.replace(/</g, '\\u003c')} />
+
+<script>
+  import { copyWithFlash } from '../../scripts/group';
+
+  interface ChainSpec {
+    chain: string;
+    color: string;
+    name: string;
+  }
+  interface ViewerEntry {
+    id: string;
+    tabLabel: string;
+    binderSeq: string;
+    cifUrl: string;
+    chains: ChainSpec[];
+    surfaceChains: string[];
+    focusSpec: {
+      sticks: Array<{ chain: string; resi: number[]; color: string }>;
+      labels: Array<{ chain: string; resi: number; text: string; bg: string }>;
+      zoomSel: Record<string, unknown>;
+    };
+  }
+
+  declare global {
+    interface Window {
+      $3Dmol?: any;
+      __openisletSelectViewerTab?: (id: string) => void;
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-sv-root]');
+  if (root && 'onbeforematch' in document.documentElement) {
+    root.classList.add('has-until-found');
+  }
+  const dataEl = document.getElementById('sv-structures-data');
+  if (root && dataEl?.textContent) {
+    const STRUCTURES: ViewerEntry[] = JSON.parse(dataEl.textContent);
+    const tablist = root.querySelector<HTMLElement>('[data-sv-tablist]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-sv-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-sv-panel]')];
+    const toolbar = root.querySelector<HTMLElement>('[data-sv-toolbar]')!;
+    const canvasEl = document.getElementById('sv-canvas') as HTMLElement;
+    const loadingEl = root.querySelector<HTMLElement>('[data-sv-loading]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-sv-status]')!;
+
+    let activeIdx = 0;
+    let activeStyle: 'cartoon' | 'surface' | 'sticks' = 'cartoon';
+    let showLabels = true;
+    let spinning = false;
+    let viewer: any = null;
+    let renderToken = 0;
+    let libPromise: Promise<any> | null = null;
+    const cifCache = new Map<string, string>();
+
+    const announce = (msg: string) => {
+      statusEl.textContent = msg;
+    };
+
+    const setLoading = (show: boolean, text = 'Loading 3D structure…') => {
+      loadingEl.hidden = !show;
+      const span = loadingEl.querySelector('span');
+      if (span) span.textContent = text;
+    };
+
+    function load3Dmol(): Promise<any> {
+      if (window.$3Dmol) return Promise.resolve(window.$3Dmol);
+      if (libPromise) return libPromise;
+      const scriptSrc = root?.getAttribute('data-3dmol-src') || '/therapeutics/v1.3/viewer/3Dmol-min.js';
+      libPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = scriptSrc;
+        s.async = true;
+        s.onload = () => (window.$3Dmol ? resolve(window.$3Dmol) : reject(new Error('3Dmol failed to initialize')));
+        s.onerror = () => reject(new Error('Could not load local 3Dmol-min.js'));
+        document.head.appendChild(s);
+      });
+      return libPromise;
+    }
+
+    async function fetchCif(url: string): Promise<string> {
+      const cached = cifCache.get(url);
+      if (cached) return cached;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const txt = await res.text();
+      cifCache.set(url, txt);
+      return txt;
+    }
+
+    async function renderActive(zoomToInterface = false) {
+      const myToken = ++renderToken;
+      const entry = STRUCTURES[activeIdx];
+      setLoading(true, `Loading ${entry.tabLabel}…`);
+
+      try {
+        const [$3Dmol, cifText] = await Promise.all([load3Dmol(), fetchCif(entry.cifUrl)]);
+        if (myToken !== renderToken) return;
+
+        if (!viewer) {
+          viewer = $3Dmol.createViewer(canvasEl, {
+            backgroundColor: '#0b1b26',
+            antialias: true,
+          });
+        }
+        viewer.clear();
+        viewer.removeAllLabels();
+        viewer.removeAllSurfaces();
+        viewer.addModel(cifText, 'cif');
+
+        for (const ch of entry.chains) {
+          if (activeStyle === 'sticks') {
+            viewer.setStyle({ chain: ch.chain }, { stick: { color: ch.color, radius: 0.16 } });
+          } else {
+            viewer.setStyle({ chain: ch.chain }, { cartoon: { color: ch.color, thickness: 0.35 } });
+          }
+        }
+
+        // Covalent N-glycans (gold sticks) and MIDAS Mg2+ (lime sphere)
+        viewer.setStyle(
+          { resn: ['NAG', 'BMA', 'MAN'] },
+          { stick: { colorscheme: 'orangeCarbon', radius: 0.24 }, sphere: { color: '#f59e0b', scale: 0.25 } },
+        );
+        viewer.setStyle({ resn: 'MG' }, { sphere: { color: '#a3e635', radius: 0.85 } });
+
+        for (const st of entry.focusSpec.sticks) {
+          viewer.addStyle({ chain: st.chain, resi: st.resi }, { stick: { color: st.color, radius: 0.24 } });
+        }
+
+        if (activeStyle === 'surface' && entry.surfaceChains.length) {
+          viewer.addSurface($3Dmol.SurfaceType.VDW, { opacity: 0.55, color: '#334155' }, { chain: entry.surfaceChains });
+        }
+
+        if (showLabels) {
+          for (const lb of entry.focusSpec.labels) {
+            viewer.addLabel(
+              lb.text,
+              {
+                fontSize: 11,
+                fontColor: '#ffffff',
+                backgroundColor: lb.bg || '#0b1b26',
+                backgroundOpacity: 0.88,
+                borderRadius: 4,
+                inFront: true,
+              },
+              { chain: lb.chain, resi: lb.resi, atom: 'CA' },
+            );
+          }
+        }
+
+        const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const duration = reducedMotion ? 0 : zoomToInterface ? 500 : 400;
+        if (zoomToInterface && entry.focusSpec.zoomSel) {
+          viewer.zoomTo(entry.focusSpec.zoomSel, duration);
+        } else {
+          viewer.zoomTo({}, duration);
+        }
+        viewer.spin(spinning && !reducedMotion ? 'y' : false);
+        viewer.resize();
+        viewer.render();
+        setLoading(false);
+      } catch (err) {
+        if (myToken !== renderToken) return;
+        setLoading(true, 'WebGL 3D preview unavailable — use Download .cif in the side panel.');
+        announce('3D preview could not initialize');
+        console.warn('OpenIslet 3D viewer error:', err);
+      }
+    }
+
+    function selectTab(idx: number, { scrollIntoView = true, focusTab = false } = {}) {
+      if (idx < 0 || idx >= STRUCTURES.length) return;
+      activeIdx = idx;
+      const useNativeFocusgroup = Object.hasOwn(HTMLElement.prototype, 'focusGroup');
+
+      tabs.forEach((tab, i) => {
+        const selected = i === idx;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.toggleAttribute('focusgroupstart', selected);
+        if (!useNativeFocusgroup) tab.tabIndex = selected ? 0 : -1;
+      });
+
+      panels.forEach((panel, i) => {
+        if (i === idx) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+        }
+      });
+
+      if (scrollIntoView) {
+        try {
+          tabs[idx].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        } catch {
+          // ignore on older browsers
+        }
+      }
+      if (focusTab) tabs[idx].focus();
+      announce(`Loaded ${STRUCTURES[idx].tabLabel}`);
+      void renderActive(false);
+    }
+
+    // Expose programmatic switcher so program cards above can jump directly to their 3D tab.
+    window.__openisletSelectViewerTab = (id: string) => {
+      const idx = STRUCTURES.findIndex((s) => s.id === id);
+      if (idx >= 0) selectTab(idx, { scrollIntoView: true, focusTab: false });
+    };
+
+    // Selection by activation on click (Enter/Space on <button> also dispatch click).
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => selectTab(idx));
+    });
+
+    // Sync selection when browser find-in-page opens a hidden="until-found" panel.
+    panels.forEach((panel, idx) => {
+      panel.addEventListener('beforematch', () => selectTab(idx, { scrollIntoView: true }));
+    });
+
+    // Roving-tabindex keyboard fallback for tablist ONLY when native focusgroup is unsupported.
+    if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+      tablist.addEventListener('keydown', (e: KeyboardEvent) => {
+        const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+        if (current < 0) return;
+        const rtl = getComputedStyle(tablist).direction === 'rtl';
+        const nextKey = rtl ? 'ArrowLeft' : 'ArrowRight';
+        const prevKey = rtl ? 'ArrowRight' : 'ArrowLeft';
+        let target = -1;
+        if (e.key === nextKey) target = (current + 1) % tabs.length;
+        else if (e.key === prevKey) target = (current - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') target = 0;
+        else if (e.key === 'End') target = tabs.length - 1;
+        if (target >= 0) {
+          e.preventDefault();
+          tabs.forEach((t, i) => (t.tabIndex = i === target ? 0 : -1));
+          tabs[target].focus();
+        }
+      });
+
+      // Roving-tabindex fallback for toolbar ONLY when native focusgroup is unsupported.
+      const barItems = [...toolbar.querySelectorAll<HTMLButtonElement>('button')];
+      barItems.forEach((b, i) => (b.tabIndex = i === 0 ? 0 : -1));
+      toolbar.addEventListener('focusin', (e) => {
+        const t = e.target as HTMLButtonElement;
+        if (barItems.includes(t)) {
+          barItems.forEach((b) => (b.tabIndex = b === t ? 0 : -1));
+        }
+      });
+      toolbar.addEventListener('keydown', (e: KeyboardEvent) => {
+        const current = barItems.indexOf(document.activeElement as HTMLButtonElement);
+        if (current < 0) return;
+        const rtl = getComputedStyle(toolbar).direction === 'rtl';
+        const steps: Record<string, number> = {
+          ArrowRight: rtl ? -1 : 1,
+          ArrowLeft: rtl ? 1 : -1,
+        };
+        let target = -1;
+        if (e.key in steps) target = (current + steps[e.key] + barItems.length) % barItems.length;
+        else if (e.key === 'Home') target = 0;
+        else if (e.key === 'End') target = barItems.length - 1;
+        if (target >= 0) {
+          e.preventDefault();
+          barItems.forEach((b, i) => (b.tabIndex = i === target ? 0 : -1));
+          barItems[target].focus();
+        }
+      });
+    }
+
+    // IntersectionObserver fade fallback for tablist when scroll-driven animations are unsupported.
+    if (!CSS.supports('animation-timeline', 'scroll()') && tabs.length > 1) {
+      const first = tabs[0];
+      const last = tabs[tabs.length - 1];
+      const fadeObs = new IntersectionObserver(
+        (entries) => {
+          for (const { target, intersectionRatio } of entries) {
+            tablist.classList.toggle(target === first ? 'more-start' : 'more-end', intersectionRatio < 1);
+          }
+        },
+        { root: tablist, threshold: 1, rootMargin: '1px' },
+      );
+      fadeObs.observe(first);
+      fadeObs.observe(last);
+    }
+
+    // Toolbar interactions
+    toolbar.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+      if (!btn || btn.getAttribute('aria-disabled') === 'true') return;
+
+      if (btn.dataset.style) {
+        activeStyle = btn.dataset.style as 'cartoon' | 'surface' | 'sticks';
+        toolbar.querySelectorAll<HTMLButtonElement>('button[data-style]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        announce(`Style set to ${btn.textContent?.trim()}`);
+        void renderActive(false);
+      } else if (btn.dataset.action === 'labels') {
+        showLabels = !showLabels;
+        btn.setAttribute('aria-pressed', String(showLabels));
+        announce(showLabels ? 'Key labels shown' : 'Key labels hidden');
+        void renderActive(false);
+      } else if (btn.dataset.action === 'spin') {
+        spinning = !spinning;
+        btn.setAttribute('aria-pressed', String(spinning));
+        if (viewer) viewer.spin(spinning ? 'y' : false);
+        announce(spinning ? 'Auto-spin enabled' : 'Auto-spin paused');
+      } else if (btn.dataset.action === 'focus') {
+        announce('Zoomed to binding interface');
+        void renderActive(true);
+      } else if (btn.dataset.action === 'reset') {
+        announce('Camera view reset');
+        void renderActive(false);
+      } else if (btn.dataset.action === 'copy') {
+        void copyWithFlash(btn, STRUCTURES[activeIdx].binderSeq).then((ok) => {
+          announce(ok ? `Copied ${STRUCTURES[activeIdx].tabLabel} sequence` : 'Copy failed — select sequence box');
+        });
+      }
+    });
+
+    // Resize WebGL canvas responsively and hide any wrapped toolbar separator sitting alone at a row end
+    // with opacity: 0 (preserving it in the accessibility tree per modern-web-guidance toolbar guide).
+    const syncToolbarSeparators = () => {
+      const seps = toolbar.querySelectorAll<HTMLElement>('[role="separator"]');
+      for (const sep of seps) {
+        const prev = sep.previousElementSibling as HTMLElement | null;
+        const next = sep.nextElementSibling as HTMLElement | null;
+        const orphan =
+          !prev ||
+          !next ||
+          Math.abs(sep.offsetTop - prev.offsetTop) > 4 ||
+          Math.abs(sep.offsetTop - next.offsetTop) > 4;
+        sep.classList.toggle('is-row-end', orphan);
+      }
+    };
+    syncToolbarSeparators();
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => {
+        if (viewer) viewer.resize();
+      }).observe(canvasEl);
+      new ResizeObserver(syncToolbarSeparators).observe(toolbar);
+    }
+
+    // Lazy-initialize WebGL as soon as the explorer comes near the viewport (or immediately if visible)
+    let started = false;
+    const boot = () => {
+      if (started) return;
+      started = true;
+      void renderActive(false);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            boot();
+          }
+        },
+        { rootMargin: '300px 0px' },
+      );
+      io.observe(root);
+    } else {
+      boot();
+    }
+  }
+</script>
+
+<style>
+  @property --fade-start {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+  @property --fade-end {
+    syntax: '<length>';
+    inherits: false;
+    initial-value: 0px;
+  }
+
+  .sv {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .sv__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.125rem, 2.4vw, 1.5rem) clamp(1.125rem, 2.4vw, 1.75rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .sv__title {
+    margin-top: 0.25rem;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .sv__standalone {
+    font-size: 0.875rem;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+  }
+
+  /* Single-row scrollable tablist with scroll-driven edge fades (modern-web-guidance tabs guide) */
+  .sv__tablist {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.125rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: inline proximity;
+    scroll-padding-inline: 2.5rem;
+    padding-inline: clamp(0.75rem, 2vw, 1.25rem);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    --fade-size: 2.5rem;
+    --fade-dir: right;
+    --fade-start-pos: 0;
+    --fade-end-pos: 100%;
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation: sv-reveal-start linear both, sv-hide-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+  }
+  .sv__tablist::-webkit-scrollbar {
+    display: none;
+  }
+  .sv__tablist.more-start {
+    --fade-start: var(--fade-size);
+  }
+  .sv__tablist.more-end {
+    --fade-end: var(--fade-size);
+  }
+  @keyframes sv-reveal-start {
+    to {
+      --fade-start: var(--fade-size);
+    }
+  }
+  @keyframes sv-hide-end {
+    from {
+      --fade-end: var(--fade-size);
+    }
+  }
+
+  .sv__tab {
+    position: relative;
+    flex: none;
+    scroll-snap-align: start;
+    min-block-size: 3rem;
+    padding: 0 0.9375rem;
+    border: 0;
+    background: transparent;
+    color: var(--body);
+    font-size: 0.90625rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .sv__tab:hover {
+      color: var(--ink);
+    }
+  }
+  .sv__tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+  /* Underline drawn via border on ::after so forced-colors preserves it and tab dimensions never shift */
+  .sv__tab[aria-selected='true'] {
+    color: var(--accent-dk);
+  }
+  .sv__tab[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    border-block-end: 3px solid var(--accent);
+  }
+
+  .sv__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 1fr);
+    align-items: stretch;
+  }
+  @media (max-width: 64em) {
+    .sv__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .sv__stage-col {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-right: 1px solid var(--line);
+  }
+  @media (max-width: 64em) {
+    .sv__stage-col {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  /* Toolbar (modern-web-guidance toolbar guide) */
+  .sv__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.625rem 0.875rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+  .sv__group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .sv__sep {
+    inline-size: 1px;
+    block-size: 1.375rem;
+    border-inline-start: 1px solid var(--line-strong);
+    margin-inline: 0.1875rem;
+  }
+  .sv__sep.is-row-end {
+    opacity: 0;
+  }
+  .sv__toolbar button {
+    min-inline-size: 2rem;
+    min-block-size: 2.125rem;
+    padding: 0.22rem 0.5625rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 0.375rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.78125rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  @media (pointer: coarse) {
+    .sv__toolbar button {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+  }
+  @media (hover: hover) {
+    .sv__toolbar button:hover {
+      border-color: var(--accent);
+      background: var(--white);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sv__toolbar button {
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+  }
+  .sv__toolbar button[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  }
+  .sv__toolbar button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    .sv__toolbar button[aria-pressed='true'] {
+      background: Highlight;
+      color: HighlightText;
+      border-color: ButtonText;
+    }
+  }
+
+  .sv__canvas-wrap {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 28rem;
+    height: clamp(28rem, 52vh, 38rem);
+    background: var(--ink);
+  }
+  @media (max-width: 40em) {
+    .sv__canvas-wrap {
+      min-height: 21rem;
+      height: 22rem;
+    }
+  }
+  .sv__canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .sv__loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    text-align: center;
+    background: rgba(11, 27, 38, 0.86);
+    color: var(--dark-text);
+    font-size: 0.875rem;
+    pointer-events: none;
+  }
+
+  .sv__stage-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.5rem 0.875rem;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+  }
+  .sv__hint {
+    color: var(--muted);
+  }
+  .sv__status {
+    color: var(--accent-dk);
+    font-weight: 500;
+    min-height: 1.2em;
+  }
+
+  /* All panels share one grid cell so hidden="until-found" never adds gap or empty strips */
+  .sv__panels {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--white);
+    max-height: 44.5rem;
+    overflow-y: auto;
+  }
+  @media (max-width: 64em) {
+    .sv__panels {
+      max-height: none;
+      overflow-y: visible;
+    }
+  }
+  .sv__panel {
+    grid-area: 1 / 1;
+    /* Intentionally NO padding, margin, border or background on [role="tabpanel"] itself (hidden="until-found" rule) */
+  }
+  .sv.has-until-found .sv__panel[hidden='until-found'] {
+    display: block !important;
+    content-visibility: hidden;
+  }
+  .sv__panel-inner {
+    padding: 1.125rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9375rem;
+  }
+  .sv__meta-title {
+    margin-top: 0.5rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .sv__meta-sub {
+    margin-top: 0.25rem;
+    font-size: 0.84375rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .sv__metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .sv__metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.4375rem 0.625rem;
+    border-radius: 0.375rem;
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+  .sv__mk {
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .sv__mv {
+    font-weight: 600;
+    text-align: right;
+  }
+  .sv__mv--good {
+    color: var(--pass);
+  }
+  .sv__mv--warn {
+    color: var(--warn);
+  }
+  .sv__mv--fail {
+    color: var(--block);
+  }
+
+  .sv__kicker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .sv__legend {
+    list-style: none;
+    padding: 0;
+    margin: 0.375rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: 0.84375rem;
+    color: var(--body);
+  }
+  .sv__legend li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .sv__swatch {
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-top: 0.28rem;
+    border-radius: 0.1875rem;
+    flex: none;
+  }
+
+  .sv__notes {
+    padding: 0.75rem 0.875rem;
+    border-left: 3px solid var(--line-strong);
+    background: var(--paper);
+    font-size: 0.84375rem;
+    line-height: 1.5;
+    color: var(--body);
+  }
+
+  .sv__seq-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .sv__dl-cif {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .sv__dl-cif:hover {
+    text-decoration: underline;
+  }
+  .sv__seq {
+    margin-top: 0.375rem;
+    padding: 0.5625rem 0.75rem;
+    border-radius: 0.375rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: 0.78125rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-all;
+    user-select: all;
+  }
+
+  .sv__attrib {
+    padding: 0.75rem clamp(1.125rem, 2.4vw, 1.75rem);
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+  }
+</style>

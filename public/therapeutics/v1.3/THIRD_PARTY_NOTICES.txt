@@ -1,0 +1,386 @@
+OpenIslet Foundry — Third-Party Software, Data & Model Weight Notices
+=====================================================================
+
+1. Bundled Browser Library: 3Dmol.js v3.0.0 (`viewer/3Dmol-min.js`, commit b351517bb2616ae627ef35a3d4319a3694ee1f3d)
+   Source: https://github.com/3dmol/3Dmol.js
+   License: BSD-3-Clause (incorporates GLmol, Three.js, jQuery, and bundled MIT/Zlib packages below)
+
+--- BEGIN 3DMOL.JS LICENSE (viewer/3Dmol_LICENSE.txt) ---
+3Dmol.js incorporates code from GLmol, Three.js, and jQuery and
+is licensed under a BSD-3-Clause license.
+
+* 3Dmol.js
+	Copyright (c) 2014, University of Pittsburgh and contributors
+	All rights reserved.
+
+	Redistribution and use in source and binary forms, with or without 
+	modification, are permitted provided that the following conditions are met:
+
+	1. Redistributions of source code must retain the above copyright 
+	notice, this list of conditions and the following disclaimer.
+
+	2. Redistributions in binary form must reproduce the above copyright 
+	notice, this list of conditions and the following disclaimer in the 
+	documentation and/or other materials provided with the distribution.
+
+	3. Neither the name of the copyright holder nor the names of its 
+	contributors may be used to endorse or promote products derived from 
+	this software without specific prior written permission.
+
+	THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 
+	"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT 
+	LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A 
+	PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+	HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, 
+	SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED 
+	TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR 
+	PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF 
+	LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING 
+	NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS 
+	SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+* GLmol
+ GLmol - Molecular Viewer on WebGL/Javascript (0.47)
+  (C) Copyright 2011-2012, biochem_fan
+      License: dual license of MIT or LGPL3
+
+  Contributors:
+    Robert Hanson for parseXYZ, deferred instantiation
+
+
+
+* Three.js 
+     https://github.com/mrdoob/three.js
+
+     Copyright (c) 2010-2012 three.js Authors. All rights reserved.
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the "Software"), to deal
+     in the Software without restriction, including without limitation the rights
+     to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+     copies of the Software, and to permit persons to whom the Software is
+     furnished to do so, subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in
+     all copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+     AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+     THE SOFTWARE.
+
+* jQuery
+     http://jquery.org/
+
+     Copyright (c) 2011 John Resig
+
+     Permission is hereby granted, free of charge, to any person obtaining
+     a copy of this software and associated documentation files (the
+     "Software"), to deal in the Software without restriction, including
+     without limitation the rights to use, copy, modify, merge, publish,
+     distribute, sublicense, and/or sell copies of the Software, and to
+     permit persons to whom the Software is furnished to do so, subject to
+     the following conditions:
+
+     The above copyright notice and this permission notice shall be
+     included in all copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+     MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+     LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+     OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+     WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+--- END 3DMOL.JS LICENSE ---
+
+1a. Embedded Dependency: pako (^2.1.0; also covers pako/zlib copy nested under upng-js)
+    Source: https://raw.githubusercontent.com/nodeca/pako/master/LICENSE
+    Zlib source: https://github.com/nodeca/pako/blob/2.2.0/lib/zlib/inflate.js
+--- BEGIN PAKO MIT LICENSE ---
+(The MIT License)
+
+Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+--- END PAKO MIT LICENSE ---
+
+--- BEGIN PAKO / ZLIB NOTICE ---
+(C) 1995-2013 Jean-loup Gailly and Mark Adler
+(C) 2014-2017 Vitaly Puzrin and Andrey Tupitsin
+
+This software is provided 'as-is', without any express or implied
+warranty. In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+  claim that you wrote the original software. If you use this software
+  in a product, an acknowledgment in the product documentation would be
+  appreciated but is not required.
+2. Altered source versions must be plainly marked as such, and must not be
+  misrepresented as being the original software.
+3. This notice may not be removed or altered from any source distribution.
+--- END PAKO / ZLIB NOTICE ---
+
+1b. Embedded Dependency: iobuffer (^5.0.0)
+    Source: https://raw.githubusercontent.com/image-js/iobuffer/main/LICENSE
+--- BEGIN IOBUFFER LICENSE ---
+The MIT License (MIT)
+
+Copyright (c) 2015 Michaël Zasso
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--- END IOBUFFER LICENSE ---
+
+1c. Embedded Dependency: netcdfjs (^3.0.0)
+    Source: https://raw.githubusercontent.com/cheminfo/netcdfjs/main/LICENSE
+--- BEGIN NETCDFJS LICENSE ---
+The MIT License (MIT)
+
+Copyright (c) 2016 cheminfo
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--- END NETCDFJS LICENSE ---
+
+1d. Embedded Dependency: upng-js (^2.1.0)
+    Source: https://raw.githubusercontent.com/photopea/UPNG.js/master/LICENSE
+--- BEGIN UPNG-JS LICENSE ---
+MIT License
+
+Copyright (c) 2017 Photopea
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--- END UPNG-JS LICENSE ---
+
+1e. Embedded FXAA Shader (adapted from kosua20/Rendu via Mol*)
+    Source: https://raw.githubusercontent.com/kosua20/Rendu/master/LICENSE
+--- BEGIN RENDU FXAA LICENSE ---
+MIT License
+
+Copyright (c) 2017 Simon Rodriguez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+--- END RENDU FXAA LICENSE ---
+
+1f. Embedded Surface Computation Code: EDTSurf (`src/ProteinSurface4.ts` in 3Dmol.js v3.0.0)
+    Source: https://github.com/3dmol/3Dmol.js/blob/3.0.0/src/ProteinSurface4.ts
+--- BEGIN EDTSURF NOTICE ---
+ProteinSurface.js by biochem_fan
+Ported and modified for Javascript based on EDTSurf, whose license is as follows.
+
+Permission to use, copy, modify, and distribute this program for any
+purpose, with or without fee, is hereby granted, provided that this
+copyright notice and the reference information appear in all copies or
+substantial portions of the Software. It is provided "as is" without
+express or implied warranty.
+
+Reference:
+http://zhanglab.ccmb.med.umich.edu/EDTSurf/
+D. Xu, Y. Zhang (2009) Generating Triangulated Macromolecular Surfaces
+by Euclidean Distance Transform. PLoS ONE 4(12): e8140.
+--- END EDTSURF NOTICE ---
+
+1g. Embedded Binary CIF & MMTF Decoder Code: Mol* / CIFTools.js & rcsb/mmtf-javascript
+    (`src/parsers/cifutils/decoder.ts` in 3Dmol.js v3.0.0)
+    Source: https://github.com/3dmol/3Dmol.js/blob/3.0.0/src/parsers/cifutils/decoder.ts
+--- BEGIN MOL* & MMTF-JAVASCRIPT MIT NOTICES ---
+Copyright (c) 2017-2024 mol* contributors, licensed under MIT (From CIFTools.js, author David Sehnal)
+Fixed point, delta, RLE, integer packing adopted from https://github.com/rcsb/mmtf-javascript/
+by Alexander Rose, MIT License, Copyright (c) 2016
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+--- END MOL* & MMTF-JAVASCRIPT MIT NOTICES ---
+
+2. Upstream Structural Templates (`templates_cc0/` in parent repository)
+   Source: RCSB Protein Data Bank / wwPDB (1S9V, 1JK8, 6DFX, 8VDU, 1PT6, 1DX5, 2M32, 6NZP, 5TX5)
+   License: CC0 1.0 Universal Public Domain Dedication
+   Policy: https://www.wwpdb.org/about/usage-policies
+   Note: The human alpha-thrombin heavy chain embedded in shipped Islet-GUARD complexes
+   is derived from wwPDB 1DX5 (CC0 1.0).
+
+3. Upstream Biological Target Protein Sequences (Embedded in Complex Coordinates)
+   Source: UniProt Consortium (UniProtKB)
+   License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+   Policy: https://www.uniprot.org/help/license
+   Verified sequence identity (100% verbatim substrings of public UniProtKB entries):
+     - HLA-DQA1*05:01 ectodomain: UniProtKB/Swiss-Prot P01909[24..206]
+     - HLA-DQA1*03:01 ectodomain: UniProtKB/TrEMBL L8E864[24..207]
+     - HLA-DQA1*02:01 ectodomain: UniProtKB/TrEMBL A0A182DWG7[24..206]
+     - HLA-DQB1*02:01 ectodomain: UniProtKB/TrEMBL Q5Y7D3[33..224]
+     - HLA-DQB1*02:02 ectodomain: UniProtKB/TrEMBL A0A0U5IHY9[33..224]
+     - HLA-DQB1*03:02 ectodomain: UniProtKB/TrEMBL U3PYM0[33..224]
+     - Human ITGA1 (CD49a) I-domain: UniProtKB/Swiss-Prot P56199[161..360]
+     - Human ITGA2 (CD49b) I-domain: UniProtKB/Swiss-Prot P17301[163..362]
+     - Human ITGA10 I-domain: UniProtKB/Swiss-Prot O75578[167..350]
+     - Human ITGA11 I-domain: UniProtKB/Swiss-Prot Q9UKX5[164..345]
+     - Human WT THBD EGF4-6: UniProtKB/Swiss-Prot P07204[363..480]
+       (shipped Islet-GUARD M406L complexes carry the single engineered M406L
+       substitution, matching WT P07204[363..480] at 117/118 positions)
+     - Human Proinsulin / C-peptide: UniProtKB/Swiss-Prot P01308[57..87]
+   Acquisition vs. Identity Note (IPD-IMGT/HLA):
+     During initial repository setup, HLA allele FASTAs were downloaded from IPD-IMGT/HLA
+     (which applies CC BY-ND to its curated database material); those FASTAs remain outside
+     this staged release bundle. Every HLA ectodomain sequence embedded in shipped coordinates
+     was independently verified 100% verbatim against the public UniProtKB (CC-BY-4.0)
+     accessions itemized above.
+
+4. Peer-Reviewed Epitope & Eluted Ligand Sources
+   - Human HIP11 (C-peptide/C-peptide hybrid `SLQPLALEAEDLQVG`, E2/DQ2 minimal `QPLALEAED`,
+     GSE.8E3/DQ8-trans minimal `LQPLALEAE`): Wiles et al., Front. Immunol. 2021 (PMID 34113344)
+   - Naturally eluted human HLA-DQ self-ligands: Bergseng et al., Immunogenetics 2015
+     (PMID 25502872, PMC4297300; indexed in IEDB Reference 1029782, https://www.iedb.org/).
+     Note: Allele assignments for `TLKISRVEAEDVGVY` (IGKV2) differ between IEDB Reference
+     1029782 curation (HLA-DQ2.5 and HLA-DQ2.2) and Bergseng et al. supplementary tables
+     (HLA-DQ2.2 and HLA-DQ7.5).
+   - Thrombomodulin Met388 (precursor Met406) oxidation resistance & mutagenesis:
+     Glaser et al., J. Clin. Invest. 1992 (PMID 1334978);
+     Clarke et al., J. Biol. Chem. 1993 (PMID 8384206; tested M388L and M388I)
+
+5. Discovery, Structure Prediction & Molecular Dynamics Engines (Run-Time Tools)
+   - Protenix-v1 (`protenix_base_20250630_v1.0.0`, ByteDance): Apache License 2.0
+     https://github.com/bytedance/Protenix
+     (Checkpoint SHA-256 recorded across all 66 Round-2 results; not logged in Round-1 results.)
+   - Boltz-2 (`boltz`, MIT / Recursion): MIT License (code and weights)
+     https://github.com/jwohlwend/boltz
+     (Package version 2.2.1 dynamically recorded for Round-2 QF09_pI2; Round-1 Boltz runs
+     carried a hardcoded `boltz2_mit_2.1.1` label with unverified installed package version.
+     Cross-engine jobs invoked the public ColabFold/MMseqs2 MSA API via `--use_msa_server`.)
+   - BindCraft design protocol (Pacesa et al., Nature 2025): MIT License
+     https://github.com/martinpacesa/BindCraft
+   - ColabDesign (Sergey Ovchinnikov): Beer-Ware License (Revision 42)
+     https://github.com/sokrypton/ColabDesign
+   - AlphaFold2 model parameters (Google DeepMind): CC-BY-4.0
+     https://github.com/google-deepmind/alphafold
+   - ProteinMPNN / SolubleMPNN (Baker Lab): MIT License
+   - OpenMM & AMBER14/TIP3P-FB force fields: MIT / LGPL Licenses
+     https://openmm.org/
+     (OpenMM 8.6.1 recorded for Round-2 MD runs; version not logged in Round-1 MD runs.)
+
+
+---
+Tier-2 Hosted Boltz API (boltz-2.1) Verification Outputs (Added in v1.2)
+Provider: Boltz PBC (https://api.boltz.bio)
+Terms: Boltz PBC API Terms of Service, Section 4.3 (Additional Input and Output Specific Terms).
+Key Restriction: Outputs are customer-owned and permitted for academic, non-profit, and
+commercial therapeutic R&D, EXCEPT that Outputs may NOT be used to develop artificial
+intelligence or machine learning models that compete with Boltz.
+Scope: Applies strictly to `metrics/boltz21_v1_2_verification_audit.json` and the four
+`structures/*_boltz21_s0.cif` verification files (carved out from CC-BY-4.0 in LICENSE.txt
+Section 3). All Tier-1 FASTA files (10 FASTA files in v1.3 covering 7 leads/parents and 5 Component 2 comparators),
+the standalone 7-tab 3D HTML viewer, and all Tier-1 v1.1/v1.3 open-weights models/metrics remain
+strictly under CC-BY-4.0 / Apache-2.0 / MIT / LGPL.
+
+
+---
+OpenFold3 (v0.5.1) & OpenBind-0 Checkpoint (Added in v1.3, Tier-1 Open Weights)
+Source: AlQuraishi Lab / OpenFold Consortium (openfold3==0.5.1; checkpoint of3-ob-2025-06-30-174k.pt)
+License: Apache License 2.0 (code and model weights).
+Scope: Used for Tier-1 independent cross-engine checks and the Islet-SHIELD Component 1 + Component 2 cocktail non-aggregation audit.
+
+---
+Additional Biological Reference Data (Added in v1.3, Tier-1)
+- Human Insulin B:9-23 (SHLVEALYLVCGERG) and A:1-15 (GIVEQCCTSICSLYQ): UniProtKB P01308 (CC-BY-4.0).
+- HLA-DQ8 MS-eluted human self-peptides (TFRC, HSP60, ACTA2, F8, IGKC): IEDB / public literature (PMIDs 7865457, 26707565, 25135637, 31556206, 9652824); deamidated celiac HLA-DQ8 gluten epitopes (DQ8-glia-alpha1, gamma1a, gamma1b): Sollid/Tye-Din nomenclature / PDB 5KS9.

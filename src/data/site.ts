@@ -7,6 +7,7 @@ export const release = releaseData;
 export const navItems = [
   { href: '/#problem', label: 'The problem', id: 'problem' },
   { href: '/blueprint', label: 'Blueprint', id: 'blueprint' },
+  { href: '/therapeutics', label: 'Therapeutics', id: 'therapeutics' },
   { href: '/idea-graveyard', label: 'Idea Graveyard', id: 'graveyard' },
   { href: '/roadmap', label: 'Roadmap', id: 'roadmap' },
   { href: '/future', label: 'The Future', id: 'future' },

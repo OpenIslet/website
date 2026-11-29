@@ -24,6 +24,7 @@ import { release, heroPhoto, repo, startHref, social, contact } from '../data/si
         <a href="/submit">Submit an IIP</a>
         <a href="/#problem">The problem</a>
         <a href="/blueprint">Blueprint</a>
+        <a href="/therapeutics">Therapeutics</a>
         <a href="/idea-graveyard">Idea Graveyard</a>
         <a href="/roadmap">Roadmap</a>
         <a href="/future">The Future</a>
@@ -101,17 +102,17 @@ import { release, heroPhoto, repo, startHref, social, contact } from '../data/si
     gap: 0 3rem;
     align-content: start;
   }
-  /* Twelve links: six even rows of two, three even rows of four at medium width, and two even rows of six where there is room —
-     zero orphan links at every container width. Measured in rem so enlarged text (200%) steps down cleanly. */
+  /* Thirteen links: two columns on phones, four at medium width, and five on wide screens (5 + 5 + 3 — no single-link orphan).
+     Measured in rem so enlarged text (200%) steps down cleanly. */
   @container footer (min-width: 36rem) {
     .footer__links {
       grid-template-columns: repeat(4, minmax(7.5rem, 1fr));
       gap: 0 2rem;
     }
   }
-  @container footer (min-width: 54rem) {
+  @container footer (min-width: 50rem) {
     .footer__links {
-      grid-template-columns: repeat(6, minmax(7rem, 1fr));
+      grid-template-columns: repeat(5, minmax(7.25rem, 1fr));
       gap: 0 1.75rem;
     }
   }

@@ -18,6 +18,15 @@
     "for": "Scientists"
   },
   {
+    "group": "read",
+    "title": "SERPINB9 peroxide & safety-switch qualification note",
+    "path": "docs/SERPINB9-REDOX-AND-SWITCH-QUALIFICATION-NOTE.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Additive Stage-0 research note (IIP-0037 / DEC-116) scoping Route 1 peroxide-to-SERPINB9 kinetics and resting-vs-induced AP1903 bulk-kill parity without changing frozen LIMS contracts.",
+    "for": "Scientists and reviewers"
+  },
+  {
     "group": "check",
     "title": "Context–Evidence Graph ({{cegStudies}} typed records)",
     "path": "data/extracted/context_evidence_graph_v1.json",
