@@ -148,6 +148,7 @@ const DOMAIN_TESTS = {
   Amyloid_hIAPP_or_Enterovirus_Protection: ['4'],
   Hypoxia_72h_or_Vascular_Inosculation: ['5'],
   Somatic_Mutation_and_Genomic_Stability: ['5'],
+  Clinical_Pharmacodynamics_or_Target_Depletion: ['5'],
   InVivo_Glycemic_Cure_and_Graft_Longevity: [],
 };
 const AXIS_NAMES = {

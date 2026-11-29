@@ -1112,5 +1112,33 @@
       "kind": "evidence",
       "note": "Registered PMID:41842939 in CURATED_LANDMARK_PMIDS with a curated Tier 4 mouse allograft override capturing transplant survival (8/11 at 120–330 d), THBD discovery indexing (9 to 10 studies), genuine Fig. 1 nulls, cleaned mechanism arrows, and the 53/82 d vs 52/108 d date-discrepancy flag, and cited it in OQ-020 for allograft outcome (0 of 2,160 stacks changed; +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0039",
+    "date": "2026-11-29",
+    "decided": "2026-11-29",
+    "title": "PMID 37043559 is mis-extracted, inverting the only evidence against CD47",
+    "summary": "Documents that the legacy Ring-1 abstract extraction for Hu et al. 2023 (PMID:37043559) mislabeled background hypoglycemia text as hypoxia impairment, collided the hypoimmune acronym 'HIP' with hybrid insulin peptides (CHGA_WE14), dropped autologous autoimmune evasion, and inverted deliberate anti-CD47 antibody clearance into a Test 3 impairment against CD47.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "evidence",
+      "note": "Re-extracted Hu et al. 2023 (PMID:37043559) at abstract tier (4 curated findings: Tests 2A, 2B, 1 and 5), reducing CD47 impairments from 2 to 1 (Ghimire 2023 only), added a paper-scoped HIP guard cleaning PMID:36593395 and PMID:39758817, and updated OQ-003, OQ-008 and OQ-012 (0 of 2,160 named stacks changed; +0.00 pp)."
+    }
   }
 ]

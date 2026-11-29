@@ -2,6 +2,27 @@
   {
     "version": "v0.8.0",
     "date": "2026-11-29",
+    "title": "Hu 2023 curated re-extraction, paper-scoped HIP acronym guard, and OQ-003/008/012 sync",
+    "summary": "Credited to giufra (@frafra013): replaces the mis-extracted legacy Ring-1 record for Hu et al. 2023 (PMID:37043559) with four curated abstract-tier findings, removes the inverted Test 3 impairment against CD47 (CD47 impairments 2 to 1) and background hypoxia artifact (3,174 to 3,173 findings), adds a paper-scoped HIP acronym guard cleaning sibling hypoimmune studies PMID:36593395 and PMID:39758817, and updates OQ-003, OQ-008, and OQ-012 with zero change to designs, frozen Stage-0 contracts, or live odds (+0.00 pp).",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Registered PMID:37043559 in CURATED_LANDMARK_PMIDS at Abstract_Only tier with four curated findings: Test 2A allogeneic survival/glycemic cure, Test 2B autologous autoimmune evasion, Test 1 manufacturing contamination tolerance, and Test 5 deliberate anti-CD47 antibody clearance (DEC-118; CD47 conflicting-evidence impairments 2 to 1; 0 of 2,160 named stacks changed)."
+      },
+      {
+        "kind": "fixed",
+        "text": "Removed unconditional bare HIP matching from CHGA_WE14_Hybrid_Insulin_Peptide_HIP, added paper-scoped resolve_paper_scoped_hip_label() keyed strictly on each paper's own acronym expansion, and cleaned the same HIP acronym collision in sibling hypoimmune records PMID:36593395 and PMID:39758817."
+      },
+      {
+        "kind": "changed",
+        "text": "Updated OQ-003 (scoped humanized-mouse abstract-tier citation to PMID:37043559), OQ-008 (corrected Hu et al. 2024 PMID:37156915 publication year and registered the unintended anti-CD47 antibody targetability vulnerability), and OQ-012 (recorded PMID:37043559 anti-CD47 clearance strictly as unqualified published context cross-referenced to GY-026, with AP1903/iCasp9 remaining the sole safety switch)."
+      }
+    ],
+    "contribution": "IIP-0039"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-11-29",
     "title": "Kazmi 2026 curated mouse allograft survival record, THBD discovery indexing, and scoped OQ-020 citation",
     "summary": "Credited to giufra (@frafra013): replaces the caption-only legacy Ring-1 record for Kazmi et al. 2026 (PMID:41842939, PMC13232006) with a curated Tier 4 mouse allograft record restoring primary survival outcomes (8/11 at 120-330 d) and THBD discovery indexing (9 to 10 studies), and adds a scoped OQ-020 reference with zero change to designs, frozen Stage-0 contracts, or live odds (+0.00 pp).",
     "changes": [
