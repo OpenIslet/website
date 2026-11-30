@@ -120,6 +120,7 @@ const TIERS = {
 };
 const SOURCES = {
   Abstract_Only: 'Abstract only',
+  Citation_Only_No_Abstract_Indexed: 'Citation only — no abstract indexed',
   FullText_XML_or_PDF: 'Full text',
   FullText_Plus_Supplement_or_GEO: 'Full text and supplement',
   Preprint_Superseded_By_Peer_Reviewed: 'Preprint, replaced by the published paper',
@@ -287,8 +288,64 @@ function guardStudy(study) {
 // Studies and findings
 // ---------------------------------------------------------------------------------------------------------------
 const studyByPmid = new Map(studies.map((s) => [String(s.study_metadata.pmid), s]));
-const kindOf = (t) => (t === 'Project_Summary' ? 'project_summary' : t === 'Preprint_Superseded_By_Peer_Reviewed' ? 'superseded_preprint' : t === 'Review_or_Commentary' ? 'review_or_commentary' : 'study');
+const kindOf = (t) => (
+  t === 'Citation_Only_No_Abstract_Indexed'
+    ? 'citation_only'
+    : t === 'Project_Summary'
+      ? 'project_summary'
+      : t === 'Preprint_Superseded_By_Peer_Reviewed'
+        ? 'superseded_preprint'
+        : t === 'Review_or_Commentary'
+          ? 'review_or_commentary'
+          : 'study'
+);
 const pubmedUrl = (pmid) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+
+// Local R1 & R2 provenance guards (IIP-0040): no abstract[a:b] on citation-only/unindexed-abstract records,
+// no title or title+bibliographic echo quotes, and conjunctive [0:len(quote)] bibliographic-furniture guard.
+const BIB_FURNITURE_RE = /\bDOI\b|10\.\d{4,9}\/\S+|\b(?:NEJM|N\.?\s*Engl\.?\s*J\.?\s*Med\.?|Correspondence|Letter)\b.{0,40}\b(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b.{0,40}\b(?:NEJM|N\.?\s*Engl\.?\s*J\.?\s*Med\.?|Correspondence|Letter)\b|\b\d{1,4}\(\d{1,3}\):\s*\d+\s*[-\u2013\u2014]\s*\d+\b/i;
+const BIB_STRIP_RE = /10\.\d{4,9}\/[^\s,;)\]]+|\b(?:doi|pmid|pmcid|nejm|n\.?\s*engl\.?\s*j\.?\s*med\.?|correspondence|letter|commentary|editorial|vol(?:ume)?|issue|no|pp?|et\s+al)\b|\b(?:19|20)\d{2}\b|\b\d{1,5}(?:\(\d{1,4}\))?(?::\s*\d+(?:[-\u2013\u2014]\d+)?)?\b|[\s()[\]{}:;,.\-\u2013\u2014/]+/gi;
+const SPAN_ZERO_RE = /^[A-Za-z0-9_.[\]]+\[0:(\d+)\]\|norm=(?:exact|whitespace_normalized)$/;
+const normProv = (s) => String(s ?? '').trim().replace(/\s+/g, ' ').replace(/[.?!:;]+$/, '').toLowerCase();
+
+function assertFindingProvenance(meta, f) {
+  const rawQuote = f.verbatim_evidence_quote ?? null;
+  const rawSpan = f.source_span ?? null;
+  const isCitationOnly = meta.source_text_type === 'Citation_Only_No_Abstract_Indexed' && meta.abstract_indexed === false;
+  if ((rawQuote === null) !== (rawSpan === null)) {
+    throw new Error(`Finding ${f.effect_id}: R1/R2 violation — quote and source_span must either both be null or both be non-null.`);
+  }
+  if (rawQuote === null && rawSpan === null) {
+    if (!isCitationOnly) {
+      throw new Error(`Finding ${f.effect_id}: R1 violation — null quote/source_span allowed strictly on Citation_Only_No_Abstract_Indexed with abstract_indexed=false.`);
+    }
+    return;
+  }
+  if (typeof rawSpan === 'string' && rawSpan.startsWith('abstract[') && (meta.source_text_type === 'Citation_Only_No_Abstract_Indexed' || meta.abstract_indexed === false)) {
+    throw new Error(`Finding ${f.effect_id}: R1 violation — abstract[...] source_span forbidden on citation-only or unindexed-abstract record.`);
+  }
+  if (typeof rawQuote === 'string' && !isRedacted(rawQuote)) {
+    const nq = normProv(rawQuote);
+    const nti = normProv(meta.title);
+    if (nti && nq) {
+      if (nq === nti) {
+        throw new Error(`Finding ${f.effect_id}: R2 violation — verbatim_evidence_quote echoes study title.`);
+      }
+      if (nq.startsWith(nti)) {
+        const rem = nq.slice(nti.length).trim();
+        if (!rem || rem.replace(BIB_STRIP_RE, '') === '' || (/^[([].*[)\]]$/.test(rem) && BIB_FURNITURE_RE.test(rem))) {
+          throw new Error(`Finding ${f.effect_id}: R2 violation — verbatim_evidence_quote echoes title+bibliographic citation label.`);
+        }
+      }
+    }
+    if (typeof rawSpan === 'string') {
+      const m0 = SPAN_ZERO_RE.exec(rawSpan);
+      if (m0 && Number(m0[1]) === rawQuote.length && BIB_FURNITURE_RE.test(rawQuote)) {
+        throw new Error(`Finding ${f.effect_id}: R2 violation — coextensive [0:${rawQuote.length}] span carries bibliographic furniture.`);
+      }
+    }
+  }
+}
 
 const findings = [];
 const exportFindingIds = new Set();
@@ -306,8 +363,10 @@ for (const f of findingsExport) {
     if (!isDeepStrictEqual(value, f[key])) throw new Error(`Finding ${f.effect_id} differs from its study in ${key}.`);
   }
   if (f.source_text_type !== meta.source_text_type || (f.superseded_by_pmid ?? null) !== (meta.superseded_by_pmid ?? null)) throw new Error(`Finding ${f.effect_id} source classification differs from its study.`);
+  assertFindingProvenance(meta, f);
   exportFindingIds.add(f.effect_id);
-  const quote = f.verbatim_evidence_quote ?? '';
+  const rawQuote = f.verbatim_evidence_quote;
+  const quote = rawQuote ?? '';
   const red = REDACTED.exec(quote);
   const tagGenes = red?.[3] ? red[3].split(',').filter((g) => g && g !== 'NONE') : [];
   const genes = new Set([...tagGenes, ...genesIn(f.focal_factor_X, f.comparator_X0, f.outcome_variable_Y, quote)]);
@@ -322,9 +381,9 @@ for (const f of findingsExport) {
     tests: DOMAIN_TESTS[f.outcome_domain] ?? [],
     direction: DIRECTIONS[f.effect_direction] ?? 'neutral',
     penalty: Boolean(f.secretome_or_differentiation_penalty_observed),
-    quote: red ? null : quote,
+    quote: red || rawQuote === null || rawQuote === undefined ? null : quote,
     quote_sha256: red ? red[4] : null,
-    span: f.source_span,
+    span: f.source_span ?? null,
     table: f.source_figure_or_table || null,
     stat: {
       type: f.statistic_type,
@@ -451,6 +510,7 @@ put('graph/summary.json', {
   excluded_from_graph: {
     superseded_preprints: graph.superseded_preprint_records_excluded_from_graph,
     project_summaries: graph.project_summary_records_excluded_from_graph,
+    citation_only: graph.citation_only_records_excluded_from_graph ?? [],
   },
   diagnostics: graph.corpus_epistemic_and_fidelity_diagnostics,
   thresholds: graph.regime_thresholds.map((t) => ({
@@ -843,9 +903,11 @@ function verifyRights() {
     const m = g.study_metadata;
     const allowed = new Set([m.title, m.journal, m.first_author, m.senior_author]);
     for (const e of g.atomic_effects) {
-      allowed.add(e.verbatim_evidence_quote);
-      // The outcome wording is allowed where the shown quote already contains it: it adds nothing beyond the quote.
-      if (!isRedacted(e.verbatim_evidence_quote) && e.verbatim_evidence_quote.includes(e.outcome_variable_Y)) allowed.add(e.outcome_variable_Y);
+      if (typeof e.verbatim_evidence_quote === 'string') {
+        allowed.add(e.verbatim_evidence_quote);
+        // The outcome wording is allowed where the shown quote already contains it: it adds nothing beyond the quote.
+        if (!isRedacted(e.verbatim_evidence_quote) && e.verbatim_evidence_quote.includes(e.outcome_variable_Y)) allowed.add(e.outcome_variable_Y);
+      }
     }
     for (const [at, text] of paths(g)) if (!allowed.has(text) && inSource(text, h)) problems.push(`PMID ${pmid} ${at.replace(/\[\d+\]/g, '[]')}: source wording in the study file: "${text.slice(0, 60)}…"`);
   }
@@ -917,7 +979,8 @@ const meta = {
   },
   quote_policy: {
     per_paper_verbatim_ceiling_characters: exportManifest.public_redistribution_allowlist_spec?.non_oa_per_article_aggregate_verbatim_ceiling_characters ?? 240,
-    withheld_quotes: findings.filter((f) => f.quote === null).length,
+    withheld_quotes: findings.filter((f) => f.quote === null && f.quote_sha256 !== null).length,
+    citation_only_no_quote: findings.filter((f) => f.quote === null && f.quote_sha256 === null).length,
     shown_quotes: findings.filter((f) => f.quote !== null).length,
     note: 'Where a quote is withheld the bundle keeps the SHA-256 fingerprint of the original sentence, its location in the paper (source_span) and the PubMed link.',
     guard: {

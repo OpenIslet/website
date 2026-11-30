@@ -31,6 +31,7 @@ export interface Meta {
   quote_policy: {
     per_paper_verbatim_ceiling_characters: number;
     withheld_quotes: number;
+    citation_only_no_quote?: number;
     shown_quotes: number;
     note: string;
     guard: {
@@ -57,7 +58,7 @@ export interface StudyIndexRecord {
   journal: string;
   doi: string | null;
   pmcid: string | null;
-  kind: 'study' | 'superseded_preprint' | 'project_summary' | 'review_or_commentary';
+  kind: 'study' | 'superseded_preprint' | 'project_summary' | 'citation_only' | 'review_or_commentary';
   source_text: string;
   source_text_type: string;
   tier: string;
@@ -86,7 +87,7 @@ export interface Finding {
   quote: string | null;
   /** SHA-256 of the original sentence, kept where the quote is withheld. */
   quote_sha256: string | null;
-  span: string;
+  span: string | null;
   table: string | null;
   stat: {
     type: string;

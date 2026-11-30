@@ -14,11 +14,16 @@ export interface Renderable {
   tests: string[];
   area: string;
   quote: string | null;
+  quote_withheld?: boolean;
 }
 
 /** One finding as one line: what was changed, what happened, which test, and the exact sentence where it may be shown. */
 export function findingLine(f: Renderable): string {
   const tests = f.tests.length ? ` · Test ${f.tests.join(', ')}` : '';
-  const tail = f.quote ? ` “${f.quote}”` : ' (The paper\'s wording is withheld: see the paper on PubMed.)';
+  const tail = f.quote
+    ? ` “${f.quote}”`
+    : f.quote_withheld === false
+      ? ' (Citation only — no abstract indexed in PubMed.)'
+      : ' (The paper\'s wording is withheld: see the paper on PubMed.)';
   return `*${clip(f.what_was_changed, 150)}* → **${resultWords[f.direction]}**${tests} · ${f.area}.${tail}`;
 }

@@ -104,7 +104,9 @@ describe('the bundle holds to the excerpt policy', () => {
     let largest = 0;
     for (const file of studyFiles) {
       const study = JSON.parse(fs.readFileSync(path.join(bundleDir, 'studies', file), 'utf8'));
-      const shown = study.atomic_effects.map((e: { verbatim_evidence_quote: string }) => e.verbatim_evidence_quote).filter((q: string) => !q.startsWith('[REDACTED'));
+      const shown = study.atomic_effects
+        .map((e: { verbatim_evidence_quote: string | null }) => e.verbatim_evidence_quote)
+        .filter((q: string | null): q is string => typeof q === 'string' && !q.startsWith('[REDACTED'));
       const total = shown.reduce((n: number, q: string) => n + q.length, 0);
       largest = Math.max(largest, total);
       expect(total, `${file} shows ${total} characters`).toBeLessThanOrEqual(meta.quote_policy.per_paper_verbatim_ceiling_characters);
@@ -115,11 +117,15 @@ describe('the bundle holds to the excerpt policy', () => {
 
   it('keeps the same count of quotes shown and withheld in every file that holds them', () => {
     const shown = findings.filter((f) => f.quote !== null);
-    const withheld = findings.filter((f) => f.quote === null);
+    const withheld = findings.filter((f) => f.quote === null && f.quote_sha256 !== null);
+    const citationOnlyNoQuote = findings.filter((f) => f.quote === null && f.quote_sha256 === null);
     expect(shown).toHaveLength(meta.quote_policy.shown_quotes);
     expect(withheld).toHaveLength(meta.quote_policy.withheld_quotes);
+    expect(citationOnlyNoQuote).toHaveLength(meta.quote_policy.citation_only_no_quote ?? 0);
+    expect(shown.length + withheld.length + citationOnlyNoQuote.length).toBe(findings.length);
     for (const f of shown) expect(f.quote_sha256).toBeNull();
     for (const f of withheld) expect(f.quote_sha256).toMatch(/^[0-9a-f]{64}$/);
+    for (const f of citationOnlyNoQuote) expect(f.span).toBeNull();
   });
 
   it('withholds the paper wording that the public export still carries in other fields', () => {
@@ -128,7 +134,8 @@ describe('the bundle holds to the excerpt policy', () => {
     for (const file of studyFiles) {
       const study = JSON.parse(fs.readFileSync(path.join(bundleDir, 'studies', file), 'utf8'));
       for (const e of study.atomic_effects) {
-        if (e.verbatim_evidence_quote.startsWith('[REDACTED')) expect(e.outcome_variable_Y, file).toMatch(/^Outcome area: /);
+        if (e.verbatim_evidence_quote === null) expect(e.outcome_variable_Y, file).toMatch(/^Outcome area: /);
+        else if (e.verbatim_evidence_quote.startsWith('[REDACTED')) expect(e.outcome_variable_Y, file).toMatch(/^Outcome area: /);
         else expect(e.outcome_variable_Y.startsWith('Outcome area: ') || e.verbatim_evidence_quote.includes(e.outcome_variable_Y), file).toBe(true);
       }
       for (const m of study.effect_modifier_interactions ?? []) {

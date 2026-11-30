@@ -237,7 +237,7 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
           s.findings
             .map(
               (f) =>
-                `- **${f.what_was_changed}** compared with ${f.compared_with.toLowerCase()} → **${f.result}**${f.tests.length ? ` · Test ${f.tests.join(', ')}` : ''} · ${f.area}.\n  ${f.quote ? `Quote: “${f.quote}” (${f.location_in_paper})` : `The paper's wording is withheld (location ${f.location_in_paper}; fingerprint \`${f.quote_sha256?.slice(0, 16)}…\`).`}${Object.keys(f.statistics).length ? `\n  Numbers: ${Object.entries(f.statistics).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(', ')}` : ''}`,
+                `- **${f.what_was_changed}** compared with ${f.compared_with.toLowerCase()} → **${f.result}**${f.tests.length ? ` · Test ${f.tests.join(', ')}` : ''} · ${f.area}.\n  ${f.quote ? `Quote: “${f.quote}” (${f.location_in_paper})` : f.quote_withheld ? `The paper's wording is withheld (location ${f.location_in_paper}; fingerprint \`${f.quote_sha256?.slice(0, 16)}…\`).` : `No abstract or verbatim quote stored (${f.location_in_paper}).`}${Object.keys(f.statistics).length ? `\n  Numbers: ${Object.entries(f.statistics).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(', ')}` : ''}`,
             )
             .join('\n') +
           (s.mechanism.length ? `\n\n${md.h(2, 'Mechanism links the project recorded')}${md.bullets(s.mechanism.map((m) => `${m.from} → ${m.relation} → ${m.to}`))}` : '');

@@ -50,9 +50,9 @@ function fullFinding(f: Finding): FullFinding {
     result: directionWords[f.direction],
     direction: f.direction,
     quote: f.quote,
-    quote_withheld: f.quote === null,
+    quote_withheld: f.quote === null && f.quote_sha256 !== null,
     quote_sha256: f.quote_sha256,
-    location_in_paper: f.table ? `${f.table}, ${f.span}` : f.span,
+    location_in_paper: f.table && f.span ? `${f.table}, ${f.span}` : (f.table ?? f.span ?? 'Citation only — no abstract indexed'),
     statistics: stats,
   };
 }
@@ -145,6 +145,15 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
     to: tidy(e.downstream_node),
   }));
   const notes: string[] = [];
+  if (entry.kind === 'citation_only') {
+    const subPmid = file.study_metadata?.subordinate_followup_to_pmid;
+    const subClause = subPmid
+      ? ` Subordinate follow-up to primary report PMID ${subPmid} (same trial and recipient; counted as one recipient, not an independent anchor).`
+      : '';
+    notes.push(
+      `This is a published source indexed without an abstract in PubMed (citation only). No abstract or verbatim quote is stored, and it carries no quantitative weight in the Layer 1/2 evidence model unless full text is later extracted.${subClause}`,
+    );
+  }
   if (entry.kind === 'project_summary') notes.push("This record is the project's own summary, not a published study, and it carries no weight in the evidence.");
   if (entry.kind === 'superseded_preprint') notes.push('This is a preprint that was replaced by the published paper, and it carries no weight in the evidence.');
   if (entry.kind === 'review_or_commentary') notes.push('This is a review or commentary. It is retained for context and carries no primary empirical evidence weight.');
@@ -226,7 +235,7 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
       shown_per_side: perSide,
     };
   }
-  // Project summaries and superseded preprints carry no weight in the evidence, so they are left out.
+  // Citation-only records, project summaries, reviews, and superseded preprints carry no empirical weight, so they are left out.
   const named = findings.filter((f) => f.genes.includes(gene) && byPmid.get(f.pmid)?.kind === 'study');
   const order = (a: Finding, b: Finding) => tierOf(a.tier) - tierOf(b.tier) || (byPmid.get(b.pmid)?.year ?? 0) - (byPmid.get(a.pmid)?.year ?? 0) || a.id.localeCompare(b.id);
   const item = (f: Finding): EvidenceItem => ({

@@ -27,7 +27,7 @@ export interface BriefFinding {
   genes: string[];
   quote: string | null;
   quote_withheld: boolean;
-  span: string;
+  span: string | null;
 }
 
 export interface StudyHit {
@@ -72,7 +72,7 @@ export function briefFinding(f: Finding): BriefFinding {
     direction: f.direction,
     genes: f.genes,
     quote: f.quote,
-    quote_withheld: f.quote === null,
+    quote_withheld: f.quote === null && f.quote_sha256 !== null,
     span: f.span,
   };
 }
@@ -124,7 +124,13 @@ export async function searchStudies(bundle: Bundle, p: SearchParams): Promise<Se
   const findingOk = (f: Finding) =>
     (!gene || f.genes.includes(gene)) && (!p.test || f.tests.includes(p.test)) && (!p.direction || f.direction === p.direction);
   const scope = p.source_scope ?? 'empirical';
-  interpretation.push(scope === 'empirical' ? 'Primary empirical studies only; reviews, project summaries and superseded preprints are excluded.' : scope === 'reviews' ? 'Reviews and commentaries only, for context rather than primary empirical evidence.' : 'All bibliographic source classes; reviews, summaries and superseded preprints carry no primary empirical evidence weight.');
+  interpretation.push(
+    scope === 'empirical'
+      ? 'Primary empirical studies only; reviews, citation-only records without an indexed abstract, project summaries and superseded preprints are excluded.'
+      : scope === 'reviews'
+        ? 'Reviews and commentaries only, for context rather than primary empirical evidence.'
+        : 'All bibliographic source classes; reviews, citation-only records, summaries and superseded preprints carry no primary empirical evidence weight.',
+  );
   const studyOk = (s: StudyIndexRecord) =>
     (scope === 'all' || (scope === 'reviews' ? s.kind === 'review_or_commentary' : s.kind === 'study')) &&
     (p.year_from === undefined || s.year >= p.year_from) && (p.year_to === undefined || s.year <= p.year_to) && (!p.human_only || isHumanTier(s.tier));

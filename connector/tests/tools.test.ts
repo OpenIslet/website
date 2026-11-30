@@ -206,7 +206,7 @@ describe('search_studies and get_study', () => {
     expect(a.filter((x: string) => b.includes(x))).toEqual([]);
   });
 
-  it('never lists the project summary or the superseded preprint as evidence', async () => {
+  it('never lists the citation-only follow-up or the superseded preprint as empirical evidence', async () => {
     const seen = new Set<string>();
     for (const args of [{ gene: 'CD47', limit: 25 }, { query: 'hypoimmune islets without immunosuppression', limit: 25 }, { query: 'CD155', limit: 25 }]) {
       for (const hit of (await s.call('search_studies', args)).structuredContent!.results) seen.add(hit.pmid);
@@ -236,7 +236,19 @@ describe('search_studies and get_study', () => {
     expect(byTitle.isError).toBe(true);
     expect(byTitle.text).toContain('38508139');
     const note = await s.call('get_study', { pmid: '42430558' });
-    expect(note.text).toContain('not a published study');
+    expect(note.isError).toBeFalsy();
+    expect(note.text).not.toContain('not a published study');
+    expect(note.text).not.toContain('abstract[0:131]');
+    expect(note.text).toContain('40757665');
+    expect(note.text).toContain('counted as one recipient');
+    const st424 = note.structuredContent!.study;
+    expect(st424.kind).toBe('citation_only');
+    expect(st424.source_text).toBe('Citation only — no abstract indexed');
+    expect(st424.findings[0].quote).toBeNull();
+    expect(st424.findings[0].quote_withheld).toBe(false);
+    expect(st424.findings[0].quote_sha256).toBeNull();
+    expect(st424.findings[0].location_in_paper).not.toContain('abstract[0:131]');
+    expect(st424.findings[0].location_in_paper).toContain('395(8):825-827');
   });
 });
 
