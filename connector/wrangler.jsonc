@@ -50,9 +50,18 @@
     "GITHUB_APP_INSTALLATION_ID": "176351972",
     // "Verify my ORCID iD": the "OpenIslet" public API app on orcid.org (registered 4 Nov 2026). Not secret: ORCID shows it on its
     // sign-in page. ORCID_BASE is left unset, so this is the real ORCID (the practice site is refused for the live site).
-    "ORCID_CLIENT_ID": "APP-ZOVTCMZ4R9TM8PKR"
+    "ORCID_CLIENT_ID": "APP-ZOVTCMZ4R9TM8PKR",
+    // Reliable 10-minute clock tick for OpenIslet/automated-reviewer (GitHub Actions drops most hourly crons).
+    // Fails closed / no-ops whenever secret REVIEWER_DISPATCH_TOKEN is unset.
+    "REVIEWER_DISPATCH_REPO": "OpenIslet/automated-reviewer",
+    "REVIEWER_DISPATCH_EVENT": "clock_tick"
     // Secrets are not kept here. Set them with `wrangler secret put` (connector/DEPLOY.md, step 8):
-    //   GITHUB_CLIENT_SECRET, GITHUB_APP_PRIVATE_KEY, STATE_SIGNING_KEY, and ORCID_CLIENT_SECRET for "Verify my ORCID iD"
+    //   GITHUB_CLIENT_SECRET, GITHUB_APP_PRIVATE_KEY, STATE_SIGNING_KEY, ORCID_CLIENT_SECRET,
+    //   and optionally REVIEWER_DISPATCH_TOKEN (fine-grained PAT scoped only to OpenIslet/automated-reviewer Contents:write)
+  },
+
+  "triggers": {
+    "crons": ["*/10 * * * *"]
   },
 
   // Cloudflare's automatic request log line carries the whole address, and the sign-in code and a staged draft's id are in

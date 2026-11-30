@@ -63,6 +63,15 @@
     "for": "Scientists and reviewers"
   },
   {
+    "group": "read",
+    "title": "Gate 31 protocol: Coupled CaO2 bead size, half-life & planar barrier",
+    "path": "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 protocol (IIP-0045 / DEC-125) coupling wet-sieved CaO2 bead size, planar co-cast >= 20 µm P04040 hydrogel barrier films, empirical same-lot release half-life, Hour 0–24 anti-lag oxygen delivery, burst peroxide and open-sink physiological perfusion strictly for Route-1 Designs A and X.",
+    "for": "Scientists and reviewers"
+  },
+  {
     "group": "check",
     "title": "Context–Evidence Graph ({{cegStudies}} typed records)",
     "path": "data/extracted/context_evidence_graph_v1.json",

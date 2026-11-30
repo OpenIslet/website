@@ -1,7 +1,7 @@
 {
-  "source_manifest_sha256": "5d3284fdab3f4adf0d0fdd964f5d0484bf0da51cc5a46ce362fb634074d73202",
+  "source_manifest_sha256": "c1075bd1e2945e85438041837bb6ea2c22e9dd55cb7cf975cae19da0e00d345e",
   "source_ranking_sha256": "6658689f050fceb74b17ce1c19a52a32e5208ef7c5546203aafc383188ec8b56",
-  "source_ceg_sha256": "b7b2ebd023ccaad4c8628039f5b70a78278daf6e0e0debd30b66c6d83a2f837f",
+  "source_ceg_sha256": "4ba1ec33deaa9fe9f60af829d7bd13d1699a24a309c5ad2fd940202b853c3cda",
   "champion_challenger_portfolio": {
     "slots": {
       "A": {
@@ -217,10 +217,10 @@
     "designs": 2160,
     "feasible": 480,
     "blocked": 1680,
-    "graveyardRules": 30,
+    "graveyardRules": 31,
     "graveyardGridRules": 10,
-    "graveyardOffGridRules": 20,
-    "pinnedFiles": 1648,
+    "graveyardOffGridRules": 21,
+    "pinnedFiles": 1654,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,

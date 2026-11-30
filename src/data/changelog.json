@@ -1,6 +1,40 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-01",
+    "title": "Locus-3 proliferation safety gate, GY-025-held FCMR Test-3 kill-switch pre-screen, and three CEG v1 FAS-axis repairs (IIP-0046)",
+    "summary": "Community submission by giufra (@frafra013; IIP-0046 / DEC-126, Option-2 Zero-LIMS-Touch, +0.00 pp live odds): fixes three Context-Evidence Graph v1 record defects (M2831:O4 inverted polarity on Dharmadhikari 2012, M0116:O2/L1 FADD-protective FAS attribution on Joglekar 2016, and M0032:O3 Leite 2020 full-text FAS linkage), adds a mandatory unpooled Ki-67/EdU beta-cell proliferation safety readout routed strictly to OQ-012 and GY-024 Gate 0S on the held Locus-3 Multi-miR(IL1R1 + FAS) suite, and holds FCMR (legacy FAIM3/TOSO, IgM Fc receptor) non-executable under GY-025 behind a single-plate CRISPRa Test 3 IgM/complement kill switch.",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Repaired three Context-Evidence Graph v1 records while preserving exact totals (1,234 records, 7,914 arms, 14,351 outcomes, 2,570 links; 23.26 MiB < 25 MiB): flipped M2831:O4 (Dharmadhikari 2012 PMID:24024120 TOSO downregulation) from favorable to unfavorable_or_toxic and reclassified M2831:O2/O5 beta-cell proliferation to context_dependent_or_mixed with 2015 HGNC FCMR reclassification notes; restored Joglekar 2016 (PMID:26758067) M0116:O2 + M0116:L1 onto both FAS and FADD; symmetrically linked Leite 2020 (PMID:32668238) M0032:O3 full-text IFN-gamma FasR upregulation onto M0032:L3; and registered FCMR (FAIM3/TOSO aliases) in the connector gene index (DEC-126)."
+      },
+      {
+        "kind": "added",
+        "text": "Added a mandatory unpooled (GY-018) Ki-67/EdU beta-cell proliferation safety gate to the held Stage-0 Locus-3 Multi-miR(IL1R1 + FAS) suite (OQ-003, OQ-010, Stage-0 Execution Playbook §4.1.5, stage0_decision_tree_v1.json) routing any proliferation increase strictly to OQ-012 (N_eff >= 299,573,228, U95 <= 1.0e-8) and GY-024 (> 138.3 IU Gate 0S), and registered FCMR strictly as a GY-025-held non-executable CRISPRa pre-screen (zero FASTA / zero AAV6) gated fail-closed first on Test 3 surface IgM capture, classical complement (C3b/C5b-9) and CD16+ human-serum killing before any FasL benchmark or construct design."
+      }
+    ],
+    "contribution": "IIP-0046"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-01",
+    "title": "Coupled CaO2 bead-size, half-life, planar P04040 barrier & open-sink Gate 31, GY-031, and 68.0-hour provenance repair (IIP-0045)",
+    "summary": "Community submission by giufra (@frafra013; IIP-0045 / DEC-125, Option-2 Zero-LIMS-Touch, +0.00 pp live odds): couples wet-sieved CaO2 microbead size (d_99 <= 50 µm), planar co-cast >= 20 µm recombinant human P04040 catalase-hydrogel lamina-face barrier films (clarifying GY-013 against geometrically impossible per-bead conformal coatings), empirical same-lot 336-h release half-life (t_1/2), Hour 0–24 anti-lag oxygen delivery, burst peroxide and dynamic open-sink physiological perfusion into executable Gate 31 strictly for CaO2-bearing Route 1 in Designs A and X (Design B carries no CaO2), repairs misattributed 68.0-hour half-life provenance vs Pedraza 2012 (> 6 wk monolithic disk), and adds Idea Graveyard rule GY-031 (31 total rules).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Shipped docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md, data/protocols/iip0045_cao2_coupled_gate31_side_contract_v0.8.0.json, scripts/verify_iip0045_cao2_coupled_gate31.py, and GY-031 (OFFGRID_GUARD_021_DECOUPLED_CAO2_BEAD_SIZE_AND_RELEASE_HALFLIFE_GATING; Idea Graveyard 30 -> 31 rules) proving in conserved-791.5 mg 3D FVM replays that t_1/2 <= 24 h breaches Tier-1 2.5 µM H2O2 (2.82 µM; 6.74 µM at 50% washout), t_1/2 <= 12 h breaches Tier-2 5.0 µM hard stop (5.65 µM; 17.00 µM at 4 h), a 20 µm per-bead shell on 50 µm beads inflates volume 5.83× to 338–481% of lamina volume, and > ~32% acute barrier O2 attenuation drops worst-face oxygen below 15.0 mmHg (DEC-125)."
+      },
+      {
+        "kind": "changed",
+        "text": "Repaired 68.0-hour provenance across OQ-005, blueprint-spec.md, Stage-0 Execution Playbook Readout 5, ISLET-1-BLUEPRINT.md, and contributions.json (stating plainly that 68.0 h is an unvalidated OpenIslet modeling target, not an empirical figure from Pedraza 2012 PMID:22371586 / PMC3306668's > 6-week 0.026 mM/day disk), clarified GY-013 as planar co-cast lamina-face hydrogel barrier films, and added the Accolla 2023 sealed-titanium-chamber vs open-sink perfusion transfer gate (Gate 31-C) while keeping frozen LIMS contracts, Playbook §4.1.20, and all 2,160 Layer-1 stacks byte-invariant."
+      }
+    ],
+    "contribution": "IIP-0045"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-11-30",
     "title": "Maintainer CEG v1 quality sweep, canonical 8-tier fidelity split, compact serialization (< 25 MiB) & live MCP cutover (DEC-124)",
     "summary": "Maintainer infrastructure and data-quality release (DEC-124; non-IIP cutover, 0 construct/gate/graveyard changes, +0.00 pp Layer-1 baseline delta): expands and cleans the Context-Evidence Graph to 1,234 typed records (1,207 empirical primary studies + 27 non-empirical/duplicate), 7,914 arms, 14,351 outcomes (4,989 figure-digitization flags), and 2,570 links (2,232 eligible / 338 non-certifying) across the canonical 8-tier fidelity taxonomy with 0 missing publication years, compacts context_evidence_graph_v1.json to 23.26 MiB (< 25 MiB Cloudflare Pages limit), and cuts over the live OpenIslet MCP connector and website onto CEG v1 with per-(outcome, edge) polarity isolation and atomic generation-scoped R2 deployment.",

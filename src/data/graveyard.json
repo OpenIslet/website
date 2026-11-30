@@ -1,5 +1,21 @@
 [
   {
+    "id": "GY-031",
+    "source": "OFFGRID_GUARD_021_",
+    "title": "Treating calcium-peroxide bead size, planar catalase barrier films and oxygen-release half-life as separate uncoupled gates (or assuming per-bead 20 µm coatings)",
+    "tests": [
+      "4",
+      "5"
+    ],
+    "idea": "Qualify wet-sieved calcium-peroxide microbead size (d_99 <= 50 µm) separately from empirical same-lot oxygen-release half-life and kinetic law, read the 20 µm recombinant human catalase barrier film as a per-bead shell around each <= 50 µm bead, certify a barrier on peroxide suppression alone without checking early 0–24 hour oxygen lag, attribute the 68.0-hour modeling target to Pedraza 2012, or certify release kinetics solely from static sealed titanium-chamber PBS assays.",
+    "why": "No PDMS-CaO2 kinetics exist below 106 µm (Accolla 2023 tested 106–212 vs 300–600 µm in sealed titanium PBS chambers: size × time P = 0.062, ~1.5× cumulative oxygen P < 0.0001, 163 µM burst peroxide P < 0.0001). In live conserved-791.5 mg 3D finite-volume replays across a full 73,800 IU 2 × 20 µm planar catalase barrier, shortening half-life to 24 h breaches the 2.5 µM target at Hour 0 (2.82 µM; 6.74 µM at 50% washout) and 12 h breaches the 5.0 µM hard stop (5.65 µM; 17.00 µM at 4 h). A 20 µm conformal shell on 50 µm beads inflates outer diameter to 90 µm (5.83× volume = 338–481% of lamina volume, geometrically impossible), whereas OpenIslet uses macroscopic planar co-cast hydrogel sheets on each face of the 100 µm central lamina. Accolla's 17.5 µm hydrophobic PDMS shell also cut Day-1 peroxide 13-fold while lowering total oxygen generation (P = 0.0007) with a 1–3 day lag, and > ~32% acute oxygen attenuation drops worst-face oxygen below 15.0 mmHg (13.30 mmHg at 0.50×, 8.61 mmHg at 0.00×). Finally, Pedraza 2012 reported > 6 wk release at 0.026 mM/day with no 68.0-hour half-life.",
+    "check": "Run verify_iip0045_cao2_coupled_gate31.py (Gate 31) strictly on CaO2-bearing Route 1 assemblies in Designs A and X (Design B carries no CaO2) on the exact same physical lot at conserved 791.5 mg CaO2: bead d_99 <= 50 µm with crystal d_99 < bead d_50, planar co-cast >= 20 µm P04040 hydrogel film per lamina face, empirical 336-h t_1/2 95% CI inside 34–87 h (34–68 h at 60-h vascular midpoint) and non-Ginstling-Brounshtein kinetics at 60 h, Hour 0–24 oxygen delivery >= 70% of target and 0–72 h cumulative oxygen >= 25% of demand, islet-plane peroxide <= 2.5 µM (hard stop > 5.0 µM), Day-7 >= 70% / Day-14 >= 73,800 IU retention, and paired limited-exchange plus dynamic open-sink physiological perfusion.",
+    "instead": "Enforce Gate 31 as one coupled same-lot qualification across bead size, planar lamina-face P04040 hydrogel barrier films, release half-life, early oxygen delivery, burst peroxide and open-sink transfer, while explicitly separating the unvalidated 68.0-hour modeling target from Pedraza 2012's > 6-week disk data.",
+    "added": "2026-12-01",
+    "version": "v0.8.0",
+    "contribution": "IIP-0045"
+  },
+  {
     "id": "GY-030",
     "source": "OFFGRID_GUARD_020_",
     "title": "Beta-only viral safety checks or normoxia-only AP1903 safety-switch release across multi-lineage grafts",
@@ -304,8 +320,8 @@
     ],
     "idea": "Use off-the-shelf bovine or fungal catalase in the oxygen layer, let calcium-peroxide beads sit directly against islet clusters, or attach Fas-ligand gel proteins with standard unhydrolysed maleimide linkers.",
     "why": "Cow and fungal catalases are 51% to 100% foreign to the human immune system. Bare edge beads create 7 to 19.5 µM hydrogen-peroxide plumes right beside beta cells that make almost no catalase of their own, and unhydrolysed maleimide bonds can reverse in body fluids and shed free Fas ligand (which is toxic to the liver), while pre-existing anti-PEG or repeat-dose anti-streptavidin antibodies can coat the gel.",
-    "check": "Confirm human catalase (P04040) identity and low shedding, measure 24-hour burst peroxide below 2.5 µM across a 20 µm barrier film, verify at least 98% linker ring-opening by mass spectrometry, and test 72-hour human liver-cell safety.",
-    "instead": "Lock the oxygen layer strictly to recombinant human catalase (P04040) inside 20 µm barrier films with wet-sieved beads of 50 µm or less, and require self-hydrolysing linkers and human-serum antibody checks.",
+    "check": "Confirm human catalase (P04040) identity and low shedding, measure 24-hour burst peroxide below 2.5 µM across planar co-cast 20 µm lamina-face barrier films (not per-bead shells; coupled with bead size and release half-life under Gate 31 / GY-031), verify at least 98% linker ring-opening by mass spectrometry, and test 72-hour human liver-cell safety.",
+    "instead": "Lock the oxygen layer strictly to recombinant human catalase (P04040) inside planar co-cast >= 20 µm cell-free hydrogel barrier films flanking each face of the central CaO2 lamina (not per-bead coatings) paired with wet-sieved beads of 50 µm or less on the same coupled Gate 31 lot, and require self-hydrolysing linkers and human-serum antibody checks.",
     "added": "2026-11-16",
     "version": "v0.8.0",
     "contribution": "IIP-0020"

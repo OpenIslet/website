@@ -23,12 +23,13 @@ import { type OAuthStack, createOAuthStack, handleAuthorize, handleCallback, sig
 import { PAGE_HEADERS, messagePage } from './oauth-pages';
 import { callerOf, handleApi } from './queue-http';
 import { limitsFor } from './queue-limits';
+import { type ReviewerTickEnv, maybeTriggerReviewerTick } from './reviewer-tick';
 import { createConnectorServer } from './server';
 
 // The Durable Object class behind QUEUE_LIMITS must be exported from the Worker's main module.
 export { QueueLimits } from './queue-limits';
 
-export interface Env extends QueueEnv {
+export interface Env extends QueueEnv, ReviewerTickEnv {
   BUNDLE: R2Bucket;
   /** Staged submissions, sign-in state, retry records and the per-address rate counters. */
   QUEUE_KV?: QueueKV;
@@ -332,6 +333,13 @@ export default {
     }
     if (SIGN_IN_PATHS.has(path)) return signInRoute(request, env, ctx, path);
     return new Response('Not found. The connector is at /mcp.', { status: 404 });
+  },
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(
+      maybeTriggerReviewerTick(env, { log }).catch(() => {
+        log('reviewer_tick.error', { stage: 'unhandled' });
+      }),
+    );
   },
 } satisfies ExportedHandler<Env>;
 

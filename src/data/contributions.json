@@ -265,7 +265,7 @@
     "date": "2026-11-11",
     "decided": "2026-11-12",
     "title": "Carrying the 68-hour oxygen-release half-life across a reformulated source lamina",
-    "summary": "Points out that the 68-hour oxygen-release half-life comes from a 25 wt% silicone disk and may shift in denser 31.25 wt% and 46.39 wt% microbeads, requiring per-recipe testing and sensitivity bounds.",
+    "summary": "Points out that the model's unvalidated 68-hour oxygen-release half-life target cannot be assumed to hold across denser 31.25 wt% and 46.39 wt% microbeads (contrasting Pedraza 2012's > 6-week 25 wt% silicone disk), requiring per-recipe testing and sensitivity bounds.",
     "type": "Problem found",
     "status": "merged",
     "version": "v0.8.0",
@@ -1275,6 +1275,60 @@
     "outcome": {
       "kind": "changed_blueprint",
       "note": "Deposited 12 Tier-1 CC-BY-4.0 sequences (7 leads + 5 Comp-2 comparators; 0 hosted Tier-2 files; DEC-123), restricted Islet-GUARD to Route 1 CaO2 arms A and X, published FOUNDRY-V1-3 protocol and verifier (104/104 SHIELD, 77/77 AST symbols, 22/22 tests), keeping frozen LIMS and 2,160 stacks unchanged."
+    }
+  },
+  {
+    "id": "IIP-0045",
+    "date": "2026-11-30",
+    "decided": "2026-12-01",
+    "title": "Bead size and oxygen-release half-life are one coupled gate, not two",
+    "summary": "Identifies that wet-sieved CaO2 microbead size (d_99 <= 50 µm), planar catalase barrier films (>= 20 µm), oxygen-release half-life and early oxygen delivery are physically coupled at fixed 791.5 mg inventory, flags the misattribution of the 68.0-hour modeling target to Pedraza 2012, resolves per-bead vs planar barrier wording, and adds a sealed-chamber vs in-vivo sink caveat.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Shipped Zero-LIMS-Touch Gate 31 side contract, protocol, live 3D FVM verifier (DEC-125) and GY-031 (31 rules total) binding Route-1 Design A/X same-lot bead/crystal PSD, planar lamina-face P04040 films, t_1/2, anti-lag O2, H2O2 and open-sink kinetics; clarified GY-013 and repaired 68.0-hour Pedraza 2012 provenance (+0.00 pp live odds)."
+    }
+  },
+  {
+    "id": "IIP-0046",
+    "date": "2026-11-30",
+    "decided": "2026-12-01",
+    "title": "FCMR (legacy FAIM3/TOSO) comparator arm for the Locus-3 bystander shield, a proliferation gate, and three evidence-graph record fixes",
+    "summary": "Identifies an inverted polarity bug on Dharmadhikari 2012 TOSO downregulation, a missing FADD-protective FAS attribution on Joglekar 2016, and an omitted full-text FAS link for Leite 2020 in the Context-Evidence Graph; adds a beta-cell proliferation safety gate on the Locus-3 FAS arm routed to OQ-012 and GY-024; and gates FCMR (renamed from FAIM3/TOSO in 2015 as an IgM Fc receptor) behind a Test 3 IgM-opsonisation kill-switch pre-screen.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Ki-67/EdU proliferation safety gate (routed to OQ-012 & GY-024 Gate 0S) to Locus-3 Multi-miR(FAS), registered FCMR (legacy FAIM3/TOSO) as a GY-025-held CRISPRa pre-screen behind a Test 3 IgM/complement kill switch (DEC-126), and fixed three CEG v1 records (M2831:O4 polarity, M0116:O2/L1 FADD/FAS attribution, M0032:O3 Leite 2020 roster; +0.00 pp)."
     }
   }
 ]

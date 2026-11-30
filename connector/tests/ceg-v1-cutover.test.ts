@@ -568,5 +568,25 @@ describe('CEG v1 cutover contracts (polarity, outcome-level human_only, typed ID
     if (s407.found) {
       expect(s407.notes.some((n) => /Only the abstract of this paper was read/i.test(n))).toBe(true);
     }
+
+    // 6. IIP-0046 (DEC-126) CEG v1 record repairs:
+    //    (a) M2831:O4 (PMID 24024120 TOSO downregulation) flipped to deleterious & FCMR/FAIM3/TOSO aliased
+    const m2831o4 = byId.get('M2831:O4');
+    expect(m2831o4?.direction).toBe('deleterious');
+    const fcmr = await conflictingEvidence(bundle, 'FAIM3', 20);
+    expect(fcmr.found).toBe(true);
+    expect(fcmr.gene).toBe('FCMR');
+    const toso = await conflictingEvidence(bundle, 'TOSO', 20);
+    expect(toso.found).toBe(true);
+    expect(toso.gene).toBe('FCMR');
+    //    (b) M0116:O2 (PMID 26758067 FADD siRNA protective) + M0116:L1 (supports) surface on BOTH FAS & FADD
+    const fas = await conflictingEvidence(bundle, 'FAS', 20);
+    expect(fas.found).toBe(true);
+    expect(fas.improved.some((x) => x.pmid === '26758067')).toBe(true);
+    //    (c) M0032 (Leite 2020 PMID 32668238, sole Full_Text FAS study) surfaces on FAS target-gene roster
+    expect(fas.improved.some((x) => x.pmid === '32668238')).toBe(true);
+    const fadd = await conflictingEvidence(bundle, 'FADD', 20);
+    expect(fadd.found).toBe(true);
+    expect(fadd.improved.some((x) => x.pmid === '26758067')).toBe(true);
   });
 });

@@ -95,6 +95,22 @@
     "year": 1999,
     "doi": "10.1093/emboj/18.15.4250"
   },
+  "10480601": {
+    "pmid": "10480601",
+    "title": "Adenoviral gene transfer of the interleukin-1 receptor antagonist protein to human islets prevents IL-1beta-induced beta-cell impairment and activation of islet cell apoptosis in vitro.",
+    "authors": [
+      "Giannoukakis N",
+      "Rudert WA",
+      "Ghivizzani SC",
+      "Gambotto A",
+      "Ricordi C",
+      "Trucco M",
+      "Robbins PD"
+    ],
+    "journal": "Diabetes",
+    "year": 1999,
+    "doi": "10.2337/diabetes.48.9.1730"
+  },
   "10523611": {
     "pmid": "10523611",
     "title": "A20 inhibits cytokine-induced apoptosis and nuclear factor kappaB-dependent gene activation in islets.",
@@ -519,6 +535,23 @@
     "year": 2009,
     "doi": "10.1093/hmg/ddp289"
   },
+  "20042454": {
+    "pmid": "20042454",
+    "title": "Identification of TOSO/FAIM3 as an Fc receptor for IgM.",
+    "authors": [
+      "Shima H",
+      "Takatsu H",
+      "Fukuda S",
+      "Ohmae M",
+      "Hase K",
+      "Kubagawa H",
+      "Wang JY",
+      "Ohno H"
+    ],
+    "journal": "Int Immunol",
+    "year": 2010,
+    "doi": "10.1093/intimm/dxp121"
+  },
   "20086230": {
     "pmid": "20086230",
     "title": "Recurrence of type 1 diabetes after simultaneous pancreas-kidney transplantation, despite immunosuppression, is associated with autoantibodies and pathogenic autoreactive CD4 T-cells.",
@@ -861,6 +894,23 @@
     "year": 2013,
     "doi": "10.1371/journal.pone.0067498"
   },
+  "24024120": {
+    "pmid": "24024120",
+    "title": "TOSO promotes β-cell proliferation and protects from apoptosis.",
+    "authors": [
+      "Dharmadhikari G",
+      "Mühle M",
+      "Schulthess FT",
+      "Laue S",
+      "Oberholzer J",
+      "Pattou F",
+      "Kerr-Conte J",
+      "Maedler K"
+    ],
+    "journal": "Mol Metab",
+    "year": 2012,
+    "doi": "10.1016/j.molmet.2012.08.006"
+  },
   "24065585": {
     "pmid": "24065585",
     "title": "Variation in diffusion of gases through PDMS due to plasma surface treatment and storage conditions.",
@@ -1153,6 +1203,30 @@
     "year": 2015,
     "doi": "10.1093/bioinformatics/btv112"
   },
+  "25888699": {
+    "pmid": "25888699",
+    "title": "Nomenclature of Toso, Fas apoptosis inhibitory molecule 3, and IgM FcR.",
+    "authors": [
+      "Kubagawa H",
+      "Carroll MC",
+      "Jacob CO",
+      "Lang KS",
+      "Lee KH",
+      "Mak T",
+      "McAndrews M",
+      "Morse HC 3rd",
+      "Nolan GP",
+      "Ohno H",
+      "Richter GH",
+      "Seal R",
+      "Wang JY",
+      "Wiestner A",
+      "Coligan JE"
+    ],
+    "journal": "J Immunol",
+    "year": 2015,
+    "doi": "10.4049/jimmunol.1500222"
+  },
   "25893782": {
     "pmid": "25893782",
     "title": "A prevascularized subcutaneous device-less site for islet and cellular transplantation.",
@@ -1216,6 +1290,23 @@
     "journal": "Mol Cell Endocrinol",
     "year": 2016,
     "doi": "10.1016/j.mce.2015.10.002"
+  },
+  "26758067": {
+    "pmid": "26758067",
+    "title": "Human islet cells are killed by BID-independent mechanisms in response to FAS ligand.",
+    "authors": [
+      "Joglekar MV",
+      "Trivedi PM",
+      "Kay TW",
+      "Hawthorne WJ",
+      "O'Connell PJ",
+      "Jenkins AJ",
+      "Hardikar AA",
+      "Thomas HE"
+    ],
+    "journal": "Apoptosis",
+    "year": 2016,
+    "doi": "10.1007/s10495-016-1212-y"
   },
   "26773144": {
     "pmid": "26773144",
@@ -2722,6 +2813,26 @@
     "year": 2022,
     "doi": "10.1089/hum.2021.219"
   },
+  "35362224": {
+    "pmid": "35362224",
+    "title": "Enzyme-Mediated Alleviation of Peroxide Toxicity in Self-Oxygenating Biomaterials.",
+    "authors": [
+      "Willemen NGA",
+      "Hassan S",
+      "Gurian M",
+      "Jasso-Salazar MF",
+      "Fan K",
+      "Wang H",
+      "Becker M",
+      "Allijn IE",
+      "Bal-Öztürk A",
+      "Leijten J",
+      "Shin SR"
+    ],
+    "journal": "Adv Healthc Mater",
+    "year": 2022,
+    "doi": "10.1002/adhm.202102697"
+  },
   "35559682": {
     "pmid": "35559682",
     "title": "FasL microgels induce immune acceptance of islet allografts in nonhuman primates.",
@@ -4177,6 +4288,22 @@
     "journal": "American journal of physiology. Cell physiology",
     "year": 2026,
     "doi": "10.1152/ajpcell.00043.2026"
+  },
+  "41886504": {
+    "pmid": "41886504",
+    "title": "Whole-genome CRISPR screening identifies genetic modifiers of stem cell-derived islet transplantation.",
+    "authors": [
+      "Maestas MM",
+      "Bradley K",
+      "Shunkarova M",
+      "Mukherjee N",
+      "Ishahak M",
+      "Lu J",
+      "Millman JR"
+    ],
+    "journal": "Stem cells translational medicine",
+    "year": 2026,
+    "doi": "10.1093/stcltm/szag012"
   },
   "41951603": {
     "pmid": "41951603",
