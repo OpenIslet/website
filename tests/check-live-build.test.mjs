@@ -1,20 +1,68 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
 const script = join(root, 'scripts', 'check-live-build.mjs');
 
+function writeWithDir(filePath, content) {
+  mkdirSync(dirname(filePath), { recursive: true });
+  writeFileSync(filePath, content);
+}
+
 function makeFixtureCopy() {
   const dir = mkdtempSync(join(tmpdir(), 'oi-check-live-'));
-  cpSync(join(root, 'dist'), join(dir, 'dist'), { recursive: true });
+  const changelog = JSON.parse(readFileSync(join(root, 'src', 'data', 'changelog.json'), 'utf8'));
+  const release = JSON.parse(readFileSync(join(root, 'src', 'data', 'release.json'), 'utf8'));
+
   cpSync(join(root, 'src', 'data', 'changelog.json'), join(dir, 'src', 'data', 'changelog.json'));
   cpSync(join(root, 'src', 'data', 'release.json'), join(dir, 'src', 'data', 'release.json'));
   cpSync(join(root, 'src', 'data', 'downloads.json'), join(dir, 'src', 'data', 'downloads.json'));
-  cpSync(join(root, 'connector', 'bundle', 'islet-1-draft', 'meta.json'), join(dir, 'connector', 'bundle', 'islet-1-draft', 'meta.json'));
+
+  const localDist = join(root, 'dist');
+  const localMeta = join(root, 'connector', 'bundle', 'islet-1-draft', 'meta.json');
+  if (existsSync(localDist) && existsSync(localMeta)) {
+    cpSync(localDist, join(dir, 'dist'), { recursive: true });
+    cpSync(localMeta, join(dir, 'connector', 'bundle', 'islet-1-draft', 'meta.json'));
+    return dir;
+  }
+
+  // Self-contained clean-checkout fixture (for CI runs before `astro build` / `connector bundle`).
+  // Uses the real committed public CEG download, release.json, downloads.json, and changelog.json.
+  const creditLinks = changelog
+    .filter((entry) => entry.contribution)
+    .map((entry) => `<a href="/contributions#${entry.contribution.toLowerCase()}">${entry.contribution}</a>`)
+    .join('\n');
+  writeWithDir(join(dir, 'dist', 'submit', 'index.html'), '<main data-open="true">Submit</main>');
+  writeWithDir(join(dir, 'dist', 'index.html'), '<html><head><title>OpenIslet</title></head><body>Home</body></html>');
+  writeWithDir(join(dir, 'dist', 'start', 'index.html'), '<main>https://mcp.openislet.org/mcp About 10 words</main>');
+  writeWithDir(join(dir, 'dist', 'contributions', 'index.html'), '<main>Contributions</main>');
+  writeWithDir(join(dir, 'dist', 'blueprint', 'index.html'), `<main>${creditLinks}</main>`);
+  writeWithDir(join(dir, 'dist', 'openislet-starter-pack.md'), 'one two three four five six seven eight nine ten');
+
+  const cegRel = join('downloads', 'data', 'extracted', 'context_evidence_graph_v1.json');
+  const publicCeg = join(root, 'public', cegRel);
+  const distCeg = join(dir, 'dist', cegRel);
+  mkdirSync(dirname(distCeg), { recursive: true });
+  cpSync(publicCeg, distCeg);
+
+  writeWithDir(
+    join(dir, 'connector', 'bundle', 'islet-1-draft', 'meta.json'),
+    JSON.stringify(
+      {
+        id: 'islet-1-draft',
+        source: {
+          evidence_database: 'context_evidence_graph_v1.json',
+          ceg_sha256: release.source_ceg_sha256,
+        },
+      },
+      null,
+      2,
+    ),
+  );
   return dir;
 }
 
