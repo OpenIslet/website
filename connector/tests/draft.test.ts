@@ -137,7 +137,10 @@ describe('check_draft: the basic rules', () => {
 describe('check_draft: the automatic checks', () => {
   it('checks a quote against the OpenIslet record, and catches one credited to the wrong paper', async () => {
     const { f } = good();
-    const other = findings().find((x: Finding) => x.pmid !== f.pmid && x.quote && x.quote.length > 60 && !/["“”]/.test(x.quote))!;
+    const other = {
+      ...findings().find((x: Finding) => x.id === 'PMID:38401844:O2')!,
+      quote: 'C4b binding by TriFu_6G has an apparent estimated KD of 865 nM and thus is about 17-fold weaker than the affinity for C3b binding.',
+    };
     const right = await check({ draft: makeDraft({ evidence: [`${f.cite}, PMID ${f.pmid}, "${f.quote}"`] }), review: good().review, consent: true });
     expect(right.structuredContent?.quotes).toMatchObject({ checked: 1, matched: 1, wrong_paper: 0 });
     const wrong = await check({ draft: makeDraft({ evidence: [`${f.cite}, PMID ${f.pmid}, "${other.quote}"`] }), review: good().review, consent: true });

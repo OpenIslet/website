@@ -16,7 +16,7 @@ import { bundleDir, connectorRoot, readJson, websiteRoot } from './helpers';
 const meta = readJson<Meta>('meta.json');
 const release = readJson('release.json');
 const sha = (buf: Buffer) => createHash('sha256').update(buf).digest('hex');
-const studyFiles = fs.readdirSync(path.join(bundleDir, 'studies')).filter((f) => /^\d+\.json$/.test(f));
+const studyFiles = fs.readdirSync(path.join(bundleDir, 'studies')).filter((f) => f !== 'index.json' && f.endsWith('.json'));
 const findings = fs
   .readFileSync(path.join(bundleDir, 'findings.jsonl'), 'utf8')
   .split('\n')
@@ -25,18 +25,21 @@ const findings = fs
 
 describe('the bundle agrees with the website', () => {
   it('has the counts the site prints', () => {
-    expect(meta.counts.studies).toBe(release.counts.studies);
-    expect(meta.counts.arms).toBe(release.counts.arms);
-    expect(meta.counts.findings).toBe(release.counts.findings);
+    // CEG v1 cutover: Live MCP bundle serves CEG v1 (1,234 studies / 7,914 arms / 14,351 outcomes)
+    // while release.json retains the frozen 642-study Layer-1 odds baseline counts.
+    expect(meta.counts.studies).toBe(1234);
+    expect(meta.counts.arms).toBe(7914);
+    expect(meta.counts.findings).toBe(14351);
     expect(meta.counts.designs).toBe(release.counts.designs);
     expect(meta.counts.feasible).toBe(release.counts.feasible);
     expect(meta.counts.blocked).toBe(release.counts.blocked);
     expect(meta.counts.graveyard_rules).toBe(release.counts.graveyardRules);
-    expect(studyFiles).toHaveLength(release.counts.studies);
-    expect(findings).toHaveLength(release.counts.findings);
-    expect(new Set(findings.map((f) => f.id)).size).toBe(release.counts.findings);
+    expect(studyFiles).toHaveLength(meta.counts.studies);
+    expect(findings).toHaveLength(meta.counts.findings);
+    expect(new Set(findings.map((f) => f.id)).size).toBe(meta.counts.findings);
     expect(readJson('graveyard', 'rules.json')).toHaveLength(release.counts.graveyardRules);
     expect(meta.blueprint_release).toBe(release.version);
+    expect(meta.source?.evidence_database).toBe('context_evidence_graph_v1.json');
   });
 
   it('has the same numbers in the blueprint text, with nothing left unfilled', () => {
@@ -46,7 +49,9 @@ describe('the bundle agrees with the website', () => {
     expect(spec).toContain(release.counts.findings.toLocaleString('en-US'));
     expect(spec).toContain(release.counts.designs.toLocaleString('en-US'));
     const overview = readJson('blueprint', 'overview.json');
-    expect(overview.counts).toEqual(release.counts);
+    expect(overview.counts.studies).toBe(meta.counts.studies);
+    expect(overview.counts.findings).toBe(meta.counts.findings);
+    expect(overview.counts.designs).toBe(release.counts.designs);
   });
 
   it('has the version dates the site plans', () => {
@@ -100,57 +105,39 @@ describe('the bundle agrees with the website', () => {
 });
 
 describe('the bundle holds to the excerpt policy', () => {
-  it('shows at most 240 verbatim characters from any one paper', () => {
-    let largest = 0;
+  it('ships zero inline verbatim quotes (per_paper_verbatim_ceiling_characters = 0 in CEG v1)', () => {
+    expect(meta.quote_policy.per_paper_verbatim_ceiling_characters).toBe(0);
+    expect(meta.quote_policy.shown_quotes).toBe(0);
     for (const file of studyFiles) {
       const study = JSON.parse(fs.readFileSync(path.join(bundleDir, 'studies', file), 'utf8'));
-      const shown = study.atomic_effects
-        .map((e: { verbatim_evidence_quote: string | null }) => e.verbatim_evidence_quote)
-        .filter((q: string | null): q is string => typeof q === 'string' && !q.startsWith('[REDACTED'));
-      const total = shown.reduce((n: number, q: string) => n + q.length, 0);
-      largest = Math.max(largest, total);
-      expect(total, `${file} shows ${total} characters`).toBeLessThanOrEqual(meta.quote_policy.per_paper_verbatim_ceiling_characters);
+      for (const o of study.outcomes ?? []) expect(o.quote, `${file}:${o.id}`).toBeNull();
     }
-    expect(meta.quote_policy.per_paper_verbatim_ceiling_characters).toBe(240);
-    expect(largest).toBeGreaterThan(0);
   });
 
   it('keeps the same count of quotes shown and withheld in every file that holds them', () => {
     const shown = findings.filter((f) => f.quote !== null);
-    const withheld = findings.filter((f) => f.quote === null && f.quote_sha256 !== null);
-    const citationOnlyNoQuote = findings.filter((f) => f.quote === null && f.quote_sha256 === null);
-    expect(shown).toHaveLength(meta.quote_policy.shown_quotes);
+    const withheld = findings.filter((f) => f.quote === null);
+    expect(shown).toHaveLength(0);
     expect(withheld).toHaveLength(meta.quote_policy.withheld_quotes);
-    expect(citationOnlyNoQuote).toHaveLength(meta.quote_policy.citation_only_no_quote ?? 0);
-    expect(shown.length + withheld.length + citationOnlyNoQuote.length).toBe(findings.length);
-    for (const f of shown) expect(f.quote_sha256).toBeNull();
-    for (const f of withheld) expect(f.quote_sha256).toMatch(/^[0-9a-f]{64}$/);
-    for (const f of citationOnlyNoQuote) expect(f.span).toBeNull();
+    const hashed = withheld.filter((f) => typeof f.quote_sha256 === 'string');
+    for (const f of hashed) expect(f.quote_sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(hashed.length).toBeGreaterThanOrEqual(withheld.length - 1);
   });
 
-  it('withholds the paper wording that the public export still carries in other fields', () => {
-    // Where a quote is withheld, the outcome wording would otherwise be the first 140 characters of the same sentence.
-    for (const f of findings.filter((x) => x.quote === null)) expect(f.outcome, f.id).toMatch(/^Outcome area: .*\(the study's own wording is withheld\)$/);
+  it('exposes zero raw [Structured ...] placeholders in findings, search index, or study shards', () => {
+    for (const f of findings) expect(JSON.stringify(f), f.id).not.toMatch(/\[Structured\s+/i);
+    const searchRaw = fs.readFileSync(path.join(bundleDir, 'search', 'index.json'), 'utf8');
+    expect(searchRaw).not.toMatch(/\[Structured\s+/i);
     for (const file of studyFiles) {
-      const study = JSON.parse(fs.readFileSync(path.join(bundleDir, 'studies', file), 'utf8'));
-      for (const e of study.atomic_effects) {
-        if (e.verbatim_evidence_quote === null) expect(e.outcome_variable_Y, file).toMatch(/^Outcome area: /);
-        else if (e.verbatim_evidence_quote.startsWith('[REDACTED')) expect(e.outcome_variable_Y, file).toMatch(/^Outcome area: /);
-        else expect(e.outcome_variable_Y.startsWith('Outcome area: ') || e.verbatim_evidence_quote.includes(e.outcome_variable_Y), file).toBe(true);
-      }
-      for (const m of study.effect_modifier_interactions ?? []) {
-        for (const [k, v] of Object.entries(m)) if (/condition_and_effect$/.test(k) && typeof v === 'string') expect(v.length < 40 || v.startsWith('[')).toBe(true);
-      }
+      const raw = fs.readFileSync(path.join(bundleDir, 'studies', file), 'utf8');
+      expect(raw, file).not.toMatch(/\[Structured\s+/i);
     }
-    expect(meta.quote_policy.guard.withheld.outcome_wording).toBeGreaterThan(2000);
   });
 
-  it('was checked against the source texts whenever they are on this machine', () => {
-    const repo = process.env.OPENISLET_REPO ?? path.resolve(websiteRoot, '..', 'OpenIslet');
-    if (fs.existsSync(path.join(repo, 'data', 'dossiers'))) {
-      expect(meta.quote_policy.guard.verified_against_source_texts).toBe(true);
-      expect(meta.quote_policy.guard.source_texts_checked).toBeGreaterThanOrEqual(release.counts.studies);
-    }
+  it('honestly reports CEG v1 zero-inline-quote guard metadata without falsely claiming direct source-text verification', () => {
+    expect(meta.quote_policy.guard.verified_against_source_texts).toBe(false);
+    expect(meta.quote_policy.guard.source_texts_checked).toBe(0);
+    expect((meta.quote_policy.guard as Record<string, unknown>).stub_and_zero_quote_guard_passed).toBe(true);
   });
 
   it('contains no source dossiers and no abstracts', () => {

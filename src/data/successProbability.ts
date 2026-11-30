@@ -55,6 +55,22 @@ export interface PortfolioScenarios {
   fiveArmNestedLockedPct: number;
   /** Exact 2^20 five-arm staged portfolio nested H2/H3 upside registered-route modular figure (W_U11, K = 100). */
   fiveArmNestedModularPct: number;
+  /** Exact 2^20 Wave-5 100% zero-drug stack with Islet-SHIELD Comp 1 + SORT/GUARD + Mode-B CD64t/IL1RN (L3A_STACK_STRICT_100PCT_ZERO_DRUG, phi = 0.25) locked figure. */
+  wave5Comp1ZeroDrugLockedPct: number;
+  /** Exact 2^20 Wave-5 100% zero-drug Comp-1 stack modular figure (K = 100, phi = 0.25). */
+  wave5Comp1ZeroDrugModularPct: number;
+  /** Exact 2^20 Wave-5 full 100% zero-drug staged stack with 2-component Islet-SHIELD cocktail + SORT/GUARD + Mode-B CD64t/IL1RN + 65 um bilayer (L3B_STACK_STRICT_100PCT_ZERO_DRUG, phi = 0.25) locked figure. */
+  wave5ZeroDrugLockedPct: number;
+  /** Exact 2^20 Wave-5 full 100% zero-drug staged stack modular figure (K = 100, phi = 0.25). */
+  wave5ZeroDrugModularPct: number;
+  /** Exact 2^20 Wave-5 full 100% zero-drug staged stack composite common-shock ceiling (phi = 0.25). */
+  wave5ZeroDrugCeilingPct: number;
+  /** Exact 2^20 Wave-5 staged stack plus optional Track-B 0.5 mg/kg ATG reset on B/X/Y/D (Design A drug-free; L3A_STRICT_ZERODRUG_PLUS_RESET_OMEGA_0P60, phi = 0.25) locked figure. */
+  wave5WithResetLockedPct: number;
+  /** Exact 2^20 Wave-5 staged stack plus optional Track-B reset modular figure (K = 100, phi = 0.25). */
+  wave5WithResetModularPct: number;
+  /** Exact 2^20 Wave-5 staged stack plus optional Track-B reset composite ceiling (phi = 0.25). */
+  wave5WithResetCeilingPct: number;
 }
 
 const KINDS: readonly string[] = ['shown', 'partial', 'unknown'];
@@ -102,6 +118,14 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   fiveArmStagedCeilingPct: percent(rawScenarios?.fiveArmStagedCeilingPct ?? 66.41, 'portfolioScenarios.fiveArmStagedCeilingPct'),
   fiveArmNestedLockedPct: percent(rawScenarios?.fiveArmNestedLockedPct ?? 63.41, 'portfolioScenarios.fiveArmNestedLockedPct'),
   fiveArmNestedModularPct: percent(rawScenarios?.fiveArmNestedModularPct ?? 64.46, 'portfolioScenarios.fiveArmNestedModularPct'),
+  wave5Comp1ZeroDrugLockedPct: percent(rawScenarios?.wave5Comp1ZeroDrugLockedPct ?? 64.47, 'portfolioScenarios.wave5Comp1ZeroDrugLockedPct'),
+  wave5Comp1ZeroDrugModularPct: percent(rawScenarios?.wave5Comp1ZeroDrugModularPct ?? 65.04, 'portfolioScenarios.wave5Comp1ZeroDrugModularPct'),
+  wave5ZeroDrugLockedPct: percent(rawScenarios?.wave5ZeroDrugLockedPct ?? 66.01, 'portfolioScenarios.wave5ZeroDrugLockedPct'),
+  wave5ZeroDrugModularPct: percent(rawScenarios?.wave5ZeroDrugModularPct ?? 66.57, 'portfolioScenarios.wave5ZeroDrugModularPct'),
+  wave5ZeroDrugCeilingPct: percent(rawScenarios?.wave5ZeroDrugCeilingPct ?? 70.59, 'portfolioScenarios.wave5ZeroDrugCeilingPct'),
+  wave5WithResetLockedPct: percent(rawScenarios?.wave5WithResetLockedPct ?? 66.65, 'portfolioScenarios.wave5WithResetLockedPct'),
+  wave5WithResetModularPct: percent(rawScenarios?.wave5WithResetModularPct ?? 67.21, 'portfolioScenarios.wave5WithResetModularPct'),
+  wave5WithResetCeilingPct: percent(rawScenarios?.wave5WithResetCeilingPct ?? 71.27, 'portfolioScenarios.wave5WithResetCeilingPct'),
 };
 
 export const oddsGates: OddsGate[] = data.gates.map((g, i) => {

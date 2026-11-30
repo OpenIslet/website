@@ -203,6 +203,7 @@ const artifacts = manifest.artifacts;
 const release = {
   source_manifest_sha256: createHash('sha256').update(await readFile(join(publicBundleDir, 'manifest.json'))).digest('hex'),
   source_ranking_sha256: manifest.artifacts['data/extracted/islet1_candidate_stack_rankings.json'].sha256,
+  source_ceg_sha256: manifest.artifacts['data/extracted/context_evidence_graph_v1.json']?.sha256 ?? null,
   // Only the grid slots and the Stage-0 molecular spec are read (by this script and the connector). The rest of the portfolio, an
   // internal review registry, is not copied into the public repository.
   champion_challenger_portfolio: rankings.champion_challenger_portfolio

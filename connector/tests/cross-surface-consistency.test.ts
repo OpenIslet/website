@@ -32,10 +32,18 @@ describe('cross-surface propagation in the connector', () => {
     expect(odds.portfolio_scenarios?.five_arm_staged_locked_pct).toBe(60.64);
     expect(odds.portfolio_scenarios?.five_arm_staged_modular_pct).toBe(61.59);
     expect(odds.portfolio_scenarios?.five_arm_staged_ceiling_pct).toBe(66.41);
+    expect(odds.portfolio_scenarios?.wave5_zero_drug_locked_pct).toBe(66.01);
+    expect(odds.portfolio_scenarios?.wave5_zero_drug_modular_pct).toBe(66.57);
+    expect(odds.portfolio_scenarios?.wave5_zero_drug_ceiling_pct).toBe(70.59);
+    expect(odds.portfolio_scenarios?.wave5_with_reset_locked_pct).toBe(66.65);
+    expect(odds.portfolio_scenarios?.wave5_with_reset_modular_pct).toBe(67.21);
     expect(odds.design_y_pct).toBe(43);
     expect(odds.design_d1_pct).toBe(28);
     expect(odds.hurdles.find((h: { id: string }) => h.id === 'cloak')?.followUpPmid).toBe('42430558');
     expect(res.text).toContain(`about ${odds.three_designs_pct}%`);
+    expect(res.text).toContain('about 67% (modular');
+    expect(res.text).toContain('66.57%');
+    expect(res.text).toContain('67.21%');
     expect(res.text).toContain('about 62% (modular');
     expect(res.text).toContain('60.64%');
     expect(res.text).toContain('61.59%');
@@ -104,7 +112,7 @@ describe('cross-surface propagation in the connector', () => {
 
     expect(gys).toHaveLength(10);
     expect(publicRules.length).toBeGreaterThanOrEqual(25);
-    expect(publicRules.map((r) => r.id)).toEqual(expect.arrayContaining(['GY-011', 'GY-012', 'GY-013', 'GY-014', 'GY-015', 'GY-016', 'GY-017', 'GY-024', 'GY-025', 'GY-026', 'GY-027', 'GY-028']));
+    expect(publicRules.map((r) => r.id)).toEqual(expect.arrayContaining(['GY-011', 'GY-012', 'GY-013', 'GY-014', 'GY-015', 'GY-016', 'GY-017', 'GY-024', 'GY-025', 'GY-026', 'GY-027', 'GY-028', 'GY-029', 'GY-030']));
     expect(scores.pareto_by_edits).toHaveLength(8);
     expect(scores.stepping_stones?.find((st) => st.id === 'MINIMAL_HIP_NICHE_PLUS_SWITCH')).toMatchObject({ rank: 45, children: 0.0526 });
 

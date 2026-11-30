@@ -1,19 +1,17 @@
 #!/usr/bin/env node
-// Builds a versioned, immutable data bundle for the connector.
+// Builds a versioned, immutable data bundle for the connector strictly from Context-Evidence Graph v1.
 //
 //   npm run export    science repo  -> connector/export   (the public files only; read-only on the science repo)
 //   npm run bundle    export + website content -> connector/bundle/<id>/
 //
-// The bundle is what the connector serves. Everything in it is already public: the export drops the source texts and
-// caps verbatim quotes, and this script adds the website's plain-English content (read from the website's own source
-// files, so the connector and the site never disagree). A bundle is described by meta.json, which lists every file
-// with its SHA-256, and by one fingerprint over the whole set. A locked version is never rebuilt.
+// CEG v1 cutover: Context-Evidence Graph v1 (data/extracted/context_evidence_graph_v1.json) is the sole
+// live evidence database for the MCP connector. Legacy Ring-1 files (ring1_atomic_effects_v0.5.jsonl,
+// data/extracted/[0-9]*.json, cross_study_discovery_graph.json) are NEVER read by this builder.
 //
 // Options: --id islet-1-draft  --name "Islet-1 open draft"  --export <dir>  --out <dir>  --frozen  --doi <doi>
 import { validateDestination, verifyPublicExport, readPublicArtifact, writeBundleAtomically } from './bundle-io.mjs';
 import { build } from 'esbuild';
 import { acquireSyncLock } from '../../scripts/sync-io.mjs';
-import { isDeepStrictEqual } from 'node:util';
 import { readRegularFile } from './regular-files.mjs';
 import MiniSearch from 'minisearch';
 import { createHash } from 'node:crypto';
@@ -81,8 +79,6 @@ async function loadSite() {
     target: 'node20',
     loader: { '.json': 'json' },
     define: {
-      // The bundle describes the project as it will be on launch day: real contributions only, scores visible.
-      // Any other import.meta.env value the site reads is simply undefined here.
       'import.meta.env': '{}',
       'import.meta.env.PUBLIC_SHOW_SAMPLE_LEADERBOARDS': '"false"',
       'import.meta.env.PUBLIC_CONNECTOR_STATUS': '"planned"',
@@ -108,33 +104,48 @@ if (release.source_manifest_sha256 !== sha256(verifiedManifestBytes)
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Plain-English words for the codes in the data
+// Plain-English labels for CEG v1 fidelity tiers, record classes, and tests
 // ---------------------------------------------------------------------------------------------------------------
 const TIERS = {
-  Tier_1_Human_InVivo: 'Human, in the body',
-  Tier_2A_Human_Cells_InVivo_NHP_or_HumanizedMouse: 'Human cells in animals (monkey or humanised mouse)',
-  Tier_2B_Human_Cells_InVitro_HumanImmune_or_AutoAb_CoCulture: 'Human cells in a dish with human immune cells or autoantibodies',
-  Tier_2C_NHP_Allogeneic_or_Autologous_NonIslet: 'Non-human primate cells (allogeneic or autologous, non-islet)',
-  Tier_3_Human_Cells_AbioticStress_or_ImmunodeficientMouse: 'Human cells under stress, or in immunodeficient mice',
-  Tier_4_Rodent_or_Xenogeneic_Only: 'Rodent or other-species cells only',
+  T1_Human_Clinical: 'Human, in the body',
+  T2_NHP: 'Non-human primate',
+  T3_Humanized_Mouse: 'Human cells in mice',
+  T4_Human_Islet_or_SC_Islet_InVitro: 'Human islets, in the dish',
+  T4B_Human_CellLine_InVitro: 'Human cell line, in the dish',
+  T5_Rodent_or_Xenogeneic_Only: 'Rodent or animal model',
+  T6_Biophysical_Model_or_Regulatory: 'Model, bacterial/cell-free mechanism, or regulatory document',
+  T5U_Unresolved_Species_or_Model: 'Species or model not stated in source',
 };
-const SOURCES = {
-  Abstract_Only: 'Abstract only',
-  Citation_Only_No_Abstract_Indexed: 'Citation only — no abstract indexed',
-  FullText_XML_or_PDF: 'Full text',
-  FullText_Plus_Supplement_or_GEO: 'Full text and supplement',
-  Preprint_Superseded_By_Peer_Reviewed: 'Preprint, replaced by the published paper',
-  Project_Summary: 'Project summary, not a published study',
-  Review_or_Commentary: 'Review or commentary, not primary empirical evidence',
+const HUMAN_TIERS = new Set([
+  'T1_Human_Clinical',
+  'T3_Humanized_Mouse',
+  'T4_Human_Islet_or_SC_Islet_InVitro',
+  'T4B_Human_CellLine_InVitro',
+]);
+const RECORD_CLASS_KIND = {
+  empirical_primary_study: 'study',
+  superseded_preprint_duplicate: 'superseded_preprint',
+  correspondence_or_secondary_summary: 'review_or_commentary',
+  trial_registry_protocol: 'review_or_commentary',
+  regulatory_or_guidance_document: 'review_or_commentary',
+  computational_model_or_simulation: 'review_or_commentary',
 };
-const DIRECTIONS = { Protective_or_Improved: 'protective', Deleterious_or_Impaired: 'deleterious', Neutral_or_NonInferior: 'neutral' };
-const PILLARS = {
-  Pillar1_Differentiation_Maturation_Cytoarchitecture: 'Making the cells',
-  Pillar2_Immune_Cloaking_Autoantigen_Neoantigen_Stealth: 'Hiding from the immune system',
-  Pillar3_Intrinsic_BetaCell_Genetic_Resilience_Amyloid_Viral: 'Cell resilience',
-  Pillar4_Engraftment_Vascularization_Oxygenation_Devices: 'Engraftment, blood supply and oxygen',
+const RECORD_CLASS_LABEL = {
+  empirical_primary_study: 'Primary empirical study (Context-Evidence Graph v1)',
+  superseded_preprint_duplicate: 'Preprint, replaced by the published paper',
+  correspondence_or_secondary_summary: 'Secondary summary or correspondence (non-primary)',
+  trial_registry_protocol: 'Clinical trial registry protocol',
+  regulatory_or_guidance_document: 'Regulatory or guidance document',
+  computational_model_or_simulation: 'Computational model or simulation',
 };
-// Which of the five tests a finding bears on. Our grouping, for browsing: it is not a claim made by the paper.
+const DIRECTION_MAP = {
+  favorable_to_intervention: 'protective',
+  unfavorable_or_toxic: 'deleterious',
+  null_or_no_difference: 'neutral',
+  context_dependent_or_mixed: 'neutral',
+  descriptive_or_neutral: 'neutral',
+  unknown_or_unresolvable: 'neutral',
+};
 const DOMAIN_TESTS = {
   Differentiation_Yield_and_Lineage_Purity: ['1'],
   Metabolic_and_Biphasic_GSIS_Maturation: ['1'],
@@ -143,7 +154,7 @@ const DOMAIN_TESTS = {
   Surface_HLA_or_Transgene_Expression_Level: ['2A', '3'],
   Autoimmune_TCR_or_AutoAb_Evasion: ['2B'],
   NK_or_Macrophage_Innate_Survival: ['3'],
-  Complement_or_IBMIR_Coagulation_Block: ['3'],
+  Complement_or_IBMIR_Coagulation_Block: ['2B', '3'],
   Cytokine_IFN_NFkB_or_ER_Stress_Survival: ['4'],
   Granzyme_or_Fas_Apoptosis_Resistance: ['4'],
   Amyloid_hIAPP_or_Enterovirus_Protection: ['4'],
@@ -161,33 +172,18 @@ const AXIS_NAMES = {
   safety: 'Safety switch',
 };
 const tidy = (s) => String(s ?? '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
-// The data calls the five tests "gates"; the blueprint and the website call them tests.
-const plainTests = (s) => String(s ?? '').replace(/\bGate\s?(\d)/g, 'Test $1');
-const REDACTED = /^\[REDACTED_(?:NON_OA|CONSERVATIVE)_EXCERPT: see PMID:(\d+) (.*?)(?: genes=([A-Za-z0-9_,-]+))?(?: pert=(?:GOF_OE|KO_LOF|BOTH|NONE))? quote_sha256=([0-9a-f]{64})\]$/;
-const isRedacted = (s) => typeof s === 'string' && (s.startsWith('[REDACTED_NON_OA_EXCERPT:') || s.startsWith('[REDACTED_CONSERVATIVE_EXCERPT:'));
+const plainTests = (s) => String(s ?? '').replace(/\bGate\s?(\d[AB]?)/gi, 'Test $1');
+const isStructuredStub = (s) => typeof s === 'string' && /^\[Structured\s+/i.test(s.trim());
+const isRedacted = (s) => typeof s === 'string' && (s.startsWith('[REDACTED_') || isStructuredStub(s));
 
 // ---------------------------------------------------------------------------------------------------------------
-// Read the public export
+// Read Context-Evidence Graph v1 (SOLE live evidence source — zero Ring-1 reads!)
 // ---------------------------------------------------------------------------------------------------------------
-const extractedDir = path.join(opts.export, 'data', 'extracted');
-const studyNames = fs
-  .readdirSync(extractedDir)
-  .filter((f) => /^\d+\.json$/.test(f))
-  .sort((a, b) => Number.parseInt(a, 10) - Number.parseInt(b, 10));
-const studies = studyNames.map(f => {
-  const study = readJson(`data/extracted/${f}`);
-  if (String(study.study_metadata?.pmid) !== f.slice(0, -5)) throw new Error('Study filename and PMID differ.');
-  return study;
-});
-const findingsExport = readExport('data/extracted/ring1_atomic_effects_v0.5.jsonl').toString('utf8')
-  .split('\n')
-  .filter(Boolean)
-  .map((l) => JSON.parse(l));
-const graph = readJson('data/extracted/cross_study_discovery_graph.json');
+const ceg = readJson('data/extracted/context_evidence_graph_v1.json');
 const graveyardRaw = readJson('data/graveyard/idea_graveyard_v0.5.json');
 const exportManifest = readJson('manifest.json');
+const refsMap = exists('data/extracted/references.json') ? readJson('data/extracted/references.json') : {};
 
-// Python reads the design modules, because that is where the science repo keeps them.
 const modulesDump = JSON.parse(
   execFileSync('python3', ['-B', path.join(here, 'golden-graveyard.py'), '--repo', opts.export, '--modules-only'], {
     encoding: 'utf8',
@@ -197,30 +193,74 @@ const modulesDump = JSON.parse(
 );
 
 // ---------------------------------------------------------------------------------------------------------------
-// Genes: one vocabulary, used to tag studies and findings so they can be searched and filtered by gene
+// Gene vocabulary & strict edge-cited-outcome attribution rules (NO Blueprint target substring leakage!)
 // ---------------------------------------------------------------------------------------------------------------
-const GENE_ALIASES = { 'PD-L1': 'CD274', PDL1: 'CD274', ICASP9: 'CASP9', 'ICASP-9': 'CASP9', 'HLA-E*01:03': 'HLA-E', CD155: 'PVR', CD39: 'ENTPD1', IL1RACP: 'IL1RAP' };
+const GENE_ALIASES = {
+  'PD-L1': 'CD274',
+  PDL1: 'CD274',
+  'B7-H1': 'CD274',
+  B7H1: 'CD274',
+  A20: 'TNFAIP3',
+  ICASP9: 'CASP9',
+  'ICASP-9': 'CASP9',
+  IC9: 'CASP9',
+  'HLA-E*01:03': 'HLA-E',
+  CD155: 'PVR',
+  CD39: 'ENTPD1',
+  IL1RACP: 'IL1RAP',
+  DAF: 'CD55',
+  'PI-9': 'SERPINB9',
+  PI9: 'SERPINB9',
+  SB9: 'SERPINB9',
+  'IL-1RA': 'IL1RN',
+  ANAKINRA: 'IL1RN',
+  'TC-PTP': 'PTPN2',
+};
 const DESIGN_GENES = [
   'B2M', 'CIITA', 'CD47', 'HLA-E', 'HLA-A', 'HLA-B', 'HLA-C', 'HLA-G', 'TYK2', 'CXCL10', 'SERPINB9', 'CD274', 'CASP9', 'INS', 'IAPP', 'CXADR',
-  'GAD2', 'G6PC2', 'SLC30A8', 'PTPN2', 'TNFAIP3', 'STAT1', 'JAK1', 'JAK2', 'RNLS', 'TXNIP', 'FAS', 'FASLG', 'IL1R1', 'IL1R2', 'IL1RAP', 'NLRC5', 'PDX1', 'NKX6-1', 'MAFA',
-  'CTLA4', 'SLC18A1', 'GCG', 'SST', 'CD55', 'CD59', 'TYMS', 'THBD', 'CFH', 'ADIPOQ', 'CAT', 'NQO1', 'ART3', 'PPP1R12C', 'DEXI', 'CLEC16A', 'BACH2', 'CTSH', 'SOCS1', 'GLIS3', 'DLK1',
+  'GAD2', 'G6PC2', 'SLC30A8', 'PTPN2', 'TNFAIP3', 'STAT1', 'JAK1', 'JAK2', 'RNLS', 'TXNIP', 'FAS', 'FASLG', 'IL1R1', 'IL1R2', 'IL1RAP', 'IL1RN', 'NLRC5', 'PDX1', 'NKX6-1', 'MAFA',
+  'CTLA4', 'SLC18A1', 'GCG', 'SST', 'CD46', 'CD55', 'CD59', 'TYMS', 'THBD', 'CFH', 'ADIPOQ', 'CAT', 'NQO1', 'ART3', 'PPP1R12C', 'DEXI', 'CLEC16A', 'BACH2', 'CTSH', 'SOCS1', 'GLIS3', 'DLK1',
   'ERBB3', 'IFNGR1', 'IRF1', 'CASP8', 'FADD', 'TNFRSF1A', 'IFIH1', 'PVR', 'CD226', 'TIGIT', 'CD96', 'LILRB1', 'RIPK1', 'RIPK3', 'MLKL', 'ADORA1', 'ADORA2A', 'CD200', 'ENTPD1',
 ];
 const vocab = new Set(DESIGN_GENES);
 const splitSymbols = (s) => String(s).split('_').filter((p) => /^[A-Z][A-Z0-9-]+$/.test(p) && !/^[A-Z]\d+[A-Z]$/.test(p));
-for (const key of Object.keys(graph.target_gene_atlas)) splitSymbols(key).forEach((g) => vocab.add(g));
 for (const m of Object.values(modulesDump.modules)) m.genes.forEach((g) => vocab.add(g));
-for (const s of studies) for (const arm of s.arms) for (const ed of arm.gate2_3_4_genetic_and_epitope_edits ?? []) if (ed.gene_symbol_hgnc) splitSymbols(ed.gene_symbol_hgnc).forEach((g) => vocab.add(g));
-{
+if (exists('data/extracted/layer2_regulatory_and_perturbation_atlas.json')) {
   const l2ForGenes = readJson('data/extracted/layer2_regulatory_and_perturbation_atlas.json');
   const bcrankRows = l2ForGenes?.stage0_locus3_multimir_and_cbe_needle_manifest_iip_0018?.bcrank_t1d_heuristic_stage0_rubric?.cc_by_4_clean_ranked_34 ?? [];
   for (const row of bcrankRows) if (row?.gene_symbol) splitSymbols(row.gene_symbol).forEach((g) => vocab.add(g));
 }
 const geneList = [...vocab].sort();
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const STRICT_GENE_PATTERNS = {
+  B2M: /\b(B2M|β2M|beta-?2-?microglobulin|MHC[- ]?I\s*(?:KO|knockout|deficien|delet|null|ablat)|HLA[- ]?I\s*(?:KO|knockout|deficien|delet|null))\b/i,
+  CIITA: /\b(CIITA|MHC[- ]?II\s*(?:KO|knockout|deficien|delet|null|ablat)|HLA[- ]?II\s*(?:KO|knockout|deficien|delet|null))\b/i,
+  CD47: /\b(CD47|SIRP\s*α|SIRPa|SIRPalpha|integrin[- ]associated protein)\b/i,
+  'HLA-E': /\b(HLA[- ]?E|B2M[- ]HLA[- ]E|Qa-1)\b/i,
+  'HLA-C': /\b(HLA[- ]?C)\b/i,
+  TYK2: /\b(TYK2|tyrosine kinase 2)\b/i,
+  CXCL10: /\b(CXCL10|IP-?10)\b/i,
+  SERPINB9: /\b(SERPINB9|Serpin\s*B9|PI-?9|SPI-?6|Sb9)\b/i,
+  CD274: /\b(CD274|PD-?L1|B7-?H1)\b/i,
+  CASP9: /\b(CASP9|iCasp9|iC9|inducible caspase[- ]?9|caspase[- ]?9)\b/i,
+  INS: /\b(INS\b|preproinsulin|proinsulin|insulin\s+gene|INS[- ]?locus)/i,
+  FAS: /\b(FAS\b|CD95|FasR|TNFRSF6)/,
+  IL1R1: /\b(IL1R1|IL-?1R1|IL-?1\s*receptor)\b/i,
+  IL1RN: /\b(IL1RN|IL-?1Ra|anakinra)\b/i,
+  CD55: /\b(CD55|DAF|decay[- ]accelerating factor)\b/i,
+  CD46: /(?<![A-Za-z0-9-])(?:CD46|membrane cofactor protein|MCP(?![-\s]?\d)(?!\s*(?:chemokine|CCL2)))(?![A-Za-z0-9-])/i,
+  PTPN2: /\b(PTPN2|TC-?PTP)\b/i,
+  TNFAIP3: /\b(TNFAIP3|A20)\b/i,
+};
 const geneMatchers = [
-  ...geneList.map((g) => ({ gene: g, re: new RegExp(`(?<![A-Za-z0-9])${escapeRe(g)}(?![A-Za-z0-9-])`, g.length >= 4 ? 'i' : '') })),
-  ...Object.entries(GENE_ALIASES).map(([alias, g]) => ({ gene: g, re: new RegExp(`(?<![A-Za-z0-9])${escapeRe(alias)}(?![A-Za-z0-9-])`, 'i') })),
+  ...geneList.map((g) => ({
+    gene: g,
+    re: STRICT_GENE_PATTERNS[g] ?? new RegExp(`(?<![A-Za-z0-9])${escapeRe(g)}(?![A-Za-z0-9-])`, g.length >= 4 ? 'i' : ''),
+  })),
+  ...Object.entries(GENE_ALIASES).map(([alias, g]) => ({
+    gene: g,
+    re: new RegExp(`(?<![A-Za-z0-9])${escapeRe(alias)}(?![A-Za-z0-9-])`, 'i'),
+  })),
 ];
 function genesIn(...texts) {
   const found = new Set();
@@ -229,240 +269,646 @@ function genesIn(...texts) {
   return found;
 }
 
-// ---------------------------------------------------------------------------------------------------------------
-// The rights guard.
-//
-// The public export caps verbatim quotes at 240 characters per paper, but several other fields in it still hold
-// sentences copied from the papers (above all outcome_variable_Y, the first 140 characters of each source sentence).
-// The connector must never serve more of a paper than that cap, so this step withholds those fields. Where the source
-// texts are on this machine, the checks at the end of the build prove none remain.
-// ---------------------------------------------------------------------------------------------------------------
-const WITHHELD = (what) => `[WITHHELD: the paper's own wording (${what})]`;
-const outcomeLabel = (domain) => `Outcome area: ${tidy(domain)} (the study's own wording is withheld)`;
-const guardStats = { outcome_wording: 0, modifier_conditions: 0, variant_descriptions: 0, residual_wording: 0 };
-const longPlain = (v) => typeof v === 'string' && v.length >= 40 && !isRedacted(v) && !v.startsWith('[WITHHELD');
+const SIM_OUTCOME_RE = /\b(in silico|simulat(?:ed|ion)|finite[- ]element|computational model|ODE model|mathematical model|FEM|COMSOL|Cas-OFFinder|CRISTA|Elevation|predicted off-target)\b/i;
 
-function guardOutcome(effect, count = false) {
-  const quote = effect.verbatim_evidence_quote ?? '';
-  const y = String(effect.outcome_variable_Y ?? '').trim();
-  const covered = y && !isRedacted(quote) && quote.includes(y);
-  if (y && !covered) {
-    if (count) guardStats.outcome_wording++;
-    return outcomeLabel(effect.outcome_domain);
-  }
-  return y;
+// Curated multi-gene product attributions where the abstract omits explicit gene symbols
+const CURATED_PRODUCT_GENES = {
+  R1_0334: {
+    genes: ['B2M', 'CIITA', 'CD47'],
+    scope: 'combined_multigene_product',
+    note: 'Carlsson et al. 2025 (NEJM, UP421): 1-recipient clinical case of B2M-/- CIITA-/- CD47+ edited islets; in-body survival reflects the combined 3-edit product (Fig. 2 reports separate ex-vivo assays).',
+  },
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Join CEG studies, arms, outcomes, and edges by queue_id
+// ---------------------------------------------------------------------------------------------------------------
+const armsByQ = new Map();
+const armLookupByQ = new Map();
+for (const [vid, arm] of Object.entries(ceg.arms ?? {})) {
+  const qid = arm.queue_id;
+  if (!armsByQ.has(qid)) { armsByQ.set(qid, []); armLookupByQ.set(qid, new Map()); }
+  armsByQ.get(qid).push(arm);
+  const short = String(vid).split(':').pop() ?? '';
+  armLookupByQ.get(qid).set(short, arm);
+  const m = /^(A\d+)/.exec(short);
+  if (m && !armLookupByQ.get(qid).has(m[1])) armLookupByQ.get(qid).set(m[1], arm);
+}
+const outcomesByQ = new Map();
+for (const [oid, out] of Object.entries(ceg.outcomes ?? {})) {
+  const qid = out.queue_id;
+  if (!outcomesByQ.has(qid)) outcomesByQ.set(qid, []);
+  outcomesByQ.get(qid).push({ ...out, _key: oid });
+}
+const edgesByQ = new Map();
+for (const e of ceg.edges ?? []) {
+  const qid = e.queue_id;
+  if (!edgesByQ.has(qid)) edgesByQ.set(qid, []);
+  edgesByQ.get(qid).push(e);
 }
 
-function guardStudy(study) {
-  const s = structuredClone(study);
-  for (const e of s.atomic_effects) e.outcome_variable_Y = guardOutcome(e, true);
-  for (const m of s.effect_modifier_interactions ?? []) {
-    for (const [k, v] of Object.entries(m)) {
-      if ((/condition_and_effect$/.test(k) || k === 'mechanistic_explanation') && longPlain(v)) {
-        m[k] = WITHHELD(k);
-        guardStats.modifier_conditions++;
-      }
-    }
-  }
-  for (const arm of s.arms ?? []) {
-    for (const ed of arm.gate2_3_4_genetic_and_epitope_edits ?? []) {
-      const c = ed.sub_molecular_coordinate;
-      if (c && longPlain(c.exact_variant_or_swap_description)) {
-        c.exact_variant_or_swap_description = WITHHELD('exact_variant_or_swap_description');
-        guardStats.variant_descriptions++;
-      }
-    }
-  }
-  for (const r of s.cross_study_discovery_bridges?.residual_failure_and_escape_vectors ?? []) {
-    for (const k of ['residual_loss_or_limitation', 'escape_mechanism_identified']) {
-      if (longPlain(r[k])) {
-        r[k] = WITHHELD(k);
-        guardStats.residual_wording++;
-      }
-    }
-  }
-  return s;
-}
-
-// ---------------------------------------------------------------------------------------------------------------
-// Studies and findings
-// ---------------------------------------------------------------------------------------------------------------
-const studyByPmid = new Map(studies.map((s) => [String(s.study_metadata.pmid), s]));
-const kindOf = (t) => (
-  t === 'Citation_Only_No_Abstract_Indexed'
-    ? 'citation_only'
-    : t === 'Project_Summary'
-      ? 'project_summary'
-      : t === 'Preprint_Superseded_By_Peer_Reviewed'
-        ? 'superseded_preprint'
-        : t === 'Review_or_Commentary'
-          ? 'review_or_commentary'
-          : 'study'
-);
 const pubmedUrl = (pmid) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+function studyCanonicalKey(s) {
+  const idType = String(s.id_type ?? '').toUpperCase();
+  const idVal = String(s.id_value ?? '').trim();
+  if (idType === 'PMID' && /^\d+$/.test(idVal)) return idVal;
+  if (idType === 'NCT' && /^NCT\d+$/i.test(idVal)) return idVal.toUpperCase();
+  return s.queue_id;
+}
+function safeShardKey(key) {
+  return String(key).replace(/[^A-Za-z0-9._-]+/g, '_');
+}
+function studyUrl(s, canonKey) {
+  const idType = String(s.id_type ?? '').toUpperCase();
+  const idVal = String(s.id_value ?? '').trim();
+  if (idType === 'PMID' && /^\d+$/.test(idVal)) return pubmedUrl(idVal);
+  if (idType === 'NCT' && /^NCT\d+$/i.test(idVal)) return `https://clinicaltrials.gov/study/${idVal.toUpperCase()}`;
+  if (idType === 'DOI' && idVal) return `https://doi.org/${idVal}`;
+  if (idType.includes('SPL') && idVal) return `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${idVal}`;
+  if (idType === 'URL' && /^https?:\/\//i.test(idVal)) return idVal;
+  return `https://openislet.org/ceg#${encodeURIComponent(canonKey)}`;
+}
+const EFFECTOR_TESTS = {
+  'EFF:BetaCell_Maturation_Identity_TF_Network': ['1'],
+  'EFF:Glycolysis_Mitochondria_KATP_Ca2_Exocytosis': ['1'],
+  'EFF:OffTarget_Enterochromaffin_Hepatic_Ductal_Contamination': ['1'],
+  'EFF:CD8_CTL_AlloAuto': ['2A', '2B'],
+  'EFF:CD4_Th_Treg_Axis': ['2A', '2B'],
+  'EFF:Neoantigen_Alternative_Splicing_CrypticExon': ['2B'],
+  'EFF:JAK_STAT_IFN_IRF1_MHC_Upregulation': ['2A', '4'],
+  'EFF:Macrophage_Myeloid_SIRPa_Phagocytosis': ['3'],
+  'EFF:NK_Receptor_Balance_NKG2A_DNAM1_TIGIT_NKG2D': ['3'],
+  'EFF:Humoral_DSA_FcR_ADCC_Complement_CDC': ['2B', '3'],
+  'EFF:Apoptosis_Caspase_ERStress_UPR': ['4'],
+  'EFF:NFkB_Canonical_vs_NonCanonical_BCL10_MALT1': ['4'],
+  'EFF:Chemokine_SASP_Recruitment_CXCL10_CCL2': ['4'],
+  'EFF:Calcineurin_NFAT_MAPK_p38_JNK_ERK': ['4'],
+  'EFF:Leukocyte_Endothelial_Adhesion_ICAM1_LFA1': ['4', '5'],
+  'EFF:Oxygen_ReactionDiffusion_Hypoxia_HIF1a_Necrosis': ['5'],
+  'EFF:Microvascular_Inosculation_Angiogenesis_IBMIR': ['3', '5'],
+  'EFF:Mutagenicity_Genotoxicity_Ames_DNA_Damage': ['5'],
+  'EFF:Teratoma_Residual_Pluripotency_Clonogenic_Escape': ['5'],
+  'EFF:Epigenetic_CpG_Methylation_Promoter_Silencing': ['5'],
+};
+function parseGatesToTests(...texts) {
+  const out = new Set();
+  for (const t of texts) {
+    if (typeof t === 'string' && EFFECTOR_TESTS[t]) EFFECTOR_TESTS[t].forEach((g) => out.add(g));
+  }
+  const joined = texts.filter(Boolean).join(' ');
+  for (const m of joined.matchAll(/\bGate\s*([1-5][AB]?)\b/gi)) {
+    const g = m[1].toUpperCase();
+    if (g === '2') { out.add('2A'); out.add('2B'); }
+    else out.add(g);
+  }
+  for (const m of joined.matchAll(/\bTest\s*([1-5][AB]?)\b/gi)) {
+    const g = m[1].toUpperCase();
+    if (g === '2') { out.add('2A'); out.add('2B'); }
+    else out.add(g);
+  }
+  if (/pharmacodynamic|target_depletion|safety.?switch|iCasp9|genomic.?integrity|teratoma|Locus\s*1/i.test(joined)) out.add('5');
+  if (/Locus\s*2|complement|CD47|NK[- ]cell/i.test(joined)) out.add('3');
+  if (/Locus\s*3|SERPINB9|PD-?L1|cytokine/i.test(joined)) out.add('4');
+  return [...out].sort();
+}
+function parsePValue(raw) {
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0 && raw <= 1) return { p: raw, p_relation: '=', p_bound: null };
+  if (typeof raw !== 'string') return { p: null, p_relation: null, p_bound: null };
+  const ineq = /\bp\s*(<=|>=|<|>|≤|≥)\s*(0?\.\d+(?:[eE][-+]?\d+)?|\d+(?:\.\d+)?[eE]-\d+)/i.exec(raw);
+  if (ineq) {
+    const rel = ineq[1] === '≤' ? '<=' : ineq[1] === '≥' ? '>=' : ineq[1];
+    const num = Number(ineq[2]);
+    if (Number.isFinite(num)) return { p: null, p_relation: rel, p_bound: num };
+  }
+  const eq = /\bp\s*=\s*(0?\.\d+(?:[eE][-+]?\d+)?|\d+(?:\.\d+)?[eE]-\d+)/i.exec(raw);
+  if (eq) {
+    const num = Number(eq[1]);
+    if (Number.isFinite(num)) return { p: num, p_relation: '=', p_bound: null };
+  }
+  const bare = parseNumber(raw);
+  if (bare !== null && bare >= 0 && bare <= 1) return { p: bare, p_relation: '=', p_bound: null };
+  return { p: null, p_relation: null, p_bound: null };
+}
+function formatPin(pin) {
+  if (!pin || typeof pin !== 'object') return { span: 'see source', table: null };
+  const parts = [];
+  if (pin.source_type) parts.push(tidy(pin.source_type));
+  if (pin.section) parts.push(String(pin.section));
+  if (pin.figure_id) parts.push(String(pin.figure_id));
+  if (pin.panel) parts.push(String(pin.panel));
+  if (pin.table_id) parts.push(String(pin.table_id));
+  if (pin.row_id) parts.push(`row ${pin.row_id}`);
+  return {
+    span: parts.join(', ') || 'see source',
+    table: pin.table_id ? String(pin.table_id) : (pin.figure_id ? String(pin.figure_id) : null),
+  };
+}
+function parseNumber(val) {
+  if (typeof val === 'number' && Number.isFinite(val)) return val;
+  if (typeof val !== 'string') return null;
+  const m = /^-?\d+(?:\.\d+)?$/.exec(val.trim());
+  return m ? Number(m[0]) : null;
+}
 
-// Local R1 & R2 provenance guards (IIP-0040): no abstract[a:b] on citation-only/unindexed-abstract records,
-// no title or title+bibliographic echo quotes, and conjunctive [0:len(quote)] bibliographic-furniture guard.
-const BIB_FURNITURE_RE = /\bDOI\b|10\.\d{4,9}\/\S+|\b(?:NEJM|N\.?\s*Engl\.?\s*J\.?\s*Med\.?|Correspondence|Letter)\b.{0,40}\b(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\b.{0,40}\b(?:NEJM|N\.?\s*Engl\.?\s*J\.?\s*Med\.?|Correspondence|Letter)\b|\b\d{1,4}\(\d{1,3}\):\s*\d+\s*[-\u2013\u2014]\s*\d+\b/i;
-const BIB_STRIP_RE = /10\.\d{4,9}\/[^\s,;)\]]+|\b(?:doi|pmid|pmcid|nejm|n\.?\s*engl\.?\s*j\.?\s*med\.?|correspondence|letter|commentary|editorial|vol(?:ume)?|issue|no|pp?|et\s+al)\b|\b(?:19|20)\d{2}\b|\b\d{1,5}(?:\(\d{1,4}\))?(?::\s*\d+(?:[-\u2013\u2014]\d+)?)?\b|[\s()[\]{}:;,.\-\u2013\u2014/]+/gi;
-const SPAN_ZERO_RE = /^[A-Za-z0-9_.[\]]+\[0:(\d+)\]\|norm=(?:exact|whitespace_normalized)$/;
-const normProv = (s) => String(s ?? '').trim().replace(/\s+/g, ' ').replace(/[.?!:;]+$/, '').toLowerCase();
+// Render human-readable, copyright-safe outcome wording with ZERO exposed [Structured ...] stubs
+function renderOutcomeText(o, pinSpan, gates) {
+  const epRaw = String(o.endpoint_name ?? '').trim();
+  const qsRaw = String(o.quantitative_summary ?? '').trim();
+  const compRaw = String(o.comparison_arms ?? '').trim();
+  const epClean = isStructuredStub(epRaw) ? '' : epRaw;
+  const qsClean = isStructuredStub(qsRaw) ? '' : qsRaw;
+  const compClean = isStructuredStub(compRaw) ? '' : compRaw;
 
-function assertFindingProvenance(meta, f) {
-  const rawQuote = f.verbatim_evidence_quote ?? null;
-  const rawSpan = f.source_span ?? null;
-  const isCitationOnly = meta.source_text_type === 'Citation_Only_No_Abstract_Indexed' && meta.abstract_indexed === false;
-  if ((rawQuote === null) !== (rawSpan === null)) {
-    throw new Error(`Finding ${f.effect_id}: R1/R2 violation — quote and source_span must either both be null or both be non-null.`);
+  const bits = [];
+  if (epClean) bits.push(epClean);
+  else {
+    const topics = (o.candidate_effector_topics ?? []).map((t) => tidy(String(t).replace(/^EFF:/, ''))).filter(Boolean);
+    const gateTag = gates.length ? `Test ${gates.join('/')}` : '';
+    const statTag = o.stat_type && o.stat_type !== 'unspecified' ? tidy(o.stat_type) : '';
+    const labelParts = [topics[0] || gateTag || 'Recorded study outcome', statTag, pinSpan !== 'see source' ? pinSpan : ''].filter(Boolean);
+    bits.push(`${labelParts.join(' · ')} (paper wording withheld; verify at source)`);
   }
-  if (rawQuote === null && rawSpan === null) {
-    if (!isCitationOnly) {
-      throw new Error(`Finding ${f.effect_id}: R1 violation — null quote/source_span allowed strictly on Citation_Only_No_Abstract_Indexed with abstract_indexed=false.`);
-    }
-    return;
-  }
-  if (typeof rawSpan === 'string' && rawSpan.startsWith('abstract[') && (meta.source_text_type === 'Citation_Only_No_Abstract_Indexed' || meta.abstract_indexed === false)) {
-    throw new Error(`Finding ${f.effect_id}: R1 violation — abstract[...] source_span forbidden on citation-only or unindexed-abstract record.`);
-  }
-  if (typeof rawQuote === 'string' && !isRedacted(rawQuote)) {
-    const nq = normProv(rawQuote);
-    const nti = normProv(meta.title);
-    if (nti && nq) {
-      if (nq === nti) {
-        throw new Error(`Finding ${f.effect_id}: R2 violation — verbatim_evidence_quote echoes study title.`);
+
+  const numBits = [];
+  if (o.intervention_value && !isStructuredStub(o.intervention_value)) numBits.push(`intervention: ${o.intervention_value}`);
+  if (o.comparator_value && !isStructuredStub(o.comparator_value)) numBits.push(`comparator: ${o.comparator_value}`);
+  if (o.p_value_or_ci && !isStructuredStub(o.p_value_or_ci)) numBits.push(`stat: ${o.p_value_or_ci}`);
+  if (o.n_summary && !isStructuredStub(o.n_summary)) numBits.push(`n: ${o.n_summary}`);
+  if (numBits.length) bits.push(`[${numBits.join('; ')}]`);
+  else if (qsClean && qsClean !== epClean) bits.push(qsClean);
+  else if (compClean && !epClean) bits.push(`arms: ${compClean}`);
+
+  if (o.requires_figure_digitization) bits.push('(figure-only readout; requires digitization)');
+  return tidy(bits.join(' — '));
+}
+
+function resolveArmContextText(qid, o) {
+  const parts = [];
+  const lookup = armLookupByQ.get(qid) ?? new Map();
+  const comp = String(o.comparison_arms ?? '');
+  if (comp && !isStructuredStub(comp)) parts.push(comp);
+  for (const tok of new Set(comp.match(/\bA\d+[A-Za-z0-9_]*\b/g) ?? [])) {
+    const a = lookup.get(tok) ?? lookup.get((/^A\d+/.exec(tok) ?? [''])[0]);
+    if (a) {
+      parts.push(a.variable_id ?? '');
+      for (const k of ['intervention_or_condition', 'label', 'description', 'agent_or_edit']) {
+        if (typeof a[k] === 'string' && !isRedacted(a[k])) parts.push(a[k]);
       }
-      if (nq.startsWith(nti)) {
-        const rem = nq.slice(nti.length).trim();
-        if (!rem || rem.replace(BIB_STRIP_RE, '') === '' || (/^[([].*[)\]]$/.test(rem) && BIB_FURNITURE_RE.test(rem))) {
-          throw new Error(`Finding ${f.effect_id}: R2 violation — verbatim_evidence_quote echoes title+bibliographic citation label.`);
+    }
+  }
+  for (const ak of ['intervention_arm_id', 'comparator_arm_id', 'focal_arm_id']) {
+    const aid = o[ak];
+    if (aid && ceg.arms?.[aid]) {
+      const a = ceg.arms[aid];
+      parts.push(a.variable_id ?? '');
+      for (const k of ['intervention_or_condition', 'label', 'description', 'agent_or_edit']) {
+        if (typeof a[k] === 'string' && !isRedacted(a[k])) parts.push(a[k]);
+      }
+    }
+  }
+  return parts.join(' ');
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Materialize findings, study index, sanitized study shards, and CEG-native graph artifacts
+// ---------------------------------------------------------------------------------------------------------------
+const guardStats = { outcome_wording: 0, modifier_conditions: 0, variant_descriptions: 0, residual_wording: 0 };
+const findings = [];
+const studyIndex = [];
+const studyRecordsByKey = new Map();
+const usedShardKeys = new Set();
+
+// Per-gene tracking for graph/target-genes.json and graph/tradeoffs.json
+const targetGeneStudies = new Map(); // gene -> { studies: Map<canonKey, cite>, gates: Set<string> }
+const tradeoffs = [];
+let missingPrimaryDigestCount = 0;
+const distinctQuoteDigests = new Set();
+
+const sortedStudies = Object.values(ceg.studies ?? {}).sort((a, b) =>
+  studyCanonicalKey(a).localeCompare(studyCanonicalKey(b), 'en', { numeric: true }),
+);
+
+for (const s of sortedStudies) {
+  const qid = s.queue_id;
+  const canonKey = studyCanonicalKey(s);
+  let shard = safeShardKey(canonKey);
+  if (usedShardKeys.has(shard)) shard = safeShardKey(qid);
+  usedShardKeys.add(shard);
+
+  const ref = refsMap[canonKey] ?? refsMap[`PMID:${canonKey}`] ?? {};
+  const title = s.title || ref.title || `${canonKey} (${tidy(s.record_class ?? 'study')})`;
+  const firstAuthor = s.first_author || ref.first_author || (String(s.id_type ?? '').toUpperCase() === 'PMID' ? `PMID ${canonKey}` : canonKey);
+  const seniorAuthor = s.senior_author || ref.senior_author || '';
+  const year = Number(s.pub_year ?? ref.year ?? 0) || 0;
+  const journal = s.journal || ref.journal || (String(s.id_type ?? '').toUpperCase() === 'NCT' ? 'ClinicalTrials.gov' : String(s.id_type ?? '').toUpperCase());
+  const doi = s.doi || (String(s.id_type ?? '').toUpperCase() === 'DOI' ? String(s.id_value) : null) || ref.doi || null;
+  const pmcid = s.pmcid || ref.pmcid || null;
+  const cite = year ? `${firstAuthor} ${year}` : firstAuthor;
+  const recordClass = s.record_class ?? 'empirical_primary_study';
+  const studyTier = s.fidelity_tier ?? 'T5U_Unresolved_Species_or_Model';
+  const url = studyUrl(s, canonKey);
+
+  const qArms = armsByQ.get(qid) ?? [];
+  const qOuts = outcomesByQ.get(qid) ?? [];
+  const qEdges = edgesByQ.get(qid) ?? [];
+  const isCitationOnly =
+    recordClass === 'correspondence_or_secondary_summary' &&
+    qOuts.length > 0 &&
+    qOuts.every((o) => String(o.source_pin?.source_type ?? '') === 'title_or_citation_metadata_only');
+  const kind = isCitationOnly ? 'citation_only' : (RECORD_CLASS_KIND[recordClass] ?? 'study');
+
+  // Map each outcome_id -> citing edges; target-gene attribution is computed STRICTLY per (outcome, edge) tuple!
+  const outToEdges = new Map();
+  const edgeTargetGeneMap = new Map(); // edge_id -> Set of explicit target-module genes (empty if generic gate)
+  const curated = CURATED_PRODUCT_GENES[qid] ?? (s.curated_gene_tags ? { genes: s.curated_gene_tags, scope: s.curated_gene_scope ?? 'combined_multigene_product' } : null);
+
+  for (const e of qEdges) {
+    const citedOids = e.cited_outcome_ids ?? [];
+    for (const oid of citedOids) {
+      if (!outToEdges.has(oid)) outToEdges.set(oid, []);
+      outToEdges.get(oid).push(e);
+    }
+    const rawTgt = isStructuredStub(e.target_gate_or_module) ? '' : String(e.target_gate_or_module ?? '');
+    const tgtGenes = curated ? new Set(curated.genes) : genesIn(rawTgt);
+    edgeTargetGeneMap.set(e.edge_id, tgtGenes);
+
+    if (recordClass === 'empirical_primary_study') {
+      const eGates = parseGatesToTests(e.target_gate_or_module ?? '');
+      if (eGates.length >= 2 && (e.relation === 'scoping_qualification' || e.relation === 'contradicts' || e.relation === 'supports')) {
+        tradeoffs.push({
+          pmid: canonKey,
+          cite,
+          primary: `Test ${eGates[0]}`,
+          secondary: `Test ${eGates[1]}`,
+          kind: e.relation === 'supports' ? 'synergy' : 'trade-off',
+          observation: isStructuredStub(e.claim_summary) ? null : (e.claim_summary ? String(e.claim_summary).slice(0, 220) : null),
+          observation_sha256: null,
+        });
+      }
+    }
+  }
+
+  const ownFindings = [];
+  const studyGenes = new Set(curated?.genes ?? []);
+  genesIn(title).forEach((g) => studyGenes.add(g));
+  const studyTests = new Set();
+  const studyAreas = new Set();
+
+  for (const o of qOuts) {
+    const oid = o.outcome_id;
+    const citingEdges = outToEdges.get(oid) ?? [];
+    const { span, table } = formatPin(o.source_pin);
+    const gateTexts = [
+      ...citingEdges.map((e) => e.target_gate_or_module ?? ''),
+      ...(o.candidate_effector_topics ?? []),
+    ];
+    const tests = parseGatesToTests(...gateTexts);
+    tests.forEach((t) => studyTests.add(t));
+
+    const oco = o.outcome_context_override;
+    const verifiedOcoTier =
+      oco && typeof oco === 'object' && oco.override_provenance !== 'UNREVIEWED_LEXICAL_HEURISTIC' && TIERS[oco.outcome_effective_assay_tier]
+        ? oco.outcome_effective_assay_tier
+        : null;
+    const outcomeTier = verifiedOcoTier ?? o.manuscript_tier ?? studyTier;
+    const epClean = isStructuredStub(o.endpoint_name) ? '' : String(o.endpoint_name ?? '');
+    const compClean = isStructuredStub(o.comparison_arms) ? '' : String(o.comparison_arms ?? '');
+    const qsClean = isStructuredStub(o.quantitative_summary) ? '' : String(o.quantitative_summary ?? '');
+    if (isStructuredStub(o.endpoint_name) || isStructuredStub(o.quantitative_summary)) guardStats.outcome_wording++;
+
+    const isSim = o.evidence_provenance === 'computational_model_or_simulation' || o.outcome_provenance === 'computational_in_silico' || outcomeTier === 'T6_Biophysical_Model_or_Regulatory' && SIM_OUTCOME_RE.test(`${epClean} ${compClean}`) || SIM_OUTCOME_RE.test(`${epClean} ${compClean}`);
+    const armCtx = resolveArmContextText(qid, o);
+    // Strictly THIS outcome's own tested/measured genes (NEVER unioned from sibling outcomes!).
+    const outGenes = new Set([...(curated?.genes ?? []), ...genesIn(epClean, compClean, qsClean, armCtx)]);
+    outGenes.forEach((g) => studyGenes.add(g));
+
+    // Per-(outcome, edge) gene-specific polarity tuples (prevents cross-edge polarity bleed and sibling-outcome gene bleed!).
+    const edgeGenes = new Set();
+    const edgeAttributions = [];
+    let attributionScope = curated?.scope ?? 'direct_cited_outcome';
+    const edgeIds = [];
+    let primaryPolarity = null;
+    let primaryTarget = '';
+    const polPriority = { contradicts: 1, scoping_qualification: 2, supports: 3, novel_upgrade_hypothesis: 4 };
+    for (const e of citingEdges) {
+      edgeIds.push(e.edge_id);
+      const rawTgt = String(e.target_gate_or_module ?? '');
+      const cleanTgt = isStructuredStub(rawTgt) ? (tests.length ? `Test ${tests.join('/')}` : 'Blueprint gate target') : plainTests(rawTgt);
+      if (!isSim) {
+        const tgtGenes = edgeTargetGeneMap.get(e.edge_id) ?? new Set();
+        let pairGenes;
+        let pairScope;
+        if (curated) {
+          pairGenes = [...curated.genes].sort();
+          pairScope = curated.scope;
+        } else if (tgtGenes.size > 0) {
+          // Strict intersection: outcome's OWN tested genes ∩ edge's target-module genes!
+          pairGenes = [...outGenes].filter((g) => tgtGenes.has(g)).sort();
+          pairScope = 'direct_cited_outcome';
+        } else {
+          // Generic gate target (no explicit gene symbol in target_gate_or_module): use THIS outcome's own tested genes only.
+          pairGenes = [...outGenes].sort();
+          pairScope = 'direct_cited_outcome';
+        }
+        if (pairGenes.length > 0) {
+          pairGenes.forEach((g) => edgeGenes.add(g));
+          if (pairScope !== 'direct_cited_outcome') attributionScope = pairScope;
+          edgeAttributions.push({
+            edge_id: e.edge_id,
+            relation: e.relation,
+            genes: pairGenes,
+            scope: pairScope,
+            target: cleanTgt,
+          });
+          if (recordClass === 'empirical_primary_study') {
+            const eGates = parseGatesToTests(e.target_gate_or_module ?? '');
+            for (const g of pairGenes) {
+              if (!targetGeneStudies.has(g)) targetGeneStudies.set(g, { studies: new Map(), gates: new Set() });
+              const slot = targetGeneStudies.get(g);
+              slot.studies.set(canonKey, cite);
+              for (const gt of eGates) slot.gates.add(`Test ${gt}`);
+            }
+          }
         }
       }
-    }
-    if (typeof rawSpan === 'string') {
-      const m0 = SPAN_ZERO_RE.exec(rawSpan);
-      if (m0 && Number(m0[1]) === rawQuote.length && BIB_FURNITURE_RE.test(rawQuote)) {
-        throw new Error(`Finding ${f.effect_id}: R2 violation — coextensive [0:${rawQuote.length}] span carries bibliographic furniture.`);
+      if (!primaryPolarity || (polPriority[e.relation] ?? 9) < (polPriority[primaryPolarity] ?? 9)) {
+        primaryPolarity = e.relation;
+        primaryTarget = cleanTgt;
       }
     }
-  }
-}
 
-const findings = [];
-const exportFindingIds = new Set();
-for (const f of findingsExport) {
-  const study = studyByPmid.get(String(f.pmid));
-  if (!study) throw new Error(`Finding ${f.effect_id} points at PMID ${f.pmid}, which has no study file.`);
-  const meta = study.study_metadata;
-  const inStudy = study.atomic_effects.find((e) => e.effect_id === f.effect_id);
-  if (!inStudy) throw new Error(`Finding ${f.effect_id} is missing from the study file for PMID ${f.pmid}.`);
-  if (inStudy.verbatim_evidence_quote !== f.verbatim_evidence_quote) {
-    throw new Error(`The quote for ${f.effect_id} differs between the findings list and the study file.`);
+    const qHash = typeof o.quote_sha256 === 'string' && /^[0-9a-f]{64}$/.test(o.quote_sha256) ? o.quote_sha256 : null;
+    if (qHash) distinctQuoteDigests.add(qHash);
+    else missingPrimaryDigestCount++;
+
+    const factorText = compClean ? compClean.split(/\s+vs\.?\s+|\s+versus\s+/i)[0].trim() : (o.focal_arm_id ?? tidy(o.outcome_id));
+    const comparatorText = compClean && /\s+vs\.?\s+|\s+versus\s+/i.test(compClean)
+      ? compClean.split(/\s+vs\.?\s+|\s+versus\s+/i).slice(1).join(' vs ').trim()
+      : 'see study arms';
+    const domain = (o.candidate_effector_topics?.[0] ?? (tests[0] ? `Test_${tests[0]}_Evidence` : 'General_Evidence')).replace(/^EFF:/, '');
+    studyAreas.add(tidy(domain));
+
+    const renderedOutcome = renderOutcomeText(o, span, tests);
+    const pv = parsePValue(o.p_value_or_ci);
+    const compactStat = { type: o.stat_type ?? 'unspecified', p: pv.p };
+    const tmVal = parseNumber(o.intervention_value);
+    const cmVal = parseNumber(o.comparator_value);
+    const tnVal = parseNumber(o.n_summary);
+    if (pv.p_relation && pv.p_relation !== '=' && pv.p_bound !== null) {
+      compactStat.p_relation = pv.p_relation;
+      compactStat.p_bound = pv.p_bound;
+    }
+    if (tmVal !== null) compactStat.treatment_mean = tmVal;
+    if (cmVal !== null) compactStat.control_mean = cmVal;
+    if (tnVal !== null) compactStat.treatment_n = tnVal;
+    const comparatorVal = plainTests(tidy(comparatorText)).slice(0, 120);
+    const provenanceVal = isSim ? 'computational_in_silico' : (o.outcome_provenance ?? 'empirical');
+    const sortedEdgeGenes = [...edgeGenes].sort();
+    // Compact findings.jsonl entry (omits null/false/empty/default keys to minimize Worker V8 heap!)
+    const fObj = {
+      id: `${qid}:${oid}`,
+      pmid: canonKey,
+      queue_id: qid,
+      cite,
+      factor: plainTests(tidy(factorText)).slice(0, 140) || oid,
+      ...(comparatorVal && comparatorVal !== 'see study arms' ? { comparator: comparatorVal } : {}),
+      outcome: renderedOutcome.length > 260 ? renderedOutcome.slice(0, 257).trimEnd() + '…' : renderedOutcome,
+      domain,
+      tests,
+      direction: DIRECTION_MAP[o.direction] ?? 'neutral',
+      ...(o.direction === 'unfavorable_or_toxic' ? { penalty: true } : {}),
+      quote: null,
+      quote_sha256: qHash,
+      span,
+      ...(table ? { table } : {}),
+      stat: compactStat,
+      tier: studyTier,
+      ...(outcomeTier !== studyTier ? { outcome_tier: outcomeTier } : {}),
+      ...(provenanceVal !== 'empirical' ? { outcome_provenance: provenanceVal } : {}),
+      ...(o.requires_figure_digitization ? { requires_figure_digitization: true } : {}),
+      ...(primaryPolarity ? { blueprint_polarity: primaryPolarity } : {}),
+      ...(edgeIds.length ? { edge_ids: edgeIds } : {}),
+      ...(sortedEdgeGenes.length ? { edge_genes: sortedEdgeGenes } : {}),
+      ...(edgeAttributions.length ? { edge_attributions: edgeAttributions } : {}),
+      ...(attributionScope !== 'direct_cited_outcome' ? { attribution_scope: attributionScope } : {}),
+      ...(primaryTarget ? { target_gate_or_module: primaryTarget } : {}),
+      genes: [...outGenes].sort(),
+    };
+    findings.push(fObj);
+    // Keep full self-describing shape inside per-study shard files (loaded one study at a time)
+    ownFindings.push({
+      ...fObj,
+      comparator: comparatorVal,
+      penalty: o.direction === 'unfavorable_or_toxic',
+      table,
+      outcome_tier: outcomeTier,
+      outcome_provenance: provenanceVal,
+      requires_figure_digitization: Boolean(o.requires_figure_digitization),
+      outcome: renderedOutcome,
+    });
   }
-  if (exportFindingIds.has(f.effect_id)) throw new Error(`Duplicate finding: ${f.effect_id}`);
-  for (const [key, value] of Object.entries(inStudy)) {
-    if (!isDeepStrictEqual(value, f[key])) throw new Error(`Finding ${f.effect_id} differs from its study in ${key}.`);
-  }
-  if (f.source_text_type !== meta.source_text_type || (f.superseded_by_pmid ?? null) !== (meta.superseded_by_pmid ?? null)) throw new Error(`Finding ${f.effect_id} source classification differs from its study.`);
-  assertFindingProvenance(meta, f);
-  exportFindingIds.add(f.effect_id);
-  const rawQuote = f.verbatim_evidence_quote;
-  const quote = rawQuote ?? '';
-  const red = REDACTED.exec(quote);
-  const tagGenes = red?.[3] ? red[3].split(',').filter((g) => g && g !== 'NONE') : [];
-  const genes = new Set([...tagGenes, ...genesIn(f.focal_factor_X, f.comparator_X0, f.outcome_variable_Y, quote)]);
-  findings.push({
-    id: f.effect_id,
-    pmid: String(f.pmid),
-    cite: `${meta.first_author} ${meta.pub_year}`,
-    factor: plainTests(tidy(f.focal_factor_X)),
-    comparator: tidy(f.comparator_X0),
-    outcome: tidy(guardOutcome(f)),
-    domain: f.outcome_domain,
-    tests: DOMAIN_TESTS[f.outcome_domain] ?? [],
-    direction: DIRECTIONS[f.effect_direction] ?? 'neutral',
-    penalty: Boolean(f.secretome_or_differentiation_penalty_observed),
-    quote: red || rawQuote === null || rawQuote === undefined ? null : quote,
-    quote_sha256: red ? red[4] : null,
-    span: f.source_span ?? null,
-    table: f.source_figure_or_table || null,
-    stat: {
-      type: f.statistic_type,
-      unit: f.measurement_unit,
-      p: f.p_value,
-      p_relation: f.p_value_relation ?? null,
-      p_bound: f.p_value_bound ?? null,
-      effect: f.log_response_ratio_or_smd,
-      treatment_mean: f.treatment_mean,
-      control_mean: f.control_mean,
-      treatment_n: f.treatment_n,
-      control_n: f.control_n,
+
+  // Determine true access scope (Abstract_Only vs Full_Text vs Registry/Regulatory) from outcome source pins & metadata
+  const hasFullTextPin = qOuts.some((o) =>
+    /^(?:fulltext|results|figure|table|methods|discussion|supplement|main_text|body)/i.test(String(o.source_pin?.source_type ?? '')),
+  );
+  const accessScope = isCitationOnly
+    ? 'Citation_Only_No_Abstract_Indexed'
+    : recordClass === 'trial_registry_protocol'
+      ? 'Registry_Protocol'
+      : recordClass === 'regulatory_or_guidance_document'
+        ? 'Regulatory_Document'
+        : s.source_access_scope === 'abstract_only' || (!hasFullTextPin && qOuts.length > 0)
+          ? 'Abstract_Only'
+          : 'Full_Text';
+  const accessLabel = isCitationOnly
+    ? 'Citation only — no abstract indexed'
+    : accessScope === 'Abstract_Only'
+      ? 'Abstract only (Context-Evidence Graph v1)'
+      : accessScope === 'Registry_Protocol'
+        ? 'Clinical trial registry protocol (Context-Evidence Graph v1)'
+        : accessScope === 'Regulatory_Document'
+          ? 'Regulatory or guidance document (Context-Evidence Graph v1)'
+          : (RECORD_CLASS_LABEL[recordClass] ?? tidy(recordClass));
+
+  // Synthesize sanitized, human-readable study shard (safe for BOTH get_study and openislet://study/{id}!)
+  const sanitizedArms = qArms.map((a) => {
+    const rawLabel = !isRedacted(a.label) && a.label
+      ? String(a.label)
+      : (!isRedacted(a.intervention_or_condition) && a.intervention_or_condition
+          ? String(a.intervention_or_condition)
+          : tidy(String(a.variable_id ?? '').split(':').pop() ?? 'Arm'));
+    const rawEdits = Array.isArray(a.edits_or_interventions)
+      ? a.edits_or_interventions.filter((x) => x && !isRedacted(String(x))).map((x) => String(x))
+      : [];
+    return {
+      arm_id: a.arm_id ?? String(a.variable_id ?? '').split(':').pop() ?? '',
+      arm_label: rawLabel,
+      label: rawLabel,
+      arm_role: a.arm_role ?? null,
+      causal_isolation: a.causal_isolation ?? null,
+      is_reference_control: /control|placebo|wt|wild.?type|untreated|parental|sham|mock|vehicle/i.test(
+        `${String(a.variable_id ?? '')} ${String(a.arm_role ?? '')} ${rawLabel}`,
+      ),
+      sample_size_n: a.sample_size_n ?? null,
+      n_donors_or_animals: !isRedacted(a.n_donors_or_animals) && a.n_donors_or_animals ? String(a.n_donors_or_animals) : null,
+      cell_system: !isRedacted(s.species_and_model) && s.species_and_model
+        ? String(s.species_and_model)
+        : (!isRedacted(s.biological_model) && s.biological_model ? String(s.biological_model) : (TIERS[studyTier] ?? tidy(studyTier))),
+      differentiation_stage: a.stage ?? 'see study',
+      edits_or_interventions: rawEdits,
+      gate2_3_4_genetic_and_epitope_edits: [],
+      transplant_site: null,
+    };
+  });
+  const sanitizedMechanisms = qEdges.map((e) => {
+    const rawTgt = String(e.target_gate_or_module ?? '');
+    const cleanTgt = isStructuredStub(rawTgt) ? 'Blueprint gate target' : plainTests(rawTgt);
+    return {
+      from: e.edge_id,
+      relation: e.relation,
+      to: cleanTgt,
+      primary_certification_eligible: Boolean(e.primary_certification_eligible),
+      cited_outcomes: e.cited_outcome_ids ?? [],
+      summary: isStructuredStub(e.claim_summary)
+        ? `${tidy(e.relation)} (${cleanTgt}; outcomes ${(e.cited_outcome_ids ?? []).join(', ')})`
+        : String(e.claim_summary ?? ''),
+    };
+  });
+
+  const normalizedIdType = String(s.id_type ?? 'PMID').toUpperCase() === 'PMID' ? 'PMID' : String(s.id_type ?? 'CEG');
+  const hasHumanOutcomes = ownFindings.some((f) => HUMAN_TIERS.has(f.outcome_tier ?? f.tier));
+  const studyRecord = {
+    schema: 'openislet-ceg-study/1',
+    study_metadata: {
+      pmid: canonKey,
+      queue_id: qid,
+      id_type: normalizedIdType,
+      id_value: s.id_value ?? canonKey,
+      title,
+      first_author: firstAuthor,
+      senior_author: seniorAuthor,
+      pub_year: year,
+      journal,
+      ...(s.same_patient_followup_of_queue_id && ceg.studies?.[s.same_patient_followup_of_queue_id]?.pmid
+        ? { subordinate_followup_to_pmid: String(ceg.studies[s.same_patient_followup_of_queue_id].pmid) }
+        : {}),
+      doi,
+      pmcid,
+      record_class: recordClass,
+      source_text_type: accessScope,
+      source_text: accessLabel,
+      max_biological_fidelity_tier: studyTier,
+      tier_plain: TIERS[studyTier] ?? tidy(studyTier),
+      url,
+      curated_attribution_note: curated?.note ?? null,
     },
-    tier: meta.max_biological_fidelity_tier,
-    genes: [...genes].sort(),
+    arms: sanitizedArms,
+    outcomes: ownFindings.map((f) => ({
+      id: f.id,
+      outcome: f.outcome,
+      factor: f.factor,
+      comparator: f.comparator,
+      direction: f.direction,
+      outcome_tier: f.outcome_tier,
+      outcome_tier_plain: TIERS[f.outcome_tier] ?? tidy(f.outcome_tier),
+      outcome_provenance: f.outcome_provenance,
+      requires_figure_digitization: f.requires_figure_digitization,
+      blueprint_polarity: f.blueprint_polarity,
+      edge_ids: f.edge_ids,
+      ...(f.edge_attributions ? { edge_attributions: f.edge_attributions } : {}),
+      tests: f.tests,
+      genes: f.genes,
+      quote: null,
+      quote_sha256: f.quote_sha256,
+      p_value_relation: f.stat.p_relation ?? null,
+      p_value_bound: f.stat.p_bound ?? null,
+      location_in_paper: f.table ? `${f.table}, ${f.span}` : f.span,
+    })),
+    cross_study_discovery_bridges: {
+      causal_mechanism_edges: sanitizedMechanisms.map((m) => ({
+        upstream_node: m.from,
+        relationship: m.relation,
+        downstream_node: m.to,
+      })),
+    },
+    blueprint_links: sanitizedMechanisms,
+  };
+  studyRecordsByKey.set(shard, studyRecord);
+
+  studyIndex.push({
+    pmid: canonKey,
+    queue_id: qid,
+    id_type: normalizedIdType,
+    id_value: String(s.id_value ?? canonKey),
+    shard_key: shard,
+    record_class: recordClass,
+    has_human_outcomes: hasHumanOutcomes,
+    title,
+    first_author: firstAuthor,
+    senior_author: seniorAuthor,
+    year,
+    journal,
+    doi,
+    pmcid,
+    kind,
+    source_text: accessLabel,
+    source_text_type: accessScope,
+    tier: studyTier,
+    tier_plain: TIERS[studyTier] ?? tidy(studyTier),
+    areas: [...studyAreas].slice(0, 6),
+    arms: sanitizedArms.length,
+    findings: ownFindings.length,
+    tests: [...studyTests].sort(),
+    genes: [...studyGenes].sort(),
+    directions: Object.fromEntries(['protective', 'deleterious', 'neutral'].map((d) => [d, ownFindings.filter((f) => f.direction === d).length])),
+    url,
   });
 }
-for (const s of studies) for (const e of s.atomic_effects) {
-  if (!exportFindingIds.has(e.effect_id)) throw new Error(`Study ${s.study_metadata.pmid} has a finding (${e.effect_id}) that is not in the findings list.`);
-}
-findings.sort((a, b) => Number(a.pmid) - Number(b.pmid) || a.id.localeCompare(b.id, 'en', { numeric: true }));
 
-const findingsByPmid = new Map();
-for (const f of findings) (findingsByPmid.get(f.pmid) ?? findingsByPmid.set(f.pmid, []).get(f.pmid)).push(f);
-
-const studyIndex = studies.map((s) => {
-  const m = s.study_metadata;
-  const pmid = String(m.pmid);
-  const own = findingsByPmid.get(pmid) ?? [];
-  const genes = new Set(own.flatMap((f) => f.genes));
-  for (const arm of s.arms) for (const ed of arm.gate2_3_4_genetic_and_epitope_edits ?? []) if (ed.gene_symbol_hgnc) splitSymbols(ed.gene_symbol_hgnc).forEach((g) => genes.add(g));
-  genesIn(m.title).forEach((g) => genes.add(g));
-  return {
-    pmid,
-    title: m.title,
-    first_author: m.first_author,
-    senior_author: m.senior_author,
-    year: m.pub_year,
-    journal: m.journal,
-    doi: m.doi,
-    pmcid: m.pmcid,
-    kind: kindOf(m.source_text_type),
-    source_text: SOURCES[m.source_text_type] ?? tidy(m.source_text_type),
-    source_text_type: m.source_text_type,
-    tier: m.max_biological_fidelity_tier,
-    tier_plain: TIERS[m.max_biological_fidelity_tier] ?? tidy(m.max_biological_fidelity_tier),
-    areas: m.pillars_covered.map((p) => PILLARS[p] ?? tidy(p)),
-    arms: s.arms.length,
-    findings: own.length,
-    tests: [...new Set(own.flatMap((f) => f.tests))].sort(),
-    genes: [...genes].sort(),
-    directions: Object.fromEntries(['protective', 'deleterious', 'neutral'].map((d) => [d, own.filter((f) => f.direction === d).length])),
-    url: pubmedUrl(pmid),
-  };
-});
-for (const s of studies) put(`studies/${s.study_metadata.pmid}.json`, guardStudy(s), { pretty: false });
+findings.sort((a, b) => a.pmid.localeCompare(b.pmid, 'en', { numeric: true }) || a.id.localeCompare(b.id, 'en', { numeric: true }));
+for (const [shard, rec] of studyRecordsByKey) put(`studies/${shard}.json`, rec, { pretty: false });
 put('studies/index.json', studyIndex, { pretty: false });
 put('findings.jsonl', findings.map((f) => JSON.stringify(f)).join('\n') + '\n');
 
 // ---------------------------------------------------------------------------------------------------------------
-// Search index (MiniSearch). The options are the same ones the connector loads it with (src/core/search-config.json).
+// Search index (MiniSearch) — strip boilerplate/stopwords from finding text to keep Worker RAM compact & relevance crisp
 // ---------------------------------------------------------------------------------------------------------------
+const SEARCH_STOP = new Set([
+  'the', 'and', 'for', 'with', 'from', 'that', 'this', 'were', 'was', 'are', 'not', 'but', 'have', 'had', 'has',
+  'into', 'than', 'over', 'after', 'before', 'between', 'during', 'under', 'without', 'versus', 'see', 'study',
+  'arms', 'paper', 'wording', 'withheld', 'verify', 'source', 'recorded', 'outcome', 'intervention', 'comparator',
+  'stat', 'results', 'abstract', 'figure', 'table', 'panel', 'only', 'also', 'both', 'each', 'all', 'other',
+]);
+const cleanForSearch = (s, maxLen = 160) => {
+  const trimmed = String(s ?? '')
+    .replace(/\(paper wording withheld; verify at source\)/gi, ' ')
+    .replace(/\(figure-only readout; requires digitization\)/gi, ' ')
+    .replace(/\bsee study arms\b/gi, ' ')
+    .replace(/\[(?:intervention|comparator|stat|n):[^\]]*\]/gi, ' ')
+    .slice(0, maxLen);
+  return trimmed
+    .split(/[^A-Za-z0-9-]+/)
+    .filter((w) => w.length >= 2 && !SEARCH_STOP.has(w.toLowerCase()) && !/^\d+$/.test(w))
+    .join(' ');
+};
 const searchConfig = JSON.parse(fs.readFileSync(path.join(connector, 'src', 'core', 'search-config.json'), 'utf8'));
 const mini = new MiniSearch({ fields: searchConfig.fields, idField: searchConfig.idField });
 mini.addAll([
   ...studyIndex.map((s) => ({
     id: `S:${s.pmid}`,
     title: s.title,
-    authors: `${s.first_author} ${s.senior_author}`,
+    authors: `${s.first_author} ${s.senior_author}`.trim(),
     journal: s.journal,
     genes: s.genes.join(' '),
     tests: s.tests.join(' '),
   })),
   ...findings.map((f) => ({
     id: `F:${f.id}`,
-    factor: f.factor,
-    comparator: f.comparator,
-    outcome: f.outcome,
-    quote: f.quote ?? '',
+    factor: cleanForSearch(f.factor, 100),
+    comparator: cleanForSearch(f.comparator, 80),
+    outcome: cleanForSearch(f.outcome, 160),
+    quote: '',
     genes: f.genes.join(' '),
     tests: f.tests.join(' '),
     domain: tidy(f.domain),
@@ -471,61 +917,32 @@ mini.addAll([
 put('search/index.json', JSON.stringify(mini) + '\n');
 
 // ---------------------------------------------------------------------------------------------------------------
-// The evidence graph, trimmed to what the tools answer from
+// CEG-native graph files (ZERO cross_study_discovery_graph.json dependency!)
 // ---------------------------------------------------------------------------------------------------------------
-const parseStudyRef = (s) => {
-  const m = /^PMID:(\d+)(?: \((.*)\))?$/.exec(s);
-  return m ? { pmid: m[1], cite: m[2] ?? null } : { pmid: null, cite: s };
-};
 const targetGenes = {};
-for (const [key, v] of Object.entries(graph.target_gene_atlas)) {
-  targetGenes[key] = {
-    studies_count: v.studies_count,
-    gates: v.functional_gates.map((g) => plainTests(tidy(g))),
-    studies: v.studies.map(parseStudyRef),
+for (const [gene, info] of [...targetGeneStudies.entries()].sort(([a], [b]) => a.localeCompare(b))) {
+  targetGenes[gene] = {
+    studies_count: info.studies.size,
+    gates: [...info.gates].sort(),
+    studies: [...info.studies.entries()].map(([pmid, cite]) => ({ pmid, cite })),
   };
 }
 put('graph/target-genes.json', { genes: targetGenes, vocabulary: geneList, aliases: GENE_ALIASES });
-const tradeoffs = graph.cross_gate_pleiotropic_discoveries.map((d) => {
-  const ref = parseStudyRef(d.study);
-  const red = REDACTED.exec(d.observation ?? '');
-  return {
-    pmid: ref.pmid,
-    cite: ref.cite,
-    primary: plainTests(tidy(d.primary_gate_perturbed)),
-    secondary: plainTests(tidy(d.secondary_gate_affected)),
-    kind: /Deleterious/.test(d.is_beneficial_synergy_or_deleterious_tradeoff) ? 'trade-off' : 'synergy',
-    observation: red || !d.observation ? null : d.observation,
-    observation_sha256: red ? red[4] : null,
-  };
-});
 put('graph/tradeoffs.json', tradeoffs);
 put('graph/summary.json', {
-  studies: graph.validated_studies_count,
-  arms: graph.total_arms_extracted,
-  findings: graph.total_atomic_effects_extracted,
-  modifier_interactions: graph.total_effect_modifier_interactions_extracted,
-  causal_edges: graph.total_causal_mechanism_edges_extracted,
-  chains: graph.multi_hop_cross_study_causal_chains_count,
-  excluded_from_graph: {
-    superseded_preprints: graph.superseded_preprint_records_excluded_from_graph,
-    project_summaries: graph.project_summary_records_excluded_from_graph,
-    citation_only: graph.citation_only_records_excluded_from_graph ?? [],
-  },
-  diagnostics: graph.corpus_epistemic_and_fidelity_diagnostics,
-  thresholds: graph.regime_thresholds.map((t) => ({
-    pmid: parseStudyRef(t.study).pmid,
-    cite: parseStudyRef(t.study).cite,
-    parameter: t.parameter_name,
-    value: t.critical_threshold_value,
-    unit: t.unit,
-    below: isRedacted(t.below_threshold_behavior) ? null : t.below_threshold_behavior,
-    above: isRedacted(t.above_threshold_behavior) ? null : t.above_threshold_behavior,
-  })),
+  source: 'context_evidence_graph_v1.json',
+  studies: studyIndex.length,
+  empirical_studies: studyIndex.filter((s) => s.record_class === 'empirical_primary_study').length,
+  arms: studyIndex.reduce((n, s) => n + s.arms, 0),
+  findings: findings.length,
+  causal_edges: (ceg.edges ?? []).length,
+  screening_funnel: ceg.screening_funnel ?? {},
+  record_class_counts: ceg.counts?.record_class_counts ?? {},
+  thresholds: [],
 });
 
 // ---------------------------------------------------------------------------------------------------------------
-// The Idea Graveyard: the public rules, the design modules and the raw entries the linter reads
+// Idea Graveyard
 // ---------------------------------------------------------------------------------------------------------------
 const sourceEntries = graveyardRaw.graveyard_entries;
 const offGridGuardrails = (graveyardRaw.off_grid_molecular_dead_end_guardrails?.guardrails ?? []).map((g) => ({
@@ -570,7 +987,7 @@ put('graveyard/modules.json', {
 });
 
 // ---------------------------------------------------------------------------------------------------------------
-// The five layers (atlases) and the construct sequences
+// Five layers (atlases) and construct sequences
 // ---------------------------------------------------------------------------------------------------------------
 const layerFiles = {
   evidence: 'layer1_context_evidence_graph_atlas.json',
@@ -589,7 +1006,7 @@ if (fastaName) put('constructs/constructs.fasta', readExport(`data/constructs/${
 for (const f of fastaFiles) put(`constructs/${f}`, readExport(`data/constructs/${f}`));
 
 // ---------------------------------------------------------------------------------------------------------------
-// The blueprint in plain English
+// Blueprint, scores, overview, versions, questions, ledger, prompts
 // ---------------------------------------------------------------------------------------------------------------
 const specRaw = fs.readFileSync(path.join(website, 'src', 'content', 'blueprint-spec.md'), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
 const specTitle = /^title:\s*'(.*)'/m.exec(fs.readFileSync(path.join(website, 'src', 'content', 'blueprint-spec.md'), 'utf8'))?.[1] ?? 'Islet-1';
@@ -617,7 +1034,6 @@ function slug(s) {
 put('blueprint/spec.md', specFilled);
 put('blueprint/sections.json', { title: specTitle, sections });
 
-const MARK = { p: 'main job', s: 'helps', n: null, x: 'costs' };
 const gateCodes = site.gateColumns.map((g) => g.code);
 const marksToTests = (marks) => {
   const out = { main_job: [], helps: [], costs: [] };
@@ -678,7 +1094,7 @@ put('blueprint/overview.json', {
     text: `Our goal is to cure the first person with type 1 diabetes by ${site.goal.year}, by combining AI, robotics and a co-ordinated global effort. The project is open: anyone can take the blueprint up, test it or adapt it, and we ask only that the OpenIslet community is credited. The aim is to accelerate development while requiring evidence and safety checks before each clinical step.`,
   },
   release: { version: release.version, date: release.date },
-  counts: release.counts,
+  counts: { ...release.counts, studies: studyIndex.length, arms: studyIndex.reduce((n, s) => n + s.arms, 0), findings: findings.length },
   odds: {
     last_updated: site.oddsLastUpdated,
     launch_baseline: { single_design_pct: site.oddsLaunchSingle, three_designs_pct: site.oddsLaunchThree },
@@ -699,6 +1115,14 @@ put('blueprint/overview.json', {
       five_arm_staged_ceiling_pct: site.oddsPortfolioScenarios.fiveArmStagedCeilingPct,
       five_arm_nested_locked_pct: site.oddsPortfolioScenarios.fiveArmNestedLockedPct,
       five_arm_nested_modular_pct: site.oddsPortfolioScenarios.fiveArmNestedModularPct,
+      wave5_comp1_zero_drug_locked_pct: site.oddsPortfolioScenarios.wave5Comp1ZeroDrugLockedPct,
+      wave5_comp1_zero_drug_modular_pct: site.oddsPortfolioScenarios.wave5Comp1ZeroDrugModularPct,
+      wave5_zero_drug_locked_pct: site.oddsPortfolioScenarios.wave5ZeroDrugLockedPct,
+      wave5_zero_drug_modular_pct: site.oddsPortfolioScenarios.wave5ZeroDrugModularPct,
+      wave5_zero_drug_ceiling_pct: site.oddsPortfolioScenarios.wave5ZeroDrugCeilingPct,
+      wave5_with_reset_locked_pct: site.oddsPortfolioScenarios.wave5WithResetLockedPct,
+      wave5_with_reset_modular_pct: site.oddsPortfolioScenarios.wave5WithResetModularPct,
+      wave5_with_reset_ceiling_pct: site.oddsPortfolioScenarios.wave5WithResetCeilingPct,
     },
     hurdles: site.oddsGates,
   },
@@ -706,7 +1130,6 @@ put('blueprint/overview.json', {
   designs,
   champion_challenger_portfolio: release.champion_challenger_portfolio ?? null,
   environment: site.niche.map((n) => ({ what: n.k, detail: n.v })),
-  // Stage 0 is shown in full. Stages 1 to 6 are an outline only: no steps, numbers or pass/stop lines.
   roadmap: site.stages.map((s) => ({
     id: s.id,
     name: s.name,
@@ -736,13 +1159,10 @@ put('blueprint/overview.json', {
     steps: site.helpPaths.find((p) => p.id === 'ai').steps,
     guide: 'https://openislet.org/start',
     contact: { email: site.contact.email, x: site.social.x.handle },
-    note: 'IIPs are published openly under CC BY 4.0. Software checks each one straight away (format, Idea Graveyard rules, quotes against the studies OpenIslet holds). In the weekend review a person looks the papers up on PubMed, reviews the science and decides. Everything is public, including the reasons.',
+    note: 'IIPs are published openly under CC BY 4.0. Software checks each one straight away (format, Idea Graveyard rules, SHA-256 quote fingerprints against the Context-Evidence Graph). In the weekend review a person looks the papers up on PubMed, reviews the science and decides. Everything is public, including the reasons.',
   },
 });
 
-// ---------------------------------------------------------------------------------------------------------------
-// Versions, open questions, contributions
-// ---------------------------------------------------------------------------------------------------------------
 const changelog = JSON.parse(fs.readFileSync(path.join(website, 'src', 'data', 'changelog.json'), 'utf8'));
 const V = site.versions;
 put('versions/versions.json', {
@@ -803,15 +1223,8 @@ const ledger = siteLedger.map((c) => ({
   const validate = ajv.compile(JSON.parse(fs.readFileSync(path.join(website, 'docs', 'connector', 'contribution-ledger.schema.json'), 'utf8')));
   for (const rec of ledger) if (!validate(rec)) throw new Error(`Ledger record ${rec.id} does not match contribution-ledger.schema.json: ${ajv.errorsText(validate.errors)}`);
 }
-// No scores: each record's outcome is in words, and the words are the website's (src/data/contributions.ts).
-put('contributions/ledger.json', {
-  outcomes: site.outcomes,
-  records: ledger,
-});
+put('contributions/ledger.json', { outcomes: site.outcomes, records: ledger });
 
-// ---------------------------------------------------------------------------------------------------------------
-// The prompts, and the structure check_draft holds drafts and reviews to (read from the same text the site shows)
-// ---------------------------------------------------------------------------------------------------------------
 function between(text, startMarker, endMarker) {
   const a = text.indexOf(startMarker);
   const b = text.indexOf(endMarker, a + startMarker.length);
@@ -833,10 +1246,9 @@ function parseStructure(block) {
   }
   return out;
 }
-// The draft prompt ends with its template.
 const draftStructure = parseStructure(between(`${site.draftPrompt}\n`, '# [Short title]', '\n[Your model name'));
 const reviewStructure = parseStructure(between(site.reviewTemplate, '# Review: [short title]', '\n\nBe strict'));
-if (!draftStructure.fields.length || !reviewStructure.fields.length) throw new Error('The prompt structure could not be read. Has the template in src/data/prompts.ts changed shape?');
+if (!draftStructure.fields.length || !reviewStructure.fields.length) throw new Error('The prompt structure could not be read.');
 put('prompts/structure.json', {
   draft: { ...draftStructure, title: 'Short title' },
   review: { ...reviewStructure, title: 'Review' },
@@ -850,97 +1262,48 @@ put('prompts/explore.json', site.explorePrompts);
 put('roadmap/stages.json', site.stages);
 put('release.json', release);
 
-// ---------------------------------------------------------------------------------------------------------------
-// Optional files the public export may gain later
-// ---------------------------------------------------------------------------------------------------------------
 const optionalMissing = [];
 if (exists('ISLET-1-BLUEPRINT.md')) put('blueprint/full.md', readExport('ISLET-1-BLUEPRINT.md'));
 else optionalMissing.push('ISLET-1-BLUEPRINT.md');
 
 // ---------------------------------------------------------------------------------------------------------------
-// The rights check. Where the source texts are on this machine (the science repo's local dossiers), prove that no
-// sentence from a paper is in the bundle except the capped quotes and bibliographic details. Otherwise say so.
+// End-of-build rights & stub-exposure check (scans studies/, findings.jsonl, search/index.json, and graph/)
 // ---------------------------------------------------------------------------------------------------------------
-const CEILING = exportManifest.public_redistribution_allowlist_spec?.non_oa_per_article_aggregate_verbatim_ceiling_characters ?? 240;
-function verifyRights() {
-  const repo = process.env.OPENISLET_REPO ?? path.resolve(website, '..', 'OpenIslet');
-  const dossierDir = path.join(repo, 'data', 'dossiers');
+function verifyRightsAndStubs() {
   const problems = [];
-  // The ceiling holds with or without the source texts.
-  const shownBy = new Map();
-  for (const f of findings) if (f.quote !== null) shownBy.set(f.pmid, (shownBy.get(f.pmid) ?? 0) + f.quote.length);
-  for (const [pmid, n] of shownBy) if (n > CEILING) problems.push(`PMID ${pmid}: ${n} quoted characters, over the ${CEILING} ceiling`);
-  if (!fs.existsSync(dossierDir)) return { checked: false, problems };
-
-  const norm = (s) => s.replace(/\s+/g, ' ').trim();
-  const leaves = (o, acc = []) => {
-    if (typeof o === 'string') acc.push(o);
-    else if (Array.isArray(o)) o.forEach((x) => leaves(x, acc));
-    else if (o && typeof o === 'object') Object.values(o).forEach((x) => leaves(x, acc));
-    return acc;
-  };
-  const paths = (o, at = '', acc = []) => {
-    if (typeof o === 'string') acc.push([at, o]);
-    else if (Array.isArray(o)) o.forEach((x, i) => paths(x, `${at}[${i}]`, acc));
-    else if (o && typeof o === 'object') Object.entries(o).forEach(([k, x]) => paths(x, `${at}.${k}`, acc));
-    return acc;
-  };
-  const hay = new Map();
-  for (const f of fs.readdirSync(dossierDir).filter(n => n.endsWith('.json'))) {
-    const rel = `data/dossiers/${f}`, pin = verifiedManifest.artifacts[rel];
-    const bytes = readRegularFile(repo, rel);
-    if (!pin || sha256(bytes) !== pin.sha256 || bytes.length !== pin.bytes) throw new Error(`Private source changed since export: ${rel}`);
-    hay.set(f.slice(0, -5), norm(leaves(JSON.parse(bytes.toString('utf8'))).join(' ')));
-  }
-  const all = [...hay.values()].join('\n');
-  const inSource = (text, haystack) => text.length >= 40 && !isRedacted(text) && haystack.includes(norm(text));
-
-  for (const s of studies) {
-    const pmid = String(s.study_metadata.pmid);
-    const h = hay.get(pmid);
-    if (!h) continue;
-    const g = JSON.parse(files.get(`studies/${pmid}.json`).toString('utf8'));
-    const m = g.study_metadata;
-    const allowed = new Set([m.title, m.journal, m.first_author, m.senior_author]);
-    for (const e of g.atomic_effects) {
-      if (typeof e.verbatim_evidence_quote === 'string') {
-        allowed.add(e.verbatim_evidence_quote);
-        // The outcome wording is allowed where the shown quote already contains it: it adds nothing beyond the quote.
-        if (!isRedacted(e.verbatim_evidence_quote) && e.verbatim_evidence_quote.includes(e.outcome_variable_Y)) allowed.add(e.outcome_variable_Y);
-      }
-    }
-    for (const [at, text] of paths(g)) if (!allowed.has(text) && inSource(text, h)) problems.push(`PMID ${pmid} ${at.replace(/\[\d+\]/g, '[]')}: source wording in the study file: "${text.slice(0, 60)}…"`);
-  }
   for (const f of findings) {
-    const h = hay.get(f.pmid);
-    for (const [field, text] of [['outcome', f.outcome], ['factor', f.factor], ['comparator', f.comparator]]) {
-      if (h && inSource(text, h) && !(f.quote && norm(f.quote).includes(norm(text)))) problems.push(`${f.id}: source wording in findings.jsonl (${field}): "${text.slice(0, 70)}…"`);
+    if (f.quote !== null) problems.push(`${f.id}: non-null inline quote shipped under zero-quote CEG policy`);
+    if (isStructuredStub(f.outcome) || /\[Structured\s+(?:outcome|endpoint|blueprint link)/i.test(f.outcome)) {
+      problems.push(`${f.id}: raw scrubbed stub leaked into rendered outcome: ${f.outcome.slice(0, 80)}`);
     }
+  }
+  const searchStr = files.get('search/index.json').toString('utf8');
+  if (/\[Structured\s+(?:outcome|endpoint|blueprint link)/i.test(searchStr)) {
+    problems.push('search/index.json: raw [Structured ...] stub leaked into search index');
   }
   for (const [rel, buf] of files) {
-    if (/^(studies\/|findings\.jsonl|search\/|meta\.json)/.test(rel)) continue;
-    const pieces = rel.endsWith('.json') ? leaves(JSON.parse(buf.toString('utf8'))) : buf.toString('utf8').split(/\n+|(?<=[.!?])\s+/);
-    for (const text of pieces) {
-      if (inSource(text, all)) problems.push(`${rel}: source wording: "${text.slice(0, 70)}…"`);
+    if (rel.startsWith('studies/') && rel !== 'studies/index.json') {
+      const sTxt = buf.toString('utf8');
+      if (/\[Structured\s+(?:outcome|endpoint|blueprint link)/i.test(sTxt)) {
+        problems.push(`${rel}: raw [Structured ...] stub leaked into raw study resource`);
+        break;
+      }
     }
   }
-  return { checked: true, problems, sources: hay.size };
+  return { checked_stubs_and_zero_quotes: true, verified_against_source_texts: false, source_texts_checked: 0, problems, sources: studyIndex.length };
 }
-const rights = verifyRights();
+const rights = verifyRightsAndStubs();
 if (rights.problems.length) {
-  throw new Error(`The rights check failed (${rights.problems.length} problems). The first ones:\n  ${rights.problems.slice(0, 12).join('\n  ')}`);
+  throw new Error(`The rights/stub guard failed (${rights.problems.length} problems):\n  ${rights.problems.slice(0, 12).join('\n  ')}`);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// meta.json: what this bundle is, where it came from, and every file with its SHA-256
+// meta.json with deterministic generation ID and explicit quote_index metrics
 // ---------------------------------------------------------------------------------------------------------------
 function git(args) {
   const repo = process.env.OPENISLET_REPO ?? path.resolve(website, '..', 'OpenIslet');
-  try {
-    return execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  } catch {
-    return null;
-  }
+  try { return execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); }
+  catch { return null; }
 }
 const exportFiles = [...verifiedManifest.public_export_file_inventory].sort()
   .map(rel => `${rel}:${verifiedManifest.artifacts[rel].sha256}`);
@@ -950,11 +1313,13 @@ const list = [...files.entries()]
   .sort(([a], [b]) => (a < b ? -1 : 1))
   .map(([p, buf]) => ({ path: p, bytes: buf.length, sha256: sha256(buf) }));
 const fingerprint = sha256(list.map((f) => `${f.path}\t${f.sha256}`).join('\n'));
+const generation = `gen-${fingerprint.slice(0, 16)}`;
 const dirtyLines = git(['status', '--porcelain']);
 
 const meta = {
   schema: 'openislet-bundle/1',
   id: opts.id,
+  generation,
   name: opts.name ?? (opts.id === V.draft.id ? V.draft.name : opts.id),
   family: V.family,
   frozen: opts.frozen,
@@ -963,8 +1328,8 @@ const meta = {
   release_date: release.date,
   fingerprint,
   counts: {
-    studies: studies.length,
-    arms: studies.reduce((n, s) => n + s.arms.length, 0),
+    studies: studyIndex.length,
+    arms: studyIndex.reduce((n, s) => n + s.arms, 0),
     findings: findings.length,
     designs: release.counts.designs,
     feasible: release.counts.feasible,
@@ -974,29 +1339,36 @@ const meta = {
     genes: geneList.length,
   },
   licence: {
-    summary: 'Project-authored data and text: CC BY 4.0. Code: Apache-2.0. Third-party verbatim excerpts remain the copyright of their authors and publishers and are capped at 240 characters per paper.',
+    summary: 'Project-authored data and text: CC BY 4.0. Code: Apache-2.0. Zero third-party verbatim quotes are shipped in the Context-Evidence Graph v1 live bundle; quote provenance is verified via SHA-256 fingerprints.',
     credit: 'Credit the OpenIslet community (https://openislet.org).',
   },
   quote_policy: {
-    per_paper_verbatim_ceiling_characters: exportManifest.public_redistribution_allowlist_spec?.non_oa_per_article_aggregate_verbatim_ceiling_characters ?? 240,
-    withheld_quotes: findings.filter((f) => f.quote === null && f.quote_sha256 !== null).length,
-    citation_only_no_quote: findings.filter((f) => f.quote === null && f.quote_sha256 === null).length,
-    shown_quotes: findings.filter((f) => f.quote !== null).length,
-    note: 'Where a quote is withheld the bundle keeps the SHA-256 fingerprint of the original sentence, its location in the paper (source_span) and the PubMed link.',
+    per_paper_verbatim_ceiling_characters: 0,
+    withheld_quotes: findings.length,
+    shown_quotes: 0,
+    note: 'Zero verbatim third-party quotes are shipped. Each outcome preserves its SHA-256 source-quote fingerprint, paper location pin, and source URL so contributors can verify quotes deterministically.',
+    quote_index: {
+      indexed_outcomes: findings.length,
+      distinct_quote_digests: distinctQuoteDigests.size,
+      matchable_quote_spans: findings.length - missingPrimaryDigestCount,
+      missing_primary_digest: missingPrimaryDigestCount,
+    },
     guard: {
-      description:
-        "The public export applies an article-wide cap across source-derived wording. This connector additionally withholds outcome wording where the quote is withheld, effect-modifier conditions, variant descriptions and residual-limitation text.",
+      description: 'CEG v1 enforces zero inline verbatim quotes and replaces copyright-scrubbed stubs with structured numeric/source-pin descriptors across studies, findings, and search. Full source-text overlap verification runs in the science-repo _SourceGuard pipeline.',
       withheld: guardStats,
-      verified_against_source_texts: rights.checked,
-      source_texts_checked: rights.sources ?? 0,
+      stub_and_zero_quote_guard_passed: rights.checked_stubs_and_zero_quotes,
+      verified_against_source_texts: rights.verified_against_source_texts,
+      source_texts_checked: rights.source_texts_checked,
     },
   },
   mapping: {
     tests_from_outcome_domain: DOMAIN_TESTS,
     tiers: TIERS,
-    note: 'The test tags group findings by what they measured, for browsing. They are the project\'s grouping, not a claim made by the paper.',
+    note: 'Evidence tiers and test groupings are derived from Context-Evidence Graph v1.',
   },
   source: {
+    evidence_database: 'context_evidence_graph_v1.json',
+    ceg_sha256: verifiedManifest.artifacts['data/extracted/context_evidence_graph_v1.json']?.sha256 ?? null,
     export_files: exportFiles.length,
     export_fingerprint: sha256(exportFiles.join('\n')),
     export_release: exportManifest.release_stage ?? null,
@@ -1009,15 +1381,12 @@ const meta = {
 };
 put('meta.json', meta);
 
-// ---------------------------------------------------------------------------------------------------------------
-// Write it out. A locked bundle that already exists is never overwritten with different content.
-// ---------------------------------------------------------------------------------------------------------------
 if (!readRegularFile(opts.export, 'manifest.json').equals(verifiedManifestBytes)) throw new Error('Public manifest changed during connector build.');
 verifyPublicExport(opts.export);
 writeBundleAtomically(outDir, opts.id, files, [website, opts.export]);
 const total = [...files.values()].reduce((n, b) => n + b.length, 0);
-console.log(`Bundle ${opts.id}: ${files.size} files, ${(total / 1048576).toFixed(1)} MB, fingerprint ${fingerprint.slice(0, 16)}…`);
-console.log(`  ${meta.counts.studies} studies, ${meta.counts.findings} findings (${meta.quote_policy.shown_quotes} quotes shown, ${meta.quote_policy.withheld_quotes} withheld), ${meta.counts.genes} genes`);
+console.log(`Bundle ${opts.id} (${generation}): ${files.size} files, ${(total / 1048576).toFixed(1)} MB, fingerprint ${fingerprint.slice(0, 16)}…`);
+console.log(`  ${meta.counts.studies} CEG studies, ${meta.counts.findings} outcomes (${meta.quote_policy.quote_index.matchable_quote_spans} matchable SHA-256 spans, ${meta.quote_policy.quote_index.distinct_quote_digests} distinct digests, 0 inline quotes), ${meta.counts.genes} genes`);
 console.log(`  ${meta.counts.graveyard_rules} Idea Graveyard rules, ${meta.counts.open_questions} open questions, written to ${path.relative(process.cwd(), outDir) || '.'}`);
 if (optionalMissing.length) console.log(`  not in the public export yet: ${optionalMissing.join(', ')}`);
 

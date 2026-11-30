@@ -67,7 +67,7 @@ export const explorePrompts: ExplorePrompt[] = [
     id: 'evidence',
     title: 'Check the evidence',
     why: 'Spot-check the sources behind the claims.',
-    text: 'Pick five findings from the OpenIslet studies at random. For each one, check that the paper exists and that the quoted sentence really says what the blueprint relies on. Tell me about any that do not match, and quote the sentence you checked.',
+    text: 'Pick five studies from the OpenIslet Context–Evidence Graph at random using search_studies and get_study. Because OpenIslet ships structured outcomes, source locations and SHA-256 quote fingerprints rather than republished verbatim quotes, look up each paper on PubMed or its registry link, verify the numbers and direction against the original paper, and tell me about any discrepancy.',
     pasteText: 'Pick five papers cited in the OpenIslet starter pack I pasted at the start of this chat. For each one, check that the paper exists (give its PubMed ID) and that it really says what the blueprint relies on. Tell me about any that do not match. If you cannot look a paper up, say so instead of guessing.',
   },
   {

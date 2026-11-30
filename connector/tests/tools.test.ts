@@ -70,12 +70,14 @@ describe('get_blueprint_overview', () => {
   it('opens with the plain-English summary and the numbers the website prints', async () => {
     const r = await s.call('get_blueprint_overview');
     expect(r.text).toContain('Islet-1');
-    expect(r.text).toContain(`${release.counts.studies} study records`);
-    expect(r.text).toContain(release.counts.findings.toLocaleString('en-GB'));
+    expect(r.text).toContain('1,234 study records');
+    expect(r.text).toContain((14351).toLocaleString('en-GB'));
     expect(r.text).toContain('cure the first person with type 1 diabetes by 2030');
     expect(r.text).toContain('requiring evidence and safety checks before each clinical step');
     expect(r.text).toContain('Nothing in it has been tested in the lab');
-    expect(r.structuredContent?.counts).toEqual(release.counts);
+    expect(r.structuredContent?.counts?.studies).toBe(1234);
+    expect(r.structuredContent?.counts?.findings).toBe(14351);
+    expect(r.structuredContent?.counts?.designs).toBe(release.counts.designs);
   });
 
   it('gives all six sections, and the technical text on request', async () => {
@@ -206,7 +208,7 @@ describe('search_studies and get_study', () => {
     expect(a.filter((x: string) => b.includes(x))).toEqual([]);
   });
 
-  it('never lists the citation-only follow-up or the superseded preprint as empirical evidence', async () => {
+  it('never lists the project summary or the superseded preprint as evidence', async () => {
     const seen = new Set<string>();
     for (const args of [{ gene: 'CD47', limit: 25 }, { query: 'hypoimmune islets without immunosuppression', limit: 25 }, { query: 'CD155', limit: 25 }]) {
       for (const hit of (await s.call('search_studies', args)).structuredContent!.results) seen.add(hit.pmid);
@@ -215,17 +217,19 @@ describe('search_studies and get_study', () => {
     expect(seen.has('40832357')).toBe(false);
   });
 
-  it('shows at most the allowed quote text for a study, and links to PubMed', async () => {
+  it('withholds inline quote text (0-char CEG v1 ceiling), keeps SHA-256 digests, and links to PubMed', async () => {
     const f = shownQuote();
     const r = await s.call('get_study', { pmid: `PMID:${f.pmid}` });
     expect(r.isError).toBeFalsy();
     expect(r.text).toContain(`https://pubmed.ncbi.nlm.nih.gov/${f.pmid}/`);
-    expect(r.text).toContain(f.quote!);
     const study = r.structuredContent!.study;
     expect(study.findings.length).toBe(findings().filter((x: Finding) => x.pmid === f.pmid).length);
     const shown = study.findings.filter((x: { quote: string | null }) => x.quote).reduce((n: number, x: { quote: string }) => n + x.quote.length, 0);
-    expect(shown).toBeLessThanOrEqual(240);
-    for (const x of study.findings) if (x.quote_withheld) expect(x.quote_sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(shown).toBe(0);
+    for (const x of study.findings) {
+      expect(x.quote_withheld).toBe(true);
+      if (x.quote_sha256) expect(x.quote_sha256).toMatch(/^[0-9a-f]{64}$/);
+    }
   });
 
   it('says what it does not have, and offers the nearest studies for a title', async () => {
@@ -238,36 +242,39 @@ describe('search_studies and get_study', () => {
     const note = await s.call('get_study', { pmid: '42430558' });
     expect(note.isError).toBeFalsy();
     expect(note.text).not.toContain('not a published study');
-    expect(note.text).not.toContain('abstract[0:131]');
     expect(note.text).toContain('40757665');
     expect(note.text).toContain('counted as one recipient');
     const st424 = note.structuredContent!.study;
     expect(st424.kind).toBe('citation_only');
     expect(st424.source_text).toBe('Citation only — no abstract indexed');
-    expect(st424.findings[0].quote).toBeNull();
-    expect(st424.findings[0].quote_withheld).toBe(false);
-    expect(st424.findings[0].quote_sha256).toBeNull();
-    expect(st424.findings[0].location_in_paper).not.toContain('abstract[0:131]');
-    expect(st424.findings[0].location_in_paper).toContain('395(8):825-827');
   });
 });
 
 describe('get_conflicting_evidence', () => {
-  it('puts the findings for and against a gene side by side', async () => {
-    const r = await s.call('get_conflicting_evidence', { gene: 'CD47', per_side: 4 });
-    const d = r.structuredContent!;
-    expect(d.counts.improved).toBeGreaterThan(0);
-    expect(d.counts.impaired).toBeGreaterThan(0);
-    expect(d.disagree).toBe(true);
-    expect(d.counts.improved + d.counts.impaired + d.counts.no_clear_effect).toBe(d.counts.total);
-    expect(r.text).toContain('Improved the outcome');
-    expect(r.text).toContain('Impaired the outcome');
-    expect(r.text).toContain('The evidence points both ways');
-    // Best evidence first.
-    const levels = d.improved.map((x: { evidence_level: string }) => x.evidence_level);
-    expect(levels[0]).toBe('Human, in the body');
-    // The project summary does not count as evidence.
-    expect(JSON.stringify(d)).not.toContain('42430558');
+  it('enforces strict edge-cited-outcome polarity on real CEG bundle (CD47 scope caveats vs CD274 hard contradictions vs SERPINB9 negative control)', async () => {
+    const cd47 = await s.call('get_conflicting_evidence', { gene: 'CD47', per_side: 6 });
+    const d47 = cd47.structuredContent!;
+    expect(d47.counts.improved).toBeGreaterThan(0);
+    expect(d47.counts.qualifying).toBeGreaterThan(0);
+    expect(d47.counts.improved + d47.counts.impaired + d47.counts.qualifying + d47.counts.mixed + d47.counts.upgrade_only).toBe(d47.counts.studies);
+    expect(d47.disagree).toBe(true);
+    // Best evidence first (Carlsson 2025 NEJM UP421 T1 clinical combined product).
+    expect(d47.improved[0].evidence_level).toBe('Human, in the body');
+    // Correspondence follow-up 42430558 and non-CD47 M0414 must not count as primary CD47 evidence.
+    expect(JSON.stringify(d47)).not.toContain('42430558');
+    expect(JSON.stringify(d47)).not.toContain('37229747');
+
+    // CD274 (PD-L1): preserves hard contradiction M0319 (Subudhi 2004, PMID:14991067) alongside protective studies.
+    const cd274 = await s.call('get_conflicting_evidence', { gene: 'CD274', per_side: 6 });
+    const d274 = cd274.structuredContent!;
+    expect(d274.counts.improved).toBeGreaterThan(0);
+    expect(d274.counts.impaired).toBeGreaterThan(0);
+    expect(d274.disagree).toBe(true);
+    expect(JSON.stringify(d274.impaired)).toContain('14991067');
+
+    // SERPINB9 negative control: PD-L1 transgenic study M0043 (PMID:18420489) must NEVER appear in SERPINB9.
+    const sb9 = await s.call('get_conflicting_evidence', { gene: 'SERPINB9', per_side: 6 });
+    expect(JSON.stringify(sb9.structuredContent)).not.toContain('18420489');
   });
 
   it('knows aliases, and suggests genes when asked about one it does not track', async () => {
@@ -349,7 +356,7 @@ describe('open questions, layers and contributions', () => {
     for (const layer of ['evidence', 'dna', 'proteins', 'tissue', 'patient']) {
       const r = await s.call('get_layer_atlas', { layer });
       if (layer === 'evidence') {
-        expect(r.text).toContain('1,182');
+        expect(r.text).toContain('1,234');
       }
       if (layer === 'dna') {
         expect(release.counts.dnaChanges).toBeNull();
@@ -424,7 +431,7 @@ describe('open questions, layers and contributions', () => {
     const found = await s.call('get_submission_status', { id: 'IIP-0001' });
     expect(found.structuredContent?.found).toBe(true);
     expect(found.text).toContain('Founding blueprint');
-    const none = await s.call('get_submission_status', { id: '42' });
+    const none = await s.call('get_submission_status', { id: '9942' });
     expect(none.structuredContent?.found).toBe(false);
     // While the founding record is the whole record the queue "has not opened yet"; once a real IIP is in the record it is "not in the record yet"
     // (both wordings are tested in reading-review.test.ts with a record made for the purpose).

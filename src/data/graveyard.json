@@ -1,5 +1,40 @@
 [
   {
+    "id": "GY-030",
+    "source": "OFFGRID_GUARD_020_",
+    "title": "Beta-only viral safety checks or normoxia-only AP1903 safety-switch release across multi-lineage grafts",
+    "tests": [
+      "1",
+      "2",
+      "5",
+      "manufacturing"
+    ],
+    "idea": "Clear a multi-lineage stem-cell islet graft using beta-cell-only viral testing, weighted graft-average viral masking, standalone poly(I:C) in place of live 3-pathogen testing, unqualified CXADR knockout, or normoxia-only bulk AP1903 safety-switch assays without stressed 5-lineage erasure checks.",
+    "why": "In the reference 5-lineage graft (beta, alpha, delta, PLVAP+ iEC and pericyte), testing beta cells alone leaves 48.58% of cells unscored (upper 95% confidence bound 100%) and graft-weighted averaging can mask a 1.30% VP1+ pericyte infection as a 0.0465% average. Enteroviruses (CVB4-E2, CVB3) and HCMV can persist in non-beta and vascular lineages (Chehadeh 2000; Zanone 2007), unqualified CXADR knockout risks impairing beta-cell exocytosis (Ifie 2018), CD46/CD55 constructs carry pathogen-receptor addenda, and normoxia-only AP1903 testing cannot guarantee emergency graft erasure under hypoxia, cytokines, ER stress or active viral infection.",
+    "check": "Run evaluate_gate0v_composite_release.py requiring both read-only wetlab_contract.py and Gate 0V whole-graft viral & stressed safety-switch checks: 3-pathogen (CVB4-E2, CVB3, HCMV) × 5-lineage two-stage FPR-calibrated screening (negative-control U95 <= 0.15% on n >= 20,000, Stage-2 ddPCR k2 = 0, Day-28 latent HCMV UL138/UL55 and CVB 5'-deletion ddPCR), Gate 0V-Geno (no unqualified CXADR KO; fail-closed CD46_WT / CD55_FULL_LENGTH addenda), and 5-regime × 5-lineage raw-count Gate 0V-Kill stressed AP1903 erasure (caspase-9/3 >= 5.0x, U_esc <= 1e-4, U_cond <= 1e-3).",
+    "instead": "Enforce dual-evaluator composite release across all five lineages and all five stress regimes, require external trusted-store authentication before clinical lot release, and never promote bank qualification directly to clinical release.",
+    "added": "2026-11-30",
+    "version": "v0.8.0",
+    "contribution": "IIP-0043"
+  },
+  {
+    "id": "GY-029",
+    "source": "OFFGRID_GUARD_019_",
+    "title": "Constitutive pancreatic ST6GAL1 overexpression for Siglec-7/-9 sialoglycan cloaking",
+    "tests": [
+      "2",
+      "3",
+      "5"
+    ],
+    "idea": "Constitutively overexpress the sialyltransferase ST6GAL1 in stem-cell-derived islet cells to coat cell surfaces with alpha-2,6-sialic acids and engage inhibitory Siglec-7/-9 receptors.",
+    "why": "Ectopic pancreatic ST6GAL1 drives broad nonspecific alpha-2,6-sialylation across cell-surface receptors and dramatically accelerates oncogenic pancreatic progression in KRAS^G12D mouse models (Bhalerao et al. 2023 PMID:37643018: median survival 4.3 vs 13.6 months, -68.4%, n = 10/group, P < 0.0001; WT-KRAS EGFR NES = 2.22 and MET NES = 2.04 pathway enrichment). Retained as a permanent biological safety precaution without overclaiming a measured human SC-islet cancer rate.",
+    "check": "Permanent genetic ST6GAL1 overexpression is blocked with no waiver. Any future temporary exogenous luminal glycocalyx comparator (such as LQS8% polyglycerol-2,3-SiaLac, Rana 2026 PMID:42875686) must first pass pre-cell Gate 28-C0 (4 °C UW rhTGM2 >= 50% conversion, washout <= LOQ) before Gate 28-C1 cellular checks (>= 85% accessible CD47/HLA-E/CD64t, >= 50% C3b/NK suppression, >= 90% dynamic GSIS, preserved macrophage efferocytosis).",
+    "instead": "Keep genetic ST6GAL1 permanently barred, use Core A/B/X Mode-B CIITA Exon 5 CD64t[1-313] + IL1RN as the Wave-5 Go scope, and leave transient exogenous LQS8% strictly as an unfunded research comparator behind split Gate 28-C0/C1.",
+    "added": "2026-11-30",
+    "version": "v0.8.0",
+    "contribution": "IIP-0041"
+  },
+  {
     "id": "GY-028",
     "source": "OFFGRID_GUARD_018_",
     "title": "Unregistered 160 µm aligned bilayers, loose 70 µm cluster caps, uncalibrated 16.60/9.87 µL islet-plate loadings, and cylindrical pre-vascularized channels",

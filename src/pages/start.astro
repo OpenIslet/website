@@ -68,9 +68,9 @@ const pipeline: { t: string; d: string; more?: string; who: string }[] = [
 const tools: [string, string, string][] = [
   ['get_blueprint_overview', 'The blueprint in plain English: the five tests, the three designs, the roadmap, the versions and how to help.', 'No'],
   ['list_versions', 'The open draft, the locked versions and the planned dates.', 'No'],
-  ['search_studies', `Search the ${count(release.counts.studies)} studies and ${count(release.counts.findings)} findings by keyword, gene, test or year.`, 'No'],
-  ['get_study', 'One study’s full record, with exact quotes where the publisher allows them.', 'No'],
-  ['get_conflicting_evidence', 'Findings for and against a gene, side by side.', 'No'],
+  ['search_studies', `Search the ${count(release.counts.cegStudies)} Context–Evidence Graph records and ${count(release.counts.cegOutcomes)} structured outcomes by keyword, gene, test, fidelity tier or year.`, 'No'],
+  ['get_study', 'One study’s structured Context–Evidence Graph record (arms, outcomes, paper location pins, source link and SHA-256 quote fingerprints; zero third-party verbatim quotes are republished).', 'No'],
+  ['get_conflicting_evidence', 'Supporting studies, hard empirical contradictions and scope qualifications for one gene, side by side.', 'No'],
   ['check_against_graveyard', 'Check a design against the Idea Graveyard, or find the rules nearest to an idea.', 'No'],
   ['get_open_questions', 'The known weak spots, so effort is not duplicated.', 'No'],
   ['get_layer_atlas', 'The evidence, DNA, protein, tissue and patient layers: Context–Evidence Graph, construct maps, 3D structures and simulations.', 'No'],
@@ -416,7 +416,7 @@ const tools: [string, string, string][] = [
                     </li>
                   </ul>
                   <p class="pack__status" role="status" aria-live="polite" data-pack-status></p>
-                  <p class="do__fine">About 24,000 words: the blueprint, the four-hurdle odds, the intermediate stepping stones, the Idea Graveyard, the open questions and the roadmap. It leaves out the {count(release.counts.studies)} studies behind them, so an AI that can search the web can look papers up, and the others will say so.</p>
+                  <p class="do__fine">About 24,000 words: the blueprint, the four-hurdle odds, the intermediate stepping stones, the Idea Graveyard, the open questions and the roadmap. It leaves out the full {count(release.counts.cegStudies)}-record Context–Evidence Graph behind them, so an AI that can search the web can look papers up, and the others will say so.</p>
                   <p class="do__fine">The files behind it are open on GitHub: <a href={repo.url} rel="noopener">the repository</a> and <a href={fullBlueprintUrl} rel="noopener">the full blueprint</a>. The pack lists the file for each part.</p>
                 </div>
               </li>

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-11-27",
+  "lastUpdated": "2026-11-30",
   "launchBaseline": {
     "singleArmPct": 21,
     "threeArmPct": 37
@@ -14,7 +14,15 @@
     "fiveArmStagedModularPct": 61.59,
     "fiveArmStagedCeilingPct": 66.41,
     "fiveArmNestedLockedPct": 63.41,
-    "fiveArmNestedModularPct": 64.46
+    "fiveArmNestedModularPct": 64.46,
+    "wave5Comp1ZeroDrugLockedPct": 64.47,
+    "wave5Comp1ZeroDrugModularPct": 65.04,
+    "wave5ZeroDrugLockedPct": 66.01,
+    "wave5ZeroDrugModularPct": 66.57,
+    "wave5ZeroDrugCeilingPct": 70.59,
+    "wave5WithResetLockedPct": 66.65,
+    "wave5WithResetModularPct": 67.21,
+    "wave5WithResetCeilingPct": 71.27
   },
   "gates": [
     {
@@ -28,8 +36,8 @@
       "threeArmPct": 88,
       "badge": "Shown in people",
       "badgeKind": "shown",
-      "plain": "Yes, once they survive. In Vertex’s trial, all 12 people given the full dose reached their blood-sugar targets, and 10 of the 12 no longer needed insulin injections after a year. They all take anti-rejection drugs, which Islet-1 is designed to remove, and layering Islet-1’s extra gene edits on top still has to be checked in the lab so normal insulin and glucagon control holds.",
-      "evidence": "Vertex VX-880 (zimislecel). Reichman and colleagues, New England Journal of Medicine, 2025.",
+      "plain": "Yes, once they survive. In Vertex’s trial, all 12 people given the full dose reached their blood-sugar targets, and 10 of the 12 no longer needed insulin injections after a year. They all take anti-rejection drugs, which Islet-1 is designed to remove. IIP-0041 (Gate 28-A) keeps the post-release clinical anchor locked at 88% separately from attempted-GMP-lot manufacturing yield (requiring >= 21/21 non-overlapping confirmation before any raise), while staged Islet-SORT (CD49a affinity purification, IIP-0044) targets the 62% manufacturing bottleneck on patient-derived Design D.",
+      "evidence": "Vertex VX-880 (zimislecel). Reichman and colleagues, New England Journal of Medicine, 2025, plus Gate 28-A clinical audit (IIP-0041) and Islet-SORT registration (IIP-0044).",
       "pmid": "40544428",
       "next": ""
     },
@@ -44,11 +52,11 @@
       "threeArmPct": 87,
       "badge": "Seen in one person",
       "badgeKind": "partial",
-      "plain": "It has worked once: in one person, edited donor islet cells were left alone for more than a year (14-month follow-up in the same recipient, n = 1) with no anti-rejection drugs. Rather than bet all three blueprints on one identical cloak, Design A uses the standard HLA-E and CD47 cloak, Design B keeps one matched HLA-C gene checked against a 22-species foreign-peptide scan, and Design X screens a 20-variant HLA-E panel to avoid triggering activating NKG2C natural killer cells alongside a streptavidin-free human cuff comparator against pre-existing anti-PEG and secondary anti-streptavidin antibodies.",
-      "evidence": "Sana UP421. Carlsson and colleagues, New England Journal of Medicine, 2025 (with 14-month follow-up NEJM Letter 395(8):825–827 in the same single recipient, n = 1, 2026 — citation-only subordinate follow-up counted once alongside the primary report), plus Islet-1’s HLA-E, HLA-C and biomaterial sequence models (IIP-0016, IIP-0017, IIP-0020).",
+      "plain": "It has worked once: in one person, edited donor islet cells were left alone for more than a year (14-month follow-up in the same recipient, n = 1) with no anti-rejection drugs. Rather than bet all designs on one identical cloak, Design A uses the standard HLA-E and CD47 cloak, Design B keeps one matched HLA-C gene checked against a 22-species foreign-peptide scan, Design X screens a 20-variant HLA-E panel against activating NKG2C natural killer cells alongside a streptavidin-free human cuff comparator, and IIP-0041 stages a Core A/B/X Mode-B CIITA Exon 5 CD64t + IL1RN antibody-and-IL-1 shield comparator (banning ectopic ST6GAL1 glycan remodeling under GY-029) gated behind IIP-0043's whole-graft 3-pathogen × 5-lineage viral safety check (Gate 0V, GY-030).",
+      "evidence": "Sana UP421. Carlsson and colleagues, New England Journal of Medicine, 2025 (with 14-month follow-up NEJM Letter 395(8):825–827 in the same single recipient, n = 1, 2026 — citation-only subordinate follow-up counted once alongside the primary report), plus Islet-1’s HLA-E, HLA-C, Mode-B CD64t+IL1RN and Gate 0V models (IIP-0016, IIP-0017, IIP-0020, IIP-0041, IIP-0043).",
       "pmid": "40757665",
       "followUpPmid": "42430558",
-      "next": "Next: test all three cloaks head to head on stem-cell islets (Stage 1, lab testing)."
+      "next": "Next: test all cloaks head to head on stem-cell islets, plus Gate 28-B CD64t+IL1RN and Gate 0V whole-graft viral checks (Stage 0–1)."
     },
     {
       "id": "attack",
@@ -61,10 +69,10 @@
       "threeArmPct": 86,
       "badge": "Biggest unknown",
       "badgeKind": "unknown",
-      "plain": "This is the hardest step. People with type 1 diabetes carry immune cells that remember beta cells, plus inflammatory signals (IL-1 and Fas ligand) and indirect responses to shed foreign biomaterial proteins that can attack nearby cells even when MHC flags are hidden. Designs A and X lock recombinant human catalase (removing bovine or fungal enzyme debris), Design A pairs scar-free SERPINB9 with a primed-serum-gated Fas-ligand gel, Design B dampens interferon signalling via a protective TYK2 variant, and Design X dials down the cell’s own IL-1 and Fas death receptors while qualifying an all-human CFH, THBD and Hexa-FasL cuff.",
-      "evidence": "Anchored to the single human autoimmune graft follow-up (Sana UP421, above) and Islet-1’s receptor-shield, TYK2 and biomaterial-antigen models (IIP-0012, IIP-0017, IIP-0018, IIP-0020).",
+      "plain": "This is the hardest step. People with type 1 diabetes carry immune cells that remember beta cells, plus inflammatory signals (IL-1 and Fas ligand) and indirect presentation on host HLA-DQ2.5/DQ8-trans/DQ8 (GY-010) that can attack nearby cells even when MHC flags are hidden. Alongside scar-free SERPINB9, protective TYK2, IL-1/Fas receptor knockdown and recombinant human catalase cuffs, Wave-5 (IIP-0042 & IIP-0044) registers Track-A primary clean-room protein biologics—a 2-component Islet-SHIELD cocktail (IsletSHIELD_QF09_pI2 + IsletSHIELD_Comp2_T006) targeting indirect HLA-DQ presentation without chronic drugs, plus oxidation-resistant Islet-GUARD (THBD M406L) for Route 1 CaO2 arms A and X—lifting the staged 100% zero-drug computational portfolio toward about 67%, with an optional finite Track-B low-dose ATG reset (0.5 mg/kg) held strictly as a secondary fallback (Design A stays unconditionally drug-free).",
+      "evidence": "Anchored to the single human autoimmune graft follow-up (Sana UP421, above), Islet-1’s receptor-shield, TYK2 and biomaterial-antigen models (IIP-0012, IIP-0017, IIP-0018, IIP-0020), and the audited 2^20 Wave-5 multi-layer portfolio and Foundry v1.3 clean-room biologics crosswalk (IIP-0042, IIP-0044).",
       "pmid": "",
-      "next": "Next: head-to-head cytokine, primed-serum and T-cell stress tests (Stage 1, lab testing)."
+      "next": "Next: Gate 30-SHIELD-SPR (SEC-MALS/DLS co-formulation, off-target SPR and T1D donor blockade) alongside cytokine, primed-serum and T-cell stress tests (Stage 0–1)."
     },
     {
       "id": "oxygen",
@@ -77,10 +85,10 @@
       "threeArmPct": 80,
       "badge": "Computer model only",
       "badgeKind": "unknown",
-      "plain": "A new graft has no blood vessels at first. Explicit 3D physics simulations and a foreign-protein audit caught hidden hazards—cell clusters clumping together, peroxide spikes next to oxygen-releasing beads, and foreign-body inflammation from animal or fungal catalase—so Designs A and X add ordered microwells, wet-sieved beads of 50 µm or less and a recombinant human catalase barrier film at least 20 µm thick, while Design B tests an independent 140 µm bead-free pre-vascularized sheet with no peroxide chemistry.",
-      "evidence": "From Islet-1’s 3D finite-volume oxygen and peroxide simulations and human-catalase lock (IIP-0019, IIP-0020). None of these values has been measured in the lab yet.",
+      "plain": "A new graft has no blood vessels at first. Explicit 3D physics simulations and a foreign-protein audit caught hidden hazards—cell clusters clumping together, peroxide spikes next to oxygen-releasing beads, and foreign-body inflammation from animal or fungal catalase—so Designs A and X add ordered microwells, wet-sieved beads of 50 µm or less and a recombinant human catalase barrier film at least 20 µm thick, Design B tests an independent 140 µm bead-free pre-vascularized sheet, and Designs Y and D pair a 65 µm staggered bilayer with the removable Route 3P pouch. IIP-0043's true 3D finite-volume NW-08 vascular-voxel calibration confirms unrounded >= 15.0 mmHg worst-face floors across primary Route 1 (16.93 mmHg), Route 2 (23.77 mmHg) and Route 3P (19.81 mmHg; VPIO-120 Bed35 15.10 mmHg) geometries with an executable measured-OCR release trigger.",
+      "evidence": "From Islet-1’s 3D finite-volume oxygen and peroxide simulations, human-catalase lock, 65 µm bilayer respirometry, and true 3D FVM NW-08 calibration (IIP-0019, IIP-0020, IIP-0033, IIP-0043). None of these values has been measured in the lab yet.",
       "pmid": "",
-      "next": "Next: microwell, human-catalase peroxide-barrier and blood-vessel tests (Stage 2)."
+      "next": "Next: microwell, 65 µm bilayer respirometry, human-catalase peroxide-barrier and blood-vessel tests (Stage 0–2)."
     }
   ]
 }

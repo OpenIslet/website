@@ -78,11 +78,30 @@ function hasEmail(text: string): boolean {
 /** At most this many papers are looked up and listed for one draft and its review. */
 export const MAX_PAPERS_LISTED = 100;
 
+const UNICODE_HSPACE = /[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g;
+
 export function pmidsIn(text: string): string[] {
+  const norm = text.replace(UNICODE_HSPACE, ' ');
   const found = new Set<string>();
   // A few spaces at most between the label and the number: an unbounded \s* here took seconds on a draft of blank space.
-  for (const m of text.matchAll(/(?:\bPMID\b|\bPubMed(?:[ \t ]{1,3}ID)?\b)[ \t ]{0,3}[:#]?[ \t ]{0,3}(\d{5,9})\b/gi)) found.add(m[1]);
-  for (const m of text.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{5,9})/gi)) found.add(m[1]);
+  for (const m of norm.matchAll(/(?:\bPMID\b|\bPubMed(?:[ \t]{1,3}ID)?\b)[ \t]{0,3}[:#]?[ \t]{0,3}(\d{5,9})\b/gi)) found.add(m[1]);
+  for (const m of norm.matchAll(/pubmed\.ncbi\.nlm\.nih\.gov\/(\d{5,9})/gi)) found.add(m[1]);
+  return [...found];
+}
+
+/** Extract all typed study identifiers on a line (PMID, NCT, prefixed or bare DOI, SPL set UUID, or CEG queue_id like M0335). */
+export function studyIdsIn(text: string): string[] {
+  const norm = text.replace(UNICODE_HSPACE, ' ');
+  const found = new Set<string>(pmidsIn(norm));
+  for (const m of norm.matchAll(/\b(NCT\d{8})\b/gi)) found.add(m[1].toUpperCase());
+  // Match both prefixed (`doi: 10.xxxx/...`, `doi.org/10.xxxx/...`) and bare (`10.xxxx/...`) DOIs
+  for (const m of norm.matchAll(/(?:^|[\s([{"':;<>]|doi\.org\/)(10\.\d{4,9}\/[^\s),;\]"'>]+)/gi)) {
+    found.add(m[1].replace(/[.,;:]+$/, '').toLowerCase());
+  }
+  for (const m of norm.matchAll(/\b([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b/gi)) {
+    found.add(m[1].toLowerCase());
+  }
+  for (const m of norm.matchAll(/\b((?:M\d{4}|R1_\d{4}))\b/g)) found.add(m[1]);
   return [...found];
 }
 
@@ -137,18 +156,43 @@ function shownQuotes(bundle: Bundle): Promise<{ finding: Finding; text: string }
   return p;
 }
 
+const MAX_QUOTE_SPAN_CHARS = 2000;
+
+function extractQuoteSpans(line: string): string[] {
+  const spans: string[] = [];
+  if (/^\s*>/.test(line)) {
+    const bq = line.replace(/^\s*>\s*/, '').trim().slice(0, MAX_QUOTE_SPAN_CHARS);
+    if (bq.length >= 20) spans.push(bq);
+    const unquoted = bq.replace(/^[“"]|[”"]$/g, '').trim();
+    if (unquoted.length >= 20 && unquoted !== bq) spans.push(unquoted);
+  }
+  // Support spans up to 2000 chars and prefer outer curly quotes when straight quotes appear inside, or straight quotes otherwise.
+  for (const m of line.matchAll(/“([^”\n]{20,2000})”/g)) spans.push(m[1]);
+  for (const m of line.matchAll(/"([^"\n]{20,2000})"/g)) spans.push(m[1]);
+  return [...new Set(spans)];
+}
+
 async function checkQuotes(bundle: Bundle, evidence: string): Promise<{ results: QuoteResult[]; skipped: number }> {
   const results: QuoteResult[] = [];
-  const byPmid = await bundle.findingsByPmid();
-  const prints = await bundle.quoteFingerprints();
-  const shown = await shownQuotes(bundle);
+  const [byPmid, byAny, prints, shown] = await Promise.all([
+    bundle.findingsByPmid(),
+    bundle.studyByAnyId(),
+    bundle.quoteFingerprints(),
+    shownQuotes(bundle),
+  ]);
   let skipped = 0;
   for (const rawLine of evidence.split('\n')) {
-    const line = rawLine.slice(0, 4000);
-    const quotes = [...line.matchAll(/[“"]([^”"\n]{20,500})[”"]/g)].map((m) => m[1]);
-    if (/^\s*>/.test(line)) quotes.push(line.replace(/^\s*>\s*/, '').slice(0, 500));
+    const line = rawLine.slice(0, 6000);
+    const quotes = extractQuoteSpans(line);
     if (!quotes.length) continue;
-    const cited = pmidsIn(line);
+    const rawCited = studyIdsIn(line);
+    // Resolve every cited typed ID (PMID, NCT, DOI, SPL, queue_id) to canonical study keys where indexed, while keeping unindexed IDs so wrong citations never silently match.
+    const citedCanonical = rawCited.map((id) => byAny.get(id)?.pmid ?? byAny.get(id.toLowerCase())?.pmid ?? id);
+    const citedSet = new Set(citedCanonical.map((c) => c.toLowerCase()));
+    const matchesCited = (f: Finding) => {
+      const fKeys = [f.pmid, f.queue_id].filter((k): k is string => Boolean(k)).map((k) => k.toLowerCase());
+      return fKeys.some((k) => citedSet.has(k));
+    };
     for (const quote of quotes) {
       if (results.length >= MAX_QUOTES) {
         skipped++;
@@ -161,7 +205,7 @@ async function checkQuotes(bundle: Bundle, evidence: string): Promise<{ results:
           candidates.push(s.finding);
         }
       }
-      if (!candidates.length || !candidates.some((f) => cited.includes(f.pmid))) {
+      if (!candidates.length || !candidates.some(matchesCited)) {
         for (const v of variantsOf(quote)) {
           const f = prints.get(await sha256Hex(v));
           if (f) {
@@ -169,12 +213,12 @@ async function checkQuotes(bundle: Bundle, evidence: string): Promise<{ results:
           }
         }
       }
-      const hit = candidates.find((f) => cited.includes(f.pmid)) ?? candidates[0];
+      const hit = candidates.find(matchesCited) ?? candidates[0];
       if (hit) {
-        const right = cited.length === 0 || cited.includes(hit.pmid);
-        results.push({ quote: clip(quote, 120), line: clip(line, 160), state: right ? 'matches' : 'wrong_paper', finding: hit.id, pmid: hit.pmid, cited });
+        const right = rawCited.length === 0 || matchesCited(hit);
+        results.push({ quote: clip(quote, 120), line: clip(line, 160), state: right ? 'matches' : 'wrong_paper', finding: hit.id, pmid: hit.pmid, cited: citedCanonical });
       } else {
-        results.push({ quote: clip(quote, 120), line: clip(line, 160), state: 'not_checked_here', cited: cited.filter((p) => byPmid.has(p)) });
+        results.push({ quote: clip(quote, 120), line: clip(line, 160), state: 'not_checked_here', cited: citedCanonical.filter((p) => byPmid.has(p)) });
       }
     }
   }

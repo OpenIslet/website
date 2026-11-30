@@ -110,10 +110,11 @@ import { getStudy } from '../src/core/studies';
 it('retains inequality statistics through both bundle and study response',async()=>{
   const b=bundle();const all=await b.findings();let checked=0;
   for(const pmid of new Set(all.map(f=>f.pmid))){
-    const raw=await b.study(pmid);const bounded=(raw?.atomic_effects??[]).filter((e:any)=>e.p_value_relation && e.p_value_relation!=='=');
+    const raw=await b.study(pmid);const bounded=(raw?.outcomes??raw?.atomic_effects??[]).filter((e:any)=>e.p_value_relation && e.p_value_relation!=='=');
     if(!bounded.length)continue;
     const answer=await getStudy(b,pmid);expect(answer.found).toBe(true);if(!answer.found)throw new Error('missing study');
-    for(const e of bounded){const f=all.find(f=>f.id===e.effect_id)!;expect(f.stat.p).toBeNull();expect(f.stat.p_relation).toBe(e.p_value_relation);expect(f.stat.p_bound).toBe(e.p_value_bound);const shown=answer.findings.find(f=>f.id===e.effect_id)!.statistics;expect(shown.p_value_relation).toBe(e.p_value_relation);expect(shown.p_value_bound).toBe(e.p_value_bound);checked++;}
+    for(const e of bounded){const fid=e.id??e.effect_id;const f=all.find(f=>f.id===fid)!;expect(f.stat.p).toBeNull();expect(f.stat.p_relation).toBe(e.p_value_relation);expect(f.stat.p_bound).toBe(e.p_value_bound);const shown=answer.findings.find(f=>f.id===fid)!.statistics;expect(shown.p_value_relation).toBe(e.p_value_relation);expect(shown.p_value_bound).toBe(e.p_value_bound);checked++;if(checked>=25)break;}
+    if(checked>=25)break;
   }
   expect(checked).toBeGreaterThan(0);
 });

@@ -2,6 +2,90 @@
   {
     "version": "v0.8.0",
     "date": "2026-11-30",
+    "title": "Maintainer CEG v1 quality sweep, canonical 8-tier fidelity split, compact serialization (< 25 MiB) & live MCP cutover (DEC-124)",
+    "summary": "Maintainer infrastructure and data-quality release (DEC-124; non-IIP cutover, 0 construct/gate/graveyard changes, +0.00 pp Layer-1 baseline delta): expands and cleans the Context-Evidence Graph to 1,234 typed records (1,207 empirical primary studies + 27 non-empirical/duplicate), 7,914 arms, 14,351 outcomes (4,989 figure-digitization flags), and 2,570 links (2,232 eligible / 338 non-certifying) across the canonical 8-tier fidelity taxonomy with 0 missing publication years, compacts context_evidence_graph_v1.json to 23.26 MiB (< 25 MiB Cloudflare Pages limit), and cuts over the live OpenIslet MCP connector and website onto CEG v1 with per-(outcome, edge) polarity isolation and atomic generation-scoped R2 deployment.",
+    "changes": [
+      {
+        "kind": "changed",
+        "text": "Applied 77 source-adjudicated Part-B + M0452 patches, rescued human/NHP studies across 139 non-Part-B T5 candidates and 152 bulk-T5X human-mention audits (774 outcome overrides; 83 computational outcomes routed to T6), ingested 18 net-new empirical studies (21-row screening ledger; 3,990 screened), backfilled 755/755 missing publication years, and paraphrased all 35 inherited source-overlap targets (0 >=40-char / >=6-word overlaps across all 111 audited studies) while leaving all 11 frozen Layer-1/Pareto/LIMS/Graveyard/Protocol files and 642/642 Ring-1 JSONs byte-identical (DEC-124)."
+      },
+      {
+        "kind": "changed",
+        "text": "Cut over connector/scripts/build-bundle.mjs and mcp.openislet.org onto context_evidence_graph_v1.json as the sole live evidence database with per-(outcome, edge) edge_attributions polarity isolation (eliminating CD46/MCP-1 and sibling-outcome bleed), full CEG arm/mechanism/outcome_tier/Abstract_Only surfacing in get_study, preserved IIP-0040 PMID:42430558 citation-only handling, Unicode NBSP + bare-DOI quote verification in check_draft, direct byte-level readBytes() streaming under the 128 MiB Cloudflare Workers V8 cap, immutable content-addressed generations/<gen>/ R2 seeding with atomic ETag swap, and staged-byte SHA-256 verification in scripts/check-live-build.mjs."
+      }
+    ]
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-11-30",
+    "title": "Foundry v1.3 clean-room Tier-1 protein biologics registration (Islet-SHIELD 2-component cocktail, Islet-SORT, Islet-GUARD) & Gate 30-SHIELD-SPR alignment",
+    "summary": "Wave-5 Track 4 (IIP-0044 / DEC-123, Option-2 Zero-LIMS-Touch): deposits 12 frozen 100% Tier-1 CC-BY-4.0 protein sequences across 3 programs (openislet_cleanroom_v1_3_all_leads.fasta [7 leads] & islet_shield_comp2_comparators_v1_3.fasta [5 Comp-2 bench comparators]), publishes unvarnished Stage-0 Tier-1 computational metrics, restricts Islet-GUARD (THBD M406L) strictly to Route 1 CaO2 arms A and X, and aligns Gate 30-SHIELD-SPR (104/104 tests, 77/77 shared AST symbols) across both verifiers with 0 hosted Tier-2 files deposited.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Deposited 12 frozen 100% Tier-1 CC-BY-4.0 sequences in data/constructs/openislet_cleanroom_v1_3_all_leads.fasta (IsletSHIELD_QF09_pI2 [58 aa, 6.77 kDa], IsletSHIELD_Comp2_T006 [56 aa, 6.49 kDa], IsletSORT_CD49a_t003_s10 [72 aa], IsletGUARD_THBD_M406L [118 aa, restricted strictly to Route 1 CaO2 arms A and X]) and data/constructs/islet_shield_comp2_comparators_v1_3.fasta (5 Comp-2 polish/Register-3 comparators), backed by scripts/verify_iip0044_foundry_v1_3_biologics.py and docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md (DEC-123)."
+      },
+      {
+        "kind": "changed",
+        "text": "Aligned Gate 30-SHIELD-SPR across IIP-0042 and IIP-0044 (104/104 SHIELD tests, 77/77 mirrored AST symbols, 22/22 unit tests) with mandatory SEC-MALS/DLS co-formulation mixture binding, per-comparator WT15 + 6DFX register controls with distinct peptide lot enforcement, off-target DQ8-glia-gamma1a / CLIP1 / DQ8-trans controls, and pre-registered SHA-256 donor roster locks while keeping frozen LIMS contracts and all 2,160 Layer-1 stacks byte-invariant."
+      }
+    ],
+    "contribution": "IIP-0044"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-11-30",
+    "title": "Whole-graft 3-pathogen × 5-lineage viral safety Gate 0V, dual-evaluator composite release, 3D FVM NW-08 oxygen calibration, and GY-030",
+    "summary": "Wave-5 Track 3 (IIP-0043 / DEC-122, Option-2 Zero-LIMS-Touch): ships executable dual-evaluator composite release wrapper evaluate_gate0v_composite_release.py (87/87 cases) pairing whole-graft 3-pathogen (CVB4-E2, CVB3, HCMV) × 5-lineage viral safety Gate 0V with 5-regime stressed AP1903 Gate 0V-Kill (24/24 outward Decimal bounds, 129/129 adversarial cases), runs 8 live true-3D FVM NW-08 vascular-voxel PDE replays + isolated subprocess measured-OCR trigger (33/33 live dispatch tests), adds +19 Ring-1 / +14 CEG studies + 8 verified CEG cross-links, and registers Idea Graveyard rule GY-030 (30 total rules).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md, scripts/evaluate_gate0v_composite_release.py (87/87 composite cases), and scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py enforcing 3-pathogen × 5-lineage whole-graft viral safety screening, 5-regime stressed AP1903 erasure, strict RFC-8259 Decimal JSON decoding, and GY-030 (OFFGRID_GUARD_020_BETA_ONLY_VIRAL_GATE_AND_UNVERIFIED_STRESSED_AP1903_ERASURE; Idea Graveyard 28 -> 30 rules; DEC-122)."
+      },
+      {
+        "kind": "added",
+        "text": "Verified 8 live true-3D FVM NW-08 vascular-voxel (m_vasc = 1.3164) PDE replays on unrounded >= 15.0 mmHg face floors (R1 390 µm 16.93 mmHg, R2 Design Z 23.77 mmHg, R3P 35 mmHg 19.81 mmHg, R3P VPIO-120 Bed35 true-3D pass 15.10 mmHg) paired with an isolated-subprocess measured-OCR trigger (18/18 trigger + 33/33 live dispatch tests), and folded +19 Ring-1 studies, +14 CEG studies, and 8 verbatim-verified contextual CEG cross-link edges."
+      }
+    ],
+    "contribution": "IIP-0043"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-11-30",
+    "title": "Master 2^20 multi-layer Wave-5 portfolio crosswalk (~67% zero-drug modular), Track-B ATG contingency protocol, and #odds update",
+    "summary": "Wave-5 Track 2 (IIP-0042 / DEC-121, Option-2 Zero-LIMS-Touch): ships exact 2^20 multi-layer portfolio & Foundry crosswalk engine verify_iip0042_master_multilayer_portfolio_crosswalk.py (24/24 IIP-0035 exact parity, 74/74 Gate 30-ATG-XREACT and 104/104 Gate 30-SHIELD-SPR decision tests), sequences Track-A 2-component Islet-SHIELD primary ahead of optional finite Track-B 0.5 mg/kg ATG fallback (locking Design A unconditionally drug-free), folds +11 Ring-1 / +11 CEG studies, and updates /blueprint#odds to surface the Wave-5 staged 100% zero-drug portfolio headline (about 67% / 66.57% modular, 66.01% locked, 70.59% ceiling; 67.21% modular with optional Track-B reset) alongside the unchanged 61.59% five-design and 54.12% core three-design baselines.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Shipped data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json, data/protocols/iip0042_portfolio_and_trackb_side_contract_v0.8.0.json, docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md, and scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py proving the 0.003 checkerboard coupling sign-flip (-0.0569 pp), enforcing Gate 30-ATG-XREACT first (74/74 tests, linked Fab vehicle pre-qualification, uncapped paired retention ratios), locking Design A unconditionally drug-free, and folding +11 Ring-1 / +11 CEG studies + 2 additive CEG deltas (DEC-121)."
+      },
+      {
+        "kind": "changed",
+        "text": "Updated /blueprint#odds, the starter pack, OQ-016, and MCP get_blueprint_overview to surface the audited Wave-5 100% zero-drug staged computational portfolio headline (about 67% modular / 66.57% exact; 66.01% locked; 70.59% ceiling; up to 67.21% modular / 66.65% locked with optional Track-B 0.5 mg/kg ATG reset while Design A remains drug-free) alongside the 61.59% five-design baseline and unchanged 54.12% core three-design baseline."
+      }
+    ],
+    "contribution": "IIP-0042"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-11-30",
+    "title": "Clinical Hurdle-1 audit (Gate 28-A), Core A/B/X Mode-B CIITA CD64t + IL1RN Go scope, Siglec-7/-9 comparator, and GY-029 ST6GAL1 ban",
+    "summary": "Wave-5 Track 1 (IIP-0041 / DEC-120, Option-2 Zero-LIMS-Touch): separates post-release clinical H1 (locked at 88%) from attempted-GMP-lot CMC readiness under Gate 28-A (70/70 CMC/G28A, 61/61 arbitration, 7/7 domain tests), stages 6 Core A/B/X CIITA Exon 5 Mode-B donor sequences (CD64t[1-313] + IL1RN Go scope; CD46 held behind Gate 0V), retains Siglec-7/-9 (LQS8%) as an unfunded research comparator, permanently bans ectopic ST6GAL1 glycan remodeling (GY-029), and adds +8 Ring-1 / +8 CEG primary studies.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md, data/constructs/islet1_abx_cd64t_il1rn_modeb_v0.8.0.fasta (6 staged CIITA Exon 5 donors <= 4,390 bp, Delta K = 0; CD64t[1-313] 0 aa diffs vs UniProt P12314 and 0 engineered Fc-glycan contacts in PDB 4W4O/4X4M), data/protocols/iip0041_abx_cd64t_il1rn_side_contract_v0.8.0.json, and scripts/verify_iip0041_clinical_h1_cd64t_siglec.py (70/70 Gate 28-A/CMC, 61/61 arbitration, 7/7 domain guards; DEC-120)."
+      },
+      {
+        "kind": "added",
+        "text": "Appended permanent Idea Graveyard rule GY-029 (OFFGRID_GUARD_019_ECTOPIC_ST6GAL1_SIALYLTRANSFERASE_NONSPECIFIC_GLYCAN_REMODELING, BLOCK; Bhalerao 2023 PMID:37643018), retained LQS8% Siglec-7/-9 strictly behind pre-cell Gate 28-C0 + cellular Gate 28-C1, and folded +8 primary empirical Ring-1/CEG studies while keeping frozen LIMS contracts and all 2,160 Layer-1 stacks byte-invariant."
+      }
+    ],
+    "contribution": "IIP-0041"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-11-30",
     "title": "Carlsson 2026 citation-only classification, local R1/R2 quote-span guards, and subordinate Hurdle-2 anchor sync",
     "summary": "Credited to giufra (@frafra013): reclassifies Carlsson et al. 2026 (PMID:42430558, NEJM Letter 395(8):825-827) from Project_Summary ('not a published study') to Citation_Only_No_Abstract_Indexed with null abstract, null quote, and null source_span (eliminating the fabricated abstract[0:131] locator and title-echo quote), enforces local R1/R2 provenance guards across extraction, graph, and connector builds, and clarifies single-recipient Hurdle-2 anchoring with zero change to designs, frozen Stage-0 contracts, or live odds (+0.00 pp).",
     "changes": [

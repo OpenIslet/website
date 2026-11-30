@@ -64,7 +64,7 @@ const allowedHostnames = (env: Env): string[] => [...LOCAL_HOSTNAMES, ...publicH
 const stores = new WeakMap<object, BundleStore>();
 function storeFor(env: Env): BundleStore {
   let store = stores.get(env.BUNDLE);
-  if (!store) stores.set(env.BUNDLE, (store = new R2Store(env.BUNDLE)));
+  if (!store) stores.set(env.BUNDLE, (store = new R2Store(env.BUNDLE, 'worker-r2-bundle')));
   return store;
 }
 

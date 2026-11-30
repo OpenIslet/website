@@ -27,11 +27,24 @@ export type StudyFile = Record<string, any>;
 
 export const searchOptions = searchConfig.searchOptions;
 const STUDY_CACHE = 24;
+/**
+ * Per-store immutable-generation cache for heavy read-only indexes (findings, MiniSearch, study index).
+ * Every request still reads and verifies `meta.json` fresh; only when `meta.generation` is set and
+ * `(bundleId, fingerprint)` matches is the already SHA-256-verified parsed index reused across
+ * concurrent calls, keeping 4-way concurrency well under Cloudflare Workers' 128 MB isolate limit.
+ * Retaining at most one generation per store guarantees old generations are eligible for GC immediately.
+ */
+type GenCacheSlot = { key: string; memo: Map<string, Promise<unknown>> };
+const sharedGenCache = new WeakMap<BundleStore, GenCacheSlot>();
+const scopedGenCache = new Map<string, GenCacheSlot>();
 const validPath = (path: string) => /^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(path)
   && path.split('/').every(part => part !== '' && part !== '.' && part !== '..');
-async function sha256(text: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+async function sha256Bytes(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', bytes as BufferSource);
   return [...new Uint8Array(digest)].map(value => value.toString(16).padStart(2, '0')).join('');
+}
+async function sha256(text: string): Promise<string> {
+  return sha256Bytes(new TextEncoder().encode(text));
 }
 
 function freezeMetadata<T>(value: T): T {
@@ -47,6 +60,7 @@ export class Bundle {
   private readonly studies = new Map<string, StudyFile>();
   private readonly inventory = new Map<string, BundleFile>();
   private metaText: string | null = null;
+  private generation: string | null = null;
 
   constructor(
     readonly store: BundleStore,
@@ -70,18 +84,61 @@ export class Bundle {
     return promise;
   }
 
+  /** Shares heavy parsed indexes across concurrent requests on the same immutable `(bundleId, fingerprint)` generation. */
+  private onceShared<T>(key: string, load: () => Promise<T>): Promise<T> {
+    return this.once(key, async () => {
+      const m = await this.meta();
+      if (!m.generation) return load();
+      const cacheKey = `${this.id}:${m.fingerprint}`;
+      const scope = this.store.cacheScope;
+      let slot = scope ? scopedGenCache.get(scope) : sharedGenCache.get(this.store);
+      if (!slot || slot.key !== cacheKey) {
+        slot = { key: cacheKey, memo: new Map() };
+        if (scope) scopedGenCache.set(scope, slot);
+        else sharedGenCache.set(this.store, slot);
+      }
+      let p = slot.memo.get(key) as Promise<T> | undefined;
+      if (!p) {
+        p = load();
+        slot.memo.set(key, p);
+        p.catch(() => {
+          if (slot && slot.memo.get(key) === p) slot.memo.delete(key);
+        });
+      }
+      return p;
+    });
+  }
+
+  private async readStoreBytes(path: string): Promise<Uint8Array | null> {
+    try {
+      if (typeof this.store.readBytes === 'function') return await this.store.readBytes(this.id, path);
+      const txt = await this.store.read(this.id, path);
+      return txt === null ? null : new TextEncoder().encode(txt);
+    } catch {
+      throw new BundleError('Unable to read bundle storage. Please retry.');
+    }
+  }
+
+  private async verifiedBytes(path: string): Promise<Uint8Array> {
+    if (!validPath(path)) throw new BundleError('Invalid bundle file path.');
+    await this.meta();
+    if (path === 'meta.json') return new TextEncoder().encode(this.metaText as string);
+    const pin = this.inventory.get(path);
+    if (!pin) throw new BundleError(`File "${path}" is not listed in the bundle inventory.`);
+    const storePath = this.generation ? `generations/${this.generation}/${path}` : path;
+    const encoded = await this.readStoreBytes(storePath);
+    if (encoded === null) throw new BundleError(`The data bundle "${this.id}" has no file "${path}".`);
+    if (encoded.byteLength !== pin.bytes || await sha256Bytes(encoded) !== pin.sha256) {
+      throw new BundleError(`Bundle integrity/hash mismatch for "${path}". The bundle may be updating; retry with a fresh request.`);
+    }
+    return encoded;
+  }
+
   async text(path: string): Promise<string> {
     if (!validPath(path)) throw new BundleError('Invalid bundle file path.');
     await this.meta();
     if (path === 'meta.json') return this.metaText as string;
-    const pin = this.inventory.get(path);
-    if (!pin) throw new BundleError(`File "${path}" is not listed in the bundle inventory.`);
-    const text = await this.readStore(path);
-    if (text === null) throw new BundleError(`The data bundle "${this.id}" has no file "${path}".`);
-    if (new TextEncoder().encode(text).byteLength !== pin.bytes || await sha256(text) !== pin.sha256) {
-      throw new BundleError(`Bundle integrity/hash mismatch for "${path}". The bundle may be updating; retry with a fresh request.`);
-    }
-    return text;
+    return new TextDecoder().decode(await this.verifiedBytes(path));
   }
 
   json<T>(path: string): Promise<T> {
@@ -120,12 +177,20 @@ export class Bundle {
     const fingerprint = await sha256([...pins.values()].sort((a,b) => a.path < b.path ? -1 : 1)
       .map(pin => `${pin.path}\t${pin.sha256}`).join('\n'));
     if (fingerprint !== meta.fingerprint) throw new BundleError('Bundle inventory fingerprint mismatch.');
+    if (meta.generation !== undefined && (typeof meta.generation !== 'string' || !/^[a-z0-9][a-z0-9._-]{3,63}$/.test(meta.generation))) {
+      throw new BundleError('Invalid bundle metadata generation identifier.');
+    }
     this.inventory.clear();
     for (const [path, pin] of pins) this.inventory.set(path, pin);
+    this.generation = meta.generation ?? null;
     this.metaText = raw;
     return freezeMetadata(meta);
   });
-  studyIndex = () => this.json<StudyIndexRecord[]>('studies/index.json');
+  studyIndex = () => this.onceShared<StudyIndexRecord[]>('studyIndex', async () => {
+    const value = await this.text('studies/index.json');
+    try { return JSON.parse(value) as StudyIndexRecord[]; }
+    catch { throw new BundleError('Invalid JSON in bundle file studies/index.json.'); }
+  });
   versions = () => this.json<VersionsFile>('versions/versions.json');
   rules = () => this.json<GraveyardRule[]>('graveyard/rules.json');
   entries = () => this.json<GraveyardEntry[]>('graveyard/entries.json');
@@ -146,30 +211,40 @@ export class Bundle {
    * quote of it can still be checked.
    */
   findings(): Promise<Finding[]> {
-    return this.once('findings', async () => {
+    return this.onceShared('findings', async () => {
       const ceiling = (await this.meta()).quote_policy?.per_paper_verbatim_ceiling_characters;
       const allowed = typeof ceiling === 'number' && Number.isSafeInteger(ceiling) && ceiling >= 0 ? Math.min(ceiling, 240) : 0;
       const used = new Map<string, number>();
       const all: Finding[] = [];
-      for (const line of (await this.text('findings.jsonl')).split('\n')) {
-        if (!line) continue;
-        const f = JSON.parse(line) as Finding;
-        if (typeof f.quote === 'string') {
-          const total = (used.get(f.pmid) ?? 0) + f.quote.length;
-          if (total > allowed) {
-            all.push({ ...f, quote: null, quote_sha256: f.quote_sha256 ?? (await sha256(f.quote)) });
-            continue;
+      const bytes = await this.verifiedBytes('findings.jsonl');
+      const decoder = new TextDecoder();
+      let pos = 0;
+      while (pos < bytes.byteLength) {
+        let nl = bytes.indexOf(0x0a, pos);
+        if (nl === -1) nl = bytes.byteLength;
+        let end = nl;
+        if (end > pos && bytes[end - 1] === 0x0d) end--;
+        if (end > pos) {
+          const f = JSON.parse(decoder.decode(bytes.subarray(pos, end))) as Finding;
+          if (typeof f.quote === 'string') {
+            const total = (used.get(f.pmid) ?? 0) + f.quote.length;
+            if (total > allowed) {
+              all.push({ ...f, quote: null, quote_sha256: f.quote_sha256 ?? (await sha256(f.quote)) });
+              pos = nl + 1;
+              continue;
+            }
+            used.set(f.pmid, total);
           }
-          used.set(f.pmid, total);
+          all.push(f);
         }
-        all.push(f);
+        pos = nl + 1;
       }
       return all;
     });
   }
 
   findingsByPmid(): Promise<Map<string, Finding[]>> {
-    return this.once('findingsByPmid', async () => {
+    return this.onceShared('findingsByPmid', async () => {
       const by = new Map<string, Finding[]>();
       for (const f of await this.findings()) {
         const list = by.get(f.pmid);
@@ -181,38 +256,70 @@ export class Bundle {
   }
 
   findingsById(): Promise<Map<string, Finding>> {
-    return this.once('findingsById', async () => new Map((await this.findings()).map((f) => [f.id, f] as const)));
+    return this.onceShared('findingsById', async () => {
+      const m = new Map<string, Finding>();
+      for (const f of await this.findings()) m.set(f.id, f);
+      return m;
+    });
   }
 
   studyByPmid(): Promise<Map<string, StudyIndexRecord>> {
-    return this.once('studyByPmid', async () => new Map((await this.studyIndex()).map((s) => [s.pmid, s] as const)));
+    return this.onceShared('studyByPmid', async () => {
+      const m = new Map<string, StudyIndexRecord>();
+      for (const s of await this.studyIndex()) m.set(s.pmid, s);
+      return m;
+    });
+  }
+
+  /** Lookup map resolving PMID, queue_id, NCT, DOI, SPL set id, or shard_key to the canonical StudyIndexRecord. */
+  studyByAnyId(): Promise<Map<string, StudyIndexRecord>> {
+    return this.onceShared('studyByAnyId', async () => {
+      const m = new Map<string, StudyIndexRecord>();
+      for (const s of await this.studyIndex()) {
+        const keys = [s.pmid, s.queue_id, s.id_value, s.shard_key, s.doi].filter((k): k is string => Boolean(k));
+        for (const k of keys) {
+          m.set(k, s);
+          m.set(k.toLowerCase(), s);
+        }
+      }
+      return m;
+    });
   }
 
   /** The full-text search index over studies and findings, loaded from the bundle (built by the bundle script). */
   search(): Promise<MiniSearch> {
-    return this.once('search', async () =>
+    return this.onceShared('search', async () =>
       MiniSearch.loadJSON(await this.text('search/index.json'), { fields: searchConfig.fields, idField: searchConfig.idField }),
     );
   }
 
-  /** One study's full record, or null if the bundle has no such study. Recently used studies stay in memory. */
-  async study(pmid: string): Promise<StudyFile | null> {
-    const cached = this.studies.get(pmid);
-    if (cached) return cached;
-    if (!/^\d{1,9}$/.test(pmid)) return null;
+  /** One study's full record (by PMID, NCT, DOI, SPL set id, queue_id, or shard key), or null if absent. */
+  async study(idInput: string): Promise<StudyFile | null> {
+    const raw = String(idInput ?? '').trim();
+    if (!raw || raw.length > 200) return null;
     await this.meta();
-    const path = `studies/${pmid}.json`;
+    let shard: string | null = null;
+    if (this.inventory.has('studies/index.json')) {
+      const byAny = await this.studyByAnyId();
+      const rec = byAny.get(raw) ?? byAny.get(raw.toLowerCase());
+      shard = rec?.shard_key ?? null;
+    }
+    if (!shard && /^[A-Za-z0-9._-]{1,100}$/.test(raw)) shard = raw;
+    if (!shard) return null;
+    const cached = this.studies.get(shard);
+    if (cached) return cached;
+    const path = `studies/${shard}.json`;
     if (!this.inventory.has(path)) return null;
     const text = await this.text(path);
     const record = JSON.parse(text) as StudyFile;
-    this.studies.set(pmid, record);
+    this.studies.set(shard, record);
     if (this.studies.size > STUDY_CACHE) this.studies.delete(this.studies.keys().next().value as string);
     return record;
   }
 
   /** Withheld quotes, found by the fingerprint of the original sentence. Used to check a contributor's quote. */
   quoteFingerprints(): Promise<Map<string, Finding[]>> {
-    return this.once('quoteFingerprints', async () => {
+    return this.onceShared('quoteFingerprints', async () => {
       const by = new Map<string, Finding[]>();
       for (const f of await this.findings()) if (f.quote_sha256) by.set(f.quote_sha256, [...(by.get(f.quote_sha256) ?? []), f]);
       return by;

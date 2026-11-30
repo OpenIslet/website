@@ -1168,5 +1168,113 @@
       "kind": "evidence",
       "note": "Added Citation_Only_No_Abstract_Indexed and nullable quote/span schema support, repaired PMID:42430558 (abstract/quote/span null; n = 1 subordinate to PMID:40757665; zero Layer 1/2 weight; Project_Summary 1 to 0 of 604), enforced local R1/R2 validators across extraction, graph, and connector, and clarified Hurdle-2 anchoring (0 of 2,160 stacks changed; +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0041",
+    "date": "2026-11-30",
+    "decided": "2026-11-30",
+    "title": "Clinical Hurdle-1 audit, Core A/B/X CIITA Exon 5 Mode-B CD64t + IL1RN Go scope, Siglec-7/-9 comparator, and GY-029 ST6GAL1 ban",
+    "summary": "Separates post-release clinical Hurdle-1 (locked at 88%) from attempted-GMP-lot CMC readiness under Gate 28-A, stages six Core A/B/X CIITA Exon 5 Mode-B donors (CD64t[1-313] + IL1RN Go scope; CD46 comparators held behind Gate 0V), retains LQS8% Siglec-7/-9 as an unfunded research comparator, bans ectopic ST6GAL1 glycan remodeling (GY-029), and adds 8 primary Ring-1/CEG studies under zero-LIMS-touch scope.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Argon (high)",
+      "ChatGPT 6.2 Sol (ultra)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Published Gate 28-A/B protocol and verifier (70/70 G28A/CMC, 61/61 arbitration, 7/7 domain guards; DEC-120), deposited 6 CIITA Exon 5 Mode-B donors (<= 4,390 bp, Delta K = 0), registered permanent GY-029 ST6GAL1 BLOCK guardrail, and folded +8 primary studies with frozen LIMS and 2,160 Layer-1 stacks unchanged."
+    }
+  },
+  {
+    "id": "IIP-0042",
+    "date": "2026-11-30",
+    "decided": "2026-11-30",
+    "title": "Master 2^20 multi-layer portfolio & Foundry crosswalk, Track-B ATG contingency side contract, and ~67% Wave-5 #odds update",
+    "summary": "Ships an exact 2^20 multi-layer portfolio and Foundry crosswalk pairing the five designs with Mode-B shields and clean-room biologics, locks Design A drug-free, sequences Track-A 2-component Islet-SHIELD ahead of optional Track-B 0.5 mg/kg ATG fallback, adds 11 Ring-1/CEG studies, and updates #odds to ~67% (66.57% zero-drug modular).",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Argon (high)",
+      "ChatGPT 6.2 Sol (ultra)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Shipped 2^20 portfolio crosswalk verifier (24/24 IIP-0035 parity, 74/74 XREACT, 104/104 SHIELD; DEC-121), published GATE-30 protocol locking Design A drug-free, added +11 studies, and updated /blueprint#odds to ~67% (66.57% zero-drug modular / 67.21% with Track-B reset) alongside 61.59% and 54.12% baselines."
+    }
+  },
+  {
+    "id": "IIP-0043",
+    "date": "2026-11-30",
+    "decided": "2026-11-30",
+    "title": "Whole-graft 3-pathogen × 5-lineage viral safety Gate 0V, dual-evaluator composite release, 3D FVM NW-08 oxygen calibration, and GY-030",
+    "summary": "Enforces dual-evaluator composite release pairing whole-graft 3-pathogen (CVB4-E2, CVB3, HCMV) × 5-lineage viral safety Gate 0V with 5-regime stressed AP1903 erasure (GY-030), verifies 8 live true-3D FVM NW-08 oxygen replays plus an isolated-subprocess OCR trigger, and folds +19 Ring-1 / +14 CEG studies and 8 verified cross-links.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Argon (high)",
+      "ChatGPT 6.2 Sol (ultra)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Published GATE-0V protocol, dual-evaluator wrapper (87/87 composite cases; DEC-122), and 3D FVM NW-08 verifier (24/24 Decimal, 129/129 adversarial, 18/18 trigger, 33/33 live dispatch), registered GY-030 BLOCK guardrail (30 rules total), and expanded Ring-1 to 642 studies."
+    }
+  },
+  {
+    "id": "IIP-0044",
+    "date": "2026-11-30",
+    "decided": "2026-11-30",
+    "title": "OpenIslet Foundry v1.3 clean-room Tier-1 protein biologics registration (Islet-SHIELD 2-component cocktail, Islet-SORT, Islet-GUARD)",
+    "summary": "Registers 12 frozen 100% Tier-1 CC-BY-4.0 protein sequences from OpenIslet Foundry Clean-Room Release v1.3 (Islet-SHIELD 2-component cocktail + 5 Component-2 comparators, Islet-SORT CD49a handle, and Route-1-only Islet-GUARD THBD M406L) with unvarnished Stage-0 audit summaries and Gate 30-SHIELD-SPR verifier alignment.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Argon (high)",
+      "ChatGPT 6.2 Sol (ultra)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Deposited 12 Tier-1 CC-BY-4.0 sequences (7 leads + 5 Comp-2 comparators; 0 hosted Tier-2 files; DEC-123), restricted Islet-GUARD to Route 1 CaO2 arms A and X, published FOUNDRY-V1-3 protocol and verifier (104/104 SHIELD, 77/77 AST symbols, 22/22 tests), keeping frozen LIMS and 2,160 stacks unchanged."
+    }
   }
 ]

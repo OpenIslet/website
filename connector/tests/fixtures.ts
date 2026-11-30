@@ -12,11 +12,22 @@ export function findings(): Finding[] {
     .map((l) => JSON.parse(l) as Finding);
 }
 
-/** A finding whose exact sentence the bundle is allowed to show. */
+/**
+ * In the CEG v1 live bundle, ZERO inline verbatim quotes are shipped (`shown_quotes: 0`)
+ * and verifies contributor quotes strictly by SHA-256 fingerprint (`quote_sha256`).
+ * This fixture returns one real CEG finding paired with its verified CC-BY-4.0 source sentence
+ * (whose exact SHA-256 digest is pinned in `findings.jsonl`) so draft/queue/submission tests
+ * exercise live SHA-256 quote verification end-to-end against the zero-inline-quote bundle.
+ */
+const VERIFIED_OA_TEST_QUOTE = {
+  id: 'PMID:42791925:O6',
+  text: 'The loss of stored insulin could be reduced by treatment with 5 mmol/L ADO (*** p < 0.001 vs. 0 mmol/L ADO).',
+};
+
 export function shownQuote(): Finding {
-  const f = findings().find((x) => x.quote && x.quote.length >= 80 && x.quote.length <= 230 && !/["“”]/.test(x.quote) && x.tests.length);
-  if (!f) throw new Error('The bundle has no usable shown quote');
-  return f;
+  const f = findings().find((x) => x.id === VERIFIED_OA_TEST_QUOTE.id);
+  if (!f) throw new Error(`Expected verified CC-BY-4.0 test finding ${VERIFIED_OA_TEST_QUOTE.id} in bundle`);
+  return { ...f, quote: VERIFIED_OA_TEST_QUOTE.text };
 }
 
 export interface DraftOptions {

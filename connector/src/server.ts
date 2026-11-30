@@ -269,19 +269,20 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
       serve(version, async (b) => {
         const r = await conflictingEvidence(b, gene, per_side ?? 6);
         if (!r.found) return problem(`"${r.asked}" is not one of the genes the project tags.`, [`Genes that are: ${r.suggestions.join(', ')}.`, 'Use search_studies with a query to look for it as ordinary text.']);
+        const idLabel = (id: string) => (/^\d+$/.test(id) ? `PMID ${id}` : id);
         const line = (f: (typeof r.improved)[number]) =>
-          `- **${f.cite}** (${f.evidence_level.toLowerCase()}; PMID ${f.pmid}): ${findingLine(f)}`;
+          `- **${f.cite}** (${f.evidence_level.toLowerCase()}; ${idLabel(f.pmid)}${f.attribution_scope && f.attribution_scope !== 'direct_cited_outcome' ? `; ${f.attribution_scope.replace(/_/g, ' ')}` : ''}): ${findingLine(f)}`;
         const c = r.counts;
         const summary =
-          `${r.gene}: ${c.total} ${c.total === 1 ? 'finding names' : 'findings name'} it, from ${c.studies} ${c.studies === 1 ? 'study' : 'studies'}. ${c.improved} show the change improved the outcome, ${c.impaired} show it impaired the outcome, and ${c.no_clear_effect} show no clear difference. ` +
-          (r.disagree ? 'The evidence points both ways, so a claim about this gene should say which outcome and which kind of cell it is about.' : c.total ? 'The evidence does not conflict, but check how strong it is.' : 'There is no direct finding to weigh.');
+          `${r.gene}: ${c.studies} primary empirical ${c.studies === 1 ? 'study tests' : 'studies test'} it directly (${c.improved} supporting, ${c.impaired} contradicting, ${c.qualifying} scope-qualifying, ${c.mixed} mixed across endpoints, ${c.upgrade_only} upgrade-hypothesis only). ` +
+          (r.disagree ? 'The evidence includes both supporting results and contradictions or scope caveats, so any claim about this gene should specify the exact outcome, species/cell model, and single-gene vs combined-product scope.' : c.total ? 'The recorded evidence does not conflict, but check the fidelity tier and transfer limits.' : 'There is no direct empirical finding to weigh.');
         const body =
           md.h(1, `${r.gene}: evidence for and against`) +
           (r.gates.length ? `\n*Roles in the design:* ${andList(r.gates)}.\n` : '') +
-          `\n${md.h(2, `Improved the outcome (${c.improved})`)}${r.improved.map(line).join('\n') || 'None.'}\n\n${md.h(2, `Impaired the outcome (${c.impaired})`)}${r.impaired.map(line).join('\n') || 'None.'}\n` +
-          (r.tradeoffs.length ? `\n${md.h(2, 'Trade-offs between tests the project recorded in these studies')}${md.bullets(r.tradeoffs.map((t) => `${t.cite} (PMID ${t.pmid}): ${t.kind}: acting on ${t.primary} affected ${t.secondary}.`))}` : '') +
-          `\n"Improved" and "impaired" describe what the study reported about the change it made, as the project recorded it from the study's own sentence. Best evidence (human, in the body) comes first. Showing up to ${r.shown_per_side} on each side.`;
-        return { summary, body, data: { gene: r.gene, counts: c, disagree: r.disagree, improved: r.improved, impaired: r.impaired, tradeoffs: r.tradeoffs, roles: r.gates } };
+          `\n${md.h(2, `Supporting Blueprint direction (${r.improved.length} shown; ${c.improved} support-only, ${c.mixed} mixed)`)}${r.improved.map(line).join('\n') || 'None.'}\n\n${md.h(2, `Hard empirical contradictions (${r.impaired.length} shown; ${c.impaired} contradiction-only)`)}${r.impaired.map(line).join('\n') || 'None.'}\n\n${md.h(2, `Scope qualifications & context trade-offs (${r.qualifying.length} shown; ${c.qualifying} qualification-only, ${c.mixed} mixed)`)}${r.qualifying.map(line).join('\n') || 'None.'}\n` +
+          (r.tradeoffs.length ? `\n${md.h(2, 'Trade-offs between tests recorded in these studies')}${md.bullets(r.tradeoffs.map((t) => `${t.cite} (${t.pmid ? idLabel(t.pmid) : 'unindexed'}): ${t.kind}: acting on ${t.primary} affected ${t.secondary}.`))}` : '') +
+          `\nPolarity reflects Blueprint-oriented Context-Evidence Graph edges joined strictly to each edge's cited outcomes and compared arms (never substring matches in target labels). Hard empirical contradictions are counted separately from scope qualifications. Best evidence (human, in the body) comes first. Showing up to ${r.shown_per_side} per category.`;
+        return { summary, body, data: { gene: r.gene, counts: c, disagree: r.disagree, improved: r.improved, impaired: r.impaired, qualifying: r.qualifying, tradeoffs: r.tradeoffs, roles: r.gates } };
       }),
   );
 
@@ -547,10 +548,10 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
   server.registerResource(
     'study',
     new ResourceTemplate('openislet://study/{pmid}', { list: undefined }),
-    { title: 'A study', description: 'One study\'s full record by PubMed ID.', mimeType: 'application/json' },
+    { title: 'A study', description: 'One study\'s sanitized Context-Evidence Graph record by PubMed ID, NCT ID, DOI, SPL set ID, or queue ID.', mimeType: 'application/json' },
     async (uri, { pmid }) => {
       const record = await active().study(String(pmid));
-      return text(uri, 'application/json', record ? JSON.stringify(record) : JSON.stringify({ error: `No study with PubMed ID ${pmid}.` }));
+      return text(uri, 'application/json', record ? JSON.stringify(record) : JSON.stringify({ error: `No study matching identifier ${pmid}.` }));
     },
   );
 

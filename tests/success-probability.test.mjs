@@ -109,6 +109,14 @@ test('structured two-route, legacy three-slot 2^12, and staged five-arm 2^20 por
   assert.equal(s.fiveArmStagedCeilingPct, 66.41);
   assert.equal(s.fiveArmNestedLockedPct, 63.41);
   assert.equal(s.fiveArmNestedModularPct, 64.46);
+  assert.equal(s.wave5Comp1ZeroDrugLockedPct, 64.47);
+  assert.equal(s.wave5Comp1ZeroDrugModularPct, 65.04);
+  assert.equal(s.wave5ZeroDrugLockedPct, 66.01);
+  assert.equal(s.wave5ZeroDrugModularPct, 66.57);
+  assert.equal(s.wave5ZeroDrugCeilingPct, 70.59);
+  assert.equal(s.wave5WithResetLockedPct, 66.65);
+  assert.equal(s.wave5WithResetModularPct, 67.21);
+  assert.equal(s.wave5WithResetCeilingPct, 71.27);
   assert.ok(s.sharedAxLockedPct < s.legacyThreeSlotLockedPct);
   assert.ok(s.sharedAxLockedPct < s.sharedAxModularPct);
   assert.ok(s.legacyThreeSlotModularPct < s.commonShockCeilingPct);
@@ -116,7 +124,15 @@ test('structured two-route, legacy three-slot 2^12, and staged five-arm 2^20 por
   assert.ok(s.fiveArmStagedLockedPct < s.fiveArmStagedModularPct);
   assert.ok(s.fiveArmStagedModularPct < s.fiveArmNestedModularPct);
   assert.ok(s.fiveArmStagedModularPct < s.fiveArmStagedCeilingPct);
+  assert.ok(s.fiveArmStagedModularPct < s.wave5Comp1ZeroDrugModularPct);
+  assert.ok(s.wave5Comp1ZeroDrugModularPct < s.wave5ZeroDrugModularPct);
+  assert.ok(s.wave5ZeroDrugLockedPct < s.wave5ZeroDrugModularPct);
+  assert.ok(s.wave5ZeroDrugModularPct < s.wave5WithResetModularPct);
+  assert.ok(s.wave5ZeroDrugModularPct < s.wave5ZeroDrugCeilingPct);
+  assert.ok(s.wave5WithResetModularPct < s.wave5WithResetCeilingPct);
   assert.equal(odds.wholePercent(s.fiveArmStagedModularPct), 62);
+  assert.equal(odds.wholePercent(s.wave5ZeroDrugModularPct), 67);
+  assert.equal(odds.wholePercent(s.wave5WithResetModularPct), 67);
 });
 
 test('a slip in the file stops the build with a clear message', async () => {
@@ -143,8 +159,8 @@ test('a slip in the file stops the build with a clear message', async () => {
 test('the page takes its numbers from the file, so none of the figures is typed into the page', async () => {
   const section = await readFile(join(root, 'src/components/Odds.astro'), 'utf8');
   const markup = section.slice(0, section.indexOf('<style>'));
-  assert.ok(!/\b(21|26|27|28|31|34|36|37|43|51|53|54|56|61|62|64)\s*%/.test(markup), 'a combined figure is written into the section instead of being worked out');
-  assert.ok(!/\b(50\.78|54\.12|52\.59|55\.63|57\.92|60\.64|61\.59|66\.41|63\.41|64\.46)\s*%/.test(markup), 'a portfolio scenario figure is written into the section instead of being worked out');
+  assert.ok(!/\b(21|26|27|28|31|34|36|37|43|51|53|54|56|61|62|64|65|66|67|71)\s*%/.test(markup), 'a combined figure is written into the section instead of being worked out');
+  assert.ok(!/\b(50\.78|54\.12|52\.59|55\.63|57\.92|60\.64|61\.59|66\.41|63\.41|64\.46|64\.47|65\.04|66\.01|66\.57|70\.59|66\.65|67\.21|71\.27)\s*%/.test(markup), 'a portfolio scenario figure is written into the section instead of being worked out');
   for (const g of odds.oddsGates) {
     for (const key of ['singleArmPct', 'designBPct', 'designXPct', 'designYPct', 'designD1Pct', 'threeArmPct']) {
       assert.ok(!markup.includes(`>${g[key]}%<`), `${g.id} ${key} is written into the section`);

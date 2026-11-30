@@ -27,30 +27,48 @@
     "for": "Scientists and reviewers"
   },
   {
+    "group": "read",
+    "title": "Gate 28 protocol: Clinical H1 audit & Mode-B CD64t + IL1RN",
+    "path": "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 protocol (IIP-0041 / DEC-120) separating post-release H1 from attempted-GMP-lot CMC readiness and specifying the Core A/B/X CIITA Exon 5 Mode-B CD64t + IL1RN Go scope and Siglec-7/-9 comparator.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 30 protocol: 2^20 portfolio & Track-B ATG contingency",
+    "path": "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 protocol (IIP-0042 / DEC-121) sequencing Track-A 2-component Islet-SHIELD (Gate 30-SHIELD-SPR) ahead of conditional Track-B 0.5 mg/kg ATG fallback (Gate 30-ATG-XREACT first; Design A unconditionally drug-free).",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 0V protocol: Whole-graft viral safety & 3D FVM NW-08 oxygen",
+    "path": "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 protocol (IIP-0043 / DEC-122) enforcing 3-pathogen × 5-lineage whole-graft viral screening, 5-regime stressed AP1903 safety-switch kill, and true 3D FVM NW-08 oxygen calibration.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Foundry v1.3 clean-room protein biologics protocol",
+    "path": "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 Tier-1 open-weights registration and bench qualification protocol (IIP-0044 / DEC-123) for the 2-component Islet-SHIELD cocktail, Islet-SORT, and Route-1 Islet-GUARD.",
+    "for": "Scientists and reviewers"
+  },
+  {
     "group": "check",
     "title": "Context–Evidence Graph ({{cegStudies}} typed records)",
     "path": "data/extracted/context_evidence_graph_v1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "{{cegStudies}} typed evidence records ({{cegEmpiricalStudies}} primary empirical studies plus {{cegNonEmpiricalStudies}} non-empirical or duplicate records across six classes), {{cegArms}} experimental and control groups, {{cegOutcomes}} structured outcomes and {{cegLinks}} links to blueprint checkpoints, screened from {{cegScreened}} candidate records.",
-    "for": "Scientists and developers"
-  },
-  {
-    "group": "check",
-    "title": "All findings",
-    "path": "data/extracted/ring1_atomic_effects_v0.5.jsonl",
-    "license": "CC-BY-4.0",
-    "format": "JSON Lines",
-    "what": "Every finding pulled out of the studies, one per line, with its source and quotations where sharing is allowed.",
-    "for": "Scientists and developers"
-  },
-  {
-    "group": "check",
-    "title": "How the studies link together",
-    "path": "data/extracted/cross_study_discovery_graph.json",
-    "license": "CC-BY-4.0",
-    "format": "JSON",
-    "what": "The web of connections between studies and genes, for exploring the evidence as a network.",
+    "what": "{{cegStudies}} typed evidence records ({{cegEmpiricalStudies}} primary empirical studies plus {{cegNonEmpiricalStudies}} non-empirical or duplicate records across six classes and the canonical 8-tier fidelity taxonomy), {{cegArms}} experimental and control groups, {{cegOutcomes}} structured outcomes and {{cegLinks}} links to blueprint checkpoints, screened from {{cegScreened}} candidate records. Sole live evidence database for OpenIslet MCP tools.",
     "for": "Scientists and developers"
   },
   {
@@ -106,6 +124,42 @@
     "format": "JSON",
     "what": "Exact 2²⁰ five-design computational odds model adding staged patient-derived Design D (Autologous D1b-Auto-C v2) alongside Designs A, B, X and Design Y.",
     "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Wave-5 multi-layer portfolio & Foundry crosswalk (2²⁰)",
+    "path": "data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Audited 2²⁰ Wave-5 computational portfolio crosswalk (IIP-0042) pairing the five designs with Mode-B CD64t + IL1RN, 65 µm bilayers, Foundry v1.3 clean-room biologics (~67% zero-drug modular), and optional Track-B reset.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Core A/B/X Mode-B CIITA CD64t + IL1RN DNA sequences",
+    "path": "data/constructs/islet1_abx_cd64t_il1rn_modeb_v0.8.0.fasta",
+    "license": "CC-BY-4.0",
+    "format": "FASTA",
+    "what": "Six staged single-AAV6 CIITA Exon 5 Mode-B donor sequences (IIP-0041): primary CD64t[1-313] + IL1RN Go scope plus symmetric single-gene and held CD46 comparators.",
+    "for": "Wet-lab scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Foundry v1.3 clean-room protein leads (7 sequences)",
+    "path": "data/constructs/openislet_cleanroom_v1_3_all_leads.fasta",
+    "license": "CC-BY-4.0",
+    "format": "FASTA",
+    "what": "100% Tier-1 CC-BY-4.0 protein lead sequences (IIP-0044): Islet-SHIELD Component 1 (QF09_pI2) & Component 2 (Comp2_T006), Islet-SORT (CD49a t003_s10), and Route-1 Islet-GUARD (THBD M406L).",
+    "for": "Wet-lab scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Islet-SHIELD Component 2 bench comparators (5 sequences)",
+    "path": "data/constructs/islet_shield_comp2_comparators_v1_3.fasta",
+    "license": "CC-BY-4.0",
+    "format": "FASTA",
+    "what": "Five Tier-1 CC-BY-4.0 Component 2 polish and Register-3 comparator sequences (SHIELD2_QQ, R3_shv2_stk1, SH2_MP01, SH2_MP06, SH2_MP08) for parallel Gate 30-SHIELD-SPR screening (IIP-0044).",
+    "for": "Wet-lab scientists and developers"
   },
   {
     "group": "check",

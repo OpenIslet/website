@@ -9,6 +9,7 @@ export interface BundleFile {
 export interface Meta {
   schema: string;
   id: string;
+  generation?: string;
   name: string;
   family: string;
   frozen: boolean;
@@ -34,6 +35,12 @@ export interface Meta {
     citation_only_no_quote?: number;
     shown_quotes: number;
     note: string;
+    quote_index?: {
+      indexed_outcomes: number;
+      distinct_quote_digests: number;
+      matchable_quote_spans: number;
+      missing_primary_digest: number;
+    };
     guard: {
       description: string;
       withheld: { outcome_wording: number; modifier_conditions: number; variant_descriptions: number; residual_wording: number };
@@ -51,6 +58,12 @@ export type Direction = 'protective' | 'deleterious' | 'neutral';
 
 export interface StudyIndexRecord {
   pmid: string;
+  queue_id?: string;
+  id_type?: string;
+  id_value?: string;
+  shard_key?: string;
+  record_class?: string;
+  has_human_outcomes?: boolean;
   title: string;
   first_author: string;
   senior_author: string;
@@ -72,36 +85,54 @@ export interface StudyIndexRecord {
   url: string;
 }
 
+export interface EdgeAttribution {
+  edge_id: string;
+  relation: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis';
+  genes: string[];
+  scope: string;
+  target?: string;
+}
+
 export interface Finding {
   id: string;
   pmid: string;
+  queue_id?: string;
   cite: string;
   factor: string;
-  comparator: string;
+  comparator?: string;
   outcome: string;
   domain: string;
   tests: string[];
   direction: Direction;
-  penalty: boolean;
+  penalty?: boolean;
   /** The exact sentence, only where the bundle may show it. Otherwise null. */
   quote: string | null;
   /** SHA-256 of the original sentence, kept where the quote is withheld. */
   quote_sha256: string | null;
-  span: string | null;
-  table: string | null;
+  span: string;
+  table?: string | null;
   stat: {
     type: string;
-    unit: string | null;
-    p: number | null;
+    unit?: string | null;
+    p?: number | null;
     p_relation?: string | null;
     p_bound?: number | null;
-    effect: number | null;
-    treatment_mean: number | null;
-    control_mean: number | null;
-    treatment_n: number | null;
-    control_n: number | null;
+    effect?: number | null;
+    treatment_mean?: number | null;
+    control_mean?: number | null;
+    treatment_n?: number | null;
+    control_n?: number | null;
   };
   tier: string;
+  outcome_tier?: string;
+  outcome_provenance?: string;
+  requires_figure_digitization?: boolean;
+  blueprint_polarity?: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis' | null;
+  edge_ids?: string[];
+  edge_genes?: string[];
+  edge_attributions?: EdgeAttribution[];
+  attribution_scope?: string;
+  target_gate_or_module?: string;
   genes: string[];
 }
 

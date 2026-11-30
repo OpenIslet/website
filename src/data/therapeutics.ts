@@ -510,7 +510,7 @@ export const programs: ProgramProfile[] = [
       gapsToAddress:
         'Verify that T006 stays monomeric alone and mixed with QF09_pI2 (SEC-MALS), settle the flagged look-alike peptides (Comp. 1: 3 peptides; Comp. 2: DQ8-glia-γ1a) and secondary-engine disagreement by SPR/BLI, and test native WT InsB:9–23 vs stabilized Register-3 mimotope binding.',
       wetLabNext:
-        'Synthesize QF09_pI2 + IsletSHIELD_Comp2_T006 (plus the 5 shipped Component 2 polish/Register-3 comparators) in E. coli for SEC-MALS monomer/cocktail verification and a single SPR/BLI selectivity panel.',
+        'Synthesize QF09_pI2 + IsletSHIELD_Comp2_T006 (plus the 5 shipped Component 2 polish/Register-3 comparators) in E. coli for Gate 30-SHIELD-SPR (IIP-0042 / IIP-0044): per-mixture SEC-MALS/DLS monomer and 1:1 co-formulation check, full SPR/BLI off-target selectivity panel, and rostered T1D donor blockade ahead of any optional Track-B low-dose ATG contingency.',
     },
     cocktailComponents: [
       {
@@ -647,7 +647,7 @@ export const programs: ProgramProfile[] = [
     ],
     whatThisMeansForIslet1: {
       ifItWorks:
-        'A targeted durability upgrade without double-counting: Design X already budgets an all-human THBD cuff (and Design Y avoids CaO₂ beads), so swapping in oxidation-resistant M406L keeps that cuff active under CaO₂ peroxide and Day-1 ROS — a real engineering gain, though a smaller incremental shift on portfolio odds than cracking Hurdle 3’s indirect autoimmune ceiling with Islet-SHIELD.',
+        'A targeted durability upgrade without double-counting: registered under IIP-0044 strictly for Route 1 CaO₂ arms (Designs A and X only; peroxide-free Designs B, Y and D exclude it), swapping in oxidation-resistant M406L keeps the all-human THBD cuff active under CaO₂ peroxide and Day-1 ROS — a real engineering gain, though a smaller incremental shift on portfolio odds than cracking Hurdle 3’s indirect autoimmune ceiling with Islet-SHIELD.',
       gapsToAddress:
         'Confirm oxidized protein C cofactor activity in-house on mammalian-folded EGF4–6 M406L in physiological Ca²⁺ buffer.',
       wetLabNext:

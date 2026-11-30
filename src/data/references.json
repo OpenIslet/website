@@ -170,6 +170,22 @@
     "year": 2000,
     "doi": "10.1128/jvi.74.18.8732-8739.2000"
   },
+  "11024144": {
+    "pmid": "11024144",
+    "title": "Persistent infection of human pancreatic islets by coxsackievirus B is associated with alpha interferon synthesis in beta cells.",
+    "authors": [
+      "Chehadeh W",
+      "Kerr-Conte J",
+      "Pattou F",
+      "Alm G",
+      "Lefebvre J",
+      "Wattré P",
+      "Hober D"
+    ],
+    "journal": "Journal of virology",
+    "year": 2000,
+    "doi": "10.1128/jvi.74.21.10153-10164.2000"
+  },
   "11696543": {
     "pmid": "11696543",
     "title": "Control of insulin mRNA stability in rat pancreatic islets. Regulatory role of a 3'-untranslated region pyrimidine-rich sequence.",
@@ -1956,7 +1972,7 @@
       "Abel L",
       "Casanova JL"
     ],
-    "journal": "Sci Immunol",
+    "journal": "Science immunology",
     "year": 2018,
     "doi": "10.1126/sciimmunol.aau8714"
   },
@@ -3237,6 +3253,14 @@
     "year": 2023,
     "doi": "10.1002/btm2.10520"
   },
+  "37643018": {
+    "pmid": "37643018",
+    "title": "ST6GAL1 sialyltransferase promotes acinar to ductal metaplasia and pancreatic cancer progression.",
+    "authors": [],
+    "journal": "JCI Insight",
+    "year": 2023,
+    "doi": "10.1172/jci.insight.161563"
+  },
   "37675979": {
     "pmid": "37675979",
     "title": "Biophysical characterization of PVR family interactions and therapeutic antibody recognition to TIGIT.",
@@ -3896,6 +3920,28 @@
     "year": 2025,
     "doi": "10.1038/s41467-025-62568-2"
   },
+  "40976248": {
+    "pmid": "40976248",
+    "title": "Minimum effective low dose of antithymocyte globulin in people aged 5-25 years with recent-onset stage 3 type 1 diabetes (MELD-ATG): a phase 2, multicentre, double-blind, randomised, placebo-controlled, adaptive dose-ranging trial.",
+    "authors": [
+      "Mathieu C",
+      "Wych J",
+      "Hendriks AEJ",
+      "Van Ryckeghem L",
+      "Tree T",
+      "Chmura P",
+      "Möller C",
+      "Casteels K",
+      "Danne T",
+      "Reschke F",
+      "Šmigoc Schweiger D",
+      "Battelino T",
+      "et al."
+    ],
+    "journal": "Lancet (London, England)",
+    "year": 2025,
+    "doi": "10.1016/S0140-6736(25)01674-5"
+  },
   "41201433": {
     "pmid": "41201433",
     "title": "A differentiated and durable allogeneic strategy applicable to cell therapies.",
@@ -4331,5 +4377,13 @@
     "journal": "Bioengineering (Basel)",
     "year": 2026,
     "doi": "10.3390/bioengineering13091053"
+  },
+  "42875686": {
+    "pmid": "42875686",
+    "title": "Checkpoint-Directed Glycoengineering Reprograms the Vascular Lumen for Siglec-Mediated Immune Regulation.",
+    "authors": [],
+    "journal": "Adv Sci (Weinh)",
+    "year": 2026,
+    "doi": "10.1002/advs.78124"
   }
 }
