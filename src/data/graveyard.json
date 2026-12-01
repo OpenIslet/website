@@ -376,14 +376,14 @@
   {
     "id": "GY-009",
     "source": "GRAVEYARD_009_",
-    "title": "A resting B2M promoter may give too little HLA-E and CD47 in the first hours",
+    "title": "Resting Hour-0 HLA-E and CD47 density at B2M may start too low before inflammation arrives",
     "tests": [
       "3"
     ],
-    "idea": "Assume the natural B2M promoter gives 180,000 to 220,000 CD47 molecules per cell, as seen in cells made with a virus.",
-    "why": "Resting beta cells make little B2M, so HLA-E and CD47 may be too low in the first 72 hours, when natural killer cells and macrophages attack.",
-    "check": "Count CD47 and HLA-E per cell on resting and inflamed cells, then test the cells against natural killer cells and macrophages.",
-    "instead": "Measure the level before relying on it. If it is too low, add a steady “on” switch such as GAPDH or AAVS1.",
+    "idea": "Assume that inserting HLA-E and CD47 at the B2M locus automatically reaches inhibitory resting levels (>= 15,000 HLA-E and >= 200,000 CD47 molecules per cell) without measuring the active internal promoters (Arm 1B / Embodiment A* / S10 panel: inducible Syn_5xISRE_minP for HLA-E and constitutive EEF1A1-core for CD47; Arm 1A: constitutive EEF1A1-core with 2A) or endogenous B2M expression in unmaterialized comparators (X2=-1 and 3,459-bp promoter-trapped Arm 1C).",
+    "why": "Neither materialized B2M construct uses the native B2M promoter (rescoped in IIP-0048). In Arm 1B, Embodiment A* and all 20 S10 comparators, HLA-E is driven by an inflammation-dependent 5xISRE-minP switch whose resting Layer-2 estimate (11,772 copies/cell; legacy 10,890) sits below the 15,000 release gate before inflammation begins, while internal promoters can also lose activity through DNA methylation (OQ-019) and Arm 1A carries ~5% 2A readthrough. Endogenous B2M remains relevant only for unmaterialized comparators (X2=-1, promoter-trapped Arm 1C) and uncredited read-through checked by 5'-RACE.",
+    "check": "Count CD47 and HLA-E per cell specifically in the resting, pre-interferon (0 h) state versus 24-h IFN-gamma across Stage-7 beta, alpha, delta and blood-vessel cells with QuantiBRITE beads, pair with 0 h / 24 h 5'-RACE start-site attribution and promoter CpG methylation checks (OQ-019), and test against primary natural killer cells and macrophages.",
+    "instead": "Measure resting Hour-0 levels before relying on them. Because CD47 already uses a constitutive EEF1A1-core switch in Arm 1A and Arm 1B/A*, if resting HLA-E falls below 15,000, upgrade the HLA-E switch to a constitutive or hybrid core (fitting Arm 1B's 436 bp single-AAV6 headroom)—gated on the 20-construct Stage-0 HLA-E panel so higher HLA-E does not trigger activating NKG2C natural killer cells (Lin 2023).",
     "added": "2026-10-21",
     "version": "v0.6.0",
     "contribution": "IIP-0001"

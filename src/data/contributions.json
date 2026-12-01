@@ -1357,5 +1357,32 @@
       "kind": "open_question",
       "note": "Published docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md (DEC-127), synced OQ-008/001/005/018 with Kale 2025, Kaur 2011 Ser64/Ser79, Gate 0A/0G/Y-05, Readout 3A TSP-1 and unwired obs_tsp1_gsis_si, and added a Stage-A hypoxic + TSP-1 + UPR gating screen while declining an unmeasured ceiling (GY-018; +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0048",
+    "date": "2026-11-30",
+    "decided": "2026-12-01",
+    "title": "GY-009 is scoped to a promoter neither materialized B2M-locus construct uses",
+    "summary": "Identifies that Idea Graveyard rule GY-009 stated its hazard, gate and remedy in terms of the resting endogenous B2M promoter even though all materialized B2M-locus constructs (Arm 1A, Arm 1B, Embodiment A* and all 20 S10 comparators) use internal EEF1A1-core and interferon-dependent Syn_5xISRE_minP promoters.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Rescoped GY-009 across the science repo, MCP engine and website (DEC-128) to the active internal EEF1A1-core and Syn_5xISRE_minP promoters (keeping endogenous B2M scoped to unmaterialized X2=-1 / Arm 1C comparators), added resting 0-h QuantiBRITE + OQ-019 5'-RACE and NKG2C-panel gating on HLA-E upgrades, and reconciled OQ-001 Layer-2 priors (11,772/253,279; +0.00 pp)."
+    }
   }
 ]

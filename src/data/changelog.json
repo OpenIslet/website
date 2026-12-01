@@ -2,6 +2,23 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-01",
+    "title": "Rescoped GY-009 to active B2M-locus internal promoters, resting pre-IFN gate & NKG2C caution (IIP-0048)",
+    "summary": "Community submission by giufra (@frafra013; IIP-0048 / DEC-128, Changed the blueprint, Zero-LIMS-Touch, +0.00 pp live odds): audited all materialized B2M-locus FASTAs (confirming Arm 1A, Arm 1B, Embodiment A* and 20/20 Stage-0 S10 comparators use internal EEF1A1-core and Syn_5xISRE_minP promoters with zero endogenous B2M promoter drive) and all 31 Graveyard rules, rescoped GY-009 across the science repo, connector engine and website while preserving immutable ID GRAVEYARD_009_RESTING_B2M_PROMOTER_HOUR0_INNATE_DENSITY_DEFICIT (-0.20 WARN), reconciled OQ-001's Arm 1B resting priors to Layer 2 (11,772 HLA-E / 253,279 CD47, noting legacy 10,890 / 238,004), and added an explicit resting pre-IFN Hour-0 condition, OQ-019 5'-RACE attribution and NKG2C selectivity caution on any HLA-E promoter upgrade.",
+    "changes": [
+      {
+        "kind": "changed",
+        "text": "Rescoped GY-009 across idea_graveyard_v0.5.json, ISLET-1-BLUEPRINT.md, scripts/rank_islet1_stacks.py, islet1_candidate_stack_rankings.json, connector/src/core/graveyard.ts (with regenerated 2,160-stack golden parity) and src/data/graveyard.json to name Syn_5xISRE_minP_148bp_sense (HLA-E resting prior 11,772 < 15,000 gate) and EEF1A1_core_promoter_230bp (CD47) explicitly per layout, keeping the endogenous B2M promoter scoped strictly to unmaterialized comparators (HIP-Core X2=-1 and optional 3,459-bp promoter-trapped Arm 1C) and keeping immutable ID, -0.20 Gate-3 penalty, all 2,160 scores and live odds (+0.00 pp) byte-invariant (DEC-128)."
+      },
+      {
+        "kind": "fixed",
+        "text": "Added explicit resting pre-interferon (0 h) QuantiBRITE and 0 h / 24 h 5'-RACE attribution (OQ-019), scoped the constitutive/hybrid promoter remedy specifically to the HLA-E unit within Arm 1B's 436 bp single-AAV6 headroom gated on the 20-construct S10 NKG2C selectivity panel (Lin 2023 PMID:37264229), harmonized Hu 2024 (PMID:37156915; epub May 2023) date labels, reconciled OQ-001's Arm 1B priors with Layer 2 (11,772 HLA-E / 253,279 CD47 vs legacy 10,890 / 238,004), and added tests/test_iip0048_gy009_promoter_scope.py."
+      }
+    ],
+    "contribution": "IIP-0048"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-01",
     "title": "CD47 density ceiling, hypoxic stress & TSP-1 qualification note and OQ-008 sync (IIP-0047)",
     "summary": "Community submission by giufra (@frafra013; IIP-0047 / DEC-127, outcome: Raised an open question, Zero-LIMS-Touch, +0.00 pp live odds): publishes manifest-pinned docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md, synchronizes public OQ-008 (cross-linked to OQ-001, OQ-005 and OQ-018) with Kale 2025 (PMID:40133488), Kaur 2011 (PMID:21343308 Ser64/Ser79 motifs retained on mature 129-aa CD47-IgV-GPI), existing Readout 3A TSP-1 and Gate 0A/0G/Y-05 coverage, and logs the Playbook Row 8b obs_tsp1_gsis_si LIMS wiring gap while declining an unmeasured upfront numeric CD47 ceiling (GY-018) in favour of a lightweight two-stage hypoxic + TSP-1 + UPR gating screen.",
     "changes": [

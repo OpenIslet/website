@@ -1,6 +1,6 @@
 {
-  "source_manifest_sha256": "98f7e23c3567c06d2e3d434f33155d1e49557e9ea8fc00593c75acd16839dee1",
-  "source_ranking_sha256": "6658689f050fceb74b17ce1c19a52a32e5208ef7c5546203aafc383188ec8b56",
+  "source_manifest_sha256": "3ce582d12a5365bedde9222a121c2db32f9c5a7110720911489bf6619319b696",
+  "source_ranking_sha256": "9487eb5e8e2b1fdbf13ddcf921923899f430f0efa9a80b31a32c82ce54439073",
   "source_ceg_sha256": "4ba1ec33deaa9fe9f60af829d7bd13d1699a24a309c5ad2fd940202b853c3cda",
   "champion_challenger_portfolio": {
     "slots": {
@@ -66,7 +66,7 @@
             "evaluator_logit_delta": -0.2,
             "evaluator_target_gate": "Gate3_Innate_NK_Macrophage_and_IBMIR_Shield",
             "evaluator_disposition_rule": "Applies -0.20 logit discount in Gate 3 + requires Decision Experiment #1 QuantiBRITE gate",
-            "reason": "Requires QuantiBRITE Hour-0 verification that resting endogenous B2M promoter achieves inhibitory HLA-E and CD47 surface density on Stage 7 beta-cells and iECs (Han 2019 PMID:31040209; Hu 2023 PMID:37156915; Lin 2023 PMID:37264229)."
+            "reason": "Requires resting (pre-IFN) Hour-0 QuantiBRITE verification of inhibitory HLA-E (>=15,000) and CD47 (>=200,000) surface density on Stage 7 beta-cells and iECs across the materialized B2M-locus internal promoters (Arm 1B / Embodiment A* / S10 panel: Syn_5xISRE_minP_148bp_sense -> HLA-E [11,772 Layer-2 resting prior, legacy 10,890 < 15,000 gate] and EEF1A1_core_promoter_230bp_antisense -> CD47-IgV-GPI; Arm 1A: EEF1A1_core_promoter_230bp -> HLA-E-GSG-P2A-CD47; endogenous B2M promoter applies only to unmaterialized comparators X2=-1 and 3,459-bp promoter-trapped Arm 1C, with uncredited upstream B2M read-through classified by 0 h/24 h 5'-RACE per OQ-019; Han 2019 PMID:31040209; Hu 2024 [epub May 2023] PMID:37156915; Lin 2023 PMID:37264229)."
           },
           {
             "graveyard_id": "GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT",
@@ -220,7 +220,7 @@
     "graveyardRules": 31,
     "graveyardGridRules": 10,
     "graveyardOffGridRules": 21,
-    "pinnedFiles": 1656,
+    "pinnedFiles": 1657,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,
