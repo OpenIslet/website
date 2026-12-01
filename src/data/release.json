@@ -1,5 +1,5 @@
 {
-  "source_manifest_sha256": "4b3772a988e922f078066e2f0de79bdd10d4db1d9cd4acef8e9645fd42d342b0",
+  "source_manifest_sha256": "98f7e23c3567c06d2e3d434f33155d1e49557e9ea8fc00593c75acd16839dee1",
   "source_ranking_sha256": "6658689f050fceb74b17ce1c19a52a32e5208ef7c5546203aafc383188ec8b56",
   "source_ceg_sha256": "4ba1ec33deaa9fe9f60af829d7bd13d1699a24a309c5ad2fd940202b853c3cda",
   "champion_challenger_portfolio": {
@@ -220,7 +220,7 @@
     "graveyardRules": 31,
     "graveyardGridRules": 10,
     "graveyardOffGridRules": 21,
-    "pinnedFiles": 1654,
+    "pinnedFiles": 1656,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,

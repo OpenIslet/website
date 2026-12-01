@@ -676,6 +676,23 @@
     "year": 2011,
     "doi": "10.1128/JVI.02276-10"
   },
+  "21343308": {
+    "pmid": "21343308",
+    "title": "Heparan sulfate modification of the transmembrane receptor CD47 is necessary for inhibition of T cell receptor signaling by thrombospondin-1.",
+    "authors": [
+      "Kaur S",
+      "Kuznetsova SA",
+      "Pendrak ML",
+      "Sipes JM",
+      "Romeo MJ",
+      "Li Z",
+      "Zhang L",
+      "Roberts DD"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2011,
+    "doi": "10.1074/jbc.M110.179663"
+  },
   "21368762": {
     "pmid": "21368762",
     "title": "RIP3 mediates the embryonic lethality of caspase-8-deficient mice.",
@@ -3841,6 +3858,25 @@
     "journal": "Cell",
     "year": 2025,
     "doi": "10.1016/j.cell.2025.02.018"
+  },
+  "40133488": {
+    "pmid": "40133488",
+    "title": "Regulating islet stress responses through CD47 activation.",
+    "authors": [
+      "Kale A",
+      "Azar M",
+      "Cheng V",
+      "Robertson H",
+      "Coulter S",
+      "Mehta PM",
+      "Julovi SM",
+      "Patrick E",
+      "Ghimire K",
+      "Rogers NM"
+    ],
+    "journal": "Diabetologia",
+    "year": 2025,
+    "doi": "10.1007/s00125-025-06409-3"
   },
   "40251154": {
     "pmid": "40251154",

@@ -153,11 +153,11 @@ const named: Scenario[] = [
         notes: [
           'Removes the HLA proteins T cells use to spot foreign cells.',
           'Pictured: Arm 1B, with separate opposing promoters. Arm 1A instead encodes HLA-E first, then one 22-aa GSG-P2A element and CD47.',
-          'Full-length CD47 can slow insulin release; the surface-anchored form was tested in non-islet immune, blood-stem-cell and endothelial models, so insulin secretion and macrophage protection in stem-cell islets are compared side by side.',
+          'Full-length CD47 can slow insulin release and endogenous CD47/TSP-1 rises under hypoxia (Ghimire 2023; Kale 2025); the surface-anchored form was tested in non-islet immune, blood-stem-cell and endothelial models (Xu 2024) while retaining mature Ser64/Ser79 glycosaminoglycan sites (Kaur 2011), so insulin secretion, ER stress/UPR, deconvolved surface density (without an unmeasured upfront ceiling, IIP-0047) and macrophage protection in stem-cell islets are compared side by side under normoxia and low oxygen ± TSP-1.',
           'The HLA-E peptide is a candidate immune signal: on soluble HLA-E*01:03 none of the six human leader peptides in Lin 2023 reaches a fourfold NKG2C-over-NKG2A affinity gap on its own (kept separate from older HLA-E*01:01 monomer assays), and VMAPRTLFL acts as an activating NKG2C control.',
           'Stage-0 checks measure surface density across every cell type, track promoter DNA methylation in Arm 1B across maturation, confirm nearby genes remain undisturbed, and compare a 20-construct two-strand splice-cleaned HLA-E panel (peptides, linkers, an optional D227K/T228A CD8-blocking control and the silent B2M exon-2 stop-signal adjustment) alongside the untouched reference donor across paired resting and interferon-stimulated NK subsets, UL40-reactive killer T cells and regulatory CD8+ T cells.',
         ],
-        pmids: ['38508139', '37156915', '37820008', '30778232', '28504668', '37264229', '26382247', '10428963'],
+        pmids: ['38508139', '37156915', '37820008', '40133488', '21343308', '30778232', '28504668', '37264229', '26382247', '10428963'],
       },
       ciita,
       {

@@ -2,6 +2,23 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-01",
+    "title": "CD47 density ceiling, hypoxic stress & TSP-1 qualification note and OQ-008 sync (IIP-0047)",
+    "summary": "Community submission by giufra (@frafra013; IIP-0047 / DEC-127, outcome: Raised an open question, Zero-LIMS-Touch, +0.00 pp live odds): publishes manifest-pinned docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md, synchronizes public OQ-008 (cross-linked to OQ-001, OQ-005 and OQ-018) with Kale 2025 (PMID:40133488), Kaur 2011 (PMID:21343308 Ser64/Ser79 motifs retained on mature 129-aa CD47-IgV-GPI), existing Readout 3A TSP-1 and Gate 0A/0G/Y-05 coverage, and logs the Playbook Row 8b obs_tsp1_gsis_si LIMS wiring gap while declining an unmeasured upfront numeric CD47 ceiling (GY-018) in favour of a lightweight two-stage hypoxic + TSP-1 + UPR gating screen.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published manifest-pinned companion research note docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md (DEC-127) reconciling full-text evidence across Ghimire 2023 (PMID:37820008), Kale 2025 (PMID:40133488 / PMC12069481), Xu 2024 (PMID:38508139 / PMC10983038), Hu 2024 (PMID:37156915 / PMC10940156), Hu 2023 (PMID:37043559) and Kaur 2011 (PMID:21343308), clarifying CD47+ architecture scope (Designs A, X, staged Design Y-FullStack v2 and B'-SCT/c5 vs core Design B B1/B2), and specifying a Stage-A 4-arm deconvolved gating screen (normoxia vs measured-O2 24-72 h 1% O2 +/- 1-5 ug/mL TSP-1 on ALK5i-free SC-islets + paired iECs) before any conditional Stage-B multi-density titration."
+      },
+      {
+        "kind": "changed",
+        "text": "Synchronized OQ-008 (with cross-links in OQ-001, OQ-005 and OQ-018), blueprint-spec.md §4.1 and blueprint.ts to surface Kale 2025, existing Gate 0A 72-h hypoxic CD47 floors, Gate 0G apoptotic efferocytosis, Design Y Y-05 PIGK GPI non-competition, Readout 3A TSP-1 challenge and the unwired Playbook Row 8b obs_tsp1_gsis_si follow-up, keeping frozen LIMS contracts, FASTAs, all 31 Idea Graveyard rules (including GY-009), Layer-1 rankings and live odds (+0.00 pp) byte-invariant."
+      }
+    ],
+    "contribution": "IIP-0047"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-01",
     "title": "Locus-3 proliferation safety gate, GY-025-held FCMR Test-3 kill-switch pre-screen, and three CEG v1 FAS-axis repairs (IIP-0046)",
     "summary": "Community submission by giufra (@frafra013; IIP-0046 / DEC-126, Option-2 Zero-LIMS-Touch, +0.00 pp live odds): fixes three Context-Evidence Graph v1 record defects (M2831:O4 inverted polarity on Dharmadhikari 2012, M0116:O2/L1 FADD-protective FAS attribution on Joglekar 2016, and M0032:O3 Leite 2020 full-text FAS linkage), adds a mandatory unpooled Ki-67/EdU beta-cell proliferation safety readout routed strictly to OQ-012 and GY-024 Gate 0S on the held Locus-3 Multi-miR(IL1R1 + FAS) suite, and holds FCMR (legacy FAIM3/TOSO, IgM Fc receptor) non-executable under GY-025 behind a single-plate CRISPRa Test 3 IgM/complement kill switch.",
     "changes": [

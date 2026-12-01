@@ -5333,5 +5333,39 @@
     "journal": "Stem Cells Transl Med",
     "year": 2026,
     "doi": "10.1093/stcltm/szag012"
+  },
+  "40133488": {
+    "title": "Regulating islet stress responses through CD47 activation.",
+    "authors": [
+      "Kale A",
+      "Azar M",
+      "Cheng V",
+      "Robertson H",
+      "Coulter S",
+      "Mehta PM",
+      "Julovi SM",
+      "Patrick E",
+      "Ghimire K",
+      "Rogers NM"
+    ],
+    "journal": "Diabetologia",
+    "year": 2025,
+    "doi": "10.1007/s00125-025-06409-3"
+  },
+  "21343308": {
+    "title": "Heparan sulfate modification of the transmembrane receptor CD47 is necessary for inhibition of T cell receptor signaling by thrombospondin-1.",
+    "authors": [
+      "Kaur S",
+      "Kuznetsova SA",
+      "Pendrak ML",
+      "Sipes JM",
+      "Romeo MJ",
+      "Li Z",
+      "Zhang L",
+      "Roberts DD"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2011,
+    "doi": "10.1074/jbc.M110.179663"
   }
 }

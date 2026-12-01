@@ -28,6 +28,15 @@
   },
   {
     "group": "read",
+    "title": "CD47 density ceiling, hypoxic stress & TSP-1 qualification note",
+    "path": "docs/CD47-DENSITY-CEILING-AND-HYPOXIC-TSP1-QUALIFICATION-NOTE.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Additive Stage-0 research note (IIP-0047 / DEC-127) reconciling floor-only CD47 density gates with Kale 2025, Xu 2024, Hu 2024 and Kaur 2011 Ser64/Ser79 motifs, and specifying a two-stage hypoxic + TSP-1 + UPR gating screen before setting any CD47 upper ceiling.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
     "title": "Gate 28 protocol: Clinical H1 audit & Mode-B CD64t + IL1RN",
     "path": "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
     "license": "CC-BY-4.0",
