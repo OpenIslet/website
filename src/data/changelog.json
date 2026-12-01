@@ -2,6 +2,23 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-01",
+    "title": "Clinical AZT PK, >= 10^6-cell clonogenic gate, Marin 2012 counter-evidence & post-mitotic scope for hTMPK-F105Y (Gate 33 / IIP-0051)",
+    "summary": "Community submission by Hayley (@hsmosshs; IIP-0051 / DEC-131, Changed the blueprint, Option-2 Zero-LIMS-Touch, +0.00 pp live odds): adds executable Gate 33 (Gate 33-HTMPK-AZT-PK, docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md) and amends Idea Graveyard rule GY-002 (preserving 32 total rules) so staged Designs Y-FullStack v2 (Y-09 CDK1p) and D (D1-04 404-bp CDK1_300) are explicitly bounded as dividing-escape containment only (never a post-mitotic whole-graft erasability substitute for AAVS1 iCasp9), gated separately per promoter on multi-day clinical AZT PK (<= 10 µM + intracellular AZT-MP/TP LC-MS) and >= 10^6-cell clonogenic 4-log10 clearance with Marin 2012 counter-evidence logged, while holding dCK/BVdU non-executable at 0% active weight.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Installed Gate 33 (Gate 33-HTMPK-AZT-PK) protocol, side contract, executable verifier (scripts/verify_iip0051_htmpk_azt_switch_gate.py, 10/10 self-tests), verification receipt, decision-tree block and pytest suite (DEC-131), binding Y-09 (CDK1p::hTMPK-F105Y) and D1-04 (404-bp CDK1_300::hTMPK-F105Y) separately to multi-day clinical AZT PK (<= 10 µM peak >= 5 d + intracellular AZT-MP/TP LC-MS; human 300 mg Cmax 4.49-5.61 µM, Wang 1999 PMID:10390227; Hurwitz 2008 PMID:18838591), >= 10^6-cell clonogenic 4-log10 kill with matched 10 nM AP1903 comparator and 1:100 mature Stage-7 beta-cell sparing/mitochondrial safety (Sato 2013 PMID:24194950; McKee 2004 PMID:15371631), emitting HOLD_HTMPK_SWITCH_UNQUALIFIED without affecting primary AAVS1 iCasp9."
+      },
+      {
+        "kind": "changed",
+        "text": "Amended GY-002 (idea_graveyard_v0.5.json, ISLET-1-BLUEPRINT.md, src/data/graveyard.json; preserving BLOCK severity and 32 total rules) and synced OQ-012 and blueprint-spec.md (§3/§4.4) to declare CDK1p/CDK1_300::hTMPK-F105Y never a post-mitotic whole-graft erasability substitute, align Gate 0V-Kill (pan-lineage AP1903) vs R3P-05 (AP1903 + AZT dividing containment), disambiguate IIP-0023's Design Y landing-pad wildcard (Y-01..Y-04) from staged Design Y-FullStack v2 (Y-01..Y-09) and Design D (D1-04), log Marin 2012 (PMID:23186165) alongside Sato 2007 (PMID:17375075) and Felizardo 2013 (PMID:23633667), and keep dCK/BVdU (Neschadim 2012 PMID:22273576) strictly non-executable at 0% active weight (+0.00 pp; frozen LIMS & Playbook §4.1.20 byte-invariant)."
+      }
+    ],
+    "contribution": "IIP-0051"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-01",
     "title": "Islet-SHIELD two-sided epitope/HLA coverage sensitivity (2-D f × PK) & fail-closed Gate 32 debris recall protocol (IIP-0050)",
     "summary": "Community submission by Hayley (@hsmosshs; IIP-0050 / DEC-130, Changed the blueprint, Option-2 Zero-LIMS-Touch, +0.00 pp live odds): adds executable Gate 32 (Gate 30-SHIELD-DEBRIS, docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md), exact 2^20 2-D f × PK coverage sensitivity sweeps (parity <= 1e-12 vs iip0042: full Wave-5 strict zero-drug stack 63.23%–66.01% locked / 63.82%–66.57% modular across f × pk in [0, 1]), and amends Idea Graveyard rule GY-010 (preserving 32 total rules: 10 grid + 22 off-grid) so synthetic two-peptide HLA-DQ passes cannot claim full Channel A credit or retire Track-B eligibility without whole-debris HLA-DQ/DR/DP deconvolution (emitting graded HOLDs, never a Track-B-ATG-triggering FAIL).",
     "changes": [

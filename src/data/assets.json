@@ -99,6 +99,15 @@
     "for": "Scientists and reviewers"
   },
   {
+    "group": "read",
+    "title": "Gate 33 protocol: Clinical AZT PK, clonogenic dynamic range & post-mitotic scope for hTMPK-F105Y",
+    "path": "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 protocol (IIP-0051 / DEC-131 / Gate 33-HTMPK-AZT-PK) binding staged Designs Y-FullStack v2 (Y-09 CDK1p) and D (D1-04 404-bp CDK1_300) to multi-day clinical AZT PK (<= 10 µM + intracellular AZT-MP/TP LC-MS), >= 10^6-cell clonogenic 4-log10 clearance, Marin 2012 counter-evidence, mature beta-cell sparing, and GY-002 post-mitotic non-substitution.",
+    "for": "Scientists and reviewers"
+  },
+  {
     "group": "check",
     "title": "Context–Evidence Graph ({{cegStudies}} typed records)",
     "path": "data/extracted/context_evidence_graph_v1.json",

@@ -1441,5 +1441,33 @@
       "kind": "changed_blueprint",
       "note": "Added Gate 32 (Gate 30-SHIELD-DEBRIS, DEC-130) & exact 2^20 2-D f x PK coverage sensitivity (63.23%-66.01% locked / 63.82%-66.57% modular across f x pk in [0,1]; +0.00 pp live odds), amended GY-010 (32 rules preserved), and gated full Channel A credit & Track-B retirement on whole-debris DQ/DR/DP deconvolution with graded HOLDs (never triggering ATG)."
     }
+  },
+  {
+    "id": "IIP-0051",
+    "date": "2026-12-01",
+    "decided": "2026-12-01",
+    "title": "Bind Designs Y and D hTMPK-F105Y/AZT gates (Y-09 / D1-04) to clinical AZT exposure, Marin 2012 counter-evidence, and post-mitotic scope boundaries",
+    "summary": "Identifies that staged Designs Y (Y-09) and D (D1-04) set a >= 4.0-log10 AZT dividing-cell kill gate without bounding AZT concentration/exposure or assay dynamic range, omitting Marin 2012 head-to-head counter-evidence, post-mitotic scope parity with TYMS, Gate 0V/R3P-05 alignment, and ISLET-1-BLUEPRINT.md sync.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "hsmosshs",
+      "kind": "person",
+      "github": "hsmosshs",
+      "name": "Hayley",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 3.1 Pro",
+      "Claude Opus 5.5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 33 (Gate 33-HTMPK-AZT-PK, DEC-131) & amended GY-002 (+0.00 pp): binds Designs Y (Y-09) and D (D1-04) separately to multi-day clinical AZT PK (<=10 uM + intracellular AZT-MP/TP) and >=10^6-cell clonogenic 4-log10 kill, logs Marin 2012, declares never a post-mitotic substitute, disambiguates Design Y/D in ISLET-1-BLUEPRINT.md, and holds dCK/BVdU at 0%."
+    }
   }
 ]

@@ -501,14 +501,14 @@
   {
     "id": "GY-002",
     "source": "GRAVEYARD_002_",
-    "title": "Putting the safety switch under a promoter only mature beta cells use",
+    "title": "Putting the safety switch under a lineage- or cell-cycle-restricted promoter and crediting it for whole-graft erasure",
     "tests": [
       "5"
     ],
-    "idea": "Control the safety switch with the G6PC2 or INS promoter, so one edit does two jobs.",
-    "why": "Those promoters only work in mature beta cells. Immature or rogue cells would not make the switch and could not be destroyed.",
-    "check": "Mix 10% immature stem cells into the islets, add the drug AP1903 for 72 hours and count survivors. The proposed target is fewer than 1 in 100 million cells capable of regrowth.",
-    "instead": "Put the switch on both copies of a safe location (AAVS1 or GAPDH) and check it works in every cell type.",
+    "idea": "Control the main safety switch with a mature-beta-only promoter (G6PC2 or INS), or treat staged Designs Y and D's dividing-only chromosome-13 hTMPK-F105Y/AZT switch (Y-09 / D1-04) as a substitute for pan-lineage iCasp9 or clear it on supraphysiologic static AZT alone.",
+    "why": "Mature-beta promoters (G6PC2, INS) stay silent in immature or rogue cells. Symmetrically, under IIP-0051 (Gate 33), staged Designs Y-FullStack v2 (CDK1p::hTMPK-F105Y) and D (404-bp CDK1_300::hTMPK-F105Y) are dividing-escape containment only and never a post-mitotic whole-graft erasability substitute (CDK1p/CDK1_300 turn off in mature cells and quiescent tissues lack cytosolic TK1 while trapping AZT-MP in mitochondria, McKee 2004). Moreover, Marin 2012 saw <= 70% flow-cytometric killing with mTMPK(F105Y) in human T cells and bench studies used 50-200 uM static AZT (9x-44x above the 4.5-5.6 uM human 300 mg oral Cmax, Wang 1999).",
+    "check": "For primary AAVS1 iCasp9: mix 10% immature stem cells into islets, add 10 nM AP1903 for 72 h and verify < 1 in 100 million regrowing cells. For staged chr13 hTMPK-F105Y (Gate 33, tested separately for CDK1p and CDK1_300): run a multi-day clinically anchored AZT ladder (<= 10 uM peak >= 5 d + intracellular AZT-MP/TP LC-MS) on >= 10^6 plated clonogenic dividing cells/arm with a matched 10 nM AP1903 comparator and 1:100 mature Stage-7 beta-cell viability/GSIS (>= 85%) and mitochondrial safety check.",
+    "instead": "Keep pan-lineage biallelic AAVS1 or GAPDH iCasp9/AP1903 as the sole whole-graft erasure switch (Gate 0V-Kill). Gate Designs Y and D's chr13 hTMPK-F105Y backup strictly via Gate 33 (holding chr13 credit without invalidating primary AAVS1 iCasp9 if clinical-PK 4-log10 clonogenic kill fails; dCK/BVdU remains non-executable at 0% active weight due to irreversible brivudine DPD/5-FU toxicity and unscreened neoepitopes).",
     "added": "2026-10-21",
     "version": "v0.5.0",
     "contribution": "IIP-0001"

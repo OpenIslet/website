@@ -5651,5 +5651,99 @@
     "journal": "Proc Natl Acad Sci U S A",
     "year": 2014,
     "doi": "10.1073/pnas.1323436111"
+  },
+  "23186165": {
+    "title": "Comparison of different suicide-gene strategies for the safety improvement of genetically manipulated T cells.",
+    "authors": [
+      "Marin V",
+      "Cribioli E",
+      "Philip B",
+      "Tettamanti S",
+      "Pizzitola I",
+      "Biondi A",
+      "Biagi E",
+      "Pule M"
+    ],
+    "journal": "Hum Gene Ther Methods",
+    "year": 2012,
+    "doi": "10.1089/hgtb.2012.050"
+  },
+  "22273576": {
+    "title": "Cell fate control gene therapy based on engineered variants of human deoxycytidine kinase.",
+    "authors": [
+      "Neschadim A",
+      "Wang JC",
+      "Sato T",
+      "Fowler DH",
+      "Lavie A",
+      "Medin JA"
+    ],
+    "journal": "Mol Ther",
+    "year": 2012,
+    "doi": "10.1038/mt.2011.298"
+  },
+  "10390227": {
+    "title": "Single-dose pharmacokinetics and safety of abacavir (1592U89), zidovudine, and lamivudine administered alone and in combination in adults with human immunodeficiency virus infection.",
+    "authors": [
+      "Wang LH",
+      "Chittick GE",
+      "McDowell JA"
+    ],
+    "journal": "Antimicrob Agents Chemother",
+    "year": 1999,
+    "doi": "10.1128/AAC.43.7.1708"
+  },
+  "18838591": {
+    "title": "Development of an optimized dose for coformulation of zidovudine with drugs that select for the K65R mutation using a population pharmacokinetic and enzyme kinetic simulation model.",
+    "authors": [
+      "Hurwitz SJ",
+      "Asif G",
+      "Kivel NM",
+      "Schinazi RF"
+    ],
+    "journal": "Antimicrob Agents Chemother",
+    "year": 2008,
+    "doi": "10.1128/AAC.00054-08"
+  },
+  "15371631": {
+    "title": "Phosphorylation of thymidine and AZT in heart mitochondria: elucidation of a novel mechanism of AZT cardiotoxicity.",
+    "authors": [
+      "McKee EE",
+      "Bentley AT",
+      "Hatch M",
+      "Gingerich J",
+      "Susan-Resiga D"
+    ],
+    "journal": "Cardiovasc Toxicol",
+    "year": 2004,
+    "doi": "10.1385/ct:4:2:155"
+  },
+  "23633667": {
+    "title": "Harnessing autophagy for cell fate control gene therapy.",
+    "authors": [
+      "Felizardo TC",
+      "Foley J",
+      "Steed K",
+      "Dropulic B",
+      "Amarnath S",
+      "Medin JA",
+      "Fowler DH"
+    ],
+    "journal": "Autophagy",
+    "year": 2013,
+    "doi": "10.4161/auto.24639"
+  },
+  "24194950": {
+    "title": "The engineered thymidylate kinase (TMPK)/AZT enzyme-prodrug axis offers efficient bystander cell killing for suicide gene therapy of cancer.",
+    "authors": [
+      "Sato T",
+      "Neschadim A",
+      "Lavie A",
+      "Yanagisawa T",
+      "Medin JA"
+    ],
+    "journal": "PLoS One",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0078711"
   }
 }
