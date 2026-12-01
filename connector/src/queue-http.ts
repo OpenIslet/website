@@ -94,6 +94,38 @@ const POST_ROUTES = new Set(['check', 'begin', 'complete', 'stage', 'orcid/begin
 
 export async function handleApi(request: Request, deps: ApiDeps): Promise<Response> {
   const url = new URL(request.url);
+  const path = url.pathname.replace(/^\/api\//, '');
+
+  // Public read-only live queue metadata feed (sanitized titles/labels only; cached 60s, open CORS).
+  if (path === 'queue/open') {
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {
+        status: 204,
+        headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS', 'access-control-max-age': '600' },
+      });
+    }
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response(JSON.stringify({ error: 'method_not_allowed', message: 'Use GET or HEAD for this address.' }), {
+        status: 405,
+        headers: { 'content-type': 'application/json; charset=utf-8', allow: 'GET, HEAD, OPTIONS', 'access-control-allow-origin': '*', 'x-content-type-options': 'nosniff' },
+      });
+    }
+    const query = url.searchParams.get('q') ?? undefined;
+    const limitParam = url.searchParams.get('limit');
+    const limit = limitParam ? Number.parseInt(limitParam, 10) : 50;
+    const snap = await deps.service.listOpenSubmissions({ query, limit: Number.isFinite(limit) ? limit : 50 });
+    const body = JSON.stringify(snap);
+    return new Response(request.method === 'HEAD' ? null : body, {
+      status: 200,
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': snap.available ? 'public, max-age=60' : 'no-store',
+        'access-control-allow-origin': '*',
+        'x-content-type-options': 'nosniff',
+      },
+    });
+  }
+
   const origin = request.headers.get('origin');
 
   // A web page may call this only from an address on the allow-list. Other callers (curl, servers) send no Origin.
@@ -106,7 +138,6 @@ export async function handleApi(request: Request, deps: ApiDeps): Promise<Respon
   }
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...SECURITY_HEADERS, ...cors } });
 
-  const path = url.pathname.replace(/^\/api\//, '');
   const staged = /^staged\/([^/]+)$/.exec(path);
 
   try {

@@ -1,5 +1,22 @@
 [
   {
+    "id": "GY-032",
+    "source": "OFFGRID_GUARD_022_",
+    "title": "Crediting IL-1 and Fas blockers with full bystander-cytokine protection while STAT1 and TNFRSF1A stay intact, or testing TNF-α only inside pooled mixes",
+    "tests": [
+      "2",
+      "4",
+      "5"
+    ],
+    "idea": "Assume that blocking IL1R1/IL1RN and FAS protects edited islets against all bystander inflammatory cytokines while keeping STAT1 (GY-001) and TNFRSF1A (GY-016) active for the CXCL10 switch, or test TNF-α only inside pooled triple-cytokine or TRAIL-containing mixes without separating intrinsic mitochondrial killing.",
+    "why": "Keeping STAT1 and TNFRSF1A active preserves CXCL10-driven SERPINB9/PD-L1 and Arm 1B HLA-E, and intact TNFAIP3/A20 (GY-007), SERPINB9 inhibition of extrinsic caspase-8/-10 (Kummer 2007) and upstream immune dampers (PD-L1, plus Design Y/D shields and Wave-5 Islet-SHIELD) partially limit cytokine attack. However, SERPINB9 does not block mitochondrial intrinsic death (Cunningham 2007), and TNF-α plus IFN-γ can trigger IL-1-independent STAT1 -> Bim (BCL2L11)/DP5/PUMA -> cleaved caspase-9 apoptosis in human islet and rodent beta-cell models (Barthson 2011; Kim 2012; Moore 2011; Santin 2012), while published SC-beta studies pooled all three cytokines (Dettmer 2022) or omitted isolated TNF-α + IFN-γ (Demine 2020), selective TYK2 blockade leaves IFN-γ signaling intact (Dos Santos 2023), XIAP and BCL2L1 counters are fenced (GY-026, GY-018), and etanercept shows a narrow human-islet window (5 µg/mL protective vs >= 10 µg/mL toxic; Brandhorst 2021) while breaking Design A's drug-free rule.",
+    "check": "Run the two-stage Stage-0 screen (TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md): Stage 1 tests one plate of ALK5i-free Stage-7 Design A SC-islets with and without IL1RN or Multi-miR(IL1R1 + FAS) under vehicle, IL-1β + IFN-γ, and isolated TNF-α + IFN-γ (zero IL-1β, zero TRAIL). If isolated TNF-α + IFN-γ still kills INS+ cells despite IL-1 blockade, escalate to Stage 2 across normoxia and modeled worst-face hypoxia (~15 mmHg / 2% O2) and all five graft lineages (beta, alpha, delta, PLVAP+ iEC, pericyte), separating cleaved caspase-8 from Bim/cleaved caspase-9 alongside 0 h/24 h CXCL10 SERPINB9/PD-L1 kinetics and dynamic GSIS.",
+    "instead": "Keep STAT1 and TNFRSF1A intact across Designs A, B, X, Y and D, record IL1R1/IL1RN protection as IL-1-axis-specific at +0.00 pp pending SC-islet measurement, and gate bystander-shield comparators on decomposed TNF-α + IFN-γ attribution rather than pooled triple-cytokine viability alone.",
+    "added": "2026-12-01",
+    "version": "v0.8.0",
+    "contribution": "IIP-0049"
+  },
+  {
     "id": "GY-031",
     "source": "OFFGRID_GUARD_021_",
     "title": "Treating calcium-peroxide bead size, planar catalase barrier films and oxygen-release half-life as separate uncoupled gates (or assuming per-bead 20 µm coatings)",

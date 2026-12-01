@@ -4,7 +4,7 @@
 //  - /source/<gen>/<slug>[?chunk=N] release-pinned source viewer with immutable citation URL
 //
 // Zero inline <script> tags (client controls load from /scripts/source-recovery.js under script-src 'self').
-import { ACTIVE_BUNDLE, GEN_RE, SLUG_RE, resolveGenerationContext } from './files.js';
+import { ACTIVE_BUNDLE, GEN_RE, SLUG_RE, fetchOpenQueue, formatOpenQueueTxt, resolveGenerationContext } from './files.js';
 
 export const isSourcePath = (pathname) => pathname === '/source' || pathname === '/source/' || pathname.startsWith('/source/');
 
@@ -80,7 +80,7 @@ function htmlResponse(title, body, { status = 200, extra = {}, gen, release, cac
   <div class="wrap">
     <header class="top">
       <a class="brand" href="/">OpenIslet</a>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/start">Start here</a> · <a href="/blueprint">Blueprint</a> · <a href="/source">All sources</a></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/start">Start here</a> · <a href="/blueprint">Blueprint</a> · <a href="/source">All sources</a> · <a href="/source/queue">Open IIP queue</a></nav>
     </header>
     ${body}
   </div>
@@ -122,6 +122,10 @@ export async function serveSource(request, env, extra = {}) {
         <a href="/files/${esc(ctx.generation)}/catalog.json">catalog.json</a>
       </div>
       <div class="card">
+        <strong>Checking whether an idea is already submitted?</strong>
+        <p class="note" style="margin-top:.35rem">See currently open IIPs waiting in the review queue (with 1-tap Copy &amp; Download for AI chats): <a href="/source/queue"><strong>Open IIP queue →</strong></a> · <a class="mono" href="/files/queue/open.json">/files/queue/open.json</a></p>
+      </div>
+      <div class="card">
         <label for="source-filter"><strong>Find any document, protocol, verification JSON, construct, or script</strong></label>
         <input id="source-filter" type="search" placeholder="Filter by IIP-0042, Gate 31, CD47, Islet-SHIELD, filename…" autocomplete="off" style="margin-top:.5rem">
         <p class="note" id="source-count">${sources.length} of ${sources.length} sources shown</p>
@@ -134,6 +138,59 @@ export async function serveSource(request, env, extra = {}) {
       release: ctx.release,
       cacheControl: 'public, max-age=60',
       canonicalUrl: `${origin}/source`,
+    });
+    return request.method === 'HEAD' ? new Response(null, { status: res.status, headers: res.headers }) : res;
+  }
+
+  // 1b. /source/queue — phone-width recovery page for currently open/waiting IIPs in the public queue
+  if (trimmed === 'queue') {
+    const snap = await fetchOpenQueue(env, { limit: 100 });
+    const plainList = formatOpenQueueTxt(snap, origin);
+    const jsonUrl = `${origin}/files/queue/open.json`;
+    const downloadTxtUrl = '/files/queue/open.json?download=txt';
+    const itemsHtml = snap.items
+      .map((item) => {
+        const labels = (item.labels || []).filter((l) => l !== 'submission');
+        const hay = `#${item.number} ${item.record_id} ${item.title} ${labels.join(' ')}`.toLowerCase();
+        return `<li data-source-item data-haystack="${esc(hay)}">
+          <a href="${esc(item.url)}" target="_blank" rel="noopener">#${item.number} · ${esc(item.title)} ↗</a>
+          <div class="sub">${esc(item.record_id)} · submitted ${esc(item.created_at || 'recently')}${labels.length ? ` · ${labels.map((l) => `<span class="chip">${esc(l)}</span>`).join(' ')}` : ''}</div>
+        </li>`;
+      })
+      .join('\n');
+
+    const body = `
+      <h1>Open IIPs waiting in the queue</h1>
+      <div class="meta">
+        <span class="chip">${snap.available ? `${snap.total_open} open` : 'Queue unavailable'}</span>
+        <span>Checked ${esc(snap.fetched_at.slice(0, 19).replace('T', ' '))} UTC (cached 60s)</span>
+        <a href="${esc(snap.queue_url)}" target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+      <div class="card">
+        <p style="margin:0 0 .5rem"><strong>Share the waiting queue with any AI chat</strong> so it knows what contributors have already submitted:</p>
+        <div class="acts">
+          <button type="button" class="btn btn--primary" data-copy-target="queue-plain" data-done-label="Copied open queue">Copy open queue list</button>
+          <a class="btn" href="${esc(downloadTxtUrl)}">Download as text (.txt)</a>
+          <button type="button" class="btn" data-copy-value="${esc(jsonUrl)}" data-done-label="Copied JSON URL">Copy JSON URL</button>
+        </div>
+        <p class="status" role="status" aria-live="polite" data-copy-status></p>
+        <p class="note">${esc(snap.safety_note)}</p>
+      </div>
+      <div class="card">
+        <label for="source-filter"><strong>Filter waiting IIPs</strong></label>
+        <input id="source-filter" type="search" placeholder="Filter by CD47, HLA-DR, oxygen, Design A, issue number…" autocomplete="off" style="margin-top:.5rem">
+        <p class="note" id="source-count">${snap.items.length} of ${snap.items.length} sources shown</p>
+      </div>
+      ${snap.items.length ? `<ul class="list">${itemsHtml}</ul>` : `<div class="card"><p style="margin:0">${esc(snap.available ? 'No open IIPs are currently waiting in the queue.' : snap.note || 'Could not reach the live queue right now.')}</p></div>`}
+      <div class="card" style="margin-top:1rem">
+        <strong>Plain-text list (what “Copy open queue list” copies)</strong>
+        <pre id="queue-plain">${esc(plainList)}</pre>
+      </div>`;
+
+    const res = htmlResponse('Open IIP queue', body, {
+      extra,
+      cacheControl: snap.available ? 'public, max-age=60' : 'no-store',
+      canonicalUrl: `${origin}/source/queue`,
     });
     return request.method === 'HEAD' ? new Response(null, { status: res.status, headers: res.headers }) : res;
   }

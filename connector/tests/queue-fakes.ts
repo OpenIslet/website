@@ -344,6 +344,23 @@ export class FakeGitHub {
       return expires !== undefined && expires > this.clock.now();
     };
     const issueRoute = /^\/repos\/([^/]+)\/([^/]+)\/issues$/.exec(url.pathname);
+    if (issueRoute && method === 'GET') {
+      if (!bot()) return json({ message: 'Bad credentials' }, 401);
+      const labelFilter = url.searchParams.get('labels');
+      const items = this.issues
+        .filter((i) => !labelFilter || i.labels.includes(labelFilter))
+        .map((i) => ({
+          number: i.number,
+          title: i.title,
+          body: i.body,
+          labels: i.labels.map((name) => ({ name })),
+          html_url: `https://github.test/${issueRoute[1]}/${issueRoute[2]}/issues/${i.number}`,
+          created_at: new Date(this.clock.now()).toISOString(),
+          updated_at: new Date(this.clock.now()).toISOString(),
+        }))
+        .reverse();
+      return json(items, 200);
+    }
     if (issueRoute && method === 'POST') {
       if (!bot()) return json({ message: 'Bad credentials' }, 401);
       const number = this.issues.length + 1;

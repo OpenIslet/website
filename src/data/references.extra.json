@@ -79,6 +79,18 @@
     "year": 1997,
     "doi": "10.2337/diab.46.1.23"
   },
+  "9108084": {
+    "title": "Transgenic expression of CD95 ligand on islet beta cells induces a granulocytic infiltration but does not confer immune privilege upon islet allografts.",
+    "authors": [
+      "Allison J",
+      "Georgiou HM",
+      "Strasser A",
+      "Vaux DL"
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 1997,
+    "doi": "10.1073/pnas.94.8.3943"
+  },
   "9184229": {
     "title": "Expression of MHC class II molecules in different cellular and functional compartments is controlled by differential usage of multiple promoters of the transactivator CIITA.",
     "authors": [
@@ -119,6 +131,21 @@
     "journal": "EMBO J",
     "year": 1999,
     "doi": "10.1093/emboj/18.15.4250"
+  },
+  "10480601": {
+    "title": "Adenoviral gene transfer of the interleukin-1 receptor antagonist protein to human islets prevents IL-1beta-induced beta-cell impairment and activation of islet cell apoptosis in vitro.",
+    "authors": [
+      "Giannoukakis N",
+      "Rudert WA",
+      "Ghivizzani SC",
+      "Gambotto A",
+      "Ricordi C",
+      "Trucco M",
+      "Robbins PD"
+    ],
+    "journal": "Diabetes",
+    "year": 1999,
+    "doi": "10.2337/diabetes.48.9.1730"
   },
   "10512353": {
     "title": "Incompatibility between human blood and isolated islets of Langerhans: a finding with implications for clinical intraportal islet transplantation?",
@@ -224,6 +251,15 @@
     "journal": "J Mol Biol",
     "year": 2000,
     "doi": "10.1006/jmbi.1999.3458"
+  },
+  "10728379": {
+    "title": "T cells expressing the gamma delta T cell receptor induce apoptosis in cardiac myocytes.",
+    "authors": [
+      "Huber SA"
+    ],
+    "journal": "Cardiovasc Res",
+    "year": 2000,
+    "doi": "10.1016/s0008-6363(99)00267-9"
   },
   "10954575": {
     "title": "Novel transcriptional regulatory signals in the adeno-associated virus terminal repeat A/D junction element.",
@@ -516,6 +552,34 @@
     "year": 2007,
     "doi": "10.1038/mt.sj.6300122"
   },
+  "17479112": {
+    "title": "Ectopic expression of the serine protease inhibitor PI9 modulates death receptor-mediated apoptosis.",
+    "authors": [
+      "Kummer JA",
+      "Micheau O",
+      "Schneider P",
+      "Bovenschen N",
+      "Broekhuizen R",
+      "Quadir R",
+      "Strik MC",
+      "Hack CE",
+      "Tschopp J"
+    ],
+    "journal": "Cell Death Differ",
+    "year": 2007,
+    "doi": "10.1038/sj.cdd.4402152"
+  },
+  "17490628": {
+    "title": "Expression of high levels of human proteinase inhibitor 9 blocks both perforin/granzyme and Fas/Fas ligand-mediated cytotoxicity.",
+    "authors": [
+      "Cunningham TD",
+      "Jiang X",
+      "Shapiro DJ"
+    ],
+    "journal": "Cell Immunol",
+    "year": 2007,
+    "doi": "10.1016/j.cellimm.2007.03.004"
+  },
   "17503968": {
     "title": "A K ATP channel-dependent pathway within alpha cells regulates glucagon release from both rodent and human islets of Langerhans.",
     "authors": [
@@ -532,6 +596,16 @@
     "journal": "PLoS Biol",
     "year": 2007,
     "doi": "10.1371/journal.pbio.0050143"
+  },
+  "17804164": {
+    "title": "Calcium peroxide (CaO2) for use in modified Fenton chemistry.",
+    "authors": [
+      "Northup A",
+      "Cassidy D"
+    ],
+    "journal": "J Hazard Mater",
+    "year": 2008,
+    "doi": "10.1016/j.jhazmat.2007.07.096"
   },
   "17965014": {
     "title": "Regulated intramembrane proteolysis of Bri2 (Itm2b) by ADAM10 and SPPL2a/SPPL2b.",
@@ -680,6 +754,22 @@
     "year": 2009,
     "doi": "10.1021/ac900881z"
   },
+  "20042454": {
+    "title": "Identification of TOSO/FAIM3 as an Fc receptor for IgM.",
+    "authors": [
+      "Shima H",
+      "Takatsu H",
+      "Fukuda S",
+      "Ohmae M",
+      "Hase K",
+      "Kubagawa H",
+      "Wang JY",
+      "Ohno H"
+    ],
+    "journal": "Int Immunol",
+    "year": 2010,
+    "doi": "10.1093/intimm/dxp121"
+  },
   "20086230": {
     "title": "Recurrence of type 1 diabetes after simultaneous pancreas-kidney transplantation, despite immunosuppression, is associated with autoantibodies and pathogenic autoreactive CD4 T-cells.",
     "authors": [
@@ -794,6 +884,26 @@
     "year": 2010,
     "doi": "10.1073/pnas.1008151107"
   },
+  "20980260": {
+    "title": "STAT1 is a master regulator of pancreatic {beta}-cell apoptosis and islet inflammation.",
+    "authors": [
+      "Moore F",
+      "Naamane N",
+      "Colli ML",
+      "Bouckenooghe T",
+      "Ortis F",
+      "Gurzov EN",
+      "Igoillo-Esteve M",
+      "Mathieu C",
+      "Bontempi G",
+      "Thykjaer T",
+      "Ørntoft TF",
+      "Eizirik DL"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2011,
+    "doi": "10.1074/jbc.M110.162131"
+  },
   "21029861": {
     "title": "Upf1 senses 3'UTR length to potentiate mRNA decay.",
     "authors": [
@@ -847,6 +957,22 @@
     "journal": "Epigenetics",
     "year": 2011,
     "doi": "10.4161/epi.6.4.14516"
+  },
+  "21343308": {
+    "title": "Heparan sulfate modification of the transmembrane receptor CD47 is necessary for inhibition of T cell receptor signaling by thrombospondin-1.",
+    "authors": [
+      "Kaur S",
+      "Kuznetsova SA",
+      "Pendrak ML",
+      "Sipes JM",
+      "Romeo MJ",
+      "Li Z",
+      "Zhang L",
+      "Roberts DD"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2011,
+    "doi": "10.1074/jbc.M110.179663"
   },
   "21368762": {
     "title": "RIP3 mediates the embryonic lethality of caspase-8-deficient mice.",
@@ -939,6 +1065,26 @@
     "journal": "J Immunol",
     "year": 2011,
     "doi": "10.4049/jimmunol.1002854"
+  },
+  "21937453": {
+    "title": "Cytokines tumor necrosis factor-α and interferon-γ induce pancreatic β-cell apoptosis through STAT1-mediated Bim protein activation.",
+    "authors": [
+      "Barthson J",
+      "Germano CM",
+      "Moore F",
+      "Maida A",
+      "Drucker DJ",
+      "Marchetti P",
+      "Gysemans C",
+      "Mathieu C",
+      "Nuñez G",
+      "Jurisicova A",
+      "Eizirik DL",
+      "Gurzov EN"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2011,
+    "doi": "10.1074/jbc.M111.253591"
   },
   "21989056": {
     "title": "Long-range DNA looping and gene expression analyses identify DEXI as an autoimmune disease candidate gene.",
@@ -1092,6 +1238,36 @@
     "year": 2012,
     "doi": "10.1128/JVI.00485-12"
   },
+  "22916047": {
+    "title": "Apoptosis of human islet cells by cytokines.",
+    "authors": [
+      "Kim S",
+      "Kim KA",
+      "Suk K",
+      "Kim YH",
+      "Oh SH",
+      "Lee MK",
+      "Kim KW",
+      "Lee MS"
+    ],
+    "journal": "Immune Netw",
+    "year": 2012,
+    "doi": "10.4110/in.2012.12.3.113"
+  },
+  "23152055": {
+    "title": "USP18 is a key regulator of the interferon-driven gene network modulating pancreatic beta cell inflammation and apoptosis.",
+    "authors": [
+      "Santin I",
+      "Moore F",
+      "Grieco FA",
+      "Marchetti P",
+      "Brancolini C",
+      "Eizirik DL"
+    ],
+    "journal": "Cell Death Dis",
+    "year": 2012,
+    "doi": "10.1038/cddis.2012.158"
+  },
   "23190609": {
     "title": "Necrostatin-1 analogues: critical issues on the specificity, activity and in vivo use in experimental disease models.",
     "authors": [
@@ -1224,6 +1400,22 @@
     "journal": "PLoS One",
     "year": 2013,
     "doi": "10.1371/journal.pone.0067498"
+  },
+  "24024120": {
+    "title": "TOSO promotes β-cell proliferation and protects from apoptosis.",
+    "authors": [
+      "Dharmadhikari G",
+      "Mühle M",
+      "Schulthess FT",
+      "Laue S",
+      "Oberholzer J",
+      "Pattou F",
+      "Kerr-Conte J",
+      "Maedler K"
+    ],
+    "journal": "Mol Metab",
+    "year": 2012,
+    "doi": "10.1016/j.molmet.2012.08.006"
   },
   "24065585": {
     "title": "Variation in diffusion of gases through PDMS due to plasma surface treatment and storage conditions.",
@@ -1576,6 +1768,29 @@
     "year": 2015,
     "doi": "10.1111/jcmm.12555"
   },
+  "25888699": {
+    "title": "Nomenclature of Toso, Fas apoptosis inhibitory molecule 3, and IgM FcR.",
+    "authors": [
+      "Kubagawa H",
+      "Carroll MC",
+      "Jacob CO",
+      "Lang KS",
+      "Lee KH",
+      "Mak T",
+      "McAndrews M",
+      "Morse HC 3rd",
+      "Nolan GP",
+      "Ohno H",
+      "Richter GH",
+      "Seal R",
+      "Wang JY",
+      "Wiestner A",
+      "Coligan JE"
+    ],
+    "journal": "J Immunol",
+    "year": 2015,
+    "doi": "10.4049/jimmunol.1500222"
+  },
   "25893782": {
     "title": "A prevascularized subcutaneous device-less site for islet and cellular transplantation.",
     "authors": [
@@ -1667,6 +1882,22 @@
     "journal": "J Biol Chem",
     "year": 2016,
     "doi": "10.1074/jbc.M115.699298"
+  },
+  "26758067": {
+    "title": "Human islet cells are killed by BID-independent mechanisms in response to FAS ligand.",
+    "authors": [
+      "Joglekar MV",
+      "Trivedi PM",
+      "Kay TW",
+      "Hawthorne WJ",
+      "O'Connell PJ",
+      "Jenkins AJ",
+      "Hardikar AA",
+      "Thomas HE"
+    ],
+    "journal": "Apoptosis",
+    "year": 2016,
+    "doi": "10.1007/s10495-016-1212-y"
   },
   "26773144": {
     "title": "Loss of Peripheral Protection in Pancreatic Islets by Proteolysis-Driven Impairment of VTCN1 (B7-H4) Presentation Is Associated with the Development of Autoimmune Diabetes.",
@@ -2974,6 +3205,19 @@
     "year": 2021,
     "doi": "10.1111/xen.12669"
   },
+  "33679137": {
+    "title": "High Concentrations of Etanercept Reduce Human Islet Function and Integrity.",
+    "authors": [
+      "Brandhorst D",
+      "Brandhorst H",
+      "Acreman S",
+      "Abraham A",
+      "Johnson PRV"
+    ],
+    "journal": "J Inflamm Res",
+    "year": 2021,
+    "doi": "10.2147/JIR.S294663"
+  },
   "33737253": {
     "title": "Glucose-induced insulin secretion in isolated human islets: Does it truly reflect β-cell function in vivo?",
     "authors": [
@@ -3212,6 +3456,22 @@
     "year": 2021,
     "doi": "10.1016/j.cell.2021.09.018"
   },
+  "35122482": {
+    "title": "Proinflammatory cytokines induce rapid, NO-independent apoptosis, expression of chemotactic mediators and interleukin-32 secretion in human pluripotent stem cell-derived beta cells.",
+    "authors": [
+      "Dettmer R",
+      "Niwolik I",
+      "Cirksena K",
+      "Yoshimoto T",
+      "Tang Y",
+      "Mehmeti I",
+      "Gurgul-Convey E",
+      "Naujok O"
+    ],
+    "journal": "Diabetologia",
+    "year": 2022,
+    "doi": "10.1007/s00125-022-05654-0"
+  },
   "35140211": {
     "title": "Prime editing efficiency and fidelity are enhanced in the absence of mismatch repair.",
     "authors": [
@@ -3299,6 +3559,58 @@
     "journal": "Hum Gene Ther",
     "year": 2022,
     "doi": "10.1089/hum.2021.219"
+  },
+  "35347236": {
+    "title": "Mouse and human antibodies bind HLA-E-leader peptide complexes and enhance NK cell cytotoxicity.",
+    "authors": [
+      "Li D",
+      "Brackenridge S",
+      "Walters LC",
+      "Swanson O",
+      "Harlos K",
+      "Rozbesky D",
+      "Cain DW",
+      "Wiehe K",
+      "Scearce RM",
+      "Barr M",
+      "Mu Z",
+      "Parks R",
+      "Quastel M",
+      "Edwards RJ",
+      "Wang Y",
+      "Rountree W",
+      "Saunders KO",
+      "Ferrari G",
+      "Borrow P",
+      "Jones EY",
+      "Alam SM",
+      "Azoitei ML",
+      "Gillespie GM",
+      "McMichael AJ",
+      "Haynes BF"
+    ],
+    "journal": "Commun Biol",
+    "year": 2022,
+    "doi": "10.1038/s42003-022-03183-5"
+  },
+  "35362224": {
+    "title": "Enzyme-Mediated Alleviation of Peroxide Toxicity in Self-Oxygenating Biomaterials.",
+    "authors": [
+      "Willemen NGA",
+      "Hassan S",
+      "Gurian M",
+      "Jasso-Salazar MF",
+      "Fan K",
+      "Wang H",
+      "Becker M",
+      "Allijn IE",
+      "Bal-Öztürk A",
+      "Leijten J",
+      "Shin SR"
+    ],
+    "journal": "Adv Healthc Mater",
+    "year": 2022,
+    "doi": "10.1002/adhm.202102697"
   },
   "35559682": {
     "title": "FasL microgels induce immune acceptance of islet allografts in nonhuman primates.",
@@ -3875,6 +4187,19 @@
     "year": 2023,
     "doi": "10.1126/science.adg7492"
   },
+  "37854597": {
+    "title": "Deucravacitinib, a tyrosine kinase 2 pseudokinase inhibitor, protects human EndoC-βH1 β-cells against proinflammatory insults.",
+    "authors": [
+      "Dos Santos RS",
+      "Guzman-Llorens D",
+      "Perez-Serna AA",
+      "Nadal A",
+      "Marroqui L"
+    ],
+    "journal": "Front Immunol",
+    "year": 2023,
+    "doi": "10.3389/fimmu.2023.1263926"
+  },
   "37922880": {
     "title": "Synthetic immune checkpoint engagers protect HLA-deficient iPSCs and derivatives from innate immune cell cytotoxicity.",
     "authors": [
@@ -4240,6 +4565,34 @@
     "year": 2026,
     "doi": "10.1038/s41596-024-01039-2"
   },
+  "39558141": {
+    "title": "Ablation of FAS confers allogeneic CD3(-) CAR T cells with resistance to rejection by T cells and natural killer cells.",
+    "authors": [
+      "Menegatti S",
+      "Lopez-Cobo S",
+      "Sutra Del Galy A",
+      "Fuentealba J",
+      "Silva L",
+      "Perrin L",
+      "Heurtebise-Chrétien S",
+      "Pottez-Jouatte V",
+      "Darbois A",
+      "Burgdorf N",
+      "Privat AL",
+      "Simon A",
+      "Laprie-Sentenac M",
+      "Saitakis M",
+      "Wick B",
+      "Webber BR",
+      "Moriarity BS",
+      "Lantz O",
+      "Amigorena S",
+      "Menger L"
+    ],
+    "journal": "Nat Biomed Eng",
+    "year": 2024,
+    "doi": "10.1038/s41551-024-01282-8"
+  },
   "39571901": {
     "title": "The immune checkpoint molecule B7-H4 regulates β-cell mass and insulin secretion by modulating cholesterol metabolism through Stat5 signalling.",
     "authors": [
@@ -4323,6 +4676,24 @@
     "journal": "Mol Metab",
     "year": 2025,
     "doi": "10.1016/j.molmet.2025.102115"
+  },
+  "40133488": {
+    "title": "Regulating islet stress responses through CD47 activation.",
+    "authors": [
+      "Kale A",
+      "Azar M",
+      "Cheng V",
+      "Robertson H",
+      "Coulter S",
+      "Mehta PM",
+      "Julovi SM",
+      "Patrick E",
+      "Ghimire K",
+      "Rogers NM"
+    ],
+    "journal": "Diabetologia",
+    "year": 2025,
+    "doi": "10.1007/s00125-025-06409-3"
   },
   "40251154": {
     "title": "Inhibition of polymorphonuclear cells averts cytotoxicity against hypoimmune cells in xenotransplantation.",
@@ -4850,6 +5221,21 @@
     "year": 2026,
     "doi": "10.1038/s44318-026-00733-z"
   },
+  "41886504": {
+    "title": "Whole-genome CRISPR screening identifies genetic modifiers of stem cell-derived islet transplantation.",
+    "authors": [
+      "Maestas MM",
+      "Bradley K",
+      "Shunkarova M",
+      "Mukherjee N",
+      "Ishahak M",
+      "Lu J",
+      "Millman JR"
+    ],
+    "journal": "Stem Cells Transl Med",
+    "year": 2026,
+    "doi": "10.1093/stcltm/szag012"
+  },
   "41951603": {
     "title": "RIP kinase inhibition with Necrostatin-1 improves human marginal mass islet graft survival and function for the management of type 1 diabetes.",
     "authors": [
@@ -5121,251 +5507,5 @@
     "journal": "bioRxiv",
     "year": 2026,
     "doi": "10.64898/2026.10.01.756003"
-  },
-  "17804164": {
-    "title": "Calcium peroxide (CaO2) for use in modified Fenton chemistry.",
-    "authors": [
-      "Northup A",
-      "Cassidy D"
-    ],
-    "journal": "J Hazard Mater",
-    "year": 2008,
-    "doi": "10.1016/j.jhazmat.2007.07.096"
-  },
-  "35362224": {
-    "title": "Enzyme-Mediated Alleviation of Peroxide Toxicity in Self-Oxygenating Biomaterials.",
-    "authors": [
-      "Willemen NGA",
-      "Hassan S",
-      "Gurian M",
-      "Jasso-Salazar MF",
-      "Fan K",
-      "Wang H",
-      "Becker M",
-      "Allijn IE",
-      "Bal-Öztürk A",
-      "Leijten J",
-      "Shin SR"
-    ],
-    "journal": "Adv Healthc Mater",
-    "year": 2022,
-    "doi": "10.1002/adhm.202102697"
-  },
-  "24024120": {
-    "title": "TOSO promotes β-cell proliferation and protects from apoptosis.",
-    "authors": [
-      "Dharmadhikari G",
-      "Mühle M",
-      "Schulthess FT",
-      "Laue S",
-      "Oberholzer J",
-      "Pattou F",
-      "Kerr-Conte J",
-      "Maedler K"
-    ],
-    "journal": "Mol Metab",
-    "year": 2012,
-    "doi": "10.1016/j.molmet.2012.08.006"
-  },
-  "25888699": {
-    "title": "Nomenclature of Toso, Fas apoptosis inhibitory molecule 3, and IgM FcR.",
-    "authors": [
-      "Kubagawa H",
-      "Carroll MC",
-      "Jacob CO",
-      "Lang KS",
-      "Lee KH",
-      "Mak T",
-      "McAndrews M",
-      "Morse HC 3rd",
-      "Nolan GP",
-      "Ohno H",
-      "Richter GH",
-      "Seal R",
-      "Wang JY",
-      "Wiestner A",
-      "Coligan JE"
-    ],
-    "journal": "J Immunol",
-    "year": 2015,
-    "doi": "10.4049/jimmunol.1500222"
-  },
-  "20042454": {
-    "title": "Identification of TOSO/FAIM3 as an Fc receptor for IgM.",
-    "authors": [
-      "Shima H",
-      "Takatsu H",
-      "Fukuda S",
-      "Ohmae M",
-      "Hase K",
-      "Kubagawa H",
-      "Wang JY",
-      "Ohno H"
-    ],
-    "journal": "Int Immunol",
-    "year": 2010,
-    "doi": "10.1093/intimm/dxp121"
-  },
-  "26758067": {
-    "title": "Human islet cells are killed by BID-independent mechanisms in response to FAS ligand.",
-    "authors": [
-      "Joglekar MV",
-      "Trivedi PM",
-      "Kay TW",
-      "Hawthorne WJ",
-      "O'Connell PJ",
-      "Jenkins AJ",
-      "Hardikar AA",
-      "Thomas HE"
-    ],
-    "journal": "Apoptosis",
-    "year": 2016,
-    "doi": "10.1007/s10495-016-1212-y"
-  },
-  "10480601": {
-    "title": "Adenoviral gene transfer of the interleukin-1 receptor antagonist protein to human islets prevents IL-1beta-induced beta-cell impairment and activation of islet cell apoptosis in vitro.",
-    "authors": [
-      "Giannoukakis N",
-      "Rudert WA",
-      "Ghivizzani SC",
-      "Gambotto A",
-      "Ricordi C",
-      "Trucco M",
-      "Robbins PD"
-    ],
-    "journal": "Diabetes",
-    "year": 1999,
-    "doi": "10.2337/diabetes.48.9.1730"
-  },
-  "39558141": {
-    "title": "Ablation of FAS confers allogeneic CD3(-) CAR T cells with resistance to rejection by T cells and natural killer cells.",
-    "authors": [
-      "Menegatti S",
-      "Lopez-Cobo S",
-      "Sutra Del Galy A",
-      "Fuentealba J",
-      "Silva L",
-      "Perrin L",
-      "Heurtebise-Chrétien S",
-      "Pottez-Jouatte V",
-      "Darbois A",
-      "Burgdorf N",
-      "Privat AL",
-      "Simon A",
-      "Laprie-Sentenac M",
-      "Saitakis M",
-      "Wick B",
-      "Webber BR",
-      "Moriarity BS",
-      "Lantz O",
-      "Amigorena S",
-      "Menger L"
-    ],
-    "journal": "Nat Biomed Eng",
-    "year": 2024,
-    "doi": "10.1038/s41551-024-01282-8"
-  },
-  "9108084": {
-    "title": "Transgenic expression of CD95 ligand on islet beta cells induces a granulocytic infiltration but does not confer immune privilege upon islet allografts.",
-    "authors": [
-      "Allison J",
-      "Georgiou HM",
-      "Strasser A",
-      "Vaux DL"
-    ],
-    "journal": "Proc Natl Acad Sci U S A",
-    "year": 1997,
-    "doi": "10.1073/pnas.94.8.3943"
-  },
-  "35347236": {
-    "title": "Mouse and human antibodies bind HLA-E-leader peptide complexes and enhance NK cell cytotoxicity.",
-    "authors": [
-      "Li D",
-      "Brackenridge S",
-      "Walters LC",
-      "Swanson O",
-      "Harlos K",
-      "Rozbesky D",
-      "Cain DW",
-      "Wiehe K",
-      "Scearce RM",
-      "Barr M",
-      "Mu Z",
-      "Parks R",
-      "Quastel M",
-      "Edwards RJ",
-      "Wang Y",
-      "Rountree W",
-      "Saunders KO",
-      "Ferrari G",
-      "Borrow P",
-      "Jones EY",
-      "Alam SM",
-      "Azoitei ML",
-      "Gillespie GM",
-      "McMichael AJ",
-      "Haynes BF"
-    ],
-    "journal": "Commun Biol",
-    "year": 2022,
-    "doi": "10.1038/s42003-022-03183-5"
-  },
-  "10728379": {
-    "title": "T cells expressing the gamma delta T cell receptor induce apoptosis in cardiac myocytes.",
-    "authors": [
-      "Huber SA"
-    ],
-    "journal": "Cardiovasc Res",
-    "year": 2000,
-    "doi": "10.1016/s0008-6363(99)00267-9"
-  },
-  "41886504": {
-    "title": "Whole-genome CRISPR screening identifies genetic modifiers of stem cell-derived islet transplantation.",
-    "authors": [
-      "Maestas MM",
-      "Bradley K",
-      "Shunkarova M",
-      "Mukherjee N",
-      "Ishahak M",
-      "Lu J",
-      "Millman JR"
-    ],
-    "journal": "Stem Cells Transl Med",
-    "year": 2026,
-    "doi": "10.1093/stcltm/szag012"
-  },
-  "40133488": {
-    "title": "Regulating islet stress responses through CD47 activation.",
-    "authors": [
-      "Kale A",
-      "Azar M",
-      "Cheng V",
-      "Robertson H",
-      "Coulter S",
-      "Mehta PM",
-      "Julovi SM",
-      "Patrick E",
-      "Ghimire K",
-      "Rogers NM"
-    ],
-    "journal": "Diabetologia",
-    "year": 2025,
-    "doi": "10.1007/s00125-025-06409-3"
-  },
-  "21343308": {
-    "title": "Heparan sulfate modification of the transmembrane receptor CD47 is necessary for inhibition of T cell receptor signaling by thrombospondin-1.",
-    "authors": [
-      "Kaur S",
-      "Kuznetsova SA",
-      "Pendrak ML",
-      "Sipes JM",
-      "Romeo MJ",
-      "Li Z",
-      "Zhang L",
-      "Roberts DD"
-    ],
-    "journal": "J Biol Chem",
-    "year": 2011,
-    "doi": "10.1074/jbc.M110.179663"
   }
 }

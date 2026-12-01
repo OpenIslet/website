@@ -7,6 +7,7 @@
 // The two web addresses are settings, so a local mock can stand in for GitHub. No token or key is ever put in an
 // error message: callers can show or log a GitHubError safely.
 import { base64url, utf8 } from './crypto';
+import type { OpenSubmissionItem } from './types';
 
 export type GitHubErrorKind = 'refused' | 'unavailable' | 'broken';
 
@@ -52,6 +53,7 @@ export interface GitHubPort {
   loginFor(id: number): Promise<string | null>;
   createIssue(args: { title: string; body: string; labels: string[] }): Promise<{ number: number; url: string }>;
   createComment(issueNumber: number, body: string): Promise<void>;
+  listOpenSubmissions?(limit?: number): Promise<OpenSubmissionItem[]>;
 }
 
 /**
@@ -337,5 +339,67 @@ export class GitHubClient implements GitHubPort {
     const { owner, repo } = this.settings;
     const res = await this.asBot(`/repos/${owner}/${repo}/issues/${issueNumber}/comments`, { method: 'POST', body: JSON.stringify({ body }) });
     if (res.status !== 201) throw new GitHubError('unavailable', `GitHub answered ${res.status} when the checks comment was added`);
+  }
+
+  /**
+   * Lists currently open `submission`-labelled issues in the queue repository, returning ONLY sanitized short metadata
+   * (never raw contributor issue bodies or comments) so downstream AIs can avoid duplicate submissions without prompt-injection risk.
+   */
+  async listOpenSubmissions(limit = 50): Promise<OpenSubmissionItem[]> {
+    const { owner, repo, appId, installationId, privateKey } = this.settings;
+    const perPage = Math.max(1, Math.min(100, Math.floor(limit) || 50));
+    const path = `/repos/${owner}/${repo}/issues?state=open&labels=submission&sort=created&direction=desc&per_page=${perPage}`;
+    let res: Response;
+    if (appId && installationId && privateKey) {
+      try {
+        res = await this.asBot(path, { method: 'GET' });
+      } catch (error) {
+        if (error instanceof GitHubError) throw new GitHubError(error.kind, error.message);
+        throw error;
+      }
+    } else {
+      res = await this.call(`${this.settings.apiBase}${path}`, {
+        method: 'GET',
+        headers: { accept: 'application/vnd.github+json', 'x-github-api-version': API_VERSION, 'user-agent': USER_AGENT },
+      });
+    }
+    if (!res.ok) throw new GitHubError(await trouble(res), `GitHub answered ${res.status} when listing open submissions`);
+    let raw: unknown;
+    try {
+      raw = await res.json();
+    } catch {
+      throw new GitHubError('unavailable', 'GitHub sent an unreadable list of open submissions');
+    }
+    if (!Array.isArray(raw)) throw new GitHubError('unavailable', 'GitHub sent a non-array list of open submissions');
+    const items: OpenSubmissionItem[] = [];
+    for (const entry of raw) {
+      if (!entry || typeof entry !== 'object') continue;
+      const obj = entry as Record<string, unknown>;
+      // GitHub's /issues endpoint includes pull requests; exclude them strictly.
+      if ('pull_request' in obj && obj.pull_request) continue;
+      const num = typeof obj.number === 'number' && Number.isSafeInteger(obj.number) && obj.number > 0 ? obj.number : null;
+      if (!num) continue;
+      const rawTitle = typeof obj.title === 'string' ? obj.title : '';
+      // Strip invisible/control characters, newlines, backticks, and excessive whitespace; clip to 140 chars.
+      const cleanTitle = rawTitle
+        .replace(/[\u0000-\u001F\u007F-\u009F\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, ' ')
+        .replace(/[`<>]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 140);
+      if (!cleanTitle) continue;
+      const rawLabels = Array.isArray(obj.labels) ? obj.labels : [];
+      const labels = rawLabels
+        .map((l) => (typeof l === 'string' ? l : l && typeof l === 'object' && typeof (l as Record<string, unknown>).name === 'string' ? String((l as Record<string, unknown>).name) : ''))
+        .filter((name) => /^(?:submission|wetlab-readout|idea-graveyard-check|possible-duplicate|stale-version|(?:type|test|design|status|needs|priority):[a-z0-9._-]{1,32})$/i.test(name))
+        .slice(0, 12);
+      const htmlUrl = typeof obj.html_url === 'string' && /^https?:\/\//.test(obj.html_url) ? obj.html_url : `${this.settings.webBase}/${owner}/${repo}/issues/${num}`;
+      const createdAt = typeof obj.created_at === 'string' ? obj.created_at.slice(0, 10) : '';
+      const updatedAt = typeof obj.updated_at === 'string' ? obj.updated_at.slice(0, 10) : createdAt;
+      const idMatch = /\bIIP-(\d{4,6})\b/i.exec(cleanTitle);
+      const record_id = idMatch ? `IIP-${idMatch[1].padStart(4, '0')}` : `IIP-${String(num).padStart(4, '0')}`;
+      items.push({ number: num, record_id, title: cleanTitle, labels, created_at: createdAt, updated_at: updatedAt, url: htmlUrl });
+    }
+    return items;
   }
 }

@@ -37,6 +37,15 @@
   },
   {
     "group": "read",
+    "title": "TNF-α + IFN-γ intrinsic apoptosis guardrail & decomposed screen note",
+    "path": "docs/TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Additive Stage-0 qualification note (IIP-0049 / DEC-129 / GY-032) scoping the IL-1-independent TNF-α + IFN-γ -> STAT1 -> Bim/DP5/PUMA -> cleaved caspase-9 mitochondrial apoptosis axis across all five designs and specifying a two-stage decomposed cytokine screen separating cleaved caspase-8 from Bim/caspase-9 across normoxia, worst-face hypoxia and five graft lineages.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
     "title": "Gate 28 protocol: Clinical H1 audit & Mode-B CD64t + IL1RN",
     "path": "docs/GATE-28-ABX-CD64T-IL1RN-AND-H1-PROTOCOL.md",
     "license": "CC-BY-4.0",

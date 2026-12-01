@@ -33,7 +33,7 @@ export interface ExplorePrompt {
 
 const scope = 'Focus on the blueprint itself (the gene edits, the DNA, the proteins, oxygen, immune biology and the Idea Graveyard), not on how later lab or clinical stages would be run.';
 const packNote =
-  'The pack holds the concise blueprint, odds, Idea Graveyard, open questions, roadmap, and release-pinned openislet.org source links. If a claim depends on an underlying protocol, JSON crosswalk, construct or script, fetch its first-party openislet.org/files/ URL if you can open web pages, or give me one short openislet.org/source/ link so I can tap "Copy this section" or "Download as text". If you cannot read the relevant passage or paper, mark that claim unverified and never invent a quote, number or PubMed ID.';
+  'The pack holds the concise blueprint, odds, Idea Graveyard, open questions, roadmap, and release-pinned openislet.org source links. If a claim depends on an underlying protocol, JSON crosswalk, construct or script, fetch its first-party openislet.org/files/ URL if you can open web pages, or give me one short openislet.org/source/ link so I can tap "Copy this section" or "Download as text". Before drafting an IIP, also check currently waiting IIPs at https://openislet.org/files/queue/open.json (or give me https://openislet.org/source/queue to copy/download the waiting list). If you cannot read the relevant passage, paper, or open queue, mark that check unverified and never invent a quote, number or PubMed ID.';
 
 export const explorePrompts: ExplorePrompt[] = [
   {
@@ -86,8 +86,8 @@ export const reviewTemplate = `You are a blind reviewer for OpenIslet, an open p
 You have not seen how this claim was reached. Do not assume it is right. Your job is to try to prove it wrong, honestly and fairly. If it survives, say so.
 
 Use the OpenIslet blueprint and its underlying release sources to check the claim:
-- If you have OpenIslet MCP tools, check the blueprint, studies, and exact repository files (\`find_repo_sources\`, \`search_repo_docs\`, \`read_repo_file\`, \`search_studies\`, \`get_study\`).
-- Otherwise use the OpenIslet starter pack pasted into this chat together with its release-pinned first-party URLs (\`openislet.org/files/<generation>/...\` if you can fetch web pages, or ask the person for one short \`openislet.org/source/<generation>/<slug>\` section using "Copy this section" or "Download as text").
+- If you have OpenIslet MCP tools, check the blueprint, studies, exact repository files (\`find_repo_sources\`, \`search_repo_docs\`, \`read_repo_file\`, \`search_studies\`, \`get_study\`), and currently waiting IIPs (\`list_open_submissions\`).
+- Otherwise use the OpenIslet starter pack pasted into this chat together with its release-pinned first-party URLs (\`openislet.org/files/<generation>/...\` and \`openislet.org/files/queue/open.json\` if you can fetch web pages, or ask the person for one short \`openislet.org/source/<generation>/<slug>\` or \`openislet.org/source/queue\` page using "Copy" or "Download as text").
 - If you have neither the connector nor the starter pack, say so at the top of your review, state that you could not check the claim against the blueprint, and review from your own knowledge.
 - Never guess what an unread OpenIslet file or paper says: if you cannot read the relevant passage, explicitly mark that claim **unverified** under \`## What I checked\` instead of assuming it holds or fails.
 

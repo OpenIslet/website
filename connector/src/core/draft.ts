@@ -9,7 +9,7 @@ import { type Answer, type Config, md, problem } from './answer';
 import type { Bundle } from './bundle';
 import { CONTACT_EMAIL } from './contact';
 import { suggestFromIdea } from './graveyard';
-import type { ApiError, StageOutput, SubmitContext, ToolPosted, ToolSubmission } from './queue/types';
+import type { ApiError, OpenSubmissionItem, StageOutput, SubmitContext, ToolPosted, ToolSubmission } from './queue/types';
 import { clip, normalise, similarity } from './text';
 import { LINE_TOO_LONG, cleanPaste, keyOf, looksLike, parseDoc, placeholder, reviewPromptFor, templateGaps, unfence, verdictOf, type Parsed } from './template';
 import type { Finding } from './types';
@@ -350,7 +350,7 @@ function designOnlyLabels(value: string | undefined): { labels: string[]; text: 
   return { labels: [], text: null };
 }
 
-export async function runChecks(bundle: Bundle, cfg: Config, input: DraftInput): Promise<DraftReport> {
+export async function runChecks(bundle: Bundle, cfg: Config, input: DraftInput, opts: { openSubmissions?: OpenSubmissionItem[] } = {}): Promise<DraftReport> {
   const structure = await bundle.structure();
   // People paste what their AI gave them (a whole reply, or the file copied as formatted text). Read the file inside it, but look for
   // keys and passwords in everything they pasted.
@@ -576,21 +576,31 @@ export async function runChecks(bundle: Bundle, cfg: Config, input: DraftInput):
     checks.push({ id: 'graveyard', name: 'Idea Graveyard', status: 'pass', detail: `No Idea Graveyard rule looks related by its words.${ruleIds.length ? ` You named ${ruleIds.join(', ')}.` : ''}` });
   }
 
-  // Duplicates
+  // Duplicates (checked against open questions, decided ledger records, and any cached live open/waiting queue submissions)
   const [questions, ledger] = await Promise.all([bundle.openQuestions(), bundle.ledger()]);
   const text = `${claim ?? ''} ${proposal}`.slice(0, 4000).trim();
   const dupQ = text ? questions.map((q) => ({ q, s: similarity(text, `${q.title} ${q.plain}`) })).filter((x) => x.s >= 0.3).sort((a, b) => b.s - a.s)[0] : undefined;
   const dupL = claim ? ledger.records.map((r) => ({ r, s: similarity(claim, r.title) })).filter((x) => x.s >= 0.6).sort((a, b) => b.s - a.s)[0] : undefined;
+  const openList = opts.openSubmissions ?? [];
+  const dupOpen =
+    claim || draft.title
+      ? openList
+          .map((item) => ({ item, s: Math.max(claim ? similarity(claim, item.title) : 0, draft.title ? similarity(draft.title, item.title) : 0) }))
+          .filter((x) => x.s >= 0.45)
+          .sort((a, b) => b.s - a.s)[0]
+      : undefined;
   checks.push({
     id: 'duplicates',
     name: 'Not already known',
-    status: dupL ? 'amber' : 'pass',
+    status: dupL || dupOpen ? 'amber' : 'pass',
     detail: dupL
       ? `Similar to the earlier contribution ${dupL.r.id} ("${clip(dupL.r.title, 80)}").`
-      : dupQ
-        ? `This looks related to the open question ${dupQ.q.id} ("${clip(dupQ.q.title, 80)}"). That is welcome if your IIP helps answer it: say so.`
-        : 'Nothing similar found in the open questions or earlier contributions.',
-    label: dupL ? 'possible-duplicate' : undefined,
+      : dupOpen
+        ? `Similar to pending submission ${dupOpen.item.record_id} (#${dupOpen.item.number}, "${clip(dupOpen.item.title, 80)}") currently waiting in the public queue. Check it so your IIP builds on or distinguishes from it instead of duplicating it.`
+        : dupQ
+          ? `This looks related to the open question ${dupQ.q.id} ("${clip(dupQ.q.title, 80)}"). That is welcome if your IIP helps answer it: say so.`
+          : 'Nothing similar found in the open questions, earlier contributions, or cached pending queue.',
+    label: dupL || dupOpen ? 'possible-duplicate' : undefined,
   });
 
   // Version
@@ -691,8 +701,8 @@ export function checkTables(r: Pick<DraftReport, 'door' | 'checks'>, cell: (text
   };
 }
 
-export async function checkDraft(bundle: Bundle, cfg: Config, input: DraftInput): Promise<Answer> {
-  const r = await runChecks(bundle, cfg, input);
+export async function checkDraft(bundle: Bundle, cfg: Config, input: DraftInput, opts: { openSubmissions?: OpenSubmissionItem[] } = {}): Promise<Answer> {
+  const r = await runChecks(bundle, cfg, input, opts);
   const fails = r.door.filter((d) => d.status === 'fail');
   const reds = r.checks.filter((c) => c.status === 'red');
   const ambers = r.checks.filter((c) => c.status === 'amber');

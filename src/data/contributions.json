@@ -1384,5 +1384,34 @@
       "kind": "changed_blueprint",
       "note": "Rescoped GY-009 across the science repo, MCP engine and website (DEC-128) to the active internal EEF1A1-core and Syn_5xISRE_minP promoters (keeping endogenous B2M scoped to unmaterialized X2=-1 / Arm 1C comparators), added resting 0-h QuantiBRITE + OQ-019 5'-RACE and NKG2C-panel gating on HLA-E upgrades, and reconciled OQ-001 Layer-2 priors (11,772/253,279; +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0049",
+    "date": "2026-12-01",
+    "decided": "2026-12-01",
+    "title": "Add an off-grid Stage-0 TNF-α + IFN-γ intrinsic-apoptosis guardrail and decomposed cytokine-pair gate",
+    "summary": "Identifies that keeping STAT1 (GY-001) and TNFRSF1A (GY-016) intact while focusing bystander shields on IL1R1/IL1RN and FAS leaves an unattributed IL-1-independent TNF-α + IFN-γ -> STAT1 -> Bim/DP5/PUMA -> cleaved caspase-9 mitochondrial apoptosis axis untested in isolation, proposing an off-grid guardrail and two-stage decomposed cytokine-pair screen.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "hsmosshs",
+      "kind": "person",
+      "github": "hsmosshs",
+      "name": "Hayley",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 3.1 Pro",
+      "Claude Opus 5",
+      "Claude Opus 5.5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added off-grid Idea Graveyard guardrail GY-032 (OFFGRID_GUARD_022; 32 rules total) and docs/TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md (DEC-129), synced OQ-002/003/010, blueprint-spec.md and Hurdle-3 prose, and added a two-stage decomposed TNF-α + IFN-γ (zero IL-1β/TRAIL) caspase-8 vs Bim/caspase-9 screen across 5 lineages and ~15 mmHg hypoxia (+0.00 pp)."
+    }
   }
 ]

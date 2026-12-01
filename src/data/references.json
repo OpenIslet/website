@@ -398,6 +398,36 @@
     "year": 2007,
     "doi": "10.1038/mt.sj.6300122"
   },
+  "17479112": {
+    "pmid": "17479112",
+    "title": "Ectopic expression of the serine protease inhibitor PI9 modulates death receptor-mediated apoptosis.",
+    "authors": [
+      "Kummer JA",
+      "Micheau O",
+      "Schneider P",
+      "Bovenschen N",
+      "Broekhuizen R",
+      "Quadir R",
+      "Strik MC",
+      "Hack CE",
+      "Tschopp J"
+    ],
+    "journal": "Cell Death Differ",
+    "year": 2007,
+    "doi": "10.1038/sj.cdd.4402152"
+  },
+  "17490628": {
+    "pmid": "17490628",
+    "title": "Expression of high levels of human proteinase inhibitor 9 blocks both perforin/granzyme and Fas/Fas ligand-mediated cytotoxicity.",
+    "authors": [
+      "Cunningham TD",
+      "Jiang X",
+      "Shapiro DJ"
+    ],
+    "journal": "Cell Immunol",
+    "year": 2007,
+    "doi": "10.1016/j.cellimm.2007.03.004"
+  },
   "17503968": {
     "pmid": "17503968",
     "title": "A K ATP channel-dependent pathway within alpha cells regulates glucagon release from both rodent and human islets of Langerhans.",
@@ -631,6 +661,27 @@
     "year": 2010,
     "doi": "10.1371/journal.pgen.1000992"
   },
+  "20980260": {
+    "pmid": "20980260",
+    "title": "STAT1 is a master regulator of pancreatic {beta}-cell apoptosis and islet inflammation.",
+    "authors": [
+      "Moore F",
+      "Naamane N",
+      "Colli ML",
+      "Bouckenooghe T",
+      "Ortis F",
+      "Gurzov EN",
+      "Igoillo-Esteve M",
+      "Mathieu C",
+      "Bontempi G",
+      "Thykjaer T",
+      "Ørntoft TF",
+      "Eizirik DL"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2011,
+    "doi": "10.1074/jbc.M110.162131"
+  },
   "21029861": {
     "pmid": "21029861",
     "title": "Upf1 senses 3'UTR length to potentiate mRNA decay.",
@@ -733,6 +784,27 @@
     "year": 2011,
     "doi": "10.2337/db09-0490"
   },
+  "21937453": {
+    "pmid": "21937453",
+    "title": "Cytokines tumor necrosis factor-α and interferon-γ induce pancreatic β-cell apoptosis through STAT1-mediated Bim protein activation.",
+    "authors": [
+      "Barthson J",
+      "Germano CM",
+      "Moore F",
+      "Maida A",
+      "Drucker DJ",
+      "Marchetti P",
+      "Gysemans C",
+      "Mathieu C",
+      "Nuñez G",
+      "Jurisicova A",
+      "Eizirik DL",
+      "Gurzov EN"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2011,
+    "doi": "10.1074/jbc.M111.253591"
+  },
   "22371586": {
     "pmid": "22371586",
     "title": "Preventing hypoxia-induced cell death in beta cells and islets via hydrolytically activated, oxygen-generating biomaterials.",
@@ -808,6 +880,38 @@
     "journal": "J Virol",
     "year": 2012,
     "doi": "10.1128/JVI.00485-12"
+  },
+  "22916047": {
+    "pmid": "22916047",
+    "title": "Apoptosis of human islet cells by cytokines.",
+    "authors": [
+      "Kim S",
+      "Kim KA",
+      "Suk K",
+      "Kim YH",
+      "Oh SH",
+      "Lee MK",
+      "Kim KW",
+      "Lee MS"
+    ],
+    "journal": "Immune Netw",
+    "year": 2012,
+    "doi": "10.4110/in.2012.12.3.113"
+  },
+  "23152055": {
+    "pmid": "23152055",
+    "title": "USP18 is a key regulator of the interferon-driven gene network modulating pancreatic beta cell inflammation and apoptosis.",
+    "authors": [
+      "Santin I",
+      "Moore F",
+      "Grieco FA",
+      "Marchetti P",
+      "Brancolini C",
+      "Eizirik DL"
+    ],
+    "journal": "Cell Death Dis",
+    "year": 2012,
+    "doi": "10.1038/cddis.2012.158"
   },
   "23190609": {
     "pmid": "23190609",
@@ -2547,6 +2651,20 @@
     "year": 2020,
     "doi": "10.1186/s13619-020-00055-3"
   },
+  "33679137": {
+    "pmid": "33679137",
+    "title": "High Concentrations of Etanercept Reduce Human Islet Function and Integrity.",
+    "authors": [
+      "Brandhorst D",
+      "Brandhorst H",
+      "Acreman S",
+      "Abraham A",
+      "Johnson PRV"
+    ],
+    "journal": "J Inflamm Res",
+    "year": 2021,
+    "doi": "10.2147/JIR.S294663"
+  },
   "33737253": {
     "pmid": "33737253",
     "title": "Glucose-induced insulin secretion in isolated human islets: Does it truly reflect β-cell function in vivo?",
@@ -2737,6 +2855,23 @@
     "journal": "Cell",
     "year": 2021,
     "doi": "10.1016/j.cell.2021.09.018"
+  },
+  "35122482": {
+    "pmid": "35122482",
+    "title": "Proinflammatory cytokines induce rapid, NO-independent apoptosis, expression of chemotactic mediators and interleukin-32 secretion in human pluripotent stem cell-derived beta cells.",
+    "authors": [
+      "Dettmer R",
+      "Niwolik I",
+      "Cirksena K",
+      "Yoshimoto T",
+      "Tang Y",
+      "Mehmeti I",
+      "Gurgul-Convey E",
+      "Naujok O"
+    ],
+    "journal": "Diabetologia",
+    "year": 2022,
+    "doi": "10.1007/s00125-022-05654-0"
   },
   "35140211": {
     "pmid": "35140211",
@@ -3450,6 +3585,20 @@
     "journal": "Science translational medicine",
     "year": 2023,
     "doi": "10.1126/scitranslmed.add2387"
+  },
+  "37854597": {
+    "pmid": "37854597",
+    "title": "Deucravacitinib, a tyrosine kinase 2 pseudokinase inhibitor, protects human EndoC-βH1 β-cells against proinflammatory insults.",
+    "authors": [
+      "Dos Santos RS",
+      "Guzman-Llorens D",
+      "Perez-Serna AA",
+      "Nadal A",
+      "Marroqui L"
+    ],
+    "journal": "Frontiers in immunology",
+    "year": 2023,
+    "doi": "10.3389/fimmu.2023.1263926"
   },
   "38012450": {
     "pmid": "38012450",

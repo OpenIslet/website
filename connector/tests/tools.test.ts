@@ -18,13 +18,13 @@ afterAll(async () => {
 });
 
 describe('the server', () => {
-  it('offers exactly the sixteen tools, with honest annotations', async () => {
+  it('offers exactly the seventeen tools, with honest annotations', async () => {
     const { tools } = await s.client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual(
       [
         'check_against_graveyard', 'check_draft', 'find_repo_sources', 'get_blueprint_overview', 'get_conflicting_evidence', 'get_contributions',
-        'get_layer_atlas', 'get_open_questions', 'get_review_prompt', 'get_study', 'get_submission_status', 'list_versions', 'read_repo_file',
-        'search_repo_docs', 'search_studies', 'submit_proposal',
+        'get_layer_atlas', 'get_open_questions', 'get_review_prompt', 'get_study', 'get_submission_status', 'list_open_submissions', 'list_versions',
+        'read_repo_file', 'search_repo_docs', 'search_studies', 'submit_proposal',
       ].sort(),
     );
     for (const t of tools) {

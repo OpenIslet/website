@@ -25,6 +25,10 @@
     { "binding": "MEDIA", "bucket_name": "openislet-media" },
     { "binding": "BUNDLE", "bucket_name": "openislet-bundle" }
   ],
+  // Zero-hop Worker service binding so /files/queue/open.json and /source/queue read the live GitHub-App-backed queue from openislet-connector.
+  "services": [
+    { "binding": "CONNECTOR", "service": "openislet-connector" }
+  ],
   // Answer only on openislet.org addresses. Cloudflare's own *.workers.dev address would show the account's subdomain.
   "workers_dev": false,
   "preview_urls": false,
@@ -43,6 +47,9 @@
       "r2_buckets": [
         { "binding": "MEDIA", "bucket_name": "openislet-media" },
         { "binding": "BUNDLE", "bucket_name": "openislet-bundle" }
+      ],
+      "services": [
+        { "binding": "CONNECTOR", "service": "openislet-connector-staging" }
       ],
       "workers_dev": false,
       "preview_urls": false

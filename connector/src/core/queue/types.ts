@@ -103,12 +103,40 @@ export interface ToolSubmission {
   caller?: Caller;
 }
 
-/** The part of the queue that `submit_proposal` uses. The real one is QueueService; tests can supply a small fake. */
+/** Sanitized metadata for one currently open/waiting IIP in the public GitHub queue (never includes raw issue body prose). */
+export interface OpenSubmissionItem {
+  number: number;
+  record_id: string;
+  title: string;
+  labels: string[];
+  created_at: string;
+  updated_at: string;
+  url: string;
+}
+
+/** Snapshot of currently open/waiting IIPs in the public queue. */
+export interface OpenQueueSnapshot {
+  schema: 'openislet-open-queue/1';
+  available: boolean;
+  repo: string;
+  queue_url: string;
+  fetched_at: string;
+  total_open: number;
+  items: OpenSubmissionItem[];
+  safety_note: string;
+  note?: string;
+}
+
+/** The part of the queue that `submit_proposal` and read tools use. The real one is QueueService; tests can supply a small fake. */
 export interface QueueForTool {
   /** "post": can it open an issue for a signed-in caller. "link": can it save a draft and hand back the form link. */
   ready(kind: 'post' | 'link'): boolean;
   postSignedIn(args: ToolSubmission & { identity: Identity }): Promise<ApiResult<ToolPosted>>;
   stageForLink(args: ToolSubmission): Promise<ApiResult<StageOutput>>;
+  /** Live (60s-cached) list of currently open/waiting IIP submissions in the public queue (sanitized metadata only). */
+  listOpenSubmissions?(opts?: { query?: string; limit?: number }): Promise<OpenQueueSnapshot>;
+  /** Returns already-cached open submissions without making a network call (used by check_draft for zero-latency pending duplicate checks). */
+  peekOpenSubmissions?(): OpenSubmissionItem[];
 }
 
 /** What `submit_proposal` knows about the request it is answering. */
