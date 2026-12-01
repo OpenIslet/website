@@ -1,7 +1,7 @@
 {
   "version": "v1.3",
   "releaseDate": "2026-11-28",
-  "manifestSha256": "b63474247137db5c635946b964101e9003f1a3bc3c11ce8c808a113b62da1452",
+  "manifestSha256": "aa3b25f43a04c975944b9c087e9034faa9e0da8528e0a393d6f3d83221875932",
   "fileCount": 76,
   "panelCounts": {
     "distinct_conditions": 29,
@@ -12607,7 +12607,7 @@
     "structures/IsletSORT_CD49a_t003_s3__ITGA1_openmm_10ns_final.pdb": 356012,
     "viewer/3Dmol-min.js": 580288,
     "viewer/3Dmol_LICENSE.txt": 4283,
-    "viewer/openislet_foundry_3d_viewer.html": 2332532,
+    "viewer/openislet_foundry_3d_viewer.html": 2332602,
     "SHA256SUMS.txt": 9092
   }
 }

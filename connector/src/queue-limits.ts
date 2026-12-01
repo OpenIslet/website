@@ -1,5 +1,6 @@
 // The Durable Object that keeps the queue's exact posting limits (the rules are in src/core/queue/limits.ts). There is one,
-// named "queue". It handles one request at a time (blockConcurrencyWhile), so two posts can never both read the same count.
+// named "queue". It handles one request at a time (blockConcurrencyWhile), so two posts can never both read the same count
+// or race past the per-account open-queue, daily, or hourly limits.
 // It is exported from src/worker.ts and bound as QUEUE_LIMITS in wrangler.jsonc.
 
 import { type LimitsPort, type LimitsStorage, type Outcome, type Reservation, type ReserveRequest, type Ticket, claimOnce, finish, reserve } from './core/queue/limits';

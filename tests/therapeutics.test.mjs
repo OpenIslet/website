@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const EXPECTED_MANIFEST_SHA = 'b63474247137db5c635946b964101e9003f1a3bc3c11ce8c808a113b62da1452';
+const EXPECTED_MANIFEST_SHA = 'aa3b25f43a04c975944b9c087e9034faa9e0da8528e0a393d6f3d83221875932';
 
 async function loadTs(relative) {
   const result = await build({

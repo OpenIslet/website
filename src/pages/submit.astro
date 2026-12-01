@@ -132,6 +132,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
         </ol>
         <p class="fine">
           {live && <>“Check my files” sends your two files to our server to be checked; nothing is posted until you sign in and submit. </>}While you sign in, your draft is held on our server for up to 24 hours, and deleted if you don’t finish. Once you finish, it is public on <a href={issuesUrl} rel="noopener">GitHub</a>.
+          Each GitHub account can have at most 5 open IIPs waiting in the queue at a time (including any marked Needs work), and up to 5 submissions per UTC day; a slot opens as soon as one is reviewed and closed.
           A person reviews each week’s IIPs together. <a href="/start#step-6">What happens next</a>.
         </p>
       </section>

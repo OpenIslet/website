@@ -8,11 +8,11 @@
   "repository": { "type": "git", "url": "git+https://github.com/openislet/website.git" },
   "homepage": "https://openislet.org",
   "bugs": { "url": "https://github.com/openislet/website/issues" },
-  "engines": { "node": "^22.20.0 || >=24.12.0" },
+  "engines": { "node": "^22.23.4 || >=24.12.0" },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:live": "PUBLIC_INDEXABLE=true PUBLIC_CONNECTOR_STATUS=live PUBLIC_MCP_ENDPOINT=https://mcp.openislet.org/mcp PUBLIC_SUBMISSIONS_OPEN=true PUBLIC_ORCID_VERIFY=true astro build",
+    "build:live": "PUBLIC_INDEXABLE=true PUBLIC_CONNECTOR_STATUS=live PUBLIC_MCP_ENDPOINT=https://mcp.openislet.org/mcp PUBLIC_SUBMISSIONS_OPEN=true PUBLIC_ORCID_VERIFY=true PUBLIC_SHOW_BADGES=true astro build",
     "check:live": "node scripts/check-live-build.mjs",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
@@ -24,7 +24,7 @@
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.0",
     "@fontsource/ibm-plex-sans": "^5.2.0",
-    "astro": "~7.3.8"
+    "astro": "~7.4.14"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"

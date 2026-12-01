@@ -788,6 +788,9 @@ function queueProblem(error: ApiError, r: DraftReport): Answer {
   const data: Record<string, unknown> = { submitted: false, reason: error.error, ...wetlabData(r) };
   if (typeof error.field === 'string') data.field = error.field;
   if (typeof error.retry_after_seconds === 'number') data.retry_after_seconds = error.retry_after_seconds;
+  if (typeof error.open_count === 'number') data.open_count = error.open_count;
+  if (typeof error.open_limit === 'number') data.open_limit = error.open_limit;
+  if (typeof error.queue_url === 'string') data.queue_url = error.queue_url;
   const fixes = error.error === 'basic_rules' && Array.isArray(error.what_to_fix) ? (error.what_to_fix as string[]) : [];
   if (error.error === 'basic_rules') {
     data.what_to_fix = error.what_to_fix;
@@ -797,7 +800,6 @@ function queueProblem(error: ApiError, r: DraftReport): Answer {
   const unsure = error.outcome_unknown === true;
   if (unsure) {
     data.outcome_unknown = true;
-    if (typeof error.queue_url === 'string') data.queue_url = error.queue_url;
   }
   return {
     summary: unsure ? `Not confirmed. ${error.message}` : `Not sent. ${error.message}`,

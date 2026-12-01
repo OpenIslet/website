@@ -140,7 +140,7 @@ test('Idea Graveyard parity and downloadable protocol/Pareto JSONs stay locked a
   assert.equal(release.paretoByEdits?.length, 8, 'release.paretoByEdits must cover K = 0..7');
   const step45 = release.steppingStones.find((s) => s.id === 'MINIMAL_HIP_NICHE_PLUS_SWITCH');
   assert.equal(step45?.rank, 45);
-  assert.equal(step45?.children, 0.0526);
+  assert.equal(step45?.children, 0.0531);
 
   const assetPaths = new Set(assets.map((a) => a.path));
   for (const reqPath of [

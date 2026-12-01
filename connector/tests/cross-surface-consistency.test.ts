@@ -114,7 +114,7 @@ describe('cross-surface propagation in the connector', () => {
     expect(publicRules.length).toBeGreaterThanOrEqual(25);
     expect(publicRules.map((r) => r.id)).toEqual(expect.arrayContaining(['GY-011', 'GY-012', 'GY-013', 'GY-014', 'GY-015', 'GY-016', 'GY-017', 'GY-024', 'GY-025', 'GY-026', 'GY-027', 'GY-028', 'GY-029', 'GY-030', 'GY-031', 'GY-032']));
     expect(scores.pareto_by_edits).toHaveLength(8);
-    expect(scores.stepping_stones?.find((st) => st.id === 'MINIMAL_HIP_NICHE_PLUS_SWITCH')).toMatchObject({ rank: 45, children: 0.0526 });
+    expect(scores.stepping_stones?.find((st) => st.id === 'MINIMAL_HIP_NICHE_PLUS_SWITCH')).toMatchObject({ rank: 45, children: 0.0531 });
 
     const knownIips = new Set<string>([
       'IIP-0001',

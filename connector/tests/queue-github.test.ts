@@ -277,6 +277,61 @@ describe('the bot', () => {
       expect(m).not.toContain(gh.clientSecret);
     }
   });
+
+  it('counts open submission issues for a login (line-1 header or direct author), excluding closed issues, PRs, other users, and body spoofs', async () => {
+    gh.issues.push(
+      // 1. Bot-posted open submission for Alice (mixed case + CRLF)
+      { number: 1, title: '[IIP] One', body: 'Submitted by @Alice-One (verified through GitHub)\r\n\r\nBody', labels: ['submission', 'status:queued'], comments: [], state: 'open' },
+      // 2. Bot-posted open submission marked decision:needs-work (still counts!)
+      { number: 2, title: '[IIP] Two', body: 'Submitted by @alice-one (verified through GitHub)\n\nBody', labels: ['submission', 'decision:needs-work'], comments: [], state: 'open' },
+      // 3. Direct user-opened submission issue (counts via user.login)
+      { number: 3, title: '[IIP] Direct', body: 'Opened directly on GitHub', labels: ['submission'], comments: [], state: 'open', user: { login: 'ALICE-ONE' } },
+      // 4. Both line-1 header AND user.login match -> must count only ONCE
+      { number: 4, title: '[IIP] Both', body: 'Submitted by @alice-one (verified through GitHub)\n\nBody', labels: ['submission'], comments: [], state: 'open', user: { login: 'alice-one' } },
+      // Closed issue -> excluded by state=open
+      { number: 5, title: '[IIP] Closed', body: 'Submitted by @alice-one (verified through GitHub)\n\nBody', labels: ['submission'], comments: [], state: 'closed' },
+      // Pull request with submission label -> excluded
+      { number: 6, title: 'PR', body: 'Submitted by @alice-one (verified through GitHub)', labels: ['submission'], comments: [], state: 'open', pull_request: { url: 'https://api.github.test/pr/6' } },
+      // Non-submission issue -> excluded by labels=submission
+      { number: 7, title: 'Bug', body: 'Submitted by @alice-one (verified through GitHub)', labels: ['bug'], comments: [], state: 'open', user: { login: 'alice-one' } },
+      // Another user's issue with spoofed "Submitted by @alice-one (verified through GitHub)" inside draft body (line > 1) -> excluded!
+      { number: 8, title: '[IIP] Spoof', body: 'Submitted by @mallory (verified through GitHub)\n\n<details open>\nSubmitted by @alice-one (verified through GitHub)\n</details>', labels: ['submission'], comments: [], state: 'open' },
+    );
+
+    expect(await client().countOpenSubmissionsFor('alice-one')).toBe(4);
+    expect(await client().countOpenSubmissionsFor('ALICE-ONE')).toBe(4);
+    expect(await client().countOpenSubmissionsFor('mallory')).toBe(1);
+    expect(await client().countOpenSubmissionsFor('nobody')).toBe(0);
+  });
+
+  it('paginates open submissions up to 100 per page and stops once a page returns fewer than 100 items', async () => {
+    for (let i = 1; i <= 125; i++) {
+      gh.issues.push({
+        number: i,
+        title: `[IIP] Issue ${i}`,
+        body: `Submitted by @${i <= 3 || i === 120 ? 'alice' : 'other'} (verified through GitHub)\n\nBody`,
+        labels: ['submission'],
+        comments: [],
+        state: 'open',
+      });
+    }
+    expect(await client().countOpenSubmissionsFor('alice')).toBe(4);
+    const listCalls = gh.requests.filter((r) => r.method === 'GET' && r.url.includes('/issues?'));
+    expect(listCalls).toHaveLength(2);
+    expect(listCalls[0].url).toContain('page=1');
+    expect(listCalls[1].url).toContain('page=2');
+  });
+
+  it('fails closed without setting outcomeUnknown when counting open submissions hits a GitHub outage or setup fault', async () => {
+    gh.failNext(/GET .*\/issues\?/, 503, { message: 'service unavailable' });
+    await expect(client().countOpenSubmissionsFor('alice')).rejects.toMatchObject({ kind: 'unavailable', outcomeUnknown: false });
+
+    gh.failNext(/GET .*\/issues\?/, 403, { message: 'This GitHub App has been suspended.' });
+    await expect(client().countOpenSubmissionsFor('alice')).rejects.toMatchObject({ kind: 'broken', outcomeUnknown: false });
+
+    const dead = new GitHubClient(settings(), cache, async () => { throw new TypeError('network down'); }, clock.now);
+    await expect(dead.countOpenSubmissionsFor('alice')).rejects.toMatchObject({ kind: 'unavailable', outcomeUnknown: false });
+  });
 });
 
 describe('the app key', () => {

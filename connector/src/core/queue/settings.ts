@@ -14,6 +14,7 @@ export interface QueueEnv {
   GITHUB_WEB_BASE?: string;
   GITHUB_API_BASE?: string;
   DAILY_LIMIT_PER_ACCOUNT?: string;
+  OPEN_LIMIT_PER_ACCOUNT?: string;
   HOURLY_LIMIT_EVERYONE?: string;
   /** For testing on one machine only: multiplies the hourly limits per address. Leave it unset when deployed. */
   IP_LIMIT_MULTIPLIER?: string;
@@ -31,6 +32,8 @@ export const DEFAULTS = {
   allowedOrigins: 'https://openislet.org',
   repo: 'openislet/openislet',
   dailyLimit: 5,
+  /** Open (waiting) submission issues allowed per GitHub account at once (including any marked Needs work). */
+  openLimit: 5,
   /** Posts per clock hour from everyone together: a ceiling on a flood from many accounts, far above an honest busy hour. */
   hourlyLimit: 30,
   githubWebBase: 'https://github.com',
@@ -47,6 +50,7 @@ export interface QueueSettings {
   owner: string;
   repo: string;
   dailyLimit: number;
+  openLimit: number;
   hourlyLimit: number;
   /** 1 unless IP_LIMIT_MULTIPLIER says otherwise (local testing). */
   ipLimitMultiplier: number;
@@ -118,6 +122,13 @@ export function readQueueSettings(env: QueueEnv): QueueSettings {
     else invalid.push('DAILY_LIMIT_PER_ACCOUNT');
   }
 
+  let openLimit: number = DEFAULTS.openLimit;
+  const openLimitText = text(env.OPEN_LIMIT_PER_ACCOUNT);
+  if (openLimitText !== undefined) {
+    if (/^\d{1,4}$/.test(openLimitText) && Number(openLimitText) >= 1) openLimit = Number(openLimitText);
+    else invalid.push('OPEN_LIMIT_PER_ACCOUNT');
+  }
+
   let hourlyLimit: number = DEFAULTS.hourlyLimit;
   const hourlyText = text(env.HOURLY_LIMIT_EVERYONE);
   if (hourlyText !== undefined) {
@@ -187,6 +198,7 @@ export function readQueueSettings(env: QueueEnv): QueueSettings {
     owner,
     repo,
     dailyLimit,
+    openLimit,
     hourlyLimit,
     ipLimitMultiplier,
     githubWebBase,
@@ -213,9 +225,9 @@ export type Need = 'check' | 'post' | 'web' | 'orcid';
 /** Settings that have a default but were given in a form we cannot use, by the kind of path they matter to. */
 const UNUSABLE: Record<Need, string[]> = {
   check: ['IP_LIMIT_MULTIPLIER'],
-  post: ['IP_LIMIT_MULTIPLIER', 'QUEUE_REPO', 'DAILY_LIMIT_PER_ACCOUNT', 'HOURLY_LIMIT_EVERYONE', 'GITHUB_API_BASE'],
-  web: ['IP_LIMIT_MULTIPLIER', 'QUEUE_REPO', 'DAILY_LIMIT_PER_ACCOUNT', 'HOURLY_LIMIT_EVERYONE', 'GITHUB_API_BASE', 'SITE_ORIGIN', 'GITHUB_WEB_BASE'],
-  orcid: ['IP_LIMIT_MULTIPLIER', 'QUEUE_REPO', 'DAILY_LIMIT_PER_ACCOUNT', 'HOURLY_LIMIT_EVERYONE', 'GITHUB_API_BASE', 'SITE_ORIGIN', 'GITHUB_WEB_BASE', 'ORCID_BASE'],
+  post: ['IP_LIMIT_MULTIPLIER', 'QUEUE_REPO', 'DAILY_LIMIT_PER_ACCOUNT', 'OPEN_LIMIT_PER_ACCOUNT', 'HOURLY_LIMIT_EVERYONE', 'GITHUB_API_BASE'],
+  web: ['IP_LIMIT_MULTIPLIER', 'QUEUE_REPO', 'DAILY_LIMIT_PER_ACCOUNT', 'OPEN_LIMIT_PER_ACCOUNT', 'HOURLY_LIMIT_EVERYONE', 'GITHUB_API_BASE', 'SITE_ORIGIN', 'GITHUB_WEB_BASE'],
+  orcid: ['IP_LIMIT_MULTIPLIER', 'QUEUE_REPO', 'DAILY_LIMIT_PER_ACCOUNT', 'OPEN_LIMIT_PER_ACCOUNT', 'HOURLY_LIMIT_EVERYONE', 'GITHUB_API_BASE', 'SITE_ORIGIN', 'GITHUB_WEB_BASE', 'ORCID_BASE'],
 };
 
 /** The stores a path may need: the queue's KV, and the Durable Object that keeps the exact posting limits. */

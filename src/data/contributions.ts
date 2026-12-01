@@ -5,6 +5,7 @@
 // two ways: the IIPs that improved the blueprint are named in the version they helped shape, and later events (a later IIP
 // built on it, a lab tested it) are added as follow-ups.
 import raw from './contributions.json';
+import type { BadgeTier } from './badgeArt';
 import { fillTokens } from './specTokens';
 
 /** Where an IIP is in the public process. */
@@ -44,6 +45,8 @@ export interface Outcome {
   same_as?: string | null;
   /** Set when a version is locked: one of the changes that mattered most in it. */
   key_change?: boolean;
+  /** Optional editorial Stage-0 badge tier override ('contributor' | 'signal' | 'shield' | 'catalyst'; never applies to uncredited outcomes). */
+  badge?: BadgeTier;
 }
 
 /** Something that happened later: a later IIP built on it, a lab tested it, or its outcome was changed (with the reason). */

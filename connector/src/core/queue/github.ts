@@ -53,6 +53,7 @@ export interface GitHubPort {
   loginFor(id: number): Promise<string | null>;
   createIssue(args: { title: string; body: string; labels: string[] }): Promise<{ number: number; url: string }>;
   createComment(issueNumber: number, body: string): Promise<void>;
+  countOpenSubmissionsFor(login: string): Promise<number>;
   listOpenSubmissions?(limit?: number): Promise<OpenSubmissionItem[]>;
 }
 
@@ -73,6 +74,10 @@ const TIMEOUT_MS = 10_000;
 const RENEW_BEFORE_MS = 5 * 60_000;
 const API_VERSION = '2022-11-28';
 const LOGIN = /^[A-Za-z0-9][A-Za-z0-9_-]{0,38}$/;
+/** Matches only line 1 of a bot-posted issue body, never contributor text pasted later in the body. */
+const SUBMITTED_BY_HEADER = /^Submitted by @([A-Za-z0-9][A-Za-z0-9_-]{0,38}) \(verified through GitHub\)/i;
+const OPEN_COUNT_PER_PAGE = 100;
+const OPEN_COUNT_MAX_PAGES = 10;
 
 /**
  * A 401, 403, 404 or 410 to one of our own requests means our set-up is broken (see GitHubErrorKind), unless GitHub is only asking us
@@ -339,6 +344,57 @@ export class GitHubClient implements GitHubPort {
     const { owner, repo } = this.settings;
     const res = await this.asBot(`/repos/${owner}/${repo}/issues/${issueNumber}/comments`, { method: 'POST', body: JSON.stringify({ body }) });
     if (res.status !== 201) throw new GitHubError('unavailable', `GitHub answered ${res.status} when the checks comment was added`);
+  }
+
+  /**
+   * Counts currently open `submission`-labelled issues in the queue repository attributed to `login` (case-insensitive),
+   * including any marked `decision:needs-work`. Excludes pull requests and closed issues. Read-only: never sets outcomeUnknown.
+   * Fails closed with GitHubError (`unavailable` or `broken`) if GitHub cannot be queried.
+   */
+  async countOpenSubmissionsFor(login: string): Promise<number> {
+    const { owner, repo } = this.settings;
+    const target = login.trim().toLowerCase();
+    if (!target || !LOGIN.test(target)) return 0;
+    let count = 0;
+    for (let page = 1; page <= OPEN_COUNT_MAX_PAGES; page++) {
+      const path = `/repos/${owner}/${repo}/issues?state=open&labels=submission&per_page=${OPEN_COUNT_PER_PAGE}&page=${page}`;
+      let res: Response;
+      try {
+        res = await this.asBot(path, { method: 'GET' });
+      } catch (error) {
+        // Read-only query: nothing can have been posted.
+        if (error instanceof GitHubError) throw new GitHubError(error.kind, error.message);
+        throw error;
+      }
+      if (!res.ok) throw new GitHubError(await trouble(res), `GitHub answered ${res.status} when counting open submissions`);
+      let raw: unknown;
+      try {
+        raw = await res.json();
+      } catch {
+        throw new GitHubError('unavailable', 'GitHub sent an unreadable list of open submissions');
+      }
+      if (!Array.isArray(raw)) throw new GitHubError('unavailable', 'GitHub sent a non-array list of open submissions');
+      for (const entry of raw) {
+        if (!entry || typeof entry !== 'object') continue;
+        const obj = entry as Record<string, unknown>;
+        // GitHub's /issues endpoint includes pull requests; exclude them strictly.
+        if ('pull_request' in obj && obj.pull_request) continue;
+        if (typeof obj.state === 'string' && obj.state !== 'open') continue;
+        const body = typeof obj.body === 'string' ? obj.body.replace(/\r\n?/g, '\n') : '';
+        const firstLine = body.split('\n', 1)[0] ?? '';
+        const headerMatch = SUBMITTED_BY_HEADER.exec(firstLine);
+        if (headerMatch && headerMatch[1].toLowerCase() === target) {
+          count++;
+          continue;
+        }
+        const userObj = obj.user && typeof obj.user === 'object' ? (obj.user as Record<string, unknown>) : null;
+        if (typeof userObj?.login === 'string' && userObj.login.toLowerCase() === target) {
+          count++;
+        }
+      }
+      if (raw.length < OPEN_COUNT_PER_PAGE) break;
+    }
+    return count;
   }
 
   /**

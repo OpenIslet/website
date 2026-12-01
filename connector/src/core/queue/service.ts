@@ -93,6 +93,19 @@ const everyoneMessage = (minutes: number, retry: 'form' | 'ask'): string =>
   `A lot of Islet Improvement Proposals (IIPs) have arrived in the last hour, so the queue is pausing new ones for about ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}. Nothing was posted. ` +
   (retry === 'form' ? 'Your files are still saved here for 24 hours: go back to the form and try again then.' : 'Keep your draft and your blind review and ask again then.');
 
+/** This GitHub account already has the maximum number of open IIPs waiting in the queue. */
+const openLimitMessage = (openCount: number, openLimit: number, queueUrl: string, retry: 'form' | 'ask'): string => {
+  const noun = openLimit === 1 ? 'open Islet Improvement Proposal (IIP)' : 'open Islet Improvement Proposals (IIPs)';
+  const countWord = openCount === 1 ? '1 open proposal' : `${openCount} open proposals`;
+  return (
+    `This GitHub account currently has ${countWord} waiting in the queue, and each account can have at most ${openLimit} ${noun} open at a time (including any marked “Needs work”). Nothing was posted. ` +
+    (retry === 'form'
+      ? 'Your files are still saved here for 24 hours. '
+      : 'Nothing is saved on our side either, so keep your draft and your blind review. ') +
+    `A slot opens as soon as one of your open proposals is reviewed and closed on the public queue: ${queueUrl}.`
+  );
+};
+
 /** The same IIP is being posted right now (another tab, a double press, or a retry while the first was still going). */
 const busyMessage = (queueUrl: string): string =>
   `This Islet Improvement Proposal (IIP) is being posted right now, from another tab or an earlier try. Please wait a minute, then look at the public queue: ${queueUrl}. If it is not there, try again.`;
@@ -346,7 +359,14 @@ export class QueueService implements QueueForTool {
    * Takes a place under the posting limits before anything goes to GitHub. Returns the ticket to finish with, or the answer to
    * give instead: a limit, the same IIP in progress, the earlier answer for the same IIP, or the limits not answering.
    */
-  private async reservePost(account: number, draft: string, review: string, wetlab: WetlabEmpiricalReadouts | null, retry: 'form' | 'ask'): Promise<{ ticket: Ticket } | { answer: ApiResult<CompleteOutput> }> {
+  private async reservePost(
+    account: number,
+    draft: string,
+    review: string,
+    wetlab: WetlabEmpiricalReadouts | null,
+    retry: 'form' | 'ask',
+    open?: { openCount: number; openLimit: number },
+  ): Promise<{ ticket: Ticket } | { answer: ApiResult<CompleteOutput> }> {
     const s = this.deps.settings;
     const fingerprint = await this.fingerprint(account, draft, review, wetlab);
     // Posted, but the limits could not record it at the time (finishPost): still the first answer, never a second issue.
@@ -357,7 +377,14 @@ export class QueueService implements QueueForTool {
     }
     let r: Reservation;
     try {
-      r = await this.limits.reserve({ account, fingerprint, now: this.now(), dailyLimit: s.dailyLimit, hourlyLimit: s.hourlyLimit });
+      r = await this.limits.reserve({
+        account,
+        fingerprint,
+        now: this.now(),
+        dailyLimit: s.dailyLimit,
+        hourlyLimit: s.hourlyLimit,
+        ...(open ? { openCount: open.openCount, openLimit: open.openLimit } : {}),
+      });
     } catch {
       this.log('queue.limits_unavailable');
       return { answer: fail(503, 'queue_unavailable', retry === 'form' ? MESSAGES.webLimitsDown : MESSAGES.toolLimitsDown) };
@@ -370,6 +397,18 @@ export class QueueService implements QueueForTool {
     if (r.reason === 'busy') {
       this.log('queue.in_progress');
       return { answer: fail(409, 'in_progress', busyMessage(this.queueUrl()), { retry_after_seconds: r.retry_after_seconds }, { 'retry-after': String(r.retry_after_seconds) }) };
+    }
+    if (r.reason === 'open_limit') {
+      const queueUrl = this.queueUrl();
+      this.log('queue.rate_limited', { kind: 'open_limit' });
+      return {
+        answer: fail(
+          429,
+          'open_limit_reached',
+          openLimitMessage(r.open_count, r.open_limit, queueUrl, retry),
+          { open_count: r.open_count, open_limit: r.open_limit, queue_url: queueUrl },
+        ),
+      };
     }
     const wait = r.retry_after_seconds;
     this.log('queue.rate_limited', { kind: r.reason });
@@ -829,11 +868,18 @@ export class QueueService implements QueueForTool {
   }
 
   /**
-   * Takes a place under the limits, opens the issue, records the answer, and only then adds the checks comment, so nothing slow or
-   * failing after the issue exists can lose the answer.
+   * Counts the account's currently open submissions, takes a place under the limits, opens the issue, records the answer,
+   * and only then adds the checks comment, so nothing slow or failing after the issue exists can lose the answer.
    */
   private async postFor(stateKey: string, rec: StateRecord, staged: StagedRecord, user: { id: number; login: string }): Promise<ApiResult<CompleteOutput>> {
-    const place = await this.reservePost(user.id, staged.draft, staged.review, staged.wetlab, 'form');
+    let openCount: number;
+    try {
+      openCount = await this.deps.github.countOpenSubmissionsFor(user.login);
+    } catch (error) {
+      return this.githubFailure(error, 'open_count', 'web');
+    }
+
+    const place = await this.reservePost(user.id, staged.draft, staged.review, staged.wetlab, 'form', { openCount, openLimit: this.deps.settings.openLimit });
     if ('answer' in place) {
       // The same IIP was already posted (for example, the person started again after a lost answer): this sign-in gets that answer.
       if (place.answer.ok) await this.keepResult(stateKey, rec, place.answer.body);
@@ -921,27 +967,30 @@ export class QueueService implements QueueForTool {
     };
     if (this.tooLarge(record)) return this.sizeFailure(a.report.door);
 
-    const place = await this.reservePost(a.identity.id, a.draft, a.review, wetlab, 'ask');
+    // The app's sign-in can be up to a week old, so the name to @mention (and count open IIPs for) is looked up now, by the account's ID.
+    let user: Identity;
+    try {
+      const login = await this.deps.github.loginFor(a.identity.id);
+      if (!login) return fail(401, 'github_account_gone', MESSAGES.accountGone);
+      if (login !== a.identity.login) this.log('queue.login_changed');
+      user = { id: a.identity.id, login };
+    } catch (error) {
+      return this.githubFailure(error, 'login', 'tool');
+    }
+
+    let openCount: number;
+    try {
+      openCount = await this.deps.github.countOpenSubmissionsFor(user.login);
+    } catch (error) {
+      return this.githubFailure(error, 'open_count', 'tool');
+    }
+
+    const place = await this.reservePost(user.id, a.draft, a.review, wetlab, 'ask', { openCount, openLimit: this.deps.settings.openLimit });
     if ('answer' in place) {
       if (!place.answer.ok) return place.answer;
       // The same IIP was already posted by this account today (a retry without the same key): give that answer, not a second issue.
       if (idem) await this.keepReplay(idem, place.answer.body);
       return ok({ ...place.answer.body, replayed: true });
-    }
-
-    // The app's sign-in can be up to a week old, so the name to @mention is looked up now, by the account's ID.
-    let user: Identity;
-    try {
-      const login = await this.deps.github.loginFor(a.identity.id);
-      if (!login) {
-        await this.finishPost(place.ticket, { failed: true });
-        return fail(401, 'github_account_gone', MESSAGES.accountGone);
-      }
-      if (login !== a.identity.login) this.log('queue.login_changed');
-      user = { id: a.identity.id, login };
-    } catch (error) {
-      await this.finishPost(place.ticket, { failed: true });
-      return this.githubFailure(error, 'login', 'tool');
     }
 
     let posted: { number: number; url: string };

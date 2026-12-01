@@ -207,7 +207,16 @@ export class FakeGitHub {
   readonly installationTokens = new Map<string, number>();
   readonly mintBodies: unknown[] = [];
   readonly jwts: string[] = [];
-  readonly issues: { number: number; title: string; body: string; labels: string[]; comments: string[] }[] = [];
+  readonly issues: {
+    number: number;
+    title: string;
+    body: string;
+    labels: string[];
+    comments: string[];
+    state?: 'open' | 'closed';
+    user?: { login: string };
+    pull_request?: Record<string, unknown>;
+  }[] = [];
   readonly requests: { method: string; url: string }[] = [];
   /** Every code and token this GitHub ever handed out, for checking that none of them is ever shown or kept. */
   readonly everIssued: string[] = [];
@@ -346,25 +355,42 @@ export class FakeGitHub {
     const issueRoute = /^\/repos\/([^/]+)\/([^/]+)\/issues$/.exec(url.pathname);
     if (issueRoute && method === 'GET') {
       if (!bot()) return json({ message: 'Bad credentials' }, 401);
-      const labelFilter = url.searchParams.get('labels');
+      const stateFilter = url.searchParams.get('state') ?? 'open';
+      const labelFilter = (url.searchParams.get('labels') ?? '')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const perPageRaw = Number(url.searchParams.get('per_page'));
+      const perPage = Number.isFinite(perPageRaw) && perPageRaw > 0 ? Math.min(100, Math.floor(perPageRaw)) : 100;
+      const pageRaw = Number(url.searchParams.get('page'));
+      const page = Number.isFinite(pageRaw) && pageRaw >= 1 ? Math.floor(pageRaw) : 1;
       const items = this.issues
-        .filter((i) => !labelFilter || i.labels.includes(labelFilter))
+        .filter((i) => {
+          const st = i.state ?? 'open';
+          if (stateFilter !== 'all' && st !== stateFilter) return false;
+          if (labelFilter.length && !labelFilter.every((l) => i.labels.includes(l))) return false;
+          return true;
+        })
         .map((i) => ({
           number: i.number,
+          state: i.state ?? 'open',
           title: i.title,
           body: i.body,
+          user: i.user ?? { login: 'openislet-bot[bot]' },
           labels: i.labels.map((name) => ({ name })),
           html_url: `https://github.test/${issueRoute[1]}/${issueRoute[2]}/issues/${i.number}`,
           created_at: new Date(this.clock.now()).toISOString(),
           updated_at: new Date(this.clock.now()).toISOString(),
+          ...(i.pull_request ? { pull_request: i.pull_request } : {}),
         }))
         .reverse();
-      return json(items, 200);
+      const start = (page - 1) * perPage;
+      return json(items.slice(start, start + perPage), 200);
     }
     if (issueRoute && method === 'POST') {
       if (!bot()) return json({ message: 'Bad credentials' }, 401);
       const number = this.issues.length + 1;
-      this.issues.push({ number, title: body.title, body: body.body, labels: body.labels ?? [], comments: [] });
+      this.issues.push({ number, title: body.title, body: body.body, labels: body.labels ?? [], comments: [], state: 'open', user: { login: 'openislet-bot[bot]' } });
       return json({ number, html_url: `https://github.test/${issueRoute[1]}/${issueRoute[2]}/issues/${number}` }, 201);
     }
     const commentRoute = /^\/repos\/([^/]+)\/([^/]+)\/issues\/(\d+)\/comments$/.exec(url.pathname);
