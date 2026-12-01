@@ -2,6 +2,23 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-01",
+    "title": "Islet-SHIELD two-sided epitope/HLA coverage sensitivity (2-D f × PK) & fail-closed Gate 32 debris recall protocol (IIP-0050)",
+    "summary": "Community submission by Hayley (@hsmosshs; IIP-0050 / DEC-130, Changed the blueprint, Option-2 Zero-LIMS-Touch, +0.00 pp live odds): adds executable Gate 32 (Gate 30-SHIELD-DEBRIS, docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md), exact 2^20 2-D f × PK coverage sensitivity sweeps (parity <= 1e-12 vs iip0042: full Wave-5 strict zero-drug stack 63.23%–66.01% locked / 63.82%–66.57% modular across f × pk in [0, 1]), and amends Idea Graveyard rule GY-010 (preserving 32 total rules: 10 grid + 22 off-grid) so synthetic two-peptide HLA-DQ passes cannot claim full Channel A credit or retire Track-B eligibility without whole-debris HLA-DQ/DR/DP deconvolution (emitting graded HOLDs, never a Track-B-ATG-triggering FAIL).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Installed Gate 32 (Gate 30-SHIELD-DEBRIS) companion protocol, side contract, exact 2^20 2-D f × PK verifier (scripts/verify_iip0050_islet_shield_coverage_and_debris_gate.py, 10/10 self-tests, parity <= 1e-12 vs iip0042), verification receipt and pytest suite (DEC-130), pairing a Part-A deterministic 6-group islet TCR whole-debris panel (exact Clopper-Pearson upper 95% bound on unblocked clones) with a Part-B 6-arm deconvolution plate (vehicle, Islet-SHIELD, +pan-DQ SPV-L3, +pan-DR L243, +pan-DP B7/21, pan-class-II) on the >= 9 enrolled DQ/DR/DP-typed T1D donors with a mandatory baseline-recall floor (Michels 2017 PMID:27920090) and hard zero-ATG policy firewall (non-passing states emit graded HOLDs, never Track-B-triggering FAIL)."
+      },
+      {
+        "kind": "changed",
+        "text": "Amended GY-010 (idea_graveyard_v0.5.json, ISLET-1-BLUEPRINT.md, src/data/graveyard.json; preserving -0.25 WARN logit discount and 32 total rules), synced OQ-003, blueprint-spec.md §4.2/§9 and Hurdle-3 prose in success-probability.json (+0.00 pp live odds) to disclose both narrowness/escape (Landry 2021 PMID:33841327, Babon 2016 PMID:27798614, Arribas-Layton 2020 PMID:32291282, Vendrame 2010 PMID:20086230, Hu 2015 PMID:26168013, Cepeda 2020 PMID:33151102), apical-driver upside (Zhang 2014 PMID:24550292), and off-target broadening safety edges (QF09_pI2 celiac 6/6, Comp2_T006 DQ8_glia_gamma1a = 0.5289), keeping frozen LIMS contracts, Wave-5 pins, FASTAs and 2,160 stack scores byte-invariant."
+      }
+    ],
+    "contribution": "IIP-0050"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-01",
     "title": "Off-grid TNF-α + IFN-γ intrinsic-apoptosis guardrail (GY-032) & decomposed cytokine-pair screen (IIP-0049)",
     "summary": "Community submission by Hayley (@hsmosshs; IIP-0049 / DEC-129, Changed the blueprint, Option-2 Zero-LIMS-Touch, +0.00 pp live odds): adds off-grid Idea Graveyard precaution GY-032 (OFFGRID_GUARD_022, 31 -> 32 total rules, 21 -> 22 off-grid) and manifest-pinned docs/TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md addressing the unattributed IL-1-independent TNF-α + IFN-γ -> STAT1 -> Bim (BCL2L11)/DP5/PUMA -> cleaved caspase-9 mitochondrial apoptosis pathway across Designs A, B, X, Y and D, reconciling existing TRAIL-pooled and triple-cocktail assays and adding a two-stage decomposed Stage-0 cytokine screen separating cleaved caspase-8 from Bim/cleaved caspase-9 across normoxia, ~15 mmHg worst-face hypoxia and all five graft lineages.",
     "changes": [

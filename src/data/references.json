@@ -1117,6 +1117,23 @@
     "year": 2014,
     "doi": "10.1101/gr.164913.113"
   },
+  "24550292": {
+    "pmid": "24550292",
+    "title": "Monoclonal antibody blocking the recognition of an insulin peptide-MHC complex modulates type 1 diabetes.",
+    "authors": [
+      "Zhang L",
+      "Crawford F",
+      "Yu L",
+      "Michels A",
+      "Nakayama M",
+      "Davidson HW",
+      "Kappler JW",
+      "Eisenbarth GS"
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2014,
+    "doi": "10.1073/pnas.1323436111"
+  },
   "24584092": {
     "pmid": "24584092",
     "title": "Supercoiling in DNA and chromatin.",
@@ -1382,6 +1399,26 @@
     "year": 2015,
     "doi": "10.1038/nm.3872"
   },
+  "26168013": {
+    "pmid": "26168013",
+    "title": "Additive and interaction effects at three amino acid positions in HLA-DQ and HLA-DR molecules drive type 1 diabetes risk.",
+    "authors": [
+      "Hu X",
+      "Deutsch AJ",
+      "Lenz TL",
+      "Onengut-Gumuscu S",
+      "Han B",
+      "Chen WM",
+      "Howson JM",
+      "Todd JA",
+      "de Bakker PI",
+      "Rich SS",
+      "Raychaudhuri S"
+    ],
+    "journal": "Nat Genet",
+    "year": 2015,
+    "doi": "10.1038/ng.3353"
+  },
   "26382247": {
     "pmid": "26382247",
     "title": "HLA-E regulates NKG2C+ natural killer cell function through presentation of a restricted peptide repertoire.",
@@ -1603,6 +1640,39 @@
     "year": 2017,
     "doi": "10.1007/s00125-016-4125-y"
   },
+  "27798614": {
+    "pmid": "27798614",
+    "title": "Analysis of self-antigen specificity of islet-infiltrating T cells from human donors with type 1 diabetes.",
+    "authors": [
+      "Babon JA",
+      "DeNicola ME",
+      "Blodgett DM",
+      "Crèvecoeur I",
+      "Buttrick TS",
+      "Maehr R",
+      "Bottino R",
+      "Naji A",
+      "Kaddis J",
+      "Elyaman W",
+      "James EA",
+      "Haliyur R",
+      "Brissova M",
+      "Overbergh L",
+      "Mathieu C",
+      "Delong T",
+      "Haskins K",
+      "Pugliese A",
+      "Campbell-Thompson M",
+      "Mathews C",
+      "Atkinson MA",
+      "Powers AC",
+      "Harlan DM",
+      "Kent SC"
+    ],
+    "journal": "Nat Med",
+    "year": 2016,
+    "doi": "10.1038/nm.4203"
+  },
   "27804292": {
     "pmid": "27804292",
     "title": "Analysis of Pre-existing IgG and IgM Antibodies against Polyethylene Glycol (PEG) in the General Population.",
@@ -1651,6 +1721,29 @@
     "journal": "Sci Transl Med",
     "year": 2016,
     "doi": "10.1126/scitranslmed.aag1974"
+  },
+  "27920090": {
+    "pmid": "27920090",
+    "title": "Islet-Derived CD4 T Cells Targeting Proinsulin in Human Autoimmune Diabetes.",
+    "authors": [
+      "Michels AW",
+      "Landry LG",
+      "McDaniel KA",
+      "Yu L",
+      "Campbell-Thompson M",
+      "Kwok WW",
+      "Jones KL",
+      "Gottlieb PA",
+      "Kappler JW",
+      "Tang Q",
+      "Roep BO",
+      "Atkinson MA",
+      "Mathews CE",
+      "Nakayama M"
+    ],
+    "journal": "Diabetes",
+    "year": 2017,
+    "doi": "10.2337/db16-1025"
   },
   "27942611": {
     "pmid": "27942611",
@@ -2579,6 +2672,26 @@
     "year": 2020,
     "doi": "10.1038/s41587-020-0430-6"
   },
+  "32291282": {
+    "pmid": "32291282",
+    "title": "Hybrid Insulin Peptides Are Recognized by Human T Cells in the Context of DRB1*04:01.",
+    "authors": [
+      "Arribas-Layton D",
+      "Guyer P",
+      "Delong T",
+      "Dang M",
+      "Chow IT",
+      "Speake C",
+      "Greenbaum CJ",
+      "Kwok WW",
+      "Baker RL",
+      "Haskins K",
+      "James EA"
+    ],
+    "journal": "Diabetes",
+    "year": 2020,
+    "doi": "10.2337/db19-0620"
+  },
   "32460021": {
     "pmid": "32460021",
     "title": "Detection of Deleterious On-Target Effects after HDR-Mediated CRISPR Editing.",
@@ -2651,6 +2764,26 @@
     "year": 2020,
     "doi": "10.1186/s13619-020-00055-3"
   },
+  "33151102": {
+    "pmid": "33151102",
+    "title": "A monoclonal antibody with broad specificity for the ligands of insulin B:9-23 reactive T cells prevents spontaneous type 1 diabetes in mice.",
+    "authors": [
+      "Cepeda JR",
+      "Sekhar NS",
+      "Han J",
+      "Xiong W",
+      "Zhang N",
+      "Yu L",
+      "Dai S",
+      "Davidson HW",
+      "Kappler JW",
+      "An Z",
+      "Zhang L"
+    ],
+    "journal": "MAbs",
+    "year": 2020,
+    "doi": "10.1080/19420862.2020.1836714"
+  },
   "33679137": {
     "pmid": "33679137",
     "title": "High Concentrations of Etanercept Reduce Human Islet Function and Integrity.",
@@ -2703,6 +2836,24 @@
     "journal": "Cell",
     "year": 2021,
     "doi": "10.1016/j.cell.2021.03.025"
+  },
+  "33841327": {
+    "pmid": "33841327",
+    "title": "Proinsulin-Reactive CD4 T Cells in the Islets of Type 1 Diabetes Organ Donors.",
+    "authors": [
+      "Landry LG",
+      "Anderson AM",
+      "Russ HA",
+      "Yu L",
+      "Kent SC",
+      "Atkinson MA",
+      "Mathews CE",
+      "Michels AW",
+      "Nakayama M"
+    ],
+    "journal": "Front Endocrinol (Lausanne)",
+    "year": 2021,
+    "doi": "10.3389/fendo.2021.622647"
   },
   "34012112": {
     "pmid": "34012112",

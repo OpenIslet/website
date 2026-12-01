@@ -86,9 +86,14 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
   function render(answer: Answer, meta: Meta, note: string | null) {
     const notes = [...(answer.notes ?? []), ...(note ? [note] : [])];
     const footer = `---\nAnswered from **${meta.name}** (\`${meta.id}\`). ${meta.frozen ? 'This version is locked and never changes.' : 'This is the open draft, so it can change.'}${meta.doi ? ` DOI: ${meta.doi}.` : ''} Blueprint release ${meta.blueprint_release}.`;
-    const text = [answer.summary, '', answer.body.trimEnd(), notes.length ? `\n**Notes**\n${md.bullets(notes).trimEnd()}` : '', '', footer].join('\n');
+    const notesBlock = notes.length ? `\n**Notes**\n${md.bullets(notes).trimEnd()}` : '';
+    const suffix = [notesBlock, '', footer].join('\n');
+    const prefix = `${answer.summary}\n\n`;
+    const bodyBudget = Math.max(1000, ANSWER_LIMIT - prefix.length - suffix.length - 120);
+    const body = limitLength(answer.body.trimEnd(), bodyBudget).text;
+    const text = `${prefix}${body}\n${suffix}`;
     return {
-      content: [{ type: 'text' as const, text: limitLength(text, ANSWER_LIMIT).text }],
+      content: [{ type: 'text' as const, text }],
       structuredContent: {
         ...answer.data,
         summary: answer.summary,

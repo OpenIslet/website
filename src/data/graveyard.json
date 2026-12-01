@@ -378,14 +378,14 @@
   {
     "id": "GY-010",
     "source": "GRAVEYARD_010_",
-    "title": "Cells without HLA flags can still be attacked through the patient’s own immune cells",
+    "title": "Cells without HLA flags — or narrow two-peptide HLA-DQ blockers — can still be bypassed through the patient’s own immune cells",
     "tests": [
       "2"
     ],
-    "idea": "Assume cells with no HLA flags cannot trigger memory T cells or antibodies.",
-    "why": "Without HLA flags, T cells cannot see the cells directly. But the patient’s own immune cells can still pick up the graft’s debris and restart the attack.",
-    "check": "Mix the patient’s immune cells with debris from flag-free islets, and look for T-cell activation and cell damage.",
-    "instead": "Score the autoimmune test lower, shed less debris (small clusters, pre-built vessels) and test whether extra protection is needed.",
+    "idea": "Assume cells with no HLA flags cannot trigger memory T cells or antibodies, or treat a two-peptide synthetic HLA-DQ pass for Islet-SHIELD (HIP11 + WT InsB:9-23) as proof of broad indirect-presentation blockade.",
+    "why": "Without HLA flags, T cells cannot see the cells directly, but the patient’s own immune cells can still pick up shed graft debris and restart the attack across HLA-DQ, HLA-DR and HLA-DP. As amended in IIP-0050 (Gate 32 / Gate 30-SHIELD-DEBRIS), Wave-5's Islet-SHIELD cocktail sterically targets only two HLA-DQ insulin complexes while leaving HLA-DR, HLA-DP and non-target HLA-DQ epitopes (such as C-peptide, insulin A-chain, DRB1*04:01 hybrid insulin peptides and non-insulin islet proteins) unblocked; conversely, blindly broadening binding increases gluten/self cross-reactivity (QF09_pI2 fails celiac 6/6; Comp2_T006 fails DQ8_glia_gamma1a = 0.5289).",
+    "check": "Run Gate 32 (Gate 30-SHIELD-DEBRIS): test whole dispersed B2M-/- CIITA-/- stem-cell islet debris on (A) a defined human islet TCR panel spanning on-target DQ2.5+HIP11 and DQ8+InsB:9-23 R2/R3 plus non-target DQ, HLA-DR and HLA-DP controls (exact Clopper-Pearson upper 95% bound on unblocked clones), and (B) a 6-arm deconvolution plate (vehicle, Islet-SHIELD, +pan-DQ SPV-L3, +pan-DR L243, +pan-DP B7/21, pan-class-II) across >= 9 HLA-DQ/DR/DP-typed T1D donors with a mandatory baseline-recall validity floor (guarding against PBMC false-clean passes).",
+    "instead": "Score the autoimmune test lower, shed less debris (small clusters, pre-built vessels), disclose the exact 2^20 2-D f x PK coverage sensitivity band (63.23%-66.01% locked / 63.82%-66.57% modular across f x pk in [0, 1] on the full Wave-5 zero-drug stack, +0.00 pp live odds), and require Gate 32 whole-debris measurement of f before crediting full Channel A lift or retiring Track-B eligibility on Designs B, X, Y or D (emitting graded HOLDs, never a Track-B-ATG-triggering FAIL).",
     "added": "2026-10-21",
     "version": "v0.6.0",
     "contribution": "IIP-0001"

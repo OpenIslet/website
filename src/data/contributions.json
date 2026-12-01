@@ -1413,5 +1413,33 @@
       "kind": "changed_blueprint",
       "note": "Added off-grid Idea Graveyard guardrail GY-032 (OFFGRID_GUARD_022; 32 rules total) and docs/TNFA-IFNG-INTRINSIC-APOPTOSIS-QUALIFICATION-NOTE.md (DEC-129), synced OQ-002/003/010, blueprint-spec.md and Hurdle-3 prose, and added a two-stage decomposed TNF-α + IFN-γ (zero IL-1β/TRAIL) caspase-8 vs Bim/caspase-9 screen across 5 lineages and ~15 mmHg hypoxia (+0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0050",
+    "date": "2026-12-01",
+    "decided": "2026-12-01",
+    "title": "Add a two-sided epitope/HLA coverage sensitivity and fail-closed debris recall gate for Islet-SHIELD (IIP-0042 / IIP-0044)",
+    "summary": "Identifies that Wave-5's Islet-SHIELD cocktail targets only two HLA-DQ peptide complexes (HIP11 and WT InsB:9-23) with zero HLA-DR/HLA-DP coverage in iip0042/iip0044, proposing a two-sided coverage sensitivity band, GY-010 coverage-discipline addendum, and fail-closed whole-debris polyclonal recall gate.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "hsmosshs",
+      "kind": "person",
+      "github": "hsmosshs",
+      "name": "Hayley",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 3.1 Pro",
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 32 (Gate 30-SHIELD-DEBRIS, DEC-130) & exact 2^20 2-D f x PK coverage sensitivity (63.23%-66.01% locked / 63.82%-66.57% modular across f x pk in [0,1]; +0.00 pp live odds), amended GY-010 (32 rules preserved), and gated full Channel A credit & Track-B retirement on whole-debris DQ/DR/DP deconvolution with graded HOLDs (never triggering ATG)."
+    }
   }
 ]
