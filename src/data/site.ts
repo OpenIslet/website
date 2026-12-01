@@ -38,6 +38,16 @@ export const repo = {
 };
 export const issuesUrl = `${repo.url}/issues`;
 
+/** The site origin used in first-party file/source citation links. Override with PUBLIC_SITE_ORIGIN on staging builds if needed. */
+export const siteOrigin: string = (import.meta.env.PUBLIC_SITE_ORIGIN ?? 'https://openislet.org').replace(/\/$/, '');
+
+/** A first-party raw file URL served from the shared OpenIslet R2 release bundle. */
+export const fileUrl = (path: string, generation = 'latest'): string => `${siteOrigin}/files/${generation}/${path}`;
+
+/** A phone-friendly OpenIslet source recovery page URL ("Copy this section" and "Download as text"). */
+export const sourceUrl = (slug: string, generation?: string): string =>
+  generation && generation !== 'latest' ? `${siteOrigin}/source/${generation}/${slug}` : `${siteOrigin}/source/${slug}`;
+
 /** A file in the repository, as a direct link (the latest version on the main branch). */
 export const repoFile = (path: string): string => `${repo.url}/blob/main/${path}`;
 export const fullBlueprintUrl = repoFile('ISLET-1-BLUEPRINT.md');

@@ -10,6 +10,7 @@
 //
 // Options: --id islet-1-draft  --name "Islet-1 open draft"  --export <dir>  --out <dir>  --frozen  --doi <doi>
 import { validateDestination, verifyPublicExport, readPublicArtifact, writeBundleAtomically } from './bundle-io.mjs';
+import { buildRepoCatalog } from './repo-catalog.mjs';
 import { build } from 'esbuild';
 import { acquireSyncLock } from '../../scripts/sync-io.mjs';
 import { readRegularFile } from './regular-files.mjs';
@@ -1267,6 +1268,18 @@ put('release.json', release);
 const optionalMissing = [];
 if (exists('ISLET-1-BLUEPRINT.md')) put('blueprint/full.md', readExport('ISLET-1-BLUEPRINT.md'));
 else optionalMissing.push('ISLET-1-BLUEPRINT.md');
+
+// Build the verified shared release catalog (`repo/catalog.json`), exact public raw files (`repo/files/*`),
+// precomputed bounded chunks (`<= 24 KiB`), and zero-inline-quote MiniSearch index (`repo/search-index.json`).
+const repoCatalogBuilt = buildRepoCatalog({
+  exportDir: opts.export,
+  manifest: verifiedManifest,
+  manifestBytes: verifiedManifestBytes,
+  releaseVersion: release.version,
+});
+for (const [rel, buf] of repoCatalogBuilt.extraFiles) {
+  put(rel, buf);
+}
 
 // ---------------------------------------------------------------------------------------------------------------
 // End-of-build rights & stub-exposure check (scans studies/, findings.jsonl, search/index.json, and graph/)

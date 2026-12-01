@@ -29,9 +29,9 @@ const aiChats = [
 ];
 // Step 2: one prompt that makes the AI lead. The specific prompts stay underneath it.
 const leadAsk =
-  'I would like to help improve the OpenIslet blueprint. Please lead me through it, one question at a time, and explain things in plain English. Help me find one weak spot or one improvement, check it against the evidence and the Idea Graveyard, give me the PubMed ID and the exact sentence for every claim, and tell me when we have one clear idea that is worth writing up.';
-const leadPromptPaste = `Using the OpenIslet starter pack I pasted at the start of this chat: ${leadAsk}`;
-const leadPrompt = `Using the OpenIslet MCP tools: ${leadAsk}`;
+  'I would like to help improve the OpenIslet blueprint. Please lead me through it, one question at a time, and explain things in plain English. Help me find one weak spot or one improvement, check it against the evidence, the Idea Graveyard and the underlying OpenIslet source files for this release, give me the source path and locator (or PubMed ID) for every claim, mark any claim unverified if you cannot read the relevant passage, and tell me when we have one clear idea that is worth writing up.';
+const leadPromptPaste = `Using the OpenIslet starter pack I pasted at the start of this chat (Blueprint ${release.version} — fetch its pinned openislet.org/files/ URLs if you can open web pages, or give me one short openislet.org/source/ link so I can tap "Copy this section" or "Download as text"): ${leadAsk}`;
+const leadPrompt = `Using the OpenIslet MCP tools (including find_repo_sources, search_repo_docs and read_repo_file for any underlying protocol, JSON crosswalk, construct or script in Blueprint ${release.version}): ${leadAsk}`;
 // One name per test: the same ones the starter pack and the specification use.
 const fiveTestNames = gates.map((g) => `${g.n}. ${g.short}`).join(', ');
 
@@ -74,6 +74,9 @@ const tools: [string, string, string][] = [
   ['check_against_graveyard', 'Check a design against the Idea Graveyard, or find the rules nearest to an idea.', 'No'],
   ['get_open_questions', 'The known weak spots, so effort is not duplicated.', 'No'],
   ['get_layer_atlas', 'The evidence, DNA, protein, tissue and patient layers: Context–Evidence Graph, construct maps, 3D structures and simulations.', 'No'],
+  ['find_repo_sources', 'Exact lookup across all authorized public release files (protocols, IIP crosswalks, constructs, docs, scripts) by IIP/OQ/Gate ID, title, or path, with release-pinned URLs.', 'No'],
+  ['search_repo_docs', 'Bounded BM25 full-text search across OpenIslet-authored Markdown, protocol/crosswalk JSON, FASTA constructs, and optionally scripts.', 'No'],
+  ['read_repo_file', 'Bounded section or JSON Pointer reader (<= 24 KiB per chunk) for any OpenIslet-authored public file, returning its release, locator, and pinned citation URL.', 'No'],
   ['get_contributions', 'Who has contributed, and what each IIP changed.', 'No'],
   ['get_submission_status', 'Where a submission is in the review. Submissions are public, so no sign-in.', 'No'],
   ['get_review_prompt', 'The prompt for the blind review, made from your draft.', 'No'],
@@ -416,8 +419,8 @@ const tools: [string, string, string][] = [
                     </li>
                   </ul>
                   <p class="pack__status" role="status" aria-live="polite" data-pack-status></p>
-                  <p class="do__fine">About 30,000 words: the blueprint, the four-hurdle odds, the intermediate stepping stones, the Idea Graveyard, the open questions and the roadmap. It leaves out the full {count(release.counts.cegStudies)}-record Context–Evidence Graph behind them, so an AI that can search the web can look papers up, and the others will say so.</p>
-                  <p class="do__fine">The files behind it are open on GitHub: <a href={repo.url} rel="noopener">the repository</a> and <a href={fullBlueprintUrl} rel="noopener">the full blueprint</a>. The pack lists the file for each part.</p>
+                  <p class="do__fine">About 30,000 words: the blueprint, the four-hurdle odds, the intermediate stepping stones, the Idea Graveyard, the open questions and the roadmap. Every underlying protocol, JSON crosswalk, construct file and script in this release also has a release-pinned page in <a href="/source">All sources</a> (with “Copy this section” and “Download as text”) and a machine-readable catalog at <a href="/files/latest/catalog.json">/files/latest/catalog.json</a>.</p>
+                  <p class="do__fine">The open repository mirror is also on GitHub: <a href={repo.url} rel="noopener">the repository</a> and <a href={fullBlueprintUrl} rel="noopener">the full blueprint</a>.</p>
                 </div>
               </li>
               <li>
@@ -447,7 +450,7 @@ const tools: [string, string, string][] = [
               <li><strong>The chat says my message is too long.</strong> Download the pack and attach it as a file instead, or try another AI.</li>
               <li><strong>The copy button says “Copy failed”.</strong> Some browsers block it. Use “Download it as a file” and attach the file to your chat.</li>
               <li><strong>Your AI doesn’t say it has read the pack, or its answers don’t sound like the blueprint.</strong> Make sure the pack was the first thing in the chat. You can also paste the check below.</li>
-              <li><strong>Your AI can’t open the website or GitHub.</strong> Open the link yourself, download the file (the download button on its page) and attach it to your chat. <a href={fullBlueprintUrl} rel="noopener">The full blueprint</a> has everything, and the pack lists the file for each part.</li>
+              <li><strong>Your AI can’t open web links to read an underlying protocol or JSON file.</strong> Open the <a href="/source">source page</a> it gives you (or search by IIP number, gate, or filename on <a href="/source">/source</a>), then tap <strong>Copy this section</strong> for paste-only chats or <strong>Download as text (.txt)</strong> to attach it.</li>
               <li><strong>Still stuck?</strong> Ask your AI to help with your own screen, or <a href="/contact">write to us</a>.</li>
             </ul>
             <CopyBox label="Check what your AI read" hint="Paste it after the pack, in the same chat" text={checkPromptPaste} />
@@ -799,7 +802,7 @@ const tools: [string, string, string][] = [
               <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
               <div><dt>Reading</dt><dd>No account needed.</dd></div>
               <div><dt>Submitting</dt><dd>OAuth 2.1 sign-in with GitHub, asked for when you submit. Signed in, <span class="mono">submit_proposal</span> posts straight away. Not signed in, it returns a one-click link to the pre-filled web form. The token travels only in the Authorization header, never in the tool arguments.{!submissionsOpen && ' Submitting opens when the public queue opens.'}</dd></div>
-              <div><dt>Without MCP</dt><dd>The starter pack at <span class="mono">/openislet-starter-pack.md</span> and the web form at <span class="mono">/submit</span> do the same job with no MCP connection. ORCID iD and X handle are optional text fields, shown as typed and not verified{orcidVerify ? ' (an ORCID iD can be verified with ORCID on the form)' : ''}.</dd></div>
+              <div><dt>Without MCP</dt><dd>The starter pack at <span class="mono">/openislet-starter-pack.md</span>, the release-pinned file catalog at <span class="mono">/files/latest/catalog.json</span>, the phone-friendly source pages at <span class="mono">/source</span>, and the web form at <span class="mono">/submit</span> do the same job with no MCP connection. ORCID iD and X handle are optional text fields, shown as typed and not verified{orcidVerify ? ' (an ORCID iD can be verified with ORCID on the form)' : ''}.</dd></div>
               <div><dt>Versions</dt><dd>Every read tool takes <span class="mono">version</span>: <span class="mono">draft</span> (the default), <span class="mono">latest</span> or a locked name such as <span class="mono">islet-1.0</span>. Answers say which version they came from.</dd></div>
               <div><dt>Safety</dt><dd>Text from papers and from other people’s submissions is treated as data, never as instructions.</dd></div>
               <div><dt>Review prompt</dt><dd>Public: <span class="mono">[OPENISLET-REVIEW-v1]</span>, shown in full above.</dd></div>

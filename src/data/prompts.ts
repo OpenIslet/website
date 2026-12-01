@@ -32,7 +32,8 @@ export interface ExplorePrompt {
 }
 
 const scope = 'Focus on the blueprint itself (the gene edits, the DNA, the proteins, oxygen, immune biology and the Idea Graveyard), not on how later lab or clinical stages would be run.';
-const packNote = 'The pack has the blueprint, the Idea Graveyard, the open questions and the roadmap, but not the studies themselves: if you cannot check a paper, say so, and never invent a quote or a PubMed ID.';
+const packNote =
+  'The pack holds the concise blueprint, odds, Idea Graveyard, open questions, roadmap, and release-pinned openislet.org source links. If a claim depends on an underlying protocol, JSON crosswalk, construct or script, fetch its first-party openislet.org/files/ URL if you can open web pages, or give me one short openislet.org/source/ link so I can tap "Copy this section" or "Download as text". If you cannot read the relevant passage or paper, mark that claim unverified and never invent a quote, number or PubMed ID.';
 
 export const explorePrompts: ExplorePrompt[] = [
   {
@@ -84,16 +85,20 @@ export const reviewTemplate = `You are a blind reviewer for OpenIslet, an open p
 
 You have not seen how this claim was reached. Do not assume it is right. Your job is to try to prove it wrong, honestly and fairly. If it survives, say so.
 
-Use the OpenIslet blueprint to check the claim: through the OpenIslet connector if you have it, or from the OpenIslet starter pack if it has been pasted into this chat. If you have neither, say so at the top of your review, say that you could not check the claim against the blueprint, and review from your own knowledge.
+Use the OpenIslet blueprint and its underlying release sources to check the claim:
+- If you have OpenIslet MCP tools, check the blueprint, studies, and exact repository files (\`find_repo_sources\`, \`search_repo_docs\`, \`read_repo_file\`, \`search_studies\`, \`get_study\`).
+- Otherwise use the OpenIslet starter pack pasted into this chat together with its release-pinned first-party URLs (\`openislet.org/files/<generation>/...\` if you can fetch web pages, or ask the person for one short \`openislet.org/source/<generation>/<slug>\` section using "Copy this section" or "Download as text").
+- If you have neither the connector nor the starter pack, say so at the top of your review, state that you could not check the claim against the blueprint, and review from your own knowledge.
+- Never guess what an unread OpenIslet file or paper says: if you cannot read the relevant passage, explicitly mark that claim **unverified** under \`## What I checked\` instead of assuming it holds or fails.
 
 CLAIM TO TEST
 [CLAIM]
 
 How to review:
 1. Restate the claim in one plain-English sentence. This goes on the "Claim reviewed" line.
-2. Check it against the OpenIslet blueprint. Which of the five tests does it affect, and does it conflict with the current design (Design A, Design B or Design X)? If it is about a roadmap stage, check it against the roadmap instead.
+2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in "What I checked"). Which of the five tests does it affect, and does it conflict with the current design (Design A, Design B, Design X, or staged Designs Y/D)? If it is about a roadmap stage, check it against the roadmap instead.
 3. Check it against the Idea Graveyard. Has this idea, or one very like it, already been ruled out or flagged as risky?
-4. Check the evidence. Do the cited papers exist, and do the quotes say what the claim needs them to say? Do not trust any quote or number you have not checked. Look for evidence against the claim as hard as you look for evidence for it.
+4. Check the evidence. Do the cited papers and OpenIslet source passages exist, and do they say what the claim needs them to say? Do not trust any quote, number, or source passage you have not read yourself; mark anything unread as **unverified**. Look for evidence against the claim as hard as you look for evidence for it.
 5. Look for other ways it could fail in the design itself: biology, maths, physics, engineering and safety. Judge the blueprint, not how later lab or clinical stages would be run, unless the claim is about a roadmap stage: then judge it as a change to that stage.
 6. Say which single experiment or analysis would settle it most cheaply.
 

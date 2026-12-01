@@ -6,6 +6,61 @@ export interface BundleFile {
   sha256: string;
 }
 
+export type RepoAccessMode = 'openislet_source' | 'study_record_via_ceg' | 'binary_structure';
+
+export interface RepoCatalogEntry {
+  slug: string;
+  path: string;
+  kind: string;
+  access_mode: RepoAccessMode;
+  shipped_in_r2: boolean;
+  searchable: boolean;
+  title: string;
+  bytes: number;
+  sha256: string;
+  chunk_count: number;
+  locators_preview: string[];
+  iip_ids: string[];
+  oq_ids: string[];
+  gate_ids: string[];
+  gy_ids: string[];
+}
+
+export interface RepoCatalogFile {
+  schema: string;
+  blueprint_release: string;
+  inventory_count: number;
+  total_catalog_entries: number;
+  openislet_source_count: number;
+  r2_file_count: number;
+  indexed_chunks: number;
+  indexed_script_chunks: number;
+  max_chunk_bytes: number;
+  entries: RepoCatalogEntry[];
+}
+
+export interface RepoChunkSummary {
+  index: number;
+  locator: string;
+  title: string;
+  start_line: number | null;
+  end_line: number | null;
+  bytes: number;
+  sha256: string;
+}
+
+export interface RepoChunkManifest {
+  schema: string;
+  slug: string;
+  path: string;
+  kind: string;
+  title: string;
+  bytes: number;
+  sha256: string;
+  total_chunks: number;
+  chunks: RepoChunkSummary[];
+}
+
 export interface Meta {
   schema: string;
   id: string;

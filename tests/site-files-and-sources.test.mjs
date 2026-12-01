@@ -1,0 +1,243 @@
+// Unit & integration tests for first-party R2 file delivery (site-worker/files.js),
+// phone-width Source Recovery Pages (site-worker/sources.js), and site Worker routing (site-worker/site.js).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { serveFiles, isFilesPath } from '../site-worker/files.js';
+import { serveSource, isSourcePath } from '../site-worker/sources.js';
+import siteWorker from '../site-worker/site.js';
+
+const root = resolve(import.meta.dirname, '..');
+const GEN = 'gen-a1b2c3d4e5f60718';
+const sha = (s) => createHash('sha256').update(s).digest('hex');
+
+const sampleCrosswalk = JSON.stringify({
+  metadata: { iip: 'IIP-0042', version: 'v0.8.0' },
+  hla_dr_escape: { modeled: true, note: 'canary-verified-value' },
+});
+const sampleChunk0 = '// File: data/extracted/iip0042_crosswalk.json (JSON Pointer /metadata)\n{"iip":"IIP-0042"}';
+const sampleChunk1 = '// File: data/extracted/iip0042_crosswalk.json (JSON Pointer /hla_dr_escape)\n{"modeled":true,"note":"canary-verified-value"}';
+const sampleCeg = '{"studies":{"M0001":{"id":"12345678"}}}\n';
+
+function makeMockEnv() {
+  const objects = new Map();
+  const put = (key, text) => {
+    const buf = Buffer.from(text, 'utf8');
+    objects.set(key, {
+      bytes: buf,
+      size: buf.length,
+      httpEtag: `"${sha(buf).slice(0, 16)}"`,
+    });
+  };
+
+  put(
+    'islet-1-draft/meta.json',
+    JSON.stringify({
+      id: 'islet-1-draft',
+      generation: GEN,
+      blueprint_release: 'v0.8.0',
+      release_date: '2026-12-01',
+      fingerprint: sha('test-fingerprint'),
+    }),
+  );
+
+  put(
+    `islet-1-draft/generations/${GEN}/repo/catalog.json`,
+    JSON.stringify({
+      blueprint_release: 'v0.8.0',
+      public_inventory_total: 3,
+      entries: [
+        {
+          path: 'data/extracted/iip0042_crosswalk.json',
+          slug: 'iip0042-crosswalk',
+          title: 'IIP-0042 Wave-5 Crosswalk',
+          kind: 'crosswalk_json',
+          access_mode: 'openislet_source',
+          shipped_in_r2: true,
+          bytes: Buffer.byteLength(sampleCrosswalk),
+          sha256: sha(sampleCrosswalk),
+          chunk_count: 2,
+          iip_ids: ['IIP-0042'],
+          oq_ids: [],
+          gate_ids: ['Gate 30'],
+          gy_ids: [],
+        },
+        {
+          path: 'data/extracted/context_evidence_graph_v1.json',
+          slug: 'context-evidence-graph-v1',
+          title: 'Context-Evidence Graph v1',
+          kind: 'evidence_graph',
+          access_mode: 'study_record_via_ceg',
+          shipped_in_r2: true,
+          bytes: Buffer.byteLength(sampleCeg),
+          sha256: sha(sampleCeg),
+          chunk_count: 0,
+          iip_ids: [],
+          oq_ids: [],
+          gate_ids: [],
+          gy_ids: [],
+        },
+        {
+          path: 'data/extracted/12345678.json',
+          slug: 'study-12345678',
+          title: 'Legacy per-study file (withheld)',
+          kind: 'study_archive',
+          access_mode: 'study_record_via_ceg',
+          shipped_in_r2: false,
+          bytes: 512,
+          sha256: sha('withheld'),
+          chunk_count: 0,
+          iip_ids: [],
+          oq_ids: [],
+          gate_ids: [],
+          gy_ids: [],
+        },
+      ],
+    }),
+  );
+
+  put(`islet-1-draft/generations/${GEN}/repo/files/data/extracted/iip0042_crosswalk.json`, sampleCrosswalk);
+  put(`islet-1-draft/generations/${GEN}/repo/files/data/extracted/context_evidence_graph_v1.json`, sampleCeg);
+  put(
+    `islet-1-draft/generations/${GEN}/repo/chunks/iip0042-crosswalk/manifest.json`,
+    JSON.stringify({
+      path: 'data/extracted/iip0042_crosswalk.json',
+      slug: 'iip0042-crosswalk',
+      total_chunks: 2,
+      chunks: [
+        { index: 0, locator: 'JSON Pointer /metadata', bytes: Buffer.byteLength(sampleChunk0) },
+        { index: 1, locator: 'JSON Pointer /hla_dr_escape', bytes: Buffer.byteLength(sampleChunk1) },
+      ],
+    }),
+  );
+  put(`islet-1-draft/generations/${GEN}/repo/chunks/iip0042-crosswalk/0.txt`, sampleChunk0);
+  put(`islet-1-draft/generations/${GEN}/repo/chunks/iip0042-crosswalk/1.txt`, sampleChunk1);
+
+  return {
+    BUNDLE: {
+      async head(key) {
+        const hit = objects.get(key);
+        return hit ? { size: hit.size, httpEtag: hit.httpEtag } : null;
+      },
+      async get(key) {
+        const hit = objects.get(key);
+        if (!hit) return null;
+        return {
+          size: hit.size,
+          httpEtag: hit.httpEtag,
+          body: new Blob([hit.bytes]).stream(),
+          async text() {
+            return hit.bytes.toString('utf8');
+          },
+        };
+      },
+    },
+    ASSETS: {
+      async fetch() {
+        return new Response('static-fallback', { status: 200 });
+      },
+    },
+  };
+}
+
+const req = (path, headers = {}, method = 'GET') => new Request(`https://openislet.org${path}`, { method, headers });
+
+test('serves release-pinned and latest catalog.json without legacy study_archive entries', async () => {
+  const env = makeMockEnv();
+  const latest = await serveFiles(req('/files/latest/catalog.json'), env);
+  assert.equal(latest.status, 200);
+  assert.equal(latest.headers.get('x-openislet-generation'), GEN);
+  assert.equal(latest.headers.get('link'), `<https://openislet.org/files/${GEN}/catalog.json>; rel="canonical"`);
+  assert.match(latest.headers.get('cache-control') ?? '', /max-age=60/);
+  const data = await latest.json();
+  assert.equal(data.generation, GEN);
+  assert.equal(data.entries.some((e) => e.path === 'data/extracted/12345678.json'), false);
+  const cw = data.entries.find((e) => e.slug === 'iip0042-crosswalk');
+  assert.equal(cw.pinned_raw_url, `https://openislet.org/files/${GEN}/data/extracted/iip0042_crosswalk.json`);
+  assert.equal(cw.pinned_source_url, `https://openislet.org/source/${GEN}/iip0042-crosswalk`);
+
+  const pinned = await serveFiles(req(`/files/${GEN}/catalog.json`), env);
+  assert.equal(pinned.status, 200);
+  assert.match(pinned.headers.get('cache-control') ?? '', /immutable/);
+  assert.equal(pinned.headers.get('link'), null);
+  const etag = pinned.headers.get('etag');
+  assert.equal((await serveFiles(req(`/files/${GEN}/catalog.json`, { 'if-none-match': etag }), env)).status, 304);
+});
+
+test('serves pinned raw files, ?download=txt attachment mode, and bounded chunks', async () => {
+  const env = makeMockEnv();
+  const raw = await serveFiles(req(`/files/${GEN}/data/extracted/iip0042_crosswalk.json`), env);
+  assert.equal(raw.status, 200);
+  assert.equal(raw.headers.get('content-type'), 'application/json; charset=utf-8');
+  assert.match(raw.headers.get('cache-control') ?? '', /immutable/);
+  assert.equal(await raw.text(), sampleCrosswalk);
+
+  const asTxt = await serveFiles(req(`/files/${GEN}/data/extracted/iip0042_crosswalk.json?download=txt`), env);
+  assert.equal(asTxt.status, 200);
+  assert.equal(asTxt.headers.get('content-type'), 'text/plain; charset=utf-8');
+  assert.match(asTxt.headers.get('content-disposition') ?? '', /attachment; filename="openislet-iip0042-crosswalk\.txt"/);
+
+  const chunk = await serveFiles(req(`/files/${GEN}/chunks/iip0042-crosswalk/1.txt?download=txt`), env);
+  assert.equal(chunk.status, 200);
+  assert.match(await chunk.text(), /canary-verified-value/);
+  assert.match(chunk.headers.get('content-disposition') ?? '', /openislet-iip0042-crosswalk-section-2\.txt/);
+});
+
+test('preserves legacy /downloads/data/extracted/context_evidence_graph_v1.json via R2', async () => {
+  const env = makeMockEnv();
+  assert.equal(isFilesPath('/downloads/data/extracted/context_evidence_graph_v1.json'), true);
+  const res = await siteWorker.fetch(req('/downloads/data/extracted/context_evidence_graph_v1.json'), env);
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('x-openislet-generation'), GEN);
+  assert.equal(await res.text(), sampleCeg);
+
+  const head = await siteWorker.fetch(req('/downloads/data/extracted/context_evidence_graph_v1.json', {}, 'HEAD'), env);
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get('content-length'), String(Buffer.byteLength(sampleCeg)));
+});
+
+test('blocks traversal, withheld study files, and non-GET/HEAD methods', async () => {
+  const env = makeMockEnv();
+  assert.equal((await serveFiles(req(`/files/${GEN}/data/extracted/12345678.json`), env)).status, 404);
+  assert.equal((await serveFiles(req(`/files/${GEN}/../meta.json`), env)).status, 404); // URL normalizes /files/<gen>/../meta.json -> /files/meta.json
+  assert.equal((await serveFiles(req(`/files/${GEN}/a%5Cb`), env)).status, 404);
+  assert.equal((await serveFiles(req(`/files/${GEN}/data/extracted/iip0042_crosswalk.json`, {}, 'POST'), env)).status, 405);
+});
+
+test('serves phone-width /source directory and /source/<gen>/<slug>?chunk=1 with Copy & Download buttons and CSP-safe external script', async () => {
+  const env = makeMockEnv();
+  assert.equal(isSourcePath('/source'), true);
+  assert.equal(isSourcePath(`/source/${GEN}/iip0042-crosswalk`), true);
+
+  const dirRes = await siteWorker.fetch(req('/source'), env);
+  assert.equal(dirRes.status, 200);
+  assert.match(dirRes.headers.get('content-security-policy') ?? '', /script-src 'self'/);
+  const dirHtml = await dirRes.text();
+  assert.match(dirHtml, /id="source-filter"/);
+  assert.match(dirHtml, /data\/extracted\/iip0042_crosswalk\.json/);
+  assert.doesNotMatch(dirHtml, /context_evidence_graph_v1\.json/);
+  assert.doesNotMatch(dirHtml, /<script(?![^>]*\bsrc=)/i, 'must contain zero inline <script> tags');
+
+  const pageRes = await serveSource(req(`/source/${GEN}/iip0042-crosswalk?chunk=1`), env);
+  assert.equal(pageRes.status, 200);
+  assert.match(pageRes.headers.get('cache-control') ?? '', /immutable/);
+  const html = await pageRes.text();
+  assert.match(html, /Copy this section/);
+  assert.match(html, /Download as text \(\.txt\)/);
+  assert.match(html, /canary-verified-value/);
+  assert.match(html, /JSON Pointer \/hla_dr_escape/);
+  assert.match(html, /src="\/scripts\/source-recovery\.js"/);
+  assert.doesNotMatch(html, /\son[a-z]+\s*=/i, 'must contain zero inline event handlers');
+
+  // Withheld / CEG-only slug must not expose a text source page
+  assert.equal((await serveSource(req(`/source/${GEN}/context-evidence-graph-v1`), env)).status, 404);
+  assert.equal((await serveSource(req(`/source/${GEN}/study-12345678`), env)).status, 404);
+});
+
+test('public/scripts/source-recovery.js exists and uses zero eval or innerHTML', () => {
+  const js = readFileSync(join(root, 'public', 'scripts', 'source-recovery.js'), 'utf8');
+  assert.match(js, /navigator\.clipboard/);
+  assert.doesNotMatch(js, /\beval\s*\(|innerHTML/);
+});

@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,42 +22,70 @@ function makeFixtureCopy() {
   cpSync(join(root, 'src', 'data', 'changelog.json'), join(dir, 'src', 'data', 'changelog.json'));
   cpSync(join(root, 'src', 'data', 'release.json'), join(dir, 'src', 'data', 'release.json'));
   cpSync(join(root, 'src', 'data', 'downloads.json'), join(dir, 'src', 'data', 'downloads.json'));
+  cpSync(join(root, 'wrangler.site.jsonc'), join(dir, 'wrangler.site.jsonc'));
 
   const localDist = join(root, 'dist');
   const localMeta = join(root, 'connector', 'bundle', 'islet-1-draft', 'meta.json');
-  if (existsSync(localDist) && existsSync(localMeta)) {
+  const localR2Ceg = join(root, 'connector', 'bundle', 'islet-1-draft', 'repo', 'files', 'data', 'extracted', 'context_evidence_graph_v1.json');
+  const legacyDistCeg = join(localDist, 'downloads', 'data', 'extracted', 'context_evidence_graph_v1.json');
+  const localPack = join(localDist, 'openislet-starter-pack.md');
+  const localMetaObj = existsSync(localMeta) ? JSON.parse(readFileSync(localMeta, 'utf8')) : null;
+  const localPackText = existsSync(localPack) ? readFileSync(localPack, 'utf8') : '';
+  const localReady =
+    existsSync(localDist) &&
+    existsSync(localMeta) &&
+    existsSync(localR2Ceg) &&
+    !existsSync(legacyDistCeg) &&
+    typeof localMetaObj?.generation === 'string' &&
+    localPackText.includes(localMetaObj.generation);
+
+  if (localReady) {
     cpSync(localDist, join(dir, 'dist'), { recursive: true });
     cpSync(localMeta, join(dir, 'connector', 'bundle', 'islet-1-draft', 'meta.json'));
+    const destCeg = join(dir, 'connector', 'bundle', 'islet-1-draft', 'repo', 'files', 'data', 'extracted', 'context_evidence_graph_v1.json');
+    mkdirSync(dirname(destCeg), { recursive: true });
+    cpSync(localR2Ceg, destCeg);
     return dir;
   }
 
   // Self-contained clean-checkout fixture (for CI runs before `astro build` / `connector bundle`).
-  // Uses the real committed public CEG download, release.json, downloads.json, and changelog.json.
   const creditLinks = changelog
     .filter((entry) => entry.contribution)
     .map((entry) => `<a href="/contributions#${entry.contribution.toLowerCase()}">${entry.contribution}</a>`)
     .join('\n');
+  const gen = 'gen-0123456789abcdef';
+  const syntheticCeg = Buffer.from('{"studies":{},"arms":{},"outcomes":{},"links":[]}\n', 'utf8');
+  const syntheticSha = createHash('sha256').update(syntheticCeg).digest('hex');
+
   writeWithDir(join(dir, 'dist', 'submit', 'index.html'), '<main data-open="true">Submit</main>');
   writeWithDir(join(dir, 'dist', 'index.html'), '<html><head><title>OpenIslet</title></head><body>Home</body></html>');
   writeWithDir(join(dir, 'dist', 'start', 'index.html'), '<main>https://mcp.openislet.org/mcp About 10 words</main>');
   writeWithDir(join(dir, 'dist', 'contributions', 'index.html'), '<main>Contributions</main>');
   writeWithDir(join(dir, 'dist', 'blueprint', 'index.html'), `<main>${creditLinks}</main>`);
-  writeWithDir(join(dir, 'dist', 'openislet-starter-pack.md'), 'one two three four five six seven eight nine ten');
+  writeWithDir(
+    join(dir, 'dist', 'openislet-starter-pack.md'),
+    `one two three four five six seven ${gen} /files/${gen}/catalog.json /source`,
+  );
 
-  const cegRel = join('downloads', 'data', 'extracted', 'context_evidence_graph_v1.json');
-  const publicCeg = join(root, 'public', cegRel);
-  const distCeg = join(dir, 'dist', cegRel);
-  mkdirSync(dirname(distCeg), { recursive: true });
-  cpSync(publicCeg, distCeg);
+  const relCopy = { ...release, source_ceg_sha256: syntheticSha };
+  writeFileSync(join(dir, 'src', 'data', 'release.json'), JSON.stringify(relCopy, null, 2));
+  const dlCopy = JSON.parse(readFileSync(join(dir, 'src', 'data', 'downloads.json'), 'utf8'));
+  dlCopy['data/extracted/context_evidence_graph_v1.json'] = syntheticCeg.length;
+  writeFileSync(join(dir, 'src', 'data', 'downloads.json'), JSON.stringify(dlCopy, null, 2));
 
+  writeWithDir(
+    join(dir, 'connector', 'bundle', 'islet-1-draft', 'repo', 'files', 'data', 'extracted', 'context_evidence_graph_v1.json'),
+    syntheticCeg,
+  );
   writeWithDir(
     join(dir, 'connector', 'bundle', 'islet-1-draft', 'meta.json'),
     JSON.stringify(
       {
         id: 'islet-1-draft',
+        generation: gen,
         source: {
           evidence_database: 'context_evidence_graph_v1.json',
-          ceg_sha256: release.source_ceg_sha256,
+          ceg_sha256: syntheticSha,
         },
       },
       null,
@@ -75,7 +104,7 @@ function runCheck(cwd) {
   }
 }
 
-describe('check-live-build.mjs staged CEG byte-hash and metadata verification', () => {
+describe('check-live-build.mjs R2-backed CEG byte-hash, static cap, and release pinning checks', () => {
   it('passes on a clean synced live build', () => {
     const dir = makeFixtureCopy();
     try {
@@ -117,17 +146,44 @@ describe('check-live-build.mjs staged CEG byte-hash and metadata verification', 
     }
   });
 
-  it('fails when staged CEG download bytes are tampered even if release.json and meta.json declare matching hashes', () => {
+  it('fails when R2-backed CEG bytes are tampered even if release.json and meta.json declare matching hashes', () => {
     const dir = makeFixtureCopy();
     try {
-      const cegPath = join(dir, 'dist', 'downloads', 'data', 'extracted', 'context_evidence_graph_v1.json');
+      const cegPath = join(dir, 'connector', 'bundle', 'islet-1-draft', 'repo', 'files', 'data', 'extracted', 'context_evidence_graph_v1.json');
       const buf = Buffer.from(readFileSync(cegPath));
-      // Flip 1 byte while preserving exact file length so only real SHA-256 hashing catches it!
+      // Flip 1 byte while preserving exact file length so only real SHA-256 hashing catches it.
       buf[buf.length - 2] = buf[buf.length - 2] === 0x20 ? 0x0a : 0x20;
       writeFileSync(cegPath, buf);
       const res = runCheck(dir);
       assert.notEqual(res.status, 0);
-      assert.match(res.stderr, /Staged CEG download SHA-256.*does not match/);
+      assert.match(res.stderr, /R2-backed CEG artifact SHA-256.*does not match/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('fails when context_evidence_graph_v1.json accidentally leaks into static dist/downloads/', () => {
+    const dir = makeFixtureCopy();
+    try {
+      writeWithDir(join(dir, 'dist', 'downloads', 'data', 'extracted', 'context_evidence_graph_v1.json'), '{}');
+      const res = runCheck(dir);
+      assert.notEqual(res.status, 0);
+      assert.match(res.stderr, /must not exist in dist\/.*served from R2/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('fails when dist/openislet-starter-pack.md is not pinned to active bundle generation', () => {
+    const dir = makeFixtureCopy();
+    try {
+      const metaPath = join(dir, 'connector', 'bundle', 'islet-1-draft', 'meta.json');
+      const meta = JSON.parse(readFileSync(metaPath, 'utf8'));
+      meta.generation = 'gen-ffffffffffffffff';
+      writeFileSync(metaPath, JSON.stringify(meta, null, 2));
+      const res = runCheck(dir);
+      assert.notEqual(res.status, 0);
+      assert.match(res.stderr, /not pinned to active bundle generation/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

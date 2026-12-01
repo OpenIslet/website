@@ -6,12 +6,25 @@
 //
 // It prints what is wrong in plain words and exits with 1, or prints "Live build: OK" and exits with 0.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = process.argv[2] ?? 'dist';
+const MAX_STATIC_ASSET_BYTES = 20 * 1024 * 1024; // Keep every static Cloudflare asset safely below the 25 MiB hard ceiling.
 const read = (file) => (existsSync(join(dist, file)) ? readFileSync(join(dist, file), 'utf8') : null);
 const problems = [];
+
+function walkFiles(dir, prefix = '') {
+  const out = [];
+  if (!existsSync(dir)) return out;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const abs = join(dir, entry.name);
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) out.push(...walkFiles(abs, rel));
+    else if (entry.isFile()) out.push({ rel, abs, size: statSync(abs).size });
+  }
+  return out;
+}
 
 const submit = read('submit/index.html');
 const home = read('index.html');
@@ -51,11 +64,35 @@ if (!submit || !home || !start || !blueprint || !pack) {
     }
   }
   const bundleMetaPath = join('connector', 'bundle', 'islet-1-draft', 'meta.json');
+  const r2CegPath = join('connector', 'bundle', 'islet-1-draft', 'repo', 'files', 'data', 'extracted', 'context_evidence_graph_v1.json');
   const releasePath = join('src', 'data', 'release.json');
   const downloadsJsonPath = join('src', 'data', 'downloads.json');
-  const stagedCegRel = join('downloads', 'data', 'extracted', 'context_evidence_graph_v1.json');
-  const stagedCegDist = join(dist, stagedCegRel);
-  const stagedCegPublic = join('public', stagedCegRel);
+  const wranglerSitePath = 'wrangler.site.jsonc';
+  const legacyStaticCegRel = join('downloads', 'data', 'extracted', 'context_evidence_graph_v1.json');
+  const legacyStaticCegDist = join(dist, legacyStaticCegRel);
+  const legacyStaticCegPublic = join('public', legacyStaticCegRel);
+
+  if (existsSync(legacyStaticCegDist)) {
+    problems.push(`Static ${legacyStaticCegDist} must not exist in ${dist}/; context_evidence_graph_v1.json is served from R2 via site-worker/files.js.`);
+  }
+  if (existsSync(legacyStaticCegPublic)) {
+    problems.push(`Static public/${legacyStaticCegRel} must be removed; context_evidence_graph_v1.json is served from R2 via site-worker/files.js.`);
+  }
+  for (const f of walkFiles(dist)) {
+    if (f.size > MAX_STATIC_ASSET_BYTES) {
+      problems.push(`Static asset ${dist}/${f.rel} is ${(f.size / (1024 * 1024)).toFixed(2)} MiB, exceeding the 20 MiB static safety ceiling (Cloudflare limit is 25 MiB).`);
+    }
+  }
+  if (!existsSync(wranglerSitePath)) {
+    problems.push(`Missing required site Worker config ${wranglerSitePath}.`);
+  } else {
+    const wText = readFileSync(wranglerSitePath, 'utf8');
+    for (const req of ['"binding": "BUNDLE"', '"bucket_name": "openislet-bundle"', '/files/*', '/source', '/source/*', '/downloads/data/extracted/context_evidence_graph_v1.json']) {
+      if (!wText.includes(req)) {
+        problems.push(`${wranglerSitePath} is missing required R2/Worker routing entry: ${req}`);
+      }
+    }
+  }
 
   if (!existsSync(releasePath)) {
     problems.push('Missing required website metadata src/data/release.json.');
@@ -66,10 +103,10 @@ if (!submit || !home || !start || !blueprint || !pack) {
   if (!existsSync(bundleMetaPath)) {
     problems.push('Missing required connector bundle metadata connector/bundle/islet-1-draft/meta.json.');
   }
-  if (!existsSync(stagedCegDist)) {
-    problems.push(`Missing required staged CEG download at ${stagedCegDist}.`);
+  if (!existsSync(r2CegPath)) {
+    problems.push(`Missing required R2-backed CEG artifact at ${r2CegPath}. Run "npm run bundle --prefix connector".`);
   }
-  if (existsSync(bundleMetaPath) && existsSync(releasePath) && existsSync(downloadsJsonPath) && existsSync(stagedCegDist)) {
+  if (existsSync(bundleMetaPath) && existsSync(releasePath) && existsSync(downloadsJsonPath) && existsSync(r2CegPath)) {
     const bMeta = JSON.parse(readFileSync(bundleMetaPath, 'utf8'));
     const rel = JSON.parse(readFileSync(releasePath, 'utf8'));
     const dlMeta = JSON.parse(readFileSync(downloadsJsonPath, 'utf8'));
@@ -83,23 +120,25 @@ if (!submit || !home || !start || !blueprint || !pack) {
     if (!hex64.test(String(bMeta.source?.ceg_sha256 ?? ''))) {
       problems.push('connector/bundle/islet-1-draft/meta.json is missing a valid 64-hex source.ceg_sha256 digest.');
     }
-    const stagedBytes = readFileSync(stagedCegDist);
-    const actualStagedSha = createHash('sha256').update(stagedBytes).digest('hex');
+    const r2CegBytes = readFileSync(r2CegPath);
+    const actualR2Sha = createHash('sha256').update(r2CegBytes).digest('hex');
     const dlEntry = dlMeta['data/extracted/context_evidence_graph_v1.json'];
     const declaredDlBytes = typeof dlEntry === 'number' ? dlEntry : dlEntry?.bytes;
-    if (typeof declaredDlBytes !== 'number' || declaredDlBytes !== stagedBytes.length) {
-      problems.push(`Staged CEG download byte length (${stagedBytes.length}) does not match src/data/downloads.json (${declaredDlBytes}).`);
+    if (typeof declaredDlBytes !== 'number' || declaredDlBytes !== r2CegBytes.length) {
+      problems.push(`R2-backed CEG artifact byte length (${r2CegBytes.length}) does not match src/data/downloads.json (${declaredDlBytes}).`);
     }
-    if (hex64.test(String(rel.source_ceg_sha256 ?? '')) && actualStagedSha !== rel.source_ceg_sha256) {
-      problems.push(`Staged CEG download SHA-256 (${actualStagedSha.slice(0, 12)}) does not match src/data/release.json (${rel.source_ceg_sha256.slice(0, 12)}).`);
+    if (hex64.test(String(rel.source_ceg_sha256 ?? '')) && actualR2Sha !== rel.source_ceg_sha256) {
+      problems.push(`R2-backed CEG artifact SHA-256 (${actualR2Sha.slice(0, 12)}) does not match src/data/release.json (${rel.source_ceg_sha256.slice(0, 12)}).`);
     }
-    if (hex64.test(String(bMeta.source?.ceg_sha256 ?? '')) && actualStagedSha !== bMeta.source.ceg_sha256) {
-      problems.push(`Staged CEG download SHA-256 (${actualStagedSha.slice(0, 12)}) does not match connector bundle meta.json (${bMeta.source.ceg_sha256.slice(0, 12)}).`);
+    if (hex64.test(String(bMeta.source?.ceg_sha256 ?? '')) && actualR2Sha !== bMeta.source.ceg_sha256) {
+      problems.push(`R2-backed CEG artifact SHA-256 (${actualR2Sha.slice(0, 12)}) does not match connector bundle meta.json (${bMeta.source.ceg_sha256.slice(0, 12)}).`);
     }
-    if (existsSync(stagedCegPublic)) {
-      const publicSha = createHash('sha256').update(readFileSync(stagedCegPublic)).digest('hex');
-      if (publicSha !== actualStagedSha) {
-        problems.push(`public/${stagedCegRel} (${publicSha.slice(0, 12)}) diverges from ${stagedCegDist} (${actualStagedSha.slice(0, 12)}).`);
+    if (typeof bMeta.generation === 'string' && /^gen-[0-9a-f]{16}$/.test(bMeta.generation)) {
+      if (!pack.includes(bMeta.generation)) {
+        problems.push(`dist/openislet-starter-pack.md is not pinned to active bundle generation ${bMeta.generation}. Rebuild after running connector bundle.`);
+      }
+      if (!pack.includes(`/files/${bMeta.generation}/catalog.json`)) {
+        problems.push(`dist/openislet-starter-pack.md is missing pinned catalog URL /files/${bMeta.generation}/catalog.json.`);
       }
     }
   }

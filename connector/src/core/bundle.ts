@@ -13,6 +13,8 @@ import type {
   ModulesFile,
   OpenQuestion,
   PromptStructure,
+  RepoCatalogFile,
+  RepoChunkManifest,
   StudyIndexRecord,
   TargetGenes,
   Tradeoff,
@@ -324,5 +326,47 @@ export class Bundle {
       for (const f of await this.findings()) if (f.quote_sha256) by.set(f.quote_sha256, [...(by.get(f.quote_sha256) ?? []), f]);
       return by;
     });
+  }
+
+  /** Shared public release catalog built from manifest.public_export_file_inventory. */
+  repoCatalog(): Promise<RepoCatalogFile> {
+    return this.onceShared('repoCatalog', async () => {
+      const raw = await this.text('repo/catalog.json');
+      try {
+        return JSON.parse(raw) as RepoCatalogFile;
+      } catch {
+        throw new BundleError('Invalid JSON in bundle file repo/catalog.json.');
+      }
+    });
+  }
+
+  /** Precomputed MiniSearch index over OpenIslet-authored source chunks (zero inline third-party quotes). */
+  repoSearch(includeScripts = false): Promise<MiniSearch> {
+    const key = includeScripts ? 'repoScriptsSearch' : 'repoDocsSearch';
+    const file = includeScripts ? 'repo/scripts-index.json' : 'repo/search-index.json';
+    return this.onceShared(key, async () =>
+      MiniSearch.loadJSON(await this.text(file), {
+        fields: ['title', 'path', 'locator', 'tags', 'body'],
+        storeFields: ['slug', 'path', 'kind', 'title', 'locator', 'chunk', 'total_chunks', 'snippet'],
+      }),
+    );
+  }
+
+  /** Chunk manifest for one openislet_source file (bounded JSON Pointer / Markdown heading locators). */
+  async repoChunkManifest(slug: string): Promise<RepoChunkManifest | null> {
+    if (!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug)) return null;
+    await this.meta();
+    const manifestPath = `repo/chunks/${slug}/manifest.json`;
+    if (!this.inventory.has(manifestPath)) return null;
+    return this.json<RepoChunkManifest>(manifestPath);
+  }
+
+  /** Reads exactly one precomputed <= 24 KiB chunk of an openislet_source file. */
+  async repoChunkText(slug: string, index: number): Promise<string | null> {
+    if (!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug) || !Number.isInteger(index) || index < 0 || index > 9999) return null;
+    await this.meta();
+    const chunkPath = `repo/chunks/${slug}/${index}.txt`;
+    if (!this.inventory.has(chunkPath)) return null;
+    return this.text(chunkPath);
   }
 }

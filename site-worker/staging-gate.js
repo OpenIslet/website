@@ -6,6 +6,8 @@
 // reach answers made here, so every answer gets them below. Build into dist-staging before deploying.
 import security from '../dist-staging/security-headers.json';
 import { isMedia, serveMedia } from './media.js';
+import { isFilesPath, serveFiles } from './files.js';
+import { isSourcePath, serveSource } from './sources.js';
 
 const COOKIE = 'openislet_staging';
 const enc = new TextEncoder();
@@ -73,6 +75,8 @@ export default {
     }
     if (same(cookieValue(request), expected)) {
       if (isMedia(url.pathname)) return serveMedia(request, env, { ...security, 'cache-control': 'private, no-store' });
+      if (isFilesPath(url.pathname)) return serveFiles(request, env, { ...security, 'cache-control': 'private, no-store' });
+      if (isSourcePath(url.pathname)) return serveSource(request, env, { ...security, 'cache-control': 'private, no-store' });
       const res = await env.ASSETS.fetch(request);
       const out = new Response(res.body, res);
       out.headers.set('cache-control', 'private, no-store'); // never let a shared cache keep a page that sits behind the password

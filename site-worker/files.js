@@ -1,0 +1,258 @@
+// First-party R2 file delivery for OpenIslet public release artifacts:
+//  - /files/<gen|latest>/catalog.json
+//  - /files/<gen|latest>/chunks/<slug>/<n>.txt
+//  - /files/<gen|latest>/<exact-repo-path>
+//  - /downloads/data/extracted/context_evidence_graph_v1.json (R2-backed legacy download URL)
+//
+// Reads strictly from the verified immutable generation prefix (`islet-1-draft/generations/<gen>/...`)
+// inside env.BUNDLE (`openislet-bundle`), matching the MCP connector atomically with zero RAM buffering.
+
+const ACTIVE_BUNDLE = 'islet-1-draft';
+const GEN_RE = /^gen-[0-9a-f]{16}$/;
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
+
+// Legacy /downloads/ paths served directly from R2 instead of static Pages assets (eliminating the 25 MiB Pages cap).
+export const R2_DOWNLOAD_PATHS = new Set([
+  '/downloads/data/extracted/context_evidence_graph_v1.json',
+]);
+
+const BASE_HEADERS = {
+  'x-content-type-options': 'nosniff',
+  'access-control-allow-origin': '*',
+  'access-control-expose-headers': 'etag, x-openislet-generation, x-openislet-release, link',
+};
+
+const MIME_BY_EXT = {
+  md: 'text/markdown; charset=utf-8',
+  json: 'application/json; charset=utf-8',
+  jsonl: 'application/x-ndjson; charset=utf-8',
+  txt: 'text/plain; charset=utf-8',
+  fasta: 'text/plain; charset=utf-8',
+  fa: 'text/plain; charset=utf-8',
+  py: 'text/x-python; charset=utf-8',
+  yml: 'text/yaml; charset=utf-8',
+  yaml: 'text/yaml; charset=utf-8',
+  toml: 'text/plain; charset=utf-8',
+  cif: 'text/plain; charset=utf-8',
+  pdb: 'text/plain; charset=utf-8',
+  svg: 'image/svg+xml',
+  png: 'image/png',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  webp: 'image/webp',
+  pse: 'application/octet-stream',
+};
+
+// Per-isolate immutable-generation catalog cache (keyed strictly by immutable `gen-<16hex>`).
+const catalogCache = new Map();
+
+export function isFilesPath(pathname) {
+  return pathname.startsWith('/files/') || R2_DOWNLOAD_PATHS.has(pathname);
+}
+
+function contentTypeFor(relPath, downloadTxt) {
+  if (downloadTxt) return 'text/plain; charset=utf-8';
+  const ext = (relPath.split('.').pop() || '').toLowerCase();
+  return MIME_BY_EXT[ext] || 'application/octet-stream';
+}
+
+export async function resolveActiveMeta(env) {
+  if (!env?.BUNDLE) return null;
+  const obj = await env.BUNDLE.get(`${ACTIVE_BUNDLE}/meta.json`);
+  if (!obj) return null;
+  const meta = JSON.parse(await obj.text());
+  if (!meta || typeof meta.generation !== 'string' || !GEN_RE.test(meta.generation)) return null;
+  return {
+    generation: meta.generation,
+    release: String(meta.blueprint_release ?? 'v0.8.0'),
+    release_date: String(meta.release_date ?? ''),
+    fingerprint: String(meta.fingerprint ?? ''),
+  };
+}
+
+export async function loadCatalogForGeneration(env, generation) {
+  if (!env?.BUNDLE || !GEN_RE.test(generation)) return null;
+  const cached = catalogCache.get(generation);
+  if (cached) return cached;
+  const obj = await env.BUNDLE.get(`${ACTIVE_BUNDLE}/generations/${generation}/repo/catalog.json`);
+  if (!obj) return null;
+  const parsed = JSON.parse(await obj.text());
+  const byPath = new Map();
+  const bySlug = new Map();
+  for (const e of parsed.entries ?? []) {
+    byPath.set(e.path, e);
+    bySlug.set(e.slug, e);
+  }
+  const slot = { catalog: parsed, byPath, bySlug };
+  // Keep at most 2 generations in isolate memory so old generations GC immediately
+  if (catalogCache.size >= 2) catalogCache.delete(catalogCache.keys().next().value);
+  catalogCache.set(generation, slot);
+  return slot;
+}
+
+export async function resolveGenerationContext(env, requestedGen) {
+  if (requestedGen && requestedGen !== 'latest') {
+    if (!GEN_RE.test(requestedGen)) return null;
+    const loaded = await loadCatalogForGeneration(env, requestedGen);
+    if (!loaded) return null;
+    return {
+      generation: requestedGen,
+      pinned: true,
+      release: String(loaded.catalog.blueprint_release ?? 'v0.8.0'),
+      ...loaded,
+    };
+  }
+  const active = await resolveActiveMeta(env);
+  if (!active) return null;
+  const loaded = await loadCatalogForGeneration(env, active.generation);
+  if (!loaded) return null;
+  return {
+    generation: active.generation,
+    pinned: false,
+    release: active.release,
+    ...loaded,
+  };
+}
+
+function makeHeaders(extra, gen, release, cacheControl, canonicalUrl) {
+  const headers = new Headers(BASE_HEADERS);
+  for (const [k, v] of Object.entries(extra)) headers.set(k, v);
+  if (gen) headers.set('x-openislet-generation', gen);
+  if (release) headers.set('x-openislet-release', release);
+  if (!headers.has('cache-control') && cacheControl) headers.set('cache-control', cacheControl);
+  if (canonicalUrl) headers.set('link', `<${canonicalUrl}>; rel="canonical"`);
+  return headers;
+}
+
+function plainError(status, message, extra = {}) {
+  const headers = new Headers(BASE_HEADERS);
+  for (const [k, v] of Object.entries(extra)) headers.set(k, v);
+  headers.set('content-type', 'text/plain; charset=utf-8');
+  return new Response(message, { status, headers });
+}
+
+/** Serves /files/<gen|latest>/* and R2-backed /downloads/* paths directly from env.BUNDLE. */
+export async function serveFiles(request, env, extra = {}) {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return plainError(405, 'Only GET and HEAD are supported.', { ...extra, allow: 'GET, HEAD' });
+  }
+  if (!env?.BUNDLE) return plainError(503, 'Release storage is not bound.', extra);
+
+  const url = new URL(request.url);
+  const origin = url.origin;
+  const downloadTxt = url.searchParams.get('download') === 'txt';
+
+  // Legacy R2-backed /downloads/<path> route (e.g. context_evidence_graph_v1.json)
+  if (R2_DOWNLOAD_PATHS.has(url.pathname)) {
+    const relPath = url.pathname.slice('/downloads/'.length);
+    const ctx = await resolveGenerationContext(env, 'latest');
+    if (!ctx) return plainError(503, 'Active release metadata unavailable.', extra);
+    const entry = ctx.byPath.get(relPath);
+    if (!entry || !entry.shipped_in_r2) return plainError(404, 'Not found.', extra);
+    const key = `${ACTIVE_BUNDLE}/generations/${ctx.generation}/repo/files/${entry.path}`;
+    const pinnedUrl = `${origin}/files/${ctx.generation}/${entry.path}`;
+    return streamR2Object(request, env.BUNDLE, key, {
+      extra,
+      gen: ctx.generation,
+      release: ctx.release,
+      cacheControl: 'public, max-age=60',
+      canonicalUrl: pinnedUrl,
+      contentType: contentTypeFor(entry.path, downloadTxt),
+      downloadName: downloadTxt ? `openislet-${entry.slug}.txt` : null,
+      sha256: entry.sha256,
+    });
+  }
+
+  // /files/<gen|latest>/<rest>
+  const rest = url.pathname.slice('/files/'.length);
+  const slash = rest.indexOf('/');
+  if (slash <= 0) return plainError(404, 'Use /files/latest/catalog.json or /files/<generation>/<path>.', extra);
+  const genSeg = rest.slice(0, slash);
+  const target = rest.slice(slash + 1);
+  if (!target || target.includes('..') || target.includes('\\') || target.startsWith('/')) {
+    return plainError(400, 'Invalid file path.', extra);
+  }
+
+  const ctx = await resolveGenerationContext(env, genSeg);
+  if (!ctx) return plainError(404, 'Unknown release generation.', extra);
+  const cacheControl = ctx.pinned ? 'public, max-age=31536000, immutable' : 'public, max-age=60';
+
+  // 1. /files/<gen|latest>/catalog.json
+  if (target === 'catalog.json') {
+    const pinnedUrl = `${origin}/files/${ctx.generation}/catalog.json`;
+    const enriched = {
+      ...ctx.catalog,
+      generation: ctx.generation,
+      pinned_base_url: `${origin}/files/${ctx.generation}`,
+      source_base_url: `${origin}/source/${ctx.generation}`,
+      entries: ctx.catalog.entries
+        .filter((e) => e.kind !== 'study_archive')
+        .map((e) => ({
+          ...e,
+          pinned_raw_url: e.shipped_in_r2 ? `${origin}/files/${ctx.generation}/${e.path}` : null,
+          pinned_source_url: e.access_mode === 'openislet_source' ? `${origin}/source/${ctx.generation}/${e.slug}` : null,
+        })),
+    };
+    const body = JSON.stringify(enriched);
+    const etag = `"catalog-${ctx.generation}"`;
+    const headers = makeHeaders(extra, ctx.generation, ctx.release, cacheControl, ctx.pinned ? null : pinnedUrl);
+    headers.set('content-type', 'application/json; charset=utf-8');
+    headers.set('etag', etag);
+    if (request.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers });
+    return new Response(request.method === 'HEAD' ? null : body, { status: 200, headers });
+  }
+
+  // 2. /files/<gen|latest>/chunks/<slug>/<n>.txt
+  const chunkMatch = /^chunks\/([a-z0-9][a-z0-9-]{0,119})\/(\d{1,4})\.txt$/.exec(target);
+  if (chunkMatch) {
+    const slug = chunkMatch[1];
+    const idx = Number(chunkMatch[2]);
+    const entry = ctx.bySlug.get(slug);
+    if (!entry || entry.access_mode !== 'openislet_source' || !Number.isInteger(idx) || idx < 0 || idx >= entry.chunk_count) {
+      return plainError(404, 'Chunk not found.', extra);
+    }
+    const key = `${ACTIVE_BUNDLE}/generations/${ctx.generation}/repo/chunks/${slug}/${idx}.txt`;
+    const pinnedUrl = `${origin}/files/${ctx.generation}/chunks/${slug}/${idx}.txt`;
+    return streamR2Object(request, env.BUNDLE, key, {
+      extra,
+      gen: ctx.generation,
+      release: ctx.release,
+      cacheControl,
+      canonicalUrl: ctx.pinned ? null : pinnedUrl,
+      contentType: 'text/plain; charset=utf-8',
+      downloadName: downloadTxt ? `openislet-${slug}-section-${idx + 1}.txt` : null,
+    });
+  }
+
+  // 3. /files/<gen|latest>/<exact-repo-path>
+  const entry = ctx.byPath.get(target);
+  if (!entry || !entry.shipped_in_r2) return plainError(404, 'Not found in this release.', extra);
+  const key = `${ACTIVE_BUNDLE}/generations/${ctx.generation}/repo/files/${entry.path}`;
+  const pinnedUrl = `${origin}/files/${ctx.generation}/${entry.path}`;
+  return streamR2Object(request, env.BUNDLE, key, {
+    extra,
+    gen: ctx.generation,
+    release: ctx.release,
+    cacheControl,
+    canonicalUrl: ctx.pinned ? null : pinnedUrl,
+    contentType: contentTypeFor(entry.path, downloadTxt && entry.access_mode !== 'binary_structure'),
+    downloadName: downloadTxt && entry.access_mode !== 'binary_structure' ? `openislet-${entry.slug}.txt` : null,
+    sha256: entry.sha256,
+  });
+}
+
+async function streamR2Object(request, bucket, key, opts) {
+  const headOrGet = request.method === 'HEAD' ? await bucket.head(key) : await bucket.get(key);
+  if (!headOrGet) return plainError(404, 'File missing in release storage.', opts.extra);
+  const etag = opts.sha256 ? `"sha256-${opts.sha256.slice(0, 32)}"` : headOrGet.httpEtag;
+  const headers = makeHeaders(opts.extra, opts.gen, opts.release, opts.cacheControl, opts.canonicalUrl);
+  headers.set('content-type', opts.contentType);
+  if (etag) headers.set('etag', etag);
+  headers.set('content-length', String(headOrGet.size));
+  if (opts.downloadName) headers.set('content-disposition', `attachment; filename="${opts.downloadName}"`);
+  if (etag && request.headers.get('if-none-match') === etag) return new Response(null, { status: 304, headers });
+  if (request.method === 'HEAD') return new Response(null, { status: 200, headers });
+  return new Response(headOrGet.body, { status: 200, headers });
+}
+
+export { ACTIVE_BUNDLE, GEN_RE, SLUG_RE };

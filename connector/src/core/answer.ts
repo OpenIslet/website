@@ -28,18 +28,29 @@ export interface Config {
   simulatedSurvival: boolean;
   /** The public queue's issue list (from QUEUE_REPO), so an IIP sent since the last weekly update can be pointed to. */
   queueIssues?: string;
+  /** The website origin for pinned source URLs (from SITE_ORIGIN, default https://openislet.org). */
+  siteOrigin?: string;
 }
 
-export const defaultConfig: Config = { activeBundle: 'islet-1-draft', submissionsOpen: false, scenarioScores: true, simulatedSurvival: true };
+export const defaultConfig: Config = {
+  activeBundle: 'islet-1-draft',
+  submissionsOpen: false,
+  scenarioScores: true,
+  simulatedSurvival: true,
+  siteOrigin: 'https://openislet.org',
+};
 
 export function configFromEnv(env: Partial<Record<string, string>>): Config {
   const on = (v: string | undefined, fallback: boolean) => (v === undefined ? fallback : /^(1|true|yes|on)$/i.test(v.trim()));
+  const rawOrigin = env.SITE_ORIGIN?.trim().replace(/\/+$/, '');
+  const siteOrigin = rawOrigin && /^https?:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(rawOrigin) ? rawOrigin : defaultConfig.siteOrigin;
   return {
     activeBundle: env.ACTIVE_BUNDLE?.trim() || defaultConfig.activeBundle,
     submissionsOpen: on(env.SUBMISSIONS_OPEN, defaultConfig.submissionsOpen),
     scenarioScores: on(env.UNFREEZE_SCENARIO_SCORES, defaultConfig.scenarioScores),
     simulatedSurvival: on(env.SHOW_SIMULATED_SURVIVAL, defaultConfig.simulatedSurvival),
     ...(queueIssuesFrom(env) ? { queueIssues: queueIssuesFrom(env) } : {}),
+    siteOrigin,
   };
 }
 

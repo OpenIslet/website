@@ -140,8 +140,17 @@ describe('the bundle holds to the excerpt policy', () => {
     expect((meta.quote_policy.guard as Record<string, unknown>).stub_and_zero_quote_guard_passed).toBe(true);
   });
 
-  it('contains no source dossiers and no abstracts', () => {
-    expect(meta.files.some((f) => /dossier|abstract/i.test(f.path))).toBe(false);
+  it('contains no source dossiers, legacy Ring-1 files, or study abstracts', () => {
+    // OpenIslet-authored pipeline script `scripts/build_study_dossiers.py` is public code (not a source dossier);
+    // every actual dossier, abstract, raw paper, or legacy Ring-1 artifact must remain strictly absent from the bundle.
+    const forbidden = meta.files.filter(
+      (f) =>
+        /(?:^|\/)data\/(?:dossiers|raw)\//i.test(f.path) ||
+        /ring1_atomic_effects|cross_study_discovery_graph/i.test(f.path) ||
+        /^repo\/files\/data\/extracted\/\d+\.json$/i.test(f.path) ||
+        (/dossier|abstract/i.test(f.path) && !/^repo\/(?:files\/scripts\/build_study_dossiers\.py|chunks\/build-study-dossiers\/)/.test(f.path)),
+    );
+    expect(forbidden).toEqual([]);
     for (const file of studyFiles.slice(0, 80)) {
       const study = JSON.parse(fs.readFileSync(path.join(bundleDir, 'studies', file), 'utf8'));
       expect(Object.keys(study)).not.toContain('abstract');

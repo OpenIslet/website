@@ -101,18 +101,31 @@ const extraLayerDownloads = [
   'data/extracted/layer5_personalized_patient_and_crispr_atlas.json',
 ];
 const allDownloadPaths = [...new Set([...assets.map((a) => a.path), ...extraLayerDownloads])];
+// Large public artifacts delivered directly from Cloudflare R2 (`site-worker/files.js`) so static Pages assets stay well under 25 MiB.
+// Their verified byte length is still recorded in src/data/downloads.json for /blueprint#data, and any old copy in public/downloads/ is removed.
+const R2_ONLY_DOWNLOADS = new Set(['data/extracted/context_evidence_graph_v1.json']);
 const sizes = {};
+let r2OnlyCount = 0;
 for (const relPath of allDownloadPaths) {
   if (!existsSync(join(publicBundleDir, relPath))) {
     throw new Error(
       `Public bundle export at ${publicBundleDir} is missing required download asset ${relPath} (a fallback to the raw repository is not allowed).`,
     );
   }
-  sizes[relPath] = await copyFrom(publicBundleDir, relPath, join(root, 'public/downloads', relPath));
+  if (R2_ONLY_DOWNLOADS.has(relPath)) {
+    assertPublicDownload(manifest, relPath);
+    const bytes = readPublicArtifact(publicBundleDir, manifest, relPath);
+    sizes[relPath] = bytes.length;
+    const oldStaticPath = join(root, 'public/downloads', relPath);
+    if (existsSync(oldStaticPath)) stagedWrites.set(oldStaticPath, null);
+    r2OnlyCount++;
+  } else {
+    sizes[relPath] = await copyFrom(publicBundleDir, relPath, join(root, 'public/downloads', relPath));
+  }
 }
 await copyFrom(publicBundleDir, 'data/protocols/wetlab_endpoint_contract_v0.8.0.json', join(root, 'connector/src/core/wetlab-endpoint-contract.json'));
 stageWrite(sizesPath, JSON.stringify(sizes, null, 2) + '\n');
-console.log(`staged ${allDownloadPaths.length} downloads (public-bundle redacted)`);
+console.log(`staged ${allDownloadPaths.length - r2OnlyCount} static downloads + ${r2OnlyCount} R2-backed download(s) (public-bundle redacted)`);
 
 
 // ---- Release numbers: version, counts, design scores ----

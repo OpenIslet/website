@@ -7,7 +7,8 @@ import { reviewTemplate } from '../data/prompts';
 
 export const PACK_START = '=== START OF THE OPENISLET STARTER PACK ===';
 export const PACK_END = '=== END OF THE OPENISLET STARTER PACK ===';
-export const OPENING = 'This message holds the OpenIslet starter pack, then a blind review for you to write straight away. Read the pack, then do the review at the end.';
+export const OPENING =
+  'This message holds the OpenIslet starter pack (with its release version, pinned bundle generation, and first-party source links), then a blind review for you to write straight away. Read the pack, verify any underlying OpenIslet source file via its pinned openislet.org/files/ or /source/ link, mark anything you cannot read as unverified, and do the review at the end.';
 
 /** The message to paste into the fresh chat: the reviewer prompt alone, or with the starter pack before it. */
 export function freshChatMessage(draft: string, pack?: string): { ok: true; text: string } | { ok: false; missing: string[] } {
