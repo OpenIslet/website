@@ -1,4 +1,4 @@
-// The OpenIslet MCP server: thirteen tools, three prompts and six resources over a versioned data bundle.
+// The OpenIslet MCP server: seventeen tools, three prompts and six resources over a versioned data bundle.
 // This file only wires things together. The work is in src/core, which has no dependency on the Worker runtime.
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/server';
 import { z } from 'zod';
@@ -162,13 +162,23 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
       description: `Search the studies and findings behind the blueprint by words, gene, test, direction or year. Returns studies, each with its best-matching findings and a PubMed link. Findings are grouped by the five tests (1, 2A, 2B, 3, 4, 5); the grouping is the project's, not the paper's. Results come in pages: pass next_offset as offset to read more.`,
       inputSchema: z.object({
         query: z.string().max(300).optional().describe('Words to look for, for example "CD47 hypoxia" or "granzyme B inhibitor".'),
-        source_scope: z.enum(['empirical', 'reviews', 'all']).optional().describe('Default empirical excludes reviews, summaries and superseded preprints. reviews or all includes contextual records without treating them as primary evidence.'),
+        source_scope: z
+          .enum(['empirical', 'contextual', 'protocols', 'regulatory', 'models', 'reviews', 'all'])
+          .optional()
+          .describe(
+            'Default "empirical" returns primary empirical studies only. "contextual" (legacy alias "reviews"), "protocols", "regulatory", "models", or "all" include non-empirical records without giving them primary empirical weight.',
+          ),
         gene: z.string().max(40).optional().describe('A gene symbol, for example CD47, B2M or PD-L1. Only findings that name this gene.'),
         test: z.enum(TESTS).optional().describe('Only findings that bear on this test.'),
-        direction: z.enum(['protective', 'deleterious', 'neutral']).optional().describe('protective: the change improved the outcome. deleterious: it impaired it. neutral: no clear difference.'),
+        direction: z
+          .enum(['protective', 'deleterious', 'null', 'mixed', 'unknown', 'descriptive', 'neutral'])
+          .optional()
+          .describe(
+            'protective: improved the outcome. deleterious: impaired it. null: source-coded no clear difference (legacy alias "neutral" also maps to null). mixed: context-dependent or mixed. unknown: direction unknown/unresolvable. descriptive: descriptive only.',
+          ),
         year_from: z.number().int().min(1950).max(2100).optional(),
         year_to: z.number().int().min(1950).max(2100).optional(),
-        human_only: z.boolean().optional().describe('Only studies that used human cells or people.'),
+        human_only: z.boolean().optional().describe('Only outcomes evaluated in human cells, human islets, humanized mice, or people (classified at outcome level).'),
         limit: z.number().int().min(1).max(25).optional().describe('Studies per page. Default 10.'),
         offset: z.number().int().min(0).max(100000).optional().describe('Where to start, for paging.'),
         version: versionArg,
@@ -183,7 +193,9 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
           [
             `### ${s.cite}: ${s.title}`,
             `${s.journal}, ${s.year}. PMID ${s.pmid} · ${s.evidence_level} · ${s.source_text} · [PubMed](${s.url})`,
-            ...s.matching_findings.map((f) => `- ${findingLine(f)}`),
+            ...s.matching_findings.map(
+              (f) => `- [${f.evidence_level}${f.outcome_provenance !== 'empirical' ? ` · ${f.outcome_provenance}` : ''}] ${findingLine(f)}`,
+            ),
           ].join('\n'),
         );
         const matches = `${r.total.toLocaleString('en-GB')} ${r.total === 1 ? 'study matches' : 'studies match'}`;
@@ -243,7 +255,7 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
           s.findings
             .map(
               (f) =>
-                `- **${f.what_was_changed}** compared with ${f.compared_with.toLowerCase()} → **${f.result}**${f.tests.length ? ` · Test ${f.tests.join(', ')}` : ''} · ${f.area}.\n  ${f.quote ? `Quote: “${f.quote}” (${f.location_in_paper})` : f.quote_withheld ? `The paper's wording is withheld (location ${f.location_in_paper}; fingerprint \`${f.quote_sha256?.slice(0, 16)}…\`).` : `No abstract or verbatim quote stored (${f.location_in_paper}).`}${Object.keys(f.statistics).length ? `\n  Numbers: ${Object.entries(f.statistics).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(', ')}` : ''}`,
+                `- **${f.what_was_changed}** compared with ${f.compared_with.toLowerCase()} → **${f.result}**${f.tests.length ? ` · Test ${f.tests.join(', ')}` : ''} · ${f.area} (${f.evidence_level}${f.outcome_provenance !== 'empirical' ? `; ${f.outcome_provenance}` : ''}).\n  ${f.outcome}\n  ${f.quote ? `Quote: “${f.quote}” (${f.location_in_paper})` : f.quote_withheld ? (f.quote_sha256 ? `The paper's wording is withheld (location ${f.location_in_paper}; fingerprint \`${f.quote_sha256.slice(0, 16)}…\`).` : `The paper's wording is withheld (location ${f.location_in_paper}; primary quote digest unavailable).`) : `No abstract or verbatim quote stored (${f.location_in_paper}).`}${Object.keys(f.statistics).length ? `\n  Numbers: ${Object.entries(f.statistics).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(', ')}` : ''}`,
             )
             .join('\n') +
           (s.mechanism.length ? `\n\n${md.h(2, 'Mechanism links the project recorded')}${md.bullets(s.mechanism.map((m) => `${m.from} → ${m.relation} → ${m.to}`))}` : '');
@@ -276,19 +288,46 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
         const r = await conflictingEvidence(b, gene, per_side ?? 6);
         if (!r.found) return problem(`"${r.asked}" is not one of the genes the project tags.`, [`Genes that are: ${r.suggestions.join(', ')}.`, 'Use search_studies with a query to look for it as ordinary text.']);
         const idLabel = (id: string) => (/^\d+$/.test(id) ? `PMID ${id}` : id);
-        const line = (f: (typeof r.improved)[number]) =>
-          `- **${f.cite}** (${f.evidence_level.toLowerCase()}; ${idLabel(f.pmid)}${f.attribution_scope && f.attribution_scope !== 'direct_cited_outcome' ? `; ${f.attribution_scope.replace(/_/g, ' ')}` : ''}): ${findingLine(f)}`;
+        const line = (f: (typeof r.improved)[number]) => {
+          const quals = [
+            f.evidence_level.toLowerCase(),
+            idLabel(f.pmid),
+            ...(f.attribution_scope && f.attribution_scope !== 'direct_cited_outcome' ? [f.attribution_scope.replace(/_/g, ' ')] : []),
+            ...(f.applicability === 'domain_mismatch' ? ['domain mismatch (contextual, not direct transfer)'] : []),
+            ...(f.primary_certification_eligible === false ? ['not certification-eligible'] : []),
+          ];
+          return `- **${f.cite}** (${quals.join('; ')}): ${findingLine(f)}`;
+        };
         const c = r.counts;
         const summary =
-          `${r.gene}: ${c.studies} primary empirical ${c.studies === 1 ? 'study tests' : 'studies test'} it directly (${c.improved} supporting, ${c.impaired} contradicting, ${c.qualifying} scope-qualifying, ${c.mixed} mixed across endpoints, ${c.upgrade_only} upgrade-hypothesis only). ` +
-          (r.disagree ? 'The evidence includes both supporting results and contradictions or scope caveats, so any claim about this gene should specify the exact outcome, species/cell model, and single-gene vs combined-product scope.' : c.total ? 'The recorded evidence does not conflict, but check the fidelity tier and transfer limits.' : 'There is no direct empirical finding to weigh.');
+          `${r.gene}: ${c.studies} primary empirical ${c.studies === 1 ? 'study is' : 'studies are'} linked (${c.improved} supporting, ${c.impaired} contradicting, ${c.qualifying} scope-qualifying, ${c.mixed} mixed across endpoints, ${c.upgrade_only} upgrade-hypothesis only${c.noninformative ? `, ${c.noninformative} noninformative` : ''}${c.domain_limited_studies ? `; ${c.domain_limited_studies} domain-mismatched` : ''}${c.ineligible_only_studies ? `; ${c.ineligible_only_studies} ineligible for primary certification` : ''}). ` +
+          (r.disagree ? 'The evidence includes both supporting results and contradictions or scope caveats, so any claim about this gene should specify the exact outcome, species/cell model, domain applicability, and single-gene vs combined-product scope.' : c.total ? 'The recorded evidence does not conflict, but check the fidelity tier, domain applicability, and transfer limits.' : 'There is no direct empirical finding to weigh.');
         const body =
           md.h(1, `${r.gene}: evidence for and against`) +
           (r.gates.length ? `\n*Roles in the design:* ${andList(r.gates)}.\n` : '') +
           `\n${md.h(2, `Supporting Blueprint direction (${r.improved.length} shown; ${c.improved} support-only, ${c.mixed} mixed)`)}${r.improved.map(line).join('\n') || 'None.'}\n\n${md.h(2, `Hard empirical contradictions (${r.impaired.length} shown; ${c.impaired} contradiction-only)`)}${r.impaired.map(line).join('\n') || 'None.'}\n\n${md.h(2, `Scope qualifications & context trade-offs (${r.qualifying.length} shown; ${c.qualifying} qualification-only, ${c.mixed} mixed)`)}${r.qualifying.map(line).join('\n') || 'None.'}\n` +
-          (r.tradeoffs.length ? `\n${md.h(2, 'Trade-offs between tests recorded in these studies')}${md.bullets(r.tradeoffs.map((t) => `${t.cite} (${t.pmid ? idLabel(t.pmid) : 'unindexed'}): ${t.kind}: acting on ${t.primary} affected ${t.secondary}.`))}` : '') +
-          `\nPolarity reflects Blueprint-oriented Context-Evidence Graph edges joined strictly to each edge's cited outcomes and compared arms (never substring matches in target labels). Hard empirical contradictions are counted separately from scope qualifications. Best evidence (human, in the body) comes first. Showing up to ${r.shown_per_side} per category.`;
-        return { summary, body, data: { gene: r.gene, counts: c, disagree: r.disagree, improved: r.improved, impaired: r.impaired, qualifying: r.qualifying, tradeoffs: r.tradeoffs, roles: r.gates } };
+          (r.noninformative.length ? `\n${md.h(2, `Noninformative links (${r.noninformative.length} shown; ${c.noninformative} noninformative-only)`)}${r.noninformative.map(line).join('\n')}\n` : '') +
+          (r.tradeoffs.length ? `\n${md.h(2, 'Measured interactions between tests recorded in these studies')}${md.bullets(r.tradeoffs.map((t) => `${t.cite} (${t.pmid ? idLabel(t.pmid) : 'unindexed'}): ${t.kind}: ${t.primary} / ${t.secondary}${t.observation ? ` — ${t.observation}` : ''}.`))}` : '') +
+          (r.cross_test_coverage.length
+            ? `\n${md.h(2, 'Blueprint test tags co-referenced in these studies (topic coverage only, not measured causal interactions)')}${md.bullets(r.cross_test_coverage.slice(0, 12).map((x) => `${x.cite} (${idLabel(x.pmid)}): ${x.tests.join(', ')} [${x.edge_id}, ${x.relation}${x.applicability === 'domain_mismatch' ? ', domain mismatch' : ''}${!x.primary_certification_eligible ? ', not certification-eligible' : ''}]`))}`
+            : '') +
+          `\nPolarity reflects Blueprint-oriented Context-Evidence Graph edges joined strictly to each edge's cited outcomes and compared arms (never substring matches in target labels). Noninformative, domain-mismatched, and certification-ineligible links are labeled explicitly; co-occurring project tags are reported as topic coverage rather than measured synergy or trade-off. Best certification-eligible evidence comes first. Showing up to ${r.shown_per_side} per category.`;
+        return {
+          summary,
+          body,
+          data: {
+            gene: r.gene,
+            counts: c,
+            disagree: r.disagree,
+            improved: r.improved,
+            impaired: r.impaired,
+            qualifying: r.qualifying,
+            noninformative: r.noninformative,
+            tradeoffs: r.tradeoffs,
+            cross_test_coverage: r.cross_test_coverage,
+            roles: r.gates,
+          },
+        };
       }),
   );
 

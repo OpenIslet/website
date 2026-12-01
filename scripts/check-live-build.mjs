@@ -38,6 +38,9 @@ if (!submit || !home || !start || !blueprint || !pack) {
   problems.push(`${dist}/ is not a finished build (a page is missing). Run npm run build:live first.`);
 } else {
   if (!submit.includes('data-open="true"')) problems.push('The submission form is built CLOSED: visitors would see "not open yet". Build with npm run build:live.');
+  if (!submit.includes('method="post"') || !submit.includes('id="submit-fields" class="fields" disabled')) {
+    problems.push('The submission form is missing static POST / disabled-fieldset protection against unscripted GET draft leaks.');
+  }
   if (/<meta name="robots" content="[^"]*noindex/.test(home)) problems.push('The pages are marked noindex, so search engines would drop the site. Build with npm run build:live.');
   if (!start.includes('https://mcp.openislet.org/mcp')) problems.push('Start here does not show the live connector address (https://mcp.openislet.org/mcp).');
   if (start.includes('mcp-staging')) problems.push('Start here mentions the staging connector.');
@@ -87,7 +90,7 @@ if (!submit || !home || !start || !blueprint || !pack) {
     problems.push(`Missing required site Worker config ${wranglerSitePath}.`);
   } else {
     const wText = readFileSync(wranglerSitePath, 'utf8');
-    for (const req of ['"binding": "BUNDLE"', '"bucket_name": "openislet-bundle"', '/files/*', '/source', '/source/*', '/downloads/data/extracted/context_evidence_graph_v1.json']) {
+    for (const req of ['"binding": "BUNDLE"', '"bucket_name": "openislet-bundle"', '/files/*', '/source', '/source/*', '/downloads/data/extracted/context_evidence_graph_v1.json', '/downloads/docs/*', '/downloads/scripts/*']) {
       if (!wText.includes(req)) {
         problems.push(`${wranglerSitePath} is missing required R2/Worker routing entry: ${req}`);
       }

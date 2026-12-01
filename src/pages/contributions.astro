@@ -119,7 +119,8 @@ const versionName = (id: string) => id.replace(/^islet-/, 'Islet-');
               data-kind={c.kind}
               data-last={c.last ?? ''}
               data-outcomes={c.did.map((d) => d.key).join(' ')}
-              data-search={`${c.handle} ${c.stated.name ?? ''} ${c.contributions.map((x) => x.title).join(' ')}`.toLowerCase()}
+              data-who={`${c.handle} ${c.stated.name ?? ''}`.toLowerCase()}
+              data-search={`${c.handle} ${c.stated.name ?? ''} ${c.contributions.map((x) => `${x.id} ${x.title}`).join(' ')}`.toLowerCase()}
             >
               <details>
                 <summary class="crow__sum">
@@ -175,7 +176,7 @@ const versionName = (id: string) => id.replace(/^islet-/, 'Islet-');
                         const s = standingOf(x);
                         const o = x.outcome;
                         return (
-                          <li class="citem" id={x.id.toLowerCase()} data-outcome={s.key}>
+                          <li class="citem" id={x.id.toLowerCase()} data-outcome={s.key} data-item-search={`${x.id} ${x.title}`.toLowerCase()}>
                             <div class="citem__top">
                               <h3>{x.title}</h3>
                               <span class={s.chip}>{s.label}</span>
@@ -355,19 +356,25 @@ const versionName = (id: string) => id.replace(/^islet-/, 'Islet-');
 
   function apply() {
     const text = q.value.trim().toLowerCase();
-    const shown = rows.filter((r) => {
-      const okText = !text || (r.dataset.search ?? '').includes(text);
-      const okKind = kind.value === 'all' || r.dataset.kind === kind.value;
-      const okOutcome = outcome.value === 'all' || (r.dataset.outcomes ?? '').split(' ').includes(outcome.value);
-      return okText && okKind && okOutcome;
-    });
+    const shown: HTMLElement[] = [];
 
     rows.forEach((r) => {
-      r.hidden = !shown.includes(r);
-      // Inside a row, list only the contributions with the chosen outcome.
+      const okKind = kind.value === 'all' || r.dataset.kind === kind.value;
+      const matchesWho = Boolean(text) && (r.dataset.who ?? '').includes(text);
+      let visibleItems = 0;
+
+      // Apply both the outcome and title search to the same contribution unless the search matched the contributor's own name/handle.
       r.querySelectorAll<HTMLElement>('.citem').forEach((c) => {
-        c.hidden = outcome.value !== 'all' && c.dataset.outcome !== outcome.value;
+        const okItemOutcome = outcome.value === 'all' || c.dataset.outcome === outcome.value;
+        const okItemText = !text || matchesWho || (c.dataset.itemSearch ?? '').includes(text);
+        const keep = okKind && okItemOutcome && okItemText;
+        c.hidden = !keep;
+        if (keep) visibleItems++;
       });
+
+      const showRow = okKind && visibleItems > 0;
+      r.hidden = !showRow;
+      if (showRow) shown.push(r);
     });
 
     // No ranking: newest first, or by name.

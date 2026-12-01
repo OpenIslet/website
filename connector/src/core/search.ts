@@ -4,8 +4,10 @@ import { searchOptions } from './bundle';
 import { clip, tidy } from './text';
 import type { Direction, Finding, StudyIndexRecord, TargetGenes } from './types';
 
+export type SourceScope = 'empirical' | 'contextual' | 'protocols' | 'regulatory' | 'models' | 'reviews' | 'all';
+
 export interface SearchParams {
-  source_scope?: 'empirical' | 'reviews' | 'all';
+  source_scope?: SourceScope;
   query?: string;
   gene?: string;
   test?: string;
@@ -24,6 +26,9 @@ export interface BriefFinding {
   what_was_changed: string;
   outcome: string;
   direction: Direction;
+  evidence_level: string;
+  outcome_tier: string;
+  outcome_provenance: string;
   genes: string[];
   quote: string | null;
   quote_withheld: boolean;
@@ -38,6 +43,7 @@ export interface StudyHit {
   journal: string;
   url: string;
   kind: StudyIndexRecord['kind'];
+  record_class?: string;
   source_text: string;
   evidence_level: string;
   tests: string[];
@@ -109,6 +115,7 @@ export const isHumanTier = (tier: string): boolean => {
 };
 
 export function briefFinding(f: Finding): BriefFinding {
+  const effTier = f.outcome_tier ?? f.tier;
   return {
     id: f.id,
     tests: f.tests,
@@ -116,6 +123,9 @@ export function briefFinding(f: Finding): BriefFinding {
     what_was_changed: f.factor,
     outcome: clip(f.outcome, 200),
     direction: f.direction,
+    evidence_level: tierPlain(effTier),
+    outcome_tier: effTier,
+    outcome_provenance: f.outcome_provenance ?? 'empirical',
     genes: f.genes,
     quote: f.quote,
     quote_withheld: f.quote === null,
@@ -182,21 +192,55 @@ export async function searchStudies(bundle: Bundle, p: SearchParams): Promise<Se
   }
   const search = text ? await bundle.search() : null;
   const byPmid = await bundle.findingsByPmid();
+  const directionFilter = p.direction === 'neutral' ? 'null' : p.direction;
   if (p.test) interpretation.push(`Only findings that bear on Test ${p.test}.`);
-  if (p.direction) interpretation.push(`Only findings where the change ${p.direction === 'protective' ? 'improved' : p.direction === 'deleterious' ? 'impaired' : 'made no clear difference to'} the outcome.`);
-  if (p.human_only) interpretation.push('Only studies using human cells or people.');
+  if (p.direction) {
+    const dirPhrase: Record<Direction, string> = {
+      protective: 'improved the outcome',
+      deleterious: 'impaired the outcome',
+      null: 'found no clear difference (source-coded null outcomes only)',
+      mixed: 'had mixed or context-dependent effects',
+      unknown: 'had an unknown or unresolvable direction',
+      descriptive: 'reported descriptive outcomes only',
+      neutral: 'found no clear difference (legacy alias for "null"; mixed, unknown, and descriptive outcomes are now separate directions)',
+    };
+    interpretation.push(`Only findings where the change ${dirPhrase[p.direction]}.`);
+  }
+  if (p.human_only) interpretation.push('Only outcomes evaluated in human cells, human islets, humanized mice, or people (classified at outcome level).');
   if (p.year_from || p.year_to) interpretation.push(`Published ${p.year_from ?? 'any year'} to ${p.year_to ?? 'now'}.`);
 
-  const findingFilters = Boolean(gene || p.test || p.direction || p.human_only);
+  const findingFilters = Boolean(gene || p.test || directionFilter || p.human_only);
+  const matchesDirection = (d: Direction) => {
+    if (!directionFilter) return true;
+    if (directionFilter === 'null') return d === 'null' || d === 'neutral';
+    return d === directionFilter;
+  };
   const findingOk = (f: Finding) =>
     (!gene || f.genes.includes(gene)) &&
     (!p.test || f.tests.includes(p.test)) &&
-    (!p.direction || f.direction === p.direction) &&
+    matchesDirection(f.direction) &&
     (!p.human_only || isHumanTier(f.outcome_tier ?? f.tier));
-  const scope = p.source_scope ?? 'empirical';
-  interpretation.push(scope === 'empirical' ? 'Primary empirical studies only; reviews, project summaries and superseded preprints are excluded.' : scope === 'reviews' ? 'Reviews and commentaries only, for context rather than primary empirical evidence.' : 'All bibliographic source classes; reviews, summaries and superseded preprints carry no primary empirical evidence weight.');
+  const scope: SourceScope = p.source_scope ?? 'empirical';
+  const scopeDesc: Record<SourceScope, string> = {
+    empirical: 'Primary empirical studies only; protocols, regulatory guidance, computational models, secondary summaries, and superseded preprints are excluded.',
+    contextual: 'Non-empirical contextual records only (trial registry protocols, regulatory guidance, computational models, and secondary summaries/correspondence — not primary empirical evidence).',
+    reviews: 'Non-empirical contextual records only (legacy alias for "contextual": includes trial registry protocols, regulatory guidance, computational models, and correspondence/secondary summaries — not primary empirical studies).',
+    protocols: 'Clinical trial registry protocols only (administrative protocol records, not measured study outcomes).',
+    regulatory: 'Regulatory and guidance documents only (non-empirical context).',
+    models: 'Computational modeling and simulation records only (non-empirical primary class).',
+    all: 'All bibliographic source classes; protocols, guidance, models, secondary summaries, and superseded preprints carry no primary empirical evidence weight.',
+  };
+  interpretation.push(scopeDesc[scope]);
+  const matchesScope = (s: StudyIndexRecord) => {
+    if (scope === 'all') return true;
+    if (scope === 'empirical') return s.kind === 'study';
+    if (scope === 'protocols') return s.record_class === 'trial_registry_protocol';
+    if (scope === 'regulatory') return s.record_class === 'regulatory_or_guidance_document';
+    if (scope === 'models') return s.record_class === 'computational_model_or_simulation';
+    return s.kind === 'review_or_commentary';
+  };
   const studyOk = (s: StudyIndexRecord) =>
-    (scope === 'all' || (scope === 'reviews' ? s.kind === 'review_or_commentary' : s.kind === 'study')) &&
+    matchesScope(s) &&
     (p.year_from === undefined || s.year >= p.year_from) &&
     (p.year_to === undefined || s.year <= p.year_to) &&
     (!p.human_only || isHumanTier(s.tier) || Boolean(s.has_human_outcomes));
@@ -267,7 +311,17 @@ export async function searchStudies(bundle: Bundle, p: SearchParams): Promise<Se
   const page = ranked.slice(offset, offset + limit);
   const items: StudyHit[] = page.map(({ pmid, matches }) => {
     const s = studyMap.get(pmid)!;
-    const informative = [...matches].sort((a, b) => Number(b.direction !== 'neutral') - Number(a.direction !== 'neutral'));
+    const isDirectional = (d: Direction) => d === 'protective' || d === 'deleterious';
+    const informative = [...matches].sort((a, b) => Number(isDirectional(b.direction)) - Number(isDirectional(a.direction)));
+    const shownFindings = informative.slice(0, 3).map(briefFinding);
+    // Reflect outcome-level evidence setting on the hit header so non-clinical or mixed-setting outcomes are never mislabeled under a study-level clinical heading.
+    const matchedTiers = [...new Set(shownFindings.map((f) => f.outcome_tier))];
+    const effectiveLevel =
+      matchedTiers.length === 1 && matchedTiers[0] !== s.tier
+        ? `${tierPlain(matchedTiers[0])} (manuscript-level: ${s.tier_plain})`
+        : matchedTiers.length > 1
+          ? `Mixed settings (${matchedTiers.map(tierPlain).join('; ')})`
+          : s.tier_plain;
     return {
       pmid,
       cite: `${s.first_author} ${s.year}`,
@@ -276,12 +330,13 @@ export async function searchStudies(bundle: Bundle, p: SearchParams): Promise<Se
       journal: s.journal,
       url: s.url,
       kind: s.kind,
+      ...(s.record_class ? { record_class: s.record_class } : {}),
       source_text: s.source_text,
-      evidence_level: s.tier_plain,
+      evidence_level: effectiveLevel,
       tests: s.tests,
       genes: s.genes,
       findings_total: s.findings,
-      matching_findings: informative.slice(0, 3).map(briefFinding),
+      matching_findings: shownFindings,
     };
   });
   const next = offset + limit < ranked.length ? offset + limit : null;

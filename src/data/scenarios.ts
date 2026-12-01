@@ -25,7 +25,7 @@ export const indices = release.designs.map((d) => ({
 
 export const maxIndex = Math.max(...indices.map((i) => i.value));
 
-/** Share of the total spread in scores across all the designs. */
+/** Share of variance across the 12,960 pooled pediatric gate-logit evaluations (2,160 designs × 6 pediatric gates; latent logit scale, not composite 0–1 score variance). */
 export const variance = [
   { label: 'starting assumptions', pct: release.variance.assumptions },
   { label: 'overlap of the two', pct: release.variance.overlap },

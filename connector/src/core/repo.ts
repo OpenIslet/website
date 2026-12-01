@@ -31,18 +31,20 @@ function originOf(config: Config): string {
   return (config.siteOrigin || DEFAULT_ORIGIN).replace(/\/+$/, '');
 }
 
-function urlsFor(origin: string, generation: string | null, entry: RepoCatalogEntry) {
+function urlsFor(origin: string, generation: string | null, entry: RepoCatalogEntry, chunk?: number) {
   const gen = generation ?? 'latest';
-  const pinnedRaw = entry.shipped_in_r2 ? `${origin}/files/${gen}/${entry.path}` : `${GITHUB_RAW_BASE}/${entry.path}`;
+  // Never emit mutable GitHub /main/ as a "pinned" raw URL: if the raw file is not shipped in R2, pinned_raw_url is null while latest_raw_url still points to main.
+  const pinnedRaw = entry.shipped_in_r2 ? `${origin}/files/${gen}/${entry.path}` : null;
   const latestRaw = entry.shipped_in_r2 ? `${origin}/files/latest/${entry.path}` : `${GITHUB_RAW_BASE}/${entry.path}`;
-  const pinnedSource = entry.access_mode === 'openislet_source' ? `${origin}/source/${gen}/${entry.slug}` : null;
-  const latestSource = entry.access_mode === 'openislet_source' ? `${origin}/source/${entry.slug}` : null;
+  const chunkSuffix = typeof chunk === 'number' && Number.isInteger(chunk) && chunk >= 0 ? `?chunk=${chunk}` : '';
+  const pinnedSource = entry.access_mode === 'openislet_source' ? `${origin}/source/${gen}/${entry.slug}${chunkSuffix}` : null;
+  const latestSource = entry.access_mode === 'openislet_source' ? `${origin}/source/${entry.slug}${chunkSuffix}` : null;
   return {
     pinned_raw_url: pinnedRaw,
     latest_raw_url: latestRaw,
     pinned_source_url: pinnedSource,
     latest_source_url: latestSource,
-    citation_url: pinnedSource ?? pinnedRaw,
+    citation_url: pinnedSource ?? pinnedRaw ?? latestRaw,
   };
 }
 
@@ -111,6 +113,10 @@ export async function findRepoSources(bundle: Bundle, config: Config, input: Fin
       }
     }
 
+    // Boost files where the queried IIP appears in path/header (primary subject) ahead of incidental later-body mentions
+    if (iipNorm && (lp.includes(iipNorm.replace('-', '').toLowerCase()) || (e.primary_iip_ids ?? []).includes(iipNorm))) {
+      score += 35;
+    }
     // Prefer scientific docs/protocols/verifications/portfolios ahead of scripts/tests when scores tie
     if (['doc', 'protocol', 'verification', 'portfolio', 'construct'].includes(e.kind)) score += 5;
     if (e.access_mode === 'openislet_source') score += 2;
@@ -148,7 +154,7 @@ export async function findRepoSources(bundle: Bundle, config: Config, input: Fin
 
   const lines = shown.map(
     (m) =>
-      `- **\`${m.path}\`** (${m.kind}, ${(m.bytes / 1024).toFixed(1)} KB, ${m.chunk_count} chunk${m.chunk_count === 1 ? '' : 's'}) — ${m.title}\n  - Read via MCP: \`read_repo_file({ path: "${m.path}" })\` · Pinned raw: ${m.pinned_raw_url}${m.pinned_source_url ? ` · Recovery page: ${m.pinned_source_url}` : ''}`,
+      `- **\`${m.path}\`** (${m.kind}, ${(m.bytes / 1024).toFixed(1)} KB, ${m.chunk_count} chunk${m.chunk_count === 1 ? '' : 's'}) — ${m.title}\n  - Read via MCP: \`read_repo_file({ path: "${m.path}" })\` · ${m.pinned_raw_url ? `Pinned raw: ${m.pinned_raw_url}` : `Latest raw (GitHub main): ${m.latest_raw_url}`}${m.pinned_source_url ? ` · Recovery page: ${m.pinned_source_url}` : ''}`,
   );
 
   return {
@@ -199,7 +205,8 @@ export async function searchRepoDocs(bundle: Bundle, config: Config, input: Sear
     const entry = bySlug.get(slug);
     if (!entry || entry.access_mode !== 'openislet_source') continue;
     if (kindNorm && entry.kind !== kindNorm) continue;
-    const urls = urlsFor(origin, gen, entry);
+    const chunkIndex = Number(h.chunk ?? 0);
+    const urls = urlsFor(origin, gen, entry, chunkIndex);
     hits.push({
       path: entry.path,
       slug: entry.slug,
@@ -208,7 +215,7 @@ export async function searchRepoDocs(bundle: Bundle, config: Config, input: Sear
       release: meta.blueprint_release,
       generation: gen,
       locator: String(h.locator ?? ''),
-      chunk: Number(h.chunk ?? 0),
+      chunk: chunkIndex,
       total_chunks: Number(h.total_chunks ?? entry.chunk_count),
       score: Math.round(h.score * 100) / 100,
       snippet: String(h.snippet ?? '').slice(0, 240),
@@ -268,14 +275,16 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
     ]);
   }
 
-  const urls = urlsFor(origin, gen, entry);
+  const fileUrls = urlsFor(origin, gen, entry);
 
   if (entry.access_mode === 'study_record_via_ceg') {
     return {
       summary: `\`${entry.path}\` is a study/evidence-graph archive (${(entry.bytes / 1048576).toFixed(2)} MB) and is not served as raw line excerpts inside MCP.`,
       body: md.bullets([
         'Use **`search_studies`**, **`get_study`**, and **`get_conflicting_evidence`** to inspect structured study outcomes safely under the zero-inline-third-party-quote policy.',
-        `Pinned raw file URL (outside MCP): ${urls.pinned_raw_url}`,
+        fileUrls.pinned_raw_url
+          ? `Pinned raw file URL (outside MCP): ${fileUrls.pinned_raw_url}`
+          : `Latest raw file URL on GitHub main (not mirrored in R2): ${fileUrls.latest_raw_url}`,
       ]),
       data: {
         path: entry.path,
@@ -287,7 +296,7 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
         bytes: entry.bytes,
         sha256: entry.sha256,
         redirect_tools: ['search_studies', 'get_study', 'get_conflicting_evidence'],
-        ...urls,
+        ...fileUrls,
       },
     };
   }
@@ -295,7 +304,7 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
   if (entry.access_mode === 'binary_structure') {
     return {
       summary: `\`${entry.path}\` is a binary/coordinate structure asset (${(entry.bytes / 1024).toFixed(1)} KB) and cannot be rendered as text chunks.`,
-      body: `Download the pinned verified file directly: ${urls.pinned_raw_url}`,
+      body: `Download the pinned verified file directly: ${fileUrls.pinned_raw_url ?? fileUrls.latest_raw_url}`,
       data: {
         path: entry.path,
         slug: entry.slug,
@@ -305,7 +314,7 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
         generation: gen,
         bytes: entry.bytes,
         sha256: entry.sha256,
-        ...urls,
+        ...fileUrls,
       },
     };
   }
@@ -313,21 +322,40 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
   const manifest = await bundle.repoChunkManifest(entry.slug);
   if (!manifest || !manifest.chunks.length) {
     return problem(`Precomputed chunks for \`${entry.path}\` are missing from this bundle generation.`, [
-      `Download the verified raw file directly: ${urls.pinned_raw_url}`,
+      `Download the verified raw file directly: ${fileUrls.pinned_raw_url ?? fileUrls.latest_raw_url}`,
     ]);
   }
 
   let selectedIndex = 0;
-  if (typeof input.locator === 'string' && input.locator.trim()) {
-    const target = input.locator.trim().toLowerCase();
-    const exact = manifest.chunks.find((c) => c.locator.toLowerCase() === target || c.title.toLowerCase() === target);
-    const partial = exact ?? manifest.chunks.find((c) => c.locator.toLowerCase().includes(target) || c.title.toLowerCase().includes(target));
-    if (!partial) {
-      return problem(`No section or JSON Pointer matched "${input.locator}" in \`${entry.path}\`.`, [
-        `Available locators: ${manifest.chunks.slice(0, 20).map((c) => c.locator).join(', ')}`,
-      ]);
+  if (typeof input.locator === 'string') {
+    const rawLoc = input.locator.trim();
+    const target = rawLoc.toLowerCase();
+    // Accept "" (RFC 6901 root) or "/" for root JSON chunks, as well as exact or partial locator / locator_label / title matches
+    if (rawLoc === '' || rawLoc === '/') {
+      const rootChunk = manifest.chunks.find((c) => c.locator === '' || c.locator === '/');
+      if (rootChunk) selectedIndex = rootChunk.index;
+    } else {
+      const exact = manifest.chunks.find(
+        (c) =>
+          c.locator.toLowerCase() === target ||
+          (c.locator_label ?? '').toLowerCase() === target ||
+          c.title.toLowerCase() === target,
+      );
+      const partial =
+        exact ??
+        manifest.chunks.find(
+          (c) =>
+            c.locator.toLowerCase().includes(target) ||
+            (c.locator_label ?? '').toLowerCase().includes(target) ||
+            c.title.toLowerCase().includes(target),
+        );
+      if (!partial) {
+        return problem(`No section or JSON Pointer matched "${input.locator}" in \`${entry.path}\`.`, [
+          `Available locators: ${manifest.chunks.slice(0, 20).map((c) => c.locator_label ?? (c.locator || '(root)')).join(', ')}`,
+        ]);
+      }
+      selectedIndex = partial.index;
     }
-    selectedIndex = partial.index;
   } else if (typeof input.chunk === 'number' && Number.isInteger(input.chunk)) {
     if (input.chunk < 0 || input.chunk >= manifest.total_chunks) {
       return problem(`Chunk index ${input.chunk} is out of range for \`${entry.path}\`.`, [
@@ -338,6 +366,7 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
   }
 
   const metaChunk = manifest.chunks[selectedIndex];
+  const chunkUrls = urlsFor(origin, gen, entry, selectedIndex);
   const text = await bundle.repoChunkText(entry.slug, selectedIndex);
   if (text === null) {
     return problem(`Chunk ${selectedIndex} of \`${entry.path}\` could not be loaded from bundle storage.`, [
@@ -346,15 +375,16 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
   }
 
   const nextChunk = selectedIndex + 1 < manifest.total_chunks ? selectedIndex + 1 : null;
-  const locatorsList = manifest.chunks.slice(0, 25).map((c) => `${c.index}: ${c.locator}`);
+  const displayLocator = metaChunk.locator_label ?? (metaChunk.locator || '(root)');
+  const locatorsList = manifest.chunks.slice(0, 25).map((c) => `${c.index}: ${c.locator_label ?? (c.locator || '(root)')}`);
   const lineInfo =
     metaChunk.start_line !== null && metaChunk.end_line !== null ? ` · Lines ${metaChunk.start_line}–${metaChunk.end_line}` : '';
 
   return {
-    summary: `Read \`${entry.path}\` · \`${metaChunk.locator}\` (chunk ${selectedIndex + 1}/${manifest.total_chunks}${lineInfo}, release ${meta.blueprint_release}, ${gen ?? 'latest'}).`,
+    summary: `Read \`${entry.path}\` · \`${displayLocator}\` (chunk ${selectedIndex + 1}/${manifest.total_chunks}${lineInfo}, release ${meta.blueprint_release}, ${gen ?? 'latest'}).`,
     body: [
-      `**File:** \`${entry.path}\` · **Locator:** \`${metaChunk.locator}\`${lineInfo}`,
-      `**Pinned citation URL:** ${urls.citation_url} · **Pinned raw:** ${urls.pinned_raw_url}`,
+      `**File:** \`${entry.path}\` · **Locator:** \`${displayLocator}\`${lineInfo}`,
+      `**Pinned citation URL:** ${chunkUrls.citation_url}${chunkUrls.pinned_raw_url ? ` · **Pinned raw:** ${chunkUrls.pinned_raw_url}` : ''}`,
       nextChunk !== null ? `**Next chunk:** call \`read_repo_file({ path: "${entry.path}", chunk: ${nextChunk} })\`` : '**End of file.**',
       '',
       '```',
@@ -373,12 +403,17 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
       total_chunks: manifest.total_chunks,
       next_chunk: nextChunk,
       locator: metaChunk.locator,
+      locator_label: displayLocator,
+      ...(metaChunk.slice_keys ? { slice_keys: metaChunk.slice_keys } : {}),
+      ...(metaChunk.array_range ? { array_range: metaChunk.array_range } : {}),
+      ...(metaChunk.part ? { part: metaChunk.part } : {}),
+      ...(metaChunk.total_parts ? { total_parts: metaChunk.total_parts } : {}),
       start_line: metaChunk.start_line,
       end_line: metaChunk.end_line,
       bytes: metaChunk.bytes,
       chunk_sha256: metaChunk.sha256,
       locators_available: locatorsList,
-      ...urls,
+      ...chunkUrls,
       text,
     },
   };

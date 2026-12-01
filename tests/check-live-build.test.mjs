@@ -57,7 +57,10 @@ function makeFixtureCopy() {
   const syntheticCeg = Buffer.from('{"studies":{},"arms":{},"outcomes":{},"links":[]}\n', 'utf8');
   const syntheticSha = createHash('sha256').update(syntheticCeg).digest('hex');
 
-  writeWithDir(join(dir, 'dist', 'submit', 'index.html'), '<main data-open="true">Submit</main>');
+  writeWithDir(
+    join(dir, 'dist', 'submit', 'index.html'),
+    '<form id="submit-form" method="post" action="#submit-form" data-open="true"><fieldset id="submit-fields" class="fields" disabled>Submit</fieldset></form>',
+  );
   writeWithDir(join(dir, 'dist', 'index.html'), '<html><head><title>OpenIslet</title></head><body>Home</body></html>');
   writeWithDir(join(dir, 'dist', 'start', 'index.html'), '<main>https://mcp.openislet.org/mcp About 10 words</main>');
   writeWithDir(join(dir, 'dist', 'contributions', 'index.html'), '<main>Contributions</main>');

@@ -36,7 +36,8 @@ const live = connectorStatus === 'live' || submissionsOpen;
     <p class="notice notice--warn" id="storage-warning" role="alert" hidden></p>
     <p class="fromlink" id="from-link" hidden></p>
 
-    <form id="submit-form" novalidate data-api={queueApi} data-open={String(submissionsOpen)} data-live={String(live)} aria-describedby="status">
+    <form id="submit-form" method="post" action="#submit-form" data-api={queueApi} data-open={String(submissionsOpen)} data-live={String(live)} aria-describedby="status">
+      <fieldset id="submit-fields" class="fields" disabled>
       <section class="box" aria-labelledby="h-draft">
         <h2 id="h-draft">1. Your draft</h2>
         <p class="hint" id="draft-hint">What your AI wrote in step 3. Paste it here (the whole reply is fine: we keep just the draft), or upload the file openislet-iip-….md.</p>
@@ -104,7 +105,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
           To take an IIP down later, <a href="/contact">contact us</a>: we log every removal publicly, with the reason.
         </p>
         <label class="agree" for="consent">
-          <input id="consent" name="consent" type="checkbox" autocomplete="off" />
+          <input id="consent" name="consent" type="checkbox" required autocomplete="off" />
           <span>I agree that my IIP and its review will be published openly under CC BY 4.0, credited to the GitHub account I sign in with.</span>
         </label>
 
@@ -121,7 +122,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
 
         <div class="actions">
           <button type="button" id="check-btn" class="btn btn--quiet btn--lg">Check my files (optional)</button>
-          <button type="submit" id="go-btn" class="btn btn--primary btn--lg" aria-disabled={submissionsOpen ? 'false' : 'true'}>Continue with GitHub &amp; Submit</button>
+          <button type="submit" id="go-btn" class="btn btn--primary btn--lg" disabled aria-disabled={submissionsOpen ? 'false' : 'true'}>Continue with GitHub &amp; Submit</button>
         </div>
 
         <ol class="next">
@@ -134,6 +135,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
           A person reviews each week’s IIPs together. <a href="/start#step-6">What happens next</a>.
         </p>
       </section>
+      </fieldset>
     </form>
   </div>
 </Layout>
@@ -723,6 +725,11 @@ const live = connectorStatus === 'live' || submissionsOpen;
   void loadStaged();
   // A link pasted into this tab while the form is already open changes only the part after the #, so the page does not reload.
   addEventListener('hashchange', () => void loadStaged());
+  // Unlock controls only after the submit handler is attached so an unscripted or interrupted load can never put draft text in a URL.
+  form.noValidate = true;
+  const submitFields = document.getElementById('submit-fields') as HTMLFieldSetElement | null;
+  if (submitFields) submitFields.disabled = false;
+  goBtn.disabled = false;
 </script>
 
 <style>
@@ -787,10 +794,17 @@ const live = connectorStatus === 'live' || submissionsOpen;
     width: 100%;
     max-width: 52rem;
   }
-  form {
+  form,
+  .fields {
     display: flex;
     flex-direction: column;
     gap: 2rem;
+  }
+  .fields {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
   }
   #go-btn:disabled {
     cursor: progress;

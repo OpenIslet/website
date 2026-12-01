@@ -142,11 +142,14 @@ const RECORD_CLASS_LABEL = {
 const DIRECTION_MAP = {
   favorable_to_intervention: 'protective',
   unfavorable_or_toxic: 'deleterious',
-  null_or_no_difference: 'neutral',
-  context_dependent_or_mixed: 'neutral',
-  descriptive_or_neutral: 'neutral',
-  unknown_or_unresolvable: 'neutral',
+  null_or_no_difference: 'null',
+  context_dependent_or_mixed: 'mixed',
+  descriptive_or_neutral: 'descriptive',
+  unknown_or_unresolvable: 'unknown',
 };
+const MEAN_STAT_TYPES = new Set(['mean_sem', 'mean_sd', 'mean_unspecified_spread']);
+const NON_HUMAN_OUTCOME_RE = /\b(murine\s+model|mouse\s+model|mouse\s+lupus|mouse\s+ibd|rat\s+model|nod\s+mice|c57bl\/?6|balb\/?c|stz[- ]diabetic\s+mice|streptozotocin[- ]diabetic\s+mice|syngeneic\s+mice|allogeneic\s+mice|murine\s+islet|mouse\s+islet|rat\s+islet|porcine\s+islet|cynomolgus|rhesus\s+macaque|non[- ]?human\s+primate)\b/i;
+const HUMAN_OUTCOME_RE = /\b(human|patient|clinical|phase\s*[1-3i]|hpsc|hesc|hipsc|sc[- ]?islet|humanized|pbMC|healthy\s+volunteer)\b/i;
 const DOMAIN_TESTS = {
   Differentiation_Yield_and_Lineage_Purity: ['1'],
   Metabolic_and_Biphasic_GSIS_Maturation: ['1'],
@@ -374,21 +377,33 @@ function parseGatesToTests(...texts) {
   if (/Locus\s*3|SERPINB9|PD-?L1|cytokine/i.test(joined)) out.add('4');
   return [...out].sort();
 }
+const UNASSIGNED_P_RE = /\b(not\s+(?:unambiguously\s+)?(?:assigned|attributed|reported|stated)|cannot\s+be\s+assigned|not\s+applicable|generic|legend|adjacent|retained\s+only\s+as\s+sentence\s+context|for\s+another\s+contrast|not\s+for\s+this\s+contrast|not\s+assigned\s+to\s+this\s+contrast|no\s+exact\b[^.;]*\bp[- ]?value)\b/i;
+const NONSIG_P_RE = /\b(non[- ]?significant|nonsignificant|no\s+significant\s+difference|not\s+significantly\s+different|ns\b)\b/i;
+const P_EXPR_RE = /\bp\s*(<=|>=|<|>|≤|≥|=)\s*(0?\.\d+(?:[eE][-+]?\d+)?|\d+(?:\.\d+)?[eE][-+]?\d+|1(?:\.0+)?)\b/gi;
+const P_SCI_RE = /\bp\s*(?:<=|>=|<|>|≤|≥|=)\s*\d+(?:\.\d+)?\s*[×x]\s*10/gi;
+
 function parsePValue(raw) {
   if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0 && raw <= 1) return { p: raw, p_relation: '=', p_bound: null };
   if (typeof raw !== 'string') return { p: null, p_relation: null, p_bound: null };
-  const ineq = /\bp\s*(<=|>=|<|>|≤|≥)\s*(0?\.\d+(?:[eE][-+]?\d+)?|\d+(?:\.\d+)?[eE]-\d+)/i.exec(raw);
-  if (ineq) {
-    const rel = ineq[1] === '≤' ? '<=' : ineq[1] === '≥' ? '>=' : ineq[1];
-    const num = Number(ineq[2]);
-    if (Number.isFinite(num)) return { p: null, p_relation: rel, p_bound: num };
+  const text = raw.trim();
+  if (!text || UNASSIGNED_P_RE.test(text)) return { p: null, p_relation: null, p_bound: null };
+  // Reject multi-expression or mixed scientific-notation p strings rather than picking an arbitrary p-value
+  const matches = [...text.matchAll(P_EXPR_RE)];
+  const sciMatches = [...text.matchAll(P_SCI_RE)];
+  if (matches.length + sciMatches.length > 1) return { p: null, p_relation: null, p_bound: null };
+  if (matches.length === 1) {
+    const rawRel = matches[0][1];
+    const rel = rawRel === '≤' ? '<=' : rawRel === '≥' ? '>=' : rawRel;
+    const num = Number(matches[0][2]);
+    if (!Number.isFinite(num) || num < 0 || num > 1) return { p: null, p_relation: null, p_bound: null };
+    // Never emit significant structured p <= 0.05 when the same text states non-significance
+    if ((rel === '=' || rel === '<' || rel === '<=') && num <= 0.05 && NONSIG_P_RE.test(text)) {
+      return { p: null, p_relation: null, p_bound: null };
+    }
+    if (rel === '=') return { p: num, p_relation: '=', p_bound: null };
+    return { p: null, p_relation: rel, p_bound: num };
   }
-  const eq = /\bp\s*=\s*(0?\.\d+(?:[eE][-+]?\d+)?|\d+(?:\.\d+)?[eE]-\d+)/i.exec(raw);
-  if (eq) {
-    const num = Number(eq[1]);
-    if (Number.isFinite(num)) return { p: num, p_relation: '=', p_bound: null };
-  }
-  const bare = parseNumber(raw);
+  const bare = parseNumber(text);
   if (bare !== null && bare >= 0 && bare <= 1) return { p: bare, p_relation: '=', p_bound: null };
   return { p: null, p_relation: null, p_bound: null };
 }
@@ -397,14 +412,58 @@ function formatPin(pin) {
   const parts = [];
   if (pin.source_type) parts.push(tidy(pin.source_type));
   if (pin.section) parts.push(String(pin.section));
+  if (pin.fulltext_section) parts.push(String(pin.fulltext_section));
   if (pin.figure_id) parts.push(String(pin.figure_id));
   if (pin.panel) parts.push(String(pin.panel));
   if (pin.table_id) parts.push(String(pin.table_id));
   if (pin.row_id) parts.push(`row ${pin.row_id}`);
+  if (pin.col_id) parts.push(`col ${pin.col_id}`);
+  if (pin.span) parts.push(String(pin.span));
+  else if (pin.methods_span) parts.push(String(pin.methods_span));
+  else if (pin.dossier_span) parts.push(String(pin.dossier_span));
+  if (pin.locator_note) parts.push(String(pin.locator_note));
   return {
     span: parts.join(', ') || 'see source',
     table: pin.table_id ? String(pin.table_id) : (pin.figure_id ? String(pin.figure_id) : null),
   };
+}
+function classifyControlArm(arm, studyArmCount, rawLabel) {
+  const role = String(arm.arm_role ?? '').trim();
+  if (role) {
+    if (/(?:^|_)((?:comparator|reference)_)?control(?:$|_)|placebo|sham|vehicle|untreated/i.test(role) && !/active|intervention|single_arm|experimental/i.test(role)) {
+      return true;
+    }
+    if (/active|intervention|single_arm|experimental|treatment|cohort/i.test(role)) return false;
+  }
+  // A single-arm study cannot have an internal reference control arm.
+  if (studyArmCount <= 1) return false;
+  const iso = String(arm.causal_isolation ?? '');
+  const nText = String(arm.n_donors_or_animals ?? '');
+  const fullCtx = `${rawLabel} ${iso} ${nText}`;
+  if (/\b(single[- ]arm|uncontrolled|0\s*placebo|historical\s+controls?|vs\.?\s+(?:network\s+)?placebo|versus\s+[^\n;,.]{0,40}\bcontrols?)\b/i.test(fullCtx)) {
+    return false;
+  }
+  // Strip known non-comparator occurrences of "control" or "wt" before checking token-delimited comparator terms.
+  const cleaned = `${String(arm.variable_id ?? '')} ${rawLabel}`
+    .replace(/\b(uncontrolled|controlled|glyc[ae]mic\s+control|glucose\s+control|metabolic\s+control|diabet(?:es|ic)\s+control|tight\s+control|poor\s+control|quality\s+control|birth\s+control|weight\s+control|growth|network\s+placebo|historical\s+controls?)\b/gi, ' ')
+    .replace(/\b(?:vs\.?|versus)\s+[^,;)]+/gi, ' ');
+  return /(?:^|[\s_\-/(),;:])(control|controls|ctl|ctrl|placebo|wt|wild[-_ ]?type|untreated|parental|sham|mock|vehicle|unmodified|unedited)(?=$|[\s_\-/(),;:])/i.test(cleaned);
+}
+function inferOutcomeProvenance(o, recordClass, outcomeTier, epClean, compClean) {
+  const ep = String(o.evidence_provenance ?? '').trim();
+  if (ep === 'measured_empirical') return 'empirical';
+  if (ep === 'computational_model_or_simulation') return 'modeled';
+  if (ep === 'mixed_empirical_and_computational' || ep === 'mixed_measured_and_simulated_model') return 'mixed_empirical_and_modeled';
+  if (ep === 'administrative_registry_record') return 'administrative';
+  if (ep === 'regulatory_or_guidance') return 'regulatory';
+  if (o.outcome_provenance === 'computational_in_silico') return 'modeled';
+  if (recordClass === 'trial_registry_protocol') return 'administrative';
+  if (recordClass === 'regulatory_or_guidance_document') return 'regulatory';
+  if (recordClass === 'computational_model_or_simulation') return 'modeled';
+  if (recordClass === 'correspondence_or_secondary_summary') return 'secondary_summary';
+  if (outcomeTier === 'T6_Biophysical_Model_or_Regulatory' && SIM_OUTCOME_RE.test(`${epClean} ${compClean}`)) return 'modeled';
+  if (SIM_OUTCOME_RE.test(`${epClean} ${compClean}`)) return 'modeled';
+  return 'empirical';
 }
 function parseNumber(val) {
   if (typeof val === 'number' && Number.isFinite(val)) return val;
@@ -481,9 +540,10 @@ const studyIndex = [];
 const studyRecordsByKey = new Map();
 const usedShardKeys = new Set();
 
-// Per-gene tracking for graph/target-genes.json and graph/tradeoffs.json
+// Per-gene tracking for graph/target-genes.json, measured graph/tradeoffs.json, and non-causal graph/cross-test-coverage.json
 const targetGeneStudies = new Map(); // gene -> { studies: Map<canonKey, cite>, gates: Set<string> }
 const tradeoffs = [];
+const crossTestCoverage = [];
 let missingPrimaryDigestCount = 0;
 const distinctQuoteDigests = new Set();
 
@@ -536,16 +596,19 @@ for (const s of sortedStudies) {
     edgeTargetGeneMap.set(e.edge_id, tgtGenes);
 
     if (recordClass === 'empirical_primary_study') {
+      // Do NOT synthesize causal "synergy" or "trade-off" claims from co-occurring blueprint tags.
+      // Record multi-gate references honestly as non-causal topic coverage cross-references instead.
       const eGates = parseGatesToTests(e.target_gate_or_module ?? '');
-      if (eGates.length >= 2 && (e.relation === 'scoping_qualification' || e.relation === 'contradicts' || e.relation === 'supports')) {
-        tradeoffs.push({
+      if (eGates.length >= 2) {
+        crossTestCoverage.push({
           pmid: canonKey,
           cite,
-          primary: `Test ${eGates[0]}`,
-          secondary: `Test ${eGates[1]}`,
-          kind: e.relation === 'supports' ? 'synergy' : 'trade-off',
-          observation: isStructuredStub(e.claim_summary) ? null : (e.claim_summary ? String(e.claim_summary).slice(0, 220) : null),
-          observation_sha256: null,
+          edge_id: e.edge_id,
+          tests: eGates.map((g) => `Test ${g}`),
+          relation: e.relation,
+          applicability: String(e.applicability ?? 'unspecified'),
+          primary_certification_eligible: Boolean(e.primary_certification_eligible),
+          note: 'Co-occurring blueprint gate tags (topic coverage cross-reference only; not a measured causal synergy or trade-off).',
         });
       }
     }
@@ -573,14 +636,25 @@ for (const s of sortedStudies) {
       oco && typeof oco === 'object' && oco.override_provenance !== 'UNREVIEWED_LEXICAL_HEURISTIC' && TIERS[oco.outcome_effective_assay_tier]
         ? oco.outcome_effective_assay_tier
         : null;
-    const outcomeTier = verifiedOcoTier ?? o.manuscript_tier ?? studyTier;
     const epClean = isStructuredStub(o.endpoint_name) ? '' : String(o.endpoint_name ?? '');
     const compClean = isStructuredStub(o.comparison_arms) ? '' : String(o.comparison_arms ?? '');
     const qsClean = isStructuredStub(o.quantitative_summary) ? '' : String(o.quantitative_summary ?? '');
     if (isStructuredStub(o.endpoint_name) || isStructuredStub(o.quantitative_summary)) guardStats.outcome_wording++;
-
-    const isSim = o.evidence_provenance === 'computational_model_or_simulation' || o.outcome_provenance === 'computational_in_silico' || outcomeTier === 'T6_Biophysical_Model_or_Regulatory' && SIM_OUTCOME_RE.test(`${epClean} ${compClean}`) || SIM_OUTCOME_RE.test(`${epClean} ${compClean}`);
     const armCtx = resolveArmContextText(qid, o);
+
+    let outcomeTier = verifiedOcoTier ?? o.manuscript_tier ?? studyTier;
+    // Defensive guard against mixed-species human papers leaking un-overridden animal-model outcomes into human_only searches.
+    if (!verifiedOcoTier && HUMAN_TIERS.has(outcomeTier)) {
+      const outcomeSpeciesText = `${epClean} ${compClean} ${armCtx}`;
+      if (NON_HUMAN_OUTCOME_RE.test(outcomeSpeciesText) && !HUMAN_OUTCOME_RE.test(outcomeSpeciesText)) {
+        outcomeTier = /\b(cynomolgus|rhesus\s+macaque|non[- ]?human\s+primate)\b/i.test(outcomeSpeciesText)
+          ? 'T2_NHP'
+          : 'T5_Rodent_or_Xenogeneic_Only';
+      }
+    }
+
+    const provenanceVal = inferOutcomeProvenance(o, recordClass, outcomeTier, epClean, compClean);
+    const isNonEmpiricalOutcome = provenanceVal !== 'empirical';
     // Strictly THIS outcome's own tested/measured genes (NEVER unioned from sibling outcomes!).
     const outGenes = new Set([...(curated?.genes ?? []), ...genesIn(epClean, compClean, qsClean, armCtx)]);
     outGenes.forEach((g) => studyGenes.add(g));
@@ -592,12 +666,12 @@ for (const s of sortedStudies) {
     const edgeIds = [];
     let primaryPolarity = null;
     let primaryTarget = '';
-    const polPriority = { contradicts: 1, scoping_qualification: 2, supports: 3, novel_upgrade_hypothesis: 4 };
+    const polPriority = { contradicts: 1, scoping_qualification: 2, supports: 3, novel_upgrade_hypothesis: 4, noninformative: 5 };
     for (const e of citingEdges) {
       edgeIds.push(e.edge_id);
       const rawTgt = String(e.target_gate_or_module ?? '');
       const cleanTgt = isStructuredStub(rawTgt) ? (tests.length ? `Test ${tests.join('/')}` : 'Blueprint gate target') : plainTests(rawTgt);
-      if (!isSim) {
+      if (!isNonEmpiricalOutcome) {
         const tgtGenes = edgeTargetGeneMap.get(e.edge_id) ?? new Set();
         let pairGenes;
         let pairScope;
@@ -619,11 +693,13 @@ for (const s of sortedStudies) {
           edgeAttributions.push({
             edge_id: e.edge_id,
             relation: e.relation,
+            applicability: String(e.applicability ?? 'unspecified'),
+            primary_certification_eligible: Boolean(e.primary_certification_eligible),
             genes: pairGenes,
             scope: pairScope,
             target: cleanTgt,
           });
-          if (recordClass === 'empirical_primary_study') {
+          if (recordClass === 'empirical_primary_study' && e.relation !== 'noninformative') {
             const eGates = parseGatesToTests(e.target_gate_or_module ?? '');
             for (const g of pairGenes) {
               if (!targetGeneStudies.has(g)) targetGeneStudies.set(g, { studies: new Map(), gates: new Set() });
@@ -653,7 +729,9 @@ for (const s of sortedStudies) {
 
     const renderedOutcome = renderOutcomeText(o, span, tests);
     const pv = parsePValue(o.p_value_or_ci);
-    const compactStat = { type: o.stat_type ?? 'unspecified', p: pv.p };
+    const statType = o.stat_type ?? 'unspecified';
+    const compactStat = { type: statType, p: pv.p };
+    const isMeanStat = MEAN_STAT_TYPES.has(statType);
     const tmVal = parseNumber(o.intervention_value);
     const cmVal = parseNumber(o.comparator_value);
     const tnVal = parseNumber(o.n_summary);
@@ -661,11 +739,18 @@ for (const s of sortedStudies) {
       compactStat.p_relation = pv.p_relation;
       compactStat.p_bound = pv.p_bound;
     }
-    if (tmVal !== null) compactStat.treatment_mean = tmVal;
-    if (cmVal !== null) compactStat.control_mean = cmVal;
+    const rawPText = typeof o.p_value_or_ci === 'string' && !isRedacted(o.p_value_or_ci) ? o.p_value_or_ci.trim() : '';
+    if (rawPText && pv.p === null && pv.p_bound === null) {
+      compactStat.p_text = rawPText.slice(0, 240);
+    }
+    if (isMeanStat && tmVal !== null) compactStat.treatment_mean = tmVal;
+    if (isMeanStat && cmVal !== null) compactStat.control_mean = cmVal;
+    const rawIv = o.intervention_value != null && !isRedacted(String(o.intervention_value)) ? String(o.intervention_value).trim() : '';
+    const rawCv = o.comparator_value != null && !isRedacted(String(o.comparator_value)) ? String(o.comparator_value).trim() : '';
+    if (rawIv && (!isMeanStat || tmVal === null)) compactStat.intervention_value = rawIv.slice(0, 120);
+    if (rawCv && (!isMeanStat || cmVal === null)) compactStat.comparator_value = rawCv.slice(0, 120);
     if (tnVal !== null) compactStat.treatment_n = tnVal;
     const comparatorVal = plainTests(tidy(comparatorText)).slice(0, 120);
-    const provenanceVal = isSim ? 'computational_in_silico' : (o.outcome_provenance ?? 'empirical');
     const sortedEdgeGenes = [...edgeGenes].sort();
     // Compact findings.jsonl entry (omits null/false/empty/default keys to minimize Worker V8 heap!)
     const fObj = {
@@ -678,7 +763,7 @@ for (const s of sortedStudies) {
       outcome: renderedOutcome.length > 260 ? renderedOutcome.slice(0, 257).trimEnd() + '…' : renderedOutcome,
       domain,
       tests,
-      direction: DIRECTION_MAP[o.direction] ?? 'neutral',
+      direction: DIRECTION_MAP[o.direction] ?? 'unknown',
       ...(o.direction === 'unfavorable_or_toxic' ? { penalty: true } : {}),
       quote: null,
       quote_sha256: qHash,
@@ -750,9 +835,7 @@ for (const s of sortedStudies) {
       label: rawLabel,
       arm_role: a.arm_role ?? null,
       causal_isolation: a.causal_isolation ?? null,
-      is_reference_control: /control|placebo|wt|wild.?type|untreated|parental|sham|mock|vehicle/i.test(
-        `${String(a.variable_id ?? '')} ${String(a.arm_role ?? '')} ${rawLabel}`,
-      ),
+      is_reference_control: classifyControlArm(a, qArms.length, rawLabel),
       sample_size_n: a.sample_size_n ?? null,
       n_donors_or_animals: !isRedacted(a.n_donors_or_animals) && a.n_donors_or_animals ? String(a.n_donors_or_animals) : null,
       cell_system: !isRedacted(s.species_and_model) && s.species_and_model
@@ -824,9 +907,14 @@ for (const s of sortedStudies) {
       genes: f.genes,
       quote: null,
       quote_sha256: f.quote_sha256,
+      quote_digest_available: Boolean(f.quote_sha256),
+      stat_type: f.stat.type,
       p_value_relation: f.stat.p_relation ?? null,
       p_value_bound: f.stat.p_bound ?? null,
-      location_in_paper: f.table ? `${f.table}, ${f.span}` : f.span,
+      ...(f.stat.p_text ? { p_value_text: f.stat.p_text } : {}),
+      ...(f.stat.intervention_value !== undefined ? { intervention_value: f.stat.intervention_value } : {}),
+      ...(f.stat.comparator_value !== undefined ? { comparator_value: f.stat.comparator_value } : {}),
+      location_in_paper: f.table && !f.span.includes(f.table) ? `${f.table}, ${f.span}` : f.span,
     })),
     cross_study_discovery_bridges: {
       causal_mechanism_edges: sanitizedMechanisms.map((m) => ({
@@ -864,7 +952,7 @@ for (const s of sortedStudies) {
     findings: ownFindings.length,
     tests: [...studyTests].sort(),
     genes: [...studyGenes].sort(),
-    directions: Object.fromEntries(['protective', 'deleterious', 'neutral'].map((d) => [d, ownFindings.filter((f) => f.direction === d).length])),
+    directions: Object.fromEntries(['protective', 'deleterious', 'null', 'mixed', 'unknown', 'descriptive'].map((d) => [d, ownFindings.filter((f) => f.direction === d).length])),
     url,
   });
 }
@@ -932,6 +1020,7 @@ for (const [gene, info] of [...targetGeneStudies.entries()].sort(([a], [b]) => a
 }
 put('graph/target-genes.json', { genes: targetGenes, vocabulary: geneList, aliases: GENE_ALIASES });
 put('graph/tradeoffs.json', tradeoffs);
+put('graph/cross-test-coverage.json', crossTestCoverage);
 put('graph/summary.json', {
   source: 'context_evidence_graph_v1.json',
   studies: studyIndex.length,

@@ -45,20 +45,21 @@ const verdicts = [
   { chip: 'chip chip--quiet', label: 'Cannot tell', lead: 'Don’t submit yet.', text: 'Add evidence or narrow the idea, then run the review again.' },
 ];
 
-// Step 6 describes the weekly review: no automatic AI bot runs on an IIP. Software checks it at once, and a
-// person reviews each week's IIPs together, with AI models helping, then publishes all the decisions in one update.
+// Step 6 describes the review process: deterministic software checks run at once, a separate shadow-mode automated
+// reviewer (OpenIslet/automated-reviewer) logs non-binding benchmark evaluations without closing or deciding issues,
+// and a human maintainer reviews each week's IIPs together (with AI assistance) and makes every final decision.
 const pipeline: { t: string; d: string; more?: string; who: string }[] = [
   { t: 'Posted publicly', d: 'Your IIP appears on GitHub straight away, with your GitHub name on it. Only a submission that breaks the basic rules is refused first.', who: 'Automatic' },
   {
     t: 'Instant software checks',
     d: 'Software checks the basics at once and posts the results on your IIP.',
-    more: 'It checks that the files follow the templates, the review supports the IIP, the quotes match the OpenIslet record, the idea is not already in the Idea Graveyard or a copy of an earlier IIP, and nothing looks like a password or a personal detail. These checks do not look papers up on PubMed or judge the science: that happens in the weekend review.',
+    more: 'It checks that the files follow the templates, the review supports the IIP, the quotes match the OpenIslet record, the idea is not already in the Idea Graveyard or a copy of an earlier IIP, and nothing looks like a password or a personal detail. Separately, a public shadow-mode automated reviewer (github.com/OpenIslet/automated-reviewer) logs non-binding multi-model benchmark evaluations for transparency; it never closes issues or makes decisions.',
     who: 'Software',
   },
   {
     t: 'The weekend review',
     d: 'Once a week, a maintainer reviews all of the week’s IIPs together, with AI models helping.',
-    more: 'A fast AI model first flags likely spam, duplicates and questions already answered, and the maintainer checks each flag and posts the reason in public. A stronger AI model then tests the science that is left against the project’s own software tests.',
+    more: 'The maintainer triages spam, duplicates and questions already answered, posts every reason in public, and tests the science that is left against the project’s own software tests (optionally reading the shadow-mode benchmark log alongside independent AI verification).',
     who: 'Weekly batch',
   },
   { t: 'A person decides', d: 'The AI only helps. The maintainer reads what it found and decides, with reasons. If your IIP improves the blueprint, it is merged and you are credited.', who: 'Maintainer' },

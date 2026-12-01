@@ -36,6 +36,9 @@ const quickstart = `# clone the open repository (needs Python 3.9 or newer, zero
 git clone https://github.com/openislet/ceg.git
 cd ceg
 
+# verify a standalone JSON package directly with the reference verifier CLI
+python3 -B ceg_reference.py verify examples/minimal_valid_package.json
+
 # run worked examples across antifibrotic drugs, exercise physiology and type 1 diabetes
 python3 -B domain_vignettes.py --domain both
 python3 -B domain_vignettes.py --domain t1d_islet_replacement

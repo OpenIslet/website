@@ -81,6 +81,8 @@ const roadmap = stages.map((s) => `- **Stage ${s.id} · ${s.name}** (${s.state})
 
 // ---- pinned release generation and exact source slugs from the shared R2 release catalog (when built) ----
 type CatalogLite = {
+  total_catalog_entries?: number;
+  inventory_count?: number;
   public_inventory_total?: number;
   entries?: Array<{ path: string; slug: string; access_mode?: string; shipped_in_r2?: boolean; kind?: string }>;
 };
@@ -102,7 +104,7 @@ let readableSourceCount = 0;
 if (existsSync(bundleCatalogPath)) {
   try {
     const cat = JSON.parse(readFileSync(bundleCatalogPath, 'utf8')) as CatalogLite;
-    publicInventoryTotal = Number(cat.public_inventory_total ?? 0);
+    publicInventoryTotal = Number(cat.total_catalog_entries ?? cat.inventory_count ?? cat.public_inventory_total ?? 0);
     for (const e of cat.entries ?? []) {
       catalogByPath.set(e.path, e);
       if (e.access_mode === 'openislet_source' && e.kind !== 'meta' && e.kind !== 'test') readableSourceCount++;
@@ -113,6 +115,7 @@ if (existsSync(bundleCatalogPath)) {
 }
 
 const pinnedCatalogUrl = `${siteOrigin}/files/${pinnedGen}/catalog.json`;
+const pinnedFullCatalogUrl = `${siteOrigin}/files/${pinnedGen}/catalog.json?include=all`;
 const latestCatalogUrl = `${siteOrigin}/files/latest/catalog.json`;
 const sourceBrowserUrl = `${siteOrigin}/source`;
 const openQueueFeedUrl = `${siteOrigin}/files/queue/open.json`;
@@ -187,7 +190,7 @@ If they want to help, or to submit an Islet Improvement Proposal (IIP), which is
 
 Every authorized public file in release ${release.version} (bundle \`${pinnedGen}\`${publicInventoryTotal ? `: ${publicInventoryTotal} public files, including ${readableSourceCount} readable OpenIslet docs, protocols, crosswalks, constructs and scripts` : ''}) is indexed in one release-pinned catalog served directly from \`openislet.org\` (outside this starter pack so chat paste size stays compact). Use the first-party raw URL if you can fetch web pages, or give the person the matching \`/source/\` page so they can tap **"Copy this section"** or **"Download as text (.txt)"**.
 
-- **Release-pinned file catalog (all public paths, slugs, IIP tags, SHA-256):** [${pinnedCatalogUrl}](${pinnedCatalogUrl}) (latest pointer: [${latestCatalogUrl}](${latestCatalogUrl}))
+- **Release-pinned file catalog (OpenIslet-authored docs, protocols, crosswalks, constructs, scripts & manifest):** [${pinnedCatalogUrl}](${pinnedCatalogUrl}) (complete inventory including archived study records: [${pinnedFullCatalogUrl}](${pinnedFullCatalogUrl}); latest pointer: [${latestCatalogUrl}](${latestCatalogUrl}))
 - **Live open IIP queue (currently submitted and waiting for review):** [JSON feed](${openQueueFeedUrl}) · [phone recovery page](${openQueuePageUrl}) · [GitHub Issues](${repo.url}/issues?q=is%3Aissue+is%3Aopen+label%3Asubmission)
 - **Phone-friendly source browser (search any IIP, gate, construct, or script):** [${sourceBrowserUrl}](${sourceBrowserUrl})
 - **The full blueprint, every method and number:** ${formatSourceLinks('ISLET-1-BLUEPRINT.md', 'ISLET-1-BLUEPRINT.md')} (GitHub mirror: [ISLET-1-BLUEPRINT.md](${fullBlueprintUrl}))

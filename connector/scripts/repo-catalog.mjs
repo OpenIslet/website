@@ -20,7 +20,7 @@ const escapeJsonPointer = (token) => String(token).replace(/~/g, '~0').replace(/
 /** Classify every public inventory path into an access_mode + kind with zero manual per-Wave lists. */
 export function classifyPublicPath(rel) {
   if (rel === 'manifest.json') {
-    return { access_mode: 'openislet_source', kind: 'manifest', searchable: false, indexInScripts: false };
+    return { access_mode: 'openislet_source', kind: 'manifest', searchable: false, indexInScripts: false, shipRawInR2: true };
   }
   if (rel === 'data/extracted/context_evidence_graph_v1.json') {
     return { access_mode: 'study_record_via_ceg', kind: 'evidence_graph', searchable: false, indexInScripts: false, shipRawInR2: true };
@@ -106,7 +106,9 @@ function makeSlugger() {
 }
 
 /** Split an oversized UTF-8 string into strictly <= MAX_CHUNK_BYTES slices without cutting code points. */
-function splitByBytes(text, locatorPrefix, title, baseStartLine = 1) {
+function splitByBytes(text, locatorPrefix, title, baseStartLine = 1, extra = {}) {
+  const preserveLocator = Boolean(extra.preserveLocator);
+  const labelBase = extra.locator_label ?? (locatorPrefix || '/');
   const out = [];
   const lines = text.split('\n');
   let bufLines = [];
@@ -114,11 +116,31 @@ function splitByBytes(text, locatorPrefix, title, baseStartLine = 1) {
   let chunkStartLine = baseStartLine;
   let part = 1;
 
+  const makeMeta = (p, isSingle) => {
+    const label = isSingle ? labelBase : `${labelBase} (part ${p})`;
+    const loc = preserveLocator ? locatorPrefix : isSingle ? locatorPrefix : `${locatorPrefix} (part ${p})`;
+    const item = {
+      locator: loc,
+      locator_label: label,
+      title,
+      start_line: chunkStartLine,
+      end_line: baseStartLine,
+      text: '',
+    };
+    if (extra.slice_keys) item.slice_keys = extra.slice_keys;
+    if (extra.array_range) item.array_range = extra.array_range;
+    if (!isSingle) item.part = p;
+    return item;
+  };
+
   const flush = (endLine) => {
     if (!bufLines.length) return;
     const body = bufLines.join('\n');
-    const loc = part === 1 && out.length === 0 ? locatorPrefix : `${locatorPrefix} (part ${part})`;
-    out.push({ locator: loc, title, start_line: chunkStartLine, end_line: endLine, text: body });
+    const isSingle = part === 1 && out.length === 0;
+    const item = makeMeta(part, isSingle);
+    item.end_line = endLine;
+    item.text = body;
+    out.push(item);
     bufLines = [];
     bufBytes = 0;
     part++;
@@ -137,8 +159,11 @@ function splitByBytes(text, locatorPrefix, title, baseStartLine = 1) {
         while (utf8Bytes(slice) > MAX_CHUNK_BYTES - 128 && slice.length > 256) {
           slice = slice.slice(0, Math.floor(slice.length * 0.8));
         }
-        const loc = `${locatorPrefix} (part ${part})`;
-        out.push({ locator: loc, title, start_line: lineNum, end_line: lineNum, text: slice });
+        const item = makeMeta(part, false);
+        item.start_line = lineNum;
+        item.end_line = lineNum;
+        item.text = slice;
+        out.push(item);
         part++;
         start += slice.length;
       }
@@ -154,9 +179,14 @@ function splitByBytes(text, locatorPrefix, title, baseStartLine = 1) {
     bufBytes += lineBytes;
   }
   flush(baseStartLine + lines.length - 1);
-  // If split into multiple parts, rename first locator for clarity
-  if (out.length > 1 && out[0].locator === locatorPrefix) {
-    out[0].locator = `${locatorPrefix} (part 1)`;
+  // If split into multiple parts, label part 1..N explicitly while preserving exact RFC 6901 locator when requested
+  if (out.length > 1) {
+    for (let idx = 0; idx < out.length; idx++) {
+      out[idx].part = idx + 1;
+      out[idx].total_parts = out.length;
+      out[idx].locator_label = `${labelBase} (part ${idx + 1}/${out.length})`;
+      if (!preserveLocator) out[idx].locator = `${locatorPrefix} (part ${idx + 1})`;
+    }
   }
   return out;
 }
@@ -211,7 +241,7 @@ function chunkMarkdown(text) {
   return chunks.length ? chunks : splitByBytes(text, '#document', 'Document', 1);
 }
 
-/** Chunk JSON by RFC 6901 JSON Pointer paths, guaranteeing every chunk is <= MAX_CHUNK_BYTES. */
+/** Chunk JSON by strictly resolvable RFC 6901 JSON Pointer paths ("" for root), with slice/part metadata separate. */
 function chunkJson(text, fileName) {
   let parsed;
   try {
@@ -223,30 +253,48 @@ function chunkJson(text, fileName) {
   const chunks = [];
   const emitNode = (pointer, value, depth) => {
     const pretty = JSON.stringify(value, null, 2);
+    const displayPtr = pointer === '' ? '(root)' : pointer;
     if (utf8Bytes(pretty) <= SOFT_CHUNK_BYTES) {
-      const loc = pointer || '/';
-      const header = `// JSON Pointer: ${loc}\n`;
+      const header = `// RFC 6901 JSON Pointer: ${pointer === '' ? '"" (root)' : pointer}\n`;
       const body = header + pretty;
       if (utf8Bytes(body) <= MAX_CHUNK_BYTES) {
-        chunks.push({ locator: loc, title: loc === '/' ? fileName : loc, start_line: null, end_line: null, text: body });
+        chunks.push({
+          locator: pointer,
+          locator_label: pointer === '' ? '(root)' : pointer,
+          title: pointer === '' ? fileName : pointer,
+          start_line: null,
+          end_line: null,
+          text: body,
+        });
         return;
       }
     }
     if (Array.isArray(value) && value.length > 1) {
-      // Group consecutive array elements into <= SOFT_CHUNK_BYTES slices
+      // Group consecutive array elements into <= SOFT_CHUNK_BYTES slices; keep RFC 6901 pointer exact
       let batch = [];
       let batchStart = 0;
       let batchBytes = 64;
       const flushBatch = (endIdx) => {
         if (!batch.length) return;
-        const loc = batchStart === endIdx ? `${pointer}/${batchStart}` : `${pointer}[${batchStart}..${endIdx}]`;
-        const body = `// JSON Pointer: ${loc}\n` + JSON.stringify(batch.length === 1 ? batch[0] : batch, null, 2);
+        const single = batchStart === endIdx;
+        const rfcPtr = single ? `${pointer}/${batchStart}` : pointer;
+        const label = single ? `${pointer}/${batchStart}` : `${displayPtr}[${batchStart}..${endIdx}]`;
+        const arrayRange = single ? undefined : [batchStart, endIdx];
+        const body = `// RFC 6901 JSON Pointer: ${rfcPtr === '' ? '"" (root)' : rfcPtr}${arrayRange ? ` · items ${batchStart}..${endIdx}` : ''}\n` + JSON.stringify(single ? batch[0] : batch, null, 2);
         if (utf8Bytes(body) <= MAX_CHUNK_BYTES) {
-          chunks.push({ locator: loc, title: loc, start_line: null, end_line: null, text: body });
-        } else if (batch.length === 1 && depth < 3) {
+          chunks.push({
+            locator: rfcPtr,
+            locator_label: label,
+            ...(arrayRange ? { array_range: arrayRange } : {}),
+            title: label,
+            start_line: null,
+            end_line: null,
+            text: body,
+          });
+        } else if (single && depth < 3) {
           emitNode(`${pointer}/${batchStart}`, batch[0], depth + 1);
         } else {
-          chunks.push(...splitByBytes(body, loc, loc, 1));
+          chunks.push(...splitByBytes(body, rfcPtr, label, 1, { preserveLocator: true, locator_label: label, ...(arrayRange ? { array_range: arrayRange } : {}) }));
         }
         batch = [];
         batchBytes = 64;
@@ -257,7 +305,10 @@ function chunkJson(text, fileName) {
         if (itemBytes > SOFT_CHUNK_BYTES) {
           flushBatch(i - 1);
           if (depth < 3) emitNode(`${pointer}/${i}`, value[i], depth + 1);
-          else chunks.push(...splitByBytes(`// JSON Pointer: ${pointer}/${i}\n${itemPretty}`, `${pointer}/${i}`, `${pointer}/${i}`, 1));
+          else {
+            const elemPtr = `${pointer}/${i}`;
+            chunks.push(...splitByBytes(`// RFC 6901 JSON Pointer: ${elemPtr}\n${itemPretty}`, elemPtr, elemPtr, 1, { preserveLocator: true, locator_label: elemPtr }));
+          }
           batchStart = i + 1;
           continue;
         }
@@ -275,21 +326,31 @@ function chunkJson(text, fileName) {
     if (value && typeof value === 'object' && !Array.isArray(value) && depth < 3) {
       const entries = Object.entries(value);
       if (entries.length > 1) {
-        // Pack small sibling scalar/object keys together to avoid hundreds of tiny 200-byte chunks
+        // Pack small sibling scalar/object keys together; emit strictly resolvable RFC 6901 pointer (child or parent container)
         let smallObj = {};
         let smallKeys = [];
         let smallBytes = 64;
         const flushSmall = () => {
           if (!smallKeys.length) return;
-          const loc =
-            smallKeys.length === 1
-              ? `${pointer}/${escapeJsonPointer(smallKeys[0])}`
-              : `${pointer || '/'} (${smallKeys[0]}..${smallKeys[smallKeys.length - 1]})`;
-          const body = `// JSON Pointer: ${loc}\n` + JSON.stringify(smallObj, null, 2);
+          const single = smallKeys.length === 1;
+          const rfcPtr = single ? `${pointer}/${escapeJsonPointer(smallKeys[0])}` : pointer;
+          const label = single
+            ? `${pointer}/${escapeJsonPointer(smallKeys[0])}`
+            : `${displayPtr} (${smallKeys[0]}..${smallKeys[smallKeys.length - 1]})`;
+          const sliceKeys = single ? undefined : [...smallKeys];
+          const body = `// RFC 6901 JSON Pointer: ${rfcPtr === '' ? '"" (root)' : rfcPtr}${sliceKeys ? ` · keys ${smallKeys[0]}..${smallKeys[smallKeys.length - 1]}` : ''}\n` + JSON.stringify(smallObj, null, 2);
           if (utf8Bytes(body) <= MAX_CHUNK_BYTES) {
-            chunks.push({ locator: loc, title: loc, start_line: null, end_line: null, text: body });
+            chunks.push({
+              locator: rfcPtr,
+              locator_label: label,
+              ...(sliceKeys ? { slice_keys: sliceKeys } : {}),
+              title: label,
+              start_line: null,
+              end_line: null,
+              text: body,
+            });
           } else {
-            chunks.push(...splitByBytes(body, loc, loc, 1));
+            chunks.push(...splitByBytes(body, rfcPtr, label, 1, { preserveLocator: true, locator_label: label, ...(sliceKeys ? { slice_keys: sliceKeys } : {}) }));
           }
           smallObj = {};
           smallKeys = [];
@@ -315,12 +376,17 @@ function chunkJson(text, fileName) {
         return;
       }
     }
-    const loc = pointer || '/';
-    chunks.push(...splitByBytes(`// JSON Pointer: ${loc}\n${pretty}`, loc, loc, 1));
+    const label = pointer === '' ? '(root)' : pointer;
+    chunks.push(
+      ...splitByBytes(`// RFC 6901 JSON Pointer: ${pointer === '' ? '"" (root)' : pointer}\n${pretty}`, pointer, label, 1, {
+        preserveLocator: true,
+        locator_label: label,
+      }),
+    );
   };
 
   emitNode('', parsed, 0);
-  return chunks.length ? chunks : splitByBytes(text, '/', fileName, 1);
+  return chunks.length ? chunks : splitByBytes(text, '', fileName, 1, { preserveLocator: true, locator_label: '(root)' });
 }
 
 /** Chunk FASTA cleanly on `>` record boundaries. */
@@ -370,12 +436,20 @@ function chunkSourceFile(rel, text) {
 
   // Enforce hard byte invariant across every single emitted chunk
   const verified = [];
+  const isJson = ext === '.json';
   for (const c of chunks) {
     const b = utf8Bytes(c.text);
     if (b <= MAX_CHUNK_BYTES) {
       verified.push(c);
     } else {
-      verified.push(...splitByBytes(c.text, c.locator, c.title, c.start_line ?? 1));
+      verified.push(
+        ...splitByBytes(c.text, c.locator, c.title, c.start_line ?? 1, {
+          preserveLocator: isJson,
+          locator_label: c.locator_label ?? (c.locator || '(root)'),
+          slice_keys: c.slice_keys,
+          array_range: c.array_range,
+        }),
+      );
     }
   }
   return verified.map((c, idx) => {
@@ -386,6 +460,11 @@ function chunkSourceFile(rel, text) {
     return {
       index: idx,
       locator: c.locator,
+      locator_label: c.locator_label ?? (c.locator === '' ? '(root)' : c.locator),
+      ...(c.slice_keys ? { slice_keys: c.slice_keys } : {}),
+      ...(c.array_range ? { array_range: c.array_range } : {}),
+      ...(c.part ? { part: c.part } : {}),
+      ...(c.total_parts ? { total_parts: c.total_parts } : {}),
       title: c.title,
       start_line: c.start_line,
       end_line: c.end_line,
@@ -423,28 +502,38 @@ function extractTitle(rel, text) {
 }
 
 function extractTags(rel, text) {
-  const sample = `${rel}\n${text.slice(0, 8192)}`;
-  const iips = new Set();
-  for (const m of sample.matchAll(/\bIIP[-_ ]?0*(\d{1,4})\b/gi)) {
-    iips.add(`IIP-${m[1].padStart(4, '0')}`);
-  }
-  const oqs = new Set();
-  for (const m of sample.matchAll(/\bOQ[-_ ]?0*(\d{1,3})\b/gi)) {
-    oqs.add(`OQ-${m[1].padStart(3, '0')}`);
-  }
-  const gates = new Set();
-  for (const m of sample.matchAll(/\bGATE[-_ ]?(0[A-Z]|\d{1,2}[A-Z]?)\b/gi)) {
-    gates.add(`GATE-${m[1].toUpperCase()}`);
-  }
-  const gys = new Set();
-  for (const m of sample.matchAll(/\bGY[-_ ]?0*(\d{1,3})\b/gi)) {
-    gys.add(`GY-${m[1].padStart(3, '0')}`);
-  }
+  // Scan full canonical text so later references in long docs/JSONs are never dropped, while separately recording header/path primary IDs for ranking.
+  const fullSample = `${rel}\n${text}`;
+  const headSample = `${rel}\n${text.slice(0, 8192)}`;
+  const scan = (src) => {
+    const iips = new Set();
+    for (const m of src.matchAll(/\bIIP[-_ ]?0*(\d{1,4})\b/gi)) {
+      iips.add(`IIP-${m[1].padStart(4, '0')}`);
+    }
+    const oqs = new Set();
+    for (const m of src.matchAll(/\bOQ[-_ ]?0*(\d{1,3})\b/gi)) {
+      oqs.add(`OQ-${m[1].padStart(3, '0')}`);
+    }
+    const gates = new Set();
+    for (const m of src.matchAll(/\bGATE[-_ ]?(0[A-Z]|\d{1,2}[A-Z]?)\b/gi)) {
+      gates.add(`GATE-${m[1].toUpperCase()}`);
+    }
+    const gys = new Set();
+    for (const m of src.matchAll(/\bGY[-_ ]?0*(\d{1,3})\b/gi)) {
+      gys.add(`GY-${m[1].padStart(3, '0')}`);
+    }
+    return {
+      iip_ids: [...iips].sort(),
+      oq_ids: [...oqs].sort(),
+      gate_ids: [...gates].sort(),
+      gy_ids: [...gys].sort(),
+    };
+  };
+  const all = scan(fullSample);
+  const head = scan(headSample);
   return {
-    iip_ids: [...iips].sort(),
-    oq_ids: [...oqs].sort(),
-    gate_ids: [...gates].sort(),
-    gy_ids: [...gys].sort(),
+    ...all,
+    primary_iip_ids: head.iip_ids,
   };
 }
 
@@ -471,7 +560,7 @@ function sanitizeIndexBody(text) {
 
 function makeSnippet(text) {
   const clean = text
-    .replace(/^\/\/\s*JSON Pointer:[^\n]*\n?/m, '')
+    .replace(/^\/\/\s*(?:RFC 6901 )?JSON Pointer:[^\n]*\n?/m, '')
     .replace(/[#`*>\[\]{}"]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
@@ -521,7 +610,7 @@ export function buildRepoCatalog({ exportDir, manifest, manifestBytes, releaseVe
       tags = extractTags(rel, text);
       const chunks = chunkSourceFile(rel, text);
       chunkCount = chunks.length;
-      locatorsPreview = chunks.slice(0, 20).map((c) => c.locator);
+      locatorsPreview = chunks.slice(0, 20).map((c) => c.locator_label ?? (c.locator || '(root)'));
 
       const chunkManifest = {
         schema: 'openislet-chunks/1',
@@ -535,6 +624,11 @@ export function buildRepoCatalog({ exportDir, manifest, manifestBytes, releaseVe
         chunks: chunks.map((c) => ({
           index: c.index,
           locator: c.locator,
+          locator_label: c.locator_label,
+          ...(c.slice_keys ? { slice_keys: c.slice_keys } : {}),
+          ...(c.array_range ? { array_range: c.array_range } : {}),
+          ...(c.part ? { part: c.part } : {}),
+          ...(c.total_parts ? { total_parts: c.total_parts } : {}),
           title: c.title,
           start_line: c.start_line,
           end_line: c.end_line,

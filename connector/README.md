@@ -19,19 +19,23 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 
 `npm run export` reads the blueprint repository at `../../OpenIslet` (or `OPENISLET_REPO`) and writes nothing there. A plain clone of the public repository already is the export, so it is checked and copied as it is, without its `.git` folder and Python caches. Exporting it again would change its manifest, and the website's numbers would stop matching it. The full working repository is exported with its own allowlist instead (`export_public_bundle()`). Either way the result is verified before `npm run bundle` uses it.
 
-## The thirteen tools
+## The seventeen tools
 
 | Tool | What it does |
 | --- | --- |
 | `get_blueprint_overview` | The blueprint in plain English. Sections: summary, tests, designs, roadmap, versions, help. `detail: "full"` adds the technical text |
 | `list_versions` | The open draft, locked versions (frozen, citable) and the planned lock dates |
 | `search_studies` | Search the studies and their findings by words, gene, test, direction, year. Paged |
-| `get_study` | One study: groups compared, every finding, the exact quote where the publisher allows it |
-| `get_conflicting_evidence` | For a gene: findings where changing it improved the outcome beside those where it impaired it |
+| `get_study` | One study: groups compared, every finding, paper locations and SHA-256 quote fingerprints (zero third-party verbatim quotes are republished) |
+| `get_conflicting_evidence` | For a gene: supporting, qualifying, noninformative and contradicting evidence side by side, with domain-applicability and eligibility preserved |
 | `check_against_graveyard` | `exact`: a design from named modules, same rules as the scoring program. `suggest`: an idea in words, labelled as suggestions. `list`: every module |
 | `get_open_questions` | Known weak spots, each with how it could be settled |
 | `get_layer_atlas` | The evidence, DNA, protein, tissue and patient layers |
+| `find_repo_sources` | Exact lookup across authorized public release files (docs, protocols, crosswalks, constructs, scripts) by IIP/OQ/Gate ID, title, or path, with release-pinned URLs |
+| `search_repo_docs` | Bounded BM25 full-text search across OpenIslet-authored Markdown, protocol/crosswalk JSON, FASTA constructs, and optionally scripts |
+| `read_repo_file` | Bounded section or RFC 6901 JSON Pointer reader (`<= 24 KiB` per chunk) for any OpenIslet-authored public file, with chunk-pinned citation URLs |
 | `get_contributions` | Who has contributed, and what each IIP changed, in words. No scores or rankings |
+| `list_open_submissions` | Live list of IIPs currently submitted and waiting in the public review queue (sanitized metadata only — never raw issue bodies) |
 | `get_submission_status` | Where a submission is. Public, so no sign-in |
 | `get_review_prompt` | The prompt for the blind review, built from the draft, to paste into a fresh chat |
 | `check_draft` | A dry run of the submission checks. It posts nothing |
@@ -52,7 +56,7 @@ Set in `wrangler.jsonc` (`vars`) or the Worker's environment. [DEPLOY.md](DEPLOY
 
 ## Queue
 
-Three ways to send an IIP, all ending as a **public GitHub issue opened by the OpenIslet bot** that names the contributor: the web form on openislet.org (`/api/*`), `submit_proposal` signed in (the connector's own GitHub sign-in), and `submit_proposal` not signed in (a link to the form with the files filled in). Identity is GitHub only. A name, an ORCID iD and an X handle are optional text, shown as stated by the contributor, except an ORCID iD verified with ORCID on the form (`/api/orcid/*`). There are no spam-filter or AI-review bots: the only automatic step is the first comment on each issue (the "Automatic checks" table). The weekly review is done by hand.
+Three ways to send an IIP, all ending as a **public GitHub issue opened by the OpenIslet bot** that names the contributor: the web form on openislet.org (`/api/*`), `submit_proposal` signed in (the connector's own GitHub sign-in), and `submit_proposal` not signed in (a link to the form with the files filled in). Identity is GitHub only. A name, an ORCID iD and an X handle are optional text, shown as stated by the contributor, except an ORCID iD verified with ORCID on the form (`/api/orcid/*`). The connector itself runs only deterministic format/duplicate checks and posts the first "Automatic checks" comment on each issue. Separately, a public shadow-mode automated reviewer (`OpenIslet/automated-reviewer`) logs non-binding benchmark evaluations to its own review log without closing or deciding issues; a human maintainer makes every final decision during the weekly AI-assisted review.
 
 | Piece | Where |
 | --- | --- |

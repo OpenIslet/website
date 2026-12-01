@@ -14,7 +14,7 @@ Type 1 diabetes destroys the beta cells that make insulin. Lab-grown islet cells
 
 The blueprint compares three core scored designs: **Design A**, a four-locus reference family with two cassette layouts; **Design B**, a family of HLA-C-retaining hypotheses (B1 has six disruption/insertion loci plus an INS edit; B2 has five loci with an optional TYK2 prime edit, with a six-construct 2A-free research-comparator FASTA staged openly on research hold, `execution_supported = false`); and **Design X**, the challenger (Design A plus one base edit in the insulin gene, {{editsX}} gene edits and {{baseX}} base edit, with further Stage-0 upgrades proposed on paper). Separately, two unmeasured Stage-0 research concepts—universal **Design Y** (Design Y-FullStack v2) and patient-derived **Design D** (Autologous D1b-Auto-C v2)—are staged alongside a removable peroxide-free pouch (Route 3P) and evaluated in the five-design odds. Using {{studies}} study records, {{findings}} extracted findings and {{gridRules}} grid-firing Idea Graveyard rules ({{rules}} Idea Graveyard entries in total, including {{offGridRules}} Stage-0 molecular and oxygen guardrails), the model scored {{designs}} combinations. {{blocked}} were blocked by those rules and {{feasible}} remained; the A comparator ranks first in that model, and the X grid challenger second, tied with one other design.
 
-The scores are model estimates, not predictions. {{assumptions}}% of the spread in scores comes from the team's starting assumptions and only {{findingsShare}}% from published findings. **Nothing in the blueprint has been tested in the lab yet.**
+The scores are model estimates, not predictions. Across the 12,960 underlying pediatric gate-logit evaluations (six gates across all {{designs}} designs), {{assumptions}}% of the logit variance comes from the team's starting assumptions and only {{findingsShare}}% from published findings. **Nothing in the blueprint has been tested in the lab yet.**
 
 ## 1. Background and aim
 
@@ -160,7 +160,7 @@ Each design gets a score from 0 to 1 on each test. Because the tests run in seri
 
 <!--figure:scores-->
 
-**These scores are not predictions.** {{assumptions}}% of the spread comes from starting assumptions built into the model, {{overlap}}% from the overlap between assumptions and findings, and only {{findingsShare}}% from published findings. They are a structured way to compare designs and to see where the weak points are, not a chance of success. Lab results will replace the assumptions.
+**These scores are not predictions.** Across the 12,960 underlying pediatric gate-logit evaluations (six gates across {{designs}} designs), {{assumptions}}% of the logit variance comes from starting assumptions built into the model, {{overlap}}% from the covariance between assumptions and findings, and only {{findingsShare}}% from published findings (these shares describe the latent pediatric gate-logit scale, not the 0–1 composite index directly). They are a structured way to compare designs and to see where the weak points are, not a chance of success. Lab results will replace the assumptions.
 
 <a id="spec-graveyard"></a>
 

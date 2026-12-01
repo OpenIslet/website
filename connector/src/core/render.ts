@@ -5,6 +5,10 @@ import { clip } from './text';
 export const resultWords: Record<Direction, string> = {
   protective: 'improved the outcome',
   deleterious: 'impaired the outcome',
+  null: 'no clear difference',
+  mixed: 'mixed or context-dependent',
+  unknown: 'direction unknown or unresolvable',
+  descriptive: 'descriptive only',
   neutral: 'no clear difference',
 };
 

@@ -38,11 +38,11 @@ const STYLE = `
   .status{min-height:1.25rem;font-size:.875rem;font-weight:600;color:#11643d;margin:.25rem 0 0}
   pre{margin:.75rem 0 0;padding:.85rem;border-radius:.5rem;background:#0b1b26;color:#e6edf2;font:13px/1.5 var(--mono);overflow-x:auto;white-space:pre-wrap;word-break:break-word;max-height:60vh}
   .pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.75rem;font-size:.875rem}
-  .list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
-  .list li{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.75rem .9rem}
-  .list a{font-weight:600;color:var(--accent);text-decoration:none;word-break:break-word}
+  .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .list li{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.75rem .9rem;min-width:0;overflow-wrap:anywhere}
+  .list a{font-weight:600;color:var(--accent);text-decoration:none;word-break:break-word;overflow-wrap:anywhere}
   .list a:hover{text-decoration:underline}
-  .sub{font-size:.8125rem;color:var(--muted);margin-top:.2rem}
+  .sub{font-size:.8125rem;color:var(--muted);margin-top:.2rem;overflow-wrap:anywhere}
   .note{font-size:.875rem;color:var(--muted);margin:.5rem 0 0}
 `;
 
@@ -232,15 +232,17 @@ export async function serveSource(request, env, extra = {}) {
   const chunkMeta = cm.chunks[chunkIdx];
 
   const pinnedSourceUrl = `${origin}/source/${ctx.generation}/${entry.slug}?chunk=${chunkIdx}`;
-  const pinnedRawUrl = `${origin}/files/${ctx.generation}/${entry.path}`;
-  const downloadWholeTxtUrl = `/files/${ctx.generation}/${entry.path}?download=txt`;
+  const hasRawFile = Boolean(entry.shipped_in_r2);
+  const pinnedRawUrl = hasRawFile ? `${origin}/files/${ctx.generation}/${entry.path}` : null;
+  const downloadWholeTxtUrl = hasRawFile ? `/files/${ctx.generation}/${entry.path}?download=txt` : null;
   const downloadChunkTxtUrl = `/files/${ctx.generation}/chunks/${entry.slug}/${chunkIdx}.txt?download=txt`;
-  const copyPrefix = `Source: ${entry.path}\nRelease: ${ctx.release} (${ctx.generation})\nLocator: ${chunkMeta.locator} (section ${chunkIdx + 1}/${cm.total_chunks})\nPinned citation URL: ${pinnedSourceUrl}\nPinned raw URL: ${pinnedRawUrl}\n---\n`;
+  const chunkLabel = chunkMeta.locator_label ?? (chunkMeta.locator || '(root)');
+  const copyPrefix = `Source: ${entry.path}\nRelease: ${ctx.release} (${ctx.generation})\nLocator: ${chunkLabel} (section ${chunkIdx + 1}/${cm.total_chunks})\nPinned citation URL: ${pinnedSourceUrl}${pinnedRawUrl ? `\nPinned raw URL: ${pinnedRawUrl}` : ''}\n---\n`;
 
   const optionsHtml = cm.chunks
     .map(
       (c) =>
-        `<option value="${c.index}"${c.index === chunkIdx ? ' selected' : ''}>${c.index + 1}/${cm.total_chunks} · ${esc(c.locator)} (${fmtSize(c.bytes)})</option>`,
+        `<option value="${c.index}"${c.index === chunkIdx ? ' selected' : ''}>${c.index + 1}/${cm.total_chunks} · ${esc(c.locator_label ?? (c.locator || '(root)'))} (${fmtSize(c.bytes)})</option>`,
     )
     .join('');
 
@@ -265,16 +267,16 @@ export async function serveSource(request, env, extra = {}) {
       <p style="margin:0 0 .5rem"><strong>Use this file in any AI chat</strong> (paste-only or attachment-capable):</p>
       <div class="acts">
         <button type="button" class="btn btn--primary" data-copy-target="chunk-body" data-copy-prefix="${esc(copyPrefix)}" data-done-label="Copied section">Copy this section</button>
-        <a class="btn" href="${esc(downloadWholeTxtUrl)}">Download as text (.txt)</a>
+        ${downloadWholeTxtUrl ? `<a class="btn" href="${esc(downloadWholeTxtUrl)}">Download as text (.txt)</a>` : ''}
         <a class="btn" href="${esc(downloadChunkTxtUrl)}">Download section (.txt)</a>
-        <button type="button" class="btn" data-copy-value="${esc(pinnedRawUrl)}" data-done-label="Copied raw URL">Copy raw URL</button>
+        ${pinnedRawUrl ? `<button type="button" class="btn" data-copy-value="${esc(pinnedRawUrl)}" data-done-label="Copied raw URL">Copy raw URL</button>` : ''}
       </div>
       <p class="status" role="status" aria-live="polite" data-copy-status></p>
-      <p class="note"><strong>Pinned raw file:</strong> <a class="mono" href="${esc(pinnedRawUrl)}">${esc(pinnedRawUrl)}</a> · <strong>SHA-256:</strong> <span class="mono">${esc(entry.sha256.slice(0, 16))}…</span></p>
+      <p class="note">${pinnedRawUrl ? `<strong>Pinned raw file:</strong> <a class="mono" href="${esc(pinnedRawUrl)}">${esc(pinnedRawUrl)}</a> · ` : ''}<strong>SHA-256:</strong> <span class="mono">${esc(entry.sha256.slice(0, 16))}…</span></p>
     </div>
 
     <div class="card">
-      <label for="chunk-picker"><strong>Section (${chunkIdx + 1} of ${cm.total_chunks}):</strong> <span class="mono">${esc(chunkMeta.locator)}</span></label>
+      <label for="chunk-picker"><strong>Section (${chunkIdx + 1} of ${cm.total_chunks}):</strong> <span class="mono">${esc(chunkLabel)}</span></label>
       <select id="chunk-picker" style="margin-top:.5rem">${optionsHtml}</select>
       <pre id="chunk-body">${esc(chunkText)}</pre>
       <div class="pager">${prevLink}${nextLink}</div>

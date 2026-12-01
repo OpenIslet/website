@@ -1648,6 +1648,9 @@ npm run build</pre>
     align-items: start;
     margin-top: 2rem;
   }
+  .clwrap > * {
+    min-width: 0;
+  }
   .cl {
     list-style: none;
     padding: 0;
@@ -1655,11 +1658,13 @@ npm run build</pre>
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    min-width: 0;
   }
   /* Each version in the changelog is an entry under a hairline, not a box. */
   .cl__item {
     padding-top: 1.25rem;
     border-top: 1px solid var(--line);
+    min-width: 0;
   }
   .cl__head {
     display: flex;
@@ -1674,12 +1679,14 @@ npm run build</pre>
     font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
   }
   .cl__item > p {
     margin-top: 0.375rem;
     font-size: 1rem;
     color: var(--body);
     text-wrap: pretty;
+    overflow-wrap: anywhere;
   }
   .cl__changes {
     list-style: none;
@@ -1689,11 +1696,17 @@ npm run build</pre>
     flex-direction: column;
     gap: 0.5rem;
     font-size: 0.96875rem;
+    min-width: 0;
   }
   .cl__changes li {
     display: flex;
     gap: 0.75rem;
     align-items: baseline;
+    min-width: 0;
+  }
+  .cl__changes li > span:not(.kind) {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .kind {
     flex: none;
@@ -1724,6 +1737,7 @@ npm run build</pre>
     margin-top: 0.875rem !important;
     font-size: 0.875rem !important;
     color: var(--muted) !important;
+    overflow-wrap: anywhere;
   }
   .cl__empty {
     display: flex;

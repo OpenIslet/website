@@ -396,8 +396,8 @@ export class GitHubClient implements GitHubPort {
       const htmlUrl = typeof obj.html_url === 'string' && /^https?:\/\//.test(obj.html_url) ? obj.html_url : `${this.settings.webBase}/${owner}/${repo}/issues/${num}`;
       const createdAt = typeof obj.created_at === 'string' ? obj.created_at.slice(0, 10) : '';
       const updatedAt = typeof obj.updated_at === 'string' ? obj.updated_at.slice(0, 10) : createdAt;
-      const idMatch = /\bIIP-(\d{4,6})\b/i.exec(cleanTitle);
-      const record_id = idMatch ? `IIP-${idMatch[1].padStart(4, '0')}` : `IIP-${String(num).padStart(4, '0')}`;
+      // Proposal identity always derives from the GitHub issue number per QUEUE-API.md (never from an older IIP mentioned in the title).
+      const record_id = `IIP-${String(num).padStart(4, '0')}`;
       items.push({ number: num, record_id, title: cleanTitle, labels, created_at: createdAt, updated_at: updatedAt, url: htmlUrl });
     }
     return items;

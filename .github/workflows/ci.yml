@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: ['22.20.0', '24.12.0']
+        node: ['22', '24']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,13 +28,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: website
+      - uses: actions/checkout@v4
+        with:
+          repository: OpenIslet/openislet
+          path: OpenIslet
       - uses: actions/setup-node@v4
         with:
           node-version: '24.12.0'
           cache: npm
           cache-dependency-path: |
-            package-lock.json
-            connector/package-lock.json
+            website/package-lock.json
+            website/connector/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: npm ci
+        working-directory: website
       - run: npm ci --prefix connector
+        working-directory: website
+      - run: npm run export --prefix connector
+        working-directory: website
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+      - run: npm run bundle --prefix connector
+        working-directory: website
       - run: npm run typecheck --prefix connector
+        working-directory: website
+      - run: npx --prefix connector vitest run
+        working-directory: website
+      - run: npm run build:live && npm run check:live
+        working-directory: website

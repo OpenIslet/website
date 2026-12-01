@@ -4,6 +4,7 @@ import MiniSearch from 'minisearch';
 import searchConfig from './search-config.json';
 import type { BundleStore } from './store';
 import type {
+  CrossTestCoverage,
   Finding,
   GraveyardEntry,
   GraveyardRule,
@@ -201,6 +202,11 @@ export class Bundle {
   ledger = () => this.json<LedgerFile>('contributions/ledger.json');
   targetGenes = () => this.json<TargetGenes>('graph/target-genes.json');
   tradeoffs = () => this.json<Tradeoff[]>('graph/tradeoffs.json');
+  async crossTestCoverage(): Promise<CrossTestCoverage[]> {
+    await this.meta();
+    if (!this.inventory.has('graph/cross-test-coverage.json')) return [];
+    return this.json<CrossTestCoverage[]>('graph/cross-test-coverage.json');
+  }
   structure = () => this.json<PromptStructure>('prompts/structure.json');
   overview = () => this.json<Record<string, any>>('blueprint/overview.json'); // eslint-disable-line @typescript-eslint/no-explicit-any
   scores = () => this.json<Record<string, any>>('blueprint/scores.json'); // eslint-disable-line @typescript-eslint/no-explicit-any

@@ -21,6 +21,7 @@ export interface RepoCatalogEntry {
   chunk_count: number;
   locators_preview: string[];
   iip_ids: string[];
+  primary_iip_ids?: string[];
   oq_ids: string[];
   gate_ids: string[];
   gy_ids: string[];
@@ -42,6 +43,11 @@ export interface RepoCatalogFile {
 export interface RepoChunkSummary {
   index: number;
   locator: string;
+  locator_label?: string;
+  slice_keys?: string[];
+  array_range?: [number, number];
+  part?: number;
+  total_parts?: number;
   title: string;
   start_line: number | null;
   end_line: number | null;
@@ -109,7 +115,7 @@ export interface Meta {
   files: BundleFile[];
 }
 
-export type Direction = 'protective' | 'deleterious' | 'neutral';
+export type Direction = 'protective' | 'deleterious' | 'null' | 'mixed' | 'unknown' | 'descriptive' | 'neutral';
 
 export interface StudyIndexRecord {
   pmid: string;
@@ -136,13 +142,15 @@ export interface StudyIndexRecord {
   findings: number;
   tests: string[];
   genes: string[];
-  directions: Record<Direction, number>;
+  directions: Partial<Record<Direction, number>>;
   url: string;
 }
 
 export interface EdgeAttribution {
   edge_id: string;
-  relation: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis';
+  relation: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis' | 'noninformative';
+  applicability?: string;
+  primary_certification_eligible?: boolean;
   genes: string[];
   scope: string;
   target?: string;
@@ -172,9 +180,12 @@ export interface Finding {
     p?: number | null;
     p_relation?: string | null;
     p_bound?: number | null;
+    p_text?: string | null;
     effect?: number | null;
     treatment_mean?: number | null;
     control_mean?: number | null;
+    intervention_value?: string | number | null;
+    comparator_value?: string | number | null;
     treatment_n?: number | null;
     control_n?: number | null;
   };
@@ -182,7 +193,7 @@ export interface Finding {
   outcome_tier?: string;
   outcome_provenance?: string;
   requires_figure_digitization?: boolean;
-  blueprint_polarity?: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis' | null;
+  blueprint_polarity?: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis' | 'noninformative' | null;
   edge_ids?: string[];
   edge_genes?: string[];
   edge_attributions?: EdgeAttribution[];
@@ -205,6 +216,17 @@ export interface Tradeoff {
   kind: 'trade-off' | 'synergy';
   observation: string | null;
   observation_sha256: string | null;
+}
+
+export interface CrossTestCoverage {
+  pmid: string;
+  cite: string;
+  edge_id: string;
+  tests: string[];
+  relation: string;
+  applicability: string;
+  primary_certification_eligible: boolean;
+  note: string;
 }
 
 export type Level = 'BLOCK' | 'WARN';

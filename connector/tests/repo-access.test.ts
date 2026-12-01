@@ -56,6 +56,49 @@ describe('shared release catalog & bounded chunk invariants', () => {
       expect(buf.length).toBe(e.bytes);
       expect(sha(buf)).toBe(e.sha256);
     }
+
+    // ASTRA-11: manifest.json must be shipped in R2 so whole-file raw & plain-text downloads succeed
+    const mfEntry = catalog.entries.find((e) => e.path === 'manifest.json');
+    expect(mfEntry?.shipped_in_r2).toBe(true);
+  });
+
+  it('ASTRA-35: every JSON chunk locator resolves strictly under RFC 6901 against the original pinned JSON document', () => {
+    const resolveRfc6901 = (doc: unknown, ptr: string): { ok: boolean } => {
+      if (ptr === '') return { ok: true };
+      if (!ptr.startsWith('/')) return { ok: false };
+      let cur: unknown = doc;
+      for (const rawTok of ptr.slice(1).split('/')) {
+        if (/~(?![01])/.test(rawTok)) return { ok: false };
+        const tok = rawTok.replace(/~1/g, '/').replace(/~0/g, '~');
+        if (Array.isArray(cur)) {
+          if (!/^(?:0|[1-9]\d*)$/.test(tok)) return { ok: false };
+          const idx = Number(tok);
+          if (idx < 0 || idx >= cur.length) return { ok: false };
+          cur = cur[idx];
+        } else if (cur && typeof cur === 'object' && Object.prototype.hasOwnProperty.call(cur, tok)) {
+          cur = (cur as Record<string, unknown>)[tok];
+        } else {
+          return { ok: false };
+        }
+      }
+      return { ok: true };
+    };
+
+    let jsonFilesChecked = 0;
+    let jsonChunksChecked = 0;
+    for (const e of catalog.entries) {
+      if (e.access_mode !== 'openislet_source' || !e.path.endsWith('.json')) continue;
+      const rawDisk = path.join(bundleDir, 'repo', 'files', e.path);
+      const doc = JSON.parse(fs.readFileSync(rawDisk, 'utf8'));
+      const cm = readJson<RepoChunkManifest>('repo', 'chunks', e.slug, 'manifest.json');
+      jsonFilesChecked++;
+      for (const ch of cm.chunks) {
+        jsonChunksChecked++;
+        expect(resolveRfc6901(doc, ch.locator).ok, `${e.path} chunk ${ch.index} invalid RFC 6901 locator: ${JSON.stringify(ch.locator)}`).toBe(true);
+      }
+    }
+    expect(jsonFilesChecked).toBeGreaterThanOrEqual(70);
+    expect(jsonChunksChecked).toBeGreaterThanOrEqual(900);
   });
 
   it('enforces <= 24 KiB hard byte limit on every precomputed chunk and excludes all study_record_via_ceg files', () => {
@@ -176,6 +219,45 @@ describe('bounded MCP repo discovery and reading tools', () => {
       for (const r of results) expect(r.isError).not.toBe(true);
       expect(elapsedMs).toBeLessThan(5000);
       expect(heapDeltaMb).toBeLessThan(64);
+    } finally {
+      await close();
+    }
+  });
+
+  it('ASTRA-11, ASTRA-34, ASTRA-36: preserves chunk selector in citations, never pins main for non-R2 files, and indexes full-file IIP tags', async () => {
+    const { client, close } = await openClient();
+    try {
+      // ASTRA-34: read_repo_file on chunk 2 must include ?chunk=2 in citation_url and pinned_source_url
+      const mfRead = await client.callTool({ name: 'read_repo_file', arguments: { path: 'manifest.json', chunk: 2 } });
+      expect(mfRead.isError).not.toBe(true);
+      const mfData = mfRead.structuredContent as { chunk: number; citation_url: string; pinned_source_url: string; pinned_raw_url: string };
+      expect(mfData.chunk).toBe(2);
+      expect(mfData.citation_url).toBe(`https://openislet.org/source/${meta.generation}/manifest?chunk=2`);
+      expect(mfData.pinned_source_url).toBe(`https://openislet.org/source/${meta.generation}/manifest?chunk=2`);
+      expect(mfData.pinned_raw_url).toBe(`https://openislet.org/files/${meta.generation}/manifest.json`);
+
+      // ASTRA-34: search_repo_docs hits include ?chunk=<hit.chunk>
+      const sRes = await client.callTool({ name: 'search_repo_docs', arguments: { query: 'public verification', limit: 5 } });
+      expect(sRes.isError).not.toBe(true);
+      const sData = sRes.structuredContent as { hits: Array<{ chunk: number; citation_url: string }> };
+      expect(sData.hits.length).toBeGreaterThan(0);
+      for (const h of sData.hits) {
+        expect(h.citation_url).toContain(`?chunk=${h.chunk}`);
+      }
+
+      // ASTRA-11: archived study not in R2 must have pinned_raw_url === null (never mutable /main/)
+      const archRes = await client.callTool({ name: 'find_repo_sources', arguments: { path: 'data/extracted/10202046.json' } });
+      expect(archRes.isError).not.toBe(true);
+      const archData = archRes.structuredContent as { matches: Array<{ pinned_raw_url: string | null; latest_raw_url: string }> };
+      expect(archData.matches[0]?.pinned_raw_url).toBeNull();
+      expect(archData.matches[0]?.latest_raw_url).toContain('/main/data/extracted/10202046.json');
+
+      // ASTRA-36: full-file IIP tag indexing finds IIP-0004 inside ISLET-1-BLUEPRINT.md (beyond 8,192 chars)
+      const bpRes = await client.callTool({ name: 'find_repo_sources', arguments: { path: 'ISLET-1-BLUEPRINT.md', iip: 'IIP-0004' } });
+      expect(bpRes.isError).not.toBe(true);
+      const bpData = bpRes.structuredContent as { count: number; matches: Array<{ path: string }> };
+      expect(bpData.count).toBe(1);
+      expect(bpData.matches[0]?.path).toBe('ISLET-1-BLUEPRINT.md');
     } finally {
       await close();
     }

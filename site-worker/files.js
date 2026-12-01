@@ -11,10 +11,14 @@ const ACTIVE_BUNDLE = 'islet-1-draft';
 const GEN_RE = /^gen-[0-9a-f]{16}$/;
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,119}$/;
 
-// Legacy /downloads/ paths served directly from R2 instead of static Pages assets (eliminating the 25 MiB Pages cap).
+// Legacy /downloads/ paths served directly from R2 instead of static Pages assets (eliminating the 25 MiB Pages cap),
+// plus /downloads/docs/* and /downloads/scripts/* so relative links inside ISLET-1-BLUEPRINT.md resolve directly.
 export const R2_DOWNLOAD_PATHS = new Set([
   '/downloads/data/extracted/context_evidence_graph_v1.json',
 ]);
+export const R2_DOWNLOAD_PREFIXES = ['/downloads/docs/', '/downloads/scripts/'];
+export const isR2DownloadPath = (pathname) =>
+  R2_DOWNLOAD_PATHS.has(pathname) || R2_DOWNLOAD_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
 const BASE_HEADERS = {
   'x-content-type-options': 'nosniff',
@@ -89,14 +93,14 @@ export async function fetchOpenQueue(env, { query = '', limit = 50 } = {}) {
                 .filter((i) => i && typeof i === 'object' && !i.pull_request && Number.isSafeInteger(i.number) && i.number > 0)
                 .map((i) => {
                   const title = sanitizeQueueTitle(i.title);
-                  const idMatch = /\bIIP-(\d{4,6})\b/i.exec(title);
                   const labels = (Array.isArray(i.labels) ? i.labels : [])
                     .map((l) => (typeof l === 'string' ? l : l?.name ?? ''))
                     .filter((name) => /^(?:submission|wetlab-readout|idea-graveyard-check|possible-duplicate|stale-version|(?:type|test|design|status|needs|priority):[a-z0-9._-]{1,32})$/i.test(name))
                     .slice(0, 12);
                   return {
                     number: i.number,
-                    record_id: idMatch ? `IIP-${idMatch[1].padStart(4, '0')}` : `IIP-${String(i.number).padStart(4, '0')}`,
+                    // Proposal identity always derives from the GitHub issue number per QUEUE-API.md (never from an older IIP mentioned in the title).
+                    record_id: `IIP-${String(i.number).padStart(4, '0')}`,
                     title,
                     labels,
                     created_at: typeof i.created_at === 'string' ? i.created_at.slice(0, 10) : '',
@@ -181,7 +185,7 @@ export function clearOpenQueueCacheForTests() {
 }
 
 export function isFilesPath(pathname) {
-  return pathname.startsWith('/files/') || R2_DOWNLOAD_PATHS.has(pathname);
+  return pathname.startsWith('/files/') || isR2DownloadPath(pathname);
 }
 
 function contentTypeFor(relPath, downloadTxt) {
@@ -293,9 +297,12 @@ export async function serveFiles(request, env, extra = {}) {
 
   if (!env?.BUNDLE) return plainError(503, 'Release storage is not bound.', extra);
 
-  // Legacy R2-backed /downloads/<path> route (e.g. context_evidence_graph_v1.json)
-  if (R2_DOWNLOAD_PATHS.has(url.pathname)) {
+  // Legacy R2-backed /downloads/<path> route (CEG + /downloads/docs/* + /downloads/scripts/* referenced by ISLET-1-BLUEPRINT.md)
+  if (isR2DownloadPath(url.pathname)) {
     const relPath = url.pathname.slice('/downloads/'.length);
+    if (!relPath || relPath.includes('..') || relPath.includes('\\') || relPath.startsWith('/')) {
+      return plainError(400, 'Invalid download path.', extra);
+    }
     const ctx = await resolveGenerationContext(env, 'latest');
     if (!ctx) return plainError(503, 'Active release metadata unavailable.', extra);
     const entry = ctx.byPath.get(relPath);
@@ -328,24 +335,31 @@ export async function serveFiles(request, env, extra = {}) {
   if (!ctx) return plainError(404, 'Unknown release generation.', extra);
   const cacheControl = ctx.pinned ? 'public, max-age=31536000, immutable' : 'public, max-age=60';
 
-  // 1. /files/<gen|latest>/catalog.json
+  // 1. /files/<gen|latest>/catalog.json (pass ?include=all for complete metadata including archived study records)
   if (target === 'catalog.json') {
-    const pinnedUrl = `${origin}/files/${ctx.generation}/catalog.json`;
+    const includeAll = url.searchParams.get('include') === 'all';
+    const pinnedUrl = `${origin}/files/${ctx.generation}/catalog.json${includeAll ? '?include=all' : ''}`;
+    const allEntries = ctx.catalog.entries ?? [];
+    const selectedEntries = includeAll ? allEntries : allEntries.filter((e) => e.kind !== 'study_archive');
+    const omittedStudyArchive = allEntries.length - selectedEntries.length;
     const enriched = {
       ...ctx.catalog,
       generation: ctx.generation,
       pinned_base_url: `${origin}/files/${ctx.generation}`,
       source_base_url: `${origin}/source/${ctx.generation}`,
-      entries: ctx.catalog.entries
-        .filter((e) => e.kind !== 'study_archive')
-        .map((e) => ({
-          ...e,
-          pinned_raw_url: e.shipped_in_r2 ? `${origin}/files/${ctx.generation}/${e.path}` : null,
-          pinned_source_url: e.access_mode === 'openislet_source' ? `${origin}/source/${ctx.generation}/${e.slug}` : null,
-        })),
+      catalog_filter: includeAll ? 'all' : 'excludes_study_archive',
+      returned_entries: selectedEntries.length,
+      omitted_study_archive_count: omittedStudyArchive,
+      full_catalog_url: `${origin}/files/${ctx.generation}/catalog.json?include=all`,
+      complete_inventory_url: `${origin}/files/${ctx.generation}/manifest.json`,
+      entries: selectedEntries.map((e) => ({
+        ...e,
+        pinned_raw_url: e.shipped_in_r2 ? `${origin}/files/${ctx.generation}/${e.path}` : null,
+        pinned_source_url: e.access_mode === 'openislet_source' ? `${origin}/source/${ctx.generation}/${e.slug}` : null,
+      })),
     };
     const body = JSON.stringify(enriched);
-    const etag = `"catalog-${ctx.generation}"`;
+    const etag = `"catalog-${ctx.generation}-${includeAll ? 'all' : 'filtered'}"`;
     const headers = makeHeaders(extra, ctx.generation, ctx.release, cacheControl, ctx.pinned ? null : pinnedUrl);
     headers.set('content-type', 'application/json; charset=utf-8');
     headers.set('etag', etag);

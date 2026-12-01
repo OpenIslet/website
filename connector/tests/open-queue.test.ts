@@ -29,7 +29,7 @@ describe('live open IIP queue discovery and pending-duplicate checks', () => {
       },
       {
         number: 50,
-        title: '[IIP] Oxygen diffusion check on Design B 140 um sheet',
+        title: '[IIP] Add a two-sided epitope/HLA coverage sensitivity gate for Islet-SHIELD (IIP-0042 / DEC-121)',
         body: 'Raw body text that must never appear in queue listings.',
         labels: ['submission', 'test:4', 'design:b'],
         comments: [],
@@ -48,7 +48,7 @@ describe('live open IIP queue discovery and pending-duplicate checks', () => {
     const snap = (await apiRes.json()) as {
       available: boolean;
       total_open: number;
-      items: Array<{ number: number; title: string; labels: string[]; body?: string }>;
+      items: Array<{ number: number; record_id: string; title: string; labels: string[]; body?: string }>;
       safety_note: string;
     };
     expect(snap.available).toBe(true);
@@ -66,6 +66,10 @@ describe('live open IIP queue discovery and pending-duplicate checks', () => {
     expect(iip49.title).not.toMatch(/[\n<>`]/);
     expect(iip49.labels).toContain('type:problem-found');
     expect(iip49.body).toBeUndefined();
+
+    // ASTRA-16: an issue whose title cites an older IIP (IIP-0042) must still get its own issue-number record_id (IIP-0050)
+    const iip50 = snap.items.find((i) => i.number === 50)!;
+    expect(iip50.record_id).toBe('IIP-0050');
 
     const ghCallsAfterFirst = world.github.requests.filter((r) => r.method === 'GET' && r.url.includes('/issues')).length;
     expect(ghCallsAfterFirst).toBe(1);

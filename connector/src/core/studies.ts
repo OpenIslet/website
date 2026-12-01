@@ -2,11 +2,15 @@
 import type { Bundle } from './bundle';
 import { type BriefFinding, briefFinding, isHumanTier, normalisePmid, resolveGene, searchStudies, tierPlain, tierRank } from './search';
 import { clip, tidy } from './text';
-import type { Direction, EdgeAttribution, Finding, Tradeoff } from './types';
+import type { CrossTestCoverage, Direction, EdgeAttribution, Finding, Tradeoff } from './types';
 
 export const directionWords: Record<Direction, string> = {
   protective: 'improved the outcome',
   deleterious: 'impaired the outcome',
+  null: 'found no clear difference',
+  mixed: 'mixed or context-dependent',
+  unknown: 'direction unknown or unresolvable',
+  descriptive: 'descriptive only',
   neutral: 'made no clear difference',
 };
 
@@ -26,16 +30,24 @@ export interface FullFinding {
   quote: string | null;
   quote_withheld: boolean;
   quote_sha256: string | null;
+  quote_digest_available: boolean;
   location_in_paper: string;
   statistics: Record<string, string | number>;
 }
 
-function fullFinding(f: Finding): FullFinding {
+const MEAN_STAT_TYPES = new Set(['mean_sem', 'mean_sd', 'mean_unspecified_spread']);
+
+function fullFinding(f: Finding, fullOutcomeText?: string): FullFinding {
   const stats: Record<string, string | number> = {};
   const s = f.stat;
+  if (s.type && s.type !== 'unspecified' && s.type !== 'qualitative_statement') stats.statistic_type = tidy(s.type);
   if (s.unit && s.unit !== 'qualitative_statement') stats.unit = tidy(s.unit);
-  if (s.treatment_mean != null) stats.treatment_mean = s.treatment_mean;
-  if (s.control_mean != null) stats.control_mean = s.control_mean;
+  if (MEAN_STAT_TYPES.has(s.type)) {
+    if (s.treatment_mean != null) stats.treatment_mean = s.treatment_mean;
+    if (s.control_mean != null) stats.control_mean = s.control_mean;
+  }
+  if (s.intervention_value != null) stats.intervention_value = s.intervention_value;
+  if (s.comparator_value != null) stats.comparator_value = s.comparator_value;
   if (s.treatment_n != null) stats.treatment_n = s.treatment_n;
   if (s.control_n != null) stats.control_n = s.control_n;
   if (s.p != null) stats.p_value = s.p;
@@ -43,16 +55,18 @@ function fullFinding(f: Finding): FullFinding {
     stats.p_value_relation = s.p_relation;
     stats.p_value_bound = s.p_bound;
   }
+  if (s.p_text) stats.p_value_text = s.p_text;
   if (s.effect != null) stats.effect_size = s.effect;
   const effTier = f.outcome_tier ?? f.tier;
+  const location = f.table && !f.span.includes(f.table) ? `${f.table}, ${f.span}` : f.span;
   return {
     id: f.id,
     tests: f.tests,
     what_was_changed: f.factor,
     compared_with: f.comparator ?? 'see study arms',
-    outcome: f.outcome,
+    outcome: fullOutcomeText ?? f.outcome,
     area: tidy(f.domain),
-    result: directionWords[f.direction],
+    result: directionWords[f.direction] ?? directionWords.unknown,
     direction: f.direction,
     evidence_level: tierPlain(effTier),
     outcome_tier: effTier,
@@ -61,7 +75,8 @@ function fullFinding(f: Finding): FullFinding {
     quote: f.quote,
     quote_withheld: f.quote === null,
     quote_sha256: f.quote_sha256,
-    location_in_paper: f.table ? `${f.table}, ${f.span}` : f.span,
+    quote_digest_available: Boolean(f.quote_sha256),
+    location_in_paper: location,
     statistics: stats,
   };
 }
@@ -92,6 +107,7 @@ export interface StudyAnswer {
   pmcid: string | null;
   url: string;
   kind: string;
+  record_class?: string;
   source_text: string;
   evidence_level: string;
   areas: string[];
@@ -100,6 +116,7 @@ export interface StudyAnswer {
   arms: {
     id: string;
     label: string;
+    arm_role?: string | null;
     is_control: boolean;
     sample_size: string | null;
     cells: string;
@@ -137,7 +154,17 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
     };
   }
   const own = (await bundle.findingsByPmid()).get(pmid) ?? [];
-  const findings = applyQuoteCeiling(own.map(fullFinding), meta.quote_policy.per_paper_verbatim_ceiling_characters);
+  // Overlay full untruncated outcome wording already stored in studies/<shard>.json (avoids 260-char snippet truncation in detailed get_study responses).
+  const fullOutcomeById = new Map<string, string>();
+  for (const so of (file.outcomes ?? []) as Record<string, unknown>[]) {
+    if (typeof so?.id === 'string' && typeof so?.outcome === 'string' && so.outcome.trim()) {
+      fullOutcomeById.set(so.id, so.outcome);
+    }
+  }
+  const findings = applyQuoteCeiling(
+    own.map((f) => fullFinding(f, fullOutcomeById.get(f.id))),
+    meta.quote_policy.per_paper_verbatim_ceiling_characters,
+  );
   const arms = (file.arms ?? []).map((a: Record<string, any>) => { // eslint-disable-line @typescript-eslint/no-explicit-any
     const legacyEdits = (a.gate2_3_4_genetic_and_epitope_edits ?? []).map((e: Record<string, any>) => ({ // eslint-disable-line @typescript-eslint/no-explicit-any
       gene: e.gene_symbol_hgnc,
@@ -156,6 +183,7 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
     return {
       id: a.arm_id,
       label: a.arm_label ?? a.label ?? a.arm_id,
+      arm_role: a.arm_role ?? null,
       is_control: Boolean(a.is_reference_control),
       sample_size: a.n_donors_or_animals && a.n_donors_or_animals !== 'not stated'
         ? String(a.n_donors_or_animals)
@@ -191,12 +219,28 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
   }
   if (entry.kind === 'project_summary') notes.push("This record is the project's own summary, not a published study, and it carries no weight in the evidence.");
   if (entry.kind === 'superseded_preprint') notes.push('This is a preprint that was replaced by the published paper, and it carries no weight in the evidence.');
-  if (entry.kind === 'review_or_commentary') notes.push('This is a review or commentary. It is retained for context and carries no primary empirical evidence weight.');
-  if (entry.source_text_type === 'Abstract_Only') notes.push('Only the abstract of this paper was read.');
-  const withheld = findings.filter((f) => f.quote_withheld).length;
-  if (withheld) {
+  if (entry.kind === 'review_or_commentary') {
+    const classNote: Record<string, string> = {
+      trial_registry_protocol: 'This is a clinical trial registry protocol (administrative trial record, not measured primary study outcomes).',
+      regulatory_or_guidance_document: 'This is a regulatory or guidance document, retained for context rather than primary empirical evidence.',
+      computational_model_or_simulation: 'This is a computational modeling or simulation record (modeled outputs, not primary empirical clinical measurements unless individually flagged).',
+    };
     notes.push(
-      `${withheld} of ${findings.length} exact sentences are not republished, to respect the publishers' copyright (at most ${meta.quote_policy.per_paper_verbatim_ceiling_characters} characters per paper are shown). Each keeps its location in the paper and a SHA-256 fingerprint of the sentence, so a quote can be checked against it. Read the paper at ${entry.url}.`,
+      (entry.record_class && classNote[entry.record_class]) ||
+        'This is a review, commentary, or secondary summary. It is retained for context and carries no primary empirical evidence weight.',
+    );
+  }
+  if (entry.source_text_type === 'Abstract_Only') notes.push('Only the abstract of this paper was read.');
+  const withheldFindings = findings.filter((f) => f.quote_withheld);
+  if (withheldFindings.length) {
+    const withDigest = withheldFindings.filter((f) => f.quote_digest_available).length;
+    const withoutDigest = withheldFindings.length - withDigest;
+    const digestSentence =
+      withoutDigest === 0
+        ? 'Each keeps its location in the paper and a SHA-256 fingerprint of the sentence, so a quote can be checked against it.'
+        : `${withDigest} of ${withheldFindings.length} keep a SHA-256 fingerprint of the primary sentence; ${withoutDigest} ${withoutDigest === 1 ? 'has' : 'have'} no primary-sentence SHA-256 digest available (verify directly at the source).`;
+    notes.push(
+      `${withheldFindings.length} of ${findings.length} exact sentences are not republished, to respect the publishers' copyright (at most ${meta.quote_policy.per_paper_verbatim_ceiling_characters} characters per paper are shown). ${digestSentence} Read the source at ${entry.url}.`,
     );
   }
   return {
@@ -211,6 +255,7 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
     pmcid: entry.pmcid,
     url: entry.url,
     kind: entry.kind,
+    ...(entry.record_class ? { record_class: entry.record_class } : {}),
     source_text: entry.source_text,
     evidence_level: entry.tier_plain,
     areas: entry.areas,
@@ -231,6 +276,8 @@ export interface EvidenceItem extends BriefFinding {
   year: number;
   evidence_level: string;
   blueprint_polarity?: string | null;
+  applicability?: string;
+  primary_certification_eligible?: boolean;
   attribution_scope?: string;
   target_gate_or_module?: string;
 }
@@ -248,6 +295,9 @@ export interface ConflictAnswer {
     qualifying: number;
     mixed: number;
     upgrade_only: number;
+    noninformative: number;
+    domain_limited_studies: number;
+    ineligible_only_studies: number;
     no_clear_effect: number;
     total: number;
     studies: number;
@@ -255,15 +305,24 @@ export interface ConflictAnswer {
   improved: EvidenceItem[];
   impaired: EvidenceItem[];
   qualifying: EvidenceItem[];
+  noninformative: EvidenceItem[];
   disagree: boolean;
   tradeoffs: Tradeoff[];
+  cross_test_coverage: CrossTestCoverage[];
   shown_per_side: number;
 }
 
 const tierOf = (tier: string): number => tierRank(tier);
+const NON_EMPIRICAL_PROVENANCE = new Set(['computational_in_silico', 'modeled', 'administrative', 'regulatory', 'secondary_summary']);
 
 export async function conflictingEvidence(bundle: Bundle, geneInput: string, perSide = 6): Promise<ConflictAnswer> {
-  const [genes, findings, byPmid, tradeoffs] = await Promise.all([bundle.targetGenes(), bundle.findings(), bundle.studyByPmid(), bundle.tradeoffs()]);
+  const [genes, findings, byPmid, tradeoffs, crossCoverage] = await Promise.all([
+    bundle.targetGenes(),
+    bundle.findings(),
+    bundle.studyByPmid(),
+    bundle.tradeoffs(),
+    typeof bundle.crossTestCoverage === 'function' ? bundle.crossTestCoverage() : Promise.resolve([]),
+  ]);
   const gene = resolveGene(geneInput, genes);
   if (!gene) {
     const key = geneInput.trim().toUpperCase();
@@ -275,17 +334,31 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
       suggestions: suggestions.length ? suggestions : genes.vocabulary.slice(0, 12),
       studies_in_graph: 0,
       gates: [],
-      counts: { improved: 0, impaired: 0, qualifying: 0, mixed: 0, upgrade_only: 0, no_clear_effect: 0, total: 0, studies: 0 },
+      counts: {
+        improved: 0,
+        impaired: 0,
+        qualifying: 0,
+        mixed: 0,
+        upgrade_only: 0,
+        noninformative: 0,
+        domain_limited_studies: 0,
+        ineligible_only_studies: 0,
+        no_clear_effect: 0,
+        total: 0,
+        studies: 0,
+      },
       improved: [],
       impaired: [],
       qualifying: [],
+      noninformative: [],
       disagree: false,
       tradeoffs: [],
+      cross_test_coverage: [],
       shown_per_side: perSide,
     };
   }
   // Primary empirical studies only; exclude superseded preprints, secondary summaries (e.g. PMID 42430558),
-  // protocols, regulatory documents, computational models, and purely in-silico outcomes.
+  // protocols, regulatory documents, computational models, and non-empirical outcomes.
   const isCegBundle = findings.some((f) => f.edge_attributions !== undefined || f.blueprint_polarity !== undefined || f.edge_genes !== undefined);
   const matchingAttrsFor = (f: Finding): EdgeAttribution[] => {
     if (Array.isArray(f.edge_attributions)) {
@@ -306,7 +379,7 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
     const st = byPmid.get(f.pmid);
     if (!st || st.kind !== 'study') return false;
     if (st.record_class && st.record_class !== 'empirical_primary_study') return false;
-    if (f.outcome_provenance === 'computational_in_silico') return false;
+    if (f.outcome_provenance && NON_EMPIRICAL_PROVENANCE.has(f.outcome_provenance)) return false;
     if (isCegBundle) {
       return matchingAttrsFor(f).length > 0;
     }
@@ -317,6 +390,10 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
     tierOf(a.outcome_tier ?? a.tier) - tierOf(b.outcome_tier ?? b.tier) ||
     (byPmid.get(b.pmid)?.year ?? 0) - (byPmid.get(a.pmid)?.year ?? 0) ||
     a.id.localeCompare(b.id);
+  const orderPair = (a: { finding: Finding; attr: EdgeAttribution }, b: { finding: Finding; attr: EdgeAttribution }) =>
+    Number(b.attr.primary_certification_eligible !== false) - Number(a.attr.primary_certification_eligible !== false) ||
+    Number(a.attr.applicability === 'domain_mismatch') - Number(b.attr.applicability === 'domain_mismatch') ||
+    order(a.finding, b.finding);
   const item = (f: Finding, matchedAttr?: EdgeAttribution): EvidenceItem => ({
     ...briefFinding(f),
     pmid: f.pmid,
@@ -324,12 +401,17 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
     year: byPmid.get(f.pmid)?.year ?? 0,
     evidence_level: tierPlain(f.outcome_tier ?? f.tier),
     blueprint_polarity: matchedAttr?.relation ?? f.blueprint_polarity ?? null,
+    ...(matchedAttr?.applicability ? { applicability: matchedAttr.applicability } : {}),
+    ...(matchedAttr?.primary_certification_eligible !== undefined
+      ? { primary_certification_eligible: matchedAttr.primary_certification_eligible }
+      : {}),
     attribution_scope: matchedAttr?.scope ?? f.attribution_scope,
     target_gate_or_module: matchedAttr?.target ?? f.target_gate_or_module,
   });
 
   if (isCegBundle) {
     // Disjoint study-level polarity buckets using strictly gene-specific (edge, outcome, gene, relation) tuples!
+    // Noninformative edges get their own bucket (NEVER counted as upgrade_only), and domain_mismatch / ineligible edges are tracked explicitly.
     const byStudy = new Map<string, { finding: Finding; attr: EdgeAttribution }[]>();
     for (const f of named) {
       for (const attr of matchingAttrsFor(f)) {
@@ -341,18 +423,28 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
     const supStudies: { finding: Finding; attr: EdgeAttribution }[] = [];
     const conStudies: { finding: Finding; attr: EdgeAttribution }[] = [];
     const qualStudies: { finding: Finding; attr: EdgeAttribution }[] = [];
+    const noninfStudies: { finding: Finding; attr: EdgeAttribution }[] = [];
     let mixedCount = 0;
     let upgradeOnlyCount = 0;
+    let noninformativeCount = 0;
+    let domainLimitedStudies = 0;
+    let ineligibleOnlyStudies = 0;
     let supCount = 0;
     let conCount = 0;
     let qualCount = 0;
 
     for (const [, list] of byStudy) {
-      const sorted = [...list].sort((a, b) => order(a.finding, b.finding));
+      const sorted = [...list].sort(orderPair);
       const pols = new Set(sorted.map((x) => x.attr.relation));
       const hasSup = pols.has('supports');
       const hasCon = pols.has('contradicts');
       const hasQual = pols.has('scoping_qualification');
+      const hasUpg = pols.has('novel_upgrade_hypothesis');
+      const hasNonInf = pols.has('noninformative');
+
+      if (sorted.every((x) => x.attr.applicability === 'domain_mismatch')) domainLimitedStudies++;
+      if (sorted.every((x) => x.attr.primary_certification_eligible === false)) ineligibleOnlyStudies++;
+
       if (hasSup) supStudies.push(sorted.find((x) => x.attr.relation === 'supports')!);
       if (hasCon) conStudies.push(sorted.find((x) => x.attr.relation === 'contradicts')!);
       if (hasQual) qualStudies.push(sorted.find((x) => x.attr.relation === 'scoping_qualification')!);
@@ -361,11 +453,19 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
       else if (hasCon) conCount++;
       else if (hasSup) supCount++;
       else if (hasQual) qualCount++;
-      else upgradeOnlyCount++;
+      else if (hasUpg) upgradeOnlyCount++;
+      else if (hasNonInf) {
+        noninformativeCount++;
+        noninfStudies.push(sorted.find((x) => x.attr.relation === 'noninformative')!);
+      } else {
+        noninformativeCount++;
+        noninfStudies.push(sorted[0]);
+      }
     }
-    supStudies.sort((a, b) => order(a.finding, b.finding));
-    conStudies.sort((a, b) => order(a.finding, b.finding));
-    qualStudies.sort((a, b) => order(a.finding, b.finding));
+    supStudies.sort(orderPair);
+    conStudies.sort(orderPair);
+    qualStudies.sort(orderPair);
+    noninfStudies.sort(orderPair);
 
     const atlas = genes.genes[gene];
     const studyIds = new Set([...byStudy.keys()]);
@@ -383,15 +483,20 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
         qualifying: qualCount,
         mixed: mixedCount,
         upgrade_only: upgradeOnlyCount,
-        no_clear_effect: qualCount + mixedCount + upgradeOnlyCount,
+        noninformative: noninformativeCount,
+        domain_limited_studies: domainLimitedStudies,
+        ineligible_only_studies: ineligibleOnlyStudies,
+        no_clear_effect: qualCount + mixedCount + upgradeOnlyCount + noninformativeCount,
         total: totalStudies,
         studies: totalStudies,
       },
       improved: supStudies.slice(0, perSide).map((x) => item(x.finding, x.attr)),
       impaired: conStudies.slice(0, perSide).map((x) => item(x.finding, x.attr)),
       qualifying: qualStudies.slice(0, perSide).map((x) => item(x.finding, x.attr)),
+      noninformative: noninfStudies.slice(0, perSide).map((x) => item(x.finding, x.attr)),
       disagree: supStudies.length > 0 && (conStudies.length > 0 || qualStudies.length > 0),
       tradeoffs: tradeoffs.filter((t) => t.pmid && studyIds.has(t.pmid)),
+      cross_test_coverage: crossCoverage.filter((c) => studyIds.has(c.pmid)),
       shown_per_side: perSide,
     };
   }
@@ -415,6 +520,9 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
       qualifying: 0,
       mixed: 0,
       upgrade_only: 0,
+      noninformative: 0,
+      domain_limited_studies: 0,
+      ineligible_only_studies: 0,
       no_clear_effect: named.length - improved.length - impaired.length,
       total: named.length,
       studies: pmids.size,
@@ -422,8 +530,10 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
     improved: improved.slice(0, perSide).map((f) => item(f)),
     impaired: impaired.slice(0, perSide).map((f) => item(f)),
     qualifying: [],
+    noninformative: [],
     disagree: improved.length > 0 && impaired.length > 0,
     tradeoffs: tradeoffs.filter((t) => t.pmid && studyIds.has(t.pmid)),
+    cross_test_coverage: [],
     shown_per_side: perSide,
   };
 }

@@ -20,6 +20,8 @@ const sampleCrosswalk = JSON.stringify({
 const sampleChunk0 = '// File: data/extracted/iip0042_crosswalk.json (JSON Pointer /metadata)\n{"iip":"IIP-0042"}';
 const sampleChunk1 = '// File: data/extracted/iip0042_crosswalk.json (JSON Pointer /hla_dr_escape)\n{"modeled":true,"note":"canary-verified-value"}';
 const sampleCeg = '{"studies":{"M0001":{"id":"12345678"}}}\n';
+const samplePlaybook = '# Stage-0 Execution Playbook\nVerified R2 download target.\n';
+const sampleRankScript = '#!/usr/bin/env python3\n# rank_islet1_stacks.py\n';
 
 function makeMockEnv() {
   const objects = new Map();
@@ -80,6 +82,36 @@ function makeMockEnv() {
           gy_ids: [],
         },
         {
+          path: 'docs/STAGE-0-EXECUTION-PLAYBOOK.md',
+          slug: 'stage-0-execution-playbook',
+          title: 'Stage-0 Execution Playbook',
+          kind: 'doc',
+          access_mode: 'openislet_source',
+          shipped_in_r2: true,
+          bytes: Buffer.byteLength(samplePlaybook),
+          sha256: sha(samplePlaybook),
+          chunk_count: 1,
+          iip_ids: [],
+          oq_ids: [],
+          gate_ids: [],
+          gy_ids: [],
+        },
+        {
+          path: 'scripts/rank_islet1_stacks.py',
+          slug: 'rank-islet1-stacks',
+          title: 'rank_islet1_stacks.py',
+          kind: 'script',
+          access_mode: 'openislet_source',
+          shipped_in_r2: true,
+          bytes: Buffer.byteLength(sampleRankScript),
+          sha256: sha(sampleRankScript),
+          chunk_count: 1,
+          iip_ids: [],
+          oq_ids: [],
+          gate_ids: [],
+          gy_ids: [],
+        },
+        {
           path: 'data/extracted/12345678.json',
           slug: 'study-12345678',
           title: 'Legacy per-study file (withheld)',
@@ -100,6 +132,8 @@ function makeMockEnv() {
 
   put(`islet-1-draft/generations/${GEN}/repo/files/data/extracted/iip0042_crosswalk.json`, sampleCrosswalk);
   put(`islet-1-draft/generations/${GEN}/repo/files/data/extracted/context_evidence_graph_v1.json`, sampleCeg);
+  put(`islet-1-draft/generations/${GEN}/repo/files/docs/STAGE-0-EXECUTION-PLAYBOOK.md`, samplePlaybook);
+  put(`islet-1-draft/generations/${GEN}/repo/files/scripts/rank_islet1_stacks.py`, sampleRankScript);
   put(
     `islet-1-draft/generations/${GEN}/repo/chunks/iip0042-crosswalk/manifest.json`,
     JSON.stringify({
@@ -297,4 +331,61 @@ test('serves live open IIP queue on /files/queue/open.json (?download=txt) and p
   assert.match(html, /&lt;script&gt;bad&lt;\/script&gt;/, 'must HTML-escape contributor titles');
   assert.doesNotMatch(html, /<script>bad<\/script>/);
   assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
+});
+
+test('ASTRA-12: catalog.json reports projection counts and supports ?include=all for full inventory', async () => {
+  const env = makeMockEnv();
+  const filtered = await (await serveFiles(req(`/files/${GEN}/catalog.json`), env)).json();
+  assert.equal(filtered.catalog_filter, 'excludes_study_archive');
+  assert.equal(filtered.returned_entries, filtered.entries.length);
+  assert.equal(filtered.omitted_study_archive_count, 1);
+  assert.equal(filtered.full_catalog_url, `https://openislet.org/files/${GEN}/catalog.json?include=all`);
+
+  const full = await (await serveFiles(req(`/files/${GEN}/catalog.json?include=all`), env)).json();
+  assert.equal(full.catalog_filter, 'all');
+  assert.equal(full.omitted_study_archive_count, 0);
+  assert.equal(full.returned_entries, full.entries.length);
+  assert.equal(full.entries.some((e) => e.path === 'data/extracted/12345678.json'), true);
+});
+
+test('ASTRA-22: serves /downloads/docs/* and /downloads/scripts/* from R2 so ISLET-1-BLUEPRINT.md relative links resolve', async () => {
+  const env = makeMockEnv();
+  assert.equal(isFilesPath('/downloads/docs/STAGE-0-EXECUTION-PLAYBOOK.md'), true);
+  assert.equal(isFilesPath('/downloads/scripts/rank_islet1_stacks.py'), true);
+  const docRes = await siteWorker.fetch(req('/downloads/docs/STAGE-0-EXECUTION-PLAYBOOK.md'), env);
+  assert.equal(docRes.status, 200);
+  assert.equal(await docRes.text(), samplePlaybook);
+  const pyRes = await siteWorker.fetch(req('/downloads/scripts/rank_islet1_stacks.py'), env);
+  assert.equal(pyRes.status, 200);
+  assert.equal(await pyRes.text(), sampleRankScript);
+  assert.equal((await serveFiles(req('/downloads/docs/nonexistent.md'), env)).status, 404);
+  assert.equal((await serveFiles(req('/downloads/docs/a%5Cb'), env)).status, 404);
+});
+
+test('ASTRA-16: GitHub fallback queue uses issue number for record_id even when title cites an older IIP', async () => {
+  clearOpenQueueCacheForTests();
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(
+      JSON.stringify([
+        {
+          number: 50,
+          title: '[IIP] Sensitivity gate for Islet-SHIELD (IIP-0042 / DEC-121)',
+          labels: [{ name: 'submission' }],
+          created_at: '2026-12-01T10:00:00Z',
+          updated_at: '2026-12-01T10:00:00Z',
+          html_url: 'https://github.com/openislet/openislet/issues/50',
+        },
+      ]),
+      { status: 200, headers: { 'content-type': 'application/json' } },
+    );
+  try {
+    const res = await serveFiles(req('/files/queue/open.json'), makeMockEnv());
+    const data = await res.json();
+    assert.equal(data.items[0].number, 50);
+    assert.equal(data.items[0].record_id, 'IIP-0050');
+  } finally {
+    globalThis.fetch = origFetch;
+    clearOpenQueueCacheForTests();
+  }
 });

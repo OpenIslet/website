@@ -76,10 +76,14 @@
             "maxLength": 300
           },
           "source_scope": {
-            "description": "Default empirical excludes reviews, summaries and superseded preprints. reviews or all includes contextual records without treating them as primary evidence.",
+            "description": "Default \"empirical\" returns primary empirical studies only. \"contextual\" (legacy alias \"reviews\"), \"protocols\", \"regulatory\", \"models\", or \"all\" include non-empirical records without giving them primary empirical weight.",
             "type": "string",
             "enum": [
               "empirical",
+              "contextual",
+              "protocols",
+              "regulatory",
+              "models",
               "reviews",
               "all"
             ]
@@ -102,11 +106,15 @@
             ]
           },
           "direction": {
-            "description": "protective: the change improved the outcome. deleterious: it impaired it. neutral: no clear difference.",
+            "description": "protective: improved the outcome. deleterious: impaired it. null: source-coded no clear difference (legacy alias \"neutral\" also maps to null). mixed: context-dependent or mixed. unknown: direction unknown/unresolvable. descriptive: descriptive only.",
             "type": "string",
             "enum": [
               "protective",
               "deleterious",
+              "null",
+              "mixed",
+              "unknown",
+              "descriptive",
               "neutral"
             ]
           },
@@ -121,7 +129,7 @@
             "maximum": 2100
           },
           "human_only": {
-            "description": "Only studies that used human cells or people.",
+            "description": "Only outcomes evaluated in human cells, human islets, humanized mice, or people (classified at outcome level).",
             "type": "boolean"
           },
           "limit": {
