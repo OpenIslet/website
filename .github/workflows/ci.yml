@@ -56,7 +56,7 @@ jobs:
         working-directory: website
       - run: npm run typecheck --prefix connector
         working-directory: website
-      - run: npx --prefix connector vitest run
-        working-directory: website
+      - run: npx vitest run
+        working-directory: website/connector
       - run: npm run build:live && npm run check:live
         working-directory: website
