@@ -37,7 +37,7 @@ const visibleIn = (page, sel, boxSel) => page.evaluate((sel, boxSel) => {
 }, sel, boxSel);
 
 // The menu row: is this page's own link fully on screen?
-for (const [path, label] of [['/', null], ['/blueprint', 'Blueprint'], ['/idea-graveyard', 'Idea Graveyard'], ['/roadmap', 'Roadmap'], ['/contributions', 'Contributions'], ['/about', 'About'], ['/contact', null], ['/start', null]]) {
+for (const [path, label] of [['/', null], ['/blueprint', 'Blueprint'], ['/idea-graveyard', 'Idea Graveyard'], ['/roadmap', 'Roadmap'], ['/contributions', 'Contributions'], ['/about', 'About'], ['/just-diagnosed', 'Just diagnosed?'], ['/contact', null], ['/start', null]]) {
   const page = await open(path);
   if (label) ok(`menu row shows the current page (${label})`, (await visibleIn(page, '.nav__link[aria-current="page"]', '.nav__links')) === 'yes', await visibleIn(page, '.nav__link[aria-current="page"]', '.nav__links'));
   const more = await page.evaluate(() => { const n = document.querySelector('.nav__links'); return n.scrollWidth - n.clientWidth; });

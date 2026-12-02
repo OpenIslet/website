@@ -117,22 +117,24 @@ const { current } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0 0.25rem;
+    gap: 0 0.125rem;
   }
   .nav__link {
     display: flex;
     align-items: center;
     min-height: 2.75rem;
-    padding: 0 0.625rem;
+    padding: 0 0.5rem;
     color: var(--ink);
     font-size: 0.9375rem;
     font-weight: 500;
     white-space: nowrap;
     text-decoration: none;
   }
+  /* Nine links since /just-diagnosed (3 Dec 2026): the padding and gaps were trimmed so the row still fits beside the logo at
+     81.01em, the narrowest width that shows it. */
   @media (min-width: 88em) {
     .nav__link {
-      padding: 0 0.75rem;
+      padding: 0 0.625rem;
     }
   }
   .nav__link:hover {
@@ -195,7 +197,7 @@ const { current } = Astro.props;
     margin: 0 0.25rem 0 0.5rem;
   }
 
-  /* Phones and tablets, where the eight links, the button and the X link do not fit beside the logo: logo, the main button and
+  /* Phones and tablets, where the nine links, the button and the X link do not fit beside the logo: logo, the main button and
      the X link on one row, links in a single swipeable row below. */
   @media (max-width: 81em) {
     .nav__inner {

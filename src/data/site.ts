@@ -5,6 +5,7 @@ import releaseData from './release.json';
 export const release = releaseData;
 
 export const navItems = [
+  { href: '/just-diagnosed', label: 'Just diagnosed?', id: 'just-diagnosed' },
   { href: '/#problem', label: 'The problem', id: 'problem' },
   { href: '/blueprint', label: 'Blueprint', id: 'blueprint' },
   { href: '/therapeutics', label: 'Therapeutics', id: 'therapeutics' },
