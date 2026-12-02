@@ -1,6 +1,22 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-02",
+    "title": "Pre-differentiation 5% O2 hPSC priming evidence & optional Stage-0 comparator note (Jennings 2026 / IIP-0054)",
+    "summary": "Community submission by Hayley (@hsmosshs; IIP-0054 / DEC-135, Added evidence, Stage-0 Signal badge, Zero-LIMS-Touch, +0.00 pp live odds): publishes docs/PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md logging post-freeze primary study Jennings et al. 2026 (Front. Cell Dev. Biol. 14:1999784, 27 Nov 2026, doi:10.3389/fcell.2026.1999784, GEO GSE350355) and Forsyth et al. 2006 (PMID:16571074) strictly as an optional zero-edit 72 h 5% O2 pre-Stage-1 hPSC priming comparator—explicitly prohibited in mature Stage 6/7 (Wang 2025, PMID:40404627) and fail-closed gated on calibrated Gate Resp-1 GSIS / basal OCR, spare respiratory capacity, >= 15.0 mmHg worst-face oxygen, Rule S8 two-pulse + glucagon rescue, and conditional GY-019 stability—while documenting five full-text caveats (lower spare respiratory capacity, elevated proton leak, lower COX II and PCSK1, static-only GSIS in single-line 6-stage HUES8, Week-1-only transient mouse separation, and 2% O2 3D spinner toxicity).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published manifest-pinned docs/PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md and tests/test_iip0054_prediff_hypoxia_priming_note.py (DEC-135), registering 72 h 5% O2 pre-Stage-1 priming strictly as an optional zero-edit Stage-0 comparator across Designs A, B, X, Y, and D (banned in Stage 6/7 per Wang 2025 PMID:40404627) gated on Gate Resp-1 flow-through 5% O2 GSIS / basal OCR, spare respiratory capacity, >= 15.0 mmHg worst-face oxygen (GY-020/GY-023), Rule S8 two-pulse + glucagon rescue (GY-024/OQ-018), edited-locus promoter parity (GY-009/OQ-012/OQ-019), and conditional GY-019 multi-donor stability."
+      },
+      {
+        "kind": "changed",
+        "text": "Synchronized OQ-005, OQ-006, and OQ-018, cached Forsyth et al. 2006 (PMID:16571074) in doc_citation_metadata_cache.json and references.extra.json, and preserved all frozen LIMS contracts, construct FASTAs, 32 Idea Graveyard rules, 642-study Layer-1 corpus, and live headline odds (+0.00 pp)."
+      }
+    ]
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-01",
     "title": "Clinical AZT PK, >= 10^6-cell clonogenic gate, Marin 2012 counter-evidence & post-mitotic scope for hTMPK-F105Y (Gate 33 / IIP-0051)",
     "summary": "Community submission by Hayley (@hsmosshs; IIP-0051 / DEC-131, Changed the blueprint, Option-2 Zero-LIMS-Touch, +0.00 pp live odds): adds executable Gate 33 (Gate 33-HTMPK-AZT-PK, docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md) and amends Idea Graveyard rule GY-002 (preserving 32 total rules) so staged Designs Y-FullStack v2 (Y-09 CDK1p) and D (D1-04 404-bp CDK1_300) are explicitly bounded as dividing-escape containment only (never a post-mitotic whole-graft erasability substitute for AAVS1 iCasp9), gated separately per promoter on multi-day clinical AZT PK (<= 10 µM + intracellular AZT-MP/TP LC-MS) and >= 10^6-cell clonogenic 4-log10 clearance with Marin 2012 counter-evidence logged, while holding dCK/BVdU non-executable at 0% active weight.",

@@ -1527,5 +1527,32 @@
       "same_as": "IIP-0050",
       "note": "IIP-0050 (Gate 32 / GY-010, DEC-130) already cites Landry 2021 (PMID:33841327), makes whole-debris multi-HLA TCR recall (f) the binding constraint for Channel-A credit, and adds the 2^20 f x PK band and 6-arm DQ/DR/DP deconvolution with graded HOLDs. The proposed Component-3 track names no epitope, HLA allele, sequence, or cross-reactivity ceiling."
     }
+  },
+  {
+    "id": "IIP-0054",
+    "date": "2026-12-02",
+    "decided": "2026-12-02",
+    "title": "Stage 5% O2 pre-differentiation hPSC priming (Jennings 2026) as a zero-edit Stage-0 comparator gated on Gate Resp-1 GSIS-per-OCR and GY-019 stability",
+    "summary": "Logs post-freeze primary study Jennings et al. 2026 (Front. Cell Dev. Biol. 14:1999784, 27 Nov 2026, doi:10.3389/fcell.2026.1999784) alongside Forsyth 2006 (PMID 16571074), Balboa 2022, and Wang 2025, proposing 72 h 5% O2 pre-Stage-1 priming strictly as an optional zero-edit Stage-0 comparator gated on Gate Resp-1 GSIS/OCR, >= 15.0 mmHg worst-face oxygen, Rule S8, and GY-019 stability.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "hsmosshs",
+      "kind": "person",
+      "github": "hsmosshs",
+      "name": "Hayley",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 3.1 Pro"
+    ],
+    "outcome": {
+      "kind": "evidence",
+      "note": "Published docs/PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md (DEC-135, +0.00 pp) logging Jennings 2026 (doi:10.3389/fcell.2026.1999784) & Forsyth 2006 (PMID 16571074) as an optional pre-Stage-1 comparator (banned in Stage 6/7) gated on Gate Resp-1 GSIS/OCR, spare capacity, >=15.0 mmHg, Rule S8 & GY-019, noting full-text proton-leak, PCSK1/COX II, Week-1 & 2% O2 caveats."
+    }
   }
 ]
