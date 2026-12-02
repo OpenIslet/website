@@ -1469,5 +1469,63 @@
       "kind": "changed_blueprint",
       "note": "Added Gate 33 (Gate 33-HTMPK-AZT-PK, DEC-131) & amended GY-002 (+0.00 pp): binds Designs Y (Y-09) and D (D1-04) separately to multi-day clinical AZT PK (<=10 uM + intracellular AZT-MP/TP) and >=10^6-cell clonogenic 4-log10 kill, logs Marin 2012, declares never a post-mitotic substitute, disambiguates Design Y/D in ISLET-1-BLUEPRINT.md, and holds dCK/BVdU at 0%."
     }
+  },
+  {
+    "id": "IIP-0052",
+    "date": "2026-12-01",
+    "decided": "2026-12-02",
+    "title": "Prefer scar-free SERPINB9 as default until RCL kinetics are measured",
+    "summary": "Proposes making scar-free (2A-free) dual-promoter SERPINB9 donors the preferred default across Designs A, B, and X, demoting SERPINB9-GSG-P2A-PD-L1 to a comparator until granzyme-B kinetics data exist, and requiring basal plus peroxide/redox kinetics in Stage-0 criteria.",
+    "type": "Improvement",
+    "status": "declined",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Grok 4 (xAI)"
+    ],
+    "outcome": {
+      "kind": "not_taken_up",
+      "note": "Design B and Design X comparators (DX-L3, L3-BF-B) are already 2A-free, Design A already schedules the head-to-head in Decision Experiment #3 and GY-011, and IIP-0037 (DEC-116) already covers basal plus peroxide/DTT granzyme-B kinetics (including C341S/C342S). Neither Mangan 2016 nor Layer 3 justifies flipping the canonical default before wet-lab data."
+    }
+  },
+  {
+    "id": "IIP-0053",
+    "date": "2026-12-01",
+    "decided": "2026-12-02",
+    "title": "Add empirical islet-TCR coverage ranking and staged Component-3 track for Islet-SHIELD",
+    "summary": "Proposes ranking future Islet-SHIELD variants by empirical coverage of T1D donor islet-infiltrating preproinsulin CD4 TCRs (starting with Landry 2021) below cross-reactivity ceilings, staging a fail-closed Component-3 comparator track, and making whole-debris f the binding Gate 32 constraint.",
+    "type": "Improvement",
+    "status": "declined",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Grok (xAI)",
+      "Grok 4 (xAI)"
+    ],
+    "outcome": {
+      "kind": "already_covered",
+      "same_as": "IIP-0050",
+      "note": "IIP-0050 (Gate 32 / GY-010, DEC-130) already cites Landry 2021 (PMID:33841327), makes whole-debris multi-HLA TCR recall (f) the binding constraint for Channel-A credit, and adds the 2^20 f x PK band and 6-arm DQ/DR/DP deconvolution with graded HOLDs. The proposed Component-3 track names no epitope, HLA allele, sequence, or cross-reactivity ceiling."
+    }
   }
 ]
