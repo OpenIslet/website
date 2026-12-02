@@ -1,6 +1,22 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-03",
+    "title": "Five-transgene 72-h hypoxic joint coverage, Fréchet/copula reconciliation & Wave-6 arm scoping (Gate 38 / IIP-0059)",
+    "summary": "Community submission by giufra (@frafra013; IIP-0059 / DEC-140, Changed the blueprint, Stage-0 Shield badge, Zero-LIMS-Touch, +0.00 pp live odds): adds executable standalone Gate 38 (docs/GATE-38-FIVE-TRANSGENE-JOINT-COVERAGE-AND-DEPENDENCE-PROTOCOL.md, side contract, verifier with 11/11 self-tests, receipt, and pytest suite) reconciling DEC-053's 98% Fréchet lower-bound remark against Stage-0 p10 (90%) feeding gates (0.90^5 = 0.59049 independent, 0.50 Fréchet lower), documenting the minimum-qualifying-lot lower95 >= 0.90 gap (0.90000 < 0.91645 at default SE 0.01) and f_ISR = 0.50 floor collapse, blocking blind p02 CD47 escalation (GY-018 / IIP-0047), requiring empirical per-axis marginals, dependence index, observed sigma_ln, matched O2 stress regime, and mixed-unit/iCasp9 calibration chains, and declaring exact Wave-6 arm scoping across Arms A, B, X, Y, D, and Z.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Installed Gate 38 (GATE-38-FIVE-TRANSGENE-JOINT, DEC-140): protocol, side contract, executable verifier (scripts/verify_iip0059_five_transgene_joint_coverage_gate.py, 11/11 adversarial self-tests), verification receipt, and pytest suite covering the full f_ISR in {0.50, 0.75, 0.85} x sigma_ln in {0.28, 0.32, 0.45} trajectory grid, equicorrelated Gaussian-copula stress table (rho in [0, 1]), fail-closed empirical marginal/Fréchet/sigma_ln/O2-regime/calibration-chain validation, GY-018 anti-p02 CD47 escalation block, and exact Wave-6 + legacy arm scoping."
+      },
+      {
+        "kind": "changed",
+        "text": "Synchronized OQ-001, OQ-007, OQ-008, and OQ-012, verified all 7 linked PubMed citations live (0 missing, 0 retracted), and preserved frozen scripts/wetlab_contract.py, wetlab_endpoint_contract_v0.8.0.json & v0.9.0.json, construct FASTAs, 36 Idea Graveyard rules, and live headline odds (+0.00 pp)."
+      }
+    ]
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-02",
     "title": "Wave-6 6th Arm (Arm Z-EnSC), Islet-SORT v2.0, exact 2^24 portfolio crosswalk & 25-study CEG expansion (IIP-0058)",
     "summary": "Folded in IIP-0058 (DEC-139 / Gate 37 / GY-036): expands the Context-Evidence Graph by 25 verified studies (1,234 -> 1,259 studies, 14,397 findings, 2,602 links), stages 6th Arm Z-EnSC (holding GINS in Wave-7 reserve) and component-scoped Islet-SORT v2.0 (GP2 + ITGA1, promotion_authorized = false per GY-024), and publishes the audited exact 2^24 (16,777,216-state) Wave-6 staged computational portfolio crosswalk (71.79% 6-arm central / 70.60% locked / 70.16% 5-arm central / 63.47% 24-state pre-wet-lab average [62.00%–65.06%], keeping invariant Core 54.12% and v0.8.0 61.59% baselines unchanged with +0.00 pp live wet-lab credit).",

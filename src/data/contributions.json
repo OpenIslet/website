@@ -1662,5 +1662,33 @@
       "kind": "changed_blueprint",
       "note": "Added Gate 37, GY-036, the 25-study CEG delta (1,259 studies / 14,397 findings), and the audited 2^24 Wave-6 staged computational portfolio crosswalk (DEC-139, 71.79% 6-arm / 70.16% 5-arm central zero-drug, 63.47% 24-state average; +0.00 pp live wet-lab credit), preserving invariant Core 54.12% and v0.8.0 61.59% baselines and ensuring live Gate 0V bank-qualification interoperability."
     }
+  },
+  {
+    "id": "IIP-0059",
+    "date": "2026-12-02",
+    "decided": "2026-12-03",
+    "title": "The five-transgene joint coverage gate needs 98% per-transgene coverage, but the gates feeding it certify 90%",
+    "summary": "Audits the Stage-0 72-h hypoxic five-transgene joint coverage gate (>= 90%, lower95 >= 0.90) against its p10 (90%) feeding gates, identifying the 98% Fréchet premise mismatch, minimum-lot lower95 infeasibility in expectation, unmeasured dependence and sigma_ln, f_ISR = 0.50 floor discontinuity, and missing arm scoping.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added standalone Gate 38 (DEC-140, +0.00 pp; 11/11 self-tests): reconciles DEC-053's 98% Frechet remark vs p10 (90%) floors & min-lot lower95 gap (0.9000 < 0.9165), adds empirical 72-h marginals, dependence index, observed sigma_ln, matched O2 regime, mixed-unit/iCasp9 calibration chains, f_ISR=0.50 scrap-risk grid, GY-018 anti-p02 guard & exact Wave-6 arm scoping."
+    }
   }
 ]
