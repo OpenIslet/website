@@ -144,6 +144,24 @@
     "for": "Scientists and reviewers"
   },
   {
+    "group": "read",
+    "title": "Pre-differentiation 5% O₂ hPSC priming qualification note (Jennings 2026)",
+    "path": "docs/PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 evidence qualification note (IIP-0054 / DEC-135) logging post-freeze Jennings et al. 2026 (doi:10.3389/fcell.2026.1999784) and Forsyth 2006 (PMID:16571074) as an optional zero-edit 72 h 5% O₂ pre-Stage-1 comparator (banned in Stage 6/7) gated on Gate Resp-1 GSIS/OCR, spare capacity, >= 15.0 mmHg, Rule S8, and GY-019.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 38 protocol: Five-transgene 72-h hypoxic joint coverage & Wave-6 arm scoping",
+    "path": "docs/GATE-38-FIVE-TRANSGENE-JOINT-COVERAGE-AND-DEPENDENCE-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Zero-LIMS-Touch Stage-0 companion protocol (IIP-0059 / DEC-140) reconciling DEC-053's 98% Fréchet remark vs p10 (90%) floors, min-lot lower95 gap, f_ISR=0.50 scrap-risk grid, empirical marginals/dependence/σ_ln, GY-018 anti-p02 guard, and exact Wave-6 arm scoping.",
+    "for": "Scientists and reviewers"
+  },
+  {
     "group": "check",
     "title": "Context–Evidence Graph ({{cegStudies}} typed records)",
     "path": "data/extracted/context_evidence_graph_v1.json",
@@ -312,6 +330,15 @@
     "license": "CC-BY-4.0",
     "format": "JSON",
     "what": "Exact 2^24 (16,777,216-state) Wave-6 staged computational portfolio crosswalk (71.79% 6-arm / 70.16% 5-arm central zero-drug, 63.47% 24-state average) and Gate 37 Arm Z-EnSC / Islet-SORT v2.0 verification receipt (IIP-0058 / DEC-139).",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Gate 38 verification receipt (five-transgene joint coverage & dependence)",
+    "path": "data/extracted/iip0059_five_transgene_joint_coverage_verification_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic Gate 38 receipt (IIP-0059 / DEC-140, 11/11 self-tests) tabulating the f_ISR x σ_ln Hour-0 requirement grid, equicorrelated Gaussian-copula stress table (ρ in [0, 1]), and Wave-6 arm-scoping verification.",
     "for": "Scientists and developers"
   },
   {
