@@ -94,7 +94,7 @@
    "cuts": 0,
    "base_edits": 0,
    "genes": [],
-   "description": "0 genetic edits (K=0). Represents the unedited allogeneic SC-islet baseline: inside the immunosuppression-free evaluator, unedited allogeneic cells require a physical macro-encapsulation barrier (VX-264, NCT05791201; terminated March 2025 due to insufficient C-peptide across diffusion barrier), whereas clinical zimislecel (VX-880, NCT04786262 / NCT06832410) achieves insulin independence only via chronic systemic calcineurin/mTOR/anti-thymocyte immunosuppression outside the immunosuppression-free target product profile (Finding 025)."
+   "description": "0 genetic edits (K=0). Inside the immunosuppression-free evaluator, this module scores strictly the unedited macro-encapsulated device proxy (Vertex VX-264, NCT05791201: clinical advancement stopped March 2025 after missing its Day-90 stimulated C-peptide endpoint; active registry follow-up with no posted results and no single established mechanism — BPR-12). By contrast, naked intraportal zimislecel (VX-880, NCT04786262, PMID:40544428: 10/12 insulin-independent at Day 365 under chronic systemic calcineurin/mTOR/anti-thymocyte IS) is an unscored comparator outside the IS-free target product profile, and NCT06832410 is a separate recruiting kidney-transplant-recipient registration (n=10 est., no posted results) rather than an efficacy readout (Finding 025 / BPR-12)."
   },
   "AUTO_NONE": {
    "axis": "autoantigen",

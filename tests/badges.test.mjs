@@ -482,6 +482,13 @@ test('contributions.astro wires Option A badges and anchor #<handle> opens row w
   assert.match(source, /\/badge\/card-/);
   assert.match(source, /badge\(\{ tier, size: 88, lod: 'hi', uid:/);
   assert.match(source, /badge\(\{ tier: profile\.tier, size: 68, lod: 'hi', uid:/);
+  for (const tier of ['contributor', 'signal', 'shield', 'catalyst']) {
+    assert.match(
+      source,
+      new RegExp(`badge\\(\\{ tier: '${tier}', size: 76, lod: 'hi', uid: 'criteria-${tier}-' \\}\\)`),
+      `#badge-criteria card should render square 76x76 hi-detail artwork for ${tier}`,
+    );
+  }
   assert.match(source, /3 percentage points/);
   assert.match(source, /founders are excluded/);
 

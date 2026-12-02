@@ -494,21 +494,41 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
               Badges recognize verified scientific impact from community contributors (founders do not receive badges). You cannot grind up by volume: ten <strong>Signal</strong> contributions stay <strong>Signal</strong> until a single verified IIP meets the bar for <strong>Shield</strong> or <strong>Catalyst</strong>. Uncredited outcomes (<em>Kept for later</em>, <em>Not taken up</em>, <em>Already covered</em>, <em>Needs work</em>) never earn a badge.
             </p>
             <dl class="criteria__list">
-              <div>
-                <dt>Islet-1 Contributor <span class="mono">0 cells painted</span></dt>
-                <dd>Shared green Stage 0 membership crest earned automatically by every credited community contributor.</dd>
+              <div class="criteria__card criteria__card--contributor">
+                <span class="criteria__art" aria-hidden="true">
+                  <Fragment set:html={badge({ tier: 'contributor', size: 76, lod: 'hi', uid: 'criteria-contributor-' })} />
+                </span>
+                <div class="criteria__body">
+                  <dt>Islet-1 Contributor <span class="mono">0 cells painted</span></dt>
+                  <dd>Shared green Stage 0 membership crest earned automatically by every credited community contributor.</dd>
+                </div>
               </div>
-              <div>
-                <dt>Signal <span class="mono">1 cell painted</span></dt>
-                <dd>Added verified primary evidence, raised a real lab-testable open question, ruled out a genuine dead end logged in the Idea Graveyard, or made a minor wording/citation clarification.</dd>
+              <div class="criteria__card criteria__card--signal">
+                <span class="criteria__art" aria-hidden="true">
+                  <Fragment set:html={badge({ tier: 'signal', size: 76, lod: 'hi', uid: 'criteria-signal-' })} />
+                </span>
+                <div class="criteria__body">
+                  <dt>Signal <span class="mono">1 cell painted</span></dt>
+                  <dd>Added verified primary evidence, raised a real lab-testable open question, ruled out a genuine dead end logged in the Idea Graveyard, or made a minor wording/citation clarification.</dd>
+                </div>
               </div>
-              <div>
-                <dt>Shield <span class="mono">2 cells painted</span></dt>
-                <dd>Substantive change to a blueprint protocol, quantitative parameter, or safety check; a red-team catch exposing a real flaw in an active blueprint component; or an independently verified shift of <strong>&lt; 3 percentage points</strong> in the audited computational odds in either direction.</dd>
+              <div class="criteria__card criteria__card--shield">
+                <span class="criteria__art" aria-hidden="true">
+                  <Fragment set:html={badge({ tier: 'shield', size: 76, lod: 'hi', uid: 'criteria-shield-' })} />
+                </span>
+                <div class="criteria__body">
+                  <dt>Shield <span class="mono">2 cells painted</span></dt>
+                  <dd>Substantive change to a blueprint protocol, quantitative parameter, or safety check; a red-team catch exposing a real flaw in an active blueprint component; or an independently verified shift of <strong>&lt; 3 percentage points</strong> in the audited computational odds in either direction.</dd>
+                </div>
               </div>
-              <div>
-                <dt>Catalyst <span class="mono">3 cells painted</span></dt>
-                <dd>An independently verified, folded-in shift of <strong>≥ 3 percentage points</strong> in the audited computational odds <strong>in either direction</strong> (improving the odds <em>or</em> proving they were over-optimistic) — or an explicit <strong>Key change</strong> that introduces or retires a candidate design arm, closes a major Open Question, or uncovers a critical failure mode requiring a new mandatory Stage-0 kill-gate. Odds shifts count only after independent model verification, never self-reported claims.</dd>
+              <div class="criteria__card criteria__card--catalyst">
+                <span class="criteria__art" aria-hidden="true">
+                  <Fragment set:html={badge({ tier: 'catalyst', size: 76, lod: 'hi', uid: 'criteria-catalyst-' })} />
+                </span>
+                <div class="criteria__body">
+                  <dt>Catalyst <span class="mono">3 cells painted</span></dt>
+                  <dd>An independently verified, folded-in shift of <strong>≥ 3 percentage points</strong> in the audited computational odds <strong>in either direction</strong> (improving the odds <em>or</em> proving they were over-optimistic) — or an explicit <strong>Key change</strong> that introduces or retires a candidate design arm, closes a major Open Question, or uncovers a critical failure mode requiring a new mandatory Stage-0 kill-gate. Odds shifts count only after independent model verification, never self-reported claims.</dd>
+                </div>
               </div>
             </dl>
           </div>
@@ -1006,11 +1026,32 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     gap: 1rem 1.5rem;
     margin: 1.125rem 0 0;
   }
-  .criteria__list > div {
-    padding: 0.875rem 1rem;
+  .criteria__list > .criteria__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.9375rem 1.0625rem;
     border: 1px solid var(--line);
     border-radius: 0.5rem;
     background: var(--bg);
+  }
+  .criteria__art {
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    border-radius: 0.4375rem;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.08);
+    line-height: 0;
+  }
+  .criteria__art :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .criteria__body {
+    min-width: 0;
+    flex: 1 1 auto;
   }
   .criteria__list dt {
     display: flex;
@@ -1036,6 +1077,16 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
   @media (max-width: 48em) {
     .criteria__list {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 30em) {
+    .criteria__list > .criteria__card {
+      gap: 0.75rem;
+    }
+    .criteria__art {
+      flex: 0 0 60px;
+      width: 60px;
+      height: 60px;
     }
   }
   .filters {
