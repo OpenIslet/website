@@ -1554,5 +1554,113 @@
       "kind": "evidence",
       "note": "Published docs/PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md (DEC-135, +0.00 pp) logging Jennings 2026 (doi:10.3389/fcell.2026.1999784) & Forsyth 2006 (PMID 16571074) as an optional pre-Stage-1 comparator (banned in Stage 6/7) gated on Gate Resp-1 GSIS/OCR, spare capacity, >=15.0 mmHg, Rule S8 & GY-019, noting full-text proton-leak, PCSK1/COX II, Week-1 & 2% O2 caveats."
     }
+  },
+  {
+    "id": "IIP-0055",
+    "date": "2026-12-02",
+    "decided": "2026-12-02",
+    "title": "Wave-6 v0.9.0 hygiene (TXNIP-KO removal), SafeCell-2.0 dual fail-safe & mini-FH / CD46 complement orthogonality (Gate 34 / GY-033)",
+    "summary": "Removes GY-026-prohibited TXNIP-KO across the wet-lab endpoint contract (v0.9.0) and Layer-4 twin, reconciles all 6 canonical arms under 5-lineage Gate 0V whole-graft release, and stages Gate 34 for SafeCell-2.0 (anchored to Blueprint §7 OQ-012 U95 <= 1e-8), CBX3 junction QC, and mini-FH / CD46 dual-axis complement protection.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Argon (high)",
+      "ChatGPT 6.1 Sol (max)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Removed TXNIP-KO cleanly into wetlab_endpoint_contract_v0.9.0.json and the regenerated Layer-4 atlas (DEC-136), reconciled all 6 canonical arms under Gate 0V 5-lineage release, and added Gate 34 + GY-033 gating SafeCell-2.0 (OQ-012 U95 <= 1e-8) and mini-FH / CD46 complement comparators pending Stage-0 wet-lab validation."
+    }
+  },
+  {
+    "id": "IIP-0056",
+    "date": "2026-12-02",
+    "decided": "2026-12-02",
+    "title": "Wave-6 Route 4 laparoscopic omental bilayer fold-back & pre-implant ex vivo rest protocol (Gate 35 / GY-034)",
+    "summary": "Stages Route 4 (laparoscopic omental bilayer fold-back with 18–24 h pre-implant ex vivo rest) as a prospective surgical-site comparator gated on exact Decimal transport/packing (<= 1,500 IEQ/cm^2, >= 7.5 µm wall clearance), paired Day-14 post-omentectomy C-peptide extinction, and DEC-009 primate-free Pillar 1 + Pillar 2 qualification.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Argon (high)",
+      "ChatGPT 6.1 Sol (max)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 35 and GY-034 (DEC-137) registering Route 4 omental bilayer fold-back and 18–24 h ex vivo rest as a prospective comparator against Route 3P, enforcing exact Decimal loading/wall-clearance bounds, paired C-peptide extinction in partial responders, and live DEC-009 Pillar 1 + Pillar 2 alignment."
+    }
+  },
+  {
+    "id": "IIP-0057",
+    "date": "2026-12-02",
+    "decided": "2026-12-02",
+    "title": "Wave-6 Foundry v2.0 H3 biologics (SHIELD-Fc, InvVax, INS-L82I, Cuff-v2) & live Gate 32 debris-recall co-prerequisite (Gate 36 / GY-035)",
+    "summary": "Stages four modular Foundry v2.0 H3 upgrades (SHIELD-Fc, InvVax, PE2max INS-L82I, and Cuff-v2) with PDB interface coordinates, FASTA sequences, official Test 2B/2A/3/1 labels, C-peptide-only ELISA catalog validation (excluding Insulin ELISA 10-1113-01), and mandatory co-prerequisite linkage to Gate 34 and live Gate 32 debris recall.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Argon (high)",
+      "ChatGPT 6.1 Sol (max)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 36, GY-035, Foundry v2.0 FASTA and PDB interface pins (DEC-138) linking SHIELD-Fc strictly to live Gate 32 whole-debris recall and Gate 34, separating InvVax pre-transplant vs Day-90 milestones, and removing Insulin ELISA 10-1113-01 from the authorized C-peptide kit allowlist."
+    }
+  },
+  {
+    "id": "IIP-0058",
+    "date": "2026-12-02",
+    "decided": "2026-12-02",
+    "title": "Wave-6 6th Arm (Arm Z-EnSC), Islet-SORT v2.0 (GP2/ITGA1), exact 2^24 portfolio crosswalk & 25-study CEG delta (Gate 37 / GY-036)",
+    "summary": "Stages 6th Arm Z-EnSC (holding GINS in Wave-7 reserve), registers Islet-SORT v2.0 (GP2 and ITGA1 strictly scoped to component-level sort qualification), publishes the audited exact 2^24 (16,777,216-state) computational portfolio crosswalk (71.79% 6-arm central / 63.47% 24-state average), and expands the Context-Evidence Graph by 25 verified studies (1,234 -> 1,259).",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Argon (high)",
+      "ChatGPT 6.1 Sol (max)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 37, GY-036, the 25-study CEG delta (1,259 studies / 14,397 findings), and the audited 2^24 Wave-6 staged computational portfolio crosswalk (DEC-139, 71.79% 6-arm / 70.16% 5-arm central zero-drug, 63.47% 24-state average; +0.00 pp live wet-lab credit), preserving invariant Core 54.12% and v0.8.0 61.59% baselines and ensuring live Gate 0V bank-qualification interoperability."
+    }
   }
 ]

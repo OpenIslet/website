@@ -71,6 +71,38 @@ export interface PortfolioScenarios {
   wave5WithResetModularPct: number;
   /** Exact 2^20 Wave-5 staged stack plus optional Track-B reset composite ceiling (phi = 0.25). */
   wave5WithResetCeilingPct: number;
+  /** Exact 2^24 Wave-6 5-arm conservative zero-drug stack (no InvVax) locked figure. */
+  wave6FiveArmConsLockedPct: number;
+  /** Exact 2^24 Wave-6 5-arm conservative zero-drug stack (no InvVax) modular figure. */
+  wave6FiveArmConsModularPct: number;
+  /** Exact 2^24 Wave-6 5-arm central zero-drug stack (H1 88% locked) locked figure. */
+  wave6FiveArmCentralLockedPct: number;
+  /** Exact 2^24 Wave-6 5-arm central zero-drug stack (H1 88% locked) modular figure. */
+  wave6FiveArmCentralModularPct: number;
+  /** Exact 2^24 Wave-6 5-arm central zero-drug stack composite ceiling. */
+  wave6FiveArmCentralCeilingPct: number;
+  /** Exact 2^24 Wave-6 6-arm (+Arm Z-EnSC) conservative zero-drug stack (no InvVax) locked figure. */
+  wave6SixArmConsLockedPct: number;
+  /** Exact 2^24 Wave-6 6-arm (+Arm Z-EnSC) conservative zero-drug stack (no InvVax) modular figure. */
+  wave6SixArmConsModularPct: number;
+  /** Exact 2^24 Wave-6 6-arm (+Arm Z-EnSC) central zero-drug stack (H1 88% locked) locked figure. */
+  wave6SixArmCentralLockedPct: number;
+  /** Exact 2^24 Wave-6 6-arm (+Arm Z-EnSC) central zero-drug stack (H1 88% locked) modular figure. */
+  wave6SixArmCentralModularPct: number;
+  /** Exact 2^24 Wave-6 6-arm (+Arm Z-EnSC) central zero-drug stack composite ceiling. */
+  wave6SixArmCentralCeilingPct: number;
+  /** Strassen H1..3 x H4 sharp lower bound for Wave-6 6-arm central modular. */
+  wave6SixArmCentralStrassenLowPct: number;
+  /** Strassen H1..3 x H4 sharp upper bound for Wave-6 6-arm central modular. */
+  wave6SixArmCentralStrassenHighPct: number;
+  /** Exact 24-state Stage-0 outcome-weighted scenario average (central priors) locked figure. */
+  wave6ScenarioAvg24CentralLockedPct: number;
+  /** Exact 24-state Stage-0 outcome-weighted scenario average (central priors) modular figure. */
+  wave6ScenarioAvg24CentralModularPct: number;
+  /** Arbitrary package-dependence LP lower bound for 24-state central average. */
+  wave6ScenarioAvg24CentralLpLowPct: number;
+  /** Arbitrary package-dependence LP upper bound for 24-state central average. */
+  wave6ScenarioAvg24CentralLpHighPct: number;
 }
 
 const KINDS: readonly string[] = ['shown', 'partial', 'unknown'];
@@ -126,6 +158,22 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   wave5WithResetLockedPct: percent(rawScenarios?.wave5WithResetLockedPct ?? 66.65, 'portfolioScenarios.wave5WithResetLockedPct'),
   wave5WithResetModularPct: percent(rawScenarios?.wave5WithResetModularPct ?? 67.21, 'portfolioScenarios.wave5WithResetModularPct'),
   wave5WithResetCeilingPct: percent(rawScenarios?.wave5WithResetCeilingPct ?? 71.27, 'portfolioScenarios.wave5WithResetCeilingPct'),
+  wave6FiveArmConsLockedPct: percent(rawScenarios?.wave6FiveArmConsLockedPct ?? 66.77, 'portfolioScenarios.wave6FiveArmConsLockedPct'),
+  wave6FiveArmConsModularPct: percent(rawScenarios?.wave6FiveArmConsModularPct ?? 68.51, 'portfolioScenarios.wave6FiveArmConsModularPct'),
+  wave6FiveArmCentralLockedPct: percent(rawScenarios?.wave6FiveArmCentralLockedPct ?? 68.46, 'portfolioScenarios.wave6FiveArmCentralLockedPct'),
+  wave6FiveArmCentralModularPct: percent(rawScenarios?.wave6FiveArmCentralModularPct ?? 70.16, 'portfolioScenarios.wave6FiveArmCentralModularPct'),
+  wave6FiveArmCentralCeilingPct: percent(rawScenarios?.wave6FiveArmCentralCeilingPct ?? 73.40, 'portfolioScenarios.wave6FiveArmCentralCeilingPct'),
+  wave6SixArmConsLockedPct: percent(rawScenarios?.wave6SixArmConsLockedPct ?? 68.88, 'portfolioScenarios.wave6SixArmConsLockedPct'),
+  wave6SixArmConsModularPct: percent(rawScenarios?.wave6SixArmConsModularPct ?? 70.11, 'portfolioScenarios.wave6SixArmConsModularPct'),
+  wave6SixArmCentralLockedPct: percent(rawScenarios?.wave6SixArmCentralLockedPct ?? 70.60, 'portfolioScenarios.wave6SixArmCentralLockedPct'),
+  wave6SixArmCentralModularPct: percent(rawScenarios?.wave6SixArmCentralModularPct ?? 71.79, 'portfolioScenarios.wave6SixArmCentralModularPct'),
+  wave6SixArmCentralCeilingPct: percent(rawScenarios?.wave6SixArmCentralCeilingPct ?? 74.96, 'portfolioScenarios.wave6SixArmCentralCeilingPct'),
+  wave6SixArmCentralStrassenLowPct: percent(rawScenarios?.wave6SixArmCentralStrassenLowPct ?? 66.76, 'portfolioScenarios.wave6SixArmCentralStrassenLowPct'),
+  wave6SixArmCentralStrassenHighPct: percent(rawScenarios?.wave6SixArmCentralStrassenHighPct ?? 77.29, 'portfolioScenarios.wave6SixArmCentralStrassenHighPct'),
+  wave6ScenarioAvg24CentralLockedPct: percent(rawScenarios?.wave6ScenarioAvg24CentralLockedPct ?? 62.59, 'portfolioScenarios.wave6ScenarioAvg24CentralLockedPct'),
+  wave6ScenarioAvg24CentralModularPct: percent(rawScenarios?.wave6ScenarioAvg24CentralModularPct ?? 63.47, 'portfolioScenarios.wave6ScenarioAvg24CentralModularPct'),
+  wave6ScenarioAvg24CentralLpLowPct: percent(rawScenarios?.wave6ScenarioAvg24CentralLpLowPct ?? 62.00, 'portfolioScenarios.wave6ScenarioAvg24CentralLpLowPct'),
+  wave6ScenarioAvg24CentralLpHighPct: percent(rawScenarios?.wave6ScenarioAvg24CentralLpHighPct ?? 65.06, 'portfolioScenarios.wave6ScenarioAvg24CentralLpHighPct'),
 };
 
 export const oddsGates: OddsGate[] = data.gates.map((g, i) => {

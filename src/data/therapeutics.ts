@@ -488,13 +488,13 @@ export const programs: ProgramProfile[] = [
     statusLabel: `Computational hypothesis · Comp. 1 fails ${gateCounts.fail}/${gateCounts.total} · Comp. 2 fails ${comp2GateCounts.fail}/${comp2GateCounts.total}`,
     statusTone: 'warn',
     plainSummary:
-      'A 2-protein co-formulated cocktail covering both major T1D HLA-DQ windows — HIP11 on DQ2.5/DQ8-trans (Component 1) and native InsB:9–23 on DQ8 (Component 2) — spanning ~90% of European-ancestry T1D HLA-DQ risk.',
+      'A 2-protein co-formulated cocktail targeting both major T1D HLA-DQ windows — HIP11 on DQ2.5/DQ8-trans (Component 1) and native InsB:9–23 on DQ8 (Component 2); ancestry-stratified patient coverage requires an independently verified cohort denominator.',
     whatItDoes:
       'In type 1 diabetes, rogue T cells recognize beta-cell insulin fragments displayed on two main genetic HLA-DQ windows: HLA-DQ2.5/DQ8-trans presenting Hybrid Insulin Peptides (HIP11) and HLA-DQ8 presenting native Insulin B:9–23. Because one tiny binder cannot cleanly cap both without becoming sticky, Islet-SHIELD pairs two neutral-pI, cysteine-free miniproteins (QF09_pI2 + IsletSHIELD_Comp2_T006) in one cocktail to physically cover both TCR docking faces without shutting down the wider immune system.',
     labChances:
       'Both components are tiny (58 aa and 56 aa), cysteine-free, and inexpensive to synthesize together in E. coli — so a lab can test each half and the 1:1 mix in one plate. Component 1 (QF09_pI2) has stronger dual-engine support and passing 10 ns water MD, while Component 2 (T006) is a newer Protenix-v1 lead (12/12 on native InsB:9–23, 13/14 DQ8 off-targets quiet) whose parent still disagrees on Boltz-2 and OpenFold3 and carries a homodimer flag. Including 5 shipped Component 2 polish/Register-3 comparators alongside QF09_pI2 gives a high-information first bench screen.',
     positives: [
-      'Combined HLA-DQ coverage: pairing Component 1 (DQ2.5 / DQ8-trans / DQ2.2 + HIP11) with Component 2 (DQ8 + native WT InsB:9–23) reaches ~90% of European-ancestry T1D HLA-DQ risk alleles (Erlich 2008; Noble & Valdes 2011; lower in East Asian/African cohorts).',
+      'Dual HLA-DQ window targeting: pairing Component 1 (DQ2.5 / DQ8-trans / DQ2.2 + HIP11) with Component 2 (DQ8 + native WT InsB:9–23) addresses both major T1D HLA-DQ presentation grooves (Erlich 2008; Noble & Valdes 2011; Noble & Erlich 2012; quantitative ancestry-stratified patient coverage withheld pending a defined cohort denominator).',
       'Component 1 (QF09_pI2) clears C-peptide on DQ2.5 (0.162), CD43 (0.169), IGKV3 (0.154), 3/3 viral controls, 5/6 celiac peptides, Boltz-2 0.957–0.974 (H1 1–20 agrees 1.41–1.44 Å), and 10 ns OpenMM MD (2.87 Å, 85.3% retention vs CLIP1 3.81 Å / 0.8%).',
       'Component 2 (T006) locks 12/12 Protenix-v1 4-seed models on native InsB:9–23 (0.871–0.887, best-3-seed CL 0.88 Å, 83–85% 6DFX T1D3 TCR overlap) and rejects 13/14 HLA-DQ8 off-targets (CLIP1 12/12 0.11–0.23, 5/5 MS-eluted human self 0.13–0.23, 3/3 viral, InsA, C-pep, NULL 0.207).',
       'Cocktail cross-pairing check (T006 + QF09_pI2): OpenFold3 0.5.1 (Apache-2.0) scores 3/3 clean non-heterodimerizing (0.193–0.203) and local Boltz-2 scores 2/3 <=0.20 (0.171 / 0.195 / 0.378); both components are 0 Cys and 0 NG/NS/DG/DS.',
@@ -506,7 +506,7 @@ export const programs: ProgramProfile[] = [
     ],
     whatThisMeansForIslet1: {
       ifItWorks:
-        'Even when beta cells knock out their own HLA Class II flags, host scavenger cells still display insulin fragments on host HLA-DQ2.5, DQ8-trans, and DQ8 (Idea Graveyard GY-010). Turning Islet-SHIELD into a 2-component cocktail plugs the missing HLA-DQ8 patient gap (~90% European-ancestry T1D HLA-DQ coverage) and hits both HIP11 and native InsB:9–23 outside the graft — easing Hurdle 3’s shared indirect autoimmunity ceiling without extra DNA edits.',
+        'Even when beta cells knock out their own HLA Class II flags, host scavenger cells still display insulin fragments on host HLA-DQ2.5, DQ8-trans, and DQ8 (Idea Graveyard GY-010). Turning Islet-SHIELD into a 2-component cocktail addresses both HLA-DQ2.5/DQ8-trans and HLA-DQ8 presentation windows (ancestry-stratified patient coverage denominator pending independent verification) and hits both HIP11 and native InsB:9–23 outside the graft — easing Hurdle 3’s shared indirect autoimmunity ceiling without extra DNA edits.',
       gapsToAddress:
         'Verify that T006 stays monomeric alone and mixed with QF09_pI2 (SEC-MALS), settle the flagged look-alike peptides (Comp. 1: 3 peptides; Comp. 2: DQ8-glia-γ1a) and secondary-engine disagreement by SPR/BLI, and test native WT InsB:9–23 vs stabilized Register-3 mimotope binding.',
       wetLabNext:
@@ -557,7 +557,8 @@ export const programs: ProgramProfile[] = [
       { label: 'Wiles et al., Front. Immunol. 2021 (HIP11)', pmid: '34113344' },
       { label: 'Bergseng et al., Immunogenetics 2015 (DQ self-peptides)', pmid: '25502872' },
       { label: 'Erlich et al., Diabetes 2008 (HLA-DQ8/DQ2 T1D risk)', pmid: '18252895' },
-      { label: 'Noble & Valdes, CSH Perspect. Med. 2011 (HLA genetics)', pmid: '22229122' },
+      { label: 'Noble & Valdes, Curr. Diab. Rep. 2011 — Genetics of the HLA region in the prediction of type 1 diabetes', pmid: '21912932' },
+      { label: 'Noble & Erlich, Cold Spring Harb. Perspect. Med. 2012 — Genetics of type 1 diabetes', pmid: '22315720' },
     ],
     wetLabProtocol: {
       goal: 'Verify monomeric folding, non-aggregation in a 1:1 mix, and selective recombinant pMHC binding for both cocktail legs (DQ2.5/HIP11 and DQ8/native InsB:9–23).',
@@ -1272,6 +1273,14 @@ export const downloadGroups: DownloadGroup[] = [
         href: `${BUNDLE_BASE}/THIRD_PARTY_NOTICES.txt`,
         sizeLabel: fileSizeOf('THIRD_PARTY_NOTICES.txt'),
         format: 'TXT',
+      },
+      {
+        name: 'ERRATUM_CITATION_22229122.md (Governed v1.3 Companion Erratum)',
+        what: 'Governed companion erratum superseding the legacy misattributed HLA genetics citation (replaced by PMID 21912932 & PMID 22315720) and unsupported ancestry coverage estimates while keeping locked v1.3 SHA256SUMS.txt intact.',
+        path: 'ERRATUM_CITATION_22229122.md',
+        href: `${BUNDLE_BASE}/ERRATUM_CITATION_22229122.md`,
+        sizeLabel: formatBytes(2068),
+        format: 'MD',
       },
     ],
   },

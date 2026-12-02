@@ -29,16 +29,16 @@ describe('ASTRA evidence-connector audit regressions', () => {
     }
   });
 
-  it('ASTRA-02: null filter returns exact source-coded null outcomes (1,844) and M0096:O20 is mixed, not neutral', async () => {
+  it('ASTRA-02: null filter returns exact source-coded null outcomes (1,847) and M0096:O20 is mixed, not neutral', async () => {
     const all = await bundle.findings();
     const nullFindings = all.filter((f) => f.direction === 'null');
     const mixedFindings = all.filter((f) => f.direction === 'mixed');
     const unknownFindings = all.filter((f) => f.direction === 'unknown');
     const descriptiveFindings = all.filter((f) => f.direction === 'descriptive');
-    expect(nullFindings.length).toBe(1844);
-    expect(mixedFindings.length).toBe(3273);
+    expect(nullFindings.length).toBe(1847);
+    expect(mixedFindings.length).toBe(3275);
     expect(unknownFindings.length).toBe(540);
-    expect(descriptiveFindings.length).toBe(65);
+    expect(descriptiveFindings.length).toBe(68);
     expect(all.filter((f) => f.direction === 'neutral').length).toBe(0);
 
     const chung = await getStudy(bundle, '33569400');

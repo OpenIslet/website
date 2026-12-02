@@ -1823,7 +1823,9 @@
     ]
   },
   "wetlab_measurement_contract": {
-    "schema_version": "0.8.0",
+    "schema_version": "0.9.0",
+    "txnip_ko_prohibited": true,
+    "gy026_txnip_ko_prohibited": true,
     "source": "scripts/ingest_wetlab_results.py constant endpoint specifications",
     "minimum_se": 0.001,
     "missing_mean": "UNAVAILABLE",

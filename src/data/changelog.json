@@ -2,6 +2,78 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-02",
+    "title": "Wave-6 6th Arm (Arm Z-EnSC), Islet-SORT v2.0, exact 2^24 portfolio crosswalk & 25-study CEG expansion (IIP-0058)",
+    "summary": "Folded in IIP-0058 (DEC-139 / Gate 37 / GY-036): expands the Context-Evidence Graph by 25 verified studies (1,234 -> 1,259 studies, 14,397 findings, 2,602 links), stages 6th Arm Z-EnSC (holding GINS in Wave-7 reserve) and component-scoped Islet-SORT v2.0 (GP2 + ITGA1, promotion_authorized = false per GY-024), and publishes the audited exact 2^24 (16,777,216-state) Wave-6 staged computational portfolio crosswalk (71.79% 6-arm central / 70.60% locked / 70.16% 5-arm central / 63.47% 24-state pre-wet-lab average [62.00%–65.06%], keeping invariant Core 54.12% and v0.8.0 61.59% baselines unchanged with +0.00 pp live wet-lab credit).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Expanded context_evidence_graph_v1.json and layer1_context_evidence_graph_atlas.json by 25 verified Wave-6 studies (1,259 studies, 7,975 arms, 14,397 outcomes, 2,602 links) with fail-closed connector semantic-digest verification."
+      },
+      {
+        "kind": "added",
+        "text": "Published Gate 37 (docs/GATE-37-ARMZ-ENSC-ISLETSORT-V2-AND-2P24-PORTFOLIO-PROTOCOL.md), GY-036, and the audited exact 2^24 Wave-6 staged computational portfolio receipt (iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json), incorporating live Gate 0V bank-qualification interoperability (release_authorizing = false accepted strictly on BANK_QUALIFICATION_ONLY scope)."
+      },
+      {
+        "kind": "changed",
+        "text": "Updated /blueprint#odds transparently with the Wave-6 6-arm (71.79% modular / 70.60% locked) and 5-arm (70.16%) staged computational scenarios alongside the 63.47% 24-state pre-wet-lab average and invariant Wave-5 (66.57%), 5-arm (61.59%) and Core 3-design (54.12%) baselines."
+      }
+    ],
+    "contribution": "IIP-0058"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-02",
+    "title": "Wave-6 Foundry v2.0 H3 biologics (SHIELD-Fc, InvVax, INS-L82I, Cuff-v2) & Gate 32 debris-recall linkage (IIP-0057)",
+    "summary": "Folded in IIP-0057 (DEC-138 / Gate 36 / GY-035): stages four modular Foundry v2.0 H3 upgrades (SHIELD-Fc, InvVax, PE2max INS-L82I, Cuff-v2) with FASTA sequences, PDB interface coordinates, mandatory co-prerequisite linkage to Gate 34 and live Gate 32 whole-debris recall, and a post-review C-peptide kit allowlist fix removing Mercodia Insulin ELISA 10-1113-01.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published Gate 36 (docs/GATE-36-FOUNDRY-V2-SHIELD-INVVAX-INSL82I-CUFFV2-PROTOCOL.md), GY-035, openislet_foundry_v2_cuff_v2_and_shield_fc_v0.9.0.fasta, and rcsb_shield_interface_coords_v0.9.0.json."
+      },
+      {
+        "kind": "fixed",
+        "text": "Removed Mercodia 10-1113-01 (Insulin ELISA, <0.01% C-peptide cross-reactivity) from the authorized C-peptide kit allowlist (retaining Mercodia C-peptide kits 10-1136-01 and 10-1141-01) and published the governed v1.3 therapeutics citation/coverage erratum (ERRATUM_CITATION_22229122.md)."
+      }
+    ],
+    "contribution": "IIP-0057"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-02",
+    "title": "Wave-6 Route 4 laparoscopic omental bilayer fold-back & pre-implant ex vivo rest protocol (IIP-0056)",
+    "summary": "Folded in IIP-0056 (DEC-137 / Gate 35 / GY-034): stages Route 4 (laparoscopic omental bilayer fold-back + 18–24 h pre-implant ex vivo rest) as an optional surgical comparator against Route 3P, enforcing exact Decimal loading (<= 1,500 IEQ/cm^2) and GY-028 wall clearance (>= 7.5 µm), paired Day-14 post-omentectomy C-peptide extinction in partial responders, and live DEC-009 Pillar 1 + Pillar 2 alignment.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published Gate 35 (docs/GATE-35-ROUTE4-OMENTUM-AND-EXVIVO-REST-PROTOCOL.md), GY-034, and verify_iip0056_route4_omentum_and_exvivo_rest.py with exact Decimal steric/transport validation."
+      },
+      {
+        "kind": "fixed",
+        "text": "Aligned DEC-009 Pillar 1/2/3 naming verbatim with live DEC-009 (Pillar 1 3-cohort GLP humanized/immunodeficient mouse suite + Pillar 2 50-donor Chandler loop; Pillar 3 reserved strictly for the separate post-launch companion-dog cIslet-1 track)."
+      }
+    ],
+    "contribution": "IIP-0056"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-02",
+    "title": "Wave-6 v0.9.0 hygiene (TXNIP-KO removal), SafeCell-2.0 dual fail-safe & mini-FH / CD46 orthogonality (IIP-0055)",
+    "summary": "Folded in IIP-0055 (DEC-136 / Gate 34 / GY-033): removes GY-026-prohibited TXNIP-KO cleanly into wetlab_endpoint_contract_v0.9.0.json and the regenerated 336-hour Layer-4 atlas, reconciles all 6 canonical arms under live GY-030 5-lineage Gate 0V whole-graft release, and registers Gate 34 anchoring SafeCell-2.0 to live Blueprint §7 OQ-012 (k = 0, n_eff >= 299,573,228, U95 <= 1e-8) plus mini-FH / CD46 dual-axis complement verification.",
+    "changes": [
+      {
+        "kind": "changed",
+        "text": "Published wetlab_endpoint_contract_v0.9.0.json (zero TXNIP-KO), regenerated layer4_tissue_and_metabolic_twin_atlas.json via live 336-hour PDE verification, and reconciled all 6 canonical arms in islet1_product_definitions_v0.8.0.json and the production empty-dossier Gate 0V producer."
+      },
+      {
+        "kind": "added",
+        "text": "Published Gate 34 (docs/GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md), GY-033, and islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta preserving live Gate 32 and Gate 33 untouched."
+      }
+    ],
+    "contribution": "IIP-0055"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-02",
     "title": "Pre-differentiation 5% O2 hPSC priming evidence & optional Stage-0 comparator note (Jennings 2026 / IIP-0054)",
     "summary": "Community submission by Hayley (@hsmosshs; IIP-0054 / DEC-135, Added evidence, Stage-0 Signal badge, Zero-LIMS-Touch, +0.00 pp live odds): publishes docs/PREDIFF-HYPOXIA-PRIMING-QUALIFICATION-NOTE.md logging post-freeze primary study Jennings et al. 2026 (Front. Cell Dev. Biol. 14:1999784, 27 Nov 2026, doi:10.3389/fcell.2026.1999784, GEO GSE350355) and Forsyth et al. 2006 (PMID:16571074) strictly as an optional zero-edit 72 h 5% O2 pre-Stage-1 hPSC priming comparator—explicitly prohibited in mature Stage 6/7 (Wang 2025, PMID:40404627) and fail-closed gated on calibrated Gate Resp-1 GSIS / basal OCR, spare respiratory capacity, >= 15.0 mmHg worst-face oxygen, Rule S8 two-pulse + glucagon rescue, and conditional GY-019 stability—while documenting five full-text caveats (lower spare respiratory capacity, elevated proton leak, lower COX II and PCSK1, static-only GSIS in single-line 6-stage HUES8, Week-1-only transient mouse separation, and 2% O2 3D spinner toxicity).",
     "changes": [

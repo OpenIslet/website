@@ -184,6 +184,257 @@ const isRedacted = (s) => typeof s === 'string' && (s.startsWith('[REDACTED_') |
 // Read Context-Evidence Graph v1 (SOLE live evidence source — zero Ring-1 reads!)
 // ---------------------------------------------------------------------------------------------------------------
 const ceg = readJson('data/extracted/context_evidence_graph_v1.json');
+// Audit R6-01, R7-01 & R8-01: Unconditional canonical ID parity, global edge uniqueness, non-map-key trigger,
+// exact cardinality, full study digest (INCLUDING dec124_certification_status), AND phase-specific governed
+// approval receipt verification (identity, authority, phase, approved_wave6_graph_digest) BEFORE granting
+// any publication certification authority or writing any bundle/summary export!
+const WAVE6_PINNED_QIDS = new Set(["PMID:1334978", "PMID:17130499", "PMID:17503968", "PMID:21912932", "PMID:22315720", "PMID:23572523", "PMID:23616575", "PMID:23935835", "PMID:30449685", "PMID:32433410", "PMID:33722583", "PMID:34033222", "PMID:35046043", "PMID:35725270", "PMID:36560629", "PMID:37106062", "PMID:37306457", "PMID:37679570", "PMID:38135691", "PMID:38768856", "PMID:38848367", "PMID:39647511", "PMID:40066448", "PMID:41118637", "PMID:8384206"]);
+const WAVE6_PINNED_PMIDS = new Set(["1334978", "17130499", "17503968", "21912932", "22315720", "23572523", "23616575", "23935835", "30449685", "32433410", "33722583", "34033222", "35046043", "35725270", "36560629", "37106062", "37306457", "37679570", "38135691", "38768856", "38848367", "39647511", "40066448", "41118637", "8384206"]);
+const WAVE6_ACTIVE_CERTIFICATION_PHASE = "STAGED_PRE_FOLDIN";
+const WAVE6_EXPECTED_STUDY_CERT_STATUS = "STAGED_TYPED_DELTA_PENDING_FULL_GRAPH_REBUILD";
+const WAVE6_EXPECTED_APPROVED_CERT_EDGE_IDS = [];
+const WAVE6_APPROVAL_SCHEMA_VERSION = "wave6_certification_approval_receipt_v1";
+const WAVE6_APPROVAL_AUTHORITY_ID = "OPENISLET_DEC124_RELEASE_GOVERNANCE_V1";
+const WAVE6_PINNED_APPROVAL_RECEIPTS = {"W6-DEC124-APPROVAL-STAGED-PRE-FOLDIN-MAT-V1": {"approval_authority_id": "OPENISLET_DEC124_RELEASE_GOVERNANCE_V1", "approval_receipt_id": "W6-DEC124-APPROVAL-STAGED-PRE-FOLDIN-MAT-V1", "approved_cert_eligible_edge_ids": [], "approved_certification_phase": "STAGED_PRE_FOLDIN", "approved_wave6_graph_digest": "693f33c2342b555d8b10b06117c30dcd581182855ea3ba373ddb9cee84866a0d", "expected_study_certification_status": "STAGED_TYPED_DELTA_PENDING_FULL_GRAPH_REBUILD", "graph_representation": "materialized", "publication_certification_granted": false, "receipt_sha256": "fb9206912ddc219a0f7fe8ad98889510c9c6482070d7b716db448201a356f610", "schema_version": "wave6_certification_approval_receipt_v1"}, "W6-DEC124-APPROVAL-STAGED-PRE-FOLDIN-RAW-V1": {"approval_authority_id": "OPENISLET_DEC124_RELEASE_GOVERNANCE_V1", "approval_receipt_id": "W6-DEC124-APPROVAL-STAGED-PRE-FOLDIN-RAW-V1", "approved_cert_eligible_edge_ids": [], "approved_certification_phase": "STAGED_PRE_FOLDIN", "approved_wave6_graph_digest": "76ce65551d935b306908746fdf1182b9dc09c630e60e09afe80eb25fa2103b1e", "expected_study_certification_status": "STAGED_TYPED_DELTA_PENDING_FULL_GRAPH_REBUILD", "graph_representation": "raw", "publication_certification_granted": false, "receipt_sha256": "928817167f0974b41e99dcd541a5ea9e168aaa6e9f715ce597fb97bf1043a130", "schema_version": "wave6_certification_approval_receipt_v1"}};
+const WAVE6_PINNED_STUDY_SEMANTIC_DIGESTS = {"PMID:1334978": {"materialized_sha256": "9c1066e254716db374627dfa342602167d799b31a485c4cf13e2406f1dab63ce", "raw_sha256": "d02fb0248e2daa1c20c2b17b14cfe7586d0e3d8fd22e23f1eff2d97540586376"}, "PMID:17130499": {"materialized_sha256": "ccc6ac81dc03142c626a0852a323a346f3ad4b7a93fafd2d9398c703f4c8ef2b", "raw_sha256": "66ddeb50ff8c18baaaac2547ac3612c3938b960139acb3efe17765843768b8db"}, "PMID:17503968": {"materialized_sha256": "f385f65aa34d7c54c66165c5d95fd4ec6a20986c83dab93f2e19d7116a84aa22", "raw_sha256": "7c93b6dfd612874e87d91567f5a09f1af9364641996eb6360e34d8f83ca642ef"}, "PMID:21912932": {"materialized_sha256": "630a192680ac2ec2af50b6f18fac728749773444392625374adfbccff6a75ccf", "raw_sha256": "901e5c58e388d52056d0247502cbfe390fb443e707f904c1ec5c17cb55bc9132"}, "PMID:22315720": {"materialized_sha256": "ce2f1aceffc58ebdbfb795444783d2413b4ad1a22c233d12777a0bf8dc88215c", "raw_sha256": "e79513940edc1459151a7363f9b460d342feeef899feb9308680a3cc6e379807"}, "PMID:23572523": {"materialized_sha256": "1b2adf8f6f315f93ffe5a478cc9d04c9bdc0efd874a0479373af764812f4fb4f", "raw_sha256": "7cf423deb2f49c233e8d4b8d9203813a0876cec0a6ba9073067169f5def31d2b"}, "PMID:23616575": {"materialized_sha256": "205d5fd43aca3066b1af6fc4bddda27874fab28415db23aa75df9e8f6fced544", "raw_sha256": "0c3d40ac4aa4fb862c4ab132af4ba5905a265acc98ba3d2d0b258027a6f7b95f"}, "PMID:23935835": {"materialized_sha256": "272e32dc8601c31468f39dfbfa760b411604f2e464cce580ec5b12a0b8cb1716", "raw_sha256": "25ed11de01f56ec5a99363926437f2efbf69b76cceaaa03c1dce98aa371a6878"}, "PMID:30449685": {"materialized_sha256": "251e1a567213b9f46580671a6b9c3671cd568d2e802079748c3cd6dd673f3a1d", "raw_sha256": "3cf011e1f9c625daf086ddc01d9e5e611ac6c3335ac1b21e85d7ed148abe2390"}, "PMID:32433410": {"materialized_sha256": "aed5630abe0a315f2df2f36740c17ce97a9f6b1b959ac6cc0682c8d753a7870f", "raw_sha256": "0b468b0f2ec3b623af633c8853d1353fcc7b9f732b22ec94fc622add8a5584df"}, "PMID:33722583": {"materialized_sha256": "b3758d3fc560296b8796940021bac289723662413d6eaf72f39f1b07bdee20ee", "raw_sha256": "ce6c6c998b07064367637593ec6d29c8a782b283f3e65db533dc54696d816486"}, "PMID:34033222": {"materialized_sha256": "652a728d8ac3357b11216e8dd6f5493e96813a97a524212691c51facf7c7aa6b", "raw_sha256": "162cba7a1d36d56f9fee83e3ee4ba9c2b6278ffaa104ec82ab9441e6c0ae4014"}, "PMID:35046043": {"materialized_sha256": "d90d2e562452ee1d24ae05b48cdcaf4abdba1ffe96280ebcfcdee580ad8fd2e7", "raw_sha256": "928537acfa8170c7cb9d50562f448fc4c2b547facf5b91c66f8f464b00cfddae"}, "PMID:35725270": {"materialized_sha256": "154bc5a6ecd30fbcdabfb1ca53dde823e0a3a20504128b8d8ec0f5ea08306d6e", "raw_sha256": "5231b4e1cbca39f502aa4c37357b84fca27a6c47ece3a5d40f19d97c898a6a86"}, "PMID:36560629": {"materialized_sha256": "b30f3a6294869abfcb8ad666384df0b4c9f763a90f3a9ba13c89edaf403cc192", "raw_sha256": "f0c697c561a8c352a8317e7f165f24a11540b9b441b4db3dc60d90eb03b43bd3"}, "PMID:37106062": {"materialized_sha256": "e27694b11e637fa82a4531581cc07a122c41c8d5e4a5e90e5c9146e978170e61", "raw_sha256": "6c5719d46e0d5eec5692aa36f31e10124234f0fecf96b2668becc0966ce3cf3a"}, "PMID:37306457": {"materialized_sha256": "703180d5b13d2a4e982492c1485cd7a7bd2af5770abd223c1a6da322cf6fe2f0", "raw_sha256": "53868b678d640fee0275782b7e7000308b79b4c916d556e69d06c132ea2c3c11"}, "PMID:37679570": {"materialized_sha256": "41ed9b5c9812dd865be0246ed85b9e8c929f8d946002f2641eca74385ae845f9", "raw_sha256": "aa9cf320bc4b671f7fb9e4778f7f61e44f7dbc6ad21d11af53f7aacb52b1caa8"}, "PMID:38135691": {"materialized_sha256": "0495775d19227826b70d203b25a3ac6d8fe49f3d48f939a2c977da6bb5c5edb4", "raw_sha256": "b1cb648fe33ae6351d25b4a1003210984fdea79939a541e1ed8febf730dc601e"}, "PMID:38768856": {"materialized_sha256": "d1a08c16bfe2772ae3262ae4a9ec27b0dc571f3acd0d1480c8e1173dbd2d518c", "raw_sha256": "70458024db33cbfd0dc4c5963fa87f6b74e04d55877d95bd1240d9ffc135714a"}, "PMID:38848367": {"materialized_sha256": "98708904395a67a2351c46572eb71b671542a3fb7aa0c0ba52d8e35c94066905", "raw_sha256": "ad9b05db87ebef742ed9f652875cf09d5a1ac45a801591df4da062aee11978e6"}, "PMID:39647511": {"materialized_sha256": "df8e0d89de3eb7496dadcbdff0fc25d45e207d1cfb331376fc4f175b760a9769", "raw_sha256": "2368cceb3875601cb9c3cc85765760ec75c6a636bff420ddf93ae6195132a515"}, "PMID:40066448": {"materialized_sha256": "1b6b2e6c5e21a8a028100482cd2933be43d2506284943e7debc02bcf418224bd", "raw_sha256": "74f0c3c0c5840d287ba6cb8ed2386c2cd13201a73a0f4b57c45aed1879e40a9f"}, "PMID:41118637": {"materialized_sha256": "7418decd56df55b92995351e488b8e1c65601837527b15282207922c048b3a7e", "raw_sha256": "ef4902e04ac86fbb74b695493366c79360ba67fe390e03341ff3f5427af1cf5b"}, "PMID:8384206": {"materialized_sha256": "5ff77691f6e6dc4afe863e0fbc582fcbec3c0ef39ff2fc593018503c0c74c5bb", "raw_sha256": "13c14db277d1af6f14da16e592f7cbd54f21404514fc72aa085fd14040124b04"}};
+const WAVE6_PINNED_ARM_SEMANTIC_DIGESTS = {"VAR:PMID:1334978:A0_thbd_wt_oxidants": {"materialized_sha256": "d4a212b5350042657098e12e630e24388e4e9b1eed093a606ea0a2c58177f14d", "raw_sha256": "d4a212b5350042657098e12e630e24388e4e9b1eed093a606ea0a2c58177f14d"}, "VAR:PMID:1334978:A1_thbd_met388_mutant_oxidants": {"materialized_sha256": "7b37a22982419af9cd3c99b50920a84c928ba8a146ed418f36d78c0eeb19b3b2", "raw_sha256": "7b37a22982419af9cd3c99b50920a84c928ba8a146ed418f36d78c0eeb19b3b2"}, "VAR:PMID:17130499:A0_rat_islets_glucose_20mM_ctrl": {"materialized_sha256": "59c5f0ac90a014d7b121a5ce002acfbdb61cce80d7e3f3d918fe2b9f12b16027", "raw_sha256": "59c5f0ac90a014d7b121a5ce002acfbdb61cce80d7e3f3d918fe2b9f12b16027"}, "VAR:PMID:17130499:A1_rat_islets_ca_blockers": {"materialized_sha256": "714074aaee774f69d1abf3afaa95995bfaa071995ea85d08049de4cb678bcc9f", "raw_sha256": "714074aaee774f69d1abf3afaa95995bfaa071995ea85d08049de4cb678bcc9f"}, "VAR:PMID:17503968:A0_human_islets_glucose_ctrl": {"materialized_sha256": "910022b03a3e268f49dc042908b8833e66daa42c3de6ceb2d2be6a9c5e5cc409", "raw_sha256": "910022b03a3e268f49dc042908b8833e66daa42c3de6ceb2d2be6a9c5e5cc409"}, "VAR:PMID:17503968:A1_human_islets_dz_secretion_fig5": {"materialized_sha256": "1fb8bf5f84bcd2f792ed46ae0c6d2a0597d46ec349bccaa59ed31d4f02e6ffc8", "raw_sha256": "1fb8bf5f84bcd2f792ed46ae0c6d2a0597d46ec349bccaa59ed31d4f02e6ffc8"}, "VAR:PMID:17503968:A2_human_islets_dz_ca2_fig6": {"materialized_sha256": "22e186a70c23ea989e826206f26134bb8e50d9e3f932562783e3d97b4e898a68", "raw_sha256": "22e186a70c23ea989e826206f26134bb8e50d9e3f932562783e3d97b4e898a68"}, "VAR:PMID:17503968:A3_rodent_islets_channel_blockers": {"materialized_sha256": "6670bb04022c43d827b2c4f5e07e796417b5172d6fb27706b03e8b0166e08cf5", "raw_sha256": "6670bb04022c43d827b2c4f5e07e796417b5172d6fb27706b03e8b0166e08cf5"}, "VAR:PMID:21912932:A1_human_t1d_hla_epidemiology_review": {"materialized_sha256": "f45ad666ca6cc01d3373971c4704405f1d7e51f3d1a23e74645016aaac26910c", "raw_sha256": "f45ad666ca6cc01d3373971c4704405f1d7e51f3d1a23e74645016aaac26910c"}, "VAR:PMID:22315720:A1_human_t1d_gwas_review": {"materialized_sha256": "258ad081188eb66cec4b1efdf5dd3089f81d5c2e02008edb4c2f2128b976978e", "raw_sha256": "258ad081188eb66cec4b1efdf5dd3089f81d5c2e02008edb4c2f2128b976978e"}, "VAR:PMID:23572523:A0_wt_casp9_apaf1": {"materialized_sha256": "dd727daa03d6edc7191621725e64b2861ef02be6e7f84ef6065ca94a6c2a2405", "raw_sha256": "dd727daa03d6edc7191621725e64b2861ef02be6e7f84ef6065ca94a6c2a2405"}, "VAR:PMID:23572523:A1_casp9_tm_apaf1": {"materialized_sha256": "dfb49dd74fd8782c086d1f44c664e7d89c05e0de7e67e608b09d19737be6e79b", "raw_sha256": "dfb49dd74fd8782c086d1f44c664e7d89c05e0de7e67e608b09d19737be6e79b"}, "VAR:PMID:23616575:A0_full_length_fh_ctrl": {"materialized_sha256": "3034397fb72b7c97703ff989fef87156eafbf7f09a054791305c4cb2f30f6274", "raw_sha256": "3034397fb72b7c97703ff989fef87156eafbf7f09a054791305c4cb2f30f6274"}, "VAR:PMID:23616575:A1_soluble_minifh_ap_elisa": {"materialized_sha256": "2a51282c7b0284f06308f6192fc79dabc0f34c4be731c1acbd6063cf2c32fc66", "raw_sha256": "2a51282c7b0284f06308f6192fc79dabc0f34c4be731c1acbd6063cf2c32fc66"}, "VAR:PMID:23616575:A2_soluble_minifh_pnh_rbc": {"materialized_sha256": "d2c6e211e920e8ccb0a6ac2a4d7d2c40383ce2783772dfe0e53a207bc5e84049", "raw_sha256": "d2c6e211e920e8ccb0a6ac2a4d7d2c40383ce2783772dfe0e53a207bc5e84049"}, "VAR:PMID:23935835:A0_rat_vehicle_ctrl": {"materialized_sha256": "78a19d7acb686ef9fe92e77a0e69a905caab15080bc566ce69b4ed8abe82bd9d", "raw_sha256": "78a19d7acb686ef9fe92e77a0e69a905caab15080bc566ce69b4ed8abe82bd9d"}, "VAR:PMID:23935835:A1_rat_22h_dz_325uM": {"materialized_sha256": "f7d7656c56b4305c0621f0a3e78d12804732939f846e3ae1d2a7807c20eb5326", "raw_sha256": "f7d7656c56b4305c0621f0a3e78d12804732939f846e3ae1d2a7807c20eb5326"}, "VAR:PMID:23935835:A2_human_pilot_22h_dz_325uM": {"materialized_sha256": "abb9c560d49ce2a73f0f129ff1eed41c882abed5e2caae0e8bca13f22f7b3eda", "raw_sha256": "abb9c560d49ce2a73f0f129ff1eed41c882abed5e2caae0e8bca13f22f7b3eda"}, "VAR:PMID:23935835:A3_human_pilot_vehicle_ctrl": {"materialized_sha256": "8bf6c2505eb85f3b2b0b2cf0cfbb20b22817d28ed04d255425f7ba82ba34a5ab", "raw_sha256": "8bf6c2505eb85f3b2b0b2cf0cfbb20b22817d28ed04d255425f7ba82ba34a5ab"}, "VAR:PMID:23935835:A4_human_48h_dz_325uM_xenograft": {"materialized_sha256": "11543b292527145bc56471ea8ba4042a4badf62898917c37162a86638c191e05", "raw_sha256": "11543b292527145bc56471ea8ba4042a4badf62898917c37162a86638c191e05"}, "VAR:PMID:23935835:A5_human_48h_naoh_ctrl_xenograft": {"materialized_sha256": "e93741ad7da9037fda720adca538deae46aec13e49dc9cbc31242d968dee3319", "raw_sha256": "e93741ad7da9037fda720adca538deae46aec13e49dc9cbc31242d968dee3319"}, "VAR:PMID:30449685:A1_human_adult_islets_ntpdase3": {"materialized_sha256": "8ddf3f8d4e674c85d9762ca69a01f3fde555e2dc0b616fd028ff80cda5f3961b", "raw_sha256": "8ddf3f8d4e674c85d9762ca69a01f3fde555e2dc0b616fd028ff80cda5f3961b"}, "VAR:PMID:30449685:A2_human_islets_mouse_imaging": {"materialized_sha256": "f940eca4503947bfa7ce639aa1d82d84831412daca77aeb505117576e40cfd77", "raw_sha256": "f940eca4503947bfa7ce639aa1d82d84831412daca77aeb505117576e40cfd77"}, "VAR:PMID:32433410:A0_nhp_pancreas_uw_ctrl_8h": {"materialized_sha256": "3c32401aa7405caa6c864035f2dfa3336a460ac118d80c19631ff03aec64aed7", "raw_sha256": "3c32401aa7405caa6c864035f2dfa3336a460ac118d80c19631ff03aec64aed7"}, "VAR:PMID:32433410:A1_nhp_pancreas_uw_150uM_dz_8h": {"materialized_sha256": "f053c48cf6d459bdd7e7f5b0a1f15e52ef1d418f571e0b9be8d2de621f1d101a", "raw_sha256": "f053c48cf6d459bdd7e7f5b0a1f15e52ef1d418f571e0b9be8d2de621f1d101a"}, "VAR:PMID:32433410:A2_diabetic_mouse_dz_nhp_graft": {"materialized_sha256": "fb53596ef9048296d90ad1047f857efd59c7b44e6b99a19e25299f5471f35f8c", "raw_sha256": "fb53596ef9048296d90ad1047f857efd59c7b44e6b99a19e25299f5471f35f8c"}, "VAR:PMID:32433410:A3_diabetic_mouse_uw_ctrl_graft": {"materialized_sha256": "83154b534a5df0947dca4d45ef17c0a8c5ae7d92390ae377830a685978952bf5", "raw_sha256": "83154b534a5df0947dca4d45ef17c0a8c5ae7d92390ae377830a685978952bf5"}, "VAR:PMID:33722583:A0_celiac_placebo_iv": {"materialized_sha256": "f11c7e8f592d77b1bffa2c3d56cb336003805aa09aba0fcae7a9afe93d149d74", "raw_sha256": "f11c7e8f592d77b1bffa2c3d56cb336003805aa09aba0fcae7a9afe93d149d74"}, "VAR:PMID:33722583:A1_celiac_tak101_iv": {"materialized_sha256": "3e3c1e2dd01bf585dd485e712b9b7ae3f7b4e0cee2c0e7e481134be9c1076d20", "raw_sha256": "3e3c1e2dd01bf585dd485e712b9b7ae3f7b4e0cee2c0e7e481134be9c1076d20"}, "VAR:PMID:34033222:A0_tpiat_placebo_7d": {"materialized_sha256": "d5fc9530050e5eb8f97a02462fc00545cbe873a23d5da4fc3663afd316566ca1", "raw_sha256": "d5fc9530050e5eb8f97a02462fc00545cbe873a23d5da4fc3663afd316566ca1"}, "VAR:PMID:34033222:A1_tpiat_reparixin_7d": {"materialized_sha256": "56e39764a9538d1d26137823b30508fbb4a3f0472b879daa1c705f9990578cfd", "raw_sha256": "56e39764a9538d1d26137823b30508fbb4a3f0472b879daa1c705f9990578cfd"}, "VAR:PMID:35046043:A0_cvb3_cd55_nonbinding_isolates": {"materialized_sha256": "60470cf5d8bb2f58bb51c5b963aa775f4ec8801010ea3eeb565720ddde9b0c20", "raw_sha256": "60470cf5d8bb2f58bb51c5b963aa775f4ec8801010ea3eeb565720ddde9b0c20"}, "VAR:PMID:35046043:A1_cvb3_cd55_binding_isolates": {"materialized_sha256": "fba29413bcc9f66c741d88799cad45d8efc7fc94853c25f5d1bb5c87c4b2d924", "raw_sha256": "fba29413bcc9f66c741d88799cad45d8efc7fc94853c25f5d1bb5c87c4b2d924"}, "VAR:PMID:35725270:A0_nod_single_antigen_cnp": {"materialized_sha256": "25f56b82e8d3b47fa025dd6ba3cde1f89942303532ab8f2e08a1bae1adc7c08d", "raw_sha256": "25f56b82e8d3b47fa025dd6ba3cde1f89942303532ab8f2e08a1bae1adc7c08d"}, "VAR:PMID:35725270:A1_nod_cnp_t1d_3protein": {"materialized_sha256": "cbb093f58c36135215dd3153c82316eebe03a01f8c8a2dc500700e4d58af03a7", "raw_sha256": "cbb093f58c36135215dd3153c82316eebe03a01f8c8a2dc500700e4d58af03a7"}, "VAR:PMID:36560629:A0_e6_cd55_pose_comparator": {"materialized_sha256": "5e57b1c1a242bed3867685529bfd42c179b34f0442f34d4a7eed59071c82bfa3", "raw_sha256": "5e57b1c1a242bed3867685529bfd42c179b34f0442f34d4a7eed59071c82bfa3"}, "VAR:PMID:36560629:A1_e11_cd55_scr1_4": {"materialized_sha256": "7edc400b6398fe8a615ef71e981017fd3b113d7201a586cc84df62ab2c16f44a", "raw_sha256": "7edc400b6398fe8a615ef71e981017fd3b113d7201a586cc84df62ab2c16f44a"}, "VAR:PMID:37106062:A1_human_gastric_gins_in_vitro": {"materialized_sha256": "96dcf1b9f114cf4dec8638deb2cae467b09557f01291196131d6b96aa13eccaf", "raw_sha256": "96dcf1b9f114cf4dec8638deb2cae467b09557f01291196131d6b96aa13eccaf"}, "VAR:PMID:37106062:A2_gins_diabetic_mouse_xenograft": {"materialized_sha256": "029bd6d285597a81245147a00a2d9fd1e2d6355898b1dcb0c56f2c2a81f73840", "raw_sha256": "029bd6d285597a81245147a00a2d9fd1e2d6355898b1dcb0c56f2c2a81f73840"}, "VAR:PMID:37306457:A0_mouse_lip_c3_cd11b_dko": {"materialized_sha256": "ac4fe0a0bc41554eb0b91df7a9771e47680aab469572b45ae85f10053e0e9f37", "raw_sha256": "ac4fe0a0bc41554eb0b91df7a9771e47680aab469572b45ae85f10053e0e9f37"}, "VAR:PMID:37306457:A1_mouse_lip_minifh_or_fh19_20": {"materialized_sha256": "3092f61f38406182c510f59ff028d6b25e221c5320535939979a3792f888fcd1", "raw_sha256": "3092f61f38406182c510f59ff028d6b25e221c5320535939979a3792f888fcd1"}, "VAR:PMID:37679570:A1_nhp_pgal_siv_vax": {"materialized_sha256": "9269a8254406dabb07a835b3e185ac44684f364f3947a998e5e2d4d79f84d98b", "raw_sha256": "9269a8254406dabb07a835b3e185ac44684f364f3947a998e5e2d4d79f84d98b"}, "VAR:PMID:37679570:A2_mouse_eae_pgal": {"materialized_sha256": "a08297bfa19c9ab5963968a07b1126684a8f24124492f2b84a8d1bd0b3f6a8db", "raw_sha256": "a08297bfa19c9ab5963968a07b1126684a8f24124492f2b84a8d1bd0b3f6a8db"}, "VAR:PMID:38135691:A1_donq52_gluten_phla_in_vitro": {"materialized_sha256": "73acb4075d031eb866e4db0b13ab6ff0632f0b943825d09ff17095ad38d84baf", "raw_sha256": "73acb4075d031eb866e4db0b13ab6ff0632f0b943825d09ff17095ad38d84baf"}, "VAR:PMID:38135691:A2_dq25_tg_mouse_donq52_sc": {"materialized_sha256": "97dc671068b1385511290d9b4753042488c5bf983c54041faaf175f15e384b6f", "raw_sha256": "97dc671068b1385511290d9b4753042488c5bf983c54041faaf175f15e384b6f"}, "VAR:PMID:38768856:A0_celiac_pbmc_spvl3_ctrl": {"materialized_sha256": "7b52c7133ef92b805debd0908764522d118ccb3db8fa404f08bd17d6601f1bed", "raw_sha256": "7b52c7133ef92b805debd0908764522d118ccb3db8fa404f08bd17d6601f1bed"}, "VAR:PMID:38768856:A1_celiac_pbmc_donq52": {"materialized_sha256": "e47ba69a517b381d4b5f6450c227f547728d461732fd71f140082b0f78da88b5", "raw_sha256": "e47ba69a517b381d4b5f6450c227f547728d461732fd71f140082b0f78da88b5"}, "VAR:PMID:38848367:A0_oxidative_islets_plasma_thrombin": {"materialized_sha256": "85c6e011e1b63386eb63cae888df042432e440295e55d0a8f8628a8b5afcd0e9", "raw_sha256": "85c6e011e1b63386eb63cae888df042432e440295e55d0a8f8628a8b5afcd0e9"}, "VAR:PMID:38848367:A1_nhp_omentum_ppcn_autograft": {"materialized_sha256": "b78b535202b119a177e0dd2d888b5cb07f32452fe60a02cd82823bc287ca2e8e", "raw_sha256": "b78b535202b119a177e0dd2d888b5cb07f32452fe60a02cd82823bc287ca2e8e"}, "VAR:PMID:38848367:A2_nhp_omentum_ppcn_scaffold_only": {"materialized_sha256": "df3ca53de5d3074e3578c559fe2b6be57221c88a2fd84b10ceb04a2f12d37036", "raw_sha256": "df3ca53de5d3074e3578c559fe2b6be57221c88a2fd84b10ceb04a2f12d37036"}, "VAR:PMID:38848367:A3_oxidative_islets_ppcn": {"materialized_sha256": "2d1c859baacc6e31afa25e60fa80b7b79b77fe51eaa5defe21e2588bf504a56f", "raw_sha256": "2d1c859baacc6e31afa25e60fa80b7b79b77fe51eaa5defe21e2588bf504a56f"}, "VAR:PMID:39647511:A1_nhp_csl040_iv_500mgkg": {"materialized_sha256": "7a0da171a9e3722d2af1529a11cd9eaebf94815f90c0812ca59ea837d5ac1fa5", "raw_sha256": "7a0da171a9e3722d2af1529a11cd9eaebf94815f90c0812ca59ea837d5ac1fa5"}, "VAR:PMID:39647511:A2_rat_csl040_iv_500mgkg": {"materialized_sha256": "67610edec7431e9ff4e03002d925e48f94e4650c034a8691034e06bbbd05f7d5", "raw_sha256": "67610edec7431e9ff4e03002d925e48f94e4650c034a8691034e06bbbd05f7d5"}, "VAR:PMID:39647511:A3_human_in_vitro_cra": {"materialized_sha256": "ba9967508b50e3a427188ce71d04ec2bd6f1d8fabd23d9c78cd117a65ac3ac19", "raw_sha256": "ba9967508b50e3a427188ce71d04ec2bd6f1d8fabd23d9c78cd117a65ac3ac19"}, "VAR:PMID:40066448:A0_mouse_cns_blimp1_il10_ko": {"materialized_sha256": "975d2d54b28df0c1fb86c1e61bc224c19438b0eed8de133cb9f55431b1743ba2", "raw_sha256": "975d2d54b28df0c1fb86c1e61bc224c19438b0eed8de133cb9f55431b1743ba2"}, "VAR:PMID:40066448:A1_mouse_cns_pmhcii_np_withdrawal": {"materialized_sha256": "5b9c144a76b5d66eb9bc76aedb47da9101aab312deae4e5d991aab34bc6aadeb", "raw_sha256": "5b9c144a76b5d66eb9bc76aedb47da9101aab312deae4e5d991aab34bc6aadeb"}, "VAR:PMID:41118637:A0_nod_wt_ctrl": {"materialized_sha256": "78ec8e76b7ed942fc82e68f91769b3d944f5752920727fb42e579c356f718166", "raw_sha256": "78ec8e76b7ed942fc82e68f91769b3d944f5752920727fb42e579c356f718166"}, "VAR:PMID:41118637:A1_human_cpep_l_to_i_catd": {"materialized_sha256": "217071acd2819c8009acd4ee9667fa31b2e4fcd70003d238dd4db1b53016c094", "raw_sha256": "217071acd2819c8009acd4ee9667fa31b2e4fcd70003d238dd4db1b53016c094"}, "VAR:PMID:41118637:A2_nod_ins2_i_i_ki": {"materialized_sha256": "be536993e18dbc360d78a5001ba88973cb8f584dee50a42f4ef8578f540f4afd", "raw_sha256": "be536993e18dbc360d78a5001ba88973cb8f584dee50a42f4ef8578f540f4afd"}, "VAR:PMID:8384206:A0_thbd_wt_and_other_loop_mutants": {"materialized_sha256": "fc1d70f1efd9e3566acacc20b4733e3bbbebb61c191706a9be4159a172b38eea", "raw_sha256": "fc1d70f1efd9e3566acacc20b4733e3bbbebb61c191706a9be4159a172b38eea"}, "VAR:PMID:8384206:A1_thbd_met388leu_kinetics": {"materialized_sha256": "97cf59edb3d6d23f6be88b7b3addc5b1c09e9c8535b0348aa1308ccf82bbdc5b", "raw_sha256": "97cf59edb3d6d23f6be88b7b3addc5b1c09e9c8535b0348aa1308ccf82bbdc5b"}};
+const WAVE6_PINNED_OUTCOME_SEMANTIC_DIGESTS = {"PMID:1334978:O1": "50258124a15586f79e1aad13f17b0cdeb018057669b74b8825a3227d4542dadc", "PMID:17130499:O1": "8d7897b49299710834d5c4c71c1ec4db5f7763f0d9f4c0e009ba1855c19a368c", "PMID:17503968:O1": "d903c886f1f388e5ca5d03a413a7f021b0bec257ef27a7e45cb4ed2f774fb4a9", "PMID:17503968:O2": "28b506bef183a1de3037b09bb23536ca9c4b857a37b78160c8e16bb2c4468db6", "PMID:17503968:O3": "b112d29e02e4864044316f121f28bc754a07b86ddf78a386d42bf98fcc07479a", "PMID:21912932:O1": "bd90353ba8f242efebfb694081ab7c7c16c8b8057768b9b5181637587b5444e9", "PMID:22315720:O1": "b3e808d870cd8dc2e2fcd8ad3de53a83ea3b1ea2c9d58e6494e39c75e3f2c2fc", "PMID:23572523:O1": "115fa79e0db8ce9ce423bb5bf949e7096fd4266410191697021761b917ecb0a1", "PMID:23572523:O2": "7944f79f5e3d2d9a9c5ffa0ac2bd3d66d1a18a200fdc73c1d4d0b410b4351907", "PMID:23616575:O1": "46fa3d3d2e7d4c36e5e539d46075fb5b3ca05bdfea6567def87b0e438c6db4f6", "PMID:23616575:O2": "245e2eca149b0cf7c9fac3e7e0fab2250b96be10fdc4edbb81163acc21d8b1ce", "PMID:23935835:O1": "3053b67397bc47bbe1e05402c13e3f3d594deb483badbf8173c9aba767d8f796", "PMID:23935835:O2": "616b3c769624cfe2a759de35bca058e420d026b5b9796a5e9c670f17186f9d60", "PMID:23935835:O3": "248e52bce9c45278edf43ce633295d2f4f33c6ecd769e4ebead9dcb09991b73a", "PMID:23935835:O4": "e46cbc853ef6be48df212412448806d6560c2bc6accde78c1df9846c6309114c", "PMID:30449685:O1": "f19fa437d88f4b624a117bc9bc61c0312e8b07bed5fd5907f1855c546e0ae0c4", "PMID:30449685:O2": "e0f962557e974a95a1e930d6512c1f1c180f7b2f054b7ba01e3a3ec76ef9cbd5", "PMID:32433410:O1": "3e2e22387535dccf9cfd04c14fc7e772b933b966e502e6fdaac082cc80dba3c5", "PMID:32433410:O2": "7b1c52e138446987d60e85c1b97681a76e5c1f72a8dbc53bbd8316b731d9a02c", "PMID:33722583:O1": "9447e1c1282559ea75b8f7226160ef42a9e85655a12133cf92dec83d7b09cee2", "PMID:33722583:O2": "ca0450fddf7eb36e98718bdc3301f63866b4a989df46a926e1f62412aec50afe", "PMID:33722583:O3": "60f4c0b3a9627f159504e92959a3a3f6e227ebf31b44033af39ac556717a0ede", "PMID:34033222:O1": "6183496d289f9703b6f9df65986f861122b655eb2eb07509659b4682953b9de8", "PMID:34033222:O2": "7bf098f8a8e09bc92417d490b99637cdad34104c469842002bef18bc11d34c6f", "PMID:35046043:O1": "d3cbfa6cacbb4a6fe19b704280044105bd6f5358f8f1e4b3ea5cea478512c9da", "PMID:35725270:O1": "c9052c6cf3e1f329fe9313c388aab7e3bf3b3af62d47f9686f82a34af1a57233", "PMID:36560629:O1": "419775f153bb06a412dad66664e301af77c22195d71c7b427ac0246d94cfd478", "PMID:37106062:O1": "91e430c714e2a86d56d0bb1f3c0f4336fffa8af9e8e46c958d8e8ea52d00097f", "PMID:37106062:O2": "691eefac1b799179da10575992f9b2241fc1641b324b643f4145ec8fca178f82", "PMID:37306457:O1": "38468a1bf5450da2b07b3969adf5d3a0b1cd0da405824ed83567a5460b222bb2", "PMID:37679570:O1": "401f5d1a840892ea1652cf738f25f2ec30118d457e6e8e020eb5e46b73660dfd", "PMID:37679570:O2": "656632d68f9aaeda11aecced771c80ca6356c4a10fd34e81f8c60777e6262749", "PMID:38135691:O1": "e91606bfaf839c53a3a9f240a49055e574b33cc50b8ba57bf2f07da0b440bad7", "PMID:38135691:O2": "f5f5f75b065bac96fa5f2c4fc8c6c2e0a8a90ca9582b3563930a3b8eb9ef0c9d", "PMID:38768856:O1": "ff98ac86a9b8d7da7de13bd4fddc85eac09367a64d907e97e80daf1c210eca76", "PMID:38848367:O1": "984524b01b61d921eacc924d5e05003bd6c5330eb32815f1a929127052b9c408", "PMID:38848367:O2": "301f1a9effcfda7b40a41e1f3bf7c12f5e9fa4de237a4acf8e3dcc13b84078f2", "PMID:38848367:O3": "8a80f8e6e1344f3314a20e7909b4256b159554c22d93a9cab1a9971171997415", "PMID:38848367:O4": "007d5c29bcde85baf31016e3b1c140a11b3aba8fe0852cc363300374c3197ceb", "PMID:39647511:O1": "2c27acdeb12e6c64b0e600f7524e14208bb651004b73899999fb55ed0d24a2f6", "PMID:39647511:O2": "9f19df651c6835bee6febf71a9f13a87f40d92e8b031357a130c55d38d905540", "PMID:39647511:O3": "e82657d242917d05b60df0589ff6c25bc1f4c87d80ab14bfd7470b5176ed08be", "PMID:40066448:O1": "b166cae46ab0b32dc23ba413742badb564bc21de8e0289b11a0708b164dd2ab4", "PMID:41118637:O1": "387349620a0fd29e55b6b8ebcaf43844e397cf64f82afc9fc4bf7c68a75545db", "PMID:41118637:O2": "0623840c8ebda6cad2060f393183b4e88333e7a6a17ba3f65ea1b2e7274ac0dc", "PMID:8384206:O1": "b5a90581225ca1a62fd400b4af5dbb3d6a15ff2b07052ca97a37a5a65b67dd42"};
+const WAVE6_PINNED_EDGE_SEMANTIC_DIGESTS = {"PMID:1334978:L1": {"materialized_sha256": "ba77d6f37e4a05cee55b9f2dd59522a20fe1fb5a99d7d31f2c50aaaa6daa1bbc", "raw_sha256": "ba77d6f37e4a05cee55b9f2dd59522a20fe1fb5a99d7d31f2c50aaaa6daa1bbc"}, "PMID:17130499:L1": {"materialized_sha256": "6d820248e8c32be2de16d7312bd27505a3de39b6a6606a77b6245ffbbc3000ab", "raw_sha256": "779a421ad8cf4d8d4173552f79ff961ab8fef18e9e7b74a7633630d811d66adf"}, "PMID:17503968:L1": {"materialized_sha256": "71b5a6af2719204956f130472537140869ba06f46429200ddd576718f4582b51", "raw_sha256": "8016c349b967307cad81ae4549c996433d8e58b1c5ac232fc581ac1c4ffbf857"}, "PMID:17503968:L2": {"materialized_sha256": "cb2fbae0d28c550cfcedf79953fba5cb20e15d795d2340ac6e46329ab5c85e8a", "raw_sha256": "91d4dbf1ed20da61b7ae95c3fa9fc801c4c51f517926bbf2fb7edc62a8fdb1a7"}, "PMID:21912932:L1": {"materialized_sha256": "f784160dfa3973e767d86aaa62d9c7f31bc1bd65b4b6d4ff93367b199c6c22e7", "raw_sha256": "f784160dfa3973e767d86aaa62d9c7f31bc1bd65b4b6d4ff93367b199c6c22e7"}, "PMID:22315720:L1": {"materialized_sha256": "60c8c96cfe3aec7a77a76b0548e139eb3a87cbe282113082b2e1fdde7a41b086", "raw_sha256": "60c8c96cfe3aec7a77a76b0548e139eb3a87cbe282113082b2e1fdde7a41b086"}, "PMID:23572523:L1": {"materialized_sha256": "b0a41c25703bc1b76cb9c76ac4a582e005c929f9f1929cb21ff69ca94dc69328", "raw_sha256": "7a99c46ba28bf621d3164bb7d1fded582ac822d84c479aa538d73361c0123fc0"}, "PMID:23616575:L1": {"materialized_sha256": "e931c6d0bd386f6f61e75da432e41bd52c2c496591b14143edd5a437539d15ee", "raw_sha256": "e931c6d0bd386f6f61e75da432e41bd52c2c496591b14143edd5a437539d15ee"}, "PMID:23935835:L1": {"materialized_sha256": "adbcdaef4fff2a8fd900d3c833a351a7fa6f359199ee3584f8853277112e4aee", "raw_sha256": "412d7cc788e66ad3f9d69bec4b971977b109b67b2aa07baee4168171790f87a6"}, "PMID:23935835:L2": {"materialized_sha256": "865a20ad23cdac5fc5e3e63c5d8b063130f822647d030ff73503f8b4663972bd", "raw_sha256": "1ba0a2a6dab5f9119b92290da249795d6f0bc55d6edfc343a639bc5e0ea1100b"}, "PMID:23935835:L3": {"materialized_sha256": "082261bdd48106bdaf8b05ab38329636c5dd9841282d6d9def919f1be0aa2888", "raw_sha256": "86b4e4d3767ccdc339665904ff68b3680c76c0ba2c07e14fddec2557ab73c576"}, "PMID:30449685:L1": {"materialized_sha256": "efeb6e6182278053485d5cde341839a166dd6e3fc6f2ff91abeaa2a5406517d2", "raw_sha256": "b3810d3666fff295357ed7f19ccbd9d47614360425b2840792fb5b5e02e618f4"}, "PMID:30449685:L2": {"materialized_sha256": "5dcf9e33ead3eef4ca9e9a8c62e7d86321f7e874bd757d16d91e63dbaabacc28", "raw_sha256": "d33298e470b1b913c5d989bca91d09c43b82fbe913e131d637473f4f72df27be"}, "PMID:32433410:L1": {"materialized_sha256": "43dad4fab3d945c692df887a014ec596ef5ecb85b66e60c98b2f65e1fdfebcf1", "raw_sha256": "d78d4dccfb1cdf897aa8d930685821c577fef1cf0f8abd723b2dce0a0516d06b"}, "PMID:32433410:L2": {"materialized_sha256": "26ff2ebb89c67698939b96671b890d57520b253446d31bab836d33188e60e4b3", "raw_sha256": "f32ea72ffbf2a94192c683b8fe8db972ad9242b3536c1c7397dcb13c4a69a5db"}, "PMID:33722583:L1": {"materialized_sha256": "53b3bd13d72e58b145b59dc9525a4a4bb5bfaebeddad37be0ca8a90d96b0b630", "raw_sha256": "8bbfc245edfe1cf6b84a142c0fd2e2a6b1a7c19cb1ce90f9c86272deeb0f7b25"}, "PMID:34033222:L1": {"materialized_sha256": "0f5a17eba40844fd9414258b62d582538c63ea74f83147b29393e759ac67ca59", "raw_sha256": "0f5a17eba40844fd9414258b62d582538c63ea74f83147b29393e759ac67ca59"}, "PMID:35046043:L1": {"materialized_sha256": "00c821b7fa5943149930a6d0c7e8a5a972cd235308b9500178c63207bd6365a7", "raw_sha256": "d06dc3ec9674271f0fbba3a312b7e506263429efae2ed8cf80ab51ff85b95d4f"}, "PMID:35725270:L1": {"materialized_sha256": "54434bd52ca0c2e3269f67c6fa9ff615be4cf42eb2a9deb5ecf889a001a25a38", "raw_sha256": "86d6af540f2f89dd0c62ac407aadae599d32e6ddaf9f16f75eff495c66e4b09b"}, "PMID:36560629:L1": {"materialized_sha256": "4269671d03a3fe6e83873f1545bf112008f84d9c05c38b6c7bdd97fe7838fdde", "raw_sha256": "15596dfe8cf862ad01244ac8bad32e6971255db4e10fc5fbc2bae249968aa3f6"}, "PMID:37106062:L1": {"materialized_sha256": "145f3d4d677c30a68d6ae9e200372fb43d301c61ca476ff035ba3674d55a74d2", "raw_sha256": "145f3d4d677c30a68d6ae9e200372fb43d301c61ca476ff035ba3674d55a74d2"}, "PMID:37306457:L1": {"materialized_sha256": "bc5dfd9228074c74fc7cffa362697039a20bf8ac064f2e0449a353b3facfa73d", "raw_sha256": "c8997755f4cc1f0766e6d5ce3b93d53226ae234bf62c24d9b38a3e76427dc176"}, "PMID:37679570:L1": {"materialized_sha256": "282cca550f14c1763059835a36140af73129bf27ef47d266ceb446d4becf3917", "raw_sha256": "a89335d1df01f46aa28eb6789b1d77fea7a29b0de18422ce5800ae25ff9f3b4b"}, "PMID:38135691:L1": {"materialized_sha256": "a28d22fc0bf38ee8b95c8368afcab2ea2526b650d45dd089abfc7541a5660d67", "raw_sha256": "77c6b3d37b026d503ab7b9869d89b647fc38104ea771c05793511245cf603aa0"}, "PMID:38768856:L1": {"materialized_sha256": "9c99bc55d156c5767421210d8f5ea3ad2fb0172ffc79c62f8b8449d26990b66b", "raw_sha256": "e68834f53ab8fbf14b909eed56cc7e814a871c34bd6b6efbb955bcfce9820f71"}, "PMID:38848367:L1": {"materialized_sha256": "fd8694fa06853a72c1be59d9a6cdfebc5ff631de781b61c471922b143e1ba33b", "raw_sha256": "e3ab0170c3a2fd77eb53ab43eabee48b01fd561b6913629ec5995b441d8f6bc2"}, "PMID:38848367:L2": {"materialized_sha256": "008c69f2505b58caed948141e40200d5ee96f0669010fdb342cf90a8e083969d", "raw_sha256": "11f8ad3d44d3f8d53c1901a18b8895dd0865553ab90156ee945505e93b0ecdff"}, "PMID:38848367:L3": {"materialized_sha256": "0788b3f52156e62b1449d5fa06c78fab1d9c4ae3143a46367af58cef107c60f7", "raw_sha256": "efd580c8d5abe05e61595f3b1e7ff370f4a69a1492d7c4aca31605026a2f9e0f"}, "PMID:39647511:L1": {"materialized_sha256": "c8d1948ebc063ca1ebea8621fd5d001ea91ab57278f7c2238c0a4e2141a00697", "raw_sha256": "f926a6ab75ec2584dabd4e2710ba6c95a67fea0ac0557ac5138b8fbcdcb9523a"}, "PMID:40066448:L1": {"materialized_sha256": "8c2ae4f12c5b2350d79af2542a6b8fb74dd91beafde8dd0c257d7f2ea9fa440d", "raw_sha256": "bb2f7a96c9c446c844bcfdc0c891b5155e9a9056ee4969b89e936bb3d9a5fe17"}, "PMID:41118637:L1": {"materialized_sha256": "518f092d3544a7e2fa518d4d2e625f1242edec63f3f5a0fe82dc3a75509524ee", "raw_sha256": "b418227f0dd48b65c27807d0a9e60603313bb55f6e4c5bc706eb7ea458ecdc75"}, "PMID:8384206:L1": {"materialized_sha256": "ec0d04afd80e71cf2771363126bcc8e5bf7db8b770a01ceb5d90d975a71df315", "raw_sha256": "ec0d04afd80e71cf2771363126bcc8e5bf7db8b770a01ceb5d90d975a71df315"}};
+function canonicalJsonWave6(val) {
+  if (val === null || typeof val !== 'object') return JSON.stringify(val);
+  if (Array.isArray(val)) return '[' + val.map(canonicalJsonWave6).join(',') + ']';
+  const keys = Object.keys(val).sort();
+  return '{' + keys.map((k) => JSON.stringify(k) + ':' + canonicalJsonWave6(val[k])).join(',') + '}';
+}
+function studyPmidWave6(st) {
+  if (!st || typeof st !== 'object') return '';
+  const direct = String(st.pmid ?? '').trim();
+  if (direct) return direct;
+  if (String(st.id_type ?? '').trim().toUpperCase() === 'PMID') return String(st.id_value ?? '').trim();
+  return '';
+}
+function verifyWave6SemanticClaimIntegrity(cegObj) {
+  if (!cegObj || typeof cegObj !== 'object') throw new Error('WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: invalid CEG root');
+  const stMap = cegObj.studies;
+  const armMap = cegObj.arms;
+  const outMap = cegObj.outcomes;
+  const edgeArr = cegObj.edges;
+  if (!stMap || typeof stMap !== 'object' || Array.isArray(stMap)) throw new Error('WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: invalid studies map');
+  if (!armMap || typeof armMap !== 'object' || Array.isArray(armMap)) throw new Error('WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: invalid arms map');
+  if (!outMap || typeof outMap !== 'object' || Array.isArray(outMap)) throw new Error('WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: invalid outcomes map');
+  if (!Array.isArray(edgeArr)) throw new Error('WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: invalid edges array');
+  let hasWave6 = false;
+  const seenAllStudyIds = new Set();
+  const seenAllPmids = new Set();
+  for (const [mk, s] of Object.entries(stMap)) {
+    if (!s || typeof s !== 'object' || Array.isArray(s)) throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: non-object study at key ${mk}`);
+    const embQid = s.queue_id;
+    if (typeof embQid !== 'string' || !embQid.trim() || embQid !== mk) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: study map key ${mk} disagrees with embedded queue_id ${String(embQid)}`);
+    }
+    if (s.study_id !== undefined && s.study_id !== null && s.study_id !== mk) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: study map key ${mk} disagrees with embedded study_id ${String(s.study_id)}`);
+    }
+    if (seenAllStudyIds.has(embQid)) throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: duplicate study queue_id ${embQid}`);
+    seenAllStudyIds.add(embQid);
+    const pm = studyPmidWave6(s);
+    if (pm) {
+      if (seenAllPmids.has(pm)) throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: duplicate study PMID ${pm}`);
+      seenAllPmids.add(pm);
+    }
+    if (WAVE6_PINNED_QIDS.has(mk) || WAVE6_PINNED_QIDS.has(embQid) || WAVE6_PINNED_PMIDS.has(pm)) hasWave6 = true;
+  }
+  const seenAllArmIds = new Set();
+  for (const [mk, a] of Object.entries(armMap)) {
+    if (!a || typeof a !== 'object' || Array.isArray(a)) throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: non-object arm at key ${mk}`);
+    const embVid = a.variable_id;
+    if (typeof embVid !== 'string' || !embVid.trim() || embVid !== mk) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: arm map key ${mk} disagrees with embedded variable_id ${String(embVid)}`);
+    }
+    if (seenAllArmIds.has(embVid)) throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: duplicate arm variable_id ${embVid}`);
+    seenAllArmIds.add(embVid);
+    if (Object.prototype.hasOwnProperty.call(WAVE6_PINNED_ARM_SEMANTIC_DIGESTS, mk) || WAVE6_PINNED_QIDS.has(a.queue_id)) hasWave6 = true;
+  }
+  const seenAllOutcomeIds = new Set();
+  for (const [mk, o] of Object.entries(outMap)) {
+    if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: non-object outcome at key ${mk}`);
+    const embOid = o.outcome_node_id;
+    const expectedKey = `${String(o.queue_id ?? '')}:${String(o.outcome_id ?? '')}`;
+    if (typeof embOid !== 'string' || !embOid.trim() || embOid !== mk || expectedKey !== mk) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: outcome map key ${mk} disagrees with embedded outcome_node_id=${String(embOid)} / ${expectedKey}`);
+    }
+    if (seenAllOutcomeIds.has(embOid)) throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: duplicate outcome_node_id ${embOid}`);
+    seenAllOutcomeIds.add(embOid);
+    if (Object.prototype.hasOwnProperty.call(WAVE6_PINNED_OUTCOME_SEMANTIC_DIGESTS, mk) || WAVE6_PINNED_QIDS.has(o.queue_id)) hasWave6 = true;
+  }
+  const seenAllEdgeIds = new Set();
+  for (const e of edgeArr) {
+    if (!e || typeof e !== 'object' || Array.isArray(e)) throw new Error('WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: non-object edge entry');
+    const eid = e.edge_id;
+    if (typeof eid !== 'string' || !eid.trim()) throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: invalid edge_id ${String(eid)}`);
+    if (seenAllEdgeIds.has(eid)) throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: duplicate edge_id ${eid} rejected`);
+    seenAllEdgeIds.add(eid);
+    if (Object.prototype.hasOwnProperty.call(WAVE6_PINNED_EDGE_SEMANTIC_DIGESTS, eid) || WAVE6_PINNED_QIDS.has(e.queue_id)) hasWave6 = true;
+  }
+  if (!hasWave6) return { hasWave6: false, verified: false, phase: null, publicationGranted: false, approvedCertEdgeIds: new Set() };
+  // Audit R8-01: Verify phase-specific governed approval receipt identity, authority, phase, and pinned digest!
+  const rec = cegObj.wave6_certification_approval_receipt;
+  if (!rec || typeof rec !== 'object' || Array.isArray(rec)) {
+    throw new Error('WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: missing required wave6_certification_approval_receipt');
+  }
+  const recId = rec.approval_receipt_id;
+  if (typeof recId !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._:-]{5,95}$/.test(recId)) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: invalid approval_receipt_id ${String(recId)}`);
+  }
+  if (rec.schema_version !== WAVE6_APPROVAL_SCHEMA_VERSION) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: unexpected schema_version ${String(rec.schema_version)}`);
+  }
+  if (rec.approval_authority_id !== WAVE6_APPROVAL_AUTHORITY_ID) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: untrusted approval_authority_id ${String(rec.approval_authority_id)}`);
+  }
+  if (rec.approved_certification_phase !== WAVE6_ACTIVE_CERTIFICATION_PHASE) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: receipt phase ${String(rec.approved_certification_phase)} mismatches connector active phase ${WAVE6_ACTIVE_CERTIFICATION_PHASE}`);
+  }
+  if (rec.expected_study_certification_status !== WAVE6_EXPECTED_STUDY_CERT_STATUS) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: expected_study_certification_status mismatch`);
+  }
+  const expPubGranted = WAVE6_ACTIVE_CERTIFICATION_PHASE === 'GOVERNED_FOLDED_IN_RELEASE';
+  if (rec.publication_certification_granted !== expPubGranted) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: publication_certification_granted mismatch`);
+  }
+  if (canonicalJsonWave6(rec.approved_cert_eligible_edge_ids) !== canonicalJsonWave6(WAVE6_EXPECTED_APPROVED_CERT_EDGE_IDS)) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: approved_cert_eligible_edge_ids mismatch`);
+  }
+  const recBody = { ...rec };
+  delete recBody.receipt_sha256;
+  const recRecomp = sha256(Buffer.from(canonicalJsonWave6(recBody), 'utf8'));
+  if (rec.receipt_sha256 !== recRecomp) {
+    throw new Error('WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: approval receipt self-digest mismatch');
+  }
+  const pinnedRec = Object.prototype.hasOwnProperty.call(WAVE6_PINNED_APPROVAL_RECEIPTS, recId) ? WAVE6_PINNED_APPROVAL_RECEIPTS[recId] : null;
+  if (!pinnedRec || canonicalJsonWave6(rec) !== canonicalJsonWave6(pinnedRec)) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: approval receipt ${recId} unpinned or tampered`);
+  }
+  // Exact full-graph cardinality + exact Wave-6 cardinality (25 studies, 61 arms, 46 outcomes, 32 edges)!
+  if (seenAllStudyIds.size !== 1259 || seenAllArmIds.size !== 7975 || seenAllOutcomeIds.size !== 14397 || edgeArr.length !== 2602) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: unexpected Wave-6 merged CEG cardinality studies=${seenAllStudyIds.size} arms=${seenAllArmIds.size} outcomes=${seenAllOutcomeIds.size} edges=${edgeArr.length}`);
+  }
+  const seenStudies = new Set();
+  const actualStudyDigests = {};
+  const actualStudyPhases = {};
+  for (const [qid, s] of Object.entries(stMap)) {
+    const pm = studyPmidWave6(s);
+    if (!WAVE6_PINNED_QIDS.has(qid) && !WAVE6_PINNED_PMIDS.has(pm)) continue;
+    if (!Object.prototype.hasOwnProperty.call(WAVE6_PINNED_STUDY_SEMANTIC_DIGESTS, qid)) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: unexpected unpinned Wave-6 study ${qid}`);
+    }
+    if (s.dec124_certification_status !== WAVE6_EXPECTED_STUDY_CERT_STATUS) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: study ${qid} dec124_certification_status ${String(s.dec124_certification_status)} mismatches active phase status ${WAVE6_EXPECTED_STUDY_CERT_STATUS}`);
+    }
+    // Audit R8-01: Hash FULL study object INCLUDING dec124_certification_status and all phase fields!
+    const gotSha = sha256(Buffer.from(canonicalJsonWave6(s), 'utf8'));
+    const pair = WAVE6_PINNED_STUDY_SEMANTIC_DIGESTS[qid];
+    if (gotSha !== pair.raw_sha256 && gotSha !== pair.materialized_sha256) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: study ${qid} full semantic/phase digest ${gotSha} mismatches pinned digests`);
+    }
+    actualStudyDigests[qid] = gotSha;
+    actualStudyPhases[qid] = s.dec124_certification_status;
+    seenStudies.add(qid);
+  }
+  if (seenStudies.size !== Object.keys(WAVE6_PINNED_STUDY_SEMANTIC_DIGESTS).length || seenStudies.size !== 25) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: verified ${seenStudies.size}/25 Wave-6 studies`);
+  }
+  const seenArms = new Set();
+  const actualArmDigests = {};
+  for (const [vid, a] of Object.entries(armMap)) {
+    if (!WAVE6_PINNED_QIDS.has(a.queue_id) && !Object.prototype.hasOwnProperty.call(WAVE6_PINNED_ARM_SEMANTIC_DIGESTS, vid)) continue;
+    if (!Object.prototype.hasOwnProperty.call(WAVE6_PINNED_ARM_SEMANTIC_DIGESTS, vid)) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: unexpected unpinned Wave-6 arm ${vid}`);
+    }
+    const gotSha = sha256(Buffer.from(canonicalJsonWave6(a), 'utf8'));
+    const pair = WAVE6_PINNED_ARM_SEMANTIC_DIGESTS[vid];
+    if (gotSha !== pair.raw_sha256 && gotSha !== pair.materialized_sha256) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: arm ${vid} semantic digest ${gotSha} mismatches pinned digests`);
+    }
+    actualArmDigests[vid] = gotSha;
+    seenArms.add(vid);
+  }
+  if (seenArms.size !== Object.keys(WAVE6_PINNED_ARM_SEMANTIC_DIGESTS).length || seenArms.size !== 61) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: verified ${seenArms.size}/61 Wave-6 arms`);
+  }
+  const seenOuts = new Set();
+  const actualOutDigests = {};
+  for (const [oid, o] of Object.entries(outMap)) {
+    if (!WAVE6_PINNED_QIDS.has(o.queue_id) && !Object.prototype.hasOwnProperty.call(WAVE6_PINNED_OUTCOME_SEMANTIC_DIGESTS, oid)) continue;
+    if (!Object.prototype.hasOwnProperty.call(WAVE6_PINNED_OUTCOME_SEMANTIC_DIGESTS, oid)) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: unexpected unpinned Wave-6 outcome ${oid}`);
+    }
+    const body = { ...o };
+    delete body.cited_by_edge_ids;
+    const gotSha = sha256(Buffer.from(canonicalJsonWave6(body), 'utf8'));
+    const expSha = WAVE6_PINNED_OUTCOME_SEMANTIC_DIGESTS[oid];
+    if (gotSha !== expSha) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: outcome ${oid} semantic digest ${gotSha} != pinned ${expSha}`);
+    }
+    actualOutDigests[oid] = gotSha;
+    seenOuts.add(oid);
+  }
+  if (seenOuts.size !== Object.keys(WAVE6_PINNED_OUTCOME_SEMANTIC_DIGESTS).length || seenOuts.size !== 46) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: verified ${seenOuts.size}/46 Wave-6 outcomes`);
+  }
+  const seenEdges = new Set();
+  const actualEdgeDigests = {};
+  for (const e of edgeArr) {
+    const eid = String(e.edge_id ?? '');
+    if (!WAVE6_PINNED_QIDS.has(e.queue_id) && !Object.prototype.hasOwnProperty.call(WAVE6_PINNED_EDGE_SEMANTIC_DIGESTS, eid)) continue;
+    if (!Object.prototype.hasOwnProperty.call(WAVE6_PINNED_EDGE_SEMANTIC_DIGESTS, eid)) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: unexpected unpinned Wave-6 edge ${eid}`);
+    }
+    if (seenEdges.has(eid)) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: duplicate Wave-6 edge ${eid}`);
+    }
+    const gotSha = sha256(Buffer.from(canonicalJsonWave6(e), 'utf8'));
+    const pair = WAVE6_PINNED_EDGE_SEMANTIC_DIGESTS[eid];
+    if (gotSha !== pair.raw_sha256 && gotSha !== pair.materialized_sha256) {
+      throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: edge ${eid} semantic/authority digest ${gotSha} mismatches pinned digests`);
+    }
+    actualEdgeDigests[eid] = gotSha;
+    seenEdges.add(eid);
+  }
+  if (seenEdges.size !== Object.keys(WAVE6_PINNED_EDGE_SEMANTIC_DIGESTS).length || seenEdges.size !== 32) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: verified ${seenEdges.size}/32 Wave-6 edges`);
+  }
+  const actualGraphDigest = sha256(Buffer.from(canonicalJsonWave6({
+    study_digests: actualStudyDigests,
+    arm_digests: actualArmDigests,
+    outcome_digests: actualOutDigests,
+    edge_digests: actualEdgeDigests,
+    study_certification_statuses: actualStudyPhases,
+  }), 'utf8'));
+  if (actualGraphDigest !== rec.approved_wave6_graph_digest) {
+    throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: actual Wave-6 graph digest ${actualGraphDigest} != approved_wave6_graph_digest ${String(rec.approved_wave6_graph_digest)}`);
+  }
+  return {
+    hasWave6: true,
+    verified: true,
+    phase: rec.approved_certification_phase,
+    receiptId: rec.approval_receipt_id,
+    publicationGranted: Boolean(rec.publication_certification_granted),
+    approvedCertEdgeIds: new Set(rec.approved_cert_eligible_edge_ids),
+  };
+}
+const wave6ApprovalState = verifyWave6SemanticClaimIntegrity(ceg);
+function isWave6EdgeApprovalAuthorized(studyObj, edgeObj) {
+  const sqid = String(studyObj?.queue_id ?? '');
+  if (!WAVE6_PINNED_QIDS.has(sqid)) return true;
+  return Boolean(
+    wave6ApprovalState.verified
+    && wave6ApprovalState.phase === 'GOVERNED_FOLDED_IN_RELEASE'
+    && wave6ApprovalState.publicationGranted === true
+    && studyObj.dec124_certification_status === 'WAVE6_ATOMIC_FOLDIN_CERTIFIED'
+    && wave6ApprovalState.approvedCertEdgeIds.has(String(edgeObj?.edge_id ?? ''))
+  );
+}
 const graveyardRaw = readJson('data/graveyard/idea_graveyard_v0.5.json');
 const exportManifest = readJson('manifest.json');
 const refsMap = exists('data/extracted/references.json') ? readJson('data/extracted/references.json') : {};
@@ -663,14 +914,50 @@ for (const s of sortedStudies) {
     const edgeGenes = new Set();
     const edgeAttributions = [];
     let attributionScope = curated?.scope ?? 'direct_cited_outcome';
+    const manuscriptTier = o.manuscript_tier ?? studyTier;
+    const assayModelClass = o.assay_model_class ?? (oco && typeof oco === 'object' ? oco.assay_model_class : null) ?? s.assay_model_class ?? null;
+    const isStagedHoldStudy = s.dec124_certification_status === 'STAGED_TYPED_DELTA_PENDING_FULL_GRAPH_REBUILD';
+    const isEdgeCertEligible = (edgeObj) => Boolean(
+      !isStagedHoldStudy
+      && isWave6EdgeApprovalAuthorized(s, edgeObj)
+      && recordClass === 'empirical_primary_study'
+      && edgeObj.primary_certification_eligible === true
+      && edgeObj.cert_eligible !== false
+      && edgeObj.applicability !== 'domain_mismatch'
+      && edgeObj.applicability !== 'unvalidated_transfer'
+    );
     const edgeIds = [];
+    const edgeQualifications = [];
+    let primaryEdgeId = null;
     let primaryPolarity = null;
     let primaryTarget = '';
+    let primaryApplicability = null;
+    let primaryHorizon = null;
+    let primaryTransferLimits = null;
+    let primaryEvidenceScopeClass = null;
+    let primaryCertEligible = false;
     const polPriority = { contradicts: 1, scoping_qualification: 2, supports: 3, novel_upgrade_hypothesis: 4, noninformative: 5 };
     for (const e of citingEdges) {
       edgeIds.push(e.edge_id);
       const rawTgt = String(e.target_gate_or_module ?? '');
       const cleanTgt = isStructuredStub(rawTgt) ? (tests.length ? `Test ${tests.join('/')}` : 'Blueprint gate target') : plainTests(rawTgt);
+      const edgeCertEligible = isEdgeCertEligible(e);
+      const edgeApplicability = e.applicability ?? null;
+      const edgeHorizon = e.wave_horizon_scope ?? e.horizon ?? null;
+      const edgeTransferLimits = e.transfer_limits ?? null;
+      const edgeEvidenceScopeClass = e.evidence_scope_class ?? null;
+      edgeQualifications.push({
+        edge_id: e.edge_id,
+        relation: e.relation,
+        target: cleanTgt,
+        applicability: edgeApplicability,
+        horizon: edgeHorizon,
+        transfer_limits: edgeTransferLimits,
+        cert_eligible: edgeCertEligible,
+        manuscript_tier: manuscriptTier,
+        assay_model_class: assayModelClass,
+        evidence_scope_class: edgeEvidenceScopeClass,
+      });
       if (!isNonEmpiricalOutcome) {
         const tgtGenes = edgeTargetGeneMap.get(e.edge_id) ?? new Set();
         let pairGenes;
@@ -693,11 +980,17 @@ for (const s of sortedStudies) {
           edgeAttributions.push({
             edge_id: e.edge_id,
             relation: e.relation,
-            applicability: String(e.applicability ?? 'unspecified'),
-            primary_certification_eligible: Boolean(e.primary_certification_eligible),
+            primary_certification_eligible: edgeCertEligible,
             genes: pairGenes,
             scope: pairScope,
             target: cleanTgt,
+            applicability: edgeApplicability,
+            horizon: edgeHorizon,
+            transfer_limits: edgeTransferLimits,
+            cert_eligible: edgeCertEligible,
+            manuscript_tier: manuscriptTier,
+            assay_model_class: assayModelClass,
+            evidence_scope_class: edgeEvidenceScopeClass,
           });
           if (recordClass === 'empirical_primary_study' && e.relation !== 'noninformative') {
             const eGates = parseGatesToTests(e.target_gate_or_module ?? '');
@@ -711,8 +1004,14 @@ for (const s of sortedStudies) {
         }
       }
       if (!primaryPolarity || (polPriority[e.relation] ?? 9) < (polPriority[primaryPolarity] ?? 9)) {
+        primaryEdgeId = e.edge_id;
         primaryPolarity = e.relation;
         primaryTarget = cleanTgt;
+        primaryApplicability = edgeApplicability;
+        primaryHorizon = edgeHorizon;
+        primaryTransferLimits = edgeTransferLimits;
+        primaryEvidenceScopeClass = edgeEvidenceScopeClass;
+        primaryCertEligible = edgeCertEligible;
       }
     }
 
@@ -771,11 +1070,20 @@ for (const s of sortedStudies) {
       ...(table ? { table } : {}),
       stat: compactStat,
       tier: studyTier,
+      manuscript_tier: manuscriptTier,
+      ...(assayModelClass ? { assay_model_class: assayModelClass } : {}),
+      ...(primaryEdgeId ? { primary_edge_id: primaryEdgeId } : {}),
+      ...(primaryApplicability ? { applicability: primaryApplicability } : {}),
+      ...(primaryHorizon ? { horizon: primaryHorizon } : {}),
+      ...(primaryTransferLimits ? { transfer_limits: primaryTransferLimits } : {}),
+      ...(primaryEvidenceScopeClass ? { evidence_scope_class: primaryEvidenceScopeClass } : {}),
+      cert_eligible: primaryCertEligible,
       ...(outcomeTier !== studyTier ? { outcome_tier: outcomeTier } : {}),
       ...(provenanceVal !== 'empirical' ? { outcome_provenance: provenanceVal } : {}),
       ...(o.requires_figure_digitization ? { requires_figure_digitization: true } : {}),
       ...(primaryPolarity ? { blueprint_polarity: primaryPolarity } : {}),
       ...(edgeIds.length ? { edge_ids: edgeIds } : {}),
+      ...(edgeQualifications.length ? { edge_qualifications: edgeQualifications } : {}),
       ...(sortedEdgeGenes.length ? { edge_genes: sortedEdgeGenes } : {}),
       ...(edgeAttributions.length ? { edge_attributions: edgeAttributions } : {}),
       ...(attributionScope !== 'direct_cited_outcome' ? { attribution_scope: attributionScope } : {}),
@@ -790,6 +1098,15 @@ for (const s of sortedStudies) {
       penalty: o.direction === 'unfavorable_or_toxic',
       table,
       outcome_tier: outcomeTier,
+      manuscript_tier: manuscriptTier,
+      assay_model_class: assayModelClass,
+      primary_edge_id: primaryEdgeId,
+      applicability: primaryApplicability,
+      horizon: primaryHorizon,
+      transfer_limits: primaryTransferLimits,
+      evidence_scope_class: primaryEvidenceScopeClass,
+      cert_eligible: primaryCertEligible,
+      edge_qualifications: edgeQualifications,
       outcome_provenance: provenanceVal,
       requires_figure_digitization: Boolean(o.requires_figure_digitization),
       outcome: renderedOutcome,
@@ -847,14 +1164,36 @@ for (const s of sortedStudies) {
       transplant_site: null,
     };
   });
+  const studyStagedHold = s.dec124_certification_status === 'STAGED_TYPED_DELTA_PENDING_FULL_GRAPH_REBUILD';
+  const outcomesByIdForMech = new Map(qOuts.map((o) => [o.outcome_id, o]));
   const sanitizedMechanisms = qEdges.map((e) => {
     const rawTgt = String(e.target_gate_or_module ?? '');
     const cleanTgt = isStructuredStub(rawTgt) ? 'Blueprint gate target' : plainTests(rawTgt);
+    const rawCertEligible = Boolean(
+      recordClass === 'empirical_primary_study'
+      && e.primary_certification_eligible === true
+      && e.cert_eligible !== false
+      && e.applicability !== 'domain_mismatch'
+      && e.applicability !== 'unvalidated_transfer'
+    );
+    const effectiveCertEligible = Boolean(!studyStagedHold && isWave6EdgeApprovalAuthorized(s, e) && rawCertEligible);
+    const firstCited = (e.cited_outcome_ids ?? []).map((cid) => outcomesByIdForMech.get(cid)).find(Boolean);
+    const mechTier = firstCited?.manuscript_tier ?? studyTier;
+    const mechAssayClass = firstCited?.assay_model_class ?? firstCited?.outcome_context_override?.assay_model_class ?? s.assay_model_class ?? null;
     return {
       from: e.edge_id,
       relation: e.relation,
       to: cleanTgt,
-      primary_certification_eligible: Boolean(e.primary_certification_eligible),
+      primary_certification_eligible: effectiveCertEligible,
+      cert_eligible: effectiveCertEligible,
+      raw_edge_cert_eligible: rawCertEligible,
+      staged_certification_hold: studyStagedHold,
+      applicability: e.applicability ?? null,
+      horizon: e.wave_horizon_scope ?? e.horizon ?? null,
+      transfer_limits: e.transfer_limits ?? null,
+      manuscript_tier: mechTier,
+      assay_model_class: mechAssayClass,
+      evidence_scope_class: e.evidence_scope_class ?? null,
       cited_outcomes: e.cited_outcome_ids ?? [],
       summary: isStructuredStub(e.claim_summary)
         ? `${tidy(e.relation)} (${cleanTgt}; outcomes ${(e.cited_outcome_ids ?? []).join(', ')})`
@@ -898,6 +1237,15 @@ for (const s of sortedStudies) {
       direction: f.direction,
       outcome_tier: f.outcome_tier,
       outcome_tier_plain: TIERS[f.outcome_tier] ?? tidy(f.outcome_tier),
+      manuscript_tier: f.manuscript_tier,
+      assay_model_class: f.assay_model_class ?? null,
+      primary_edge_id: f.primary_edge_id ?? null,
+      applicability: f.applicability ?? null,
+      horizon: f.horizon ?? null,
+      transfer_limits: f.transfer_limits ?? null,
+      evidence_scope_class: f.evidence_scope_class ?? null,
+      cert_eligible: Boolean(f.cert_eligible),
+      edge_qualifications: f.edge_qualifications ?? [],
       outcome_provenance: f.outcome_provenance,
       requires_figure_digitization: f.requires_figure_digitization,
       blueprint_polarity: f.blueprint_polarity,

@@ -146,14 +146,33 @@ export interface StudyIndexRecord {
   url: string;
 }
 
+export interface EdgeQualification {
+  edge_id: string;
+  relation: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis' | 'noninformative';
+  target?: string;
+  applicability: string | null;
+  horizon: string | null;
+  transfer_limits: string | null;
+  cert_eligible: boolean;
+  manuscript_tier: string;
+  assay_model_class: string | null;
+  evidence_scope_class: string | null;
+}
+
 export interface EdgeAttribution {
   edge_id: string;
   relation: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis' | 'noninformative';
-  applicability?: string;
+  applicability?: string | null;
   primary_certification_eligible?: boolean;
   genes: string[];
   scope: string;
   target?: string;
+  horizon?: string | null;
+  transfer_limits?: string | null;
+  cert_eligible?: boolean;
+  manuscript_tier?: string;
+  assay_model_class?: string | null;
+  evidence_scope_class?: string | null;
 }
 
 export interface Finding {
@@ -190,6 +209,15 @@ export interface Finding {
     control_n?: number | null;
   };
   tier: string;
+  manuscript_tier?: string;
+  assay_model_class?: string | null;
+  primary_edge_id?: string | null;
+  applicability?: string | null;
+  horizon?: string | null;
+  transfer_limits?: string | null;
+  evidence_scope_class?: string | null;
+  cert_eligible?: boolean;
+  edge_qualifications?: EdgeQualification[];
   outcome_tier?: string;
   outcome_provenance?: string;
   requires_figure_digitization?: boolean;

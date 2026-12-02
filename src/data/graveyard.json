@@ -1,5 +1,75 @@
 [
   {
+    "id": "GY-036",
+    "source": "OFFGRID_GUARD_026_",
+    "title": "Mislabeled non-pluripotent Arm Z-EnSC banks, ALK5i or passage-25 breaches, and alpha-depleting or clinical-release-claiming Islet-SORT v2.0 steps",
+    "tests": [
+      "1",
+      "2",
+      "5",
+      "manufacturing"
+    ],
+    "idea": "Promote an Arm Z-EnSC cell bank past passage 25 or ~55 population doublings, retain ALK5i in Stage 7, substitute alpha-deficient GINS cells (2.2% GCG+) for 60:30:10 islets, use multivalent or non-traceless GP2/ITGA1 sorting binders, or treat a component-level GP2 or ITGA1 sort pass as full clinical lot release.",
+    "why": "Endoderm stem cells lose genomic stability and endocrine balance when pushed past single-pass P20/55-PD caps or grown from PBMC seedlines carrying BCOR risk; GINS grafts in Huang 2023 averaged only 2.2% GCG+ alpha cells (over 11x below the 25% glucagon-rescue floor); and under GY-024, GP2 and ITGA1 enrichment are strictly component-level purification checks that never establish whole-graft viral safety (Gate 0V / GY-030), pan-lineage erasure (Gate 5 / OQ-012), or multi-lineage endocrine recovery.",
+    "check": "Run verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py (Gate 37): enforce single-pass P20/55-PD and ALK5i-free EnSC banking, keep GINS quarantined in Wave-7 reserve, verify traceless monovalent binders preserving structural epitopes, keep GP2 and ITGA1 strictly scoped to COMPONENT_SORT_QUALIFICATION_ONLY (promotion_authorized = false), and require full Gate 0V + Gate 5 + Gate 34 whole-graft clearance for clinical release.",
+    "instead": "Stage Arm Z-EnSC strictly as a 6th-arm Stage-0 comparator behind Gate 37, hold GINS in reserve until alpha-cell recovery is solved, and use Islet-SORT v2.0 strictly as an upstream purity filter feeding the full whole-graft release ledger.",
+    "added": "2026-12-02",
+    "version": "v0.8.0",
+    "contribution": "IIP-0058"
+  },
+  {
+    "id": "GY-035",
+    "source": "OFFGRID_GUARD_025_",
+    "title": "Ungated Foundry v2.0 biologics: short-PK miniproteins without Fc half-life extension, unverified SHIELD-Fc debris recall, PE4max mismatch-repair inhibition, or mis-specified C-peptide ELISA kits",
+    "tests": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "idea": "Deploy Foundry v2.0 H3 upgrades (SHIELD-Fc, InvVax, INS-L82I prime editing, or Cuff-v2) without verifying Fc pharmacokinetics, live Gate 32 whole-debris recall, PE2max-only prime editing, or C-peptide-specific clinical ELISA linearity (for example substituting Mercodia Insulin ELISA 10-1113-01 for C-peptide ELISA 10-1136-01).",
+    "why": "Small un-extended miniproteins clear rapidly through the kidneys, risking sub-therapeutic lymph-node occupancy; SHIELD-Fc cannot claim autoimmune credit unless live Gate 32 whole-debris recall confirms breadth beyond synthetic two-peptide binding; PE4max transiently suppresses DNA mismatch repair (MLH1dn), raising mutational risk in clonal hPSC banks compared with PE2max; and using an insulin ELISA (<0.01% C-peptide cross-reactivity) invalidates INS-L82I C-peptide assay verification.",
+    "check": "Run verify_iip0057_foundry_v2_shield_invvax_insl82i_cuffv2.py (Gate 36): require co-prerequisite clearance of Gate 34 and live Gate 32 debris recall for SHIELD-Fc, separate InvVax pre-transplant tolerization from Day-90 durable efficacy, lock INS-L82I to PE2max with verified C-peptide-only ELISA panels (Roche Elecsys, Mercodia 10-1136-01 / 10-1141-01, Siemens; rejecting 10-1113-01), and verify Cuff-v2 biocompatibility and retention.",
+    "instead": "Keep Foundry v2.0 upgrades strictly modular and Stage-0 gated under Gate 36 alongside live Gate 32 debris recall and Gate 34 hygiene checks, with zero live wet-lab odds credit until assays pass.",
+    "added": "2026-12-02",
+    "version": "v0.8.0",
+    "contribution": "IIP-0057"
+  },
+  {
+    "id": "GY-034",
+    "source": "OFFGRID_GUARD_024_",
+    "title": "Overloaded or non-retrievable Route 4 omental grafts, in-vivo diazoxide suppression, sub-7.5 µm wall clearance, or unverified partial-responder C-peptide extinction",
+    "tests": [
+      "4",
+      "5"
+    ],
+    "idea": "Deploy Route 4 laparoscopic omental bilayer grafts above 1,500 IEQ/cm^2, allow worst-face wall clearance below 7.5 µm (GY-028), administer systemic in-vivo diazoxide instead of pre-implant ex vivo rest, skip paired Day-14 post-omentectomy C-peptide extinction checks in partial responders, or treat primate cohorts as default over DEC-009 primate-free testing.",
+    "why": "Exact Decimal 3D transport and steric packing models show overloading or same-plane pitch collapse causes hypoxic necrosis; sub-7.5 µm wall clearance breaches GY-028; systemic diazoxide exposes recipients to fluid retention and hyperglycemia whereas 18–24 h ex vivo rest protects clusters before implant; partial-responder recipients can still harbor residual graft cells after omentectomy unless paired C-peptide drops below LLOQ; and DEC-009 mandates a 0-NHP primary pathway (Pillar 1 3-cohort GLP humanized/immunodeficient mouse suite + Pillar 2 50-donor Chandler loop) unless FDA CBER explicitly requires an NHP exception.",
+    "check": "Run verify_iip0056_route4_omentum_and_exvivo_rest.py (Gate 35): enforce exact Decimal loading <= 1,500 IEQ/cm^2, wall clearance >= 7.5 µm, steric pitch checks, 18–24 h pre-implant ex vivo rest only, paired Day-14 post-omentectomy C-peptide extinction <= LLOQ across all responders, and DEC-009 0-NHP Pillar 1 + Pillar 2 qualification.",
+    "instead": "Treat Route 4 omental bilayer fold-back strictly as a prospective Stage-0/1 surgical comparator tested head-to-head against Route 3P under Gate 35.",
+    "added": "2026-12-02",
+    "version": "v0.8.0",
+    "contribution": "IIP-0056"
+  },
+  {
+    "id": "GY-033",
+    "source": "OFFGRID_GUARD_023_",
+    "title": "Retaining TXNIP-KO in wet-lab contracts, unhardened single-axis safety switches below Blueprint §7 OQ-012 (U95 <= 1e-8), or single-axis complement claims without mini-FH / CD46 checks",
+    "tests": [
+      "2",
+      "3",
+      "5",
+      "manufacturing"
+    ],
+    "idea": "Keep GY-026-prohibited TXNIP-KO in active wet-lab contracts or Layer-4 models, certify a safety switch on 1e-4 / 100k-cell assays instead of live Blueprint §7 OQ-012 (k = 0, n_eff >= 299,573,228, U95 <= 1e-8), promote iCasp9(D315A) unilaterally before hypoxic head-to-head comparison, omit CBX3/A2UCOE splice-junction checks, or clear complement protection without dual-axis mini-FH / CD46 verification.",
+    "why": "TXNIP-KO is barred under GY-026; certifying pan-lineage erasure on 100k cells leaves orders of magnitude of undetected escape risk relative to Blueprint §7 OQ-012 (U95 <= 1e-8); Srinivasula 2001 (PMID 11242052) carries erratum/ORI notices and Hu & Shi 2013 tested a different procaspase-9 triple mutant, prohibiting unilateral D315A promotion; and single-axis complement regulators can fail under alternative-pathway C3b amplification without paired Factor-H cofactor control.",
+    "check": "Run verify_iip0055_hygiene_safecell_minifh_orthogonality.py (Gate 34): enforce zero TXNIP-KO across wetlab_endpoint_contract_v0.9.0.json and Layer-4 atlas, exact live OQ-012 clonogenic bounds (k = 0, n_eff >= 299,573,228, eta >= 0.30, U95 <= 1e-8), CBX3 junction QC, head-to-head WT iCasp9 vs D315A vs iCasp8 stress tests, dual-axis mini-FH / CD46 complement verification, and live GY-030 5-lineage Gate 0V whole-graft release across all 6 arms.",
+    "instead": "Use wetlab_endpoint_contract_v0.9.0.json (TXNIP-WT locked), keep SafeCell-2.0 and mini-FH / CD46 gated behind Gate 34 and Gate 0V with zero wet-lab odds credit until physical assays pass.",
+    "added": "2026-12-02",
+    "version": "v0.8.0",
+    "contribution": "IIP-0055"
+  },
+  {
     "id": "GY-032",
     "source": "OFFGRID_GUARD_022_",
     "title": "Crediting IL-1 and Fas blockers with full bystander-cytokine protection while STAT1 and TNFRSF1A stay intact, or testing TNF-α only inside pooled mixes",

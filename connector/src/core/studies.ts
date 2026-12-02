@@ -2,7 +2,7 @@
 import type { Bundle } from './bundle';
 import { type BriefFinding, briefFinding, isHumanTier, normalisePmid, resolveGene, searchStudies, tierPlain, tierRank } from './search';
 import { clip, tidy } from './text';
-import type { CrossTestCoverage, Direction, EdgeAttribution, Finding, Tradeoff } from './types';
+import type { CrossTestCoverage, Direction, EdgeAttribution, EdgeQualification, Finding, Tradeoff } from './types';
 
 export const directionWords: Record<Direction, string> = {
   protective: 'improved the outcome',
@@ -25,6 +25,15 @@ export interface FullFinding {
   direction: Direction;
   evidence_level: string;
   outcome_tier: string;
+  manuscript_tier: string;
+  assay_model_class?: string | null;
+  primary_edge_id?: string | null;
+  applicability?: string | null;
+  horizon?: string | null;
+  transfer_limits?: string | null;
+  evidence_scope_class?: string | null;
+  cert_eligible: boolean;
+  edge_qualifications?: EdgeQualification[];
   outcome_provenance: string;
   requires_figure_digitization: boolean;
   quote: string | null;
@@ -70,6 +79,15 @@ function fullFinding(f: Finding, fullOutcomeText?: string): FullFinding {
     direction: f.direction,
     evidence_level: tierPlain(effTier),
     outcome_tier: effTier,
+    manuscript_tier: f.manuscript_tier ?? f.tier,
+    assay_model_class: f.assay_model_class ?? null,
+    primary_edge_id: f.primary_edge_id ?? null,
+    applicability: f.applicability ?? null,
+    horizon: f.horizon ?? null,
+    transfer_limits: f.transfer_limits ?? null,
+    evidence_scope_class: f.evidence_scope_class ?? null,
+    cert_eligible: Boolean(f.cert_eligible),
+    edge_qualifications: f.edge_qualifications ?? [],
     outcome_provenance: f.outcome_provenance ?? 'empirical',
     requires_figure_digitization: Boolean(f.requires_figure_digitization),
     quote: f.quote,
@@ -276,10 +294,17 @@ export interface EvidenceItem extends BriefFinding {
   year: number;
   evidence_level: string;
   blueprint_polarity?: string | null;
-  applicability?: string;
   primary_certification_eligible?: boolean;
   attribution_scope?: string;
   target_gate_or_module?: string;
+  edge_id?: string | null;
+  applicability: string | null;
+  horizon: string | null;
+  transfer_limits: string | null;
+  cert_eligible: boolean;
+  manuscript_tier: string;
+  assay_model_class: string | null;
+  evidence_scope_class: string | null;
 }
 
 export interface ConflictAnswer {
@@ -400,13 +425,18 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
     cite: f.cite,
     year: byPmid.get(f.pmid)?.year ?? 0,
     evidence_level: tierPlain(f.outcome_tier ?? f.tier),
-    blueprint_polarity: matchedAttr?.relation ?? f.blueprint_polarity ?? null,
-    ...(matchedAttr?.applicability ? { applicability: matchedAttr.applicability } : {}),
-    ...(matchedAttr?.primary_certification_eligible !== undefined
-      ? { primary_certification_eligible: matchedAttr.primary_certification_eligible }
-      : {}),
-    attribution_scope: matchedAttr?.scope ?? f.attribution_scope,
-    target_gate_or_module: matchedAttr?.target ?? f.target_gate_or_module,
+    blueprint_polarity: matchedAttr !== undefined ? matchedAttr.relation : (f.blueprint_polarity ?? null),
+    primary_certification_eligible: matchedAttr !== undefined ? Boolean(matchedAttr.primary_certification_eligible ?? matchedAttr.cert_eligible) : Boolean(f.cert_eligible),
+    attribution_scope: matchedAttr !== undefined ? matchedAttr.scope : f.attribution_scope,
+    target_gate_or_module: matchedAttr !== undefined ? matchedAttr.target : f.target_gate_or_module,
+    edge_id: matchedAttr !== undefined ? matchedAttr.edge_id : (f.primary_edge_id ?? null),
+    applicability: matchedAttr !== undefined ? (matchedAttr.applicability ?? null) : (f.applicability ?? null),
+    horizon: matchedAttr !== undefined ? (matchedAttr.horizon ?? null) : (f.horizon ?? null),
+    transfer_limits: matchedAttr !== undefined ? (matchedAttr.transfer_limits ?? null) : (f.transfer_limits ?? null),
+    cert_eligible: matchedAttr !== undefined ? Boolean(matchedAttr.cert_eligible) : Boolean(f.cert_eligible),
+    manuscript_tier: matchedAttr !== undefined ? (matchedAttr.manuscript_tier ?? f.manuscript_tier ?? f.tier) : (f.manuscript_tier ?? f.tier),
+    assay_model_class: matchedAttr !== undefined ? (matchedAttr.assay_model_class ?? null) : (f.assay_model_class ?? null),
+    evidence_scope_class: matchedAttr !== undefined ? (matchedAttr.evidence_scope_class ?? null) : (f.evidence_scope_class ?? null),
   });
 
   if (isCegBundle) {

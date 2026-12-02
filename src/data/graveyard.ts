@@ -59,7 +59,7 @@ const confidence = (s: string): string => {
 
 const basis = (s: string): string => {
   if (s === 'direct_islet_empirical') return 'Shown directly in islet cells';
-  if (s === 'direct_in_silico_sequence_structural_and_contract_falsification') return 'Checked in DNA sequence, 3D structures and software rules';
+  if (s === 'direct_in_silico_sequence_structural_and_contract_falsification' || s.startsWith('direct_in_silico_')) return 'Checked in DNA sequence, 3D structures, models and software rules';
   if (s.startsWith('mechanistic_precaution')) return 'Reasoned from how the biology works';
   if (s === 'project_policy_exclusion') return 'A project policy';
   return s.replace(/_/g, ' ');

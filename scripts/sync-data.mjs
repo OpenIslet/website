@@ -99,6 +99,8 @@ const extraLayerDownloads = [
   'data/extracted/layer3_structural_verification_atlas.json',
   'data/extracted/layer4_tissue_and_metabolic_twin_atlas.json',
   'data/extracted/layer5_personalized_patient_and_crispr_atlas.json',
+  'data/protocols/wave6_canonical_arm_manifest.json',
+  'data/protocols/wave6_master_contract.json',
 ];
 const allDownloadPaths = [...new Set([...assets.map((a) => a.path), ...extraLayerDownloads])];
 // Large public artifacts delivered directly from Cloudflare R2 (`site-worker/files.js`) so static Pages assets stay well under 25 MiB.
@@ -123,7 +125,7 @@ for (const relPath of allDownloadPaths) {
     sizes[relPath] = await copyFrom(publicBundleDir, relPath, join(root, 'public/downloads', relPath));
   }
 }
-await copyFrom(publicBundleDir, 'data/protocols/wetlab_endpoint_contract_v0.8.0.json', join(root, 'connector/src/core/wetlab-endpoint-contract.json'));
+await copyFrom(publicBundleDir, 'data/protocols/wetlab_endpoint_contract_v0.9.0.json', join(root, 'connector/src/core/wetlab-endpoint-contract.json'));
 stageWrite(sizesPath, JSON.stringify(sizes, null, 2) + '\n');
 console.log(`staged ${allDownloadPaths.length - r2OnlyCount} static downloads + ${r2OnlyCount} R2-backed download(s) (public-bundle redacted)`);
 

@@ -71,13 +71,13 @@ describe('get_blueprint_overview', () => {
   it('opens with the plain-English summary and the numbers the website prints', async () => {
     const r = await s.call('get_blueprint_overview');
     expect(r.text).toContain('Islet-1');
-    expect(r.text).toContain('1,234 study records');
-    expect(r.text).toContain((14351).toLocaleString('en-GB'));
+    expect(r.text).toContain('1,259 study records');
+    expect(r.text).toContain((14397).toLocaleString('en-GB'));
     expect(r.text).toContain('cure the first person with type 1 diabetes by 2030');
     expect(r.text).toContain('requiring evidence and safety checks before each clinical step');
     expect(r.text).toContain('Nothing in it has been tested in the lab');
-    expect(r.structuredContent?.counts?.studies).toBe(1234);
-    expect(r.structuredContent?.counts?.findings).toBe(14351);
+    expect(r.structuredContent?.counts?.studies).toBe(1259);
+    expect(r.structuredContent?.counts?.findings).toBe(14397);
     expect(r.structuredContent?.counts?.designs).toBe(release.counts.designs);
   });
 
@@ -357,7 +357,7 @@ describe('open questions, layers and contributions', () => {
     for (const layer of ['evidence', 'dna', 'proteins', 'tissue', 'patient']) {
       const r = await s.call('get_layer_atlas', { layer });
       if (layer === 'evidence') {
-        expect(r.text).toContain('1,234');
+        expect(r.text).toContain('1,259');
       }
       if (layer === 'dna') {
         expect(release.counts.dnaChanges).toBeNull();

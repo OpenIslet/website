@@ -234,6 +234,42 @@
     "for": "Wet-lab scientists and developers"
   },
   {
+    "group": "check",
+    "title": "Stage-0 wet-lab endpoint contract (v0.9.0, TXNIP-KO removed)",
+    "path": "data/protocols/wetlab_endpoint_contract_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Updated Stage-0 LIMS endpoint contract (IIP-0055 / DEC-136) removing GY-026-prohibited TXNIP-KO across all switches while preserving the v0.8.0 baseline contract.",
+    "for": "Wet-lab scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Wave-6 6-arm 2^24 portfolio crosswalk & Gate 37 verification",
+    "path": "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Exact 2^24 (16,777,216-state) Wave-6 staged computational portfolio crosswalk (71.79% 6-arm / 70.16% 5-arm central zero-drug, 63.47% 24-state average) and Gate 37 Arm Z-EnSC / Islet-SORT v2.0 verification receipt (IIP-0058 / DEC-139).",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Wave-6 SafeCell-2.0, mini-FH & D1b-K2 reference sequences",
+    "path": "data/constructs/islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta",
+    "license": "CC-BY-4.0",
+    "format": "FASTA",
+    "what": "Reference DNA and protein sequences for Wave-6 SafeCell-2.0 (iCasp9 + hTMPK/AZT), mini-FH / CD46 dual-axis complement protection, and D1b-Lean-K2 (IIP-0055 / DEC-136).",
+    "for": "Wet-lab scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Foundry v2.0 Cuff-v2 & SHIELD-Fc reference sequences",
+    "path": "data/constructs/openislet_foundry_v2_cuff_v2_and_shield_fc_v0.9.0.fasta",
+    "license": "CC-BY-4.0",
+    "format": "FASTA",
+    "what": "Reference Foundry v2.0 H3 biologic sequences for Fc-half-life-extended Islet-SHIELD and Cuff-v2 acellular barrier comparators (IIP-0057 / DEC-138).",
+    "for": "Wet-lab scientists and developers"
+  },
+  {
     "group": "trust",
     "title": "Data format rules",
     "path": "schemas/extraction_schema_v0.2.json",
