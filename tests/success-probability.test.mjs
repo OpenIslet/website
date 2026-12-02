@@ -38,10 +38,10 @@ async function load(json) {
 const file = JSON.parse(await readFile(join(root, 'src/data/success-probability.json'), 'utf8'));
 const odds = await load();
 
-test('there are four hurdles, each with percentages for A, B, X, Design Y, D1b-Auto and three side by side from 0 to 100 and the words the page needs', () => {
+test('there are four hurdles, each with percentages for A, B, X, Design Y, D1b-Auto, Design Z and three side by side from 0 to 100 and the words the page needs', () => {
   assert.equal(odds.oddsGates.length, 4);
   for (const g of odds.oddsGates) {
-    for (const key of ['singleArmPct', 'designBPct', 'designXPct', 'designYPct', 'designD1Pct', 'threeArmPct']) {
+    for (const key of ['singleArmPct', 'designBPct', 'designXPct', 'designYPct', 'designD1Pct', 'designZPct', 'threeArmPct']) {
       assert.ok(g[key] >= 0 && g[key] <= 100, `${g.id} ${key}`);
     }
     for (const key of ['title', 'badge', 'plain', 'evidence']) assert.ok(g[key].trim().length > 0, `${g.id} ${key}`);
@@ -62,15 +62,17 @@ test('the combined figures are the hurdles multiplied together, and shown as who
   assert.ok(Math.abs(odds.oddsDesignX - product('designXPct')) < 1e-9);
   assert.ok(Math.abs(odds.oddsDesignY - product('designYPct')) < 1e-9);
   assert.ok(Math.abs(odds.oddsDesignD1 - product('designD1Pct')) < 1e-9);
+  assert.ok(Math.abs(odds.oddsDesignZ - product('designZPct')) < 1e-9);
   assert.ok(Math.abs(odds.oddsThree - product('threeArmPct')) < 1e-9);
   assert.equal(odds.wholePercent(20.592), 21);
   assert.equal(odds.wholePercent(37.4), 37);
-  // Current figures across Designs A, B, X, staged Design Y, staged D1b-Auto and three core side by side:
+  // Current figures across Designs A, B, X, staged Design Y, staged D1b-Auto, staged Design Z and three core side by side:
   assert.equal(odds.wholePercent(odds.oddsDesignA), 27);
   assert.equal(odds.wholePercent(odds.oddsDesignB), 31);
   assert.equal(odds.wholePercent(odds.oddsDesignX), 36);
   assert.equal(odds.wholePercent(odds.oddsDesignY), 43);
   assert.equal(odds.wholePercent(odds.oddsDesignD1), 28);
+  assert.equal(odds.wholePercent(odds.oddsDesignZ), 38);
   assert.equal(odds.wholePercent(odds.oddsThree), 53);
 });
 
@@ -133,6 +135,14 @@ test('structured two-route, legacy three-slot 2^12, and staged five-arm 2^20 por
   assert.equal(odds.wholePercent(s.fiveArmStagedModularPct), 62);
   assert.equal(odds.wholePercent(s.wave5ZeroDrugModularPct), 67);
   assert.equal(odds.wholePercent(s.wave5WithResetModularPct), 67);
+  assert.equal(s.wave6FiveArmCentralModularPct, 70.16);
+  assert.equal(s.wave6SixArmCentralLockedPct, 70.6);
+  assert.equal(s.wave6SixArmCentralModularPct, 71.79);
+  assert.equal(s.wave6ScenarioAvg24CentralModularPct, 63.47);
+  assert.ok(s.wave5ZeroDrugModularPct < s.wave6FiveArmCentralModularPct);
+  assert.ok(s.wave6FiveArmCentralModularPct < s.wave6SixArmCentralModularPct);
+  assert.ok(s.wave6SixArmCentralLockedPct < s.wave6SixArmCentralModularPct);
+  assert.equal(odds.wholePercent(s.wave6SixArmCentralModularPct), 72);
 });
 
 test('a slip in the file stops the build with a clear message', async () => {
@@ -142,6 +152,7 @@ test('a slip in the file stops the build with a clear message', async () => {
   await assert.rejects(load({ ...file, gates: [{ ...gate, designXPct: '81' }] }), /designXPct must be a number from 0 to 100/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, designYPct: 101 }] }), /designYPct must be a number from 0 to 100/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, designD1Pct: -1 }] }), /designD1Pct must be a number from 0 to 100/);
+  await assert.rejects(load({ ...file, gates: [{ ...gate, designZPct: 105 }] }), /designZPct must be a number from 0 to 100/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, threeArmPct: '88' }] }), /threeArmPct must be a number from 0 to 100/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, badgeKind: 'proven' }] }), /badgeKind must be one of/);
   await assert.rejects(load({ ...file, gates: [{ ...gate, plain: '  ' }] }), /plain must be text and cannot be empty/);

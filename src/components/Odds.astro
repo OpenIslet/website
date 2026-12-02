@@ -1,6 +1,6 @@
 ---
 // "Realistic chance of working": four hurdles, our computational estimate for each core design (A, B, X),
-// staged Mode-B comparators (Design Y-FullStack v2 and autologous D1b-Auto-C v2), and the multi-arm portfolios.
+// staged Mode-B comparators (Design Y-FullStack v2, autologous D1b-Auto-C v2, and Wave-6 Arm Z-EnSC), and the multi-arm portfolios.
 // All numbers and per-hurdle wording live in src/data/success-probability.json.
 import {
   oddsGates,
@@ -9,6 +9,7 @@ import {
   oddsDesignX,
   oddsDesignY,
   oddsDesignD1,
+  oddsDesignZ,
   oddsThree,
   oddsLastUpdated,
   oddsLaunchSingle,
@@ -23,7 +24,7 @@ import OddsArt from './odds/OddsArt.astro';
 
 const latestBlueprintDate = changelog[0]?.date ?? release.date;
 
-type PctKey = 'singleArmPct' | 'designBPct' | 'designXPct' | 'designYPct' | 'designD1Pct' | 'threeArmPct';
+type PctKey = 'singleArmPct' | 'designBPct' | 'designXPct' | 'designYPct' | 'designD1Pct' | 'designZPct' | 'threeArmPct';
 const formula = (key: PctKey) => oddsGates.map((g) => `${g[key]}%`).join(' × ');
 
 const singleDesigns = [
@@ -63,6 +64,14 @@ const stagedSingleDesigns = [
     value: wholePercent(oddsDesignY),
   },
   {
+    id: 'Z',
+    name: 'Design Z',
+    sub: 'Endoderm stem-cell universal build (Arm Z-EnSC) · Route 3P baseline',
+    key: 'designZPct' as const,
+    formula: formula('designZPct'),
+    value: wholePercent(oddsDesignZ),
+  },
+  {
     id: 'D1',
     name: 'Design D',
     sub: 'Patient’s own cells · Route 3P pouch',
@@ -78,6 +87,7 @@ const scenBars = [
   { id: 'X', label: 'One design (Design X)', key: 'designXPct' as const },
   { id: 'Y', label: 'One design (Design Y, staged)', key: 'designYPct' as const },
   { id: 'D1', label: 'One design (Design D, staged)', key: 'designD1Pct' as const },
+  { id: 'Z', label: 'One design (Design Z, staged)', key: 'designZPct' as const },
 ];
 
 const aVal = wholePercent(oddsDesignA);
@@ -85,6 +95,7 @@ const bVal = wholePercent(oddsDesignB);
 const xVal = wholePercent(oddsDesignX);
 const yVal = wholePercent(oddsDesignY);
 const d1Val = wholePercent(oddsDesignD1);
+const zVal = wholePercent(oddsDesignZ);
 const threeVal = wholePercent(oddsThree);
 const threeFormula = formula('threeArmPct');
 const sharedAxLockedVal = wholePercent(oddsPortfolioScenarios.sharedAxLockedPct);
@@ -139,7 +150,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
     <h2 class="h2">Chance of clearing four hurdles: our rough estimate</h2>
     <p class="lead odds__lead">
       Nobody can know yet, so we show our working instead of one confident number. We split the question into four hurdles a design has to
-      clear, give our best computational estimate for each blueprint (use the Design A, B, X, Y and D buttons above to switch the hurdle bars),
+      clear, give our best computational estimate for each blueprint (use the Design A, B, X, Y, D and Z buttons above to switch the hurdle bars),
       and multiply them together.
     </p>
 
@@ -204,7 +215,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
               ))
             }
           </ul>
-          <p class="res__k res__k--staged"><strong>Staged research designs</strong> <span>Not scored on the grid · paired with the Route 3P pouch</span></p>
+          <p class="res__k res__k--staged"><strong>Staged research designs</strong> <span>Not scored on the grid · Route 3P baseline (before Foundry v2.0 / Route 4)</span></p>
           <ul class="res__stack">
             {
               stagedSingleDesigns.map((d) => (
@@ -243,7 +254,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
 
       <div class="notes">
         <p><strong>What these numbers are.</strong> Our own computational estimates for each combined design, anchored to human trial data where partial proof exists (hurdles 1 and 2) and to 3D physics, sequence and protein-docking models where it does not yet (hurdles 3 and 4). Layering new untested edits or protein biologics together can shift earlier hurdles too, so none of these figures is a lab measurement or the chance of a cure.</p>
-        <p><strong>Why five designs — three pouch routes — and staged biologics.</strong> Even the highest-scoring simulated core design (Design X, about {xVal}%) faces real biological risk on its own, while Design A (about {aVal}%) keeps the simplest genetic build as a low-risk baseline control and Design B (about {bVal}%) covers an independent HLA-C and chemical-free pouch route. Advancing those three across two pouch routes reaches about {sharedAxModularVal}% ({sharedAxModularExact}% modular) or about {sharedAxLockedVal}% ({sharedAxLockedExact}% locked) up to a {ceilingExact}% ceiling. Adding staged Design Y (about {yVal}% solo) and patient-derived Design D (about {d1Val}% solo) on the removable Route 3P pouch reaches about {fiveArmModularVal}% ({fiveArmModularExact}% modular / {fiveArmLockedExact}% locked), and layering Wave-5’s staged Mode-B shields and clean-room protein biologics lifts the strict 100% zero-drug computational portfolio to <strong>about {wave5ZeroDrugModularVal}%</strong> ({wave5ZeroDrugModularExact}% modular / {wave5ZeroDrugLockedExact}% locked; ceiling {wave5ZeroDrugCeilingExact}%, or {wave5WithResetModularExact}% modular / {wave5WithResetLockedExact}% locked with optional Track-B fallback reset — see warning 4 in the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>full blueprint</a> and <a href="/downloads/data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json" download>the Wave-5 crosswalk</a>).</p>
+        <p><strong>Why six designs — four delivery routes — and staged biologics.</strong> Even the highest-scoring simulated core design (Design X, about {xVal}%) faces real biological risk on its own, while Design A (about {aVal}%) keeps the simplest genetic build as a low-risk baseline control and Design B (about {bVal}%) covers an independent HLA-C and chemical-free pouch route. Advancing those three across two pouch routes reaches about {sharedAxModularVal}% ({sharedAxModularExact}% modular) or about {sharedAxLockedVal}% ({sharedAxLockedExact}% locked) up to a {ceilingExact}% ceiling. Adding staged Design Y (about {yVal}% solo) and patient-derived Design D (about {d1Val}% solo) on the removable Route 3P pouch reaches about {fiveArmModularVal}% ({fiveArmModularExact}% modular / {fiveArmLockedExact}% locked), and layering Wave-5’s staged Mode-B shields and clean-room protein biologics lifts the strict 100% zero-drug computational portfolio to about {wave5ZeroDrugModularVal}% ({wave5ZeroDrugModularExact}% modular / {wave5ZeroDrugLockedExact}% locked; ceiling {wave5ZeroDrugCeilingExact}%, or {wave5WithResetModularExact}% modular / {wave5WithResetLockedExact}% locked with optional Track-B fallback reset — see <a href="/downloads/data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json" download>the Wave-5 crosswalk</a>). Wave-6 adds 6th staged Design Z (Arm Z-EnSC, about {zVal}% solo on its Route 3P baseline), optional Route 4 laparoscopic omental bilayer delivery + ex vivo rest, SafeCell-2.0 &amp; mini-FH/CD46 complement orthogonality, modular Foundry v2.0 H3 biologics, and component-scoped Islet-SORT v2.0, reaching <strong>about {wave6SixArmCentralModularVal}%</strong> ({wave6SixArmCentralModularExact}% 6-arm central / {wave6FiveArmCentralModularExact}% 5-arm central / {wave6ScenarioAvg24ModularExact}% 24-state pre-lab average — see warning 4 in the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>full blueprint</a> and <a href="/downloads/data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json" download>the Wave-6 2<sup>24</sup> crosswalk</a>).</p>
         <p><strong>Not the same as the model score.</strong> The 0 to 1 scores on the home page rank fixed-grid designs against each other. They are not percentages, and they are not these odds.</p>
         <p><strong>Updated as designs and results evolve.</strong> Up from about {oddsLaunchThree}% across three designs (and about {oddsLaunchSingle}% for one design alone) when the open draft opened on {longDate(draft.opens)}, to about {sharedAxModularVal}% ({sharedAxModularExact}% modular) for the core three designs, about {fiveArmModularVal}% ({fiveArmModularExact}% modular) for the five-design baseline, about {wave5ZeroDrugModularVal}% ({wave5ZeroDrugModularExact}% zero-drug modular) for Wave-5, and now <strong>about {wave6SixArmCentralModularVal}%</strong> ({wave6SixArmCentralModularExact}% 6-arm central / {wave6FiveArmCentralModularExact}% 5-arm central / {wave6ScenarioAvg24ModularExact}% 24-state pre-lab average) for the Wave-6 staged computational portfolio (<a href="/downloads/data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json" download>Wave-6 2<sup>24</sup> crosswalk</a>). Core A, B and X hurdle numbers stay unchanged; all staged designs and protein biologics remain unmeasured computational estimates. Portfolio assessment last updated {longDate(oddsLastUpdated)}; checked against the {longDate(latestBlueprintDate)} blueprint.</p>
       </div>

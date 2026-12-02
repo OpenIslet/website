@@ -184,7 +184,7 @@ test('zero stale hardcoded CEG or corpus counts remain across website and connec
   assert.equal(release.counts.cegEmpiricalStudies + release.counts.cegNonEmpiricalStudies, release.counts.cegStudies, 'empirical + non-empirical CEG records must sum to cegStudies');
 });
 
-test('all five blueprint designs (A, B, X, Y, D1) stay wired across drawing, matrix, edit-by-edit, odds and changelog', () => {
+test('all six blueprint designs (A, B, X, Y, D1, Z) stay wired across drawing, matrix, edit-by-edit, odds and changelog', () => {
   const blueprintTs = read('src/data/blueprint.ts');
   const blueprintAstro = read('src/pages/blueprint.astro');
   const figureAstro = read('src/components/BlueprintFigure.astro');
@@ -194,7 +194,7 @@ test('all five blueprint designs (A, B, X, Y, D1) stay wired across drawing, mat
   const contributions = readJson('src/data/contributions.json');
   const changelog = readJson('src/data/changelog.json');
 
-  for (const id of ['A', 'B', 'X', 'Y', 'D1']) {
+  for (const id of ['A', 'B', 'X', 'Y', 'D1', 'Z']) {
     assert.match(blueprintTs, new RegExp(`id:\\s*'${id}'`), `src/data/blueprint.ts must define design ${id}`);
     assert.match(figureAstro, new RegExp(`\\b${id}\\b`), `src/components/BlueprintFigure.astro must render design ${id}`);
     assert.match(oddsAstro, new RegExp(`id:\\s*'${id}'`), `src/components/Odds.astro must include hurdle bar scenario ${id}`);
@@ -216,7 +216,7 @@ test('all five blueprint designs (A, B, X, Y, D1) stay wired across drawing, mat
   const bpHtmlPath = join(root, 'dist/blueprint/index.html');
   if (existsSync(bpHtmlPath)) {
     const bpHtml = readFileSync(bpHtmlPath, 'utf8');
-    for (const id of ['A', 'B', 'X', 'Y', 'D1']) {
+    for (const id of ['A', 'B', 'X', 'Y', 'D1', 'Z']) {
       assert.ok(bpHtml.includes(`data-scen="${id}"`), `dist/blueprint/index.html missing switcher button for ${id}`);
     }
     const dataSection = bpHtml.slice(bpHtml.indexOf('id="data"'));

@@ -20,6 +20,8 @@ export interface OddsGate {
   designYPct: number;
   /** The modeled estimate for staged Mode-B autologous D1b-Auto-C v2 @ Route 3P on its own (W_U3, screened p1 = 62%). */
   designD1Pct: number;
+  /** The modeled estimate for staged Wave-6 Arm Z-EnSC (ISLET1_ARM_Z_ENSC_V090) @ Route 3P baseline before Foundry v2.0 / Route 4. */
+  designZPct: number;
   /** The conditional surviving-portfolio estimate when three designs are tested side by side. */
   threeArmPct: number;
   badge: string;
@@ -189,6 +191,7 @@ export const oddsGates: OddsGate[] = data.gates.map((g, i) => {
     designXPct: percent(g.designXPct, `${where}.designXPct`),
     designYPct: percent((g as { designYPct?: unknown }).designYPct ?? g.designXPct, `${where}.designYPct`),
     designD1Pct: percent((g as { designD1Pct?: unknown }).designD1Pct ?? g.singleArmPct, `${where}.designD1Pct`),
+    designZPct: percent((g as { designZPct?: unknown }).designZPct ?? g.designXPct, `${where}.designZPct`),
     threeArmPct: percent(g.threeArmPct, `${where}.threeArmPct`),
     badge: words(g.badge, `${where}.badge`),
     badgeKind: g.badgeKind as OddsKind,
@@ -214,6 +217,8 @@ export const oddsDesignX: number = combine(oddsGates.map((g) => g.designXPct));
 export const oddsDesignY: number = combine(oddsGates.map((g) => g.designYPct));
 /** All four hurdles cleared by staged Mode-B autologous D1b-Auto-C v2 @ Route 3P on its own (W_U3). */
 export const oddsDesignD1: number = combine(oddsGates.map((g) => g.designD1Pct));
+/** All four hurdles cleared by staged Wave-6 Arm Z-EnSC @ Route 3P baseline (pre-Foundry v2.0 / Route 4). */
+export const oddsDesignZ: number = combine(oddsGates.map((g) => g.designZPct));
 /** All four hurdles cleared by at least one same design when all three are tested side by side. */
 export const oddsThree: number = combine(oddsGates.map((g) => g.threeArmPct));
 

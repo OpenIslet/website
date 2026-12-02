@@ -108,6 +108,42 @@
     "for": "Scientists and reviewers"
   },
   {
+    "group": "read",
+    "title": "Gate 34 protocol: v0.9.0 contract hygiene, SafeCell-2.0 & mini-FH/CD46 orthogonality",
+    "path": "docs/GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Wave-6 Stage-0 protocol (IIP-0055 / DEC-136 / GY-033) removing TXNIP-KO in wetlab_endpoint_contract_v0.9.0.json, anchoring SafeCell-2.0 to OQ-012 (U95 <= 1e-8), pairing mini-FH/CD46 complement comparators, and reconciling all 6 canonical arms under GY-030 5-lineage Gate 0V.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 35 protocol: Route 4 laparoscopic omental bilayer & 18–24 h ex vivo rest",
+    "path": "docs/GATE-35-ROUTE4-OMENTUM-AND-EXVIVO-REST-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Wave-6 Stage-0 protocol (IIP-0056 / DEC-137 / GY-034) staging optional Route 4 laparoscopic omental bilayer fold-back + 18–24 h ex vivo rest wired to live 336-h Layer-4 GY-026 PDE, exact Decimal loading (<= 1,500 IEQ/cm²), paired post-omentectomy extinction, and DEC-009 primate-free Pillar 1 + Pillar 2 qualification.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 36 protocol: Foundry v2.0 H3 biologics (SHIELD-Fc, InvVax, INS-L82I & Cuff-v2)",
+    "path": "docs/GATE-36-FOUNDRY-V2-SHIELD-INVVAX-INSL82I-CUFFV2-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Wave-6 Stage-0 protocol (IIP-0057 / DEC-138 / GY-035) qualifying modular Foundry v2.0 H3 upgrades: SHIELD-Fc linked to live Gate 32 debris recall, InvVax separating pre-transplant vs Day-90 milestones, PE2max INS-L82I verified strictly on C-peptide-only ELISAs, and Cuff-v2 acellular barriers.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 37 protocol: Arm Z-EnSC (Design Z), Islet-SORT v2.0 & exact 2^24 portfolio",
+    "path": "docs/GATE-37-ARMZ-ENSC-ISLETSORT-V2-AND-2P24-PORTFOLIO-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Wave-6 Stage-0 protocol (IIP-0058 / DEC-139 / GY-036) staging 6th Arm Z-EnSC (<= 55.0 PD / P20, class-wide GY-024 ALK5i exclusion, 5-lineage Gate 0V), component-scoped Islet-SORT v2.0 (GP2 + ITGA1), and exact 2^24 6-arm portfolio verification with H1 locked at 88%.",
+    "for": "Scientists and reviewers"
+  },
+  {
     "group": "check",
     "title": "Context–Evidence Graph ({{cegStudies}} typed records)",
     "path": "data/extracted/context_evidence_graph_v1.json",
@@ -241,6 +277,33 @@
     "format": "JSON",
     "what": "Updated Stage-0 LIMS endpoint contract (IIP-0055 / DEC-136) removing GY-026-prohibited TXNIP-KO across all switches while preserving the v0.8.0 baseline contract.",
     "for": "Wet-lab scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Wave-6 Gate 34 verification receipt (SafeCell-2.0, mini-FH & v0.9.0 hygiene)",
+    "path": "data/extracted/iip0055_hygiene_safecell_minifh_orthogonality_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic Gate 34 verification receipt (IIP-0055 / DEC-136) auditing v0.9.0 TXNIP-KO removal, SafeCell-2.0 OQ-012 bounds, mini-FH/CD46 complement orthogonality, and 6-arm Gate 0V reconciliation.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Wave-6 Gate 35 verification receipt (Route 4 omentum & ex vivo rest)",
+    "path": "data/extracted/iip0056_route4_omentum_and_exvivo_rest_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic Gate 35 verification receipt (IIP-0056 / DEC-137) auditing Route 4 laparoscopic omental bilayer loading, GY-028 clearance, live 336-h Layer-4 PDE, and DEC-009 primate-free Pillar 1 + Pillar 2 gates.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Wave-6 Gate 36 verification receipt (Foundry v2.0 H3 biologics)",
+    "path": "data/extracted/iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic Gate 36 verification receipt (IIP-0057 / DEC-138) auditing SHIELD-Fc Gate 32 linkage, InvVax milestones, C-peptide-only INS-L82I ELISA rules, and Cuff-v2 acellular barriers.",
+    "for": "Scientists and developers"
   },
   {
     "group": "check",

@@ -84,7 +84,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
 
 <Layout
   title="Blueprint"
-  description="The Islet-1 blueprint: three core designs (A, B and X) plus two staged research concepts (Design Y and Design D), as interactive drawings, specification, odds, changelog and open data."
+  description="The Islet-1 blueprint: three core designs (A, B and X) plus three staged research concepts (Design Y, Design D and Design Z), as interactive drawings, specification, odds, changelog and open data."
   current="blueprint"
   share="blueprint"
 >
@@ -103,14 +103,14 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
           <p>A detailed design for gene-edited, lab-grown islet cells, with an oxygen supply and a safety switch. It is written so scientists can check each claim against its source, and so anyone with an AI assistant can help improve it.</p>
         </div>
         <div class="explain__item">
-          <p class="explain__k">Why five designs</p>
+          <p class="explain__k">Why six designs</p>
           <h2>Nobody knows yet which approach works best</h2>
-          <p>Designs A, B and X are three off-the-shelf ideas compared side by side. Two newer research concepts—Design Y (a single-site universal build) and Design D (made from the patient’s own cells)—are also staged for early lab comparison.</p>
+          <p>Designs A, B and X are three off-the-shelf ideas compared side by side. Three staged research concepts—Design Y (a single-site universal build), Design D (made from the patient’s own cells) and Design Z (an endoderm stem-cell universal build, Arm Z-EnSC)—are also staged for early lab comparison.</p>
         </div>
         <div class="explain__item">
           <p class="explain__k">How to read this page</p>
           <h2>Look, select, then scroll</h2>
-          <p>Use the five design buttons below to switch the drawing, test matrix, hurdle odds and edit-by-edit DNA strips together. Select any numbered part on the drawing to jump straight to its section of the specification.</p>
+          <p>Use the six design buttons below to switch the drawing, test matrix, hurdle odds and edit-by-edit DNA strips together. Select any numbered part on the drawing to jump straight to its section of the specification.</p>
         </div>
       </div>
     </div>
@@ -121,7 +121,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
       <ul class="subnav__links" data-sidescroll>
         <li><a href="#drawing">Drawing</a></li>
         <li><a href="#spec">Specification</a></li>
-        <li><a href="#designs">Five designs</a></li>
+        <li><a href="#designs">Six designs</a></li>
         <li><a href="#odds">Odds</a></li>
         <li><a href="#edits">Edit by edit</a></li>
         <li><a href="#changelog">Changelog</a></li>
@@ -134,6 +134,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
         <button type="button" data-scen="X" aria-pressed="false">Design X</button>
         <button type="button" data-scen="Y" aria-pressed="false">Design Y</button>
         <button type="button" data-scen="D1" aria-pressed="false">Design D</button>
+        <button type="button" data-scen="Z" aria-pressed="false">Design Z</button>
       </div>
     </div>
   </div>
@@ -190,7 +191,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
                   return (
                     <figure class="paperfig">
                       <BlueprintFigure interactive={false} design="A" idp="bpp" />
-                      <figcaption><strong>Figure 1.</strong> Islet-1 as an engineering drawing. The cell with its gene edits is on the left, and a cross-section of the graft is on the right. Use the Design A, B, X, Y and D buttons at the top of the page to switch.</figcaption>
+                      <figcaption><strong>Figure 1.</strong> Islet-1 as an engineering drawing. The cell with its gene edits is on the left, and a cross-section of the graft is on the right. Use the Design A, B, X, Y, D and Z buttons at the top of the page to switch.</figcaption>
                     </figure>
                   );
                 if (p === 'scores')
@@ -335,12 +336,12 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
     </div>
   </section>
 
-  <!-- Five designs side by side -->
+  <!-- Six designs side by side -->
   <section class="designs" id="designs">
     <div class="container">
       <p class="eyebrow">Compare</p>
-      <h2 class="h2">The five designs, side by side</h2>
-      <p class="lead designs__lead">Three core blueprints (Designs A, B and X) plus two staged research concepts (Design Y and Design D). Each row is one edit or pouch setting, and each column is one of the five tests (with test 2 split in two). The dots show intended roles, not measured results.</p>
+      <h2 class="h2">The six designs, side by side</h2>
+      <p class="lead designs__lead">Three core blueprints (Designs A, B and X) plus three staged research concepts (Design Y, Design D and Design Z / Arm Z-EnSC). Each row is one edit or delivery setting, and each column is one of the five tests (with test 2 split in two). The dots show intended roles, not measured results.</p>
 
       {
         allBlueprintDesigns.map((s) => (

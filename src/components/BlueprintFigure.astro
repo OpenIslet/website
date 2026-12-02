@@ -1,22 +1,22 @@
 ---
 // The blueprint as an engineering drawing. Each numbered part links to its section of the specification.
-// All five designs are drawn (core Designs A, B, X plus staged Mode-B Design Y-FullStack v2 and autologous D1b-Auto-C v2);
+// All six designs are drawn (core Designs A, B, X plus staged Mode-B Design Y-FullStack v2, autologous D1b-Auto-C v2, and Wave-6 Arm Z-EnSC);
 // data-design on the <figure> chooses which one shows.
 //
 // What is drawn, and where it comes from:
 //   - the cell: the surface flags (HLA class I and II) that each edit removes or keeps, the proteins that are added (HLA-E, CD47, PD-L1,
-//     CD64t/VTCN1), and what sits inside (SERPINB9, the iCasp9 and CLYBL hTMPK safety switches, TYK2, the INS base edit);
+//     CD64t/VTCN1, TM-mini-FH), and what sits inside (SERPINB9, the iCasp9 and CLYBL hTMPK / CDK1 HSV-TK safety switches, TYK2, the INS base edit);
 //   - the DNA strip: one box per edit site, built from the same elements as the "edit by edit" diagrams (src/data/blueprint.ts), so
 //     it cannot drift from them;
 //   - the graft: a cross-section to scale (350 µm CaO2+catalase slab for A/B/X; 180–200 µm Route 3P removable planar envelope with
-//     65 µm staggered cluster bilayer for staged Design Y and D1b-Auto).
+//     65 µm staggered cluster bilayer for staged Design Y, D1b-Auto and Design Z / optional Route 4).
 // Keep the parts apart: a number sits beside the part it names, never on top of it.
 import { release } from '../data/site';
 import { allBlueprintDesigns, type Elem } from '../data/blueprint';
 import changelog from '../data/changelog.json';
 
-type D = 'A' | 'B' | 'X' | 'Y' | 'D1';
-const ALL_DESIGNS: readonly D[] = ['A', 'B', 'X', 'Y', 'D1'];
+type D = 'A' | 'B' | 'X' | 'Y' | 'D1' | 'Z';
+const ALL_DESIGNS: readonly D[] = ['A', 'B', 'X', 'Y', 'D1', 'Z'];
 
 interface Props {
   design?: D;
@@ -60,12 +60,20 @@ const cellD1 = [
   { n: 4, id: 'spec-aavs1', title: 'AAVS1', text: 'Adds VTCN1 T-cell brake and iCasp9 safety switch #1 (chr19)', lines: ['VTCN1 shield + iCasp9', 'safety switch #1 (chr19)'] },
   { n: 5, id: 'spec-designd', title: 'CLYBL (chr13)', text: 'Adds FSP1 stress shield and hTMPK safety switch #2 (chr13)', lines: ['FSP1 stress shield + hTMPK', 'safety switch #2 (chr13)'] },
 ];
+const cellZ = [
+  { n: 1, id: 'spec-designz', title: 'B2M (chr15)', text: 'ID flags (class I) off; HLA-E and CD47 on (EnSC single-pass edit)', lines: ['ID flags (class I) off;', 'HLA-E and CD47 on'] },
+  { n: 2, id: 'spec-ciita', title: 'CIITA (chr16)', text: 'Second set of ID flags (class II) switched off by RNP', lines: ['Second set of ID flags', '(class II) off by RNP'] },
+  { n: 3, id: 'spec-designz', title: 'CLYBL (chr13)', text: 'Adds TM-mini-FH complement shield, CD59 and CXCL10::SERPINB9 + PD-L1', lines: ['TM-mini-FH, CD59 and', 'CXCL10::SERPINB9 + PD-L1'] },
+  { n: 4, id: 'spec-aavs1', title: 'TBP (chr6)', text: 'Primary pan-lineage safety switch (iCasp9, AP1903)', lines: ['Primary pan-lineage switch', '(iCasp9, chr6 TBP)'] },
+  { n: 5, id: 'spec-designz', title: 'CDK1 (chr10)', text: 'Dividing-cell backup safety switch (HSV-TK) on chr10', lines: ['Dividing backup switch', '(HSV-TK, chr10 CDK1)'] },
+];
 const cells: Record<D, { n: number; id: string; title: string; text: string; lines: string[] }[]> = {
   A: cellA,
   B: cellB,
   X: cellX,
   Y: cellY,
   D1: cellD1,
+  Z: cellZ,
 };
 // How the numbered list on the sheet is laid out, so a long list still fits.
 const sheet: Record<D, { top: number; gap: number; small: number; lead: number; head: number }> = {
@@ -74,6 +82,7 @@ const sheet: Record<D, { top: number; gap: number; small: number; lead: number; 
   X: { top: 122, gap: 34, small: 13.5, lead: 19, head: 16.5 },
   Y: { top: 124, gap: 34, small: 13.5, lead: 19, head: 16 },
   D1: { top: 106, gap: 27, small: 13, lead: 17.5, head: 15.5 },
+  Z: { top: 106, gap: 27, small: 13, lead: 17.5, head: 15.5 },
 };
 function legendY(d: D) {
   const { top, gap, small, lead } = sheet[d];
@@ -158,16 +167,16 @@ function tag(deg: number, w: number, h: number) {
 
 // ID flags on the surface. Dashed = switched off, solid green = kept (matched HLA-C in Design B, autologous self HLA-C in D1b-Auto).
 const flags: { deg: number; text: string; kept?: boolean; on: D[] }[] = [
-  { deg: -128, text: 'A', on: ['A', 'B', 'X', 'Y', 'D1'] },
-  { deg: -112, text: 'B', on: ['A', 'B', 'X', 'Y', 'D1'] },
-  { deg: -96, text: 'C', on: ['A', 'X', 'Y'] },
+  { deg: -128, text: 'A', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
+  { deg: -112, text: 'B', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
+  { deg: -96, text: 'C', on: ['A', 'X', 'Y', 'Z'] },
   { deg: -96, text: 'C', kept: true, on: ['B', 'D1'] },
-  { deg: 160, text: 'DR', on: ['A', 'B', 'X', 'Y', 'D1'] },
-  { deg: 176, text: 'DP', on: ['A', 'B', 'X', 'Y', 'D1'] },
-  { deg: 192, text: 'DQ', on: ['A', 'B', 'X', 'Y', 'D1'] },
+  { deg: 160, text: 'DR', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
+  { deg: 176, text: 'DP', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
+  { deg: 192, text: 'DQ', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
 ].map((f) => ({ ...f, ...tag(f.deg, f.text.length > 1 ? 26 : 20, 16) }));
 
-// HLA-E and CD47 lollipops (Designs A, X, and Y).
+// HLA-E and CD47 lollipops (Designs A, X, Y, and Z).
 const balls = [
   { deg: -62, fill: '#7f93ff', text: 'HLA-E' },
   { deg: -40, fill: '#ffffff', text: 'CD47' },
@@ -177,7 +186,7 @@ const balls = [
 const shieldSurfDeg = -50;
 const shieldSurf = { from: pt(shieldSurfDeg, R), to: pt(shieldSurfDeg, R + STALK), at: pt(shieldSurfDeg, R + STALK + 10) };
 
-// PD-L1, on the surface, in all five designs.
+// PD-L1, on the surface, in all six designs.
 const hexDeg = 14;
 const hex = { from: pt(hexDeg, R), to: pt(hexDeg, R + 16), at: pt(hexDeg, R + 16 + 11) };
 const hexPoints = (cx: number, cy: number, r: number) =>
@@ -238,6 +247,13 @@ const pins: Record<D, { n: number; at: [number, number]; leads?: [number, number
     { n: 4, at: capsulePin },
     { n: 5, at: [176, 376] },
   ],
+  Z: [
+    { n: 1, at: [390, 142], leads: [ball(-62), ball(-40)] },
+    { n: 2, at: [50, 312] },
+    { n: 3, at: hexPin },
+    { n: 4, at: capsulePin },
+    { n: 5, at: [176, 376] },
+  ],
 };
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -289,6 +305,13 @@ const sites: Record<D, Site[]> = {
     { n: 3, label: 'CXCL10', note: 'SERPINB9, PD-L1', elems: locus('D1', 'd1-l2').elems },
     { n: 4, label: 'AAVS1', note: 'VTCN1 + iCasp9', elems: locus('D1', 'd1-l3').elems },
     { n: 5, label: 'CLYBL', note: 'FSP1 + hTMPK', elems: locus('D1', 'd1-l4').elems },
+  ],
+  Z: [
+    { n: 1, label: 'B2M', note: 'HLA-E + CD47', elems: locus('Z', 'z-b2m').elems },
+    { n: 2, label: 'CIITA', note: 'RNP off', elems: locus('Z', 'z-ciita').elems },
+    { n: 3, label: 'CLYBL', note: 'mini-FH + SB9', elems: locus('Z', 'z-clybl').elems },
+    { n: 4, label: 'TBP', note: 'iCasp9 (chr6)', elems: locus('Z', 'z-tbp').elems },
+    { n: 5, label: 'CDK1', note: 'HSV-TK (chr10)', elems: locus('Z', 'z-cdk1').elems },
   ],
 };
 const SX0 = 60;
@@ -393,6 +416,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       <text x="60" y="72">CELL (CUT-AWAY)</text>
       <text x="724" y="72" class="only-A only-B only-X">GRAFT (CROSS-SECTION)</text>
       <text x="724" y="72" class="only-Y only-D1">ROUTE 3P ENVELOPE (CROSS-SECTION)</text>
+      <text x="724" y="72" class="only-Z">ROUTE 3P / OPT. ROUTE 4 (CROSS-SECTION)</text>
     </g>
     <line x1="704" y1="50" x2="704" y2="610" stroke="#e9eeff" stroke-opacity="0.35" stroke-dasharray="6 8"></line>
 
@@ -435,8 +459,8 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       }
     </g>
 
-    <!-- HLA-E and CD47 (Designs A, X, and Y) -->
-    <g class="only-A only-X only-Y" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c9d3ff">
+    <!-- HLA-E and CD47 (Designs A, X, Y, and Z) -->
+    <g class="only-A only-X only-Y only-Z" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c9d3ff">
       {
         balls.map((b) => (
           <g>
@@ -456,14 +480,14 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       <text class="bp-tag" x={num(shieldSurf.at[0] + 15)} y={num(shieldSurf.at[1] + 4)}>CD64t/VTCN1</text>
     </g>
 
-    <!-- PD-L1, on the surface (all five designs) -->
+    <!-- PD-L1, on the surface (all six designs) -->
     <g>
       <path d={`M${hex.from[0]} ${hex.from[1]} L${hex.to[0]} ${hex.to[1]}`} stroke="#e9eeff" stroke-width="3" fill="none" stroke-linecap="round"></path>
       <polygon points={hexPoints(hex.at[0], hex.at[1], 11)} fill="#131f78" stroke="#e9eeff" stroke-width="2.5" stroke-linejoin="round"></polygon>
       <text class="bp-tag" x={num(hex.at[0] + 18)} y={num(hex.at[1] + 4)} font-family="IBM Plex Mono, monospace" font-size="11" fill="#c9d3ff">PD-L1</text>
     </g>
 
-    <!-- SERPINB9, inside the cell (all five designs) -->
+    <!-- SERPINB9, inside the cell (all six designs) -->
     <g>
       <path
         d="M0 -14 L13 -9 V3 C13 11 7 16 0 19 C-7 16 -13 11 -13 3 V-9 Z"
@@ -477,7 +501,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       <text class="bp-tag" x={shield[0]} y={num(shield[1] + 36)} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c9d3ff">SERPINB9</text>
     </g>
 
-    <!-- iCasp9, safety switch #1 (all five designs) -->
+    <!-- iCasp9, safety switch #1 (all six designs) -->
     <g>
       <rect x={num(capsule[0] - 25)} y={num(capsule[1] - 11)} width="50" height="22" rx="11" fill="#e9eeff" fill-opacity="0.15" stroke="#e9eeff" stroke-width="2.5"></rect>
       <text x={capsule[0]} y={num(capsule[1] + 4)} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#e9eeff">iCasp9</text>
@@ -494,6 +518,12 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
     <g class="only-Y only-D1">
       <rect x={num(switch2[0] - 28)} y={num(switch2[1] - 11)} width="56" height="22" rx="11" fill="#7be0b8" fill-opacity="0.18" stroke="#7be0b8" stroke-width="2.2"></rect>
       <text x={switch2[0]} y={num(switch2[1] + 4)} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#7be0b8">hTMPK</text>
+    </g>
+
+    <!-- Design Z (Arm Z-EnSC): chr10 CDK1 HSV-TK switch #2 -->
+    <g class="only-Z">
+      <rect x={num(switch2[0] - 30)} y={num(switch2[1] - 11)} width="60" height="22" rx="11" fill="#7be0b8" fill-opacity="0.18" stroke="#7be0b8" stroke-width="2.2"></rect>
+      <text x={switch2[0]} y={num(switch2[1] + 4)} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#7be0b8">HSV-TK</text>
     </g>
 
     <!-- Designs B and X: the INS base edit, inside the nucleus -->
@@ -698,8 +728,8 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       </g>
     </g>
 
-    <!-- ============================== ROUTE 3P ENVELOPE (STAGED DESIGN Y & D1b-AUTO) ============================== -->
-    <g class="only-Y only-D1">
+    <!-- ============================== ROUTE 3P ENVELOPE (STAGED DESIGN Y, D1b-AUTO & DESIGN Z) ============================== -->
+    <g class="only-Y only-D1 only-Z">
       <!-- pre-vascularized host bed microvessels along top and bottom macroporous walls -->
       {
         r3pWallVessels.map((x) => (
@@ -833,6 +863,11 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
         <text x="774" y="599" font-size="13">Patient-derived cells · Route 3P</text>
         <text x="774" y="632" font-size="12" fill="#ffbf47">Staged research concept. Not tested in the lab.</text>
       </g>
+      <g class="only-Z">
+        <text x="774" y="573" font-size="16" font-weight="600">ISLET-1 · DESIGN Z (STAGED)</text>
+        <text x="774" y="599" font-size="13">Arm Z-EnSC universal · Route 3P / 4</text>
+        <text x="774" y="632" font-size="12" fill="#ffbf47">Staged research concept. Not tested in the lab.</text>
+      </g>
       <text x="774" y="616" font-size="13.5">Blueprint {release.version} · {date}</text>
     </g>
   </svg>
@@ -855,7 +890,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       </li>
     ))}
     {graftRoute3P.map((it) => (
-      <li class="only-Y only-D1">
+      <li class="only-Y only-D1 only-Z">
         {interactive ? <a href={`#${it.id}`} data-spec={it.id}><span class="bp-list__n">{it.n}</span><span><strong>{it.title}</strong> {it.text}</span></a> : <span><span class="bp-list__n">{it.n}</span><span><strong>{it.title}</strong> {it.text}</span></span>}
       </li>
     ))}
@@ -874,11 +909,12 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
     box-shadow: var(--shadow);
   }
   /* A part marked for multiple designs shows for every listed design and hides for the others. */
-  .bpfig[data-design='A'] :is(.only-B, .only-X, .only-Y, .only-D1):not(.only-A),
-  .bpfig[data-design='B'] :is(.only-A, .only-X, .only-Y, .only-D1):not(.only-B),
-  .bpfig[data-design='X'] :is(.only-A, .only-B, .only-Y, .only-D1):not(.only-X),
-  .bpfig[data-design='Y'] :is(.only-A, .only-B, .only-X, .only-D1):not(.only-Y),
-  .bpfig[data-design='D1'] :is(.only-A, .only-B, .only-X, .only-Y):not(.only-D1) {
+  .bpfig[data-design='A'] :is(.only-B, .only-X, .only-Y, .only-D1, .only-Z):not(.only-A),
+  .bpfig[data-design='B'] :is(.only-A, .only-X, .only-Y, .only-D1, .only-Z):not(.only-B),
+  .bpfig[data-design='X'] :is(.only-A, .only-B, .only-Y, .only-D1, .only-Z):not(.only-X),
+  .bpfig[data-design='Y'] :is(.only-A, .only-B, .only-X, .only-D1, .only-Z):not(.only-Y),
+  .bpfig[data-design='D1'] :is(.only-A, .only-B, .only-X, .only-Y, .only-Z):not(.only-D1),
+  .bpfig[data-design='Z'] :is(.only-A, .only-B, .only-X, .only-Y, .only-D1):not(.only-Z) {
     display: none;
   }
 

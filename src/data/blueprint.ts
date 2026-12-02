@@ -65,7 +65,7 @@ export interface Scenario {
 }
 
 export interface StagedScenario extends Omit<Scenario, 'id'> {
-  id: 'Y' | 'D1';
+  id: 'Y' | 'D1' | 'Z';
   stagedNotice: string;
 }
 
@@ -355,7 +355,7 @@ const designYStaged: StagedScenario = {
   summary: 'Staged universal landing-pad build: 11-unit B2M insert, second chr13 safety switch and Route 3P pouch',
   headline: 'Design Y: single-site universal build and a removable pouch',
   stagedNotice:
-    'Design Y is an unmeasured Stage-0 research concept evaluated in the five-design odds below rather than the 2,160-design grid. Its six reference donor sequences are available under Get the data.',
+    'Design Y is an unmeasured Stage-0 research concept evaluated in the six-design odds below rather than the 2,160-design grid. Its six reference donor sequences are available under Get the data.',
   aim: 'An off-the-shelf universal concept that packs all protective signals into one landing site at B2M, adds a second safety switch on a separate chromosome, and pairs with a removable peroxide-free pouch.',
   risk: 'Two-step insertion of a large 11-unit payload (17.2 kb total) has not yet been shown in stem-cell islets, long-term activity across all 11 units is unmeasured, and the Route 3P pouch needs well-vascularized host tissue.',
   rows: [
@@ -453,7 +453,7 @@ const designD1Staged: StagedScenario = {
   summary: 'Staged patient-derived build: keeps native HLA-C, four single-AAV6 edits and Route 3P pouch',
   headline: 'Design D: patient-derived cells and a removable pouch',
   stagedNotice:
-    'Design D is an unmeasured Stage-0 research concept evaluated in the five-design odds below rather than the 2,160-design grid. Its five reference donor sequences are available under Get the data.',
+    'Design D is an unmeasured Stage-0 research concept evaluated in the six-design odds below rather than the 2,160-design grid. Its five reference donor sequences are available under Get the data.',
   aim: 'Patients with strong pre-existing donor antibodies who could reject universal donor cells: starting from the patient’s own cells keeps their native HLA-C while adding autoimmune shields and two safety switches.',
   risk: 'Making personalized cells for each patient is slower and harder to standardize than one off-the-shelf bank; autologous cells still face autoimmune attack without the added shields, and some HLA-C types are routed to Design Y instead.',
   rows: [
@@ -557,16 +557,121 @@ const designD1Staged: StagedScenario = {
   ],
 };
 
-export const stagedScenarios: StagedScenario[] = [designYStaged, designD1Staged];
+const designZStaged: StagedScenario = {
+  id: 'Z',
+  name: 'Design Z',
+  summary: 'Staged endoderm stem-cell universal build (Arm Z-EnSC): 5 edited loci, Dual-FailSafe switches and Route 3P / optional Route 4',
+  headline: 'Design Z: endoderm stem-cell universal build (Arm Z-EnSC)',
+  stagedNotice:
+    'Design Z (Arm Z-EnSC, ISLET1_ARM_Z_ENSC_V090) is an unmeasured Wave-6 Stage-0 research concept evaluated in the exact 2²⁴ six-design odds below rather than the 2,160-design grid (IIP-0058 / Gate 37). Its protocol and Wave-6 crosswalk are available under Get the data.',
+  aim: 'An orthogonal off-the-shelf universal concept differentiated via a lineage-restricted hiPSC-derived endoderm stem-cell (EnSC) intermediate rather than direct pluripotent differentiation, pairing five multiplexed edits with Route 3P or optional Route 4 omental bilayer delivery.',
+  risk: 'Multiplexed single-pass editing must stay within a strict <= 55.0 population-doubling (P20) ceiling (dual sequential clonal picks breach P25), published EnSC clinical precedent is unedited under immunosuppression (autologous withdrawal lost C-peptide, proving zero intrinsic H3 immunity), and Stage-0 dynamic perifusion, monohormonal alpha yield, and 5-lineage Gate 0V viral safety remain unmeasured.',
+  rows: [
+    { name: 'B2M (chr15)', sub: 'Switch off class I; add HLA-E and CD47', marks: 'xpspnn' },
+    { name: 'CIITA (chr16)', sub: 'Switch off class II with RNP editing', marks: 'npsnnn' },
+    { name: 'CLYBL (chr13)', sub: 'Add TM-mini-FH-mono-v2, CD59 and CXCL10::SERPINB9 + PD-L1', marks: 'nnsppn' },
+    { name: 'TBP (chr6)', sub: 'Add primary pan-lineage safety switch (iCasp9)', marks: 'nnnnnp' },
+    { name: 'CDK1 (chr10)', sub: 'Add dividing-cell backup safety switch (HSV-TK)', marks: 'nnnnnp' },
+    { name: 'Route 3P / Route 4', sub: 'Removable 65 µm bilayer pouch or optional laparoscopic omental bilayer', marks: 'pnsnsp' },
+  ],
+  loci: [
+    {
+      id: 'z-b2m',
+      label: 'B2M',
+      title: 'B2M gene (chr15) · HLA-E and CD47',
+      gates: 'Tests 2A and 3',
+      action: 'Switch off HLA class I and insert HLA-E and CD47 within one multiplexed editing pass',
+      elems: [
+        { label: 'B2M', sub: 'knockout', kind: 'ko', grow: 1.3 },
+        { label: 'HLA-E', sub: 'NK shield', kind: 'cds', grow: 2.1 },
+        { label: 'CD47', sub: 'macrophage shield', kind: 'cds', grow: 2.1 },
+      ],
+      notes: [
+        'Starts from a non-PBMC hiPSC-derived endoderm stem-cell intermediate (Arm Z-EnSC; distinct from earlier unscored 140 µm bead-free Design Z pouch shorthand) to test an orthogonal differentiation path against direct hPSC arms.',
+        'Single-pass multiplexed editing stays at ~53.3 population doublings (~P19.1), inside the unrounded <= 55.0 PD / P20 ceiling (dual sequential clonal picks reach ~76.6 PD / P27.4 and fail Gate 37).',
+        'Published unedited EnSC transplants (Wu 2024 in T2D; Shi 2026 under immunosuppression, where autologous withdrawal lost C-peptide and the long-term T1D case was autoantibody-negative fulminant T1D per Imagawa 2000) do not qualify an edited allogeneic bank or prove autoimmune immunity.',
+      ],
+      pmids: ['38684699', '41765034', '10655528', '35953586', '38508139', '37156915'],
+    },
+    {
+      id: 'z-ciita',
+      label: 'CIITA',
+      title: 'CIITA gene (chr16) · RNP knockout',
+      gates: 'Test 2A',
+      action: 'Switch off both copies of CIITA with ribonucleoprotein editing to remove HLA class II flags',
+      elems: [
+        { label: 'CIITA copy 1', sub: 'RNP off', kind: 'ko', grow: 1 },
+        { label: 'CIITA copy 2', sub: 'RNP off', kind: 'ko', grow: 1 },
+      ],
+      notes: [
+        'Removes donor HLA class II while avoiding extra plasmid or viral integration at chromosome 16.',
+        'Because removing HLA class II does not stop indirect host-APC debris presentation (GY-010), Arm Z-EnSC pairs with Wave-6 Foundry v2.0 biologics (SHIELD-Fc gated on live Gate 32 debris recall) rather than claiming intrinsic H3 immunity.',
+      ],
+      pmids: ['34407395'],
+    },
+    {
+      id: 'z-clybl',
+      label: 'CLYBL',
+      title: 'CLYBL safe harbour (chr13) · complement and stress shields',
+      gates: 'Tests 2B, 3 and 4',
+      action: 'Insert membrane-tethered mini-FH, CD59 and inflammation-driven SERPINB9 + PD-L1 at CLYBL',
+      elems: [
+        { label: 'TM-mini-FH-mono-v2', sub: 'complement block', kind: 'cds', grow: 2.3 },
+        { label: 'CD59', sub: 'MAC block', kind: 'cds', grow: 1.4 },
+        { label: 'CXCL10 switch', sub: 'inducible', kind: 'reg', grow: 1.5 },
+        { label: 'SERPINB9 + PD-L1', sub: 'killer & T-cell block', kind: 'cds', grow: 2.4 },
+      ],
+      notes: [
+        'Combines membrane-tethered alternative-pathway complement blockade (TM-mini-FH-mono-v2; Gate 34 / IIP-0055) and membrane attack complex protection (CD59) with inflammation-triggered SERPINB9 and PD-L1.',
+        'Stage-0 maturation enforces class-wide terminal ALK5i exclusion (GY-024, including Wu Stage-4 A83-01), prospective dynamic two-pulse perifusion (published EnSC data are static GSIS only), and monohormonal alpha-cell yield checks (>= 20% target vs 1.0% monohormonal GCG+ in Wu 2024).',
+      ],
+      pmids: ['38684699', '35666870', '30661993'],
+    },
+    {
+      id: 'z-tbp',
+      label: 'TBP · iCasp9',
+      title: 'TBP locus (chr6) · primary pan-lineage safety switch',
+      gates: 'Test 5',
+      action: 'Insert the primary AP1903-triggered iCasp9 safety switch linked to housekeeping TBP on chromosome 6',
+      elems: [
+        { label: 'TBP', sub: 'ubiquitous promoter', kind: 'reg', grow: 1.8 },
+        { label: 'iCasp9', sub: 'pan-lineage switch #1 (AP1903)', kind: 'cds', grow: 2.6 },
+      ],
+      notes: [
+        'Anchors pan-lineage AP1903 erasability to essential housekeeping TBP on chromosome 6 to resist silencing across mature endocrine and vascular lineages.',
+        'Subject to the same OQ-012 clonogenic escape bound (U95 <= 1e-8) and GY-030 5-lineage whole-graft Gate 0V viral + stressed-AP1903 qualification as every other canonical arm (bank qualification never authorizes clinical lot release on its own).',
+      ],
+      pmids: ['35795779', '27626039'],
+    },
+    {
+      id: 'z-cdk1',
+      label: 'CDK1 · HSV-TK',
+      title: 'CDK1 locus (chr10) · dividing-cell backup safety switch',
+      gates: 'Test 5',
+      action: 'Insert a dividing-cell HSV-TK backup switch at CDK1 on chromosome 10, independent of chr6',
+      elems: [
+        { label: 'CDK1', sub: 'dividing-cell locus', kind: 'reg', grow: 1.8 },
+        { label: 'HSV-TK', sub: 'backup switch #2 (ganciclovir)', kind: 'cds', grow: 2.6 },
+      ],
+      notes: [
+        'Places an orthogonal dividing-cell backup switch (CDK1::HSV-TK) on chromosome 10, physically separate from TBP::iCasp9 on chromosome 6.',
+        'Bounded strictly as dividing-escape containment alongside pan-lineage TBP::iCasp9—never a post-mitotic whole-graft substitute (rule GY-002)—because published 0/20 EnSC mouse teratoma absence still carries an exact one-sided 95% upper bound of 13.91%.',
+      ],
+      pmids: ['38684699', '41690310'],
+    },
+  ],
+};
+
+export const stagedScenarios: StagedScenario[] = [designYStaged, designD1Staged, designZStaged];
 export const allBlueprintDesigns: BlueprintDesign[] = [...scenarios, ...stagedScenarios];
 
 export const niche = [
-  { k: 'Cell mix', v: '60% beta, 30% alpha, 10% delta by default, matured under ALK5i-free Stage-7 culture (10 nM T3 + 1 mM NAC + logged ZM447439; terminal ALK5i II barred, rule GY-024) and gated on locked-clock two-pulse Readout 2 checks with adult-islet controls, inert-tracer alignment (tau_chamber <= 0.50 min) and automatic Gate 0S escalation above 138.3 IU stored insulin; higher-beta mixes (70:20:10 or 70:25:5) scale loading by measured per-beta insulin output ((6/7) × (out_A / out_B) × 1,500 IEQ/cm²) across n = 8 confirmation blocks and replace 60:30:10 only if OCR <= 0.90×, dual-band worst-face oxygen >= 15.0 mmHg, insulin shut-off and glucagon retention (>= 0.85× AUC, >= 2.0× fold) all pass' },
-  { k: 'Cluster size', v: '120 µm or less in the baseline model (capped at 100 µm in the thinner-core Stage-0 designs, with Stage-0 microwell spacing, unrounded multi-mesh worst-face oxygen checks and dose-matched 80 µm comparisons at 142.22 / 152.83 µm pitch against 12.64–13.05 mmHg edge dips; rule GY-020), plus a preregistered fixed-pitch 65 µm staggered-bilayer specification (Gate Bilayer-1 at 104.16 µm pitch, d_rms3 <= 65 µm, d_max <= 70 µm) paired with calibrated KRBH / flow-through respirometry (Gate Resp-1; IIP-0033, GY-028)' },
-  { k: 'Blood vessels', v: 'Proposed stem-cell-derived blood-vessel fragments (requiring analytical LC-MS/MS <= 0.005 µM ZM447439 washout across >= 3 washes plus verified pre-co-assembly endothelial vascular function before mixing with mitotic iEC/pericyte vessels; rule GY-024); tested in the model across late-connecting and weaker vessels alongside a zero-vessel lower bound, plus Stage-0 zero-primate contrasts comparing omental vs suprafascial perfusion and 140 µm Design Z with and without donor vessel cells, and unmeasured in a graft' },
-  { k: 'Early oxygen support', v: 'Route 1 (Designs A & X): silicone-peroxide layer (791.5 mg CaO2 kept unchanged; unvalidated 68.0 h model half-life target distinct from Pedraza 2012’s > 6-week monolithic disk; standalone closed-slab M101 hemoglobin bounded below 9 seconds above 15 mmHg) product-bound strictly to recombinant human catalase (P04040, Day-7 >= 70% and Day-14 >= 73,800 IU retention within <= 158,300 U pre-cure and <= 0.50 EU endotoxin caps, wet-sieved d_99 <= 50 µm beads, macroscopic planar lamina-face >= 20 µm barrier films [not per-bead shells] holding z = 70 µm peroxide <= 2.5 µM, coupled on the exact same physical lot with empirical 336-h half-life, Hour 0–24 oxygen anti-lag, burst peroxide and paired limited-exchange + dynamic open-sink perfusion under executable Gate 31 / GY-031 [IIP-0045], alongside 120-h respirometry / Gate Resp-1 and 4-arm Nec-1s × Ferrostatin-1 conditioning). Route 2 (Design B): 140 µm bead-free pre-vascularized sheet (carries no CaO2). Route 3P (staged Design Y-FullStack v2 & autologous D1b-Auto-C v2): peroxide-free removable dual-ribbon planar envelopes (SubARS-300 / Hybrid-333, 6 bilateral modules, 180–200 µm slot height, 65 µm bilayer) gated on >= 30–35 mmHg pre-vascularized beds, < 10 µm fibrin standoff, <= 15 N single-ribbon pull-out and <= 3.0 min insulin shut-off (IIP-0034). True 3D FVM NW-08 vascular-voxel calibration (IIP-0043) confirms unrounded >= 15.0 mmHg face floors across primary Route 1 (16.93 mmHg), Route 2 (23.77 mmHg) and Route 3P (19.81 mmHg; VPIO-120 Bed35 true-3D pass at 15.10 mmHg) with an executable measured-OCR release trigger' },
-  { k: 'Layer thickness', v: '350 µm total thickness in the scored baseline (119 µm central oxygen layer, thinned to 100 µm in Stage-0 proposals with primary 390 µm or 2 × 105 µm barrier-film geometries), 140 µm in the bead-free pre-vascularized comparator (Route 2, gated on unrounded >= 15.0 mmHg worst-face oxygen and separated Day-30/90 retrieval vs zero-event shedding), and 180–200 µm ribbon slots in the staged Route 3P removable planar envelope (SubARS-300 / Hybrid-333; IIP-0034); safe dose, area and oxygen margins remain unvalidated in the lab' },
-  { k: 'Gel particles & biologics', v: 'Temporary clotting-control and Fas-ligand gel particles (outer boundary ring in Stage-0 Design X, tested across anti-PEG and Day-28 anti-streptavidin human sera alongside a held streptavidin-free human CFH + THBD + ADIPOQ-Hexa-FasL comparator on self-hydrolyzing DPR-maleimide linkers); Stage-0 tests enforce segregated Arm 1/2/3 post-depletion Gate 0d checks, paired intact-plus-increment CD16+ ADCC limits (<= 5.0%; rule GY-023), 72-hour human hepatocyte safety, and an optional CD55 complement shield. Wave-5 Foundry v1.3 (IIP-0042 / IIP-0044) registers clean-room Tier-1 protein biologics: oxidation-resistant Islet-GUARD (THBD EGF4–6 M406L, restricted strictly to Route 1 CaO2 arms A and X), Islet-SORT (CD49a beta-cell purification handle), and the Track-A primary 2-component Islet-SHIELD cocktail (QF09_pI2 + Comp2_T006, targeting host HLA-DQ indirect autoimmunity ahead of any optional Track-B 0.5 mg/kg ATG fallback; Design A remains unconditionally drug-free)' },
+  { k: 'Cell mix', v: '60% beta, 30% alpha, 10% delta by default, matured under class-wide ALK5i-free Stage-7 culture (10 nM T3 + 1 mM NAC + logged ZM447439; terminal ALK5i II and Wu Stage-4 A83-01 barred, rule GY-024 / IIP-0058) and gated on locked-clock two-pulse Readout 2 checks with adult-islet controls, inert-tracer alignment (tau_chamber <= 0.50 min) and automatic Gate 0S escalation above 138.3 IU stored insulin; higher-beta mixes (70:20:10 or 70:25:5) scale loading by measured per-beta insulin output ((6/7) × (out_A / out_B) × 1,500 IEQ/cm²) across n = 8 confirmation blocks and replace 60:30:10 only if OCR <= 0.90×, dual-band worst-face oxygen >= 15.0 mmHg, insulin shut-off and glucagon retention (>= 0.85× AUC, >= 2.0× fold) all pass' },
+  { k: 'Cluster size', v: '120 µm or less in the baseline model (capped at 100 µm in the thinner-core Stage-0 designs, with Stage-0 microwell spacing, unrounded multi-mesh worst-face oxygen checks and dose-matched 80 µm comparisons at 142.22 / 152.83 µm pitch against 12.64–13.05 mmHg edge dips; rule GY-020), plus a preregistered fixed-pitch 65 µm staggered-bilayer specification (Gate Bilayer-1 at 104.16 µm pitch, d_rms3 <= 65 µm, d_max <= 70 µm, wall clearance >= 7.5 µm) paired with calibrated KRBH / flow-through respirometry (Gate Resp-1; IIP-0033, GY-028)' },
+  { k: 'Blood vessels', v: 'Proposed stem-cell-derived blood-vessel fragments (requiring analytical LC-MS/MS <= 0.005 µM ZM447439 washout across >= 3 washes plus verified pre-co-assembly endothelial vascular function before mixing with mitotic iEC/pericyte vessels; rule GY-024); tested in the model across late-connecting and weaker vessels alongside a zero-vessel lower bound, plus Stage-0 zero-primate contrasts comparing omental vs suprafascial perfusion and 140 µm bead-free sheets with and without donor vessel cells, and unmeasured in a graft' },
+  { k: 'Early oxygen support', v: 'Route 1 (Designs A & X): silicone-peroxide layer (791.5 mg CaO2 kept unchanged; unvalidated 68.0 h model half-life target distinct from Pedraza 2012’s > 6-week monolithic disk; standalone closed-slab M101 hemoglobin bounded below 9 seconds above 15 mmHg) product-bound strictly to recombinant human catalase (P04040, Day-7 >= 70% and Day-14 >= 73,800 IU retention within <= 158,300 U pre-cure and <= 0.50 EU endotoxin caps, wet-sieved d_99 <= 50 µm beads, macroscopic planar lamina-face >= 20 µm barrier films [not per-bead shells] holding z = 70 µm peroxide <= 2.5 µM, coupled on the exact same physical lot with empirical 336-h half-life, Hour 0–24 oxygen anti-lag, burst peroxide and paired limited-exchange + dynamic open-sink perfusion under executable Gate 31 / GY-031 [IIP-0045], alongside 120-h respirometry / Gate Resp-1 and 4-arm Nec-1s × Ferrostatin-1 conditioning). Route 2 (Design B): 140 µm bead-free pre-vascularized sheet (carries no CaO2). Route 3P (staged Designs Y, D & Z): peroxide-free removable dual-ribbon planar envelopes (SubARS-300 / Hybrid-333, 6 bilateral modules, 180–200 µm slot height, 65 µm bilayer) gated on >= 30–35 mmHg pre-vascularized beds, < 10 µm fibrin standoff, <= 15 N single-ribbon pull-out and <= 3.0 min insulin shut-off (IIP-0034). Route 4 (Wave-6 optional surgical comparator, Gate 35 / IIP-0056 / GY-034): laparoscopic omental bilayer fold-back with 18–24 h pre-implant ex vivo rest (0.00 pp prospective H4 credit until measured), wired to live 336-h Layer-4 GY-026 PDE, exact Decimal areal loading (<= 1,500 IEQ/cm²), GY-028 wall clearance (>= 7.5 µm), paired Day-14 post-omentectomy C-peptide extinction, and DEC-009 primate-free Pillar 1 + Pillar 2 qualification. True 3D FVM NW-08 vascular-voxel calibration (IIP-0043) confirms unrounded >= 15.0 mmHg face floors across primary Route 1 (16.93 mmHg), Route 2 (23.77 mmHg) and Route 3P (19.81 mmHg; VPIO-120 Bed35 true-3D pass at 15.10 mmHg) with an executable measured-OCR release trigger' },
+  { k: 'Layer thickness', v: '350 µm total thickness in the scored baseline (119 µm central oxygen layer, thinned to 100 µm in Stage-0 proposals with primary 390 µm or 2 × 105 µm barrier-film geometries), 140 µm in the bead-free pre-vascularized comparator (Route 2, gated on unrounded >= 15.0 mmHg worst-face oxygen and separated Day-30/90 retrieval vs zero-event shedding), 180–200 µm ribbon slots in the staged Route 3P removable planar envelope (SubARS-300 / Hybrid-333; IIP-0034), and folded 65 µm bilayer geometry in optional Wave-6 Route 4 laparoscopic omental placement (Gate 35 / IIP-0056); safe dose, area and oxygen margins remain unvalidated in the lab' },
+  { k: 'Gel particles & biologics', v: 'Temporary clotting-control and Fas-ligand gel particles (outer boundary ring in Stage-0 Design X, tested across anti-PEG and Day-28 anti-streptavidin human sera alongside a held streptavidin-free human CFH + THBD + ADIPOQ-Hexa-FasL comparator on self-hydrolyzing DPR-maleimide linkers); Stage-0 tests enforce segregated Arm 1/2/3 post-depletion Gate 0d checks, paired intact-plus-increment CD16+ ADCC limits (<= 5.0%; rule GY-023), 72-hour human hepatocyte safety, and an optional CD55 complement shield. Wave-5 Foundry v1.3 (IIP-0042 / IIP-0044) registers clean-room Tier-1 protein biologics: oxidation-resistant Islet-GUARD (THBD EGF4–6 M406L, restricted strictly to Route 1 CaO2 arms A and X), Islet-SORT (CD49a beta-cell purification handle), and the Track-A primary 2-component Islet-SHIELD cocktail (QF09_pI2 + Comp2_T006, targeting host HLA-DQ indirect autoimmunity ahead of any optional Track-B 0.5 mg/kg ATG fallback; Design A remains unconditionally drug-free). Wave-6 (IIP-0055, IIP-0057, IIP-0058; Gates 34, 36, 37) removes GY-026-prohibited TXNIP-KO in wetlab_endpoint_contract_v0.9.0.json, adds SafeCell-2.0 & dual-axis mini-FH / CD46 complement comparators, stages modular Foundry v2.0 H3 upgrades (SHIELD-Fc linked to live Gate 32 debris recall, InvVax separating pre-transplant vs Day-90 milestones, PE2max INS-L82I verified on C-peptide-only ELISAs, and Cuff-v2 acellular barriers), and adds component-scoped Islet-SORT v2.0 (GP2 MCB + ITGA1 ridge enrichment, promotion_authorized = false)' },
 ];
 
 export const assets = assetList.map((a) => ({
