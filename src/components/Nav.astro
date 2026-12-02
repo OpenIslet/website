@@ -155,6 +155,20 @@ const { current } = Astro.props;
     border-radius: 50%;
     color: var(--ink);
   }
+  /* The full row: pull the round X button out by its own padding, so the X itself sits on the page's right edge, as far in as
+     the logo is from the left (Kev, 3 Dec 2026). The glyph is 20px wide inside a 2.75rem circle. */
+  @media (min-width: 81.01em) {
+    .nav__social {
+      margin-right: calc((20px - 2.75rem) / 2);
+    }
+    /* The menu runs right over to the window's right edge (Kev, 3 Dec 2026), while the logo stays in line with the page's content
+       (.container is 84rem wide, centred, with the gutter inside it). */
+    .nav__inner {
+      max-width: none;
+      padding-left: max(var(--gutter), calc((100vw - 84rem) / 2 + var(--gutter)));
+      padding-right: var(--gutter);
+    }
+  }
   .nav__social:hover {
     color: var(--accent);
     background: rgba(42, 63, 214, 0.08); /* --accent at 8% */
