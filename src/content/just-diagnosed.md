@@ -1,0 +1,27 @@
+## First, take a breath
+
+If you or your child have just been diagnosed with type 1 diabetes, I'm really sorry. It's a huge shock, and in those first few days it can feel overwhelming.
+
+The most important thing to know is that it does get better. Life isn't the same as before, and there will be ups and downs, but living with diabetes does eventually become part of your routine. My daughter was diagnosed young and does everything any other kid her age can do.
+
+OpenIslet is a multi-year research project working towards a biological cure. You don't need to figure any of this science out this week — the best thing you can do right now is just take some time to absorb everything and look after your family.
+
+## The single best thing to focus on first
+
+Because any biological cure will take years to reach the clinic, the single highest-impact thing you can do for the short and medium term is getting set up on the best CGM (continuous glucose monitor) and AID (automated insulin delivery) system you can access where you live.
+
+Your diabetes team will know the main commercial systems well, and it's also worth doing your own research as options and funding vary a lot by country. To help with that, I built another free site at [type1.science](https://type1.science/) where you can compare CGMs, insulin pumps, commercial AIDs, and DIY options side by side.
+
+If you're technically inclined and want to explore open-source options, there is a big DIY looping community building automated systems using the OpenAPS algorithm — the two main options are [AAPS](https://github.com/nightscout/AndroidAPS) on Android and [Trio](https://github.com/nightscout/Trio) on iOS, alongside Nightscout for remote monitoring. Both have welcoming parent and user groups (including on Facebook) that guide people through everything. Some diabetes teams are cautious about DIY systems while others actively support them, so always talk options through with your care team.
+
+## The "honeymoon" phase and saving remaining beta cells
+
+Many people who are newly diagnosed stay up late searching for ways to protect their remaining insulin-producing beta cells or extend the "honeymoon" period (when the pancreas temporarily still makes a bit of its own insulin once blood sugars settle).
+
+It's worth being completely honest here: right now there is no strong clinical evidence behind over-the-counter supplements or unproven protocols claiming to save beta cells in newly diagnosed type 1 diabetes, so be cautious of anything promising quick fixes. If you do want to look into legitimate clinical research aimed at protecting newly diagnosed beta cells (such as immune-modulation or antigen-specific tolerance studies), ask your endocrinologist and explore active therapies and trials on [type1.science](https://type1.science/) alongside established clinical trial networks like [TrialNet](https://www.trialnet.org), [INNODIA](https://www.innodia.org), and [ClinicalTrials.gov](https://clinicaltrials.gov).
+
+## Where OpenIslet fits in (whenever you're ready)
+
+OpenIslet is a free, open-source project building and stress-testing a transparent engineering blueprint for a functional cure without lifelong immunosuppression — combining cell engineering, targeted immune protection, and open lab validation plans so any research lab in the world can test and build on it.
+
+This project will still be here months from now when life has settled down. Whenever you have the headspace — whether you're a parent, software engineer, clinician, or researcher — you're welcome to read through the [blueprint](/blueprint) or see how to contribute on [Start here](/start).

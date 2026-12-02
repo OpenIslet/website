@@ -1,0 +1,117 @@
+---
+// The picture under the title of /just-diagnosed: a calm dawn over still water. The OpenIslet islet (the logo's three cells,
+// exact geometry) rises whole on the horizon, mirrored in the sea, and across the night sky many small clusters of three
+// cells, each one a family that has been here before, are faintly linked like constellations: settling, and not alone.
+// Drawn in code from a fixed seed, so every build draws the same picture. The share card copies it by its id (#jd-dawn).
+const DAWN_ALT =
+  'A calm dawn over still water. The OpenIslet islet rises on the horizon like the sun, and across the night sky many small clusters of cells, each one a family, are faintly linked like constellations.';
+
+const W = 1280, H = 720, HZ = 486;
+const INK = '#0b1b26', PALE = '#e6edf2', CREAM = '#fff3d6', PERI = '#8ea0ff', PEACH = '#ffd9a8';
+const f = (n: number) => String(Math.round(n * 10) / 10);
+function prng(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+// The logo's three cells (see Logo.astro), scaled about the centre of the smallest circle that encloses them.
+const M = { cx: 19.545, cy: 16.255, r: 17.19 };
+type Look = { big: string; mid: string; ring: string; edge: string; sw: number };
+function mark(cx: number, cy: number, R: number, { big, mid, ring, edge, sw }: Look) {
+  const s = R / M.r;
+  const X = (x: number) => f(cx + (x - M.cx) * s);
+  const Y = (y: number) => f(cy + (y - M.cy) * s);
+  return (
+    `<g stroke="${INK}" stroke-width="${sw}">` +
+    `<circle cx="${X(14)}" cy="${Y(19)}" r="${f(11 * s)}" fill="${big}"/>` +
+    `<circle cx="${X(25.5)}" cy="${Y(10)}" r="${f(8.55 * s)}" fill="${edge}" stroke="none"/>` +
+    `<circle cx="${X(25.5)}" cy="${Y(10)}" r="${f(7.05 * s)}" fill="${mid}"/>` +
+    `<circle cx="${X(26)}" cy="${Y(26)}" r="${f(5.5 * s)}" fill="${ring}"/>` +
+    `<circle cx="${X(26)}" cy="${Y(26)}" r="${f(3.5 * s)}" fill="${edge}"/></g>`
+  );
+}
+
+const R = prng(2026);
+const SUN = { x: 640, r: 92, y: HZ - 92 * 0.82 };
+let s =
+  '<defs>' +
+  `<linearGradient id="jd-sky" x1="0" y1="0" x2="0" y2="${HZ}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0b1b26"/><stop offset=".5" stop-color="#16285e"/><stop offset=".85" stop-color="#3346a0"/><stop offset="1" stop-color="#5468c4"/></linearGradient>` +
+  `<linearGradient id="jd-sea" x1="0" y1="${HZ}" x2="0" y2="${H}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1c2c66"/><stop offset="1" stop-color="#0b1b26"/></linearGradient>` +
+  `<radialGradient id="jd-glow" cx="${SUN.x}" cy="${HZ}" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${CREAM}" stop-opacity=".62"/><stop offset=".3" stop-color="${PEACH}" stop-opacity=".22"/><stop offset=".7" stop-color="${PEACH}" stop-opacity=".05"/><stop offset="1" stop-color="${PEACH}" stop-opacity="0"/></radialGradient>` +
+  `<radialGradient id="jd-sheen" cx="${SUN.x}" cy="${HZ}" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${PERI}" stop-opacity=".3"/><stop offset="1" stop-color="${PERI}" stop-opacity="0"/></radialGradient>` +
+  `<clipPath id="jd-up"><rect width="${W}" height="${HZ}"/></clipPath></defs>`;
+
+// Sky and sea.
+s += `<rect width="${W}" height="${HZ}" fill="url(#jd-sky)"/><rect width="${W}" height="${HZ}" fill="url(#jd-glow)"/>`;
+s += `<rect y="${HZ}" width="${W}" height="${H - HZ}" fill="url(#jd-sea)"/><rect y="${HZ}" width="${W}" height="${H - HZ}" fill="url(#jd-sheen)"/>`;
+
+// The families: spread evenly across the night, smaller and fainter the higher they are, leaving the dawn above the islet open.
+type Family = { x: number; y: number; r: number; o: number };
+const fam: Family[] = [];
+for (let tries = 0; fam.length < 30 && tries < 8000; tries++) {
+  const x = 50 + R() * (W - 100), y = 42 + R() * (HZ - 150);
+  if (Math.hypot((x - SUN.x) / 1.6, y - HZ) < 250) continue;
+  if (fam.some((p) => Math.hypot(p.x - x, p.y - y) < 112)) continue;
+  const high = 1 - y / HZ;
+  fam.push({ x, y, r: 26 - high * 13 + R() * 5, o: 0.5 + (1 - high) * 0.35 + R() * 0.12 });
+}
+// Stars between them.
+for (let i = 0; i < 90; i++) {
+  const x = R() * W, y = R() * (HZ - 40);
+  if (fam.some((p) => Math.hypot(p.x - x, p.y - y) < p.r + 10)) continue;
+  s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(0.7 + R() * 1.5)}" fill="${PALE}" fill-opacity="${f(0.18 + R() * 0.45)}"/>`;
+}
+// Faint constellation lines: each family to its nearest neighbour, or two.
+const seen = new Set<string>();
+let links = '';
+fam.forEach((p, i) => {
+  fam
+    .map((q, j) => ({ j, d: Math.hypot(q.x - p.x, q.y - p.y) }))
+    .filter((e) => e.j !== i)
+    .sort((a, b) => a.d - b.d)
+    .slice(0, i % 3 ? 1 : 2)
+    .forEach(({ j, d }) => {
+      const key = i < j ? `${i}-${j}` : `${j}-${i}`;
+      if (seen.has(key) || d > 230) return;
+      seen.add(key);
+      const q = fam[j], ux = (q.x - p.x) / d, uy = (q.y - p.y) / d, a = p.r * 0.9 + 6, b = q.r * 0.9 + 6;
+      links += `M${f(p.x + ux * a)} ${f(p.y + uy * a)}L${f(q.x - ux * b)} ${f(q.y - uy * b)}`;
+    });
+});
+s += `<path d="${links}" fill="none" stroke="${PALE}" stroke-opacity=".2" stroke-width="1.6" stroke-dasharray="1.5 7" stroke-linecap="round"/>`;
+for (const p of fam) s += `<g opacity="${f(Math.min(0.95, p.o))}">${mark(p.x, p.y, p.r, { big: PALE, mid: PERI, ring: PALE, edge: '#16285e', sw: 1.6 })}</g>`;
+
+// The islet, whole on the horizon, with the first light around it.
+s += '<g clip-path="url(#jd-up)">';
+[190, 140].forEach((r, i) => {
+  s += `<circle cx="${SUN.x}" cy="${f(SUN.y)}" r="${r}" fill="none" stroke="${CREAM}" stroke-opacity="${0.1 + i * 0.08}" stroke-width="2" stroke-dasharray="${i ? '0' : '2 9'}" stroke-linecap="round"/>`;
+});
+s += mark(SUN.x, SUN.y, SUN.r, { big: CREAM, mid: PERI, ring: CREAM, edge: INK, sw: 3 }) + '</g>';
+s += `<path d="M0 ${HZ}H${W}" stroke="${CREAM}" stroke-opacity=".55" stroke-width="2"/>`;
+
+// Its reflection, broken by a calm sea, and a few slow ripples across the water.
+for (let i = 0; i < 9; i++) {
+  const y = HZ + 14 + i * 22, w = 200 - i * 16 + R() * 22, x = SUN.x - w / 2 + (R() - 0.5) * 18;
+  s += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="4" rx="2" fill="${CREAM}" fill-opacity="${f(0.5 - i * 0.05)}"/>`;
+}
+for (let i = 0; i < 7; i++) {
+  const y = HZ + 24 + i * 30 + R() * 8, x = 60 + R() * (W - 360), w = 90 + R() * 180;
+  if (Math.abs(x + w / 2 - SUN.x) < 200) continue;
+  s += `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="2.5" rx="1.25" fill="${PALE}" fill-opacity="${f(0.08 + R() * 0.08)}"/>`;
+}
+---
+
+<svg id="jd-dawn" class="dawn-art" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={DAWN_ALT} set:html={s} />
+
+<style>
+  .dawn-art {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
