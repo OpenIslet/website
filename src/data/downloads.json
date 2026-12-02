@@ -8,7 +8,7 @@
   "docs/GATE-30-PORTFOLIO-AND-TRACKB-CONTINGENCY-PROTOCOL.md": 92675,
   "docs/GATE-0V-WHOLEGRAFT-PROTOCOL.md": 84441,
   "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md": 61892,
-  "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md": 19471,
+  "docs/GATE-31-CAO2-BEAD-HALFLIFE-BARRIER-COUPLED-PROTOCOL.md": 22172,
   "docs/GATE-32-ISLET-SHIELD-EPITOPE-COVERAGE-AND-DEBRIS-RECALL-PROTOCOL.md": 20973,
   "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md": 18145,
   "data/extracted/context_evidence_graph_v1.json": 24422136,
@@ -36,6 +36,6 @@
   "data/extracted/layer1_context_evidence_graph_atlas.json": 793004,
   "data/extracted/layer2_regulatory_and_perturbation_atlas.json": 1756055,
   "data/extracted/layer3_structural_verification_atlas.json": 349361,
-  "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": 1395701,
+  "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json": 1396467,
   "data/extracted/layer5_personalized_patient_and_crispr_atlas.json": 1391871
 }
