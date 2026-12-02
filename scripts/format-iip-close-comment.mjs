@@ -47,7 +47,12 @@ export function badgeForOutcome(outcome) {
   return 'signal';
 }
 
+export function isFounderContributor(items) {
+  return items.some((item) => item.founding === true);
+}
+
 export function profileBadgeForContributor(items) {
+  if (isFounderContributor(items)) return null;
   const counts = { contributor: 0, signal: 0, shield: 0, catalyst: 0 };
   let creditedCount = 0;
   let handle = '';
@@ -141,7 +146,9 @@ export function formatCloseComment(record, allRecords) {
   const iipAnchorUrl = `${BADGE_ORIGIN}/contributions#${encodeURIComponent(iipId.toLowerCase())}`;
   const outcome = record.outcome ?? null;
   const outcomeMeta = outcome && Object.hasOwn(OUTCOMES, outcome.kind) ? OUTCOMES[outcome.kind] : null;
-  const iipTier = record.founding ? null : badgeForOutcome(outcome);
+  const sameContributor = allRecords.filter((item) => item.contributor?.handle === handle);
+  const founder = isFounderContributor(sameContributor);
+  const iipTier = record.founding || founder ? null : badgeForOutcome(outcome);
 
   if (!iipTier) {
     const lines = [`Thank you @${handle} for submitting **${iipId}** (${record.title}).`, ''];
@@ -158,7 +165,6 @@ export function formatCloseComment(record, allRecords) {
     return `${lines.join('\n')}\n`;
   }
 
-  const sameContributor = allRecords.filter((item) => item.contributor?.handle === handle);
   const profile = profileBadgeForContributor(sameContributor);
   const iipTierLabel = TIER_LABELS[iipTier];
   const iipImgUrl = iipBadgeUrl(iipId);
@@ -245,7 +251,8 @@ async function main() {
     process.exit(1);
   }
 
-  const iipTier = record.founding ? null : badgeForOutcome(record.outcome);
+  const sameContributor = records.filter((item) => item.contributor?.handle === record.contributor?.handle);
+  const iipTier = record.founding || isFounderContributor(sameContributor) ? null : badgeForOutcome(record.outcome);
   if (iipTier && !parsed.skipLiveCheck) {
     try {
       await verifyLiveBadgeUrl(iipBadgeUrl(record.id));

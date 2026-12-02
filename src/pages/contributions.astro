@@ -33,10 +33,22 @@ const shownWithReason = outcomeKinds.filter((k) => !outcomes[k].credited);
 const versionName = (id: string) => id.replace(/^islet-/, 'Islet-');
 const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x'}-`;
 const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
-  contributor: { cells: '0 cells painted', desc: 'Every contributor credited in Stage 0' },
-  signal: { cells: '1 cell painted', desc: 'Evidence, open question, or useful dead end' },
-  shield: { cells: '2 cells painted', desc: 'Substantive blueprint change or active-flaw safety catch' },
-  catalyst: { cells: '3 cells painted', desc: 'Major key change to design, gates, or architecture' },
+  contributor: {
+    cells: '0 cells painted',
+    desc: 'Shared Stage 0 membership crest earned automatically by every credited community contributor (founders are excluded).',
+  },
+  signal: {
+    cells: '1 cell painted',
+    desc: 'Verified primary evidence added to the graph, a lab-testable open question, a genuine Idea Graveyard dead end, or a minor wording/citation fix.',
+  },
+  shield: {
+    cells: '2 cells painted',
+    desc: 'Substantive protocol, parameter, or safety-gate change, an active-flaw red-team catch, or a verified odds shift of under 3 percentage points in either direction.',
+  },
+  catalyst: {
+    cells: '3 cells painted',
+    desc: 'Independently verified shift of ≥ 3 percentage points in the audited computational odds in either direction (up or down), or a Key change adding/retiring a design arm, mandatory kill-gate, or major Open Question.',
+  },
 };
 ---
 
@@ -99,13 +111,13 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
         showBadges && (
           <div class="badge-legend">
             <p class="badge-legend__note">
-              <strong>Stage 0 contributor badges</strong> — every credited contributor earns the shared green <strong>Islet-1 Contributor</strong> crest plus a single peak tier for their strongest verified contribution, never promoted by submission volume.
+              <strong>Stage 0 community contributor badges</strong> — every credited community contributor earns the shared green <strong>Islet-1 Contributor</strong> crest plus a single peak tier for their strongest verified contribution, never promoted by submission volume (founders do not receive badges; <a href="#badge-criteria">full criteria below</a>).
             </p>
             <ul class="badge-legend__list" role="list">
               {BADGE_TIER_ORDER.map((tier) => (
-                <li class="badge-legend__item">
+                <li class={`badge-legend__item badge-legend__item--${tier}`}>
                   <span class="badge-legend__art">
-                    <Fragment set:html={badge({ tier, size: 44, lod: 'lo', uid: `legend-${tier}-` })} />
+                    <Fragment set:html={badge({ tier, size: 88, lod: 'hi', uid: `legend-${tier}-` })} />
                   </span>
                   <span class="badge-legend__copy">
                     <span class="badge-legend__head">
@@ -166,23 +178,10 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                 data-search={`${c.handle} ${c.stated.name ?? ''} ${c.contributions.map((x) => `${x.id} ${x.title}`).join(' ')}`.toLowerCase()}
               >
                 <details class="crow__details" id={c.handle}>
-                  <summary class="crow__sum">
+                  <summary class={`crow__sum${showBadges ? ' crow__sum--badged' : ''}`}>
                     <span class="crow__who">
                       <span class="crow__head">
                         <strong>@{c.handle}</strong>
-                        {
-                          showBadges && profile && (
-                            <span class={`badge-pill badge-pill--${profile.tier}`}>
-                              <span class="badge-pill__art" aria-hidden="true">
-                                <Fragment set:html={badge({ tier: profile.tier, size: 28, lod: 'lo', uid: `row-${safeUid(c.handle)}` })} />
-                              </span>
-                              <span class="badge-pill__label">
-                                <span>Stage 0 · {TIERS[profile.tier].name}</span>
-                                <span class="badge-pill__count">· {profile.creditedCount} credited</span>
-                              </span>
-                            </span>
-                          )
-                        }
                       </span>
                       {c.stated.name && <span class="crow__name">{c.stated.name}</span>}
                       <span class="crow__tags">
@@ -209,6 +208,24 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                     </span>
                     <span class="crow__n"><b>{c.contributions.length}</b> {c.contributions.length === 1 ? 'contribution' : 'contributions'}</span>
                     <span class="crow__date">{shortDate(c.last)}</span>
+                    {
+                      showBadges && (
+                        <span class="crow__badge" aria-hidden={!profile ? 'true' : undefined}>
+                          {profile && (
+                            <span class={`badge-tile badge-tile--${profile.tier}`}>
+                              <span class="badge-tile__art" aria-hidden="true">
+                                <Fragment set:html={badge({ tier: profile.tier, size: 68, lod: 'hi', uid: `row-${safeUid(c.handle)}` })} />
+                              </span>
+                              <span class="badge-tile__meta">
+                                <span class="badge-tile__stage">Stage 0</span>
+                                <strong class="badge-tile__name">{TIERS[profile.tier].name}</strong>
+                                <span class="badge-tile__count">{profile.creditedCount} credited</span>
+                              </span>
+                            </span>
+                          )}
+                        </span>
+                      )
+                    }
                     <svg class="crow__chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
                   </summary>
 
@@ -216,9 +233,9 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                     {
                       showBadges && profile && (
                         <div class="crow__stage0" aria-label="Stage 0 badges">
-                          <div class="stage0-card">
+                          <div class="stage0-card stage0-card--contributor">
                             <span class="stage0-card__art">
-                              <Fragment set:html={badge({ tier: 'contributor', size: 40, lod: 'lo', uid: `drawer-crest-${safeUid(c.handle)}` })} />
+                              <Fragment set:html={badge({ tier: 'contributor', size: 84, lod: 'hi', uid: `drawer-crest-${safeUid(c.handle)}` })} />
                             </span>
                             <span class="stage0-card__copy">
                               <span class="stage0-card__k">
@@ -230,9 +247,9 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                             </span>
                           </div>
                           {profile.tier !== 'contributor' && (
-                            <div class="stage0-card">
+                            <div class={`stage0-card stage0-card--${profile.tier}`}>
                               <span class="stage0-card__art">
-                                <Fragment set:html={badge({ tier: profile.tier, size: 40, lod: 'lo', uid: `drawer-peak-${safeUid(c.handle)}` })} />
+                                <Fragment set:html={badge({ tier: profile.tier, size: 84, lod: 'hi', uid: `drawer-peak-${safeUid(c.handle)}` })} />
                               </span>
                               <span class="stage0-card__copy">
                                 <span class="stage0-card__k">Peak tier · {profile.creditedCount} credited</span>
@@ -263,7 +280,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                         c.contributions.map((x) => {
                           const s = standingOf(x);
                           const o = x.outcome;
-                          const iipBadge = showBadges && !x.founding ? badgeForOutcome(o) : null;
+                          const iipBadge = showBadges && !c.founding && !x.founding ? badgeForOutcome(o) : null;
                           return (
                             <li class="citem" id={x.id.toLowerCase()} data-outcome={s.key} data-item-search={`${x.id} ${x.title}`.toLowerCase()}>
                               <div class="citem__top">
@@ -271,11 +288,14 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                                 <span class="citem__badges">
                                   {
                                     showBadges && iipBadge && (
-                                      <span class={`badge-pill badge-pill--${iipBadge} badge-pill--sm`}>
-                                        <span class="badge-pill__art badge-pill__art--sm" aria-hidden="true">
-                                          <Fragment set:html={badge({ tier: iipBadge, size: 20, lod: 'lo', uid: `iip-${safeUid(x.id)}` })} />
+                                      <span class={`badge-tile badge-tile--sm badge-tile--${iipBadge}`}>
+                                        <span class="badge-tile__art badge-tile__art--sm" aria-hidden="true">
+                                          <Fragment set:html={badge({ tier: iipBadge, size: 40, lod: 'hi', uid: `iip-${safeUid(x.id)}` })} />
                                         </span>
-                                        <span>Stage 0 · {TIERS[iipBadge].name}</span>
+                                        <span class="badge-tile__meta badge-tile__meta--sm">
+                                          <span class="badge-tile__stage">Stage 0</span>
+                                          <strong class="badge-tile__name">{TIERS[iipBadge].name}</strong>
+                                        </span>
                                       </span>
                                     )
                                   }
@@ -413,7 +433,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
       <p class="eyebrow">Credit</p>
       <h2 class="h2 credit__h">How credit works</h2>
       <p class="lead credit__lead">
-        No points and no rankings. Your credit is what your IIP changed, in words, with your name on it.
+        No points and no leaderboards. Your credit is what your IIP changed, in words, with your name on it — paired with a non-grindable Stage 0 badge for community contributors.
       </p>
 
       <div class="hows">
@@ -465,6 +485,35 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
           </ul>
         </div>
       </div>
+
+      {
+        showBadges && (
+          <div class="criteria" id="badge-criteria">
+            <h3>How Stage 0 badges are awarded</h3>
+            <p class="criteria__lead">
+              Badges recognize verified scientific impact from community contributors (founders do not receive badges). You cannot grind up by volume: ten <strong>Signal</strong> contributions stay <strong>Signal</strong> until a single verified IIP meets the bar for <strong>Shield</strong> or <strong>Catalyst</strong>. Uncredited outcomes (<em>Kept for later</em>, <em>Not taken up</em>, <em>Already covered</em>, <em>Needs work</em>) never earn a badge.
+            </p>
+            <dl class="criteria__list">
+              <div>
+                <dt>Islet-1 Contributor <span class="mono">0 cells painted</span></dt>
+                <dd>Shared green Stage 0 membership crest earned automatically by every credited community contributor.</dd>
+              </div>
+              <div>
+                <dt>Signal <span class="mono">1 cell painted</span></dt>
+                <dd>Added verified primary evidence, raised a real lab-testable open question, ruled out a genuine dead end logged in the Idea Graveyard, or made a minor wording/citation clarification.</dd>
+              </div>
+              <div>
+                <dt>Shield <span class="mono">2 cells painted</span></dt>
+                <dd>Substantive change to a blueprint protocol, quantitative parameter, or safety check; a red-team catch exposing a real flaw in an active blueprint component; or an independently verified shift of <strong>&lt; 3 percentage points</strong> in the audited computational odds in either direction.</dd>
+              </div>
+              <div>
+                <dt>Catalyst <span class="mono">3 cells painted</span></dt>
+                <dd>An independently verified, folded-in shift of <strong>≥ 3 percentage points</strong> in the audited computational odds <strong>in either direction</strong> (improving the odds <em>or</em> proving they were over-optimistic) — or an explicit <strong>Key change</strong> that introduces or retires a candidate design arm, closes a major Open Question, or uncovers a critical failure mode requiring a new mandatory Stage-0 kill-gate. Odds shifts count only after independent model verification, never self-reported claims.</dd>
+              </div>
+            </dl>
+          </div>
+        )
+      }
 
       <div class="grid more" style="--min: 20rem; --gap: 1rem">
         <details class="more__item">
@@ -709,7 +758,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
   }
   .badge-legend {
     margin-top: 1.5rem;
-    padding: 1rem 0;
+    padding: 1.25rem 0 1.5rem;
     border-block: 1px solid var(--line);
   }
   .badge-legend__note {
@@ -724,31 +773,39 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
   .badge-legend__list {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem 1.25rem;
+    gap: 1rem;
     margin: 1rem 0 0;
     padding: 0;
     list-style: none;
   }
   .badge-legend__item {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
     gap: 0.75rem;
+    padding: 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 0.625rem;
+    background: #fff;
     min-width: 0;
   }
   .badge-legend__art {
     display: inline-flex;
     flex: none;
-    border-radius: 0.375rem;
+    border-radius: 0.5rem;
     overflow: hidden;
     border: 1px solid rgba(20, 20, 20, 0.14);
+    box-shadow: 0 2px 6px rgba(11, 27, 38, 0.08);
   }
   .badge-legend__art :global(svg) {
     display: block;
+    width: 88px;
+    height: 88px;
   }
   .badge-legend__copy {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.375rem;
     min-width: 0;
   }
   .badge-legend__head {
@@ -758,7 +815,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     gap: 0.125rem 0.5rem;
   }
   .badge-legend__name {
-    font-size: 0.9375rem;
+    font-size: 0.96875rem;
     font-weight: 600;
     color: var(--ink);
   }
@@ -768,8 +825,9 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     color: var(--muted);
   }
   .badge-legend__desc {
-    font-size: 0.875rem;
-    color: var(--muted);
+    font-size: 0.84375rem;
+    line-height: 1.45;
+    color: var(--body);
     text-wrap: pretty;
   }
   @media (max-width: 64em) {
@@ -782,113 +840,203 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  .badge-pill {
+
+  /* Gallery-style rectangular badge tiles matching the Orphic x Cut-out share cards */
+  .badge-tile {
     display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.25rem;
-    padding: 0.1875rem 0.625rem 0.1875rem 0.25rem;
+    align-items: stretch;
+    border-radius: 0.5625rem;
+    overflow: hidden;
     border: 1px solid var(--line-strong);
-    border-radius: 0.5rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.2;
-    max-width: 100%;
-    overflow-wrap: break-word;
-  }
-  .badge-pill--sm {
-    min-height: 1.75rem;
-    gap: 0.375rem;
-    padding: 0.125rem 0.5rem 0.125rem 0.1875rem;
-    border-radius: 0.375rem;
-    font-size: 0.75rem;
-  }
-  .badge-pill--contributor {
-    background: #2b6a4c;
-    color: #f4efe3;
-    border-color: #24583f;
-  }
-  .badge-pill--signal {
     background: #f4efe3;
     color: #141414;
-    border-color: #d6cdb9;
+    box-shadow: 0 2px 6px rgba(11, 27, 38, 0.07);
+    min-width: 11.75rem;
+    max-width: 100%;
   }
-  .badge-pill--shield {
-    background: #f0d3cb;
-    color: #141414;
-    border-color: #d9b0a5;
+  .badge-tile--contributor {
+    border-color: #24583f;
   }
-  .badge-pill--catalyst {
-    background: #1d3bb0;
-    color: #f4efe3;
+  .badge-tile--signal {
+    border-color: #c9bfa9;
+  }
+  .badge-tile--shield {
+    border-color: #d2a498;
+  }
+  .badge-tile--catalyst {
     border-color: #162f8f;
   }
-  .badge-pill__art {
+  .badge-tile__art {
     display: inline-flex;
-    align-items: center;
     flex: none;
-    border-radius: 0.3125rem;
-    overflow: hidden;
-    border: 1px solid rgba(20, 20, 20, 0.14);
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid rgba(20, 20, 20, 0.12);
   }
-  .badge-pill__art--sm {
-    border-radius: 0.25rem;
-  }
-  .badge-pill__art :global(svg) {
+  .badge-tile__art :global(svg) {
     display: block;
+    width: 68px;
+    height: 68px;
   }
-  .badge-pill__label {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem;
+  .badge-tile__meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.0625rem;
+    padding: 0.4375rem 0.75rem;
     min-width: 0;
   }
-  .badge-pill__count {
-    font-weight: 500;
-    opacity: 0.85;
+  .badge-tile__stage {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #4b5d69;
   }
+  .badge-tile--contributor .badge-tile__stage {
+    color: #2b6a4c;
+  }
+  .badge-tile--signal .badge-tile__stage {
+    color: #1d3bb0;
+  }
+  .badge-tile--shield .badge-tile__stage {
+    color: #141414;
+  }
+  .badge-tile--catalyst .badge-tile__stage {
+    color: #1d3bb0;
+  }
+  .badge-tile__name {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #141414;
+    white-space: nowrap;
+  }
+  .badge-tile__count {
+    font-size: 0.75rem;
+    color: #5b554a;
+  }
+  .badge-tile--sm {
+    min-width: 0;
+    border-radius: 0.4375rem;
+    box-shadow: none;
+  }
+  .badge-tile__art--sm :global(svg) {
+    width: 40px;
+    height: 40px;
+  }
+  .badge-tile__meta--sm {
+    padding: 0.25rem 0.625rem;
+  }
+  .badge-tile__meta--sm .badge-tile__stage {
+    font-size: 0.625rem;
+  }
+  .badge-tile__meta--sm .badge-tile__name {
+    font-size: 0.8125rem;
+  }
+
   .crow__stage0 {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem 1.25rem;
-    margin: 0 0 0.875rem;
-    padding: 0.75rem;
+    gap: 0.875rem 1.25rem;
+    margin: 0 0 1rem;
+    padding: 0.875rem;
     border: 1px solid var(--line-soft);
-    border-radius: 0.5rem;
+    border-radius: 0.625rem;
     background: #fff;
   }
   .stage0-card {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: 0.875rem;
     min-width: 0;
     max-width: 100%;
   }
   .stage0-card__art {
     display: inline-flex;
     flex: none;
-    border-radius: 0.375rem;
+    border-radius: 0.5rem;
     overflow: hidden;
     border: 1px solid rgba(20, 20, 20, 0.14);
+    box-shadow: 0 2px 6px rgba(11, 27, 38, 0.08);
   }
   .stage0-card__art :global(svg) {
     display: block;
+    width: 84px;
+    height: 84px;
   }
   .stage0-card__copy {
     display: flex;
     flex-direction: column;
-    gap: 0.125rem;
+    gap: 0.1875rem;
     min-width: 0;
   }
   .stage0-card__k {
+    font-family: var(--mono);
     font-size: 0.75rem;
     color: var(--muted);
   }
   .stage0-card__copy strong {
-    font-size: 0.9375rem;
+    font-size: 1rem;
     font-weight: 600;
     color: var(--ink);
+  }
+
+  .criteria {
+    margin-top: 2.25rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .criteria h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .criteria__lead {
+    margin-top: 0.5rem;
+    max-width: 52rem;
+    font-size: 0.96875rem;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+  .criteria__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin: 1.125rem 0 0;
+  }
+  .criteria__list > div {
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--bg);
+  }
+  .criteria__list dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.625rem;
+    font-size: 0.96875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .criteria__list dt .mono {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .criteria__list dd {
+    margin: 0.375rem 0 0;
+    font-size: 0.90625rem;
+    line-height: 1.5;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+  @media (max-width: 48em) {
+    .criteria__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .filters {
     display: grid;
@@ -977,6 +1125,16 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     cursor: pointer;
     list-style: none;
   }
+  .crow__sum--badged {
+    grid-template-columns: minmax(11rem, 15.5rem) minmax(12rem, 1fr) 7.75rem 6.75rem 12.25rem 1rem;
+    min-height: 5.5rem;
+  }
+  .crow__badge {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    min-width: 0;
+  }
   /* the links to a contributor's own ORCID iD and X page sit in the opened part, never inside the summary, which is itself a control */
   .crow__stated {
     margin: 0 0 0.875rem;
@@ -1052,10 +1210,46 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
   details[open] > .crow__sum .crow__chev {
     transform: rotate(180deg);
   }
+  @media (max-width: 64em) {
+    .crow__sum--badged {
+      grid-template-columns: minmax(0, 1fr) auto 1rem;
+      grid-template-areas: 'who badge chev' 'did did did' 'n date date';
+    }
+    .crow__sum--badged .crow__who {
+      grid-area: who;
+    }
+    .crow__sum--badged .crow__badge {
+      grid-area: badge;
+    }
+    .crow__sum--badged .crow__did {
+      grid-area: did;
+      flex-flow: row wrap;
+      gap: 0.125rem 1rem;
+    }
+    .crow__sum--badged .crow__chev {
+      grid-area: chev;
+    }
+    .crow__sum--badged .crow__n {
+      grid-area: n;
+    }
+    .crow__sum--badged .crow__date {
+      grid-area: date;
+    }
+  }
   @media (max-width: 52em) {
     .crow__sum {
       grid-template-columns: minmax(0, 1fr) auto 1rem;
       grid-template-areas: 'who who chev' 'did did did' 'n date date';
+    }
+    .crow__sum--badged {
+      grid-template-columns: minmax(0, 1fr) auto 1rem;
+      grid-template-areas: 'who who chev' 'badge badge badge' 'did did did' 'n date date';
+    }
+    .crow__sum--badged .crow__badge {
+      justify-content: flex-start;
+    }
+    .crow__sum--badged .crow__badge:empty {
+      display: none;
     }
     .crow__who {
       grid-area: who;

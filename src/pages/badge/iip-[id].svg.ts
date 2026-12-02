@@ -16,6 +16,7 @@ export const getStaticPaths: GetStaticPaths = () => {
   const seen = new Set<string>();
 
   for (const contributor of contributors) {
+    if (contributor.founding) continue;
     for (const item of contributor.contributions) {
       if (item.founding) continue;
       if (item.example && !showExamples) continue;

@@ -19,6 +19,7 @@ export const getStaticPaths: GetStaticPaths = () => {
   const paths: { params: { handle: string }; props: ProfileBadgeProps }[] = [];
 
   for (const contributor of contributors) {
+    if (contributor.founding) continue;
     if (contributor.example && !showExamples) continue;
     const eligible = contributor.contributions.filter((item) => !item.example || showExamples);
     const profile = profileBadgeForContributor(eligible);

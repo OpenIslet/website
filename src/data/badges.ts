@@ -69,14 +69,23 @@ export interface ProfileBadge {
 }
 
 /**
+ * Founders hold the Founder chip on the board and do not receive community contributor badges.
+ */
+export function isFounderContributor(items: readonly Contribution[]): boolean {
+  return items.some((item) => item.founding === true);
+}
+
+/**
  * Per-contributor Stage-0 profile badge (Option A).
  *
- * Filters to credited non-founding items with a non-null `badgeForOutcome(item.outcome)`.
- * Returns `null` if 0 credited items exist.
- * Every credited contributor automatically earns `hasContributorCrest: true` plus their Peak Impact
- * tier (`catalyst` > `shield` > `signal` > `contributor`) — never promoted by volume.
+ * Excludes founding maintainers, and filters to credited non-founding items with a non-null
+ * `badgeForOutcome(item.outcome)`. Returns `null` if founder or if 0 credited items exist.
+ * Every credited community contributor automatically earns `hasContributorCrest: true` plus
+ * their Peak Impact tier (`catalyst` > `shield` > `signal` > `contributor`) — never promoted by volume.
  */
 export function profileBadgeForContributor(items: readonly Contribution[]): ProfileBadge | null {
+  if (isFounderContributor(items)) return null;
+
   const counts: Record<BadgeTier, number> = {
     contributor: 0,
     signal: 0,

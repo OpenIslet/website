@@ -171,6 +171,15 @@ test('profileBadgeForContributor enforces Option A (shared Contributor crest + P
     null,
   );
 
+  // Founding contributor with additional credited IIPs -> excluded (founders do not receive badges)
+  assert.equal(
+    profileBadgeForContributor([
+      makeItem('IIP-0001', 'founder', null, { founding: true }),
+      makeItem('IIP-0004', 'founder', { kind: 'changed_blueprint', note: 'fixture', key_change: true }),
+    ]),
+    null,
+  );
+
   // Explicit contributor-only credited item -> hasContributorCrest: true, tier: 'contributor'
   assert.deepEqual(
     profileBadgeForContributor([
@@ -337,6 +346,7 @@ test('static badge routes emit zero paths when PUBLIC_SHOW_BADGES is off and all
   assert.ok(iipIds.has('0002'), 'credited IIP-0002 should generate /badge/iip-0002.svg');
   assert.ok(iipIds.has('0003'), 'credited IIP-0003 should generate /badge/iip-0003.svg');
   assert.ok(!iipIds.has('0001'), 'founding IIP-0001 must not generate a badge');
+  assert.ok(!iipIds.has('0004'), 'founder IIP-0004 must not generate a community badge');
   assert.ok(!iipIds.has('0013'), 'uncredited not_taken_up IIP-0013 must not generate a badge');
   assert.ok(!iipIds.has('0014'), 'uncredited already_covered IIP-0014 must not generate a badge');
   assert.ok(!iipIds.has('example-1'), 'example items stay excluded unless PUBLIC_SHOW_SAMPLE_LEADERBOARDS=true');
@@ -351,6 +361,7 @@ test('static badge routes emit zero paths when PUBLIC_SHOW_BADGES is off and all
   assert.ok(handles.has('MarissaFamularo'));
   assert.ok(handles.has('ljschumacher'));
   assert.ok(handles.has('frafra013'));
+  assert.ok(!handles.has('agent-kev'), 'founder handle must not generate a community profile badge');
   assert.ok(!handles.has('example-researcher'));
 
   // IIP pill SVG endpoint
@@ -469,9 +480,10 @@ test('contributions.astro wires Option A badges and anchor #<handle> opens row w
   assert.match(source, /Copy GitHub badge/);
   assert.match(source, /Copy Contributor crest/);
   assert.match(source, /\/badge\/card-/);
-  assert.match(source, /badge\(\{ tier, size: 44, lod: 'lo', uid:/);
-  assert.match(source, /badge\(\{ tier: profile\.tier, size: 28, lod: 'lo', uid:/);
-  assert.match(source, /Every contributor credited in Stage 0/);
+  assert.match(source, /badge\(\{ tier, size: 88, lod: 'hi', uid:/);
+  assert.match(source, /badge\(\{ tier: profile\.tier, size: 68, lod: 'hi', uid:/);
+  assert.match(source, /3 percentage points/);
+  assert.match(source, /founders are excluded/);
 
   const script = source.match(/<script>([\s\S]*?)<\/script>/)?.[1];
   assert.ok(script);
