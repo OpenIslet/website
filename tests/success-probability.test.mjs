@@ -143,6 +143,18 @@ test('structured two-route, legacy three-slot 2^12, and staged five-arm 2^20 por
   assert.ok(s.wave6FiveArmCentralModularPct < s.wave6SixArmCentralModularPct);
   assert.ok(s.wave6SixArmCentralLockedPct < s.wave6SixArmCentralModularPct);
   assert.equal(odds.wholePercent(s.wave6SixArmCentralModularPct), 72);
+  assert.equal(s.wave7StandalonePirfenidoneModularPct, 72.53);
+  assert.equal(s.wave7StandaloneDeucravacitinibModularPct, 72.51);
+  assert.equal(s.wave7StandaloneChannelCModularPct, 72.3);
+  assert.equal(s.wave7SixArmCentralLockedPct, 72.42);
+  assert.equal(s.wave7SixArmCentralModularPct, 73.52);
+  assert.equal(s.wave7SixArmCentralCeilingPct, 76.73);
+  assert.equal(s.wave7ScenarioAvg192CentralModularPct, 64.44);
+  assert.ok(s.wave6SixArmCentralModularPct < s.wave7SixArmCentralModularPct);
+  assert.ok(s.wave7SixArmCentralLockedPct < s.wave7SixArmCentralModularPct);
+  assert.ok(s.wave7SixArmCentralModularPct < s.wave7SixArmCentralCeilingPct);
+  assert.ok(s.wave6ScenarioAvg24CentralModularPct < s.wave7ScenarioAvg192CentralModularPct);
+  assert.equal(odds.wholePercent(s.wave7SixArmCentralModularPct), 74);
 });
 
 test('a slip in the file stops the build with a clear message', async () => {
@@ -170,8 +182,8 @@ test('a slip in the file stops the build with a clear message', async () => {
 test('the page takes its numbers from the file, so none of the figures is typed into the page', async () => {
   const section = await readFile(join(root, 'src/components/Odds.astro'), 'utf8');
   const markup = section.slice(0, section.indexOf('<style>'));
-  assert.ok(!/\b(21|26|27|28|31|34|36|37|43|51|53|54|56|61|62|64|65|66|67|71)\s*%/.test(markup), 'a combined figure is written into the section instead of being worked out');
-  assert.ok(!/\b(50\.78|54\.12|52\.59|55\.63|57\.92|60\.64|61\.59|66\.41|63\.41|64\.46|64\.47|65\.04|66\.01|66\.57|70\.59|66\.65|67\.21|71\.27)\s*%/.test(markup), 'a portfolio scenario figure is written into the section instead of being worked out');
+  assert.ok(!/\b(21|26|27|28|31|34|36|37|43|51|53|54|56|61|62|64|65|66|67|71|72|74)\s*%/.test(markup), 'a combined figure is written into the section instead of being worked out');
+  assert.ok(!/\b(50\.78|54\.12|52\.59|55\.63|57\.92|60\.64|61\.59|66\.41|63\.41|64\.46|64\.47|65\.04|66\.01|66\.57|70\.59|66\.65|67\.21|71\.27|71\.79|73\.52|72\.42|76\.73|64\.44)\s*%/.test(markup), 'a portfolio scenario figure is written into the section instead of being worked out');
   for (const g of odds.oddsGates) {
     for (const key of ['singleArmPct', 'designBPct', 'designXPct', 'designYPct', 'designD1Pct', 'threeArmPct']) {
       assert.ok(!markup.includes(`>${g[key]}%<`), `${g.id} ${key} is written into the section`);

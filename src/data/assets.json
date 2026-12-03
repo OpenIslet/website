@@ -171,6 +171,51 @@
     "for": "Scientists and reviewers"
   },
   {
+    "group": "read",
+    "title": "Gate 40 protocol: Optional non-Design-A local 14-day pirfenidone anti-fibrotic coating screen",
+    "path": "docs/GATE-40-PIRFENIDONE-LOCAL-ANTIFBR-H4-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Wave-7 Stage-0 feasibility protocol (IIP-0062 / DEC-143) scoping optional local 14-day pirfenidone anti-fibrotic coatings strictly to Y/R3P and B/R2 (0.000000 pp Design-A spillover) with matrix-specific unbound f_u propagation, 100x systemic safety margin, GY-028 wall clearance, and 14-day iEC / Readout-2 GSIS parity.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 41 protocol: Optional non-Design-A local 10-day deucravacitinib (TYK2) IBMIR & NK shield screen",
+    "path": "docs/GATE-41-DEUCRAVACITINIB-LOCAL-TYK2-IBMIR-NK-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Wave-7 Stage-0 feasibility protocol (IIP-0063 / DEC-144) scoping optional local 10-day deucravacitinib (TYK2 JH2 allosteric inhibitor) coatings strictly to Y/R3P and B/R2 (0.000000 pp Design-A spillover) with >= 100x JAK1/2/3 selectivity, BMT-153261 accounting, GY-001 CXCL10 shield retention, and Chandler-loop IBMIR / NK licensing checks.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 42 protocol: 100% drug-free GY-032 Channel-c transient bystander comparator screen",
+    "path": "docs/GATE-42-GY032-CHANNEL-C-BYSTANDER-SCREEN-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Wave-7 Stage-0 100% drug-free protocol (IIP-0064 / DEC-145) expanding GY-032 (H3 Channel c TNF-alpha + IFN-gamma intrinsic apoptosis) transient siRNA/CRISPRi screening across BBC3, PMAIP1, JAK2, BCL2L11, and dual PMAIP1+BCL2L11 with KD provenance, GY-001 retention, soluble/amyloid IAPP checks, and Readout-2 GSIS / Gate 34 parity.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 43 protocol: Revocable GY-037 WARN guardrails, matched 24-h T3 & exploratory iEC F3 pilots",
+    "path": "docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Wave-7 Stage-0 defensive protocol (IIP-0065 / DEC-146 / GY-037; +0.0000 pp live and prospective odds) defining revocable precautionary WARN guardrails with per-item bench revocation criteria plus descriptive Stage-0 pilots (Check D-1 matched 24-h T3, Check D-2 beta challengers, Check D-3 exploratory iEC F3) carrying zero adoption or revocation authority.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Wave-7 technical dossiers A–D (pirfenidone, deucravacitinib, Channel c & guardrails)",
+    "path": "docs/IIP_DRAFT_A_PIRFENIDONE_LOCAL_ANTIFBR_IEC_H4.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Pinned immutable upstream CellGemma-Islet v0.9.0 technical evidence dossier A (pirfenidone H4 local anti-fibrotic screen); companion dossiers B, C and D are archived alongside in docs/ and verified 10/10 by scripts/verify_cellgemma_islet_v0_1.py.",
+    "for": "Scientists and reviewers"
+  },
+  {
     "group": "check",
     "title": "Context–Evidence Graph ({{cegStudies}} typed records)",
     "path": "data/extracted/context_evidence_graph_v1.json",
@@ -357,6 +402,24 @@
     "license": "CC-BY-4.0",
     "format": "JSON",
     "what": "Deterministic Gate 39 receipt (IIP-0060 / DEC-141, 12/12 self-tests) verifying cross-stratum lot reconciliation, n >= 12 baseline and n >= 6 primed-serum floors, product-bound omission blocking, non-cuff/Design-A protection, and live wetlab_contract audit facts.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Wave-7 CellGemma-Islet provenance receipt (zero-GPU, 60 verified PMIDs)",
+    "path": "data/extracted/cellgemma_islet_v0_1_receipt.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Immutable zero-GPU provenance receipt (IIP-0062–IIP-0065, verified 10/10 by scripts/verify_cellgemma_islet_v0_1.py) recording Step-0 G1 falsification outcomes, 139 perturbation profiles, retrospective Graveyard concordance, and dated NLM bibliographic snapshots across 60 PubMed records.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Wave-7 exposure-specific 2^24 portfolio crosswalk & Gates 40–43 verification",
+    "path": "data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Audited zero-spillover 2^24 Wave-7 staged computational portfolio crosswalk (73.52% central modular / 72.42% locked / 76.73% ceiling / 64.44% exact 192-state pre-lab average; Design A strictly frozen; +0.00 pp live wet-lab credit) verified across 796/796 gate self-tests by scripts/verify_wave7_cellgemma_2p24_rebase.py.",
     "for": "Scientists and developers"
   },
   {

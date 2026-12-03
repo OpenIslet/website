@@ -1747,5 +1747,113 @@
       "badge": "signal",
       "note": "Reconciled ISLET-1-BLUEPRINT.md §3.1/§3.2 and Derivations §2 to live 642-study Layer-1 replay (0.1094/0.1056/0.0675; 96.79%/3.06%/0.15%), clarified negative top-tier covariance for 1.005453, added CI prose-parity gate (test_iip0061_layer1_prose_parity.py), made Table 3A/3B & MCP captions dynamic from release.json, and attributed OQ-007 (DEC-142, +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0062",
+    "date": "2026-12-04",
+    "decided": "2026-12-04",
+    "title": "Wave-7 optional non-Design-A local 14-day pirfenidone anti-fibrotic coating feasibility screen (Gate 40)",
+    "summary": "Proposes an optional strictly non-Design-A Stage-0 feasibility screen for a local 14-day sustained-release pirfenidone anti-fibrotic exterior coating scoped exclusively to Y/R3P and B/R2 with matrix-specific unbound f_u propagation, 100x systemic safety margin, GY-028 wall clearance, and 14-day iEC / Readout-2 GSIS parity.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "CellGemma-E4B (local)",
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 40 (DEC-143, docs/GATE-40-PIRFENIDONE-LOCAL-ANTIFBR-H4-PROTOCOL.md, IIP_DRAFT_A, cellgemma_islet_v0_1_receipt.json) and zero-spillover 2^24 rebase (standalone 72.53% modular, +0.74 pp vs Wave-6; Design A frozen at 0.000000 pp spillover; +0.00 pp live wet-lab credit)."
+    }
+  },
+  {
+    "id": "IIP-0063",
+    "date": "2026-12-04",
+    "decided": "2026-12-04",
+    "title": "Wave-7 optional non-Design-A local 10-day deucravacitinib (TYK2) IBMIR & NK shield feasibility screen (Gate 41)",
+    "summary": "Proposes an optional strictly non-Design-A Stage-0 feasibility screen for a local 10-day deucravacitinib (TYK2 JH2 allosteric inhibitor) exterior coating scoped exclusively to Y/R3P and B/R2 with >= 100x JAK1/2/3 selectivity, BMT-153261 accounting, GY-001 CXCL10 shield retention, and 50-donor Chandler-loop IBMIR / NK licensing checks.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "CellGemma-E4B (local)",
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 41 (DEC-144, docs/GATE-41-DEUCRAVACITINIB-LOCAL-TYK2-IBMIR-NK-PROTOCOL.md, IIP_DRAFT_B) and zero-spillover 2^24 rebase (standalone 72.51% modular, +0.73 pp vs Wave-6; Design A frozen at 0.000000 pp spillover; +0.00 pp live wet-lab credit)."
+    }
+  },
+  {
+    "id": "IIP-0064",
+    "date": "2026-12-04",
+    "decided": "2026-12-04",
+    "title": "Wave-7 100% drug-free Stage-0 transient comparator expansion for GY-032 Channel c (Gate 42) & 2^24 portfolio rebase",
+    "summary": "Expands GY-032 (IIP-0049 H3 Channel c TNF-alpha + IFN-gamma intrinsic apoptosis) into a 100% drug-free Stage-0 transient siRNA/CRISPRi screen across BBC3, PMAIP1, JAK2, BCL2L11, and dual PMAIP1+BCL2L11 with KD provenance, GY-001 retention, soluble/amyloid IAPP checks, Readout-2 GSIS parity, and audited Wave-7 2^24 portfolio rebasing.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "CellGemma-E4B (local)",
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 42 (DEC-145, docs/GATE-42-GY032-CHANNEL-C-BYSTANDER-SCREEN-PROTOCOL.md, IIP_DRAFT_C), pure-CPU verifiers (10/10 & 796/796 PASS), and exact 2^24 crosswalk (standalone 72.30%; combined Wave-7 73.52% modular / 72.42% locked / 76.73% ceiling / 64.44% 192-state pre-lab average; +0.00 pp live wet-lab credit)."
+    }
+  },
+  {
+    "id": "IIP-0065",
+    "date": "2026-12-04",
+    "decided": "2026-12-04",
+    "title": "Wave-7 100% drug-free defensive precautionary WARN guardrails, matched 24-h T3 & exploratory iEC F3 pilots (Gate 43 / GY-037)",
+    "summary": "Registers revocable precautionary WARN guardrail GY-037 (six candidate pharmacologies and four unvalidated beta-cell challengers, each paired with an explicit bench revocation criterion) and descriptive Stage-0 pilots (Check D-1 matched 24-h T3, Check D-2 beta challengers, Check D-3 exploratory iEC F3 with C3 untested) at strictly zero odds change.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "CellGemma-E4B (local)",
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 43 & revocable off-grid WARN rule GY-037 / OFFGRID_GUARD_027 (DEC-146, 37th Idea Graveyard rule; +0.0000 pp live and prospective odds; zero adoption/revocation authority in descriptive pilots; Design-A alias & TILT analog errata reconciled)."
+    }
   }
 ]

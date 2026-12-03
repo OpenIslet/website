@@ -1,5 +1,5 @@
 {
-  "source_manifest_sha256": "de13d5395fc53e048a965376c7b5c1507466780c6e8b2fa6343cfc0857bfe509",
+  "source_manifest_sha256": "0c23e663dccf0bf3b983c1810d9c14879191a367b3eab3e784fbfc1ad4d90c85",
   "source_ranking_sha256": "1d8852b2b8eebf938aec914499cabea9934ea49ebb80bab127256037fb169c76",
   "source_ceg_sha256": "b825f6baf8de9e2ec90bfe51ae3bc65658f0533ce7002587bbb399795c971c37",
   "champion_challenger_portfolio": {
@@ -217,10 +217,10 @@
     "designs": 2160,
     "feasible": 480,
     "blocked": 1680,
-    "graveyardRules": 36,
+    "graveyardRules": 37,
     "graveyardGridRules": 10,
-    "graveyardOffGridRules": 26,
-    "pinnedFiles": 1716,
+    "graveyardOffGridRules": 27,
+    "pinnedFiles": 1729,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,

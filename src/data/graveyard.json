@@ -1,5 +1,24 @@
 [
   {
+    "id": "GY-037",
+    "source": "OFFGRID_GUARD_027_",
+    "title": "Precautionary flags on six local-coating pharmacologies and four unvalidated beta-cell genetic challengers (revocable WARN)",
+    "tests": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "idea": "Adopt Nintedanib, Fingolimod (FTY720), wild-type IL-2, Upadacitinib, Pentoxifylline, or Sirolimus in peri-graft coatings—or promote ICAM1, CD58, CD276, or constitutive NLRC5 knockouts into beta cells—without passing item-specific bench safety checks.",
+    "why": "Published reports flag vascular/TMA risk for Nintedanib, direct co-loaded mouse islet loss for Fingolimod (weighed against human islet safety in Truong 2007), NK/MAIT/CD8+ subset expansion with low-dose recombinant IL-2 analog + Tregs in TILT, broad JAK1 shield-suppression risk for Upadacitinib (rule GY-001), impaired human insulin release/amyloid for Sirolimus, and unvalidated beta-cell lineage safety for ICAM1/CD58/CD276/constitutive NLRC5 KO (while Pentoxifylline carries only an exploratory single-cell model flag). Because CellGemma-E4B failed both Step-0 G1 checks, every item is a revocable precautionary WARN with zero scoring penalty and +0.00 pp odds impact rather than a permanent exclusion.",
+    "check": "Run scripts/verify_cellgemma_islet_v0_1.py (10/10) and scripts/verify_wave7_cellgemma_2p24_rebase.py (796/796) for Gate 43 (Check D-1 matched 24-h T3 isolation, Check D-2 per-lot beta-challenger pilot, Check D-3 exploratory iEC F3 Chandler-loop pilot with C3 explicitly untested). Descriptive Stage-0 pilots never revoke a GY-037 warning; revocation requires a follow-on IIP clearing the item's specific bench criterion in docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md.",
+    "instead": "Keep GY-037 active as a non-penalizing Stage-0 safety checklist alongside existing GY-027 Design-A rules, and clear any individual drug or challenger via a dedicated follow-on IIP with authenticated bench data before adoption.",
+    "added": "2026-12-04",
+    "version": "v0.8.0",
+    "contribution": "IIP-0065"
+  },
+  {
     "id": "GY-036",
     "source": "OFFGRID_GUARD_026_",
     "title": "Mislabeled non-pluripotent Arm Z-EnSC banks, ALK5i or passage-25 breaches, and alpha-depleting or clinical-release-claiming Islet-SORT v2.0 steps",

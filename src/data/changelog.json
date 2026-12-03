@@ -2,6 +2,66 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-04",
+    "title": "Wave-7 defensive revocable WARN guardrails, matched 24-h T3 pilot & exploratory iEC F3 protocol (Gate 43 / GY-037 / IIP-0065)",
+    "summary": "Folded in Wave-7 IIP-0065 (DEC-146 / Gate 43 / GY-037 / OFFGRID_GUARD_027; +0.00 pp live AND prospective odds): registers revocable precautionary WARN guardrail GY-037 (37th Idea Graveyard rule, zero scoring penalty) covering six candidate local-coating drugs (Nintedanib, Fingolimod, wild-type IL-2, Upadacitinib, Pentoxifylline, Sirolimus) and four unvalidated beta-cell challengers (ICAM1, CD58, CD276, constitutive NLRC5 KO), each paired with a bench revocation criterion, plus descriptive Stage-0 pilots (Check D-1 matched 24-h T3, Check D-2 beta challengers, Check D-3 exploratory iEC F3) locked to zero adoption or revocation authority.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added revocable off-grid WARN guardrail GY-037 / OFFGRID_GUARD_027 (37th Idea Graveyard rule; 10 grid + 27 off-grid) and standalone protocol docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md alongside immutable dossier IIP_DRAFT_D and zero-GPU provenance receipt cellgemma_islet_v0_1_receipt.json."
+      },
+      {
+        "kind": "changed",
+        "text": "Preserved zero odds change (+0.0000 pp live and prospective), reconciled archival Draft D Design-A aliasing to ISLET1_DESIGN_A_V080_REF (execution_supported: false), clarified TILT Proleukin/aldesleukin analog scope, and added human-islet FTY720 counterweight (Truong 2007 PMID:17617868)."
+      }
+    ],
+    "contribution": "IIP-0065"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-04",
+    "title": "Wave-7 100% drug-free GY-032 Channel-c transient bystander comparator screen & exact 2^24 portfolio rebase (Gate 42 / IIP-0064)",
+    "summary": "Folded in Wave-7 IIP-0064 (DEC-145 / Gate 42; +0.00 pp live wet-lab credit): expands GY-032 (IIP-0049 H3 Channel c TNF-alpha + IFN-gamma intrinsic apoptosis) into a 100% drug-free Stage-0 transient siRNA/CRISPRi comparator screen across BBC3, PMAIP1, JAK2, BCL2L11, and dual PMAIP1+BCL2L11 with KD provenance, GY-001 shield retention, separate soluble/amyloid IAPP checks, and Readout-2 GSIS parity; rebases the exact 2^24 exposure-specific Wave-7 staged computational portfolio to 73.52% modular (about 74%, +1.74 pp vs Wave-6; 72.42% locked; 76.73% ceiling; 64.44% exact 192-state pre-lab average; Design A strictly frozen).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published docs/GATE-42-GY032-CHANNEL-C-BYSTANDER-SCREEN-PROTOCOL.md, immutable dossier IIP_DRAFT_C, audited 2^24 crosswalk wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json, pure-CPU verifiers (verify_cellgemma_islet_v0_1.py 10/10 & verify_wave7_cellgemma_2p24_rebase.py 796/796), and tests/test_wave7_cellgemma_iip0062_0065.py."
+      },
+      {
+        "kind": "changed",
+        "text": "Updated /blueprint#odds transparently to the audited Wave-7 staged computational portfolio (about 74% / 73.52% modular, 72.42% locked, 76.73% ceiling, 64.44% 192-state pre-lab average; standalone Gate 42 72.30%) while preserving Design A frozen (0.000000 pp spillover) and +0.00 pp live wet-lab credit."
+      }
+    ],
+    "contribution": "IIP-0064"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-04",
+    "title": "Wave-7 optional non-Design-A local 10-day deucravacitinib (TYK2) IBMIR & NK shield screen (Gate 41 / IIP-0063)",
+    "summary": "Folded in Wave-7 IIP-0063 (DEC-144 / Gate 41; +0.00 pp live wet-lab credit): registers an optional strictly non-Design-A Stage-0 feasibility screen for a local 10-day deucravacitinib (TYK2 JH2 allosteric inhibitor) coating scoped exclusively to ISLET1_DESIGN_Y_V3 / R3P and ISLET1_DESIGN_B_V090 / R2 (0.000000 pp Design-A or uncoated-route spillover; standalone Wave-7 modular 72.51%, +0.73 pp vs Wave-6).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published docs/GATE-41-DEUCRAVACITINIB-LOCAL-TYK2-IBMIR-NK-PROTOCOL.md and immutable dossier IIP_DRAFT_B enforcing unbound f_u & >= 100x JAK1/2/3 selectivity + BMT-153261 accounting (B-0), 10-day release & 100x systemic safety margin (B-1), GY-001 CXCL10/PD-L1/SERPINB9 >= 85% shield retention (B-2), 50-donor Chandler-loop IBMIR & NKG2A/CD94 licensing (B-3), and Readout-2 GSIS parity (B-4)."
+      }
+    ],
+    "contribution": "IIP-0063"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-04",
+    "title": "Wave-7 optional non-Design-A local 14-day pirfenidone anti-fibrotic coating screen (Gate 40 / IIP-0062)",
+    "summary": "Folded in Wave-7 IIP-0062 (DEC-143 / Gate 40; +0.00 pp live wet-lab credit): registers an optional strictly non-Design-A Stage-0 feasibility screen for a local 14-day sustained-release pirfenidone anti-fibrotic coating scoped exclusively to ISLET1_DESIGN_Y_V3 / R3P and ISLET1_DESIGN_B_V090 / R2 (0.000000 pp Design-A or uncoated-route spillover; standalone Wave-7 modular 72.53%, +0.74 pp vs Wave-6).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Published docs/GATE-40-PIRFENIDONE-LOCAL-ANTIFBR-H4-PROTOCOL.md and immutable dossier IIP_DRAFT_A enforcing matrix- and duration-specific unbound f_u propagation across A-0a/A-0b clamped unconditionally into A-1 release kinetics, 100x systemic safety margin, GY-028 wall clearance & >= 40 mmHg oxygenation (A-2), and 14-day PLVAP+ iEC / myofibroblast / Readout-2 GSIS parity (A-3)."
+      }
+    ],
+    "contribution": "IIP-0062"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-04",
     "title": "Layer-1 normative prose parity, CI regression gate extending CHK-12, & dynamic Table 3A/3B captions (IIP-0061)",
     "summary": "Community submission by giufra (@frafra013; IIP-0061 / DEC-142, Changed the blueprint, Stage-0 Signal badge, Zero-LIMS-Touch, +0.00 pp live odds): reconciles superseded pre-Wave-5 604-study Layer-1 scores and variance figures in ISLET-1-BLUEPRINT.md (§3.1, §3.2) and docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md (§2) to the live 642-study replay (0.1094/0.1056/0.0675; 96.79%/3.06%/0.15%; clarifying that top_tier_structural_share_of_total_variance = 1.005453 is an algebraic variance ratio caused by negative covariance), adds a permanent CI prose-parity test (tests/test_iip0061_layer1_prose_parity.py), converts website Table 3A/3B and MCP stepping-stone prose to derive live from release.json, and attributes OQ-007 to documentation_facts_v0.8.0.json.",
     "changes": [
