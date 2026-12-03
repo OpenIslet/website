@@ -1690,5 +1690,33 @@
       "kind": "changed_blueprint",
       "note": "Added standalone Gate 38 (DEC-140, +0.00 pp; 11/11 self-tests): reconciles DEC-053's 98% Frechet remark vs p10 (90%) floors & min-lot lower95 gap (0.9000 < 0.9165), adds empirical 72-h marginals, dependence index, observed sigma_ln, matched O2 regime, mixed-unit/iCasp9 calibration chains, f_ISR=0.50 scrap-risk grid, GY-018 anti-p02 guard & exact Wave-6 arm scoping."
     }
+  },
+  {
+    "id": "IIP-0060",
+    "date": "2026-12-03",
+    "decided": "2026-12-03",
+    "title": "Cuff humoral gate has no stratum-coverage test and binds lot release only on a submitter-set boolean",
+    "summary": "Audits the Stage-0 cuff humoral serum-challenge gate (IIP-0020) in wetlab_contract.py and ingest_wetlab_results.py, identifying the missing 4-stratum coverage check and ledger-wide multi-stratum ingestor deadlock plus cuff-omission bypass when all cuff endpoints and the opt-in flag are omitted.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added standalone Gate 39 (DEC-141, +0.00 pp; 12/12 self-tests): enforces 4-stratum lot reconciliation (n>=12 baseline, >=1,000 ng/mL anti-PEG tail, n>=6 Day-28 primed sera) and product-bound cuff omission guard protecting non-cuff lots & Design A; clarifies submitted cuff failures already hold release & return summaries."
+    }
   }
 ]

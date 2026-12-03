@@ -162,6 +162,15 @@
     "for": "Scientists and reviewers"
   },
   {
+    "group": "read",
+    "title": "Gate 39 protocol: Cuff humoral 4-stratum coverage & product-bound omission guard",
+    "path": "docs/GATE-39-CUFF-HUMORAL-STRATUM-COVERAGE-AND-OMISSION-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Zero-LIMS-Touch Stage-0 companion protocol (IIP-0060 / DEC-141) enforcing cross-stratum lot reconciliation across all required human serum strata (n >= 12 baseline prevalence + >= 1,000 ng/mL anti-PEG upper tail + n >= 6 post-exposure DAY28_SA_FASL_PRIMED_SERA) and a product-bound cuff_present omission-bypass guard.",
+    "for": "Scientists and reviewers"
+  },
+  {
     "group": "check",
     "title": "Context–Evidence Graph ({{cegStudies}} typed records)",
     "path": "data/extracted/context_evidence_graph_v1.json",
@@ -339,6 +348,15 @@
     "license": "CC-BY-4.0",
     "format": "JSON",
     "what": "Deterministic Gate 38 receipt (IIP-0059 / DEC-140, 11/11 self-tests) tabulating the f_ISR x σ_ln Hour-0 requirement grid, equicorrelated Gaussian-copula stress table (ρ in [0, 1]), and Wave-6 arm-scoping verification.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Gate 39 verification receipt (cuff humoral 4-stratum coverage & omission guard)",
+    "path": "data/extracted/iip0060_cuff_stratum_coverage_verification_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic Gate 39 receipt (IIP-0060 / DEC-141, 12/12 self-tests) verifying cross-stratum lot reconciliation, n >= 12 baseline and n >= 6 primed-serum floors, product-bound omission blocking, non-cuff/Design-A protection, and live wetlab_contract audit facts.",
     "for": "Scientists and developers"
   },
   {

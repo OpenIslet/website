@@ -2,6 +2,23 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-03",
+    "title": "Cuff humoral 4-stratum lot reconciliation & product-bound omission guard (Gate 39 / IIP-0060)",
+    "summary": "Community submission by giufra (@frafra013; IIP-0060 / DEC-141, Changed the blueprint, Stage-0 Shield badge, Zero-LIMS-Touch, +0.00 pp live odds): adds executable standalone Gate 39 (docs/GATE-39-CUFF-HUMORAL-STRATUM-COVERAGE-AND-OMISSION-PROTOCOL.md, side contract, verifier with 12/12 self-tests, receipt, and pytest suite) enforcing cross-stratum lot reconciliation across all required human serum strata (reconciling separate per-stratum LIMS ledgers around ingest_wetlab_results.py's single-stratum lock, preserving n >= 12 / U95 = 22.092% on baseline prevalence strata, adding an upper-tail >= 1,000 ng/mL anti-PEG check, and classifying DAY28_SA_FASL_PRIMED_SERA as a post-exposure condition at n >= 6 independent primed sera) and a product-bound cuff_present omission-bypass guard protecting non-cuff lots and strict zero-additional-biologics Design A, while transparently documenting that submitted cuff failures already hold release and return evaluation summaries in wetlab_contract.py.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Installed Gate 39 (GATE-39-CUFF-HUMORAL-STRATUM-COVERAGE, DEC-141): protocol, side contract, executable verifier (scripts/verify_iip0060_cuff_stratum_coverage_gate.py, 12/12 adversarial self-tests), verification receipt, and pytest suite enforcing 4-stratum lot reconciliation, >= 1,000 ng/mL anti-PEG upper-tail coverage, n >= 6 post-exposure DAY28_SA_FASL_PRIMED_SERA (waived on verified SA-free cuffs), and product-bound cuff_present omission blocking."
+      },
+      {
+        "kind": "changed",
+        "text": "Synchronized OQ-020, /blueprint (§4.6), /roadmap (Stage 0), and /blueprint#data download cards; verified all 3 cited PubMed records live (0 missing, 0 retracted); and preserved frozen scripts/wetlab_contract.py, scripts/ingest_wetlab_results.py, v0.8.0/v0.9.0 contracts, construct FASTAs, 36 Idea Graveyard rules, and live headline odds (+0.00 pp)."
+      }
+    ],
+    "contribution": "IIP-0060"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-03",
     "title": "Five-transgene 72-h hypoxic joint coverage, Fréchet/copula reconciliation & Wave-6 arm scoping (Gate 38 / IIP-0059)",
     "summary": "Community submission by giufra (@frafra013; IIP-0059 / DEC-140, Changed the blueprint, Stage-0 Shield badge, Zero-LIMS-Touch, +0.00 pp live odds): adds executable standalone Gate 38 (docs/GATE-38-FIVE-TRANSGENE-JOINT-COVERAGE-AND-DEPENDENCE-PROTOCOL.md, side contract, verifier with 11/11 self-tests, receipt, and pytest suite) reconciling DEC-053's 98% Fréchet lower-bound remark against Stage-0 p10 (90%) feeding gates (0.90^5 = 0.59049 independent, 0.50 Fréchet lower), documenting the minimum-qualifying-lot lower95 >= 0.90 gap (0.90000 < 0.91645 at default SE 0.01) and f_ISR = 0.50 floor collapse, blocking blind p02 CD47 escalation (GY-018 / IIP-0047), requiring empirical per-axis marginals, dependence index, observed sigma_ln, matched O2 stress regime, and mixed-unit/iCasp9 calibration chains, and declaring exact Wave-6 arm scoping across Arms A, B, X, Y, D, and Z.",
     "changes": [
