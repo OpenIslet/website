@@ -199,8 +199,7 @@ export async function searchRepoDocs(bundle: Bundle, config: Config, input: Sear
       ? Boolean(input.include_scripts)
       : Boolean(kindNorm === 'script' || exactPathEntry?.kind === 'script' || (pathNorm && pathNorm.startsWith('scripts/')));
 
-  const idx = await bundle.repoSearch(useScripts);
-  const bySlug = new Map(catalog.entries.map((e) => [e.slug, e]));
+  const [idx, bySlug] = await Promise.all([bundle.repoSearch(useScripts), bundle.repoCatalogBySlug()]);
   const rawHits = idx.search(q, {
     boost: { title: 4, path: 3, tags: 3, locator: 2.5, body: 1 },
     prefix: true,
@@ -395,6 +394,11 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
       'Pass an exact identifier, status string, or phrase such as "iip0020_eval_summary", "HOLD_CUFF_", or "Gate 39".',
     ]);
   }
+  if (rawQuery.includes('\n') || rawQuery.includes('\r')) {
+    return problem('search_in_file matches single-line literal strings only (remove newline characters).', [
+      'Search for one line or identifier at a time, then inspect surrounding lines via context_lines or read_repo_file.',
+    ]);
+  }
 
   const entry = catalog.entries.find((e) => (rawPath && e.path === rawPath) || (rawSlug && e.slug === rawSlug));
   if (!entry) {
@@ -474,10 +478,22 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
   const limit = Math.max(1, Math.min(50, Math.floor(input.limit ?? 25)));
   const offset = Math.max(0, Math.min(50_000, Math.floor(input.offset ?? 0)));
 
-  const rawLines = rawText.split('\n');
-  if (rawLines.length > 0 && rawText.endsWith('\n')) rawLines.pop();
-  const lines = rawLines.map((l) => (l.endsWith('\r') ? l.slice(0, -1) : l));
-  const totalLines = lines.length;
+  // Index line start offsets in a single streaming pass without allocating a 16k+ string array.
+  const lineStarts: number[] = [];
+  for (let pos = 0; pos < rawText.length; ) {
+    lineStarts.push(pos);
+    const nl = rawText.indexOf('\n', pos);
+    if (nl === -1) break;
+    pos = nl + 1;
+  }
+  const totalLines = lineStarts.length;
+  const getLine = (idx: number): string => {
+    const start = lineStarts[idx];
+    let end = idx + 1 < totalLines ? lineStarts[idx + 1] - 1 : rawText.length;
+    if (end > start && rawText.charCodeAt(end - 1) === 10) end--;
+    if (end > start && rawText.charCodeAt(end - 1) === 13) end--;
+    return rawText.slice(start, end);
+  };
   const needle = caseSensitive ? rawQuery : rawQuery.toLowerCase();
 
   // Build line-range index from precomputed chunk manifest when available (scripts, docs, FASTA, tests).
@@ -518,7 +534,8 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
   const matches: MatchHit[] = [];
 
   for (let i = 0; i < totalLines; i++) {
-    const lineText = lines[i];
+    const lineText = getLine(i);
+    if (lineText.length < needle.length) continue;
     const hay = caseSensitive ? lineText : lineText.toLowerCase();
     const cols = findLineMatches(hay, needle, wholeWord);
     if (!cols.length) continue;
@@ -535,11 +552,11 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
       const clipped = clipAroundColumn(lineText, cols[0], needle.length, MAX_MATCH_LINE_CHARS);
       const before: Array<{ line: number; text: string }> = [];
       for (let b = Math.max(0, i - contextLines); b < i; b++) {
-        before.push({ line: b + 1, text: clipPlainLine(lines[b], MAX_CONTEXT_LINE_CHARS) });
+        before.push({ line: b + 1, text: clipPlainLine(getLine(b), MAX_CONTEXT_LINE_CHARS) });
       }
       const after: Array<{ line: number; text: string }> = [];
       for (let a = i + 1; a <= Math.min(totalLines - 1, i + contextLines); a++) {
-        after.push({ line: a + 1, text: clipPlainLine(lines[a], MAX_CONTEXT_LINE_CHARS) });
+        after.push({ line: a + 1, text: clipPlainLine(getLine(a), MAX_CONTEXT_LINE_CHARS) });
       }
       const chunkUrls = chunkMeta ? urlsFor(origin, gen, entry, chunkMeta.index) : fileUrls;
       matches.push({

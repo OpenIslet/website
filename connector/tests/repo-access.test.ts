@@ -370,11 +370,13 @@ describe('bounded MCP repo discovery and reading tools', () => {
       expect(cegData.redirect_tools).toEqual(expect.arrayContaining(['search_studies', 'get_study']));
       expect(cegData.matches).toBeUndefined();
 
-      // Path traversal and whitespace-only query fail closed
+      // Path traversal, whitespace-only query, and multiline query fail closed
       const badPath = await client.callTool({ name: 'search_in_file', arguments: { path: '../secrets.txt', query: 'key' } });
       expect(badPath.isError).toBe(true);
       const badQuery = await client.callTool({ name: 'search_in_file', arguments: { path: 'scripts/wetlab_contract.py', query: '   ' } });
       expect(badQuery.isError).toBe(true);
+      const multiLine = await client.callTool({ name: 'search_in_file', arguments: { path: 'scripts/wetlab_contract.py', query: 'line1\nline2' } });
+      expect(multiLine.isError).toBe(true);
     } finally {
       await close();
     }
