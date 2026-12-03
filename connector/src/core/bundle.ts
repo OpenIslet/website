@@ -375,4 +375,17 @@ export class Bundle {
     if (!this.inventory.has(chunkPath)) return null;
     return this.text(chunkPath);
   }
+
+  /**
+   * Reads a single SHA-256-verified raw file from `repo/files/<relPath>` subject to a strict byte ceiling.
+   * Intentionally NOT stored in `onceShared` so transient scans of large scripts never accumulate in Worker memory.
+   */
+  async repoFileText(relPath: string, maxBytes: number): Promise<string | null> {
+    if (!validPath(relPath)) return null;
+    await this.meta();
+    const bundlePath = `repo/files/${relPath}`;
+    const pin = this.inventory.get(bundlePath);
+    if (!pin || pin.bytes > maxBytes) return null;
+    return this.text(bundlePath);
+  }
 }

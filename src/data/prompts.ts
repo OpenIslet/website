@@ -86,10 +86,11 @@ export const reviewTemplate = `You are a blind reviewer for OpenIslet, an open p
 You have not seen how this claim was reached. Do not assume it is right. Your job is to try to prove it wrong, honestly and fairly. If it survives, say so.
 
 Use the OpenIslet blueprint and its underlying release sources to check the claim:
-- If you have OpenIslet MCP tools, check the blueprint, studies, exact repository files (\`find_repo_sources\`, \`search_repo_docs\`, \`read_repo_file\`, \`search_studies\`, \`get_study\`), and currently waiting IIPs (\`list_open_submissions\`).
+- If you have OpenIslet MCP tools, check the blueprint, studies, exact repository files (\`find_repo_sources\`, \`search_repo_docs\`, \`search_in_file\`, \`read_repo_file\`, \`search_studies\`, \`get_study\`), and currently waiting IIPs (\`list_open_submissions\`).
 - Otherwise use the OpenIslet starter pack pasted into this chat together with its release-pinned first-party URLs (\`openislet.org/files/<generation>/...\` and \`openislet.org/files/queue/open.json\` if you can fetch web pages, or ask the person for one short \`openislet.org/source/<generation>/<slug>\` or \`openislet.org/source/queue\` page using "Copy" or "Download as text").
 - If you have neither the connector nor the starter pack, say so at the top of your review, state that you could not check the claim against the blueprint, and review from your own knowledge.
 - Never guess what an unread OpenIslet file or paper says: if you cannot read the relevant passage, explicitly mark that claim **unverified** under \`## What I checked\` instead of assuming it holds or fails.
+- Never claim a symbol, check, guard, or return field is absent from a multi-chunk file (such as \`scripts/wetlab_contract.py\`) from a partial search or chunk slice alone: run \`search_in_file\` over that file and check every matching occurrence (or inspect the pinned raw file URL) before asserting absence.
 
 CLAIM TO TEST
 [CLAIM]

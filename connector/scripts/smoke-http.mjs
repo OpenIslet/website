@@ -23,10 +23,16 @@ const expect = (ok, what) => {
 const text = (r) => r.content.map((c) => c.text).join('\n');
 
 const { tools } = await client.listTools();
-expect(tools.length === 17, `lists 17 tools (${tools.map((t) => t.name).join(', ')})`);
+expect(tools.length === 18, `lists 18 tools (${tools.map((t) => t.name).join(', ')})`);
 
 let r = await client.callTool({ name: 'get_blueprint_overview', arguments: {} });
 expect(!r.isError && text(r).includes('Islet-1') && r.structuredContent?.counts?.studies === 1259 && text(r).includes('study records'), 'get_blueprint_overview answers in plain English');
+
+r = await client.callTool({ name: 'search_in_file', arguments: { path: 'scripts/wetlab_contract.py', query: 'iip0020_eval_summary' } });
+expect(
+  !r.isError && r.structuredContent?.complete === true && r.structuredContent?.matches?.some((m) => m.line === 6908),
+  'search_in_file finds exhaustive occurrences in wetlab_contract.py (line 6908)',
+);
 
 r = await client.callTool({ name: 'search_studies', arguments: { gene: 'CD47', limit: 3 } });
 expect(!r.isError && r.structuredContent.total > 5 && r.structuredContent.results.length === 3, 'search_studies finds CD47 studies');

@@ -262,4 +262,165 @@ describe('bounded MCP repo discovery and reading tools', () => {
       await close();
     }
   });
+
+  it('search_in_file exhaustively finds all occurrences in large multi-chunk wetlab_contract.py with exact line numbers and chunk citations', async () => {
+    const { client, close } = await openClient();
+    try {
+      // Exact IIP-0060 regression: finds line 6908 where iip0020_eval_summary is attached to resolved_arch
+      const evalRes = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'iip0020_eval_summary', context_lines: 1 },
+      });
+      expect(evalRes.isError).not.toBe(true);
+      const evalData = evalRes.structuredContent as {
+        total_lines: number;
+        total_matching_lines: number;
+        complete: boolean;
+        matching_chunks: number[];
+        matches: Array<{ line: number; text: string; chunk: number | null; citation_url: string; before: Array<{ line: number; text: string }>; after: Array<{ line: number; text: string }> }>;
+      };
+      expect(evalData.total_lines).toBeGreaterThan(15_000);
+      expect(evalData.complete).toBe(true);
+      expect(evalData.total_matching_lines).toBeGreaterThanOrEqual(4);
+      const attachHit = evalData.matches.find((m) => m.text.includes('biomaterial_antigen_humoral_and_human_cuff_evaluation'));
+      expect(attachHit).toBeTruthy();
+      expect(attachHit?.line).toBe(6908);
+      expect(attachHit?.chunk).not.toBeNull();
+      expect(attachHit?.citation_url).toBe(`https://openislet.org/source/${meta.generation}/wetlab-contract?chunk=${attachHit?.chunk}`);
+      expect(evalData.matching_chunks).toContain(attachHit?.chunk);
+
+      // Exact IIP-0060 regression #2: finds lines 7187-7188 where iip0020_hold_status binds lot_maturation_status
+      const holdRes = await client.callTool({
+        name: 'search_in_file',
+        arguments: { slug: 'wetlab-contract', query: 'iip0020_hold_status', case_sensitive: true, whole_word: true },
+      });
+      expect(holdRes.isError).not.toBe(true);
+      const holdData = holdRes.structuredContent as { complete: boolean; matches: Array<{ line: number; text: string }> };
+      expect(holdData.complete).toBe(true);
+      expect(holdData.matches.some((m) => m.line === 7187 || m.line === 7188)).toBe(true);
+
+      // Verified absence across all lines
+      const missRes = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'NONEXISTENT_SYMBOL_ZZZ_99999' },
+      });
+      expect(missRes.isError).not.toBe(true);
+      const missData = missRes.structuredContent as { total_matching_lines: number; complete: boolean; total_lines: number };
+      expect(missData.total_matching_lines).toBe(0);
+      expect(missData.complete).toBe(true);
+      expect(missData.total_lines).toBe(evalData.total_lines);
+
+      // Pagination & case sensitivity + whole_word behavior
+      const page1 = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'resolved_arch', limit: 5, offset: 0, context_lines: 0 },
+      });
+      const p1Data = page1.structuredContent as { total_matching_lines: number; shown: number; complete: boolean; next_offset: number | null; matches: Array<{ line: number }> };
+      expect(p1Data.total_matching_lines).toBeGreaterThan(20);
+      expect(p1Data.shown).toBe(5);
+      expect(p1Data.complete).toBe(false);
+      expect(p1Data.next_offset).toBe(5);
+
+      const page2 = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'resolved_arch', limit: 5, offset: 5, context_lines: 0 },
+      });
+      const p2Data = page2.structuredContent as { matches: Array<{ line: number }> };
+      expect(p2Data.matches[0]?.line).toBeGreaterThan(p1Data.matches[4]!.line);
+
+      // Case-sensitive mismatch vs case-insensitive match
+      const csMiss = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'IIP0020_EVAL_SUMMARY', case_sensitive: true },
+      });
+      expect((csMiss.structuredContent as { total_matching_lines: number }).total_matching_lines).toBe(0);
+      const ciHit = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'IIP0020_EVAL_SUMMARY', case_sensitive: false },
+      });
+      expect((ciHit.structuredContent as { total_matching_lines: number }).total_matching_lines).toBe(evalData.total_matching_lines);
+    } finally {
+      await close();
+    }
+  });
+
+  it('search_in_file safely clips long JSON lines, refuses study archives & binary assets, and blocks path traversal', async () => {
+    const { client, close } = await openClient();
+    try {
+      // Pretty-printed JSON with long lines (chunk start_line is null)
+      const jsonRes = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'data/extracted/layer2_regulatory_and_perturbation_atlas.json', query: 'HLA-E', limit: 5 },
+      });
+      expect(jsonRes.isError).not.toBe(true);
+      const jsonData = jsonRes.structuredContent as { total_matching_lines: number; matches: Array<{ line: number; text: string }> };
+      expect(jsonData.total_matching_lines).toBeGreaterThan(0);
+      for (const m of jsonData.matches) {
+        expect(m.text.length).toBeLessThanOrEqual(262);
+      }
+
+      // Study archive must redirect and never leak raw text or matches
+      const cegRes = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'data/extracted/context_evidence_graph_v1.json', query: 'CD47' },
+      });
+      expect(cegRes.isError).not.toBe(true);
+      const cegData = cegRes.structuredContent as { access_mode: string; redirect_tools: string[]; matches?: unknown };
+      expect(cegData.access_mode).toBe('study_record_via_ceg');
+      expect(cegData.redirect_tools).toEqual(expect.arrayContaining(['search_studies', 'get_study']));
+      expect(cegData.matches).toBeUndefined();
+
+      // Path traversal and whitespace-only query fail closed
+      const badPath = await client.callTool({ name: 'search_in_file', arguments: { path: '../secrets.txt', query: 'key' } });
+      expect(badPath.isError).toBe(true);
+      const badQuery = await client.callTool({ name: 'search_in_file', arguments: { path: 'scripts/wetlab_contract.py', query: '   ' } });
+      expect(badQuery.isError).toBe(true);
+    } finally {
+      await close();
+    }
+  });
+
+  it('search_repo_docs supports exact path filtering, auto-routes script paths, and reports total_matches', async () => {
+    const { client, close } = await openClient();
+    try {
+      // Without manually setting include_scripts: true, targeting scripts/wetlab_contract.py auto-uses the scripts index
+      const res = await client.callTool({
+        name: 'search_repo_docs',
+        arguments: { query: 'iip0020 cuff humoral', path: 'scripts/wetlab_contract.py', limit: 4 },
+      });
+      expect(res.isError).not.toBe(true);
+      const data = res.structuredContent as { include_scripts: boolean; total_matches: number; count: number; hits: Array<{ path: string }> };
+      expect(data.include_scripts).toBe(true);
+      expect(data.count).toBeGreaterThan(0);
+      expect(data.total_matches).toBeGreaterThanOrEqual(data.count);
+      for (const h of data.hits) {
+        expect(h.path).toBe('scripts/wetlab_contract.py');
+      }
+    } finally {
+      await close();
+    }
+  });
+
+  it('stays fast and bounded in memory under 16-way concurrent search_in_file scans on wetlab_contract.py', async () => {
+    const { client, close } = await openClient();
+    try {
+      const queries = ['iip0020_eval_summary', 'iip0020_hold_status', 'ALLOWED_CUFF_SERUM_CHALLENGE_STRATA', 'lot_release_readiness_tier'];
+      const heapBefore = process.memoryUsage().heapUsed;
+      const t0 = performance.now();
+      const tasks = Array.from({ length: 16 }, (_, i) =>
+        client.callTool({
+          name: 'search_in_file',
+          arguments: { path: 'scripts/wetlab_contract.py', query: queries[i % queries.length], limit: 10 },
+        }),
+      );
+      const results = await Promise.all(tasks);
+      const elapsedMs = performance.now() - t0;
+      const heapDeltaMb = (process.memoryUsage().heapUsed - heapBefore) / (1024 * 1024);
+      for (const r of results) expect(r.isError).not.toBe(true);
+      expect(elapsedMs).toBeLessThan(5000);
+      expect(heapDeltaMb).toBeLessThan(64);
+    } finally {
+      await close();
+    }
+  });
 });

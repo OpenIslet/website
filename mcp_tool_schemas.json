@@ -1579,7 +1579,7 @@
     {
       "name": "search_repo_docs",
       "category": "read_only_anonymous",
-      "description": "Full-text topic search across all OpenIslet-authored blueprint markdown docs (ISLET-1-BLUEPRINT.md, Stage-0 Playbook, GATE-*.md), protocol side-contracts, IIP verification and portfolio crosswalk JSONs, construct FASTAs, and schemas. Preserves the zero-inline-third-party-quote rule (for primary literature studies, use search_studies). Returns exact paths, locators, chunk indices, snippets, and release-pinned citation URLs.",
+      "description": "Full-text ranked BM25 topic search across OpenIslet-authored blueprint markdown docs (ISLET-1-BLUEPRINT.md, Stage-0 Playbook, GATE-*.md), protocol side-contracts, IIP verification and portfolio crosswalk JSONs, construct FASTAs, schemas, and optionally Python scripts (filterable by kind or path). Preserves the zero-inline-third-party-quote rule (for primary literature studies, use search_studies). For exhaustive exact symbol or substring matching inside a single file, use search_in_file.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1611,8 +1611,13 @@
               "manifest"
             ]
           },
+          "path": {
+            "description": "Optional exact or partial repo path filter (e.g. \"scripts/wetlab_contract.py\" or \"docs/GATE-39\"). Automatically searches the scripts index when targeting a script path.",
+            "type": "string",
+            "maxLength": 240
+          },
           "include_scripts": {
-            "description": "Set true to search Python verification/simulation scripts instead of docs/protocols/JSONs.",
+            "description": "Set true to search Python verification/simulation scripts instead of docs/protocols/JSONs (auto-enabled when kind=\"script\" or path starts with \"scripts/\").",
             "type": "boolean"
           },
           "limit": {
@@ -1634,6 +1639,67 @@
       }
     },
     {
+      "name": "search_in_file",
+      "category": "read_only_anonymous",
+      "description": "Exhaustive exact literal substring search across every line of one allowlisted OpenIslet-authored public file (docs, protocols, JSONs, FASTAs, tests, or large scripts such as scripts/wetlab_contract.py). Returns exact total_matching_lines, total_occurrences, complete boolean, 1-based line numbers, surrounding context, matching read_repo_file chunk indices, and pinned citation URLs. Use this before claiming any symbol, check, guard, or return field is absent from a multi-chunk file. Refuses study archives to preserve the zero-inline-third-party-quote rule.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "description": "Exact repo path from find_repo_sources (e.g. \"scripts/wetlab_contract.py\").",
+            "type": "string",
+            "maxLength": 240
+          },
+          "slug": {
+            "description": "Catalog slug from find_repo_sources (e.g. \"wetlab-contract\").",
+            "type": "string",
+            "maxLength": 120
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Exact literal substring to match (e.g. \"iip0020_eval_summary\", \"HOLD_CUFF_\", or \"Gate 39\")."
+          },
+          "case_sensitive": {
+            "description": "Set true for case-sensitive matching. Default: false (case-insensitive).",
+            "type": "boolean"
+          },
+          "whole_word": {
+            "description": "Set true to require non-identifier boundaries ([A-Za-z0-9_]) around matches. Default: false.",
+            "type": "boolean"
+          },
+          "context_lines": {
+            "description": "Lines of before/after context around each match (0 to 3, default 1).",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "limit": {
+            "description": "Maximum matching lines per page (default 25, max 50).",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "offset": {
+            "description": "0-based offset into matching lines for paging through large match sets.",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 50000
+          },
+          "version": {
+            "description": "Which version to read: \"draft\" (the default, the open draft), \"latest\" (the newest locked version) or a name such as \"islet-1.0\".",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      }
+    },
+    {
       "name": "read_repo_file",
       "category": "read_only_anonymous",
       "description": "Read one precomputed bounded section (<= 24 KiB) of any OpenIslet-authored public document, protocol, verification/portfolio JSON, FASTA, schema, or script by exact path/slug and either a chunk index or heading / RFC 6901 JSON Pointer locator. Large study archives (such as the 23 MiB Context-Evidence Graph) redirect to search_studies/get_study and return their pinned download URL instead of loading the whole file.",
@@ -1641,12 +1707,12 @@
         "type": "object",
         "properties": {
           "path": {
-            "description": "Exact repo path from find_repo_sources or search_repo_docs.",
+            "description": "Exact repo path from find_repo_sources, search_repo_docs, or search_in_file.",
             "type": "string",
             "maxLength": 240
           },
           "slug": {
-            "description": "Catalog slug from find_repo_sources or search_repo_docs.",
+            "description": "Catalog slug from find_repo_sources, search_repo_docs, or search_in_file.",
             "type": "string",
             "maxLength": 120
           },

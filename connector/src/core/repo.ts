@@ -176,6 +176,7 @@ export async function findRepoSources(bundle: Bundle, config: Config, input: Fin
 export interface SearchRepoDocsInput {
   query: string;
   kind?: string;
+  path?: string;
   include_scripts?: boolean;
   limit?: number;
 }
@@ -185,12 +186,20 @@ export async function searchRepoDocs(bundle: Bundle, config: Config, input: Sear
   const q = input.query.trim();
   if (!q) return problem('A search query is required.', ['Give a topic, gene, gate, or parameter such as "HLA-DR", "Islet-SHIELD", "Gate 31", or "CD47 ceiling".']);
 
-  const [meta, catalog, idx] = await Promise.all([bundle.meta(), bundle.repoCatalog(), bundle.repoSearch(Boolean(input.include_scripts))]);
+  const [meta, catalog] = await Promise.all([bundle.meta(), bundle.repoCatalog()]);
   const origin = originOf(config);
   const gen = meta.generation ?? null;
   const limit = Math.max(1, Math.min(10, Math.floor(input.limit ?? 6)));
   const kindNorm = input.kind?.trim().toLowerCase() || null;
+  const pathNorm = input.path?.trim().toLowerCase().replace(/^\/+/, '') || null;
 
+  const exactPathEntry = pathNorm ? catalog.entries.find((e) => e.path.toLowerCase() === pathNorm || e.slug.toLowerCase() === pathNorm) ?? null : null;
+  const useScripts =
+    input.include_scripts !== undefined
+      ? Boolean(input.include_scripts)
+      : Boolean(kindNorm === 'script' || exactPathEntry?.kind === 'script' || (pathNorm && pathNorm.startsWith('scripts/')));
+
+  const idx = await bundle.repoSearch(useScripts);
   const bySlug = new Map(catalog.entries.map((e) => [e.slug, e]));
   const rawHits = idx.search(q, {
     boost: { title: 4, path: 3, tags: 3, locator: 2.5, body: 1 },
@@ -199,12 +208,21 @@ export async function searchRepoDocs(bundle: Bundle, config: Config, input: Sear
   });
 
   const hits: Record<string, unknown>[] = [];
+  let totalMatches = 0;
   for (const h of rawHits) {
-    if (hits.length >= limit) break;
     const slug = String(h.slug ?? '');
     const entry = bySlug.get(slug);
     if (!entry || entry.access_mode !== 'openislet_source') continue;
     if (kindNorm && entry.kind !== kindNorm) continue;
+    if (pathNorm) {
+      if (exactPathEntry) {
+        if (entry.path !== exactPathEntry.path) continue;
+      } else if (!entry.path.toLowerCase().includes(pathNorm) && !entry.slug.toLowerCase().includes(pathNorm)) {
+        continue;
+      }
+    }
+    totalMatches++;
+    if (hits.length >= limit) continue;
     const chunkIndex = Number(h.chunk ?? 0);
     const urls = urlsFor(origin, gen, entry, chunkIndex);
     hits.push({
@@ -224,10 +242,21 @@ export async function searchRepoDocs(bundle: Bundle, config: Config, input: Sear
   }
 
   if (!hits.length) {
+    const scopeHint = exactPathEntry
+      ? ` inside \`${exactPathEntry.path}\``
+      : pathNorm
+        ? ` matching path "${input.path?.trim()}"`
+        : useScripts
+          ? ' in scripts'
+          : '';
+    const exactHint =
+      exactPathEntry && exactPathEntry.access_mode === 'openislet_source'
+        ? ` For exhaustive exact substring or symbol matching inside \`${exactPathEntry.path}\` (including files not in the BM25 index such as tests or manifest.json), call \`search_in_file({ path: "${exactPathEntry.path}", query: "${q}" })\`.`
+        : ' For exhaustive exact symbol or substring matching inside a single file, call `search_in_file`.';
     return {
-      summary: `No OpenIslet blueprint, protocol, or verification passages matched "${q}"${input.include_scripts ? ' in scripts' : ''}.`,
-      body: `Try shorter keywords, call \`find_repo_sources\` to browse by IIP number or filename, or call \`search_studies\` to search the ${meta.counts.studies}-study Context–Evidence Graph. If you cannot read the relevant passage, explicitly mark the claim **unverified**.`,
-      data: { release: meta.blueprint_release, generation: gen, query: q, count: 0, hits: [] },
+      summary: `No OpenIslet blueprint, protocol, or verification passages matched "${q}"${scopeHint}.`,
+      body: `Try shorter keywords, call \`find_repo_sources\` to browse by IIP number or filename, or call \`search_studies\` to search the ${meta.counts.studies}-study Context–Evidence Graph.${exactHint} If you cannot read the relevant passage, explicitly mark the claim **unverified**.`,
+      data: { release: meta.blueprint_release, generation: gen, query: q, ...(pathNorm ? { path: exactPathEntry?.path ?? input.path?.trim() } : {}), include_scripts: useScripts, count: 0, total_matches: 0, hits: [] },
     };
   }
 
@@ -238,11 +267,380 @@ export async function searchRepoDocs(bundle: Bundle, config: Config, input: Sear
     )
     .join('\n');
 
+  const countPhrase =
+    totalMatches > hits.length
+      ? `Found ${totalMatches} ranked source matches (showing top ${hits.length})`
+      : `Found ${hits.length} bounded source match${hits.length === 1 ? '' : 'es'}`;
+
   return {
-    summary: `Found ${hits.length} bounded source match${hits.length === 1 ? '' : 'es'} for "${q}" in release ${meta.blueprint_release} (${gen ?? 'latest'}).`,
+    summary: `${countPhrase} for "${q}"${exactPathEntry ? ` in \`${exactPathEntry.path}\`` : ''} in release ${meta.blueprint_release} (${gen ?? 'latest'}).`,
     body,
-    data: { release: meta.blueprint_release, generation: gen, query: q, count: hits.length, hits },
-    notes: ['Excerpts come strictly from OpenIslet-authored sources (zero third-party verbatim quotes). For primary studies, use search_studies and get_study.'],
+    data: {
+      release: meta.blueprint_release,
+      generation: gen,
+      query: q,
+      ...(pathNorm ? { path: exactPathEntry?.path ?? input.path?.trim() } : {}),
+      include_scripts: useScripts,
+      count: hits.length,
+      total_matches: totalMatches,
+      hits,
+    },
+    notes: [
+      'Excerpts come strictly from OpenIslet-authored sources (zero third-party verbatim quotes). For primary studies, use search_studies and get_study.',
+      'search_repo_docs returns ranked BM25 hits, not exhaustive occurrences. Before claiming a symbol, check, or return field is absent from a multi-chunk file, run search_in_file on that file.',
+    ],
+  };
+}
+
+const MAX_SEARCH_FILE_BYTES = 3 * 1024 * 1024; // 3 MiB safety ceiling (covers all OpenIslet-authored docs, JSONs & scripts)
+const MAX_MATCH_LINE_CHARS = 260;
+const MAX_CONTEXT_LINE_CHARS = 200;
+
+function isWordChar(code: number): boolean {
+  return (
+    (code >= 48 && code <= 57) || // 0-9
+    (code >= 65 && code <= 90) || // A-Z
+    (code >= 97 && code <= 122) || // a-z
+    code === 95 // _
+  );
+}
+
+/** Finds all exact literal occurrences on a single line without RegExp backtracking (O(n), zero ReDoS). */
+function findLineMatches(haystack: string, needle: string, wholeWord: boolean): number[] {
+  const cols: number[] = [];
+  const step = Math.max(1, needle.length);
+  let pos = 0;
+  while (pos <= haystack.length - needle.length) {
+    const idx = haystack.indexOf(needle, pos);
+    if (idx === -1) break;
+    if (wholeWord) {
+      const beforeOk = idx === 0 || !isWordChar(haystack.charCodeAt(idx - 1));
+      const afterIdx = idx + needle.length;
+      const afterOk = afterIdx >= haystack.length || !isWordChar(haystack.charCodeAt(afterIdx));
+      if (beforeOk && afterOk) {
+        cols.push(idx);
+        pos = idx + step;
+      } else {
+        pos = idx + 1;
+      }
+    } else {
+      cols.push(idx);
+      pos = idx + step;
+    }
+  }
+  return cols;
+}
+
+function clipAroundColumn(line: string, col: number, matchLen: number, maxChars: number): { text: string; clipped: boolean } {
+  if (line.length <= maxChars) return { text: line, clipped: false };
+  const budget = Math.max(40, maxChars - 2);
+  const center = col + Math.floor(matchLen / 2);
+  let start = Math.max(0, center - Math.floor(budget / 2));
+  let end = start + budget;
+  if (end > line.length) {
+    end = line.length;
+    start = Math.max(0, end - budget);
+  }
+  const prefix = start > 0 ? '…' : '';
+  const suffix = end < line.length ? '…' : '';
+  return { text: `${prefix}${line.slice(start, end)}${suffix}`, clipped: true };
+}
+
+function clipPlainLine(line: string, maxChars: number): string {
+  if (line.length <= maxChars) return line;
+  return `${line.slice(0, maxChars - 1)}…`;
+}
+
+function codeFenceFor(text: string): string {
+  let longest = 2;
+  for (const m of text.matchAll(/`+/g)) {
+    if (m[0].length > longest) longest = m[0].length;
+  }
+  return '`'.repeat(longest + 1);
+}
+
+export interface SearchInFileInput {
+  path?: string;
+  slug?: string;
+  query: string;
+  case_sensitive?: boolean;
+  whole_word?: boolean;
+  context_lines?: number;
+  limit?: number;
+  offset?: number;
+}
+
+/**
+ * Exhaustive exact literal substring search across one allowlisted OpenIslet-authored file (`access_mode === 'openislet_source'`).
+ * Scans every line of the verified file, returns exact total match counts, 1-based line numbers, surrounding context,
+ * and maps each line to its precomputed `read_repo_file` chunk index and release-pinned citation URL when line ranges exist.
+ */
+export async function searchInFile(bundle: Bundle, config: Config, input: SearchInFileInput): Promise<Answer> {
+  const [meta, catalog] = await Promise.all([bundle.meta(), bundle.repoCatalog()]);
+  const origin = originOf(config);
+  const gen = meta.generation ?? null;
+
+  const rawPath = input.path?.trim().replace(/^\/+/, '');
+  const rawSlug = input.slug?.trim().toLowerCase();
+  if (!rawPath && !rawSlug) {
+    return problem('Provide a file path or slug to search inside.', [
+      'Example: search_in_file({ path: "scripts/wetlab_contract.py", query: "iip0020_eval_summary" }).',
+      'Call find_repo_sources first if you do not know the exact path.',
+    ]);
+  }
+
+  const rawQuery = typeof input.query === 'string' ? input.query : '';
+  if (!rawQuery.trim()) {
+    return problem('A non-empty literal search query is required.', [
+      'Pass an exact identifier, status string, or phrase such as "iip0020_eval_summary", "HOLD_CUFF_", or "Gate 39".',
+    ]);
+  }
+
+  const entry = catalog.entries.find((e) => (rawPath && e.path === rawPath) || (rawSlug && e.slug === rawSlug));
+  if (!entry) {
+    return problem(`No public release file matches "${rawPath ?? rawSlug}".`, [
+      'Call find_repo_sources first to get an exact catalog path or slug.',
+    ]);
+  }
+
+  const fileUrls = urlsFor(origin, gen, entry);
+
+  if (entry.access_mode === 'study_record_via_ceg') {
+    return {
+      summary: `\`${entry.path}\` is a study/evidence-graph archive (${(entry.bytes / 1048576).toFixed(2)} MB) and cannot be raw-text searched inside MCP.`,
+      body: md.bullets([
+        'Use **`search_studies`**, **`get_study`**, and **`get_conflicting_evidence`** to inspect structured study outcomes safely under the zero-inline-third-party-quote policy.',
+        fileUrls.pinned_raw_url
+          ? `Pinned raw file URL (outside MCP): ${fileUrls.pinned_raw_url}`
+          : `Latest raw file URL on GitHub main (not mirrored in R2): ${fileUrls.latest_raw_url}`,
+      ]),
+      data: {
+        path: entry.path,
+        slug: entry.slug,
+        kind: entry.kind,
+        access_mode: entry.access_mode,
+        release: meta.blueprint_release,
+        generation: gen,
+        bytes: entry.bytes,
+        sha256: entry.sha256,
+        redirect_tools: ['search_studies', 'get_study', 'get_conflicting_evidence'],
+        ...fileUrls,
+      },
+      notes: ['Raw line-search is disabled on study archives to preserve the zero-inline-third-party-quote policy and Worker memory bounds.'],
+    };
+  }
+
+  if (entry.access_mode === 'binary_structure') {
+    return {
+      summary: `\`${entry.path}\` is a binary/coordinate structure asset (${(entry.bytes / 1024).toFixed(1)} KB) and cannot be text-searched.`,
+      body: `Download the pinned verified file directly: ${fileUrls.pinned_raw_url ?? fileUrls.latest_raw_url}`,
+      data: {
+        path: entry.path,
+        slug: entry.slug,
+        kind: entry.kind,
+        access_mode: entry.access_mode,
+        release: meta.blueprint_release,
+        generation: gen,
+        bytes: entry.bytes,
+        sha256: entry.sha256,
+        ...fileUrls,
+      },
+    };
+  }
+
+  if (!entry.shipped_in_r2 || entry.bytes > MAX_SEARCH_FILE_BYTES) {
+    return problem(
+      `\`${entry.path}\` (${(entry.bytes / 1048576).toFixed(2)} MB) exceeds the ${(MAX_SEARCH_FILE_BYTES / 1048576).toFixed(0)} MiB in-file scan ceiling or is not mirrored in R2.`,
+      [
+        `Read bounded chunks with read_repo_file({ path: "${entry.path}", chunk: 0 }).`,
+        `Download the raw file directly: ${fileUrls.pinned_raw_url ?? fileUrls.latest_raw_url}`,
+      ],
+    );
+  }
+
+  const [rawText, manifest] = await Promise.all([
+    bundle.repoFileText(entry.path, MAX_SEARCH_FILE_BYTES),
+    bundle.repoChunkManifest(entry.slug),
+  ]);
+  if (rawText === null) {
+    return problem(`Verified raw text for \`${entry.path}\` is unavailable in this bundle generation.`, [
+      `Read bounded chunks with read_repo_file({ path: "${entry.path}", chunk: 0 }) or download ${fileUrls.pinned_raw_url ?? fileUrls.latest_raw_url}.`,
+    ]);
+  }
+
+  const caseSensitive = Boolean(input.case_sensitive ?? false);
+  const wholeWord = Boolean(input.whole_word ?? false);
+  const contextLines = Math.max(0, Math.min(3, Math.floor(input.context_lines ?? 1)));
+  const limit = Math.max(1, Math.min(50, Math.floor(input.limit ?? 25)));
+  const offset = Math.max(0, Math.min(50_000, Math.floor(input.offset ?? 0)));
+
+  const rawLines = rawText.split('\n');
+  if (rawLines.length > 0 && rawText.endsWith('\n')) rawLines.pop();
+  const lines = rawLines.map((l) => (l.endsWith('\r') ? l.slice(0, -1) : l));
+  const totalLines = lines.length;
+  const needle = caseSensitive ? rawQuery : rawQuery.toLowerCase();
+
+  // Build line-range index from precomputed chunk manifest when available (scripts, docs, FASTA, tests).
+  const lineChunks = (manifest?.chunks ?? []).filter(
+    (c): c is typeof c & { start_line: number; end_line: number } =>
+      typeof c.start_line === 'number' && typeof c.end_line === 'number',
+  );
+  const chunkForLine = (lineNum: number) => {
+    let lo = 0;
+    let hi = lineChunks.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const c = lineChunks[mid];
+      if (lineNum < c.start_line) hi = mid - 1;
+      else if (lineNum > c.end_line) lo = mid + 1;
+      else return c;
+    }
+    return null;
+  };
+
+  interface MatchHit {
+    line: number;
+    column: number;
+    occurrences_on_line: number;
+    text: string;
+    clipped: boolean;
+    before: Array<{ line: number; text: string }>;
+    after: Array<{ line: number; text: string }>;
+    chunk: number | null;
+    locator: string | null;
+    locator_label: string | null;
+    citation_url: string;
+  }
+
+  let totalMatchingLines = 0;
+  let totalOccurrences = 0;
+  const matchingChunkSet = new Set<number>();
+  const matches: MatchHit[] = [];
+
+  for (let i = 0; i < totalLines; i++) {
+    const lineText = lines[i];
+    const hay = caseSensitive ? lineText : lineText.toLowerCase();
+    const cols = findLineMatches(hay, needle, wholeWord);
+    if (!cols.length) continue;
+
+    const lineNum = i + 1;
+    const hitIndex = totalMatchingLines;
+    totalMatchingLines++;
+    totalOccurrences += cols.length;
+
+    const chunkMeta = lineChunks.length ? chunkForLine(lineNum) : null;
+    if (chunkMeta) matchingChunkSet.add(chunkMeta.index);
+
+    if (hitIndex >= offset && matches.length < limit) {
+      const clipped = clipAroundColumn(lineText, cols[0], needle.length, MAX_MATCH_LINE_CHARS);
+      const before: Array<{ line: number; text: string }> = [];
+      for (let b = Math.max(0, i - contextLines); b < i; b++) {
+        before.push({ line: b + 1, text: clipPlainLine(lines[b], MAX_CONTEXT_LINE_CHARS) });
+      }
+      const after: Array<{ line: number; text: string }> = [];
+      for (let a = i + 1; a <= Math.min(totalLines - 1, i + contextLines); a++) {
+        after.push({ line: a + 1, text: clipPlainLine(lines[a], MAX_CONTEXT_LINE_CHARS) });
+      }
+      const chunkUrls = chunkMeta ? urlsFor(origin, gen, entry, chunkMeta.index) : fileUrls;
+      matches.push({
+        line: lineNum,
+        column: cols[0] + 1,
+        occurrences_on_line: cols.length,
+        text: clipped.text,
+        clipped: clipped.clipped,
+        before,
+        after,
+        chunk: chunkMeta ? chunkMeta.index : null,
+        locator: chunkMeta ? chunkMeta.locator : null,
+        locator_label: chunkMeta ? (chunkMeta.locator_label ?? chunkMeta.locator) : null,
+        citation_url: chunkUrls.citation_url,
+      });
+    }
+  }
+
+  const matchingChunks = [...matchingChunkSet].sort((a, b) => a - b);
+  const nextOffset = offset + matches.length < totalMatchingLines ? offset + matches.length : null;
+  const complete = offset === 0 && matches.length === totalMatchingLines;
+
+  const baseData = {
+    path: entry.path,
+    slug: entry.slug,
+    kind: entry.kind,
+    title: entry.title,
+    release: meta.blueprint_release,
+    generation: gen,
+    file_sha256: entry.sha256,
+    bytes: entry.bytes,
+    total_chunks: entry.chunk_count,
+    total_lines: totalLines,
+    query: rawQuery,
+    case_sensitive: caseSensitive,
+    whole_word: wholeWord,
+    total_matching_lines: totalMatchingLines,
+    total_occurrences: totalOccurrences,
+    shown: matches.length,
+    offset,
+    next_offset: nextOffset,
+    complete,
+    matching_chunks: matchingChunks,
+    ...fileUrls,
+    matches,
+  };
+
+  if (totalMatchingLines === 0) {
+    return {
+      summary: `0 exact matches for "${rawQuery}" across all ${totalLines.toLocaleString('en-GB')} lines of \`${entry.path}\` (${caseSensitive ? 'case-sensitive' : 'case-insensitive'}${wholeWord ? ', whole-word' : ''}).`,
+      body: [
+        `**File:** \`${entry.path}\` · **Lines scanned:** ${totalLines.toLocaleString('en-GB')} (${entry.chunk_count} chunk${entry.chunk_count === 1 ? '' : 's'}, SHA-256 \`${entry.sha256.slice(0, 12)}…\`)`,
+        `**Pinned raw URL:** ${fileUrls.pinned_raw_url ?? fileUrls.latest_raw_url}`,
+        '',
+        `Scanned every line of \`${entry.path}\` with zero matches. If you expected a variant spelling, retry with a shorter substring or \`whole_word: false\`.`,
+      ].join('\n'),
+      data: baseData,
+      notes: ['Exhaustive literal scan over the full SHA-256-verified file (zero skipped chunks).'],
+    };
+  }
+
+  if (matches.length === 0) {
+    return {
+      summary: `${totalMatchingLines} matching line${totalMatchingLines === 1 ? '' : 's'} exist in \`${entry.path}\`, but none at offset ${offset}.`,
+      body: `Retry with \`offset: 0\` (valid range: \`0\` to \`${totalMatchingLines - 1}\`).`,
+      data: baseData,
+    };
+  }
+
+  const rangeText = complete
+    ? `all ${totalMatchingLines} matching line${totalMatchingLines === 1 ? '' : 's'} (${totalOccurrences} occurrence${totalOccurrences === 1 ? '' : 's'})`
+    : `matches ${offset + 1}–${offset + matches.length} of ${totalMatchingLines} matching lines (${totalOccurrences} total occurrences)`;
+
+  const blocks = matches.map((m) => {
+    const chunkTag = m.chunk !== null ? `chunk ${m.chunk} (\`${m.locator_label ?? m.locator}\`) · \`read_repo_file({ path: "${entry.path}", chunk: ${m.chunk} })\`` : 'JSON pointer chunked — use `read_repo_file({ path, locator })`';
+    const ctxLines = [
+      ...m.before.map((b) => `  ${b.line}: ${b.text}`),
+      `> ${m.line}: ${m.text}`,
+      ...m.after.map((a) => `  ${a.line}: ${a.text}`),
+    ].join('\n');
+    const fence = codeFenceFor(ctxLines);
+    return `### Line ${m.line} (col ${m.column}${m.occurrences_on_line > 1 ? `, ${m.occurrences_on_line}×` : ''}) · ${chunkTag}\nCitation: ${m.citation_url}\n${fence}\n${ctxLines}\n${fence}`;
+  });
+
+  const headerLines = [
+    `**File:** \`${entry.path}\` · **Lines scanned:** ${totalLines.toLocaleString('en-GB')} (${entry.chunk_count} chunk${entry.chunk_count === 1 ? '' : 's'}) · **Completeness:** ${complete ? '**COMPLETE (all occurrences shown)**' : `**PARTIAL (next_offset: ${nextOffset})**`}`,
+    matchingChunks.length ? `**Matching chunks:** \`[${matchingChunks.join(', ')}]\`` : `**Pinned raw URL:** ${fileUrls.pinned_raw_url ?? fileUrls.latest_raw_url}`,
+    nextOffset !== null
+      ? `**More matches:** call \`search_in_file({ path: "${entry.path}", query: ${JSON.stringify(rawQuery)}, offset: ${nextOffset}${caseSensitive ? ', case_sensitive: true' : ''}${wholeWord ? ', whole_word: true' : ''} })\` before drawing conclusions about unshown occurrences.`
+      : '',
+  ].filter(Boolean);
+
+  return {
+    summary: `Found ${rangeText} for "${rawQuery}" across all ${totalLines.toLocaleString('en-GB')} lines of \`${entry.path}\`.`,
+    body: `${headerLines.join('\n')}\n\n${blocks.join('\n\n')}`,
+    data: baseData,
+    notes: [
+      complete
+        ? 'Exhaustive literal scan over the full SHA-256-verified file: every matching line is included above.'
+        : `Exhaustive literal scan found ${totalMatchingLines} matching lines; call again with offset ${nextOffset} to inspect remaining occurrences.`,
+    ],
   };
 }
 
@@ -385,7 +783,9 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
     body: [
       `**File:** \`${entry.path}\` · **Locator:** \`${displayLocator}\`${lineInfo}`,
       `**Pinned citation URL:** ${chunkUrls.citation_url}${chunkUrls.pinned_raw_url ? ` · **Pinned raw:** ${chunkUrls.pinned_raw_url}` : ''}`,
-      nextChunk !== null ? `**Next chunk:** call \`read_repo_file({ path: "${entry.path}", chunk: ${nextChunk} })\`` : '**End of file.**',
+      nextChunk !== null
+        ? `**Next chunk:** call \`read_repo_file({ path: "${entry.path}", chunk: ${nextChunk} })\`${manifest.total_chunks >= 4 ? ` · **Exact full-file search:** \`search_in_file({ path: "${entry.path}", query: "..." })\`` : ''}`
+        : '**End of file.**',
       '',
       '```',
       text,
