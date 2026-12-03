@@ -285,8 +285,8 @@
   {
     "id": "OQ-007",
     "title": "Which starting assumptions drive the scores?",
-    "plain": "The scores are estimates, not predictions. Almost all of the difference between designs comes from the team's starting assumptions and very little from published findings. Lab results will replace the assumptions one at a time.",
-    "detail": "{{assumptions}} per cent of the spread in scores across the {{designs}} designs comes from starting assumptions, {{overlap}} per cent from the overlap of assumptions and findings, and {{findingsShare}} per cent from published findings (sourced from data/extracted/documentation_facts_v0.8.0.json at /layer1/sensitivity on the current 642-study Ring-1 Layer-1 replay, reconciled with ISLET-1-BLUEPRINT.md §3.1/§3.2 and enforced in CI under IIP-0061 / DEC-142). Under IIP-0059 (Gate 38 / DEC-140), DEC-053's 1 - 5*(1 - 0.98) = 0.90 Fréchet remark is formally reclassified as a stringency calibration rather than a derivation from p10 (90%) single-cell floors (independent product 0.59049, Fréchet lower bound 0.50), requiring empirical per-axis marginals, dependence diagnostics, and observed sigma_ln on every Stage-0 lot.",
+    "plain": "The scores are estimates, not predictions. Almost all of the difference between designs comes from the team's starting assumptions and very little from published findings. Lab results will replace individual biological assumptions one at a time, while global scaling constants like pw_base_scale can only be anchored in aggregate once multi-lot data exist.",
+    "detail": "{{assumptions}} per cent of the spread in scores across the {{designs}} designs comes from starting assumptions, {{overlap}} per cent from the overlap of assumptions and findings, and {{findingsShare}} per cent from published findings (sourced from data/extracted/documentation_facts_v0.8.0.json at /layer1/sensitivity on the current 642-study Ring-1 Layer-1 replay, reconciled with ISLET-1-BLUEPRINT.md §3.1/§3.2 and enforced in CI under IIP-0061 / DEC-142). Under IIP-0059 (Gate 38 / DEC-140), DEC-053's 1 - 5*(1 - 0.98) = 0.90 Fréchet remark is formally reclassified as a stringency calibration rather than a derivation from p10 (90%) single-cell floors (independent product 0.59049, Fréchet lower bound 0.50), requiring empirical per-axis marginals, dependence diagnostics, and observed sigma_ln on every Stage-0 lot. Under IIP-0066 (DEC-147), the top one-at-a-time score driver in documentation_facts_v0.8.0.json is formally declared as pw_base_scale = 0.08 (plausible range [0.05, 0.12] in COMPLETE_GATE_COEFFICIENT_REGISTRY), a non-empirical global multiplicative scale factor applied to all 46 structural gate-logit offsets (moving Scenario A from 0.0604 to 0.2032 [+0.1428] and Scenario B from 0.0391 to 0.1207 [+0.0816] while Scenario A stays #1 / 2,160 across [0.02, 0.20], reinforcing strictly ordinal use). Unlike single-assay biological priors, pw_base_scale is not retireable by any single Stage-0 readout and can be anchored only in aggregate against pooled observed gate-pass frequencies once lots exist (legacy pre-release tag Finding 083 retired by DEC-147; registry-to-prose completeness enforced in CI via tests/test_iip0066_layer1_registry_declaration.py).",
     "tests": [
       "1",
       "2A",
@@ -302,8 +302,8 @@
     ],
     "rules": [],
     "pmids": [],
-    "settle": "Replace each assumption with a measurement as lab results arrive, starting with the ones that move the scores most.",
-    "source": "Concise specification sections 7 and 9; data/extracted/documentation_facts_v0.8.0.json (/layer1/sensitivity); IIP-0059 and IIP-0061",
+    "settle": "Replace each assay-measurable biological assumption with a measurement as Stage-0 lab results arrive (starting with the biological priors that move scores most), and anchor global calibration constants like pw_base_scale only in aggregate against pooled observed gate-pass frequencies once multi-lot Stage-0 data exist.",
+    "source": "Concise specification sections 7 and 9; data/extracted/documentation_facts_v0.8.0.json (/layer1/sensitivity); docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md §2.1; IIP-0059, IIP-0061 and IIP-0066",
     "status": "open",
     "added": "2026-10-24",
     "since": "v0.8.0"

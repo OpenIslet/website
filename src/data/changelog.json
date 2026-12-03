@@ -2,6 +2,27 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-04",
+    "title": "Layer-1 pw_base_scale normative declaration, Finding 083 retirement, OQ-007 calibration split & CI registry-completeness gate (IIP-0066)",
+    "summary": "Community submission by giufra (@frafra013; IIP-0066 / DEC-147, Changed the blueprint, Stage-0 Signal badge, Zero-LIMS-Touch, +0.00 pp live odds): formally declares the top one-at-a-time Layer-1 sensitivity driver pw_base_scale (0.08, plausible range [0.05, 0.12]; OAT swing Scenario A 0.0604–0.2032 [+0.1428] and Scenario B 0.0391–0.1207 [+0.0816] while Scenario A stays #1 / 2,160 across [0.02, 0.20]) across docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md (§2.1), ISLET-1-BLUEPRINT.md (§3.1), docs/ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md (§0), and rendered facts blocks, retires legacy pre-release tag Finding 083, documents the shared_parameter_registry_monte_carlo exclusion rationale with a paired CRN stress test, amends OQ-007 to distinguish single-assay biological priors from aggregate-anchorable calibration constants, and adds permanent CI completeness gate tests/test_iip0066_layer1_registry_declaration.py.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md §2.1 declaring pw_base_scale (0.08, [0.05, 0.12]), all 7 OAT plausible_range priors, secondary_ranking_tie_break_and_display_constants, legacy Finding 083 retirement (DEC-147), and the MC exclusion rationale backed by a paired CRN audit, plus permanent CI registry-completeness gate tests/test_iip0066_layer1_registry_declaration.py (pinned in manifest.json)."
+      },
+      {
+        "kind": "fixed",
+        "text": "Updated ISLET-1-BLUEPRINT.md §3.1 (including clarifying scripts/rank_islet1_stacks.py module docstring v0.6.9 vs live v0.8.0 replay), docs/ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md §0, and scripts/render_documentation.py so pw_base_scale is explicitly inventoried across every normative Layer-1 artefact without modifying frozen rank_islet1_stacks.py or LIMS contracts."
+      },
+      {
+        "kind": "changed",
+        "text": "Amended OQ-007 and concise specification §7 to separate assay-measurable Stage-0 biological priors from non-empirical global calibration constants like pw_base_scale, which are not retireable by any single Stage-0 readout and can be anchored only in aggregate against pooled observed gate-pass frequencies once lots exist."
+      }
+    ],
+    "contribution": "IIP-0066"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-04",
     "title": "Wave-7 defensive revocable WARN guardrails, matched 24-h T3 pilot & exploratory iEC F3 protocol (Gate 43 / GY-037 / IIP-0065)",
     "summary": "Folded in Wave-7 IIP-0065 (DEC-146 / Gate 43 / GY-037 / OFFGRID_GUARD_027; +0.00 pp live AND prospective odds): registers revocable precautionary WARN guardrail GY-037 (37th Idea Graveyard rule, zero scoring penalty) covering six candidate local-coating drugs (Nintedanib, Fingolimod, wild-type IL-2, Upadacitinib, Pentoxifylline, Sirolimus) and four unvalidated beta-cell challengers (ICAM1, CD58, CD276, constitutive NLRC5 KO), each paired with a bench revocation criterion, plus descriptive Stage-0 pilots (Check D-1 matched 24-h T3, Check D-2 beta challengers, Check D-3 exploratory iEC F3) locked to zero adoption or revocation authority.",
     "changes": [

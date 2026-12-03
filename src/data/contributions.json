@@ -1855,5 +1855,34 @@
       "kind": "changed_blueprint",
       "note": "Added Gate 43 & revocable off-grid WARN rule GY-037 / OFFGRID_GUARD_027 (DEC-146, 37th Idea Graveyard rule; +0.0000 pp live and prospective odds; zero adoption/revocation authority in descriptive pilots; Design-A alias & TILT analog errata reconciled)."
     }
+  },
+  {
+    "id": "IIP-0066",
+    "date": "2026-12-03",
+    "decided": "2026-12-04",
+    "title": "pw_base_scale: the top-swing Layer-1 prior is undeclared in every normative artefact",
+    "summary": "Audits COMPLETE_GATE_COEFFICIENT_REGISTRY and normative Layer-1 prose, finding global structural logit scale pw_base_scale (0.08, [0.05, 0.12]) drives the largest OAT tornado swing (Design A 0.0604–0.2032) while going undeclared across all docs and schemas, carrying a dangling Finding 083 tag, and lacking an explicit MC exclusion rationale and OQ-007 calibration split.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Declared pw_base_scale (0.08, [0.05, 0.12]; OAT A 0.0604–0.2032 / B 0.0391–0.1207; A #1 across [0.02, 0.20]) across Derivations §2.1, Blueprint §3.1, Optimizer §0 & rendered facts, retired legacy tag Finding 083, documented MC exclusion with paired CRN audit, amended OQ-007, and added CI gate test_iip0066_layer1_registry_declaration.py (DEC-147, +0.00 pp)."
+    }
   }
 ]
