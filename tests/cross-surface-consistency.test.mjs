@@ -99,7 +99,8 @@ test('built starter pack word count and blueprint changelog credits stay in sync
     assert.match(pack, /Four-hurdle computational odds/, 'starter pack should include the four-hurdle computational odds section');
     assert.match(pack, /\*\*Table 3A\.\*\*/, 'starter pack should include Table 3A controlled stepping stones');
     assert.match(pack, /\*\*Table 3B\.\*\*/, 'starter pack should include Table 3B edit-count Pareto frontier');
-    assert.match(pack, /0\.0526/, 'starter pack should surface the #45 (0.0526) niche+switch-matched minimal HIP stepping stone');
+    assert.match(pack, /0\.0531/, 'starter pack should surface the #45 (0.0531) niche+switch-matched minimal HIP stepping stone');
+    assert.doesNotMatch(pack, /0\.0526/, 'starter pack should not retain superseded 0.0526 stepping-stone score');
     assert.match(pack, /GY-017/, 'starter pack should include backfilled off-grid Idea Graveyard entries through GY-017');
   }
 
@@ -107,7 +108,8 @@ test('built starter pack word count and blueprint changelog credits stay in sync
   if (existsSync(bpHtmlPath)) {
     const bpHtml = readFileSync(bpHtmlPath, 'utf8');
     assert.ok(bpHtml.includes('id="table-3-stepping-stones"'), 'dist/blueprint/index.html should render #table-3-stepping-stones beneath Table 3');
-    assert.ok(bpHtml.includes('0.0526'), 'dist/blueprint/index.html should surface the #45 (0.0526) stepping-stone score');
+    assert.ok(bpHtml.includes('0.0531'), 'dist/blueprint/index.html should surface the #45 (0.0531) stepping-stone score');
+    assert.ok(!bpHtml.includes('0.0526'), 'dist/blueprint/index.html should not retain superseded 0.0526 stepping-stone score');
     const changelog = readJson('src/data/changelog.json');
     for (const entry of changelog) {
       if (entry.contribution) {

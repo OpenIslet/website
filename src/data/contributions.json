@@ -1718,5 +1718,34 @@
       "kind": "changed_blueprint",
       "note": "Added standalone Gate 39 (DEC-141, +0.00 pp; 12/12 self-tests): enforces 4-stratum lot reconciliation (n>=12 baseline, >=1,000 ng/mL anti-PEG tail, n>=6 Day-28 primed sera) and product-bound cuff omission guard protecting non-cuff lots & Design A; clarifies submitted cuff failures already hold release & return summaries."
     }
+  },
+  {
+    "id": "IIP-0061",
+    "date": "2026-12-03",
+    "decided": "2026-12-04",
+    "title": "Two live normative sections publish superseded Layer-1 scores and a superseded variance decomposition",
+    "summary": "Audits Layer-1 reporting provenance across ISLET-1-BLUEPRINT.md (§3.1, §3.2), ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md, and OQ-007, finding pre-Wave-5 604-study scores (0.1084/0.1046/0.0673) and variance shares (97.17%) persisting in hand-written prose outside CHK-12.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Reconciled ISLET-1-BLUEPRINT.md §3.1/§3.2 and Derivations §2 to live 642-study Layer-1 replay (0.1094/0.1056/0.0675; 96.79%/3.06%/0.15%), clarified negative top-tier covariance for 1.005453, added CI prose-parity gate (test_iip0061_layer1_prose_parity.py), made Table 3A/3B & MCP captions dynamic from release.json, and attributed OQ-007 (DEC-142, +0.00 pp)."
+    }
   }
 ]

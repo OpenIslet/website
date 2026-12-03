@@ -286,7 +286,7 @@
     "id": "OQ-007",
     "title": "Which starting assumptions drive the scores?",
     "plain": "The scores are estimates, not predictions. Almost all of the difference between designs comes from the team's starting assumptions and very little from published findings. Lab results will replace the assumptions one at a time.",
-    "detail": "{{assumptions}} per cent of the spread in scores across the {{designs}} designs comes from starting assumptions, {{overlap}} per cent from the overlap of assumptions and findings, and {{findingsShare}} per cent from published findings. Under IIP-0059 (Gate 38 / DEC-140), DEC-053's 1 - 5*(1 - 0.98) = 0.90 Fréchet remark is formally reclassified as a stringency calibration rather than a derivation from p10 (90%) single-cell floors (independent product 0.59049, Fréchet lower bound 0.50), requiring empirical per-axis marginals, dependence diagnostics, and observed sigma_ln on every Stage-0 lot.",
+    "detail": "{{assumptions}} per cent of the spread in scores across the {{designs}} designs comes from starting assumptions, {{overlap}} per cent from the overlap of assumptions and findings, and {{findingsShare}} per cent from published findings (sourced from data/extracted/documentation_facts_v0.8.0.json at /layer1/sensitivity on the current 642-study Ring-1 Layer-1 replay, reconciled with ISLET-1-BLUEPRINT.md §3.1/§3.2 and enforced in CI under IIP-0061 / DEC-142). Under IIP-0059 (Gate 38 / DEC-140), DEC-053's 1 - 5*(1 - 0.98) = 0.90 Fréchet remark is formally reclassified as a stringency calibration rather than a derivation from p10 (90%) single-cell floors (independent product 0.59049, Fréchet lower bound 0.50), requiring empirical per-axis marginals, dependence diagnostics, and observed sigma_ln on every Stage-0 lot.",
     "tests": [
       "1",
       "2A",
@@ -303,7 +303,7 @@
     "rules": [],
     "pmids": [],
     "settle": "Replace each assumption with a measurement as lab results arrive, starting with the ones that move the scores most.",
-    "source": "Concise specification sections 7 and 9",
+    "source": "Concise specification sections 7 and 9; data/extracted/documentation_facts_v0.8.0.json (/layer1/sensitivity); IIP-0059 and IIP-0061",
     "status": "open",
     "added": "2026-10-24",
     "since": "v0.8.0"

@@ -62,7 +62,8 @@ describe('cross-surface propagation in the connector', () => {
     expect(x.text).toContain('Multi-miR(IL1R1 + FAS)');
 
     const designsOverview = await s.call('get_blueprint_overview', { section: 'designs' });
-    expect(designsOverview.text).toContain('0.0526');
+    expect(designsOverview.text).toContain('0.0531');
+    expect(designsOverview.text).not.toContain('0.0526');
     expect(designsOverview.text).toContain('K = 4');
 
     const gySuggest = await s.call('check_against_graveyard', {

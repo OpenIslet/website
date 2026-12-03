@@ -84,7 +84,8 @@
             "where": { "type": ["string", "null"], "description": "Where it landed on openislet.org: a blueprint section, an Idea Graveyard entry or an open question." },
             "with": { "type": "array", "items": { "type": "string", "pattern": "^IIP-[0-9]{4,}$" }, "description": "Other IIPs credited for the same change (reviewed in the same week)." },
             "same_as": { "type": ["string", "null"], "pattern": "^IIP-[0-9]{4,}$", "description": "For already_covered: the IIP that had it first." },
-            "key_change": { "type": "boolean", "description": "Set when a version is locked: one of the changes that mattered most in it." }
+            "key_change": { "type": "boolean", "description": "Set when a version is locked: one of the changes that mattered most in it." },
+            "badge": { "type": "string", "enum": ["contributor", "signal", "shield", "catalyst"], "description": "Optional editorial Stage-0 badge tier override (never applies to uncredited outcomes)." }
           }
         }
       ]

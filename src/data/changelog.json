@@ -1,6 +1,27 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-04",
+    "title": "Layer-1 normative prose parity, CI regression gate extending CHK-12, & dynamic Table 3A/3B captions (IIP-0061)",
+    "summary": "Community submission by giufra (@frafra013; IIP-0061 / DEC-142, Changed the blueprint, Stage-0 Signal badge, Zero-LIMS-Touch, +0.00 pp live odds): reconciles superseded pre-Wave-5 604-study Layer-1 scores and variance figures in ISLET-1-BLUEPRINT.md (§3.1, §3.2) and docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md (§2) to the live 642-study replay (0.1094/0.1056/0.0675; 96.79%/3.06%/0.15%; clarifying that top_tier_structural_share_of_total_variance = 1.005453 is an algebraic variance ratio caused by negative covariance), adds a permanent CI prose-parity test (tests/test_iip0061_layer1_prose_parity.py), converts website Table 3A/3B and MCP stepping-stone prose to derive live from release.json, and attributes OQ-007 to documentation_facts_v0.8.0.json.",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Reconciled ISLET-1-BLUEPRINT.md §3.1/§3.2 (variance decomposition, Monte Carlo rank-stability table, score definitions, and portfolio roster including Plan B'-SCT 0.1094) and docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md §2 (Slot X 0.1056, Plan B'-SCT 0.1094, Epistatic Trap #1129 tie-break annotation) to the live 642-study replay of scripts/rank_islet1_stacks.py."
+      },
+      {
+        "kind": "added",
+        "text": "Added tests/test_iip0061_layer1_prose_parity.py (pinned in manifest.json), extending CHK-12 to fail CI automatically if normative Layer-1 prose drifts from documentation_facts_v0.8.0.json or islet1_combinatorial_pareto_and_ladder_v0.8.0.json while excluding tie-break ranks on hard-blocked zero-composite stacks."
+      },
+      {
+        "kind": "changed",
+        "text": "Made website Table 3A/3B captions (src/data/scenarios.ts) and MCP stepping-stone overview prose (connector/src/core/blueprint.ts) derive live from release.json (0.0531 / 0.0580 / 0.1078) and attributed OQ-007 directly to documentation_facts_v0.8.0.json (/layer1/sensitivity)."
+      }
+    ],
+    "contribution": "IIP-0061"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-03",
     "title": "Cuff humoral 4-stratum lot reconciliation & product-bound omission guard (Gate 39 / IIP-0060)",
     "summary": "Community submission by giufra (@frafra013; IIP-0060 / DEC-141, Changed the blueprint, Stage-0 Shield badge, Zero-LIMS-Touch, +0.00 pp live odds): adds executable standalone Gate 39 (docs/GATE-39-CUFF-HUMORAL-STRATUM-COVERAGE-AND-OMISSION-PROTOCOL.md, side contract, verifier with 12/12 self-tests, receipt, and pytest suite) enforcing cross-stratum lot reconciliation across all required human serum strata (reconciling separate per-stratum LIMS ledgers around ingest_wetlab_results.py's single-stratum lock, preserving n >= 12 / U95 = 22.092% on baseline prevalence strata, adding an upper-tail >= 1,000 ng/mL anti-PEG check, and classifying DAY28_SA_FASL_PRIMED_SERA as a post-exposure condition at n >= 6 independent primed sera) and a product-bound cuff_present omission-bypass guard protecting non-cuff lots and strict zero-additional-biologics Design A, while transparently documenting that submitted cuff failures already hold release and return evaluation summaries in wetlab_contract.py.",

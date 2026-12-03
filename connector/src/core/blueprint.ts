@@ -140,9 +140,16 @@ export async function blueprintOverview(bundle: Bundle, cfg: Config, opts: { sec
           ),
         );
         if (Array.isArray(scores.stepping_stones) && scores.stepping_stones.length > 0) {
-          parts.push(md.h(3, 'Controlled stepping stones (0.0158 -> 0.0526 -> 0.0575 -> 0.0842 -> 0.1069)'));
+          const byId = new Map<string, any>(scores.stepping_stones.map((s: any) => [String(s.id), s])); // eslint-disable-line @typescript-eslint/no-explicit-any
+          const fmtChild = (id: string, fallback: string) => (byId.has(id) ? Number(byId.get(id).children).toFixed(4) : fallback);
+          const up421 = fmtChild('UP421_NAKED_REFERENCE', '0.0160');
+          const minHip = fmtChild('MINIMAL_HIP_NICHE_PLUS_SWITCH', '0.0531');
+          const cloak3 = fmtChild('DESIGN_A_CLOAK_ONLY_3LOCUS', '0.0580');
+          const hip5 = fmtChild('MINIMAL_HIP_PLUS_CXCL10_5LOCUS', '0.0850');
+          const leadA = fmtChild('DESIGN_A_LEAD_4LOCUS', '0.1078');
+          parts.push(md.h(3, `Controlled stepping stones (${up421} -> ${minHip} -> ${cloak3} -> ${hip5} -> ${leadA})`));
           parts.push(
-            'The reference designs above are scored as originally reported (for example, Sana UP421 without our oxygen-and-vessel setting or safety switch). Putting minimal HIP cells into the exact same setting and safety switch as Design A moves their child score from 0.0158 to 0.0526, and a 3-edit version without the CXCL10 shield scores 0.0575. Whether 4-edit Design A (0.1069) truly beats those simpler 3-edit cells in a dish is tested head to head in the 36-run Stage-0 protocol (data/protocols/hip_core_fractional_factorial_v0.6.2.json).\n',
+            `The reference designs above are scored as originally reported (for example, Sana UP421 without our oxygen-and-vessel setting or safety switch). Putting minimal HIP cells into the exact same setting and safety switch as Design A moves their child score from ${up421} to ${minHip}, and a 3-edit version without the CXCL10 shield scores ${cloak3}. Whether 4-edit Design A (${leadA}) truly beats those simpler 3-edit cells in a dish is tested head to head in the 36-run Stage-0 protocol (data/protocols/hip_core_fractional_factorial_v0.6.2.json).\n`,
           );
           parts.push(
             md.table(
