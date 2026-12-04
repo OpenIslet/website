@@ -1913,5 +1913,34 @@
       "badge": "shield",
       "note": "Installed standalone Zero-LIMS-Touch Gate 44 (DEC-148; 25/25 self-tests) on Route 1 (A/X): requires same-lot measured worst-face micro-optode trace (>= 0-72 h, <= 1.0 h gap, positive uncertainty, conservative L95 interval-union <= 4.0 h / floor >= 10.0 mmHg, inner-pole |z|), amended GY-031 in place (37 rules), and updated OQ-005 (+0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0068",
+    "date": "2026-12-04",
+    "decided": "2026-12-05",
+    "title": "Gate 32 Part A reports an escape bound that is never thresholded",
+    "summary": "Audits Gate 32 (DEC-130) and Gate 36 (DEC-138), confirming Part A's pooled Clopper-Pearson upper bound is never thresholded or operationally defined, line 922's comment misstates 0.7547 as ~0.7576, and Gate 32 never emits Gate 36's five renamed live-debris fields (including unrelated_recall_preserved) while Part B and Gate 36 still fail closed.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Added Zero-LIMS-Touch Gate 45 (DEC-149; 26/26 self-tests, E2E Gate 36 bridge): operational <70% unblocked vectors, balanced on-target U95<=0.30 (keeping off-target controls non-adjudicating + DR/DP guard), MHC-II CD4+ unrelated recall, verify_iip0050:922 & 783-arms render fixes, GY-010/OQ-003 sync (+0.00 pp)."
+    }
   }
 ]
