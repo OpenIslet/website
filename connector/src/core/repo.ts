@@ -478,23 +478,13 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
   const limit = Math.max(1, Math.min(50, Math.floor(input.limit ?? 25)));
   const offset = Math.max(0, Math.min(50_000, Math.floor(input.offset ?? 0)));
 
-  // Index line start offsets in a single streaming pass without allocating a 16k+ string array.
-  const lineStarts: number[] = [];
-  for (let pos = 0; pos < rawText.length; ) {
-    lineStarts.push(pos);
-    const nl = rawText.indexOf('\n', pos);
-    if (nl === -1) break;
-    pos = nl + 1;
-  }
-  const totalLines = lineStarts.length;
-  const getLine = (idx: number): string => {
-    const start = lineStarts[idx];
-    let end = idx + 1 < totalLines ? lineStarts[idx + 1] - 1 : rawText.length;
+  const needle = caseSensitive ? rawQuery : rawQuery.toLowerCase();
+  const sliceCleanLine = (start: number, rawEnd: number): string => {
+    let end = rawEnd;
     if (end > start && rawText.charCodeAt(end - 1) === 10) end--;
     if (end > start && rawText.charCodeAt(end - 1) === 13) end--;
     return rawText.slice(start, end);
   };
-  const needle = caseSensitive ? rawQuery : rawQuery.toLowerCase();
 
   // Build line-range index from precomputed chunk manifest when available (scripts, docs, FASTA, tests).
   const lineChunks = (manifest?.chunks ?? []).filter(
@@ -533,12 +523,13 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
   const matchingChunkSet = new Set<number>();
   const matches: MatchHit[] = [];
 
-  for (let i = 0; i < totalLines; i++) {
-    const lineText = getLine(i);
-    if (lineText.length < needle.length) continue;
+  const recordLineMatch = (i: number, lineStart: number, nlAfter: number) => {
+    const lineEnd = nlAfter === -1 ? rawText.length : nlAfter;
+    const lineText = sliceCleanLine(lineStart, lineEnd);
+    if (lineText.length < needle.length) return;
     const hay = caseSensitive ? lineText : lineText.toLowerCase();
     const cols = findLineMatches(hay, needle, wholeWord);
-    if (!cols.length) continue;
+    if (!cols.length) return;
 
     const lineNum = i + 1;
     const hitIndex = totalMatchingLines;
@@ -551,12 +542,27 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
     if (hitIndex >= offset && matches.length < limit) {
       const clipped = clipAroundColumn(lineText, cols[0], needle.length, MAX_MATCH_LINE_CHARS);
       const before: Array<{ line: number; text: string }> = [];
-      for (let b = Math.max(0, i - contextLines); b < i; b++) {
-        before.push({ line: b + 1, text: clipPlainLine(getLine(b), MAX_CONTEXT_LINE_CHARS) });
+      if (contextLines > 0 && lineStart > 0) {
+        let curEnd = lineStart - 1;
+        for (let step = 1; step <= contextLines && i - step >= 0; step++) {
+          const prevNl = curEnd > 0 ? rawText.lastIndexOf('\n', curEnd - 1) : -1;
+          const prevStart = prevNl + 1;
+          before.push({ line: i - step + 1, text: clipPlainLine(sliceCleanLine(prevStart, curEnd), MAX_CONTEXT_LINE_CHARS) });
+          curEnd = prevNl;
+          if (prevNl === -1) break;
+        }
+        before.reverse();
       }
       const after: Array<{ line: number; text: string }> = [];
-      for (let a = i + 1; a <= Math.min(totalLines - 1, i + contextLines); a++) {
-        after.push({ line: a + 1, text: clipPlainLine(getLine(a), MAX_CONTEXT_LINE_CHARS) });
+      if (contextLines > 0 && nlAfter !== -1) {
+        let nextStart = nlAfter + 1;
+        for (let step = 1; step <= contextLines && nextStart < rawText.length; step++) {
+          const nextNl = rawText.indexOf('\n', nextStart);
+          const nextEnd = nextNl === -1 ? rawText.length : nextNl;
+          after.push({ line: i + step + 1, text: clipPlainLine(sliceCleanLine(nextStart, nextEnd), MAX_CONTEXT_LINE_CHARS) });
+          if (nextNl === -1) break;
+          nextStart = nextNl + 1;
+        }
       }
       const chunkUrls = chunkMeta ? urlsFor(origin, gen, entry, chunkMeta.index) : fileUrls;
       matches.push({
@@ -573,6 +579,100 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
         citation_url: chunkUrls.citation_url,
       });
     }
+  };
+
+  // Zero-allocation streaming scan:
+  // - For case-sensitive or ASCII literal queries, scan `rawText` directly (pure escaped literal
+  //   RegExp has zero quantifiers/alternations/backtracking, zero ReDoS, and allocates 0 bytes for
+  //   non-matching lines or lowercased file copies).
+  // - For non-ASCII case-insensitive queries, fall back to bounded 64 KiB line-aligned blocks so
+  //   Unicode case folding stays 100% consistent with `.toLowerCase()`.
+  let totalLines = 0;
+  const isAsciiQuery = /^[\x00-\x7f]+$/.test(rawQuery);
+  if (caseSensitive || isAsciiQuery) {
+    const literalRe = caseSensitive ? null : new RegExp(rawQuery.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    let curLine = 0;
+    let scanPos = 0;
+    while (scanPos < rawText.length) {
+      let hitPos = -1;
+      if (literalRe) {
+        literalRe.lastIndex = scanPos;
+        const m = literalRe.exec(rawText);
+        if (m) hitPos = m.index;
+      } else {
+        hitPos = rawText.indexOf(needle, scanPos);
+      }
+      if (hitPos === -1) {
+        // Count remaining lines to EOF
+        let pos = scanPos;
+        while (pos < rawText.length) {
+          curLine++;
+          const nl = rawText.indexOf('\n', pos);
+          if (nl === -1) break;
+          pos = nl + 1;
+        }
+        break;
+      }
+      let nl = rawText.indexOf('\n', scanPos);
+      let lineStart = scanPos;
+      while (nl !== -1 && nl < hitPos) {
+        curLine++;
+        lineStart = nl + 1;
+        nl = rawText.indexOf('\n', lineStart);
+      }
+      recordLineMatch(curLine, lineStart, nl);
+      curLine++;
+      if (nl === -1) break;
+      scanPos = nl + 1;
+    }
+    totalLines = curLine;
+  } else {
+    const WINDOW_CHARS = 65_536;
+    let curLine = 0;
+    let pos = 0;
+    while (pos < rawText.length) {
+      const blockStart = pos;
+      const blockStartLine = curLine;
+      let blockEnd = pos;
+      let blockLines = 0;
+      while (blockEnd < rawText.length) {
+        const nl = rawText.indexOf('\n', blockEnd);
+        blockLines++;
+        if (nl === -1) {
+          blockEnd = rawText.length;
+          break;
+        }
+        blockEnd = nl + 1;
+        if (blockEnd - blockStart >= WINDOW_CHARS) break;
+      }
+      const rawBlock = blockStart === 0 && blockEnd === rawText.length ? rawText : rawText.slice(blockStart, blockEnd);
+      const searchBuf = rawBlock.toLowerCase();
+      if (searchBuf.indexOf(needle) !== -1) {
+        let lineInBlock = 0;
+        let scanFrom = 0;
+        let rawCursor = blockStart;
+        while (scanFrom < searchBuf.length) {
+          const hitPos = searchBuf.indexOf(needle, scanFrom);
+          if (hitPos === -1) break;
+          let nl = searchBuf.indexOf('\n', scanFrom);
+          while (nl !== -1 && nl < hitPos) {
+            lineInBlock++;
+            const rawNl = rawText.indexOf('\n', rawCursor);
+            rawCursor = rawNl === -1 ? rawText.length : rawNl + 1;
+            nl = searchBuf.indexOf('\n', nl + 1);
+          }
+          const rawNlAfter = rawText.indexOf('\n', rawCursor);
+          recordLineMatch(blockStartLine + lineInBlock, rawCursor, rawNlAfter);
+          lineInBlock++;
+          rawCursor = rawNlAfter === -1 ? rawText.length : rawNlAfter + 1;
+          if (nl === -1) break;
+          scanFrom = nl + 1;
+        }
+      }
+      curLine += blockLines;
+      pos = blockEnd;
+    }
+    totalLines = curLine;
   }
 
   const matchingChunks = [...matchingChunkSet].sort((a, b) => a - b);

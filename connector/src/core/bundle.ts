@@ -49,8 +49,11 @@ const scopedGenCache = new Map<string, GenCacheSlot>();
  * allocations under 16-way concurrent traffic while preserving zero-staleness integrity guarantees.
  */
 type VerifiedMetaSnapshot = { raw: string; meta: Meta; pins: ReadonlyMap<string, BundleFile>; generation: string | null };
+type PendingMetaVerification = { raw: string; promise: Promise<VerifiedMetaSnapshot> };
 const verifiedMetaByStore = new WeakMap<BundleStore, Map<string, VerifiedMetaSnapshot>>();
 const verifiedMetaByScope = new Map<string, Map<string, VerifiedMetaSnapshot>>();
+const inFlightMetaByStore = new WeakMap<BundleStore, Map<string, PendingMetaVerification>>();
+const inFlightMetaByScope = new Map<string, Map<string, PendingMetaVerification>>();
 const validPath = (path: string) => /^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(path)
   && path.split('/').every(part => part !== '' && part !== '.' && part !== '..');
 async function sha256Bytes(bytes: Uint8Array): Promise<string> {
@@ -163,13 +166,18 @@ export class Bundle {
     });
   }
 
+  /** Reads `meta.json` fresh from storage once per request-scoped `Bundle` instance. */
+  private rawMeta(): Promise<string | null> {
+    return this.once('meta:raw', () => this.readStore('meta.json'));
+  }
+
   /** True when the bundle exists in the store. */
   async exists(): Promise<boolean> {
-    return (await this.readStore('meta.json')) !== null;
+    return (await this.rawMeta()) !== null;
   }
 
   meta = (): Promise<Meta> => this.once('meta:snapshot', async () => {
-    const raw = await this.readStore('meta.json');
+    const raw = await this.rawMeta();
     if (raw === null) throw new BundleError(`The data bundle "${this.id}" has no file "meta.json".`);
     const scope = this.store.cacheScope;
     let bucket = scope ? verifiedMetaByScope.get(scope) : verifiedMetaByStore.get(this.store);
@@ -180,41 +188,66 @@ export class Bundle {
       this.metaText = raw;
       return cached.meta;
     }
-    let meta: Meta;
-    try { meta = JSON.parse(raw) as Meta; }
-    catch { throw new BundleError('Invalid bundle metadata JSON.'); }
-    if (!meta || meta.schema !== 'openislet-bundle/1' || meta.id !== this.id
-      || typeof meta.name !== 'string' || typeof meta.frozen !== 'boolean'
-      || typeof meta.blueprint_release !== 'string' || !Array.isArray(meta.files)
-      || typeof meta.fingerprint !== 'string' || !/^[0-9a-f]{64}$/.test(meta.fingerprint)) {
-      throw new BundleError('Invalid bundle metadata identity or inventory.');
+    let pendingBucket = scope ? inFlightMetaByScope.get(scope) : inFlightMetaByStore.get(this.store);
+    const pending = pendingBucket?.get(this.id);
+    if (pending && pending.raw === raw) {
+      const snap = await pending.promise;
+      this.inventory = snap.pins;
+      this.generation = snap.generation;
+      this.metaText = raw;
+      return snap.meta;
     }
-    const pins = new Map<string, BundleFile>();
-    for (const pin of meta.files) {
-      if (!pin || typeof pin.path !== 'string' || !validPath(pin.path) || pin.path === 'meta.json'
-        || !Number.isSafeInteger(pin.bytes) || pin.bytes < 0
-        || typeof pin.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(pin.sha256)
-        || pins.has(pin.path)) throw new BundleError('Invalid or duplicate bundle inventory entry.');
-      pins.set(pin.path, Object.freeze({ ...pin }));
+    const verify = (async (): Promise<VerifiedMetaSnapshot> => {
+      let meta: Meta;
+      try { meta = JSON.parse(raw) as Meta; }
+      catch { throw new BundleError('Invalid bundle metadata JSON.'); }
+      if (!meta || meta.schema !== 'openislet-bundle/1' || meta.id !== this.id
+        || typeof meta.name !== 'string' || typeof meta.frozen !== 'boolean'
+        || typeof meta.blueprint_release !== 'string' || !Array.isArray(meta.files)
+        || typeof meta.fingerprint !== 'string' || !/^[0-9a-f]{64}$/.test(meta.fingerprint)) {
+        throw new BundleError('Invalid bundle metadata identity or inventory.');
+      }
+      const pins = new Map<string, BundleFile>();
+      for (const pin of meta.files) {
+        if (!pin || typeof pin.path !== 'string' || !validPath(pin.path) || pin.path === 'meta.json'
+          || !Number.isSafeInteger(pin.bytes) || pin.bytes < 0
+          || typeof pin.sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(pin.sha256)
+          || pins.has(pin.path)) throw new BundleError('Invalid or duplicate bundle inventory entry.');
+        pins.set(pin.path, pin);
+      }
+      const fingerprint = await sha256([...pins.values()].sort((a,b) => a.path < b.path ? -1 : 1)
+        .map(pin => `${pin.path}\t${pin.sha256}`).join('\n'));
+      if (fingerprint !== meta.fingerprint) throw new BundleError('Bundle inventory fingerprint mismatch.');
+      if (meta.generation !== undefined && (typeof meta.generation !== 'string' || !/^[a-z0-9][a-z0-9._-]{3,63}$/.test(meta.generation))) {
+        throw new BundleError('Invalid bundle metadata generation identifier.');
+      }
+      const frozenMeta = freezeMetadata(meta);
+      const generation = frozenMeta.generation ?? null;
+      const snap: VerifiedMetaSnapshot = { raw, meta: frozenMeta, pins, generation };
+      if (!bucket) {
+        bucket = new Map();
+        if (scope) verifiedMetaByScope.set(scope, bucket);
+        else verifiedMetaByStore.set(this.store, bucket);
+      }
+      bucket.set(this.id, snap);
+      return snap;
+    })();
+    if (!pendingBucket) {
+      pendingBucket = new Map();
+      if (scope) inFlightMetaByScope.set(scope, pendingBucket);
+      else inFlightMetaByStore.set(this.store, pendingBucket);
     }
-    const fingerprint = await sha256([...pins.values()].sort((a,b) => a.path < b.path ? -1 : 1)
-      .map(pin => `${pin.path}\t${pin.sha256}`).join('\n'));
-    if (fingerprint !== meta.fingerprint) throw new BundleError('Bundle inventory fingerprint mismatch.');
-    if (meta.generation !== undefined && (typeof meta.generation !== 'string' || !/^[a-z0-9][a-z0-9._-]{3,63}$/.test(meta.generation))) {
-      throw new BundleError('Invalid bundle metadata generation identifier.');
+    const pendingEntry: PendingMetaVerification = { raw, promise: verify };
+    pendingBucket.set(this.id, pendingEntry);
+    try {
+      const snap = await verify;
+      this.inventory = snap.pins;
+      this.generation = snap.generation;
+      this.metaText = raw;
+      return snap.meta;
+    } finally {
+      if (pendingBucket.get(this.id) === pendingEntry) pendingBucket.delete(this.id);
     }
-    const frozenMeta = freezeMetadata(meta);
-    const generation = frozenMeta.generation ?? null;
-    if (!bucket) {
-      bucket = new Map();
-      if (scope) verifiedMetaByScope.set(scope, bucket);
-      else verifiedMetaByStore.set(this.store, bucket);
-    }
-    bucket.set(this.id, { raw, meta: frozenMeta, pins, generation });
-    this.inventory = pins;
-    this.generation = generation;
-    this.metaText = raw;
-    return frozenMeta;
   });
   studyIndex = () => this.onceShared<StudyIndexRecord[]>('studyIndex', async () => {
     const value = await this.text('studies/index.json');
