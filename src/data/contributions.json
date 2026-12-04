@@ -1884,5 +1884,34 @@
       "badge": "signal",
       "note": "Declared pw_base_scale (0.08, [0.05, 0.12]; OAT A 0.0604–0.2032 / B 0.0391–0.1207; A #1 across [0.02, 0.20]) across Derivations §2.1, Blueprint §3.1, Optimizer §0 & rendered facts, retired legacy tag Finding 083, documented MC exclusion with paired CRN audit, amended OQ-007, and added CI gate test_iip0066_layer1_registry_declaration.py (DEC-147, +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0067",
+    "date": "2026-12-04",
+    "decided": "2026-12-05",
+    "title": "Gate 31's sub-15 mmHg excursion cap binds lot release on a scalar with no measurement cadence",
+    "summary": "Audits DEC-134 (BPR-14) across seven code and protocol surfaces, showing Gate 31's <= 4.0 h sub-15 mmHg cap and >= 10.0 mmHg floor accept bare floats with no trace cadence, span, integration rule, uncertainty, source, or worst-face coordinate—letting sparse or daily sampling mask 17-43 h hypoxic dips on permitted Route 1 lots.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "shield",
+      "note": "Installed standalone Zero-LIMS-Touch Gate 44 (DEC-148; 25/25 self-tests) on Route 1 (A/X): requires same-lot measured worst-face micro-optode trace (>= 0-72 h, <= 1.0 h gap, positive uncertainty, conservative L95 interval-union <= 4.0 h / floor >= 10.0 mmHg, inner-pole |z|), amended GY-031 in place (37 rules), and updated OQ-005 (+0.00 pp)."
+    }
   }
 ]

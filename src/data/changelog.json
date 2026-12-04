@@ -1,6 +1,23 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-05",
+    "title": "Gate 44 time-resolved pO2 excursion cadence, conservative L95 integration & worst-face coordinate companion gate (IIP-0067)",
+    "summary": "Community submission by giufra (@frafra013; IIP-0067 / DEC-148, Changed the blueprint, Stage-0 Shield badge, Zero-LIMS-Touch, +0.00 pp live odds): closes the bare-scalar temporal undersampling bypass in Gate 31 (DEC-134 / BPR-14) on CaO2-bearing Route 1 assemblies (Designs A and X; non-CaO2 B/Y/D1/Z return NOT_APPLICABLE_NON_CAO2_ROUTE). Live 3D FVM replays confirm even daily 0/24/48/72 h readings report 0.0 h on an interior Gate-31-permitted 64 h / 0.80x lot that actually spends 17.10 h below 15.0 mmHg (30.13-47.24 h; 36.22 h on 66 h / 0.72x; 42.72 h on 68 h / 0.70x). Installs standalone companion Gate 44 (docs/GATE-44-PO2-EXCURSION-CADENCE-AND-TRACE-PROTOCOL.md, side contract, deterministic verifier with 25/25 self-tests, receipt, and CI suite) requiring a same-lot measured worst-face inner-cluster-pole micro-optode trace spanning >= 0-72 h on the 60 h branch at <= 1.0 h max inter-sample gap with mandatory provenance fields, strictly positive uncertainty, and conservative L95 interval-union adjudication (<= 4.0 h cap, >= 10.0 mmHg floor), while amending GY-031's check column in place (37 rules preserved) and updating OQ-005.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added standalone Zero-LIMS-Touch companion Gate 44 (docs/GATE-44-PO2-EXCURSION-CADENCE-AND-TRACE-PROTOCOL.md, data/protocols/iip0067_po2_excursion_cadence_side_contract_v0.9.0.json, scripts/verify_iip0067_po2_excursion_cadence_gate.py [25/25 self-tests PASS under -B and -O -B], pinned receipt, and tests/test_iip0067_po2_excursion_cadence_gate.py) co-enforcing Gate 31 with <= 1.0 h max gap, >= 0-72 h span, strictly positive uncertainty, conservative L95 interval-union integration, measured optode release provenance, and worst-face inner-cluster-pole coordinates (|z| in [80, 110] um expanded / [72.5, 100] um fixed, or >= 3-sensor pointwise min)."
+      },
+      {
+        "kind": "changed",
+        "text": "Amended GY-031's cheapest_falsification_assay in place (preserving 37 total Idea Graveyard rules), cross-linked Gate 44 in docs/GATE-31-...md, ISLET-1-BLUEPRINT.md §4.5, OQ-005, and concise specification §5 while keeping frozen LIMS contracts, verify_iip0045_cao2_coupled_gate31.py, FASTAs, and live odds (+0.00 pp) untouched."
+      }
+    ],
+    "contribution": "IIP-0067"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-04",
     "title": "Layer-1 pw_base_scale normative declaration, Finding 083 retirement, OQ-007 calibration split & CI registry-completeness gate (IIP-0066)",
     "summary": "Community submission by giufra (@frafra013; IIP-0066 / DEC-147, Changed the blueprint, Stage-0 Signal badge, Zero-LIMS-Touch, +0.00 pp live odds): formally declares the top one-at-a-time Layer-1 sensitivity driver pw_base_scale (0.08, plausible range [0.05, 0.12]; OAT swing Scenario A 0.0604–0.2032 [+0.1428] and Scenario B 0.0391–0.1207 [+0.0816] while Scenario A stays #1 / 2,160 across [0.02, 0.20]) across docs/ISLET-1-DERIVATIONS-AND-AUDIT-TABLES.md (§2.1), ISLET-1-BLUEPRINT.md (§3.1), docs/ISLET-1-CANDIDATE-BLUEPRINTS-AND-OPTIMIZER-v0.2.md (§0), and rendered facts blocks, retires legacy pre-release tag Finding 083, documents the shared_parameter_registry_monte_carlo exclusion rationale with a paired CRN stress test, amends OQ-007 to distinguish single-assay biological priors from aggregate-anchorable calibration constants, and adds permanent CI completeness gate tests/test_iip0066_layer1_registry_declaration.py.",
