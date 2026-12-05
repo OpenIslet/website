@@ -208,6 +208,24 @@
   },
   {
     "group": "read",
+    "title": "Gate 44 protocol: Time-resolved whole-assembly pO2 excursion cadence & worst-face trace (wraps Gate 31)",
+    "path": "docs/GATE-44-PO2-EXCURSION-CADENCE-AND-TRACE-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Zero-LIMS-Touch Stage-0 companion protocol (IIP-0067 / DEC-148) wrapping Gate 31/P05 on CaO2-bearing Route 1 assemblies with <= 1.0 h max sampling gap, >= 0-72 h measured optode trace span, conservative L95 interval-union integration (<= 4.0 h sub-15 mmHg cap, >= 10.0 mmHg floor), and worst-face inner-cluster-pole coordinates.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 45 protocol: Stratified Gate 32 Part A panel, enrollment roster binding & live Gate 36 bridge",
+    "path": "docs/GATE-45-GATE32-PARTA-STRATIFIED-PANEL-AND-GATE36-BRIDGE-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Zero-LIMS-Touch Stage-0 companion protocol (IIP-0068 / DEC-149) wrapping Gate 32 with operational per-line < 70% unblocked consistency, balanced on-target Clopper-Pearson U95 <= 0.30 adjudication, pre-enrolled donor roster binding, MHC Class II CD4+ unrelated-antigen recall, and a sealed v2_round5_unified Gate 36 bridge.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
     "title": "Wave-7 technical dossiers A–D (pirfenidone, deucravacitinib, Channel c & guardrails)",
     "path": "docs/IIP_DRAFT_A_PIRFENIDONE_LOCAL_ANTIFBR_IEC_H4.md",
     "license": "CC-BY-4.0",
@@ -392,7 +410,7 @@
     "path": "data/extracted/iip0059_five_transgene_joint_coverage_verification_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic Gate 38 receipt (IIP-0059 / DEC-140, 11/11 self-tests) tabulating the f_ISR x σ_ln Hour-0 requirement grid, equicorrelated Gaussian-copula stress table (ρ in [0, 1]), and Wave-6 arm-scoping verification.",
+    "what": "Deterministic Gate 38 receipt (IIP-0059 / DEC-140, hardened under DEC-150) tabulating the f_ISR x σ_ln Hour-0 requirement grid, equicorrelated Gaussian-copula stress table (ρ in [0, 1]), raw-count Clopper-Pearson & biological-replicate/donor validation, and Wave-6 arm-scoping verification.",
     "for": "Scientists and developers"
   },
   {
@@ -401,7 +419,7 @@
     "path": "data/extracted/iip0060_cuff_stratum_coverage_verification_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic Gate 39 receipt (IIP-0060 / DEC-141, 12/12 self-tests) verifying cross-stratum lot reconciliation, n >= 12 baseline and n >= 6 primed-serum floors, product-bound omission blocking, non-cuff/Design-A protection, and live wetlab_contract audit facts.",
+    "what": "Deterministic Gate 39 receipt (IIP-0060 / DEC-141, hardened under DEC-150) verifying cross-stratum lot reconciliation, fail-closed duplicate-stratum rejection, n >= 12 baseline and n >= 6 primed-serum floors, product-bound omission blocking, non-cuff/Design-A protection, and live wetlab_contract audit facts.",
     "for": "Scientists and developers"
   },
   {
@@ -424,11 +442,47 @@
   },
   {
     "group": "check",
+    "title": "Gate 44 verification receipt (time-resolved pO2 excursion cadence)",
+    "path": "data/extracted/iip0067_po2_excursion_cadence_verification_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic Gate 44 verification receipt (IIP-0067 / DEC-148) confirming 30/30 self-tests across measured optode trace cadence, conservative L95 integration, coupled Gate 31 co-check enforcement, and P05/G31/G44 lot binding.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Gate 45 verification receipt (stratified Gate 32 Part A & Gate 36 bridge)",
+    "path": "data/extracted/iip0068_gate32_parta_stratified_and_gate36_bridge_verification_v0.9.0.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic Gate 45 verification receipt (IIP-0068 / DEC-149) confirming stratified Part A on-target U95 <= 0.30 adjudication, enrollment roster binding, Class-II CD4+ unrelated recall, universal Track-B ATG firewall, and end-to-end Gate 36 handoff parity.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Master Stage-0 Gate Topology registry (DEC-150 shadow mode, v0.9.1)",
+    "path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Read-only shadow-mode machine-readable Stage-0 Master Gate Topology registry (DEC-150; release_authorizing = false; +0.00 pp live odds) unifying all 18 Stage-0 companion gates and 2 frozen core gates across Arms A, B, X, Y, D, and Z with DAG edges, Design-A firewall, wrapped-gate non-bypassability, and scope non-promotion rules.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Master Stage-0 Gate Topology verification receipt (DEC-150 shadow mode)",
+    "path": "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150), confirming acyclic 20-gate DAG integrity, exact 37-rule Idea Graveyard totals, 6-arm manifest parity, frozen wetlab_contract.py SHA-256 invariance, and cross-envelope shadow bundle checks under -B and -O -B.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
     "title": "Wave-6 SafeCell-2.0, mini-FH & D1b-K2 reference sequences",
     "path": "data/constructs/islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "Reference DNA and protein sequences for Wave-6 SafeCell-2.0 (iCasp9 + hTMPK/AZT), mini-FH / CD46 dual-axis complement protection, and D1b-Lean-K2 (IIP-0055 / DEC-136).",
+    "what": "Reference DNA and protein sequences for Wave-6 SafeCell-2.0 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK; retiring legacy v0.8.0 hTMPK/AZT), mini-FH / CD46 dual-axis complement protection, and D1b-Lean-K2 (IIP-0055 / DEC-136).",
     "for": "Wet-lab scientists and developers"
   },
   {

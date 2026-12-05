@@ -8,6 +8,8 @@ import { describe, expect, it } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { defaultConfig } from '../src/core/answer';
+import { Bundle } from '../src/core/bundle';
+import { searchInFile } from '../src/core/repo';
 import { createConnectorServer } from '../src/server';
 import { FsStore } from '../src/node/fs-store';
 import type { Meta, RepoCatalogFile, RepoChunkManifest } from '../src/core/types';
@@ -424,5 +426,105 @@ describe('bounded MCP repo discovery and reading tools', () => {
     } finally {
       await close();
     }
+  });
+
+  it('REM-31 / ASTRA-10: search_in_file pagination handles 0, exact limit, and limit+1 matches without printing next_offset: null or offset null', async () => {
+    const { client, close } = await openClient();
+    try {
+      // 1. 0 matches
+      const zeroRes = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'ZERO_MATCHES_REM31_TOKEN_999', limit: 4, offset: 0 },
+      });
+      expect(zeroRes.isError).not.toBe(true);
+      const zeroText = (zeroRes.content as Array<{ text?: string }>).map((c) => c.text ?? '').join('\n');
+      const zeroData = zeroRes.structuredContent as { total_matching_lines: number; next_offset: number | null; has_more: boolean; complete: boolean };
+      expect(zeroData.total_matching_lines).toBe(0);
+      expect(zeroData.next_offset).toBeNull();
+      expect(zeroData.has_more).toBe(false);
+      expect(zeroData.complete).toBe(true);
+      expect(zeroText).not.toContain('next_offset: null');
+      expect(zeroText).not.toContain('offset null');
+
+      // Find exact total count for iip0020_eval_summary (>= 4 matches)
+      const fullRes = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'iip0020_eval_summary', limit: 50, offset: 0, context_lines: 0 },
+      });
+      const total = (fullRes.structuredContent as { total_matching_lines: number }).total_matching_lines;
+      expect(total).toBeGreaterThanOrEqual(4);
+
+      // 2. Exact limit == total (all matches fit in 1 page)
+      const exactRes = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'iip0020_eval_summary', limit: total, offset: 0, context_lines: 0 },
+      });
+      const exactText = (exactRes.content as Array<{ text?: string }>).map((c) => c.text ?? '').join('\n');
+      const exactData = exactRes.structuredContent as { shown: number; next_offset: number | null; has_more: boolean; complete: boolean };
+      expect(exactData.shown).toBe(total);
+      expect(exactData.next_offset).toBeNull();
+      expect(exactData.has_more).toBe(false);
+      expect(exactData.complete).toBe(true);
+      expect(exactText).toContain('**COMPLETE (all occurrences shown)**');
+      expect(exactText).not.toContain('next_offset: null');
+      expect(exactText).not.toContain('offset null');
+
+      // 3. limit + 1 total matches: page 1 (limit = total - 1) has next_offset; terminal page 2 (offset = total - 1) has next_offset === null
+      const pageLimit = total - 1;
+      const firstPage = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'iip0020_eval_summary', limit: pageLimit, offset: 0, context_lines: 0 },
+      });
+      const firstText = (firstPage.content as Array<{ text?: string }>).map((c) => c.text ?? '').join('\n');
+      const firstData = firstPage.structuredContent as { shown: number; next_offset: number | null; has_more: boolean; complete: boolean };
+      expect(firstData.shown).toBe(pageLimit);
+      expect(firstData.next_offset).toBe(pageLimit);
+      expect(firstData.has_more).toBe(true);
+      expect(firstData.complete).toBe(false);
+      expect(firstText).toContain(`**PARTIAL (next_offset: ${pageLimit})**`);
+
+      const lastPage = await client.callTool({
+        name: 'search_in_file',
+        arguments: { path: 'scripts/wetlab_contract.py', query: 'iip0020_eval_summary', limit: pageLimit, offset: pageLimit, context_lines: 0 },
+      });
+      const lastText = (lastPage.content as Array<{ text?: string }>).map((c) => c.text ?? '').join('\n');
+      const lastData = lastPage.structuredContent as { shown: number; next_offset: number | null; has_more: boolean; complete: boolean };
+      expect(lastData.shown).toBe(1);
+      expect(lastData.next_offset).toBeNull();
+      expect(lastData.has_more).toBe(false);
+      expect(lastData.complete).toBe(false);
+      expect(lastText).toContain('**END OF RESULTS');
+      expect(lastText).not.toContain('**PARTIAL (next_offset: null)**');
+      expect(lastText).not.toContain('next_offset: null');
+      expect(lastText).not.toContain('call again with offset null');
+    } finally {
+      await close();
+    }
+  });
+
+  it('LOW-07: searchInFile direct-TS NaN/Infinity inputs fall back cleanly to finite defaults', async () => {
+    const bundle = new Bundle(new FsStore(path.dirname(bundleDir)), path.basename(bundleDir));
+    const cfg = { ...defaultConfig, siteOrigin: 'https://openislet.org' };
+    const ans = await searchInFile(bundle, cfg, {
+      path: 'scripts/wetlab_contract.py',
+      query: 'iip0020_eval_summary',
+      context_lines: Number.NaN,
+      limit: Number.NaN,
+      offset: Number.POSITIVE_INFINITY,
+    });
+    const data = ans.data as {
+      total_matching_lines: number;
+      total_occurrences: number;
+      shown: number;
+      offset: number;
+      matches: Array<{ before: unknown[]; after: unknown[] }>;
+    };
+    expect(data.total_matching_lines).toBeGreaterThan(0);
+    expect(data.total_occurrences).toBeGreaterThan(0);
+    expect(data.shown).toBeGreaterThan(0);
+    expect(data.shown).toBeLessThanOrEqual(25);
+    expect(Number.isFinite(data.offset) && data.offset === 0).toBe(true);
+    expect(data.matches[0].before.length).toBeLessThanOrEqual(1);
+    expect(data.matches[0].after.length).toBeLessThanOrEqual(1);
   });
 });

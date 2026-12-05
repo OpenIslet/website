@@ -2,6 +2,22 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-05",
+    "title": "Read-only shadow-mode Master Stage-0 Gate Topology & retroactive verifier hardening (DEC-150)",
+    "summary": "Retroactive Stage-0 verification hardening and unified read-only shadow-mode gate topology (DEC-150; Zero-LIMS-Touch, release_authorizing = false, +0.00 pp live odds): installs data/protocols/stage0_master_gate_topology_v0.9.1.json and pure-stdlib verifier scripts/verify_stage0_master_gate_topology.py unifying all 18 Stage-0 companion gates (Gates 0V, 28, 30–45) and 2 frozen core gates (Gate 5, GENOMIC-QC-GY006) across all 6 canonical arms (A, B, X, Y, D, Z) with DAG acyclicity checks, strict scope non-promotion, wrapped-gate non-bypassability (Gate 44 -> Gate 31, Gate 45 -> Gate 32, Gate 39 -> Gate 36/42), universal Track-B ATG firewall, and Design-A zero-drug/zero-biologic enforcement; hardens companion verifiers across Gates 28, 31–33, 36, 38–45 with deterministic -B and -O -B parity while keeping frozen scripts/wetlab_contract.py (SHA-256 6bb39555...) and live headline odds completely untouched.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added read-only shadow-mode Master Stage-0 Gate Topology registry (data/protocols/stage0_master_gate_topology_v0.9.1.json), pure-stdlib zero-assert verifier (scripts/verify_stage0_master_gate_topology.py), deterministic verification receipt, and end-to-end pytest suite (tests/test_stage0_master_gate_topology.py) covering cross-envelope normalization, wrapped-gate handoffs, scope non-promotion, and 6-arm manifest parity."
+      },
+      {
+        "kind": "fixed",
+        "text": "Hardened Stage-0 companion verifiers across Gates 28, 31–33, 36, 38–45 (strict physical CGM fraction bounds, mandatory Gate 32/45 Track-B ATG firewall, Gate 39 cuff-presence and streptavidin-free verification, coupled Gate 31-C limited-exchange half-life CI checks, daily exposure-sampling cadence and strict boolean typing on legacy Gate 33, mandatory enrollment-roster HLA-DQ typing, zero-SHA rejection, overflow guards, and SafeCell-2.0 synchronization) while preserving scripts/wetlab_contract.py untouched and +0.00 pp live odds."
+      }
+    ]
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-05",
     "title": "Gate 45 stratified Gate 32 Part A unblocked consistency, Class-II unrelated recall & live Gate 36 bridge (IIP-0068)",
     "summary": "Community submission by giufra (@frafra013; IIP-0068 / DEC-149, Changed the blueprint, Stage-0 Signal badge, Zero-LIMS-Touch, +0.00 pp live odds): closes the unthresholded, pooled, operationally undefined Part A line-count channel in Gate 32 (DEC-130) and builds a sealed 14+5-field v2_round5_unified producer-consumer bridge to Gate 36 (tested end-to-end against verify_iip0057.evaluate_gate34_shield_sel). Installs standalone companion Gate 45 (26/26 deterministic self-tests after a two-stage independent adversarial red-team audit closing 13 findings): defines 'unblocked' operationally as per-line suppression < 70.0% from raw line_suppression_pcts, adjudicates balanced on-target strata (n >= 3/group, >= 9 total, per-group <= 25%, U95 <= 0.30, group mean >= 70.0%), keeps off-target DR/DP/non-target-DQ specificity controls non-adjudicating on unblocked counts (rejecting Draft Proposal 2's biologically invalid off-target ceiling while guarding clonal DR/DP controls against non-specific suppression >= 50% mean / >= 70% line), enforces 100% matched-donor MHC Class II CD4+ unrelated recall (excluding Class-I-only CEF), fixes verify_iip0050:922 (~0.7576 -> 0.7547), repairs the render_documentation.py 783-arms regex bug in GATE-32 and ISLET-1-BLUEPRINT.md, and amends GY-010 and OQ-003 while preserving Gate 32's universal trackb_atg_triggered = false firewall.",
     "changes": [

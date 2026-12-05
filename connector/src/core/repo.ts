@@ -63,12 +63,17 @@ export interface FindRepoSourcesInput {
   limit?: number;
 }
 
+function clampFiniteInt(value: unknown, fallback: number, min: number, max: number): number {
+  const n = typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+  return Math.max(min, Math.min(max, Math.floor(n)));
+}
+
 /** Exact & filtered lookup across the verified public release catalog (IIP ID, OQ, Gate, path, slug, title, or kind). */
 export async function findRepoSources(bundle: Bundle, config: Config, input: FindRepoSourcesInput): Promise<Answer> {
   const [meta, catalog] = await Promise.all([bundle.meta(), bundle.repoCatalog()]);
   const origin = originOf(config);
   const gen = meta.generation ?? null;
-  const limit = Math.max(1, Math.min(30, Math.floor(input.limit ?? 15)));
+  const limit = clampFiniteInt(input.limit, 15, 1, 30);
 
   const iipNorm = input.iip ? normalizeTag(input.iip, 'IIP', 4) : null;
   const oqNorm = input.oq ? normalizeTag(input.oq, 'OQ', 3) : null;
@@ -189,7 +194,7 @@ export async function searchRepoDocs(bundle: Bundle, config: Config, input: Sear
   const [meta, catalog] = await Promise.all([bundle.meta(), bundle.repoCatalog()]);
   const origin = originOf(config);
   const gen = meta.generation ?? null;
-  const limit = Math.max(1, Math.min(10, Math.floor(input.limit ?? 6)));
+  const limit = clampFiniteInt(input.limit, 6, 1, 10);
   const kindNorm = input.kind?.trim().toLowerCase() || null;
   const pathNorm = input.path?.trim().toLowerCase().replace(/^\/+/, '') || null;
 
@@ -474,9 +479,9 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
 
   const caseSensitive = Boolean(input.case_sensitive ?? false);
   const wholeWord = Boolean(input.whole_word ?? false);
-  const contextLines = Math.max(0, Math.min(3, Math.floor(input.context_lines ?? 1)));
-  const limit = Math.max(1, Math.min(50, Math.floor(input.limit ?? 25)));
-  const offset = Math.max(0, Math.min(50_000, Math.floor(input.offset ?? 0)));
+  const contextLines = clampFiniteInt(input.context_lines, 1, 0, 3);
+  const limit = clampFiniteInt(input.limit, 25, 1, 50);
+  const offset = clampFiniteInt(input.offset, 0, 0, 50_000);
 
   const needle = caseSensitive ? rawQuery : rawQuery.toLowerCase();
   const sliceCleanLine = (start: number, rawEnd: number): string => {
@@ -677,7 +682,9 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
 
   const matchingChunks = [...matchingChunkSet].sort((a, b) => a - b);
   const nextOffset = offset + matches.length < totalMatchingLines ? offset + matches.length : null;
+  const hasMore = nextOffset !== null;
   const complete = offset === 0 && matches.length === totalMatchingLines;
+  const isTerminalPage = !complete && nextOffset === null && matches.length > 0;
 
   const baseData = {
     path: entry.path,
@@ -698,6 +705,7 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
     shown: matches.length,
     offset,
     next_offset: nextOffset,
+    has_more: hasMore,
     complete,
     matching_chunks: matchingChunks,
     ...fileUrls,
@@ -741,8 +749,14 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
     return `### Line ${m.line} (col ${m.column}${m.occurrences_on_line > 1 ? `, ${m.occurrences_on_line}×` : ''}) · ${chunkTag}\nCitation: ${m.citation_url}\n${fence}\n${ctxLines}\n${fence}`;
   });
 
+  const completenessText = complete
+    ? '**COMPLETE (all occurrences shown)**'
+    : isTerminalPage
+      ? `**END OF RESULTS (matches ${offset + 1}–${offset + matches.length} of ${totalMatchingLines}; no further pages)**`
+      : `**PARTIAL (next_offset: ${nextOffset})**`;
+
   const headerLines = [
-    `**File:** \`${entry.path}\` · **Lines scanned:** ${totalLines.toLocaleString('en-GB')} (${entry.chunk_count} chunk${entry.chunk_count === 1 ? '' : 's'}) · **Completeness:** ${complete ? '**COMPLETE (all occurrences shown)**' : `**PARTIAL (next_offset: ${nextOffset})**`}`,
+    `**File:** \`${entry.path}\` · **Lines scanned:** ${totalLines.toLocaleString('en-GB')} (${entry.chunk_count} chunk${entry.chunk_count === 1 ? '' : 's'}) · **Completeness:** ${completenessText}`,
     matchingChunks.length ? `**Matching chunks:** \`[${matchingChunks.join(', ')}]\`` : `**Pinned raw URL:** ${fileUrls.pinned_raw_url ?? fileUrls.latest_raw_url}`,
     nextOffset !== null
       ? `**More matches:** call \`search_in_file({ path: "${entry.path}", query: ${JSON.stringify(rawQuery)}, offset: ${nextOffset}${caseSensitive ? ', case_sensitive: true' : ''}${wholeWord ? ', whole_word: true' : ''} })\` before drawing conclusions about unshown occurrences.`
@@ -756,7 +770,9 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
     notes: [
       complete
         ? 'Exhaustive literal scan over the full SHA-256-verified file: every matching line is included above.'
-        : `Exhaustive literal scan found ${totalMatchingLines} matching lines; call again with offset ${nextOffset} to inspect remaining occurrences.`,
+        : nextOffset !== null
+          ? `Exhaustive literal scan found ${totalMatchingLines} matching lines; call again with offset ${nextOffset} to inspect remaining occurrences.`
+          : `Exhaustive literal scan found ${totalMatchingLines} matching lines; this terminal page shows matches ${offset + 1}–${offset + matches.length} (no further pages; pass offset 0 to inspect earlier occurrences).`,
     ],
   };
 }
