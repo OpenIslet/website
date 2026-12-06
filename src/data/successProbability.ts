@@ -133,6 +133,78 @@ export interface PortfolioScenarios {
   wave7ScenarioAvg192FoundryCondLowPct: number;
   /** Wave-7 Foundry-conditional 192-state scenario average upper bound. */
   wave7ScenarioAvg192FoundryCondHighPct: number;
+  /** Mega-Wave Booking A flat staged modular headline (held at 73.52%, +0.00 pp pre-lab). */
+  megaWaveBookingAHeadlineModularPct: number;
+  /** Mega-Wave Booking A flat staged locked figure (72.42%). */
+  megaWaveBookingAHeadlineLockedPct: number;
+  /** Mega-Wave Booking A flat staged modeled ceiling (76.73%). */
+  megaWaveBookingAHeadlineCeilingPct: number;
+  /** Mega-Wave primary policy-aligned drug-free simplified track (Strict Gate 28-A, Design D H2 = 0.92 held fixed) modular figure. */
+  megaWavePrimaryDrugFreeStrictG28AModularPct: number;
+  /** Mega-Wave primary policy-aligned drug-free simplified track (Strict Gate 28-A, Design D H2 = 0.92 held fixed) locked figure. */
+  megaWavePrimaryDrugFreeStrictG28ALockedPct: number;
+  /** Mega-Wave primary drug-free Strict Gate 28-A pure Mega-Wave band lower bound (D H2 = 0.92 held fixed). */
+  megaWavePrimaryDrugFreeStrictG28ALowPct: number;
+  /** Mega-Wave primary drug-free Strict Gate 28-A pure Mega-Wave band upper bound (D H2 = 0.92 held fixed). */
+  megaWavePrimaryDrugFreeStrictG28AHighPct: number;
+  /** Uncalibrated conditional Design D H2 = 0.93 engineering sensitivity (Strict Gate 28-A) modular figure. */
+  megaWaveUncalibratedCondDesignDH2093SensStrictG28AModularPct: number;
+  /** Uncalibrated conditional Design D H2 = 0.93 engineering sensitivity (Strict Gate 28-A) locked figure. */
+  megaWaveUncalibratedCondDesignDH2093SensStrictG28ALockedPct: number;
+  /** Mega-Wave primary policy-aligned drug-free simplified track (Arch-1, Design D H2 = 0.92 held fixed) modular figure. */
+  megaWavePrimaryDrugFreeArch1ModularPct: number;
+  /** Mega-Wave primary policy-aligned drug-free simplified track (Arch-1, Design D H2 = 0.92 held fixed) locked figure. */
+  megaWavePrimaryDrugFreeArch1LockedPct: number;
+  /** Mega-Wave primary drug-free Arch-1 pure Mega-Wave band lower bound (D H2 = 0.92 held fixed). */
+  megaWavePrimaryDrugFreeArch1LowPct: number;
+  /** Mega-Wave primary drug-free Arch-1 pure Mega-Wave band upper bound (D H2 = 0.92 held fixed). */
+  megaWavePrimaryDrugFreeArch1HighPct: number;
+  /** Uncalibrated conditional Design D H2 = 0.93 engineering sensitivity (Arch-1) modular figure. */
+  megaWaveUncalibratedCondDesignDH2093SensArch1ModularPct: number;
+  /** Uncalibrated conditional Design D H2 = 0.93 engineering sensitivity (Arch-1) locked figure. */
+  megaWaveUncalibratedCondDesignDH2093SensArch1LockedPct: number;
+  /** Tri-state HOLD-aware 2,304-state EV p_hold = 0.00 upper sensitivity (Strict Gate 28-A, weighted cond. MW-C5b at p5b = 0.45). */
+  megaWaveTristatePhold0UpperSensStrictG28AModularPct: number;
+  /** Tri-state HOLD-aware 2,304-state EV p_hold = 0.00 upper sensitivity (Arch-1, weighted cond. MW-C5b at p5b = 0.45). */
+  megaWaveTristatePhold0UpperSensArch1ModularPct: number;
+  /** Tri-state HOLD-aware 2,304-state EV p_hold = 0.50 midpoint (Strict Gate 28-A, weighted cond. MW-C5b at p5b = 0.45). */
+  megaWaveTristatePhold050MidpointStrictG28AModularPct: number;
+  /** Tri-state HOLD-aware 2,304-state EV p_hold = 0.50 midpoint (Arch-1, weighted cond. MW-C5b at p5b = 0.45). */
+  megaWaveTristatePhold050MidpointArch1ModularPct: number;
+  /** Tri-state HOLD-aware 2,304-state EV p_hold = 1.00 no-fallback-credit endpoint (Strict Gate 28-A, weighted cond. MW-C5b at p5b = 0.45). */
+  megaWaveTristatePhold1NoFallbackStrictG28AModularPct: number;
+  /** Tri-state HOLD-aware 2,304-state EV p_hold = 1.00 no-fallback-credit endpoint (Arch-1, weighted cond. MW-C5b at p5b = 0.45). */
+  megaWaveTristatePhold1NoFallbackArch1ModularPct: number;
+  /** Retired-GATE-40 counterfactual 3,072-state EV (Strict Gate 28-A; NOT active under Booking A). */
+  megaWaveRetiredGate40Counterfactual3072StrictG28AModularPct: number;
+  /** Retired-GATE-40 counterfactual 3,072-state EV (Arch-1; NOT active under Booking A). */
+  megaWaveRetiredGate40Counterfactual3072Arch1ModularPct: number;
+  /** Live regulated Gate 28-A 88% -> 90% H1 promotion ONLY (Design D H2 = 0.92 held fixed) modular figure. */
+  megaWaveLiveGate28ARegulated90OnlyModularPct: number;
+  /** Uncalibrated conditional Design D H2 = 0.93 engineering sensitivity paired with live Gate 28-A 88% -> 90% modular figure. */
+  megaWaveUncalibratedCondDesignDH2093SensGate28A90ModularPct: number;
+  /** Joint hypothetical multi-assumption sensitivity: H1 0.94/0.970, CCL22 held (NOT a Gate 28-A unlock). */
+  megaWaveJointHypotheticalSensH194Ccl22HeldModularPct: number;
+  /** Joint hypothetical multi-assumption sensitivity: H1 0.94/0.970 + Route-4 omentum, CCL22 held (NOT a Gate 28-A unlock). */
+  megaWaveJointHypotheticalSensH194PlusR4Ccl22HeldModularPct: number;
+  /** Joint hypothetical multi-assumption sensitivity: H1 0.94/0.970 + held 2x CCL22 (NOT a Gate 28-A unlock). */
+  megaWaveJointHypotheticalSensH194Plus2xCcl22ModularPct: number;
+  /** Joint hypothetical multi-assumption sensitivity: H1 0.94/0.970 + Route-4 omentum + held 2x CCL22 (NOT a Gate 28-A unlock). */
+  megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22ModularPct: number;
+  /** Joint hypothetical multi-assumption sensitivity route-level ceiling: H1 0.94/0.970 + Route-4 omentum + held 2x CCL22. */
+  megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22RouteCeilingPct: number;
+  /** Tri-state HOLD-aware 2,304-state EV lower endpoint holding Design D H2 = 0.92 fixed (p5b = 0.00). */
+  megaWaveTristateH2092HeldLowPct: number;
+  /** Tri-state HOLD-aware 2,304-state EV upper endpoint holding Design D H2 = 0.92 fixed (p5b = 0.00). */
+  megaWaveTristateH2092HeldHighPct: number;
+  /** Parallel Track-2 (IIP-0069 / GATE-46-FTO) conditional scenario modeling lower bound (Track 2A). */
+  megaWaveTrack2CondLowPct: number;
+  /** Parallel Track-2 (IIP-0069 / GATE-46-FTO) conditional scenario modeling upper bound (Track 2C-3). */
+  megaWaveTrack2CondHighPct: number;
+  /** Parallel Track-2 paired FTO-13-excluded T2C-3-noFTO13 endpoint (X-eligible). */
+  megaWaveTrack2NoFto13XEligiblePct: number;
+  /** Parallel Track-2 paired FTO-13-excluded T2C-3-noFTO13 endpoint (no-X universal). */
+  megaWaveTrack2NoFto13NoXPct: number;
 }
 
 const KINDS: readonly string[] = ['shown', 'partial', 'unknown'];
@@ -218,6 +290,42 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   wave7ScenarioAvg192CentralModularPct: percent(rawScenarios?.wave7ScenarioAvg192CentralModularPct ?? 64.44, 'portfolioScenarios.wave7ScenarioAvg192CentralModularPct'),
   wave7ScenarioAvg192FoundryCondLowPct: percent(rawScenarios?.wave7ScenarioAvg192FoundryCondLowPct ?? 64.14, 'portfolioScenarios.wave7ScenarioAvg192FoundryCondLowPct'),
   wave7ScenarioAvg192FoundryCondHighPct: percent(rawScenarios?.wave7ScenarioAvg192FoundryCondHighPct ?? 64.25, 'portfolioScenarios.wave7ScenarioAvg192FoundryCondHighPct'),
+  megaWaveBookingAHeadlineModularPct: percent(rawScenarios?.megaWaveBookingAHeadlineModularPct ?? 73.52, 'portfolioScenarios.megaWaveBookingAHeadlineModularPct'),
+  megaWaveBookingAHeadlineLockedPct: percent(rawScenarios?.megaWaveBookingAHeadlineLockedPct ?? 72.42, 'portfolioScenarios.megaWaveBookingAHeadlineLockedPct'),
+  megaWaveBookingAHeadlineCeilingPct: percent(rawScenarios?.megaWaveBookingAHeadlineCeilingPct ?? 76.73, 'portfolioScenarios.megaWaveBookingAHeadlineCeilingPct'),
+  megaWavePrimaryDrugFreeStrictG28AModularPct: percent(rawScenarios?.megaWavePrimaryDrugFreeStrictG28AModularPct ?? 73.05, 'portfolioScenarios.megaWavePrimaryDrugFreeStrictG28AModularPct'),
+  megaWavePrimaryDrugFreeStrictG28ALockedPct: percent(rawScenarios?.megaWavePrimaryDrugFreeStrictG28ALockedPct ?? 71.90, 'portfolioScenarios.megaWavePrimaryDrugFreeStrictG28ALockedPct'),
+  megaWavePrimaryDrugFreeStrictG28ALowPct: percent(rawScenarios?.megaWavePrimaryDrugFreeStrictG28ALowPct ?? 72.76, 'portfolioScenarios.megaWavePrimaryDrugFreeStrictG28ALowPct'),
+  megaWavePrimaryDrugFreeStrictG28AHighPct: percent(rawScenarios?.megaWavePrimaryDrugFreeStrictG28AHighPct ?? 73.37, 'portfolioScenarios.megaWavePrimaryDrugFreeStrictG28AHighPct'),
+  megaWaveUncalibratedCondDesignDH2093SensStrictG28AModularPct: percent(rawScenarios?.megaWaveUncalibratedCondDesignDH2093SensStrictG28AModularPct ?? 73.11, 'portfolioScenarios.megaWaveUncalibratedCondDesignDH2093SensStrictG28AModularPct'),
+  megaWaveUncalibratedCondDesignDH2093SensStrictG28ALockedPct: percent(rawScenarios?.megaWaveUncalibratedCondDesignDH2093SensStrictG28ALockedPct ?? 71.96, 'portfolioScenarios.megaWaveUncalibratedCondDesignDH2093SensStrictG28ALockedPct'),
+  megaWavePrimaryDrugFreeArch1ModularPct: percent(rawScenarios?.megaWavePrimaryDrugFreeArch1ModularPct ?? 73.20, 'portfolioScenarios.megaWavePrimaryDrugFreeArch1ModularPct'),
+  megaWavePrimaryDrugFreeArch1LockedPct: percent(rawScenarios?.megaWavePrimaryDrugFreeArch1LockedPct ?? 72.04, 'portfolioScenarios.megaWavePrimaryDrugFreeArch1LockedPct'),
+  megaWavePrimaryDrugFreeArch1LowPct: percent(rawScenarios?.megaWavePrimaryDrugFreeArch1LowPct ?? 72.86, 'portfolioScenarios.megaWavePrimaryDrugFreeArch1LowPct'),
+  megaWavePrimaryDrugFreeArch1HighPct: percent(rawScenarios?.megaWavePrimaryDrugFreeArch1HighPct ?? 73.66, 'portfolioScenarios.megaWavePrimaryDrugFreeArch1HighPct'),
+  megaWaveUncalibratedCondDesignDH2093SensArch1ModularPct: percent(rawScenarios?.megaWaveUncalibratedCondDesignDH2093SensArch1ModularPct ?? 73.25, 'portfolioScenarios.megaWaveUncalibratedCondDesignDH2093SensArch1ModularPct'),
+  megaWaveUncalibratedCondDesignDH2093SensArch1LockedPct: percent(rawScenarios?.megaWaveUncalibratedCondDesignDH2093SensArch1LockedPct ?? 72.09, 'portfolioScenarios.megaWaveUncalibratedCondDesignDH2093SensArch1LockedPct'),
+  megaWaveTristatePhold0UpperSensStrictG28AModularPct: percent(rawScenarios?.megaWaveTristatePhold0UpperSensStrictG28AModularPct ?? 64.32, 'portfolioScenarios.megaWaveTristatePhold0UpperSensStrictG28AModularPct'),
+  megaWaveTristatePhold0UpperSensArch1ModularPct: percent(rawScenarios?.megaWaveTristatePhold0UpperSensArch1ModularPct ?? 64.33, 'portfolioScenarios.megaWaveTristatePhold0UpperSensArch1ModularPct'),
+  megaWaveTristatePhold050MidpointStrictG28AModularPct: percent(rawScenarios?.megaWaveTristatePhold050MidpointStrictG28AModularPct ?? 64.22, 'portfolioScenarios.megaWaveTristatePhold050MidpointStrictG28AModularPct'),
+  megaWaveTristatePhold050MidpointArch1ModularPct: percent(rawScenarios?.megaWaveTristatePhold050MidpointArch1ModularPct ?? 64.23, 'portfolioScenarios.megaWaveTristatePhold050MidpointArch1ModularPct'),
+  megaWaveTristatePhold1NoFallbackStrictG28AModularPct: percent(rawScenarios?.megaWaveTristatePhold1NoFallbackStrictG28AModularPct ?? 64.12, 'portfolioScenarios.megaWaveTristatePhold1NoFallbackStrictG28AModularPct'),
+  megaWaveTristatePhold1NoFallbackArch1ModularPct: percent(rawScenarios?.megaWaveTristatePhold1NoFallbackArch1ModularPct ?? 64.13, 'portfolioScenarios.megaWaveTristatePhold1NoFallbackArch1ModularPct'),
+  megaWaveRetiredGate40Counterfactual3072StrictG28AModularPct: percent(rawScenarios?.megaWaveRetiredGate40Counterfactual3072StrictG28AModularPct ?? 64.53, 'portfolioScenarios.megaWaveRetiredGate40Counterfactual3072StrictG28AModularPct'),
+  megaWaveRetiredGate40Counterfactual3072Arch1ModularPct: percent(rawScenarios?.megaWaveRetiredGate40Counterfactual3072Arch1ModularPct ?? 64.54, 'portfolioScenarios.megaWaveRetiredGate40Counterfactual3072Arch1ModularPct'),
+  megaWaveLiveGate28ARegulated90OnlyModularPct: percent(rawScenarios?.megaWaveLiveGate28ARegulated90OnlyModularPct ?? 74.05, 'portfolioScenarios.megaWaveLiveGate28ARegulated90OnlyModularPct'),
+  megaWaveUncalibratedCondDesignDH2093SensGate28A90ModularPct: percent(rawScenarios?.megaWaveUncalibratedCondDesignDH2093SensGate28A90ModularPct ?? 74.11, 'portfolioScenarios.megaWaveUncalibratedCondDesignDH2093SensGate28A90ModularPct'),
+  megaWaveJointHypotheticalSensH194Ccl22HeldModularPct: percent(rawScenarios?.megaWaveJointHypotheticalSensH194Ccl22HeldModularPct ?? 77.67, 'portfolioScenarios.megaWaveJointHypotheticalSensH194Ccl22HeldModularPct'),
+  megaWaveJointHypotheticalSensH194PlusR4Ccl22HeldModularPct: percent(rawScenarios?.megaWaveJointHypotheticalSensH194PlusR4Ccl22HeldModularPct ?? 78.65, 'portfolioScenarios.megaWaveJointHypotheticalSensH194PlusR4Ccl22HeldModularPct'),
+  megaWaveJointHypotheticalSensH194Plus2xCcl22ModularPct: percent(rawScenarios?.megaWaveJointHypotheticalSensH194Plus2xCcl22ModularPct ?? 78.03, 'portfolioScenarios.megaWaveJointHypotheticalSensH194Plus2xCcl22ModularPct'),
+  megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22ModularPct: percent(rawScenarios?.megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22ModularPct ?? 79.01, 'portfolioScenarios.megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22ModularPct'),
+  megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22RouteCeilingPct: percent(rawScenarios?.megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22RouteCeilingPct ?? 82.05, 'portfolioScenarios.megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22RouteCeilingPct'),
+  megaWaveTristateH2092HeldLowPct: percent(rawScenarios?.megaWaveTristateH2092HeldLowPct ?? 64.11, 'portfolioScenarios.megaWaveTristateH2092HeldLowPct'),
+  megaWaveTristateH2092HeldHighPct: percent(rawScenarios?.megaWaveTristateH2092HeldHighPct ?? 64.32, 'portfolioScenarios.megaWaveTristateH2092HeldHighPct'),
+  megaWaveTrack2CondLowPct: percent(rawScenarios?.megaWaveTrack2CondLowPct ?? 43.77, 'portfolioScenarios.megaWaveTrack2CondLowPct'),
+  megaWaveTrack2CondHighPct: percent(rawScenarios?.megaWaveTrack2CondHighPct ?? 63.43, 'portfolioScenarios.megaWaveTrack2CondHighPct'),
+  megaWaveTrack2NoFto13XEligiblePct: percent(rawScenarios?.megaWaveTrack2NoFto13XEligiblePct ?? 61.80, 'portfolioScenarios.megaWaveTrack2NoFto13XEligiblePct'),
+  megaWaveTrack2NoFto13NoXPct: percent(rawScenarios?.megaWaveTrack2NoFto13NoXPct ?? 59.81, 'portfolioScenarios.megaWaveTrack2NoFto13NoXPct'),
 };
 
 export const oddsGates: OddsGate[] = data.gates.map((g, i) => {

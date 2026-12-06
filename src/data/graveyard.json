@@ -1,5 +1,55 @@
 [
   {
+    "id": "GY-040",
+    "source": "OFFGRID_GUARD_029_",
+    "title": "Krogh catch-22 on 1.5 mm TMTD-alginate spheres, cross-linked zwitterionic networks, retired pirfenidone (Gate 40), open-sink IL18BP, pan-allele N=4 SHIELD & systemic immune mAbs",
+    "tests": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "idea": "Adopt 1.5 mm TMTD-alginate spheres (SIG-001), covalently cross-linked zwitterionic hydrogels or zwitterionic-backbone structural fibers on R3P, retained pirfenidone coatings (Gate 40), open-sink IL18BP local release, pan-allele N=4 Islet-SHIELD binders, or systemic 7C6/anti-NKG2D/anti-CD155/CD276 mAbs—or allow BMS deucravacitinib (Gate 41) into Track 2 or Design A.",
+    "why": "1.5 mm TMTD-alginate spheres hit an unbreakable Krogh O2 vs implant-volume catch-22 (20 IEQ/sphere -> 73.6 mL with hypoxic 12.47 mmHg core < 15 mmHg; 1–2 IEQ/sphere -> 736–1,473 mL, alongside clinical hold and MIT/BCH patent context); cross-linked zwitterionic networks and zwitterionic-backbone structural fibers trigger active UIRF and Cornell patent boundaries pending GATE-46-FTO counsel clearance; pirfenidone (Gate 40) is permanently retired after Abdulhadi et al. 2026 (PMID:41993948) reported dose- and timing-dependent 3D HUVEC/SMC sprouting-area inhibition (§3.2 / Fig. 8) and separately reported timing-specific Day-14 vascular-spheroid viability at 1.5 mg/mL (§3.2 / Fig. 9f: 73.3% Day-0 start, 85.6% Day-4 delayed start vs 95.7% untreated); open-sink IL18BP requires 49.88–498.75 mg over 21 days generating 542.9–5,428.6 ng/mL modeled plasma exposure; pan-allele N=4 Islet-SHIELD faces an unworkable receptor-occupancy cliff; and systemic checkpoint/NK-blocking mAbs violate OpenIslet's drug-free boundary.",
+    "check": "Run scripts/verify_iip0072_simplification_zwit_dimbir.py (146/146 live policy tests, 30/30 web JSON keys, 27/27 website mutation guards): verify non-cross-linked linear zwitterionic polymer brush (<= 3.5 µm, h_weq <= 4.67 µm, 0.00 mol% cross-linker, d_pore_net >= 10 µm, measured coated worst-face pO2 >= 15.0 mmHg) as primary Track-1 hypothesis, keep Gate 41 strictly in Track-1 cold-storage contingency (Y/R3P primary, B2/R2 conditional; zero Track-2 / Design-A / Gate-42 co-stack exposure), and reject any TMTD sphere, cross-linked zwitterionic network, pirfenidone coating, or systemic mAb.",
+    "instead": "Use a passive <= 3.5 µm non-cross-linked linear zwitterionic polymer brush exterior surface-grafted onto standard ePTFE struts as Track-1 primary anti-FBR Stage-0 hypothesis (with Gate 41 strictly in Track-1 cold-storage fallback pending brush qualification), retire INS-L82I (Delta K = -1) and Gate 40 pirfenidone, and preserve Design A strictly drug-free.",
+    "added": "2026-12-06",
+    "version": "v0.8.0",
+    "contribution": "IIP-0072"
+  },
+  {
+    "id": "GY-039",
+    "source": "OFFGRID_GUARD_028B_",
+    "title": "Active implanted pumps, refillable gas/nutrient ports & exogenous hardware oxygenators in primary islet pouches",
+    "tests": [
+      "4",
+      "5"
+    ],
+    "idea": "Rely on transcutaneous refill ports, active electromechanical pumps, or daily gas-refillable oxygen hardware as a primary islet-graft platform instead of passive vascularizing pouches and biological oxygen control.",
+    "why": "Across the 16-case low-reserve hardware operating grid in IIP-0070 (DEC-152), zero configurations jointly clear chronic biofilm/tunnel-tract infection, mechanical/seal failure, single-point catastrophic hypoxia upon refill interruption, and lifelong patient burden—yielding 0/16 joint passes and an adverse 7.8x Design-D harm-to-gain leverage ratio if hardware failures displace biological routes.",
+    "check": "Run scripts/verify_iip0070_stage0_harvest.py (158/158 self-tests, exact binomial upper bound 0.4997% at n = 598 independent zero-failure lots): require any hardware-assisted comparator to pass independent biofilm, seal-integrity, refill-interruption hypoxia, and biocompatibility qualification without displacing passive biological routes.",
+    "instead": "Keep passive direct-vascularizing open-pore bilayers (Route 3P / Route 3P-Open), pre-vascularized sheets (Route 2), and omental fold-back (Route 4) as the primary delivery routes alongside Stage-0 microfluidic tracer dispersion & DEC-134 oxygen screening.",
+    "added": "2026-12-06",
+    "version": "v0.8.0",
+    "contribution": "IIP-0070"
+  },
+  {
+    "id": "GY-038",
+    "source": "OFFGRID_GUARD_028A_",
+    "title": "Implanted optical or electronic bio-sensors inside low-reserve planar islet pouches",
+    "tests": [
+      "4",
+      "5"
+    ],
+    "idea": "Embed active optical fibers, electrochemical sensors, or electronic telemetry packages directly inside the thin planar islet-bearing compartment of chronic low-reserve pouches.",
+    "why": "Active implanted sensors inside thin (65–350 µm) islet pouches displace endocrine volume, introduce heat/leachable/FBR foci, create hermetic-seal failure pathways, and fail 0/16 conjunctive low-reserve hardware operating criteria in IIP-0070 (DEC-152) without improving in-vivo graft survival.",
+    "check": "Run scripts/verify_iip0070_stage0_harvest.py (OFFGRID_GUARD_028A): restrict optical micro-optodes and tracer dispersion probes strictly to ex-vivo Stage-0 bench qualification (coupled to DEC-134 live owner verification and full-trace <= 1.00 min sampling cadence), never chronic co-implantation inside the therapeutic islet chamber.",
+    "instead": "Use ex-vivo micro-optode traces and signed baseline-adjusted microfluidic tracer dispersion strictly during Stage-0 bench qualification (Gates 31/44 and IIP-0070 Harvest-1) while keeping chronic therapeutic implants passive and electronics-free.",
+    "added": "2026-12-06",
+    "version": "v0.8.0",
+    "contribution": "IIP-0070"
+  },
+  {
     "id": "GY-037",
     "source": "OFFGRID_GUARD_027_",
     "title": "Precautionary flags on six local-coating pharmacologies and four unvalidated beta-cell genetic challengers (revocable WARN)",

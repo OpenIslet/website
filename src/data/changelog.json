@@ -1,6 +1,62 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-06",
+    "title": "Mega-Wave Booking A simplification (ΔK = -1), passive ≤ 3.5 µm linear zwitterionic brush primary Track-1 hypothesis, Gate 40 retirement, Gate 41 cold-storage fallback & GY-040 (IIP-0072 / DEC-154)",
+    "summary": "Enacts Booking A (IIP-0072 / DEC-154 / GY-040 / OFFGRID_GUARD_029; Zero-LIMS-Touch, +0.00 pp live pre-lab delta): keeps live staged modular headline flat at 73.52% (73.5239% modular / 72.42% [72.4180%] locked / 76.73% [76.7345%] modeled ceiling), Core 3-design baseline invariant (54.12% modular / 50.78% locked / 57.92% ceiling), and Design A frozen (26.9961%, 0.000000 pp spillover). Retires INS-L82I (ΔK = -1) and permanently retires pirfenidone Gate 40 (PMID:41993948 Fig. 8 sprouting-area inhibition and separately reported Fig. 9f Day-14 vascular-spheroid viability 73.3% Day-0 / 85.6% Day-4 vs 95.7% untreated at 1.5 mg/mL); promotes passive <= 3.5 µm non-cross-linked linear zwitterionic polymer brush (h_weq <= 4.67 µm, 0.00 mol% cross-linker, d_pore_net >= 10 µm) as Track-1 primary drug-free anti-FBR Stage-0 hypothesis under strict live GATE-42:15 uncoated-only isolation: primary policy-aligned Design D H2 = 0.92 held fixed yields 73.05% (73.0498% Strict Gate 28-A) – 73.20% (73.1988% Arch-1), alongside the explicitly labeled uncalibrated conditional Design D H2 = 0.93 engineering sensitivity at 73.11%–73.25% (73.1058%–73.2546%); regulated live Gate 28-A 88% -> 90% H1 promotion ONLY yields 74.05% (74.0524% on Design D H2 = 0.92 held fixed; 74.11% [74.1087%] when paired with uncalibrated conditional Design D H2 = 0.93 sensitivity), cleanly separated from joint hypothetical multi-assumption sensitivities (77.67%–79.01%, up to 82.05% route ceiling). Parks BMS deucravacitinib (Gate 41) strictly in Track-1 cold-storage Stage-0 contingency (Y/R3P primary, B2/R2 conditional; exact ordered 9-receipt live adjudicator chain B-0a..B-4; zero Track-2 / Design-A exposure), giving a tri-state HOLD-aware 2,304-state EV sweep from 64.12%–64.13% (p_hold = 1.00 no-credit endpoint) through 64.22%–64.23% (p_hold = 0.50) to 64.32%–64.33% (p_hold = 0.00 upper sensitivity; weighted with modeled conditional MW-C5b D H2 = 0.93 branch at p5b = 0.45; H2 = 0.92 held-fixed EV 64.1094%–64.3117% Strict / 64.1183%–64.3206% Arch-1, -0.0122 pp; separately labeled retired-GATE-40 3,072-state counterfactual 64.53%–64.54% not active) and adds 40th graveyard rule GY-040.",
+    "changes": [
+      {
+        "kind": "changed",
+        "text": "Retired INS-L82I (ΔK = -1) and pirfenidone Gate 40, promoted passive <= 3.5 µm non-cross-linked linear zwitterionic polymer brush (h_weq <= 4.67 µm) as Track-1 primary anti-FBR Stage-0 hypothesis (73.05%–73.20% primary D H2 = 0.92 held fixed; 73.11%–73.25% uncalibrated conditional D H2 = 0.93 sensitivity), moved Gate 41 deucravacitinib strictly to Track-1 cold-storage contingency (zero Track-2 / Design-A exposure), and kept live staged modular headline flat at 73.52% (76.73% modeled ceiling; +0.00 pp pre-lab) under Booking A."
+      },
+      {
+        "kind": "added",
+        "text": "Added 40th Idea Graveyard rule GY-040 / OFFGRID_GUARD_029 (1.5 mm TMTD-alginate sphere Krogh catch-22, cross-linked zwitterionic networks, retired pirfenidone Gate 40, open-sink IL18BP, pan-allele N=4 Islet-SHIELD, systemic mAbs), deterministic verifier scripts/verify_iip0072_simplification_zwit_dimbir.py (146/146 live policy tests, 30/30 web JSON keys, 27/27 website mutation guards), shared Phase-1 exact 2^24 verifier scripts/verify_phase1_megawave_2p24.py, and docs/WEBSITE_BOOKING_A_DELTA_SPEC.md."
+      }
+    ],
+    "contribution": "IIP-0072"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-06",
+    "title": "Gate 43 additive Hunks 1–4 amendment: Stage-7 maturation & carryover comparators Check D-1 / D-2 (IIP-0071 / DEC-153)",
+    "summary": "Amends docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md in place via additive Hunks 1–4 (IIP-0071 / DEC-153; 0 new Gate IDs, 0 new Graveyard IDs, ΔK = 0, Zero-LIMS-Touch, +0.00 pp live odds): adds strictly non-authorizing descriptive Stage-0 maturation comparators (Check D-1 ISX-9 / metabolic maturation ratios anchored to live-owner Arm A exact Fraction denominators, and Check D-2 step-down glucagon & oxygen carryover comparators with exact microsecond UTC parsing) wrapping the unchanged live Gate 43 verifier, adding 3 citation cache records and 2 closed-schema corpus manifest rows (146/146 adapter tests + 9/9 CLI/layout tests PASS).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Amended docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md with additive Hunks 1–4 (63 lines, pinned SHA-256 c8301eb3...), installed dossier docs/IIP_0071_GATE43_STAGE7_MATURATION_COMPARATORS.md, deterministic adapter verifier scripts/verify_iip0071_gate43_maturation_comparators.py (146/146 + 9/9 self-tests), and pinned receipt data/extracted/iip0071_gate43_maturation_comparators_verification_v0.9.0.json."
+      }
+    ],
+    "contribution": "IIP-0071"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-06",
+    "title": "Stage-0 microfluidic tracer dispersion harvest, live DEC-134 screening & hardware graveyard rules GY-038 / GY-039 (IIP-0070 / DEC-152)",
+    "summary": "Installs Stage-0 microfluidic tracer dispersion & DEC-134 live-owner screening harvest plus two hardware graveyard guardrails (IIP-0070 / DEC-152 / GY-038 & GY-039 / OFFGRID_GUARD_028A & 028B; 0 new Gate IDs, Zero-LIMS-Touch, +0.00 pp live odds): enforces exact-rational signed baseline-adjusted trapezoidal mass recovery and full-trace <= 1.00 min sampling cadence through final sample alongside live SHA-pinned DEC-134 oxygen screening, and blocks chronic implanted bio-sensors (GY-038) and active pumps/refill ports/exogenous hardware oxygenators (GY-039) after 0/16 joint passes across the low-reserve hardware operating grid (158/158 self-tests PASS).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added hardware Idea Graveyard rules GY-038 / OFFGRID_GUARD_028A (implanted pouch sensors) and GY-039 / OFFGRID_GUARD_028B (active pumps/refill ports/exogenous oxygenators), dossier docs/IIP_0070_STAGE0_TESTING_HARVEST_AND_HARDWARE_GRAVEYARD.md, deterministic verifier scripts/verify_iip0070_stage0_harvest.py (158/158 self-tests), and pinned receipt data/extracted/iip0070_stage0_testing_harvest_verification_v0.9.1.json."
+      }
+    ],
+    "contribution": "IIP-0070"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-06",
+    "title": "Gate 46 (GATE-46-FTO): Prospective low-IP open-access parallel Track 2 cure target architecture (IIP-0069 / DEC-151)",
+    "summary": "Establishes parallel prospective low-IP / design-around Track 2 target pathway (IIP-0069 / DEC-151 / GATE-46 / GATE-46-FTO; Zero-LIMS-Touch, +0.00 pp Track-1 pre-lab delta, zero graveyard ID collision): led globally by autologous Design D-Open alongside regional O-Haplo, academic-licensed X-Open, and post-2033 O-Null, paired with expired full-length non-HIC sCR1-FL in Cuff v2.0 Open, drug-free passive <= 3.5 µm non-cross-linked linear zwitterionic polymer brush on R3P-Open (permanently banning BMS deucravacitinib and retired pirfenidone from Track 2), native fail-closed block rules GATE-46-BLK-01..07, and a 15-boundary provisional patent docket (FTO-01..FTO-15) pending signed jurisdiction-scoped patent-counsel claim-chart opinions (conditional modeled Track-2A–2C scenarios 43.77%–63.43%; paired FTO-13-excluded T2C-3-noFTO13 61.80% X-eligible / 59.81% no-X; 54/54 self-tests + 5 pinned live owner checks PASS).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added standalone protocol docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md, architecture dossier docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md, deterministic verifier scripts/verify_iip0069_open_track_fto.py (54/54 self-tests + 5 pinned live owner SHA checks), and receipt data/extracted/receipt_iip0069.json."
+      }
+    ],
+    "contribution": "IIP-0069"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-05",
     "title": "Read-only shadow-mode Master Stage-0 Gate Topology & retroactive verifier hardening (DEC-150)",
     "summary": "Retroactive Stage-0 verification hardening and unified read-only shadow-mode gate topology (DEC-150; Zero-LIMS-Touch, release_authorizing = false, +0.00 pp live odds): installs data/protocols/stage0_master_gate_topology_v0.9.1.json and pure-stdlib verifier scripts/verify_stage0_master_gate_topology.py unifying all 18 Stage-0 companion gates (Gates 0V, 28, 30–45) and 2 frozen core gates (Gate 5, GENOMIC-QC-GY006) across all 6 canonical arms (A, B, X, Y, D, Z) with DAG acyclicity checks, strict scope non-promotion, wrapped-gate non-bypassability (Gate 44 -> Gate 31, Gate 45 -> Gate 32, Gate 39 -> Gate 36/42), universal Track-B ATG firewall, and Design-A zero-drug/zero-biologic enforcement; hardens companion verifiers across Gates 28, 31–33, 36, 38–45 with deterministic -B and -O -B parity while keeping frozen scripts/wetlab_contract.py (SHA-256 6bb39555...) and live headline odds completely untouched.",

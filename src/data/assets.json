@@ -172,20 +172,20 @@
   },
   {
     "group": "read",
-    "title": "Gate 40 protocol: Optional non-Design-A local 14-day pirfenidone anti-fibrotic coating screen",
+    "title": "Gate 40 protocol: RETIRED — superseded by IIP-0072 passive <= 3.5 µm linear zwitterionic brush Stage-0 hypothesis",
     "path": "docs/GATE-40-PIRFENIDONE-LOCAL-ANTIFBR-H4-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-7 Stage-0 feasibility protocol (IIP-0062 / DEC-143) scoping optional local 14-day pirfenidone anti-fibrotic coatings strictly to Y/R3P and B/R2 (0.000000 pp Design-A spillover) with matrix-specific unbound f_u propagation, 100x systemic safety margin, GY-028 wall clearance, and 14-day iEC / Readout-2 GSIS parity.",
+    "what": "RETIRED (superseded by IIP-0072 / DEC-154 passive <= 3.5 µm non-cross-linked linear zwitterionic polymer brush Stage-0 hypothesis; archived Wave-7 pirfenidone screen retained for audit traceability after PMID:41993948 Fig. 8 sprouting inhibition and Fig. 9f Day-14 vascular-spheroid viability 73.3% Day-0 / 85.6% Day-4 vs 95.7% untreated at 1.5 mg/mL).",
     "for": "Scientists and reviewers"
   },
   {
     "group": "read",
-    "title": "Gate 41 protocol: Optional non-Design-A local 10-day deucravacitinib (TYK2) IBMIR & NK shield screen",
+    "title": "Gate 41 protocol: COLD-STORAGE TRACK-1 FALLBACK ONLY (deucravacitinib TYK2, Y/R3P & B2/R2)",
     "path": "docs/GATE-41-DEUCRAVACITINIB-LOCAL-TYK2-IBMIR-NK-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-7 Stage-0 feasibility protocol (IIP-0063 / DEC-144) scoping optional local 10-day deucravacitinib (TYK2 JH2 allosteric inhibitor) coatings strictly to Y/R3P and B/R2 (0.000000 pp Design-A spillover) with >= 100x JAK1/2/3 selectivity, BMT-153261 accounting, GY-001 CXCL10 shield retention, and Chandler-loop IBMIR / NK licensing checks.",
+    "what": "COLD-STORAGE TRACK-1 FALLBACK ONLY (IIP-0072 / DEC-154; ISLET1_DESIGN_Y_V3 / R3P primary & ISLET1_DESIGN_B_V090 / R2 conditional; exact ordered 9-receipt live adjudicator chain B-0a..B-4; zero Track-2 / Design-A / GATE-42 co-stack exposure). Parked behind passive <= 3.5 µm linear zwitterionic brush Stage-0 qualification.",
     "for": "Scientists and reviewers"
   },
   {
@@ -223,6 +223,60 @@
     "format": "Text (Markdown)",
     "what": "Zero-LIMS-Touch Stage-0 companion protocol (IIP-0068 / DEC-149) wrapping Gate 32 with operational per-line < 70% unblocked consistency, balanced on-target Clopper-Pearson U95 <= 0.30 adjudication, pre-enrolled donor roster binding, MHC Class II CD4+ unrelated-antigen recall, and a sealed v2_round5_unified Gate 36 bridge.",
     "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Gate 46 protocol (GATE-46-FTO): Prospective low-IP open-access parallel Track 2 clearance & polymer-brush gate",
+    "path": "docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Prospective Stage-0 Track-2 FTO & technical clearance protocol (IIP-0069 / DEC-151; 15-boundary provisional patent docket FTO-01..15 pending signed counsel claim charts, passive <= 3.5 µm linear zwitterionic brush analytical gate, native hard-stop rules GATE-46-BLK-01..07, zero BMS deucravacitinib/pirfenidone, zero Track-1 spillover).",
+    "for": "Scientists, patent counsel and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "IIP-0069 dossier: Prospective low-IP open-access Track 2 architecture (D-Open, O-Haplo, X-Open, O-Null)",
+    "path": "docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Full Track-2 prospective low-IP / design-around architecture dossier (DEC-151) with exact 2^(4n) conditional scenarios (43.77%–63.43%; paired FTO-13-excluded 61.80% X-eligible / 59.81% no-X), non-HIC sCR1-FL Cuff v2.0 Open, and passive linear zwitterionic brush R3P-Open.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "IIP-0070 dossier: Stage-0 microfluidic tracer dispersion harvest & hardware graveyard (GY-038 / GY-039)",
+    "path": "docs/IIP_0070_STAGE0_TESTING_HARVEST_AND_HARDWARE_GRAVEYARD.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 microfluidic tracer dispersion & live DEC-134 oxygen screening harvest plus 16-case low-reserve hardware operating grid backing GY-038 and GY-039 (DEC-152, +0.00 pp live odds).",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "IIP-0071 dossier: Gate 43 Hunks 1–4 Stage-7 maturation & carryover comparators (Check D-1 / D-2)",
+    "path": "docs/IIP_0071_GATE43_STAGE7_MATURATION_COMPARATORS.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Additive Hunks 1–4 amendment dossier to Gate 43 (DEC-153, 0 new Gate/GY IDs, Delta K = 0) defining descriptive Check D-1 maturation comparators and Check D-2 step-down glucagon/oxygen carryover screens.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "IIP-0072 dossier: Simplification (Delta K = -1), passive linear zwitterionic brush, Gate 41 cold-storage fallback & Booking A",
+    "path": "docs/IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Full Mega-Wave Booking A dossier (DEC-154 / GY-040): INS-L82I and Gate 40 pirfenidone retirement, passive <= 3.5 µm linear zwitterionic brush biophysics, Design D H2 = 0.92 primary vs H2 = 0.93 uncalibrated conditional sensitivity, tri-state HOLD-aware 2,304-state EV sweep, and Track-1 cold-storage Gate 41 contingency.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Mega-Wave Website Booking A delta specification (openislet.org/blueprint#odds)",
+    "path": "docs/WEBSITE_BOOKING_A_DELTA_SPEC.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Machine-audited transparency contract (IIP-0072 / DEC-154) specifying all 30 megaWave* JSON fields, flat 73.52% staged modular headline, held-fixed D H2 = 0.92 vs uncalibrated conditional H2 = 0.93 separation, and tri-state HOLD-aware EV disclosures.",
+    "for": "Scientists, developers and reviewers"
   },
   {
     "group": "read",
@@ -473,7 +527,25 @@
     "path": "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150), confirming acyclic 20-gate DAG integrity, exact 37-rule Idea Graveyard totals, 6-arm manifest parity, frozen wetlab_contract.py SHA-256 invariance, and cross-envelope shadow bundle checks under -B and -O -B.",
+    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150), confirming acyclic 20-gate DAG integrity, 6-arm manifest parity, frozen wetlab_contract.py SHA-256 invariance, and cross-envelope shadow bundle checks under -B and -O -B.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Phase-1 Mega-Wave exact 2^24 portfolio & tri-state HOLD EV verification receipt (v1.5.0)",
+    "path": "data/extracted/phase1_megawave_receipt.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Authoritative pure-CPU exact 2^24 Mega-Wave verification receipt (IIP-0069..0072 / DEC-151..154; scripts/verify_phase1_megawave_2p24.py) pinning Booking A 73.5239% headline invariance, Design A 26.9961% / 0.000000 pp firewall, strict GATE-42 uncoated-only isolation, 2,304-state tri-state HOLD-aware EV sweeps, and Gate 28-A vs joint hypothetical sensitivity decompositions.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "IIP-0069..0072 deterministic Mega-Wave verification receipt (IIP-0072 Booking A & GY-040)",
+    "path": "data/extracted/receipt_iip0072.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic verification receipt for IIP-0072 / DEC-154 / GY-040 (146/146 live policy tests, 30/30 web JSON keys, 27/27 website mutation guards); companion receipts data/extracted/receipt_iip0069.json, iip0070_stage0_testing_harvest_verification_v0.9.1.json, and iip0071_gate43_maturation_comparators_verification_v0.9.0.json are archived alongside in data/extracted/.",
     "for": "Scientists and developers"
   },
   {

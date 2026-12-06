@@ -1942,5 +1942,109 @@
       "badge": "signal",
       "note": "Added Zero-LIMS-Touch Gate 45 (DEC-149; 26/26 self-tests, E2E Gate 36 bridge): operational <70% unblocked vectors, balanced on-target U95<=0.30 (keeping off-target controls non-adjudicating + DR/DP guard), MHC-II CD4+ unrelated recall, verify_iip0050:922 & 783-arms render fixes, GY-010/OQ-003 sync (+0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0069",
+    "date": "2026-12-06",
+    "decided": "2026-12-06",
+    "title": "Gate 46 (GATE-46-FTO): Prospective low-IP open-access parallel Track 2 cure target architecture",
+    "summary": "Establishes parallel prospective low-IP / design-around Track 2 target pathway led by autologous Design D-Open alongside O-Haplo, X-Open, post-2033 O-Null, non-HIC full-length sCR1-FL Cuff v2.0 Open, passive <= 3.5 µm linear zwitterionic polymer brush R3P-Open (permanently excluding pirfenidone and BMS deucravacitinib), native block rules GATE-46-BLK-01..07, and a 15-boundary provisional patent docket (FTO-01..FTO-15) pending signed patent-counsel claim charts (+0.00 pp Track-1 spillover).",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 46 (GATE-46-FTO) & parallel Track 2 architecture dossier (DEC-151, 54/54 self-tests + 5 live owner pins; conditional modeled Track-2A–2C scenarios 43.77%–63.43%; paired FTO-13-excluded 61.80% X-eligible / 59.81% no-X; zero Track-1 spillover)."
+    }
+  },
+  {
+    "id": "IIP-0070",
+    "date": "2026-12-06",
+    "decided": "2026-12-06",
+    "title": "Stage-0 microfluidic tracer dispersion harvest, live DEC-134 screening & hardware graveyard rules GY-038 / GY-039",
+    "summary": "Adds signed baseline-adjusted trapezoidal microfluidic tracer dispersion screening with full-trace <= 1.00 min cadence coupled to live SHA-pinned DEC-134 oxygen adjudication, plus hardware Idea Graveyard guardrails blocking chronic implanted pouch sensors (GY-038) and active pumps/refill ports/exogenous hardware oxygenators (GY-039) after 0/16 joint low-reserve grid passes (+0.00 pp live odds).",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added GY-038 / OFFGRID_GUARD_028A & GY-039 / OFFGRID_GUARD_028B and deterministic Stage-0 harvest verifier scripts/verify_iip0070_stage0_harvest.py (DEC-152, 158/158 self-tests PASS; +0.00 pp live odds)."
+    }
+  },
+  {
+    "id": "IIP-0071",
+    "date": "2026-12-06",
+    "decided": "2026-12-06",
+    "title": "Gate 43 additive Hunks 1–4 amendment: Stage-7 maturation & carryover comparators Check D-1 / D-2",
+    "summary": "Amends docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md in place (Hunks 1–4, 0 new Gate/GY IDs, Delta K = 0) with strictly non-authorizing Check D-1 Stage-7 ISX-9/metabolic maturation ratios anchored to live Arm A exact Fraction denominators and Check D-2 step-down glucagon & oxygen carryover comparators (+0.00 pp live odds).",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Amended Gate 43 via additive Hunks 1–4 (DEC-153, 63 lines, SHA c8301eb3...), added Check D-1/D-2 adapter verifier scripts/verify_iip0071_gate43_maturation_comparators.py (146/146 + 9/9 self-tests PASS), +3 citation cache entries & +2 corpus manifest rows (+0.00 pp live odds)."
+    }
+  },
+  {
+    "id": "IIP-0072",
+    "date": "2026-12-06",
+    "decided": "2026-12-06",
+    "title": "Mega-Wave Booking A simplification (Delta K = -1), passive <= 3.5 µm linear zwitterionic brush, Gate 40 retirement, Gate 41 cold-storage fallback & GY-040",
+    "summary": "Enacts Booking A keeping the live staged modular headline flat at 73.52% (76.73% ceiling, +0.00 pp pre-lab), retires INS-L82I and pirfenidone Gate 40 (reconciling PMID:41993948 Fig. 8/9f), promotes passive <= 3.5 µm non-cross-linked linear zwitterionic polymer brush as Track-1 primary anti-FBR Stage-0 hypothesis (73.05%–73.20% held-fixed D H2=0.92; 73.11%–73.25% uncalibrated conditional H2=0.93 sensitivity), parks Gate 41 strictly in Track-1 cold-storage fallback (tri-state HOLD-aware EV 64.12%–64.33%), and adds 40th graveyard rule GY-040.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Enacted Booking A (DEC-154, 73.52% flat staged headline, +0.00 pp pre-lab), retired INS-L82I & Gate 40, promoted passive <= 3.5 µm linear zwitterionic brush as Track-1 primary hypothesis, parked Gate 41 in Track-1 cold-storage fallback, added GY-040 / OFFGRID_GUARD_029 (40th rule), shared Phase-1 2^24 verifier, and 146/146 IIP-0072 verifier + 30 website JSON keys."
+    }
   }
 ]

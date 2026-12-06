@@ -155,6 +155,25 @@ test('structured two-route, legacy three-slot 2^12, and staged five-arm 2^20 por
   assert.ok(s.wave7SixArmCentralModularPct < s.wave7SixArmCentralCeilingPct);
   assert.ok(s.wave6ScenarioAvg24CentralModularPct < s.wave7ScenarioAvg192CentralModularPct);
   assert.equal(odds.wholePercent(s.wave7SixArmCentralModularPct), 74);
+  // Mega-Wave Booking A (IIP-0069..0072 / DEC-151..154): flat 73.52% headline + 30 verified megaWave* keys
+  assert.equal(s.megaWaveBookingAHeadlineModularPct, 73.52);
+  assert.equal(s.megaWaveBookingAHeadlineLockedPct, 72.42);
+  assert.equal(s.megaWaveBookingAHeadlineCeilingPct, 76.73);
+  assert.equal(s.megaWavePrimaryDrugFreeStrictG28AModularPct, 73.05);
+  assert.equal(s.megaWavePrimaryDrugFreeArch1ModularPct, 73.20);
+  assert.equal(s.megaWaveUncalibratedCondDesignDH2093SensStrictG28AModularPct, 73.11);
+  assert.equal(s.megaWaveUncalibratedCondDesignDH2093SensArch1ModularPct, 73.25);
+  assert.equal(s.megaWaveTristatePhold1NoFallbackStrictG28AModularPct, 64.12);
+  assert.equal(s.megaWaveTristatePhold050MidpointStrictG28AModularPct, 64.22);
+  assert.equal(s.megaWaveTristatePhold0UpperSensStrictG28AModularPct, 64.32);
+  assert.equal(s.megaWaveTristatePhold0UpperSensArch1ModularPct, 64.33);
+  assert.equal(s.megaWaveRetiredGate40Counterfactual3072StrictG28AModularPct, 64.53);
+  assert.equal(s.megaWaveLiveGate28ARegulated90OnlyModularPct, 74.05);
+  assert.equal(s.megaWaveUncalibratedCondDesignDH2093SensGate28A90ModularPct, 74.11);
+  assert.equal(s.megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22RouteCeilingPct, 82.05);
+  assert.ok(s.megaWaveTristatePhold1NoFallbackStrictG28AModularPct < s.megaWaveTristatePhold050MidpointStrictG28AModularPct);
+  assert.ok(s.megaWaveTristatePhold050MidpointStrictG28AModularPct < s.megaWaveTristatePhold0UpperSensStrictG28AModularPct);
+  assert.ok(s.megaWavePrimaryDrugFreeStrictG28AModularPct < s.megaWaveLiveGate28ARegulated90OnlyModularPct);
 });
 
 test('a slip in the file stops the build with a clear message', async () => {
