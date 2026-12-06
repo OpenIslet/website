@@ -1,0 +1,132 @@
+// Website UI/UX & plain-English anti-bloat guardrail.
+// Public cards on /blueprint must stay short, balanced and readable for non-specialist human visitors.
+// Technical audit details (exact 4-decimal sweeps, p_hold/p5b grids, Booking A, Delta K, receipt chains,
+// raw SHA-256 digests and script paths) belong strictly in downloads, the collapsible spec, and the MCP connector.
+// See docs/NOTE-FOR-ALL-AGENTS-WEBSITE-UI-UX-GATE.md.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => readFileSync(join(root, rel), 'utf8');
+const readJson = (rel) => JSON.parse(read(rel));
+
+const BANNED_PUBLIC_JARGON = [
+  /\bBooking A\b/i,
+  /\bDelta K\b|ΔK\s*=/i,
+  /\bp_hold\b/i,
+  /\bp5b\s*=/i,
+  /\bMW-C5[ab]?\b/i,
+  /\bISLET1_DESIGN_/i,
+  /\bT2C-3\b|\bnoFTO13\b/i,
+  /\bB-0a\b/i,
+  /\bHunks 1/i,
+  /\bZero-LIMS-Touch\b/i,
+  /\bOFFGRID_GUARD_\d/i,
+  /\bBonferroni\b/i,
+  /\buncalibrated cond\./i,
+  /\bh_weq\b/i,
+  /\b(?:2,304|3,072|768)-state\b/i,
+  /\bscripts\/verify_[a-z0-9_]+\.py\b/i,
+  /\bCheck D-[12]\b/i,
+];
+
+function stripTagsAndExprs(html) {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\{[^}]+\}/g, 'XX.XX')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function assertPlainEnglish(label, text, maxLen) {
+  assert.ok(
+    text.length <= maxLen,
+    `${label} is too long (${text.length} chars > ${maxLen} max) — trim to plain English and move technical detail to downloads/spec`,
+  );
+  for (const re of BANNED_PUBLIC_JARGON) {
+    assert.ok(
+      !re.test(text),
+      `${label} contains internal audit jargon matching ${re} — rewrite in plain English (see docs/NOTE-FOR-ALL-AGENTS-WEBSITE-UI-UX-GATE.md)`,
+    );
+  }
+}
+
+test('Blueprint #odds stays crisp, plain English, and keeps a clean 2x2 notes grid (no orphan 5th wall)', () => {
+  const src = read('src/components/Odds.astro');
+  const markup = src.slice(0, src.indexOf('<style>'));
+
+  const subMatch = /<p class="odds__herosub">([\s\S]*?)<\/p>/.exec(markup);
+  assert.ok(subMatch, 'expected .odds__herosub in Odds.astro');
+  assertPlainEnglish('Odds.astro hero subtitle', stripTagsAndExprs(subMatch[1]), 190);
+
+  const titleMatch = /<div class="odds__herotitle">[\s\S]*?<p class="res__k">([\s\S]*?)<\/p>/.exec(markup);
+  assert.ok(titleMatch, 'expected .odds__herotitle .res__k in Odds.astro');
+  assertPlainEnglish('Odds.astro hero title', stripTagsAndExprs(titleMatch[1]), 80);
+
+  const statsMatch = /<dl class="odds__stats">([\s\S]*?)<\/dl>/.exec(markup);
+  assert.ok(statsMatch, 'expected .odds__stats in Odds.astro');
+  const tileSpans = [...statsMatch[1].matchAll(/<dd[^>]*>[\s\S]*?<span>([\s\S]*?)<\/span>/g)];
+  assert.equal(tileSpans.length, 4, 'Odds.astro hero stat grid must have exactly 4 tiles');
+  tileSpans.forEach((m, i) => {
+    assertPlainEnglish(`Odds.astro stat tile #${i + 1}`, stripTagsAndExprs(m[1]), 95);
+  });
+
+  const notesMatch = /<div class="notes">([\s\S]*?)<\/div>/.exec(markup);
+  assert.ok(notesMatch, 'expected .notes 2x2 grid in Odds.astro');
+  const paragraphs = [...notesMatch[1].matchAll(/<p>([\s\S]*?)<\/p>/g)];
+  assert.equal(
+    paragraphs.length,
+    4,
+    `Odds.astro .notes must have strictly 4 short paragraphs (2x2 grid), found ${paragraphs.length}`,
+  );
+  paragraphs.forEach((m, i) => {
+    assertPlainEnglish(`Odds.astro .notes paragraph #${i + 1}`, stripTagsAndExprs(m[1]), 470);
+  });
+});
+
+test('Hurdle 1-4 cards in success-probability.json stay balanced and free of internal audit jargon', () => {
+  const data = readJson('src/data/success-probability.json');
+  for (const gate of data.gates) {
+    assertPlainEnglish(`success-probability.json gate "${gate.id}"`, gate.plain, 520);
+  }
+});
+
+test('Blueprint "The environment around the cells" cards stay balanced and plain English', () => {
+  const bp = read('src/data/blueprint.ts');
+  const nicheMatch = /export const niche = \[([\s\S]*?)\];/.exec(bp);
+  assert.ok(nicheMatch, 'expected niche array in src/data/blueprint.ts');
+  const rows = [...nicheMatch[1].matchAll(/\{\s*k:\s*'([^']+)',\s*v:\s*'([^']+)'\s*\}/g)];
+  assert.equal(rows.length, 6, 'expected 6 environment cards in blueprint.ts niche');
+  for (const [, k, v] of rows) {
+    assertPlainEnglish(`blueprint.ts niche "${k}"`, v, 490);
+  }
+});
+
+test('New changelog entries (from 2026-12-06 onward) stay short and plain English', () => {
+  const entries = readJson('src/data/changelog.json');
+  for (const e of entries) {
+    if (e.date >= '2026-12-06') {
+      assertPlainEnglish(`changelog ${e.contribution || e.title} title`, e.title, 115);
+      assertPlainEnglish(`changelog ${e.contribution || e.title} summary`, e.summary, 420);
+      for (const [i, ch] of (e.changes || []).entries()) {
+        assertPlainEnglish(`changelog ${e.contribution || e.title} change #${i + 1}`, ch.text, 290);
+      }
+    }
+  }
+});
+
+test('New contributions entries (from 2026-12-06 onward) stay short and plain English for Home and /contributions', () => {
+  const recs = readJson('src/data/contributions.json');
+  for (const r of recs) {
+    if (r.date >= '2026-12-06') {
+      assertPlainEnglish(`contributions ${r.id} title`, r.title, 115);
+      assertPlainEnglish(`contributions ${r.id} summary`, r.summary, 360);
+      if (r.outcome?.note) {
+        assertPlainEnglish(`contributions ${r.id} outcome.note`, r.outcome.note, 340);
+      }
+    }
+  }
+});

@@ -111,30 +111,10 @@ const mwHeadlineLockExact = oddsPortfolioScenarios.megaWaveBookingAHeadlineLocke
 const mwHeadlineCeilExact = oddsPortfolioScenarios.megaWaveBookingAHeadlineCeilingPct.toFixed(2);
 const mwStrict92Exact = oddsPortfolioScenarios.megaWavePrimaryDrugFreeStrictG28AModularPct.toFixed(2);
 const mwArch192Exact = oddsPortfolioScenarios.megaWavePrimaryDrugFreeArch1ModularPct.toFixed(2);
-const mwStrict93Exact = oddsPortfolioScenarios.megaWaveUncalibratedCondDesignDH2093SensStrictG28AModularPct.toFixed(2);
-const mwArch193Exact = oddsPortfolioScenarios.megaWaveUncalibratedCondDesignDH2093SensArch1ModularPct.toFixed(2);
 const mwEvNoFbStrictExact = oddsPortfolioScenarios.megaWaveTristatePhold1NoFallbackStrictG28AModularPct.toFixed(2);
-const mwEvNoFbArch1Exact = oddsPortfolioScenarios.megaWaveTristatePhold1NoFallbackArch1ModularPct.toFixed(2);
-const mwEvMidStrictExact = oddsPortfolioScenarios.megaWaveTristatePhold050MidpointStrictG28AModularPct.toFixed(2);
-const mwEvMidArch1Exact = oddsPortfolioScenarios.megaWaveTristatePhold050MidpointArch1ModularPct.toFixed(2);
-const mwEvUpperStrictExact = oddsPortfolioScenarios.megaWaveTristatePhold0UpperSensStrictG28AModularPct.toFixed(2);
 const mwEvUpperArch1Exact = oddsPortfolioScenarios.megaWaveTristatePhold0UpperSensArch1ModularPct.toFixed(2);
-const mwRetG40StrictExact = oddsPortfolioScenarios.megaWaveRetiredGate40Counterfactual3072StrictG28AModularPct.toFixed(2);
-const mwRetG40Arch1Exact = oddsPortfolioScenarios.megaWaveRetiredGate40Counterfactual3072Arch1ModularPct.toFixed(2);
-const mwG28a92Exact = oddsPortfolioScenarios.megaWaveLiveGate28ARegulated90OnlyModularPct.toFixed(2);
-const mwG28a93Exact = oddsPortfolioScenarios.megaWaveUncalibratedCondDesignDH2093SensGate28A90ModularPct.toFixed(2);
-const mwJhHeldExact = oddsPortfolioScenarios.megaWaveJointHypotheticalSensH194Ccl22HeldModularPct.toFixed(2);
-const mwJhHeldR4Exact = oddsPortfolioScenarios.megaWaveJointHypotheticalSensH194PlusR4Ccl22HeldModularPct.toFixed(2);
-const mwJh2xExact = oddsPortfolioScenarios.megaWaveJointHypotheticalSensH194Plus2xCcl22ModularPct.toFixed(2);
-const mwJh2xR4Exact = oddsPortfolioScenarios.megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22ModularPct.toFixed(2);
-const mwJh2xR4CeilExact = oddsPortfolioScenarios.megaWaveJointHypotheticalSensH194PlusR4Plus2xCcl22RouteCeilingPct.toFixed(2);
-const mwEvHeldLowExact = oddsPortfolioScenarios.megaWaveTristateH2092HeldLowPct.toFixed(2);
-const mwEvHeldHighExact = oddsPortfolioScenarios.megaWaveTristateH2092HeldHighPct.toFixed(2);
 const mwT2LowExact = oddsPortfolioScenarios.megaWaveTrack2CondLowPct.toFixed(2);
 const mwT2HighExact = oddsPortfolioScenarios.megaWaveTrack2CondHighPct.toFixed(2);
-const mwT2NoFtoXExact = oddsPortfolioScenarios.megaWaveTrack2NoFto13XEligiblePct.toFixed(2);
-const mwT2NoFtoNoXExact = oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXPct.toFixed(2);
-const h1LockedPct = oddsGates[0]?.singleArmPct ?? 88;
 const designAExact = oddsDesignA.toFixed(2);
 
 const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip chip--warn' } as const;
@@ -198,28 +178,28 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
       <div class="odds__hero">
         <div class="odds__herohead">
           <div class="odds__herotitle">
-            <p class="res__k"><strong>Six designs staged side by side · Mega-Wave (Booking A · ΔK = -1)</strong></p>
-            <p class="odds__herosub">Designs A, B, X, Y, D and Arm Z-EnSC across four routes · Primary drug-free ≤ 3.5 µm linear zwitterionic brush Stage-0 hypothesis (GATE-41 in cold-storage Track-1 fallback; Pirfenidone GATE-40 &amp; INS-L82I retired; strict GATE-42 uncoated-only; Design A strictly drug-free)</p>
+            <p class="res__k"><strong>Six designs staged side by side</strong></p>
+            <p class="odds__herosub">Designs A, B, X, Y, D and Z across four delivery routes · drug-free polymer coating first, with backup options held in reserve</p>
           </div>
           <p class="res__big mono"><span class="res__about">about</span> {wave7SixArmCentralModularVal}% <span class="res__mod">(modular · staged · 2<sup>24</sup>)</span></p>
         </div>
         <span class="bar odds__herobar" aria-hidden="true"><span style={`width:${wave7SixArmCentralModularVal}%`}></span></span>
         <dl class="odds__stats">
           <div>
-            <dt>Staged modular headline · Booking A</dt>
-            <dd class="mono"><strong>{mwHeadlineModExact}%</strong> <span>+0.00 pp pre-lab · {mwHeadlineLockExact}% locked · {mwHeadlineCeilExact}% ceiling</span></dd>
+            <dt>Staged 6-design headline</dt>
+            <dd class="mono"><strong>{mwHeadlineModExact}%</strong> <span>{mwHeadlineLockExact}% locked · {mwHeadlineCeilExact}% ceiling</span></dd>
           </div>
           <div>
-            <dt>Primary drug-free track (ΔK = -1)</dt>
-            <dd class="mono"><strong>{mwStrict92Exact}%–{mwArch192Exact}%</strong> <span>Strict Gate 28-A – Arch-1, D H2=0.92 held; uncalibrated cond. D H2=0.93 sens: {mwStrict93Exact}%–{mwArch193Exact}%; 0 primary pouch drugs</span></dd>
+            <dt>Drug-free primary path</dt>
+            <dd class="mono"><strong>{mwStrict92Exact}%–{mwArch192Exact}%</strong> <span>Polymer coating only · zero drugs in the pouch</span></dd>
           </div>
           <div>
             <dt>Core 3 baseline</dt>
-            <dd class="mono"><strong>{sharedAxModularExact}%</strong> <span>{sharedAxLockedExact}% locked · {sharedAxCeilingExact}% ceiling · Design A frozen {designAExact}%</span></dd>
+            <dd class="mono"><strong>{sharedAxModularExact}%</strong> <span>{sharedAxLockedExact}% locked · Design A stays {designAExact}%</span></dd>
           </div>
           <div>
-            <dt>Tri-state HOLD-aware EV</dt>
-            <dd class="mono"><strong>{mwEvNoFbStrictExact}%–{mwEvUpperArch1Exact}%</strong> <span>p_hold=1.00 {mwEvNoFbStrictExact}%–{mwEvNoFbArch1Exact}% to p_hold=0.00 {mwEvUpperStrictExact}%–{mwEvUpperArch1Exact}% vs {wave7ScenarioAvg192ModularExact}% W7; incl. cond. D H2=0.93 @ p5b=0.45; H2=0.92 held: {mwEvHeldLowExact}%–{mwEvHeldHighExact}%; +0.00 pp wet-lab</span></dd>
+            <dt>Before lab tests (average)</dt>
+            <dd class="mono"><strong>{mwEvNoFbStrictExact}%–{mwEvUpperArch1Exact}%</strong> <span>Averages pass and fail odds across staged lab checks</span></dd>
           </div>
         </dl>
       </div>
@@ -265,10 +245,9 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
 
       <div class="notes">
         <p><strong>What these numbers are.</strong> Our computational estimates for each design, anchored to human trials where partial proof exists (hurdles 1 and 2) and 3D physics and protein models where it does not yet (hurdles 3 and 4). None of these figures is a lab measurement or the chance of a cure.</p>
-        <p><strong>Why six designs and four routes.</strong> No single blueprint is strong enough alone (A about {aVal}%, B about {bVal}%, X about {xVal}%). Running independent edits and routes raises the odds to about {sharedAxModularVal}% ({sharedAxModularExact}% modular / {sharedAxLockedExact}% locked) for the core three, and <strong>about {wave7SixArmCentralModularVal}%</strong> ({wave7SixArmCentralModularExact}% modular / {wave7SixArmCentralLockedExact}% locked / {wave7ScenarioAvg192ModularExact}% pre-lab avg) across all six — see the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>full blueprint</a> and <a href="/downloads/data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json" download>Wave-7 crosswalk</a>.</p>
+        <p><strong>Why six designs and four routes.</strong> No single blueprint is strong enough alone (A about {aVal}%, B about {bVal}%, X about {xVal}%). Running independent edits and routes raises the odds to about {sharedAxModularVal}% ({sharedAxModularExact}% modular / {sharedAxLockedExact}% locked) for the core three, and <strong>about {wave7SixArmCentralModularVal}%</strong> ({wave7SixArmCentralModularExact}% modular / {mwEvNoFbStrictExact}%–{mwEvUpperArch1Exact}% pre-lab avg) across all six — see the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>full blueprint</a> and <a href="/downloads/data/extracted/phase1_megawave_receipt.json" download>model receipt</a>.</p>
         <p><strong>Not the same as the model score.</strong> The 0 to 1 scores on the home page rank fixed-grid designs against each other. They are not percentages, and they are not these odds.</p>
-        <p><strong>Updated as designs evolve.</strong> Up from about {oddsLaunchThree}% across three designs ({oddsLaunchSingle}% solo) on {longDate(draft.opens)} to {sharedAxModularExact}% (core three), {fiveArmModularExact}% (five-arm), {wave5ZeroDrugModularExact}% (Wave-5), {wave6SixArmCentralModularExact}% (Wave-6), and <strong>about {wave7SixArmCentralModularVal}%</strong> ({wave7SixArmCentralModularExact}% Wave-7 / Mega-Wave Booking A staged 6-arm modular headline; {wave7SixArmCentralCeilingExact}% modeled ceiling; +0.00 pp live wet-lab credit). Core A, B and X numbers stay unchanged. Last updated {longDate(oddsLastUpdated)}; checked against the {longDate(latestBlueprintDate)} blueprint.</p>
-        <p><strong>Mega-Wave Booking A, Stage-0 governance, tri-state HOLD EV &amp; sensitivity disclosures (IIP-0069–IIP-0072 / DEC-151–DEC-154).</strong> The live staged modular headline holds at {mwHeadlineModExact}% ({mwHeadlineCeilExact}% modeled ceiling unchanged) while BMS deucravacitinib (GATE-41) sits in Track-1 cold-storage Stage-0 contingency (ISLET1_DESIGN_Y_V3 / R3P primary; ISLET1_DESIGN_B_V090 / R2 conditional; exact ordered 9-receipt live GATE-41 chain B-0a → B-4) pending passive ≤ 3.5 µm linear zwitterionic polymer brush Stage-0 qualification (model screening is non-authorizing; qualification requires trusted evidence-store resolution, explicit OCR denominator, measured coated worst-face pO2 ≥ 15.0 mmHg, and Bonferroni α ≤ 0.0125 across 4 co-primary endpoints, with incomplete or straddling outcomes remaining on HOLD at zero GATE-41 credit). Under strict live GATE-42:15 uncoated-only isolation and Wave-7-parity priors (including the modeled conditional MW-C5b Design D H2 = 0.93 branch at p5b = 0.45), tri-state HOLD-aware 2,304-state modeled Stage-0 EV spans {mwEvNoFbStrictExact}%–{mwEvNoFbArch1Exact}% (p_hold = 1.00 no-fallback-credit endpoint) through {mwEvMidStrictExact}%–{mwEvMidArch1Exact}% (p_hold = 0.50) to {mwEvUpperStrictExact}%–{mwEvUpperArch1Exact}% (p_hold = 0.00 upper sensitivity vs {wave7ScenarioAvg192ModularExact}% Wave-7; holding Design D H2 = 0.92 fixed at p5b = 0.00 shifts this sweep by −0.0122 pp to {mwEvHeldLowExact}%–{mwEvHeldHighExact}%); a separate 3,072-state counterfactual retaining permanently retired pirfenidone GATE-40 gives {mwRetG40StrictExact}%–{mwRetG40Arch1Exact}% (not active under Booking A). Live regulated Gate 28-A authorizes only the {h1LockedPct}% → 90% H1 clinical-anchor promotion ({mwG28a92Exact}% on Design D H2 = 0.92 held fixed; {mwG28a93Exact}% when paired with the uncalibrated conditional Design D H2 = 0.93 sensitivity) after qualifying adjudicated recipient evidence; higher {mwJhHeldExact}%–{mwJhHeldR4Exact}% (CCL22 held) and {mwJh2xExact}%–{mwJh2xR4Exact}% (+ held 2x CCL22 &amp; Route-4 omentum, {mwJh2xR4CeilExact}% route ceiling) figures are joint hypothetical multi-assumption model sensitivities, not Gate 28-A unlocks. Parallel <strong>Track 2 (IIP-0069 / GATE-46-FTO)</strong> is a separate prospective open-access design-around target pathway (conditional modeled scenarios {mwT2LowExact}%–{mwT2HighExact}% across Track 2A–2C, zero Track-1 spillover; paired FTO-13-excluded T2C-3-noFTO13 endpoint {mwT2NoFtoXExact}% X-eligible / {mwT2NoFtoNoXExact}% no-X), subject to phase-separated Phase A investigational and Phase B written patent-counsel claim-chart review and independent Route-4 dual-switch qualification. See the <a href="/downloads/data/extracted/phase1_megawave_receipt.json" download>Phase-1 Mega-Wave receipt</a> and <a href="/downloads/docs/WEBSITE_BOOKING_A_DELTA_SPEC.md" download>Booking A spec</a>.</p>
+        <p><strong>Updated as designs evolve.</strong> Up from about {oddsLaunchThree}% across three designs ({oddsLaunchSingle}% solo) on {longDate(draft.opens)} to {sharedAxModularExact}% (core three), {fiveArmModularExact}% (five-arm), {wave5ZeroDrugModularExact}% (Wave-5), {wave6SixArmCentralModularExact}% (Wave-6), and <strong>about {wave7SixArmCentralModularVal}%</strong> ({wave7SixArmCentralModularExact}% headline; {wave7SixArmCentralCeilingExact}% ceiling). Core A, B and X stay unchanged; a separate open-access patent-free pathway is tracked alongside ({mwT2LowExact}%–{mwT2HighExact}% in early models). Updated {longDate(oddsLastUpdated)}.</p>
       </div>
     </div>
   </div>
