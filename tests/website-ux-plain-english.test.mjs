@@ -130,3 +130,13 @@ test('New contributions entries (from 2026-12-06 onward) stay short and plain En
     }
   }
 });
+
+test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain English with no hardcoded percentages', () => {
+  const ts = read('src/data/openTrack.ts');
+  for (const re of BANNED_PUBLIC_JARGON) {
+    assert.ok(!re.test(ts), `src/data/openTrack.ts contains banned internal audit jargon matching ${re}`);
+  }
+  const astro = read('src/components/OpenTrack.astro');
+  const markup = astro.slice(0, astro.indexOf('<style>'));
+  assert.ok(!/\b\d{2}(?:\.\d{2})?\s*%/.test(markup), 'OpenTrack.astro must pull percentages from successProbability.ts instead of typing them inline');
+});

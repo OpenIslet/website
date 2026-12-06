@@ -81,6 +81,22 @@ try {
     const box = await el.boundingBox();
     console.log(`${name}.png  ${Math.round(box.width)}x${Math.round(box.height)}px`);
   }
+
+  // Also capture Patent-Free Track view (?track=open)
+  await page.goto(`http://127.0.0.1:${port}/blueprint?track=open`, { waitUntil: 'networkidle0' });
+  await page.addStyleTag({ content: '.subnav { position: static !important; }' });
+  const otIntro = await page.$('.intro');
+  if (otIntro) {
+    await otIntro.screenshot({ path: path.join(out, '08_open_track_header.png') });
+    const b = await otIntro.boundingBox();
+    console.log(`08_open_track_header.png  ${Math.round(b.width)}x${Math.round(b.height)}px`);
+  }
+  const otPanel = await page.$('#panel-track-open');
+  if (otPanel) {
+    await otPanel.screenshot({ path: path.join(out, '09_open_track_panel.png') });
+    const b = await otPanel.boundingBox();
+    console.log(`09_open_track_panel.png  ${Math.round(b.width)}x${Math.round(b.height)}px`);
+  }
 } finally {
   await browser.close();
   srv.close();

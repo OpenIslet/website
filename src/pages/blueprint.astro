@@ -5,6 +5,7 @@ import VersionsPlan from '../components/VersionsPlan.astro';
 import ProposalArt from '../components/designs/ProposalArt.astro';
 import ChangelogArt from '../components/ChangelogArt.astro';
 import Odds from '../components/Odds.astro';
+import OpenTrack from '../components/OpenTrack.astro';
 import { allBlueprintDesigns, gateColumns, niche, assets, reproduce } from '../data/blueprint';
 import { pubmed, release, longDate, showScenarioIndices, startHref } from '../data/site';
 import { indices, scoresCaption, steppingStones, paretoByEdits, steppingStonesNote } from '../data/scenarios';
@@ -96,6 +97,37 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
         A plan for a personalised cure for type 1 diabetes that aims to need no anti-rejection drugs.
       </p>
 
+      <div class="trackbar" role="tablist" aria-label="Choose a blueprint track">
+        <button
+          type="button"
+          role="tab"
+          id="tab-track-main"
+          class="trackbar__btn"
+          aria-selected="true"
+          tabindex="0"
+          data-track-tab="main"
+        >
+          <span class="trackbar__title">Main Blueprint</span>
+          <span class="trackbar__sub">Six designs · full science benchmark</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-track-open"
+          class="trackbar__btn"
+          aria-selected="false"
+          tabindex="-1"
+          data-track-tab="open"
+        >
+          <span class="trackbar__title">Patent-Free Track</span>
+          <span class="trackbar__sub">Open-access · aiming to be completely patent-free</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div id="panel-track-main" role="tabpanel" aria-labelledby="tab-track-main" data-track-panel="main">
+    <div class="container">
       <div class="explain">
         <div class="explain__item">
           <p class="explain__k">What it is</p>
@@ -114,7 +146,6 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
         </div>
       </div>
     </div>
-  </section>
 
   <div class="subnav">
     <div class="container subnav__inner">
@@ -515,6 +546,11 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
       </div>
     </div>
   </section>
+  </div>
+
+  <div id="panel-track-open" role="tabpanel" aria-labelledby="tab-track-open" data-track-panel="open" hidden="until-found">
+    <OpenTrack />
+  </div>
 
   <!-- Changelog -->
   <section class="changelog" id="changelog">
@@ -790,6 +826,58 @@ npm run build</pre>
   window.addEventListener('beforeprint', () => {
     spec.open = true;
   });
+
+  // Top-of-page Track 1 (Main Blueprint) vs Track 2 (Patent-Free Track) switcher.
+  // Selection by activation (updating ?track=open), roving tabindex, and beforematch find-in-page sync.
+  const trackTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-track-tab]')];
+  const trackPanels = [...document.querySelectorAll<HTMLElement>('[data-track-panel]')];
+  const setTrack = (track: string, updateUrl = true) => {
+    const active = track === 'open' ? 'open' : 'main';
+    trackTabs.forEach((btn) => {
+      const on = btn.dataset.trackTab === active;
+      btn.setAttribute('aria-selected', String(on));
+      btn.tabIndex = on ? 0 : -1;
+    });
+    trackPanels.forEach((panel) => {
+      const on = panel.dataset.trackPanel === active;
+      if (on) {
+        panel.removeAttribute('hidden');
+      } else {
+        panel.setAttribute('hidden', 'until-found');
+      }
+    });
+    if (updateUrl) {
+      const url = new URL(location.href);
+      if (active === 'open') url.searchParams.set('track', 'open');
+      else url.searchParams.delete('track');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+  };
+
+  trackTabs.forEach((btn, idx) => {
+    btn.addEventListener('click', () => setTrack(btn.dataset.trackTab ?? 'main', true));
+    btn.addEventListener('keydown', (e) => {
+      let next = -1;
+      if (e.key === 'ArrowRight') next = (idx + 1) % trackTabs.length;
+      else if (e.key === 'ArrowLeft') next = (idx - 1 + trackTabs.length) % trackTabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = trackTabs.length - 1;
+      if (next >= 0) {
+        e.preventDefault();
+        trackTabs[next].focus();
+      }
+    });
+  });
+  trackPanels.forEach((panel) => {
+    panel.addEventListener('beforematch', () => setTrack(panel.dataset.trackPanel ?? 'main', true));
+  });
+  document.querySelector('[data-switch-main]')?.addEventListener('click', () => {
+    setTrack('main', true);
+    document.getElementById('tab-track-main')?.focus();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  const initTrack = new URLSearchParams(location.search).get('track');
+  if (initTrack === 'open') setTrack('open', false);
 </script>
 
 <style>
@@ -803,6 +891,66 @@ npm run build</pre>
   .intro__lead {
     margin-top: 1.125rem;
     max-width: 46rem;
+  }
+  .trackbar {
+    margin-top: 1.75rem;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.5rem;
+    padding: 0.375rem;
+    border-radius: 0.875rem;
+    background: var(--neutral-bg);
+    border: 1px solid var(--line);
+  }
+  .trackbar::-webkit-scrollbar {
+    display: none;
+  }
+  .trackbar__btn {
+    position: relative;
+    flex: none;
+    min-height: 3.5rem;
+    padding: 0.625rem 1.125rem 0.875rem;
+    border: 1px solid transparent;
+    border-radius: 0.625rem;
+    background: transparent;
+    color: var(--body);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .trackbar__btn:hover {
+    color: var(--ink);
+  }
+  .trackbar__btn:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .trackbar__btn[aria-selected='true'] {
+    background: #fff;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .trackbar__btn[aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset: auto 1rem 0.25rem;
+    border-block-end: 3px solid var(--accent);
+    border-radius: 2px;
+  }
+  .trackbar__title {
+    font-size: 0.96875rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .trackbar__sub {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    line-height: 1.3;
   }
   /* Three across, then one, so the row is never two and one. */
   .explain {

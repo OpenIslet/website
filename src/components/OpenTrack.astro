@@ -1,0 +1,361 @@
+---
+// Plain-English Patent-Free Track (Track 2 / IIP-0069 / Gate 46) view for /blueprint?track=open.
+// All odds numbers are pulled directly from src/data/successProbability.ts (zero typed percentages).
+import { openTrackExplain, openTrackDesigns, openTrackSwaps } from '../data/openTrack';
+import { oddsPortfolioScenarios, wholePercent } from '../data/successProbability';
+
+const t2LowExact = oddsPortfolioScenarios.megaWaveTrack2CondLowPct.toFixed(2);
+const t2LowWhole = wholePercent(oddsPortfolioScenarios.megaWaveTrack2CondLowPct);
+const t2HighExact = oddsPortfolioScenarios.megaWaveTrack2CondHighPct.toFixed(2);
+const t2HighWhole = wholePercent(oddsPortfolioScenarios.megaWaveTrack2CondHighPct);
+const t2NoFtoLowExact = oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXPct.toFixed(2);
+const t2NoFtoHighExact = oddsPortfolioScenarios.megaWaveTrack2NoFto13XEligiblePct.toFixed(2);
+
+const chipClass = {
+  pass: 'chip chip--pass',
+  neutral: 'chip',
+  warn: 'chip chip--warn',
+} as const;
+---
+
+<div class="opentrack">
+  <div class="container">
+    <div class="ot-explain">
+      {
+        openTrackExplain.map((item) => (
+          <div class="ot-explain__item">
+            <p class="ot-explain__k">{item.kicker}</p>
+            <h2>{item.heading}</h2>
+            <p>{item.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="ot-section ot-section--tinted" aria-labelledby="ot-designs-h">
+    <div class="container">
+      <p class="eyebrow">Open-access designs</p>
+      <h2 class="h2" id="ot-designs-h">Four ways to avoid commercial monopolies</h2>
+      <p class="lead ot-lead">
+        Each option trades off off-the-shelf convenience against how cleanly it avoids private patents. None has been tested in a lab yet.
+      </p>
+
+      <div class="ot-grid">
+        {
+          openTrackDesigns.map((d) => (
+            <article class="card ot-card">
+              <div class="ot-card__head">
+                <h3>{d.name}</h3>
+                <span class={chipClass[d.badgeKind]}>{d.role}</span>
+              </div>
+              <p class="ot-card__sum pretty">{d.summary}</p>
+              <p class="ot-card__how pretty">{d.how}</p>
+              <p class="ot-card__status footnote">{d.status}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-section" aria-labelledby="ot-swaps-h">
+    <div class="container">
+      <p class="eyebrow">What changed</p>
+      <h2 class="h2" id="ot-swaps-h">What we swapped out from the main blueprint</h2>
+      <p class="lead ot-lead">
+        Keeping the same biological protections while replacing proprietary biotech components with open or expired alternatives.
+      </p>
+
+      <div class="ot-swaps">
+        {
+          openTrackSwaps.map((s) => (
+            <div class="ot-swap">
+              <h3>{s.area}</h3>
+              <p class="ot-swap__row"><span class="ot-swap__lab">Avoids</span> {s.replaced}</p>
+              <p class="ot-swap__row"><span class="ot-swap__lab ot-swap__lab--open">Uses instead</span> {s.openChoice}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-section ot-section--tinted" aria-labelledby="ot-odds-h">
+    <div class="container">
+      <p class="eyebrow">Early odds &amp; roadmap</p>
+      <h2 class="h2" id="ot-odds-h">Honest numbers for the patent-free track</h2>
+      <p class="lead ot-lead">
+        Dropping proprietary tools lowers the starting computer estimate compared with the main six-design benchmark—and leaves the main blueprint untouched.
+      </p>
+
+      <div class="card ot-odds">
+        <div class="ot-odds__head">
+          <div>
+            <p class="ot-odds__k"><strong>Patent-free track (early computer models)</strong></p>
+            <p class="ot-odds__sub">From patient’s own cells alone up to a full multi-design open stack · zero drugs in the pouch</p>
+          </div>
+          <p class="ot-odds__big mono"><span>about</span> {t2LowWhole}%–{t2HighWhole}%</p>
+        </div>
+        <span class="bar ot-odds__bar" aria-hidden="true"><span style={`width:${t2HighWhole}%`}></span></span>
+
+        <dl class="ot-stats">
+          <div>
+            <dt>Patient’s own cells alone</dt>
+            <dd class="mono"><strong>{t2LowExact}%</strong> <span>Works across every ancestry · no donor cloak needed</span></dd>
+          </div>
+          <div>
+            <dt>Open stack (strictly patent-clean)</dt>
+            <dd class="mono"><strong>{t2NoFtoLowExact}%–{t2NoFtoHighExact}%</strong> <span>Adds open universal and academic lines without restricted combos</span></dd>
+          </div>
+          <div>
+            <dt>Upper conditional open model</dt>
+            <dd class="mono"><strong>{t2HighExact}%</strong> <span>Requires optional academic PD-L1 licence and written patent clearance</span></dd>
+          </div>
+        </dl>
+
+        <p class="ot-odds__note footnote">
+          These are computational judgements assuming lab safety checks pass—not lab results or the chance of a cure. Patent timelines are preliminary estimates awaiting written patent-attorney review under Gate 46, and our next design pass aims to close the remaining gaps toward a completely patent-free plan.
+        </p>
+      </div>
+
+      <div class="ot-actions">
+        <a class="btn btn--primary" href="/downloads/docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md" download>Download full open-track dossier</a>
+        <a class="btn btn--quiet" href="/downloads/docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md" download>Download patent-clearance gate (Gate 46)</a>
+        <button type="button" class="btn btn--quiet" data-switch-main>← Back to Main Blueprint</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .ot-explain {
+    margin-top: 2.25rem;
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  @media (max-width: 56em) {
+    .ot-explain {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .ot-explain__item {
+    padding-top: 0.25rem;
+    border-top: 3px solid var(--accent);
+  }
+  .ot-explain__k {
+    margin-top: 0.875rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .ot-explain__item h2 {
+    margin-top: 0.25rem;
+    font-size: 1.1875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .ot-explain__item p:last-child {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  .ot-section {
+    padding-block: clamp(2.75rem, 5vw, 4.25rem);
+    border-top: 1px solid var(--line);
+  }
+  .ot-section--tinted {
+    background: #fff;
+  }
+  .ot-lead {
+    margin-top: 0.75rem;
+    max-width: 46rem;
+  }
+
+  .ot-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  @media (max-width: 52em) {
+    .ot-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .ot-card {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .ot-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .ot-card__head h3 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .ot-card__sum {
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .ot-card__how {
+    font-size: 0.9375rem;
+    color: var(--body);
+  }
+  .ot-card__status {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .ot-swaps {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+  }
+  @media (max-width: 52em) {
+    .ot-swaps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .ot-swap {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .ot-swap h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .ot-swap__row {
+    font-size: 0.96875rem;
+    color: var(--body);
+  }
+  .ot-swap__lab {
+    display: inline-block;
+    margin-right: 0.375rem;
+    padding: 0.0625rem 0.4375rem;
+    border-radius: 0.3125rem;
+    background: var(--neutral-bg);
+    color: var(--ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .ot-swap__lab--open {
+    background: var(--pass-bg);
+    color: var(--pass);
+  }
+
+  .ot-odds {
+    margin-top: 2rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  .ot-odds__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+  .ot-odds__k {
+    font-size: 1.0625rem;
+    color: var(--ink);
+  }
+  .ot-odds__sub {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .ot-odds__big {
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .ot-odds__big span {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-right: 0.25rem;
+  }
+  .ot-odds__bar {
+    display: block;
+    margin-top: 1rem;
+    height: 0.5625rem;
+    border-radius: 999px;
+    background: var(--neutral-bg);
+    overflow: hidden;
+  }
+  .ot-odds__bar > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+  }
+  .ot-stats {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+  @media (max-width: 56em) {
+    .ot-stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .ot-stats dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .ot-stats dd {
+    margin-top: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .ot-stats dd strong {
+    font-size: 1.125rem;
+    color: var(--ink);
+  }
+  .ot-stats dd span {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .ot-odds__note {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .ot-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+</style>
