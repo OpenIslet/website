@@ -197,14 +197,22 @@ export interface PortfolioScenarios {
   megaWaveTristateH2092HeldLowPct: number;
   /** Tri-state HOLD-aware 2,304-state EV upper endpoint holding Design D H2 = 0.92 fixed (p5b = 0.00). */
   megaWaveTristateH2092HeldHighPct: number;
-  /** Parallel Track-2 (IIP-0069 / GATE-46-FTO) conditional scenario modeling lower bound (Track 2A). */
+  /** Parallel Track-2 (IIP-0069 / GATE-46-FTO) conditional scenario modeling lower bound (Track 2A modular). */
   megaWaveTrack2CondLowPct: number;
-  /** Parallel Track-2 (IIP-0069 / GATE-46-FTO) conditional scenario modeling upper bound (Track 2C-3). */
+  /** Parallel Track-2 (IIP-0069 / GATE-46-FTO) Track 2A locked figure. */
+  megaWaveTrack2CondLowLockedPct: number;
+  /** Parallel Track-2 (IIP-0069 / GATE-46-FTO) conditional scenario modeling upper bound (Track 2C-3 modular). */
   megaWaveTrack2CondHighPct: number;
-  /** Parallel Track-2 paired FTO-13-excluded T2C-3-noFTO13 endpoint (X-eligible). */
+  /** Parallel Track-2 (IIP-0069 / GATE-46-FTO) Track 2C-3 locked figure. */
+  megaWaveTrack2CondHighLockedPct: number;
+  /** Parallel Track-2 paired FTO-13-excluded T2C-3-noFTO13 endpoint (X-eligible modular). */
   megaWaveTrack2NoFto13XEligiblePct: number;
-  /** Parallel Track-2 paired FTO-13-excluded T2C-3-noFTO13 endpoint (no-X universal). */
+  /** Parallel Track-2 paired FTO-13-excluded T2C-3-noFTO13 endpoint (X-eligible locked). */
+  megaWaveTrack2NoFto13XEligibleLockedPct: number;
+  /** Parallel Track-2 paired FTO-13-excluded T2C-3-noFTO13 endpoint (no-X universal modular). */
   megaWaveTrack2NoFto13NoXPct: number;
+  /** Parallel Track-2 paired FTO-13-excluded T2C-3-noFTO13 endpoint (no-X universal locked). */
+  megaWaveTrack2NoFto13NoXLockedPct: number;
 }
 
 const KINDS: readonly string[] = ['shown', 'partial', 'unknown'];
@@ -323,9 +331,13 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   megaWaveTristateH2092HeldLowPct: percent(rawScenarios?.megaWaveTristateH2092HeldLowPct ?? 64.11, 'portfolioScenarios.megaWaveTristateH2092HeldLowPct'),
   megaWaveTristateH2092HeldHighPct: percent(rawScenarios?.megaWaveTristateH2092HeldHighPct ?? 64.32, 'portfolioScenarios.megaWaveTristateH2092HeldHighPct'),
   megaWaveTrack2CondLowPct: percent(rawScenarios?.megaWaveTrack2CondLowPct ?? 43.77, 'portfolioScenarios.megaWaveTrack2CondLowPct'),
+  megaWaveTrack2CondLowLockedPct: percent(rawScenarios?.megaWaveTrack2CondLowLockedPct ?? 39.04, 'portfolioScenarios.megaWaveTrack2CondLowLockedPct'),
   megaWaveTrack2CondHighPct: percent(rawScenarios?.megaWaveTrack2CondHighPct ?? 63.43, 'portfolioScenarios.megaWaveTrack2CondHighPct'),
+  megaWaveTrack2CondHighLockedPct: percent(rawScenarios?.megaWaveTrack2CondHighLockedPct ?? 61.42, 'portfolioScenarios.megaWaveTrack2CondHighLockedPct'),
   megaWaveTrack2NoFto13XEligiblePct: percent(rawScenarios?.megaWaveTrack2NoFto13XEligiblePct ?? 61.80, 'portfolioScenarios.megaWaveTrack2NoFto13XEligiblePct'),
+  megaWaveTrack2NoFto13XEligibleLockedPct: percent(rawScenarios?.megaWaveTrack2NoFto13XEligibleLockedPct ?? 59.81, 'portfolioScenarios.megaWaveTrack2NoFto13XEligibleLockedPct'),
   megaWaveTrack2NoFto13NoXPct: percent(rawScenarios?.megaWaveTrack2NoFto13NoXPct ?? 59.81, 'portfolioScenarios.megaWaveTrack2NoFto13NoXPct'),
+  megaWaveTrack2NoFto13NoXLockedPct: percent(rawScenarios?.megaWaveTrack2NoFto13NoXLockedPct ?? 53.34, 'portfolioScenarios.megaWaveTrack2NoFto13NoXLockedPct'),
 };
 
 export const oddsGates: OddsGate[] = data.gates.map((g, i) => {

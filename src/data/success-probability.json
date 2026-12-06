@@ -86,9 +86,13 @@
     "megaWaveTristateH2092HeldLowPct": 64.11,
     "megaWaveTristateH2092HeldHighPct": 64.32,
     "megaWaveTrack2CondLowPct": 43.77,
+    "megaWaveTrack2CondLowLockedPct": 39.04,
     "megaWaveTrack2CondHighPct": 63.43,
+    "megaWaveTrack2CondHighLockedPct": 61.42,
     "megaWaveTrack2NoFto13XEligiblePct": 61.80,
-    "megaWaveTrack2NoFto13NoXPct": 59.81
+    "megaWaveTrack2NoFto13XEligibleLockedPct": 59.81,
+    "megaWaveTrack2NoFto13NoXPct": 59.81,
+    "megaWaveTrack2NoFto13NoXLockedPct": 53.34
   },
   "gates": [
     {

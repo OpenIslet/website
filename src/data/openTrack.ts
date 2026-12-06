@@ -24,6 +24,46 @@ export interface OpenTrackSwap {
   openChoice: string;
 }
 
+export interface OpenTrackArmOdds {
+  id: string;
+  name: string;
+  sub: string;
+  group: 'core' | 'regional';
+  /** Per-hurdle percentages [H1, H2, H3, H4] on home route (PD-L1-free baseline, receipt_iip0069.json). */
+  hurdles: [number, number, number, number];
+}
+
+export const openTrackArmOdds: OpenTrackArmOdds[] = [
+  {
+    id: 'd-open',
+    name: 'Design D-Open',
+    sub: 'Patient’s own cells · omental fold-back',
+    group: 'core',
+    hurdles: [78, 92, 68, 80],
+  },
+  {
+    id: 'o-null',
+    name: 'Design O-Null',
+    sub: 'Off-patent universal · removable pouch',
+    group: 'core',
+    hurdles: [88, 80, 72, 72],
+  },
+  {
+    id: 'x-open',
+    name: 'Design X-Open',
+    sub: 'Academic HLA-C universal · removable pouch',
+    group: 'regional',
+    hurdles: [82, 82, 68, 72],
+  },
+  {
+    id: 'o-haplo',
+    name: 'Design O-Haplo',
+    sub: 'Matched donor bank · removable pouch',
+    group: 'regional',
+    hurdles: [75, 45, 64, 72],
+  },
+];
+
 export const openTrackExplain: OpenTrackExplain[] = [
   {
     kicker: 'Why a separate track',
