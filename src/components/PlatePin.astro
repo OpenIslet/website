@@ -1,0 +1,13 @@
+---
+interface Props { x: number; y: number; path: string; note: number; design: string; label: string; solid?: boolean }
+const {x,y,path,note,design,label,solid = false} = Astro.props;
+---
+<path d={path} fill="none" stroke="#ffdb92" stroke-width="1.45" aria-hidden="true"/>
+<a class:list={[{solid}]} href={`#${design}-note-${note}`} aria-label={`Read note ${note}. ${label}`}>
+  <circle cx={x} cy={y} r="11" fill="#1c305d" stroke="#ffe1a4" stroke-width="1.7"/>
+  <text x={x} y={y+.5} text-anchor="middle" dominant-baseline="central" fill="#fff1d1" font-size="13" font-weight="600">{note}</text>
+  <rect x={x-18} y={y-18} width="36" height="36" fill="transparent"/>
+</a>
+<style>a:focus circle,a:hover circle{stroke:white;stroke-width:3;fill:#6c4c22}
+.solid circle{fill:#ffbf47;stroke:#192575;stroke-width:2.4}.solid text{fill:#142071}.solid:hover circle,.solid:focus-visible circle{fill:white;stroke:#8ba1ff}
+</style>

@@ -127,7 +127,7 @@ test('Idea Graveyard parity and downloadable protocol/Pareto JSONs stay locked a
   const gyCards = readJson('src/data/graveyard.json');
   const gyRepo = readJson('src/data/idea_graveyard_v0.5.json');
   const assets = readJson('src/data/assets.json');
-  const siteTs = read('src/data/site.ts');
+  const technicalSources = read('src/data/technical-sources.json');
 
   const gridCount = gyRepo.graveyard_entries.length;
   const offGridCount = gyRepo.off_grid_molecular_dead_end_guardrails?.guardrails?.length ?? 0;
@@ -158,10 +158,10 @@ test('Idea Graveyard parity and downloadable protocol/Pareto JSONs stay locked a
     assert.ok(assetPaths.has(reqPath), `src/data/assets.json must expose ${reqPath} on /blueprint#data`);
     assert.ok(existsSync(join(root, 'public/downloads', reqPath)), `public/downloads/${reqPath} must exist`);
   }
-  assert.match(siteTs, /islet1_combinatorial_pareto_and_ladder_v0\.8\.0\.json/, 'src/data/site.ts technicalSources should list the Pareto/ladder summary JSON');
-  assert.match(siteTs, /hip_core_fractional_factorial_v0\.6\.2\.json/, 'src/data/site.ts technicalSources should list the 36-run Stage-0 protocol JSON');
-  assert.match(siteTs, /islet1_multiparadigm_portfolio_v0\.8\.0\.json/, 'src/data/site.ts technicalSources should list the 4-arm Design Y portfolio JSON');
-  assert.match(siteTs, /islet1_5arm_autologous_portfolio_v0\.8\.0\.json/, 'src/data/site.ts technicalSources should list the 5-arm autologous D1b-Auto portfolio JSON');
+  assert.match(technicalSources, /islet1_combinatorial_pareto_and_ladder_v0\.8\.0\.json/, 'The technical source list should list the Pareto/ladder summary JSON');
+  assert.match(technicalSources, /hip_core_fractional_factorial_v0\.6\.2\.json/, 'The technical source list should list the 36-run Stage-0 protocol JSON');
+  assert.match(technicalSources, /islet1_multiparadigm_portfolio_v0\.8\.0\.json/, 'The technical source list should list the 4-arm Design Y portfolio JSON');
+  assert.match(technicalSources, /islet1_5arm_autologous_portfolio_v0\.8\.0\.json/, 'The technical source list should list the 5-arm autologous D1b-Auto portfolio JSON');
 });
 
 test('zero stale hardcoded CEG or corpus counts remain across website and connector sources', () => {

@@ -1,0 +1,125 @@
+---
+import OpenDesignBlueprint from './OpenDesignBlueprint.astro';
+import WiderAccessSymbols from './WiderAccessSymbols.astro';
+import { openTrackDesigns, type OpenDesignId } from '../data/openTrack';
+
+const drawings = {
+  'd-open': {
+    code: 'D-Open', symbol: 'self-art', source: 'Own cells',
+    caption: 'D-Open would use lab-grown islets made from the person’s own cells. The graft would sit on the surface of the omentum, a sheet of tissue inside the abdomen, which would fold over it.',
+  },
+  'o-haplo': {
+    code: 'O-Haplo', symbol: 'matched-art', source: 'Matched bank',
+    caption: 'O-Haplo would use islets made from a donor whose tissue type matches the recipient. The graft would sit in a flat, porous pouch that could be removed.',
+  },
+  'x-open': {
+    code: 'X-Open', symbol: 'selected-art', source: 'Licensed bank',
+    caption: 'X-Open would use a selected donor line under a university licence. The islets would sit in a flat, porous removable pouch.',
+  },
+  'o-null': {
+    code: 'O-Null', symbol: 'future-art', source: 'Future bank',
+    caption: 'O-Null proposes a shared donor product for many recipients. The islets would sit in a flat, porous removable pouch.',
+  },
+} satisfies Record<OpenDesignId, { code: string; symbol: string; source: string; caption: string }>;
+
+const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.id] }));
+---
+<WiderAccessSymbols />
+<div class="explorer" data-access-plates>
+  <nav class="selector" aria-label="Choose an open design">
+    {designs.map(d => (
+      <a href={`#${d.id}`} id={`tab-${d.id}`}><strong>{d.code}</strong><span>{d.source}</span></a>
+    ))}
+  </nav>
+  {designs.map(d => {
+    const fold = d.id === 'd-open';
+    return (
+      <section id={d.id} data-plate aria-label={d.code}>
+        <OpenDesignBlueprint id={d.id} code={d.code} role={d.role} />
+        <figure class="concept" id={`${d.id}-concept`} aria-labelledby={`${d.id}-concept-title`}>
+          <figcaption>
+            <h4 id={`${d.id}-concept-title`}>Concept view</h4>
+            <p>{d.caption}{fold && <> <span id="d-open-note-4" tabindex="-1">A flat, porous removable pouch is the backup option.</span></>}</p>
+          </figcaption>
+          <div class="concept-art">
+            <div class="concept-view" id={`${d.id}-note-1`} tabindex="-1">
+              <svg viewBox="0 20 300 136" aria-hidden="true"><use href={`#${d.symbol}`} /></svg>
+              <span>{d.source}</span>
+            </div>
+            <div class="concept-view">
+              <svg viewBox="0 20 306 136" role="img" aria-label={fold ? 'Torso locator and a folded omentum with a thin graft on its surface' : 'Flat pouch with open pores and capillaries at its wall'}>
+                <use href={fold ? '#fold-art' : '#pouch-art'} />
+              </svg>
+              <span id={`${d.id}-note-2`} tabindex="-1">{fold ? 'Omental fold' : 'Porous pouch'}</span>
+              <small id={`${d.id}-note-3`} tabindex="-1">{fold ? 'Graft on the inner surface' : 'Vessels reach the outer wall'}</small>
+            </div>
+            {fold && <a class="backup" href="#d-open-note-4">
+              <svg viewBox="12 43 176 90" aria-hidden="true"><use href="#pouch-art" /></svg>
+              Backup option · flat porous removable pouch
+            </a>}
+          </div>
+        </figure>
+      </section>
+    );
+  })}
+</div>
+<script>
+  for (const root of document.querySelectorAll('[data-access-plates]')) {
+    const nav = root.querySelector('nav')!;
+    const tabs = [...nav.querySelectorAll('a')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-plate]')];
+    nav.setAttribute('role','tablist');
+    for (const [i, tab] of tabs.entries()) {
+      tab.setAttribute('role','tab'); tab.setAttribute('aria-controls',panels[i].id);
+      panels[i].setAttribute('role','tabpanel'); panels[i].setAttribute('aria-labelledby',tab.id);
+    }
+    function select(index: number) {
+      tabs.forEach((tab,i) => {tab.tabIndex=i===index?0:-1; tab.setAttribute('aria-selected',String(i===index)); panels[i].hidden=i!==index;});
+    }
+    function sync() {
+      const target=document.getElementById(location.hash.slice(1))?.closest<HTMLElement>('[data-plate]');
+      if (target && panels.includes(target)) select(panels.indexOf(target));
+    }
+    function activate(i:number) {
+      select(i);
+      if(location.hash!=='#'+panels[i].id) history.pushState(null,'','#'+panels[i].id);
+    }
+    tabs.forEach((tab,i) => {
+      tab.addEventListener('click',e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return; e.preventDefault();activate(i);});
+      tab.addEventListener('keydown',e=>{
+        const row=matchMedia('(max-width: 640px)').matches?2:1;
+        const next=({ArrowRight:i+1,ArrowLeft:i-1,ArrowDown:i+row,ArrowUp:i-row,Home:0,End:tabs.length-1,' ':i} as Record<string,number>)[e.key];
+        if(next===undefined)return;
+        e.preventDefault();const idx=(next+tabs.length)%tabs.length;activate(idx);tabs[idx].focus();
+      });
+    });
+    select(0);sync();
+    window.addEventListener('hashchange',()=>{if(!location.hash)select(0);else sync();});
+  }
+</script>
+<style>
+  .selector {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .4rem; margin-bottom: .625rem;}
+  .selector a {display: grid; align-content: center; min-height: 3rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--ink); text-decoration: none;}
+  .selector a[aria-selected=true] {background: #20355d; color: white; border-color: #20355d;}
+  .selector span {font-size: .83rem;}
+  .selector a:focus-visible, .backup:focus-visible {outline: 3px solid var(--accent); outline-offset: 2px;}
+  [data-plate], .concept :target {scroll-margin-top: 4.75rem;}
+  .concept {display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); align-items: center; gap: clamp(.85rem, 2.4vw, 2.2rem); margin: .7rem 0 0; padding: clamp(.85rem, 1.6vw, 1.3rem); border: 1px solid var(--line); border-radius: .72rem; background: white;}
+  .concept h4 {margin: 0 0 .35rem; color: var(--ink); font-size: 1.12rem;}
+  .concept p {margin: 0; max-width: 54ch; color: var(--body); font-size: .95rem; line-height: 1.5;}
+  .concept-art {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); row-gap: .3rem; align-items: start; padding: .55rem .7rem; border-radius: .45rem; background: #192e50; color: #eff4ff;}
+  .concept-view {min-width: 0; text-align: center; font-size: .82rem; font-weight: 600; line-height: 1.3;}
+  .concept-view + .concept-view {border-left: 1px solid #536687;}
+  .concept-view svg {display: block; width: 100%; height: clamp(4.25rem, 6.5vw, 5.7rem);}
+  .concept-view small {display: block; color: #c1cfe9; font-weight: normal; font-size: .75rem;}
+  .backup {grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%; margin: .12rem auto 0; padding: .08rem .4rem; gap: .4rem; border: 1px dashed #9caac4; border-radius: .22rem; color: #ffe5b4; text-decoration: none; font-size: .73rem;}
+  .backup svg {width: 2.4rem; height: 1.35rem; flex: none;}
+  .concept-art :target {outline: 2px solid #ffcf72; outline-offset: 2px;}
+  .concept figcaption :target {background: #ffedbd;}
+  @media(max-width: 40em) {
+    .selector {grid-template-columns: repeat(2,minmax(0,1fr));}
+    .concept {grid-template-columns: 1fr; gap: .65rem;}
+    .concept-art {padding-inline: .35rem;}
+    .concept-view svg {height: 4.35rem;}
+  }
+</style>

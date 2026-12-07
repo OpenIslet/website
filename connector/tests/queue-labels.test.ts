@@ -70,7 +70,7 @@ describe('the design labels', () => {
   });
 
   it('gives no design label when the line is missing, left as the template placeholder, or names no design', async () => {
-    for (const written of [null, '[Design A | Design B | Design X | All three | Both | Neither]', '[Design A | Design B | Design X | Two of them (say which) | All three | None]', '[Design A | Design B | Design X | Two of them (say which) | All three | A roadmap stage (say which)]', 'Design Z', 'not sure', 'Stage 0', 'A roadmap stage (say which)']) {
+    for (const written of [null, '[Design A | Design B | Design X | All three | Both | Neither]', '[Design A | Design B | Design X | Two of them (say which) | All three | None]', '[Design A | Design B | Design X | Two of them (say which) | All three | A roadmap stage (say which)]', 'Design Q', 'not sure', 'Stage 0', 'A roadmap stage (say which)']) {
       const r = await check(written);
       expect(designOf(r.labels), String(written)).toEqual([]);
     }
@@ -148,3 +148,15 @@ describe('the type line, with or without emphasis marks', () => {
   });
 });
 
+
+describe('published wider-access and reference design labels', () => {
+  it('keeps named bank designs distinct from single-letter reference designs', () => {
+    expect(designLabels('Design X-Open and Design Z, not D-Open').labels).toEqual(['design:x-open','design:z']);
+    expect(designLabels('O-Haplo and O-Null').labels).toEqual(['design:o-haplo','design:o-null']);
+    expect(designLabels('D-Open and roadmap stage 2').labels).toEqual(['design:d-open','design:roadmap']);
+    for (const family of ['Open designs', 'Patent-free designs', 'Designs for wider access']) {
+      expect(designLabels(family)).toEqual({ labels: ['design:wider-access'], text: 'Open designs' });
+    }
+    expect(designLabels('Both design families').labels).toEqual(['design:both-families']);
+  });
+});

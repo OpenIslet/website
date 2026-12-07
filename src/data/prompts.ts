@@ -40,22 +40,22 @@ export const explorePrompts: ExplorePrompt[] = [
     id: 'weak',
     title: 'Find a weak spot',
     why: 'Ask your AI to play the sceptic.',
-    text: `Read the OpenIslet blueprint using the OpenIslet MCP tools. Act as a sceptical scientist. Compare Design A, Design B and Design X (Islet-X): what is the single weakest point across the three designs, and why? Check it against the studies, and tell me which papers support or contradict your view. Explain it in plain English first, then give the detail. ${scope}`,
-    pasteText: `Read the OpenIslet starter pack I pasted at the start of this chat. Act as a sceptical scientist. Compare Design A, Design B and Design X (Islet-X): what is the single weakest point across the three designs, and why? Check it against the Idea Graveyard in the pack, and tell me which papers support or contradict your view. Explain it in plain English first, then give the detail. ${scope} ${packNote}`,
+    text: `Read the OpenIslet blueprint using the OpenIslet MCP tools. Act as a sceptical scientist. Start with D-Open or another open design. Compare it with one reference design. What is the weakest assumption they share, and why? Check it against the studies, and tell me which papers support or contradict your view. Explain it in plain English first, then give the detail. ${scope}`,
+    pasteText: `Read the OpenIslet starter pack I pasted at the start of this chat. Act as a sceptical scientist. Start with D-Open or another open design. Compare it with one reference design. What is the weakest assumption they share, and why? Check it against the Idea Graveyard in the pack, and tell me which papers support or contradict your view. Explain it in plain English first, then give the detail. ${scope} ${packNote}`,
   },
   {
     id: 'improve',
     title: 'Look for an improvement',
     why: 'Ask for one specific change that would help.',
-    text: `Look for one specific way to improve the OpenIslet blueprint across Design A, Design B or Design X (Islet-X). Tell me which of the five tests it helps, check it against the Idea Graveyard to make sure it has not already been tried and failed, and show the evidence for it. ${scope}`,
-    pasteText: `Using the OpenIslet starter pack I pasted at the start of this chat, look for one specific way to improve the blueprint across Design A, Design B or Design X (Islet-X). Tell me which of the five tests it helps, check it against the Idea Graveyard in the pack to make sure it has not already been tried and failed, and show the evidence for it. ${scope} ${packNote}`,
+    text: `Look for one specific way to improve the OpenIslet blueprint in a named open or reference design. Tell me which of the five tests it helps, check it against the Idea Graveyard to make sure it has not already been tried and failed, and show the evidence for it. ${scope}`,
+    pasteText: `Using the OpenIslet starter pack I pasted at the start of this chat, look for one specific way to improve the blueprint in a named open or reference design. Tell me which of the five tests it helps, check it against the Idea Graveyard in the pack to make sure it has not already been tried and failed, and show the evidence for it. ${scope} ${packNote}`,
   },
   {
     id: 'idea',
     title: 'Test my own idea',
     why: 'Have an idea? Ask your AI to test it honestly.',
-    text: 'I have an idea to improve the OpenIslet blueprint (Design A, Design B or Design X / Islet-X). I think [describe your idea in your own words]. Can you test it? Check it against the studies and the Idea Graveyard, and tell me honestly whether it holds up. Do not just agree with me.',
-    pasteText: `I have an idea to improve the OpenIslet blueprint (Design A, Design B or Design X / Islet-X). I think [describe your idea in your own words]. Using the OpenIslet starter pack I pasted at the start of this chat, can you test it? Check it against the Idea Graveyard in the pack, and tell me honestly whether it holds up. Do not just agree with me. ${packNote}`,
+    text: 'I have an idea to improve the OpenIslet blueprint (for example, D-Open or a reference design). I think [describe your idea in your own words]. Can you test it? Check it against the studies and the Idea Graveyard, and tell me honestly whether it holds up. Do not just agree with me.',
+    pasteText: `I have an idea to improve the OpenIslet blueprint (for example, D-Open or a reference design). I think [describe your idea in your own words]. Using the OpenIslet starter pack I pasted at the start of this chat, can you test it? Check it against the Idea Graveyard in the pack, and tell me honestly whether it holds up. Do not just agree with me. ${packNote}`,
   },
   {
     id: 'paper',
@@ -97,7 +97,7 @@ CLAIM TO TEST
 
 How to review:
 1. Restate the claim in one plain-English sentence. This goes on the "Claim reviewed" line.
-2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in "What I checked"). Which of the five tests does it affect, and does it conflict with the current design (Design A, Design B, Design X, or staged Designs Y/D)? If it is about a roadmap stage, check it against the roadmap instead.
+2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in "What I checked"). Which of the five tests does it affect, and does it conflict with the current design (D-Open, O-Haplo, X-Open, O-Null, or reference A, B, X, Y, D or Z)? If it is about a roadmap stage, check it against the roadmap instead.
 3. Check it against the Idea Graveyard. Has this idea, or one very like it, already been ruled out or flagged as risky?
 4. Check the evidence. Do the cited papers and OpenIslet source passages exist, and do they say what the claim needs them to say? Do not trust any quote, number, or source passage you have not read yourself; mark anything unread as **unverified**. Look for evidence against the claim as hard as you look for evidence for it.
 5. Look for other ways it could fail in the design itself: biology, maths, physics, engineering and safety. Judge the blueprint, not how later lab or clinical stages would be run, unless the claim is about a roadmap stage: then judge it as a change to that stage.
@@ -135,7 +135,7 @@ Write my IIP as a Markdown file called openislet-iip-[short-title].md. If you ca
 **Claim in one sentence:** [What I am claiming]
 **In plain English:** [3 to 5 sentences a person with type 1 diabetes could follow]
 **Affects test:** [1 | 2A | 2B | 3 | 4 | 5 | None (a roadmap IIP), and why]
-**Affects design:** [Design A | Design B | Design X | Two of them (say which) | All three | A roadmap stage (say which)]
+**Affects design:** [Name the design(s): D-Open, O-Haplo, X-Open, O-Null, or a reference design (Design A, Design B, Design X, Design Y, Design D or Design Z). You can also name a design family or a roadmap stage.]
 ## Evidence
 - [Paper title, PubMed ID, and the exact quote, copied word for word]
 ## What I propose changing
@@ -177,7 +177,7 @@ export const draftPreview = [
   { k: 'meta', t: 'Type: Problem found' },
   { k: 'meta', t: 'Claim in one sentence: …' },
   { k: 'meta', t: 'In plain English: …' },
-  { k: 'meta', t: 'Affects test: 3 · Affects design: A (or a roadmap stage)' },
+  { k: 'meta', t: 'Affects test: 3 · Affects design: D-Open (or a roadmap stage)' },
   { k: 'h2', t: 'Evidence' },
   { k: 'li', t: 'Paper title, PubMed ID, exact quote' },
   { k: 'h2', t: 'What I propose changing' },

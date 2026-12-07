@@ -1,11 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import previewLabels from '../data/graveyard-previews.json';
 import CopyBox from '../components/CopyBox.astro';
 import { rules, levelLabel, levelClass, levelMeaning, blockCount, warnCount, testNames } from '../data/graveyard';
 import { pubmed, longDate, startHref } from '../data/site';
 
+const previews: Record<string, string> = previewLabels;
 const checkPrompt = 'Check this design against the OpenIslet Idea Graveyard and explain any problems: [describe your design here]';
-const firstSentence = (s: string) => s.split(/(?<=\.)\s/)[0];
+const firstSentence = (s: string) => {
+  const sentence = s.split(/(?<=[.!?])\s/)[0];
+  const words = sentence.split(/\s+/);
+  return words.length <= 26 ? sentence : words.slice(0, 26).join(' ').replace(/[,;:]$/, '') + '…';
+};
 ---
 
 <Layout
@@ -83,7 +89,7 @@ const firstSentence = (s: string) => s.split(/(?<=\.)\s/)[0];
                     <time class="entry__date" datetime={r.added}>{longDate(r.added)}</time>
                   </span>
                   <span class="entry__title">{r.title}</span>
-                  <span class="entry__why">{firstSentence(r.why)}</span>
+                  <span class="entry__why">{previews[r.id] ?? firstSentence(r.why)}</span>
                   <span class="entry__tests">
                     {r.tests.map((t) => <span class="chip chip--quiet">{testNames[t]}</span>)}
                   </span>
@@ -91,6 +97,7 @@ const firstSentence = (s: string) => s.split(/(?<=\.)\s/)[0];
                 </summary>
 
                 <div class="entry__body">
+                  {r.id === 'GY-040' && <p><span class="chip">Current coating decision</span> The <a href="/contributions#iip-0072">decision in IIP-0072</a> retired pirfenidone and moved deucravacitinib to reserve.</p>}
                   <dl class="entry__grid">
                     <div><dt>The idea</dt><dd>{r.idea}</dd></div>
                     <div><dt>Why it fails</dt><dd>{r.why}</dd></div>
@@ -399,6 +406,7 @@ const firstSentence = (s: string) => s.split(/(?<=\.)\s/)[0];
     color: var(--muted);
   }
   .entry__grid dd {
+    overflow-wrap:anywhere;
     margin: 0.25rem 0 0;
     font-size: 1rem;
     text-wrap: pretty;

@@ -91,9 +91,9 @@ const explainers = [
 
 <section class="section--lg designs" id="designs">
   <div class="container">
-    <p class="eyebrow">Three designs</p>
-    <h2 class="h2 head">Three designs to compare</h2>
-    <p class="lead head__lead">Rather than bet on one idea, the blueprint carries three. Design A is the lead. Lab tests will show which one, or which parts of each, to keep.</p>
+    <p class="eyebrow">Reference designs</p>
+    <h2 class="h2 head">Three starting points for comparison</h2>
+    <p class="lead head__lead">A, B and X are the original reference designs. Design A is their baseline. The <a href="/blueprint">open designs</a> explore alternatives using a person’s own cells or donor banks.</p>
 
     <div class="designs__cards" data-scroll-region data-slider="Design" data-label="The three designs">
       {
@@ -116,7 +116,7 @@ const explainers = [
               ))}
             </ul>
             <p class="scen__weak"><strong>Weakest test in the model:</strong> {testShort[d.weakest]}</p>
-            <a class="textlink" href="/blueprint#designs">See the details →</a>
+            <a class="textlink" href="/blueprint/reference#designs">See the details →</a>
           </article>
         ))
       }
@@ -140,8 +140,8 @@ const explainers = [
         Alongside the three scored core designs above, Stage 0 also carries three unmeasured research concepts paired with a removable peroxide-free pouch (Route 3P) or optional laparoscopic omental bilayer (Route 4): universal <strong>Design Y</strong> (packing all protective genes into one landing site with a second safety switch), patient-derived <strong>Design D</strong> (made from the patient’s own cells for people with strong donor antibodies), and universal <strong>Design Z</strong> (Arm Z-EnSC, built via an endoderm stem-cell intermediate with five multiplexed edits and dual fail-safe switches).
       </p>
       <p class="staged-note__links">
-        <a class="textlink" href="/blueprint#designs">Compare all six designs →</a>
-        <a class="textlink" href="/blueprint#odds">See six-design odds →</a>
+        <a class="textlink" href="/blueprint/reference#designs">Compare all six designs →</a>
+        <a class="textlink" href="/blueprint/reference#odds">See six-design odds →</a>
       </p>
     </aside>
 
@@ -200,7 +200,7 @@ const explainers = [
           <h4>What the scores rest on</h4>
           <p class="pretty">The gene choices and the Idea Graveyard rules are built from the {n(release.counts.studies)} scoring studies ({n(release.counts.findings)} findings), backed by an open <a href="/ceg">Context–Evidence Graph</a> of {n(release.counts.cegStudies)} typed evidence records ({n(release.counts.cegEmpiricalStudies)} primary empirical studies plus {n(release.counts.cegNonEmpiricalStudies)} non-empirical or duplicate records across six classes; {n(release.counts.cegOutcomes)} structured outcomes). Those studies mostly test one or two edits at a time.</p>
           <p class="pretty">What nobody has measured yet is how all the edits in a design behave together inside one cell. No lab tests have been run so far, so the model fills the gap with starting assumptions, and lab results will replace them.</p>
-          <p class="footnote evidence__foot">Scores compare {n(release.counts.designs)} gene combinations on the five tests. {n(release.counts.blocked)} were ruled out because they include an idea our rules block. <a href="/blueprint#odds">See how we estimate the real-world odds →</a></p>
+          <p class="footnote evidence__foot">Scores compare {n(release.counts.designs)} gene combinations on the five tests. {n(release.counts.blocked)} were ruled out because they include an idea our rules block. <a href="/blueprint/reference#odds">See how we estimate the modelled odds →</a></p>
         </div>
       </details>
     </div>

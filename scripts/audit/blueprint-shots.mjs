@@ -60,6 +60,16 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 960, deviceScaleFactor: 2 });
   await page.goto(`http://127.0.0.1:${port}/blueprint`, { waitUntil: 'networkidle0' });
+  // Each open design has an engineering sheet and a smaller concept view immediately below.
+  const openTabs = await page.$$('[data-access-plates] nav a');
+  for (const [index, tab] of openTabs.entries()) {
+    const id = await tab.evaluate(el => el.hash.slice(1));
+    await tab.click();
+    const panel = await page.waitForSelector(`[data-plate][id="${id}"]:not([hidden])`);
+    const filename = index === 0 ? '00_wider_access.png' : `00_${id}.png`;
+    await panel.screenshot({path: path.join(out, filename)});
+  }
+  await page.goto(`http://127.0.0.1:${port}/blueprint/reference`, { waitUntil: 'networkidle0' });
   // Hide sticky subnav during element crops so screenshots show clean section content.
   await page.addStyleTag({ content: '.subnav { position: static !important; }' });
 

@@ -133,17 +133,8 @@ const viewerPayload = JSON.stringify(
                 <p class="sv__meta-sub">{s.subtitle}</p>
               </div>
 
-              <div class="sv__metrics" aria-label="Programmatic audit metrics">
-                {s.metrics.map((m) => (
-                  <div class="sv__metric">
-                    <span class="sv__mk">{m.k}</span>
-                    <span class={`sv__mv sv__mv--${m.status}`}>{m.v}</span>
-                  </div>
-                ))}
-              </div>
-
               <div class="sv__legend-block">
-                <p class="sv__kicker">Chain legend</p>
+                <p class="sv__kicker">Colour key · protein chains</p>
                 <ul class="sv__legend">
                   {s.chains.map((c) => (
                     <li>
@@ -172,6 +163,16 @@ const viewerPayload = JSON.stringify(
                 </ul>
               </div>
 
+              <p>These computer tests show how the model behaved. Binding and activity still need lab measurements.</p>
+              <div class="sv__metrics" aria-label="Programmatic audit metrics">
+                {s.metrics.map((m) => (
+                  <div class="sv__metric">
+                    <span class="sv__mk">{m.k}</span>
+                    <span class={`sv__mv sv__mv--${m.status}`}>{m.v}</span>
+                  </div>
+                ))}
+              </div>
+
               <div class="sv__notes">
                 <p>{s.notes}</p>
               </div>
@@ -179,7 +180,7 @@ const viewerPayload = JSON.stringify(
               <div class="sv__seq-block">
                 <div class="sv__seq-head">
                   <p class="sv__kicker">Designed sequence ({s.binderSeq.length} aa)</p>
-                  <a class="sv__dl-cif" href={s.cifUrl} download>
+                  <a class="sv__dl-cif" href={s.cifUrl} download aria-label={`Download coordinates for ${s.title} (.cif)`}>
                     Download .cif
                   </a>
                 </div>

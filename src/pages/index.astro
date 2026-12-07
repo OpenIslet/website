@@ -5,7 +5,6 @@ import ProblemSection from '../components/ProblemSection.astro';
 import FiveTests from '../components/FiveTests.astro';
 import BuildLayers from '../components/BuildLayers.astro';
 import Designs from '../components/Designs.astro';
-import HelpSection from '../components/HelpSection.astro';
 import GoalSection from '../components/GoalSection.astro';
 import Doors from '../components/Doors.astro';
 import LatestIips from '../components/LatestIips.astro';
@@ -48,7 +47,7 @@ const pillars = [
   current="home"
 >
   <!-- First on the page, so after the film the keyboard carries on from the top of the page, not from the footer. -->
-  <FilmIntro auto />
+  <FilmIntro />
 
   <!-- Hero -->
   <section class="hero on-dark">
@@ -68,20 +67,20 @@ const pillars = [
     <div class="container hero__inner">
       <div class="hero__copy">
         <p class="hero__eyebrow">Project Islet-1</p>
-        <h1>Help develop an open blueprint to accelerate a cure for type&nbsp;1 diabetes</h1>
+        <h1>An open blueprint for a drug-free type&nbsp;1 diabetes cure</h1>
         <p class="hero__lead">
-          We are designing a personalised cure that aims to work without anti-rejection drugs, and we are doing it in the open.
-          <a class="hero__goal" href="#goal">Our goal: {goal.short}.</a>
+          We’re at the computer-design stage. Lab testing comes next.
+          <a class="hero__goal" href="#goal">Our founder’s goal is to {goal.short}.</a>
           Anyone can help, with the AI tools they already have.
         </p>
         <div class="hero__cta">
           <a class="btn btn--light" href={`${startHref}#step-1`}>Start here</a>
-          <a class="textlink textlink--dark" href="/blueprint">See the blueprint →</a>
+          <a class="textlink textlink--dark" href="/blueprint">Explore the open designs →</a>
         </div>
         <a class="textlink textlink--dark filmlink" href={film.large} data-film-open>
           <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 6.5v7l5.5-3.5z" fill="currentColor"></path></svg>
           Watch the launch film ({film.minutes} min)
-        </a>
+        </a> <a class="textlink textlink--dark" href="/launch-film-transcript">Read the transcript</a>
       </div>
 
       <figure class="hero__art">
@@ -133,7 +132,7 @@ const pillars = [
 
   {/* The invitation comes as soon as a visitor knows what the cure is, with the newest changes above it as proof of life. */}
   <LatestIips />
-  <HelpSection />
+  <section id="help" class="container home-help"><span id="help-ai"></span><span id="help-lab"></span><h2 class="h2">Help improve a design</h2><p>Give the blueprint to your AI, investigate one question, then ask a fresh chat to review what you found.</p><a class="textlink" href="/start">Follow the six steps →</a></section>
 
   <!-- How it works -->
   <section class="pillars">
@@ -175,6 +174,7 @@ const pillars = [
 </Layout>
 
 <style>
+  .home-help {padding-block:2rem}.home-help p{margin-block:.6rem;max-width:62ch}
   .closing {
     padding-block: clamp(2.5rem, 5vw, 3.5rem);
     background: var(--tint);

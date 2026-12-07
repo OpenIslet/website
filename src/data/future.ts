@@ -173,7 +173,7 @@ export const scenarios: readonly ScenarioEndpointSummary[] = [
 export const setbackModes: readonly SetbackDistribution[] = [
   {
     id: 'shared',
-    label: 'Shared causes (realistic lab)',
+    label: 'Shared delays',
     caption:
       'When setbacks share a root cause — one stubborn cell batch or one busy cleanroom — about 62 runs in 100 need at least one repeat and 10 need four or more, widening the middle range to 35–45 months.',
     cleanCount: 38,
@@ -415,7 +415,7 @@ export const horizon3Padlocks: readonly HorizonPadlock[] = [
     title: 'Lock 1 — Reaching only the pancreas safely (and reversibly)',
     wallSummary:
       'In our delivery planning model, ordinary bloodstream nanoparticles land 100–1,000x more in the liver than the pancreas, short-lived RNA washes out without leaving a permanent safety switch, and clearing stray cells inside an enzyme-rich pancreas risks acute pancreatitis.',
-    testbedTitle: 'Zero-patient-risk lab test: warm-perfused declined donor organs',
+    testbedTitle: 'Lab test outside the body: warm-perfused declined donor organs',
     testbedSummary:
       'Keep human donor pancreata declined for transplant alive on a warm perfusion pump to test local duct delivery of AI-designed, short-lived cell-selective RNA logic gates — measuring target-versus-non-target cell expression and digestive enzymes inside the human organ (paired with liver/systemic models to check organ ratios).',
     stopRule: 'Hold unless local human-organ selectivity and paired liver-comparison studies reach >=100:1 pancreas-to-liver targeting with digestive enzymes below 3x baseline.',
@@ -431,7 +431,7 @@ export const horizon3Padlocks: readonly HorizonPadlock[] = [
     title: 'Lock 2 — Teaching autoimmunity to stand down',
     wallSummary:
       'Newly regrown native beta cells carry the person’s own tissue flags, so type 1 diabetes memory T cells will recognise and destroy them again unless paired with proven antigen-specific immune retraining.',
-    testbedTitle: 'Zero-patient-risk lab test: "Lock 2 in a dish" matched T-cell challenge',
+    testbedTitle: 'Lab test outside the body: "Lock 2 in a dish" matched T-cell challenge',
     testbedSummary:
       'Expose newly converted human pancreas cells carrying their natural tissue flags directly to matched islet-reactive T cells in a dish (alongside optional parallel tolerance work on tolerogenic nanoparticles or regulatory T cells that never holds Version 1 hostage).',
     stopRule: 'Bar any in-body native regeneration step if matched T-cell attack exceeds pre-registered bounds.',
@@ -446,7 +446,7 @@ export const horizon3Padlocks: readonly HorizonPadlock[] = [
     title: 'Lock 3 — Growing enough wired islets in a shrunk organ',
     wallSummary:
       'In CT imaging, people with long-standing type 1 diabetes had pancreases about 40% smaller on average than people without diabetes, and scattered insulin-positive cells still need capillaries, nerves, partner cells, and <=3 min low-sugar shut-off.',
-    testbedTitle: 'Zero-patient-risk lab test: removable donor-tissue cartridges & scan calibration',
+    testbedTitle: 'Lab test outside the body: removable donor-tissue cartridges & scan calibration',
     testbedSummary:
       'Place leftover non-islet human donor tissue inside removable test cartridges to measure real conversion rates alongside beta-cell PET tracer scans — testing whether future imaging could track recovery without risky pancreatic biopsies.',
     stopRule: 'Hold Lock 3 unless human tissue reaches >=5% mature working beta-like cells with zero cells left behind on removal.',
@@ -817,7 +817,7 @@ export const pageCopy = {
         { pmid: '39120125', citation: 'Yasuda et al. / HESI CT-TRACS, Stem Cells Transl. Med. (2024)', note: 'Multisite droplet digital PCR detecting ~3 stray stem cells per million in shared spiked cardiomyocyte RNA (~10 per million / 1 in 100,000 in site-prepared samples).' },
         { pmid: '32978066', citation: 'Watanabe et al., Cytotherapy (2021)', note: 'Multisite validation of magnetic-enrichment + colony-culture assay detecting 1 residual pluripotent stem cell in 5 million (0.00002%) in spiked reference cells.' },
       ] as readonly StorySource[],
-      appendixSummary: 'For scientists & engineers: open the 100-run setback model, all 6 stage stop rules & schedule math',
+      appendixSummary: 'For scientists & engineers: open the 100-dot illustration of 40,000 simulated schedules, all 6 stage stop rules & schedule math',
     },
 
     ch3: {
@@ -877,7 +877,7 @@ export const pageCopy = {
       paragraphsBeforeFigure: [
         'Look far enough ahead and everyone arrives at the same ultimate dream: a gentle outpatient infusion that coaxes cells already inside your own pancreas to become working, insulin-making islets again — no pocket, no strips, no surgery at all. Animal studies showed years ago that neighbouring pancreatic cells can switch roles when given the right signals ([[Zhou et al., Nature 2008|https://pubmed.ncbi.nlm.nih.gov/18754011/]]; [[Matsuoka et al., Diabetes 2017|https://pubmed.ncbi.nlm.nih.gov/28223284/]]), and cells from donated **human** islets have already been coaxed into releasing insulin when glucose rises and reversing diabetes when grafted into mice ([[Furuyama et al., Nature 2019|https://pubmed.ncbi.nlm.nih.gov/30760930/]]).',
         'Inside a person living with long-standing type 1 diabetes, however, that dream currently hits **three hard biological walls at once**. First, in our delivery planning model, ordinary bloodstream nanoparticles flood the liver 100 to 1,000 times more than the pancreas — and unlike a strip you can slide out, stray edited cells inside a digestive-enzyme-packed pancreas cannot be lifted out safely. Second, newly regrown native beta cells carry your own natural tissue flags, so autoimmune memory T cells will attack them all over again unless paired with **antigen-specific immune retraining** (such as tolerogenic nanoparticles or regulatory T cells, explored on an optional parallel track that never delays Version 1). Third, in one CT study, people with long-standing type 1 diabetes had pancreases **about 40% smaller on average** than people without diabetes ([[Missima et al., Endocrine 2025|https://pubmed.ncbi.nlm.nih.gov/40650727/]]), and scattered insulin-positive cells still need blood vessels, nerves, and partner cells to shut off insulin within 3 minutes when blood sugar drops.',
-        'We draw all three walls below as **shut padlocks of equal weight** — zero progress bars and zero timeline promises. Yet preparing for AI breakthroughs means starting on the testbeds *before* the locks open: pairing **AI-designed, short-lived cell-selective RNA logic gates** (which switch on only inside target pancreatic cells and fade without cutting DNA) with **declined human donor pancreata kept alive on warm perfusion pumps** ([[Parmentier et al., Transpl. Int. 2023|https://pubmed.ncbi.nlm.nih.gov/37252614/]]), matched T-cell dishes, and removable donor-tissue cartridges alongside non-invasive beta-cell imaging tracers ([[Jansen et al., 2024|https://pubmed.ncbi.nlm.nih.gov/39405026/]]; [[Sakaki et al., Diabetes 2026|https://pubmed.ncbi.nlm.nih.gov/41814494/]]) lets labs work on all three locks today at **zero risk to anyone living with type 1 diabetes**.',
+        'We draw all three walls below as **shut padlocks of equal weight** — zero progress bars and zero timeline promises. Yet preparing for AI breakthroughs means starting on the testbeds *before* the locks open: pairing **AI-designed, short-lived cell-selective RNA logic gates** (which switch on only inside target pancreatic cells and fade without cutting DNA) with **declined human donor pancreata kept alive on warm perfusion pumps** ([[Parmentier et al., Transpl. Int. 2023|https://pubmed.ncbi.nlm.nih.gov/37252614/]]), matched T-cell dishes, and removable donor-tissue cartridges alongside non-invasive beta-cell imaging tracers ([[Jansen et al., 2024|https://pubmed.ncbi.nlm.nih.gov/39405026/]]; [[Sakaki et al., Diabetes 2026|https://pubmed.ncbi.nlm.nih.gov/41814494/]]) lets labs work on all three locks today **without exposing anyone living with type 1 diabetes to an experimental treatment**.',
       ],
       sourcesLabel: 'Peer-reviewed studies cited in Chapter 5 (7)',
       sources: [
@@ -885,7 +885,7 @@ export const pageCopy = {
         { pmid: '28223284', citation: 'Matsuoka et al., Diabetes (2017)', note: 'Conversion of pancreatic islet progenitors and committed alpha cells into insulin-producing beta cells.' },
         { pmid: '30760930', citation: 'Furuyama et al., Nature (2019)', note: 'Reprogrammed human donor islet alpha cells secreting insulin in response to glucose and reversing diabetes in mice.' },
         { pmid: '40650727', citation: 'Missima et al., Endocrine (2025)', note: 'CT imaging study showing pancreases ~40% smaller on average in established T1D (53.2 vs 87.4 mL across 135 established T1D vs 61 controls; 150 total scans including 15 pre-diagnosis).' },
-        { pmid: '37252614', citation: 'Parmentier et al., Transpl. Int. (2023)', note: 'Normothermic ex vivo machine perfusion keeping declined human donor pancreata viable for zero-patient-risk intra-organ testing.' },
+        { pmid: '37252614', citation: 'Parmentier et al., Transpl. Int. (2023)', note: 'Normothermic ex vivo machine perfusion keeping declined human donor pancreata viable for outside-the-body intra-organ testing.' },
         { pmid: '39405026', citation: 'Jansen et al., EJNMMI Res. (2024)', note: 'Ex vivo validation of radiolabelled exendin aligning with insulin-positive regions in human pancreas tissue.' },
         { pmid: '41814494', citation: 'Sakaki et al., Diabetes (2026)', note: 'Quantitative beta-cell mass PET imaging showing lower pancreatic uptake in people with type 1 diabetes.' },
       ] as readonly StorySource[],
@@ -960,7 +960,7 @@ export const pageCopy = {
   setbacks: {
     heading: 'Why setbacks arrive in bunches (100-dot view of 40,000 simulated runs)',
     intro:
-      'These 100 dots are a rounded view of 40,000 simulated lab schedules from Month 0. Because real steps share donor cells and cleanrooms, repeats cluster together unless closed isolator steps decouple room queues.',
+      'Each dot represents about 1% of the outcomes across 40,000 simulated schedules starting at Month 0. Because real steps share donor cells and cleanrooms, repeats cluster together unless closed isolator steps decouple room queues.',
     legend: 'How setbacks are modelled',
     cleanLabel: 'runs need zero repeats',
     moderateLabel: 'runs need 1 to 3 repeats',

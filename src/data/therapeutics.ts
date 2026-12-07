@@ -201,7 +201,7 @@ export const releaseMeta = {
   openfold3Version: '0.5.1 (OpenBind-0)',
   openmmVersion: snapshot.provenance.runtime_lineage.openmm_md.openmm_version_r2_and_v1_3,
   bundleBase: BUNDLE_BASE,
-  standaloneViewerHref: `${BUNDLE_BASE}/viewer/openislet_foundry_3d_viewer.html`,
+  standaloneViewerHref: '/therapeutics/viewer.html',
   noticesHref: `${BUNDLE_BASE}/THIRD_PARTY_NOTICES.txt`,
   licenseHref: `${BUNDLE_BASE}/LICENSE.txt`,
   manifestHref: `${BUNDLE_BASE}/SHA256SUMS.txt`,

@@ -1,7 +1,8 @@
 ---
 // Plain-English Patent-Free Track (Track 2 / IIP-0069 / Gate 46) view for /blueprint?track=open.
 // Mirrors the Main Blueprint modular odds card layout; all percentages come from successProbability.ts & openTrack.ts.
-import { openTrackExplain, openTrackDesigns, openTrackSwaps, openTrackArmOdds } from '../data/openTrack';
+import WiderAccessFigure from './WiderAccessFigure.astro';
+import { openTrackDesigns, openTrackSwaps, openTrackArmOdds } from '../data/openTrack';
 import { combine, oddsPortfolioScenarios, wholePercent } from '../data/successProbability';
 
 const mainHeadlineWhole = wholePercent(oddsPortfolioScenarios.wave7SixArmCentralModularPct);
@@ -37,27 +38,21 @@ const chipClass = {
 ---
 
 <div class="opentrack">
-  <div class="container">
-    <div class="ot-explain">
-      {
-        openTrackExplain.map((item) => (
-          <div class="ot-explain__item">
-            <p class="ot-explain__k">{item.kicker}</p>
-            <h2>{item.heading}</h2>
-            <p>{item.body}</p>
-          </div>
-        ))
-      }
+  <section class="container ot-explorer" aria-labelledby="wider-h">
+    <div class="ot-tools">
+      <h2 id="wider-h">Choose a design</h2>
+      <a class="textlink" href="#ot-odds-h">Modelled odds <span aria-hidden="true">↓</span></a>
     </div>
-  </div>
-
+    <WiderAccessFigure />
+    <div class="ot-actions"><a class="textlink" href="/blueprint/reference">Compare the reference designs →</a></div>
+  </section>
   <section class="ot-section ot-section--tinted" aria-labelledby="ot-designs-h">
     <div class="container">
-      <p class="eyebrow">Open-access designs</p>
-      <h2 class="h2" id="ot-designs-h">Four ways to avoid commercial monopolies</h2>
+      <h2 class="h2" id="ot-designs-h">Where each design stands</h2>
       <p class="lead ot-lead">
-        Each option trades off off-the-shelf convenience against how cleanly it avoids private patents. None has been tested in a lab yet.
+        D-Open starts with the person’s own cells. The other three designs use donor cells. Lab testing comes next.
       </p>
+      <p class="footnote ot-licences">The plans (CC BY 4.0) and code (Apache 2.0) are open, but X-Open needs a university licence and O-Null depends on patent expiry and clearance.</p>
 
       <div class="ot-grid">
         {
@@ -80,9 +75,9 @@ const chipClass = {
   <section class="ot-section" aria-labelledby="ot-swaps-h">
     <div class="container">
       <p class="eyebrow">What changed</p>
-      <h2 class="h2" id="ot-swaps-h">What we swapped out from the main blueprint</h2>
+      <h2 class="h2" id="ot-swaps-h">How these designs differ from the reference designs</h2>
       <p class="lead ot-lead">
-        Keeping the same biological protections while replacing proprietary biotech components with open or expired alternatives.
+        These proposals replace several proprietary components. Their performance still needs testing.
       </p>
 
       <div class="ot-swaps">
@@ -102,33 +97,33 @@ const chipClass = {
   <section class="ot-section ot-section--tinted" aria-labelledby="ot-odds-h">
     <div class="container">
       <p class="eyebrow">Odds</p>
-      <h2 class="h2" id="ot-odds-h">Putting the four hurdles together · Patent-Free Track</h2>
+      <h2 class="h2" id="ot-odds-h">What are the modelled odds?</h2>
       <p class="lead ot-lead">
-        Scored with the same modular multi-design math as the main blueprint, across the open designs and two drug-free delivery routes.
+        The model asks whether a cell design and a compatible delivery route could clear all four hurdles.
       </p>
 
       <div class="card ot-sum">
         <p class="ot-scope">
-          These are computational judgements for clearing all four biological hurdles in sequence. They assume the cells and pouch work as designed and pass lab safety checks before any trial, so they are not the chance of a cure.
+          This computer estimate assumes the cells pass their lab safety checks. The chance of a cure is still unknown.
         </p>
 
         <div class="ot-hero">
           <div class="ot-herohead">
             <div class="ot-herotitle">
-              <p class="ot-k"><strong>Open-access designs staged side by side</strong></p>
-              <p class="ot-herosub">D-Open, X-Open and O-Null across two drug-free delivery routes · zero commercial drug coatings or restricted cloak combos</p>
+              <p class="ot-k"><strong>Three open designs, two delivery routes</strong></p>
+              <p class="ot-herosub">D-Open, licence-dependent X-Open and future O-Null across two delivery routes.</p>
             </div>
-            <p class="ot-big mono"><span class="ot-about">about</span> {t2HeadlineWhole}% <span class="ot-mod">(modular · open track)</span></p>
+            <p class="ot-big mono"><span class="ot-about">about</span> {t2HeadlineWhole}% <span class="ot-mod">(modular)</span></p>
           </div>
           <span class="ot-herobar" aria-hidden="true"><span style={`width:${t2HeadlineWhole}%`}></span></span>
 
           <dl class="ot-stats">
             <div>
-              <dt>Patent-clean modular</dt>
-              <dd class="mono"><strong>{t2HeadlineModExact}%</strong> <span>{t2HeadlineLockExact}% locked · full open stack</span></dd>
+              <dt>Three-design model · modular</dt>
+              <dd class="mono"><strong>{t2HeadlineModExact}%</strong> <span>{t2HeadlineLockExact}% locked · three designs</span></dd>
             </div>
             <div>
-              <dt>All ancestries (no X-Open)</dt>
+              <dt>Without X-Open</dt>
               <dd class="mono"><strong>{t2NoXModExact}%</strong> <span>{t2NoXLockExact}% locked · D-Open + O-Null</span></dd>
             </div>
             <div>
@@ -185,8 +180,7 @@ const chipClass = {
         </p>
 
         <div class="ot-notes">
-          <p><strong>What these numbers are.</strong> Computational estimates using the exact same four biological hurdles as the main blueprint. None of these figures is a lab measurement or the chance of a cure.</p>
-          <p><strong>Why about {t2HeadlineWhole}% instead of about {mainHeadlineWhole}%.</strong> Dropping proprietary cloaks, commercial gene editors and drug coatings lowers the starting computer estimate, while keeping the entire track open and drug-free.</p>
+          <p><strong>Why about {t2HeadlineWhole}% instead of about {mainHeadlineWhole}%.</strong> Dropping proprietary cloaks, commercial gene editors and drug coatings lowers the starting computer estimate, while keeping the pouch free of drug coatings.</p>
           <p><strong>Why the headline uses {t2HeadlineModExact}% not {t2UpperModExact}%.</strong> Adding PD-L1 onto universal B2M-null cells lifts the model to {t2UpperModExact}%, but overlaps an existing commercial patent—so the headline leaves it out.</p>
           <p><strong>Aiming to be completely patent-free.</strong> Patent dates are preliminary estimates awaiting written patent-attorney review under Gate 46, and our next design pass aims to replace the remaining bottlenecks.</p>
         </div>
@@ -195,13 +189,26 @@ const chipClass = {
       <div class="ot-actions">
         <a class="btn btn--primary" href="/downloads/docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md" download>Download full open-track dossier</a>
         <a class="btn btn--quiet" href="/downloads/docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md" download>Download patent-clearance gate (Gate 46)</a>
-        <button type="button" class="btn btn--quiet" data-switch-main>← Back to Main Blueprint</button>
+        <a class="btn btn--quiet" href="/blueprint/reference">Compare the reference designs</a>
       </div>
     </div>
   </section>
 </div>
 
 <style>
+  .ot-explorer {padding-bottom: clamp(2rem, 4vw, 3rem);}
+  .ot-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    border-top: 1px solid var(--line);
+    padding-block: .3rem .35rem;
+  }
+  .ot-tools h2 {font-size: clamp(1.125rem, 1.55vw, 1.375rem); line-height: 1.35;}
+  .ot-tools a {gap: .25rem; font-size: .9375rem;}
+  .ot-licences {margin-top: .5rem; max-width: 75ch;}
   .ot-explain {
     margin-top: 2.25rem;
     padding-bottom: clamp(2.5rem, 5vw, 3.5rem);

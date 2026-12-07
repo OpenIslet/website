@@ -32,8 +32,8 @@ const label = `The route to the goal. We are at stage 0, the blueprint. Then lab
     <path d={`M${flagX} 30 H548 L532 54 L548 78 H${flagX} Z`} fill="#f2a93b"></path>
     <text x={flagX + 14} y="64" font-size="30" font-weight="700" fill="#0b1b26">{goal.year}</text>
     <text text-anchor="end" font-size="16" font-weight="600" fill="#fff">
-      <tspan x={flagX - 14} y="50">First person</tspan>
-      <tspan x={flagX - 14} y="69">cured</tspan>
+      <tspan x={flagX - 14} y="50">Founder’s</tspan>
+      <tspan x={flagX - 14} y="69">goal</tspan>
     </text>
 
     <rect x="6" y="118" width="88" height="26" rx="13" fill="#f2a93b"></rect>
@@ -86,7 +86,7 @@ const label = `The route to the goal. We are at stage 0, the blueprint. Then lab
             {i === 0 && <span class="stop__tag">We are here</span>}
             {i === GOAL && (
               <span class="stop__flag">
-                <b>{goal.year}</b> First person cured
+                <b>{goal.year}</b> Founder’s goal
               </span>
             )}
           </li>

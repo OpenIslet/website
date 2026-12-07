@@ -16,6 +16,7 @@ const dated = new Date(`${draft.opens}T00:00:00Z`).toLocaleDateString('en-GB', {
     <div class="container ab__inner">
       <p class="eyebrow">About</p>
       <h1 class="h1 ab__h">Why OpenIslet exists</h1>
+      <p>OpenIslet is now comparing <a href="/blueprint">open designs that aim to be patent-free</a> with its reference designs. Below is Kev’s original launch letter.</p>
       <p class="ab__by"><time datetime={draft.opens}>{dated}</time></p>
       <a class="ab__film" href={film.large} data-film-open>
         <span class="ab__poster">
@@ -26,6 +27,7 @@ const dated = new Date(`${draft.opens}T00:00:00Z`).toLocaleDateString('en-GB', {
         </span>
         <span class="ab__label">Watch the launch film ({film.minutes} min)</span>
       </a>
+      <a class="textlink" href="/launch-film-transcript">Read the launch film transcript</a>
       <div class="ab__body">
         <Content />
         <p class="ab__sign">Kev</p>

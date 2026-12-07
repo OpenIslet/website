@@ -6,9 +6,9 @@ The most important thing to know is that it does get better. Life isn't the same
 
 OpenIslet is a multi-year research project working towards a biological cure. You don't need to figure any of this science out this week — the best thing you can do right now is just take some time to absorb everything and look after your family.
 
-## The single best thing to focus on first
+## What helped our family most
 
-Because any biological cure will take years to reach the clinic, the single highest-impact thing you can do for the short and medium term is getting set up on the best CGM (continuous glucose monitor) and AID (automated insulin delivery) system you can access where you live.
+For our family, what helped most was finding a continuous glucose monitor (CGM) and an automated insulin delivery (AID) system that worked for us. Your diabetes team can walk you through the options available where you live.
 
 Your diabetes team will know the main commercial systems well, and it's also worth doing your own research as options and funding vary a lot by country. To help with that, I built another free site at [type1.science](https://type1.science/) where you can compare CGMs, insulin pumps, commercial AIDs, and DIY options side by side.
 

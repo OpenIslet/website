@@ -260,7 +260,7 @@ const optionMatch = (value: string | undefined, options: string[] | null | undef
 
 export { verdictOf } from './template';
 
-type DesignLetter = 'a' | 'b' | 'x';
+type DesignLetter = 'a' | 'b' | 'x' | 'y' | 'd' | 'z';
 
 /**
  * Which designs a draft says it affects. The template offers "Design A", "Design B", "Design X", "Two of them (say which)" and "All three"
@@ -274,7 +274,7 @@ export function designsNamed(value: string | undefined): { letters: DesignLetter
     .replace(/\(\s*(?:not|excluding|except|without|neither)\b[^)]*\)/gi, ' ')
     .replace(
       new RegExp(
-        `\\b(?:not|excluding|except|without|other\\s+than|rather\\s+than|neither|nor)\\s+(?:${word}\\s+[ABXabx](?:\\s*(?:,|and|or|nor|&|\\/)\\s*(?:${word}\\s+)?[ABXabx])*|islet-x|blueprint\\s+x)\\b`,
+        `\\b(?:not|excluding|except|without|other\\s+than|rather\\s+than|neither|nor)\\s+(?:${word}\\s+[ABXYDZabxydz](?:\\s*(?:,|and|or|nor|&|\\/)\\s*(?:${word}\\s+)?[ABXYDZabxydz])*|islet-x|blueprint\\s+x)\\b`,
         'gi',
       ),
       ' ',
@@ -284,10 +284,10 @@ export function designsNamed(value: string | undefined): { letters: DesignLetter
   if (/\ball three\b/.test(v)) for (const l of ['a', 'b', 'x'] as const) found.add(l);
   // "Design A", "Designs A, B and X", "Design A / Design B". After the first one, a bare letter must be a capital, so an
   // ordinary "a" (as in "Design B and a new promoter") is not taken for Design A.
-  const list = new RegExp(`\\b${word}\\s+([ABXabx])\\b((?:\\s*(?:,|and|And|AND|&|\\/|\\+|or|Or|OR)\\s*(?:${word}\\s+[ABXabx]|[ABX])\\b)*)`, 'g');
+  const list = new RegExp(`\\b${word}\\s+([ABXYDZabxydz])\\b((?:\\s*(?:,|and|And|AND|&|\\/|\\+|or|Or|OR)\\s*(?:${word}\\s+[ABXYDZabxydz]|[ABXYDZ])\\b)*)`, 'g');
   for (const m of stripped.matchAll(list)) {
     found.add(m[1].toLowerCase() as DesignLetter);
-    for (const more of m[2].matchAll(new RegExp(`${word}\\s+([ABXabx])\\b|\\b([ABX])\\b`, 'g'))) found.add((more[1] ?? more[2]).toLowerCase() as DesignLetter);
+    for (const more of m[2].matchAll(new RegExp(`${word}\\s+([ABXYDZabxydz])\\b|\\b([ABXYDZ])\\b`, 'g'))) found.add((more[1] ?? more[2]).toLowerCase() as DesignLetter);
   }
   if (/\b(?:islet-x|blueprint x)\b/.test(v)) found.add('x');
   // Legacy bare "Both" (from when there were only Designs A and B) applies only when no explicit design letters were named,
@@ -296,7 +296,7 @@ export function designsNamed(value: string | undefined): { letters: DesignLetter
     found.add('a');
     found.add('b');
   }
-  const letters = (['a', 'b', 'x'] as const).filter((l) => found.has(l));
+  const letters = (['a', 'b', 'x', 'y', 'd', 'z'] as const).filter((l) => found.has(l));
   return { letters, neither: letters.length === 0 && /\b(?:neither|none)\b/.test(normalise((value ?? '').normalize('NFKC'))) };
 }
 
@@ -318,7 +318,7 @@ export function roadmapNamed(value: string | undefined): string | null {
   // The template's option copied without filling it in says nothing yet.
   if (!v || v.includes('(say which)')) return null;
   const saysRoadmap = /\broadmap\b/.test(v);
-  if (mentionsDesign(value) && designsNamed(value).letters.length && !saysRoadmap) return null;
+  if ((mentionsDesign(value) && designsNamed(value).letters.length || /\b(?:d-open|x-open|o-haplo|o-null)\b/.test(v)) && !saysRoadmap) return null;
   if (/\bnew (?:roadmap )?stage(?![\w-])/.test(v)) return 'Roadmap (a new stage)';
   const stages = [...new Set([...v.matchAll(STAGE_RUN)].flatMap((m) => m[0].match(/\d+/g) ?? []).map(Number))]
     .filter((n) => n >= 1 && n <= LAST_STAGE)
@@ -331,11 +331,31 @@ export function roadmapNamed(value: string | undefined): string | null {
 
 /** The label and the plain wording for the designs or the roadmap stage a draft names, or nothing if it names none. */
 export function designLabels(value: string | undefined): { labels: string[]; text: string | null } {
-  const designs = designOnlyLabels(value);
+  const text = (value ?? '').normalize('NFKC').replace(/[‐‑–—]/g, '-');
+  const openName = /\b(?:D-Open|O-Haplo|X-Open|O-Null)\b/gi;
+  const positive = text.replace(/\(\s*(?:not|excluding|except|without|neither)\b[^)]*\)/gi, ' ')
+    .replace(/\b(?:not|excluding|except|without|rather than|other than|neither|nor)\s+(?:design\s+)?(?:D-Open|O-Haplo|X-Open|O-Null)\b(?:\s*(?:,|and|or|nor)\s*(?:design\s+)?(?:D-Open|O-Haplo|X-Open|O-Null)\b)*/gi, ' ');
+  const open = [...new Set((positive.match(openName) ?? []).map(name => name.toLowerCase()))];
+  const families: [RegExp, string, string][] = [
+    [/\b(?:both (?:design )?families)\b/i, 'both-families', 'Both design families'],
+    [/\b(?:open designs?|patent[- ]free designs?|designs for wider access|wider[- ]access( designs)?|track 2)\b/i, 'wider-access', 'Open designs'],
+    [/\b(?:reference designs|track 1)\b/i, 'reference', 'Reference designs'],
+  ];
+  const family = families.find(([pattern]) => pattern.test(positive));
+  let remainder = text.replace(openName, ' ').replace(/\bboth (?:design )?families\b/gi, ' ');
+  if (open.length) remainder = remainder.replace(/\bboth\b/gi, ' ');
+  const designs = designOnlyLabels(remainder);
+  const extra = open.map(name => ({label: 'design:' + name, title: name[0].toUpperCase() + '-' + name[2].toUpperCase() + name.slice(3)}));
+  if (family && !open.length && !designs.labels.length) extra.push({label: 'design:' + family[1], title: family[2]});
+  if (extra.length) {
+    const names = [...extra.map(item => item.title), ...(designs.text && designs.text !== 'Neither' ? [designs.text] : [])];
+    designs.labels = [...extra.map(item => item.label), ...designs.labels.filter(label => label !== 'design:neither')];
+    designs.text = names.join(' and ');
+  }
   const road = roadmapNamed(value);
   if (!road) return designs;
   // Beside a roadmap stage, "both" or "all three" without the word "design" are about the stages, not the designs.
-  const named = mentionsDesign(value) ? designs.labels.filter((l) => l !== 'design:neither') : [];
+  const named = (mentionsDesign(value) || extra.length > 0) ? designs.labels.filter((l) => l !== 'design:neither') : [];
   return { labels: [...named, 'design:roadmap'], text: named.length ? `${designs.text} and ${road.charAt(0).toLowerCase()}${road.slice(1)}` : road };
 }
 
@@ -346,7 +366,7 @@ function designOnlyLabels(value: string | undefined): { labels: string[]; text: 
   if (key === 'abx') return { labels: ['design:all-three'], text: 'All three' };
   if (key === 'ab') return { labels: ['design:both'], text: 'Both' };
   if (letters.length === 1) return { labels: [`design:${key}`], text: `Design ${key.toUpperCase()}` };
-  if (letters.length === 2) return { labels: letters.map((l) => `design:${l}`), text: `Design ${letters[0].toUpperCase()} and Design ${letters[1].toUpperCase()}` };
+  if (letters.length > 1) return { labels: letters.map(l => 'design:' + l), text: letters.map(l => 'Design ' + l.toUpperCase()).join(' and ') };
   return { labels: [], text: null };
 }
 
@@ -510,7 +530,7 @@ export async function runChecks(bundle: Bundle, cfg: Config, input: DraftInput, 
     id: 'design',
     name: 'Says which design it changes',
     status: namesDesign ? 'pass' : 'amber',
-    detail: namesDesign ? `It says it affects ${named.text}.` : 'It does not name Design A, B or X, or a roadmap stage. An IIP should be a problem with a design or a stage, or a way to improve one: say which on the "Affects design" line.',
+    detail: namesDesign ? `It says it affects ${named.text}.` : 'Name the affected design, design family or roadmap stage on the "Affects design" line.',
   });
 
   // AI tools named

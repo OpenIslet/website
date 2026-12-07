@@ -29,17 +29,18 @@ function makeFixtureCopy() {
   const localR2Ceg = join(root, 'connector', 'bundle', 'islet-1-draft', 'repo', 'files', 'data', 'extracted', 'context_evidence_graph_v1.json');
   const legacyDistCeg = join(localDist, 'downloads', 'data', 'extracted', 'context_evidence_graph_v1.json');
   const localPack = join(localDist, 'openislet-starter-pack.md');
-  const localMetaObj = existsSync(localMeta) ? JSON.parse(readFileSync(localMeta, 'utf8')) : null;
+  const snapshotPath = 'src/data/published-sources.json';
+  const snapshot = JSON.parse(readFileSync(join(root, snapshotPath), 'utf8'));
   const localPackText = existsSync(localPack) ? readFileSync(localPack, 'utf8') : '';
   const localReady =
     existsSync(localDist) &&
     existsSync(localMeta) &&
     existsSync(localR2Ceg) &&
     !existsSync(legacyDistCeg) &&
-    typeof localMetaObj?.generation === 'string' &&
-    localPackText.includes(localMetaObj.generation);
+    localPackText.includes(snapshot.generation) && localPackText.includes('## Open designs');
 
   if (localReady) {
+    writeWithDir(join(dir, snapshotPath), JSON.stringify(snapshot));
     cpSync(localDist, join(dir, 'dist'), { recursive: true });
     cpSync(localMeta, join(dir, 'connector', 'bundle', 'islet-1-draft', 'meta.json'));
     const destCeg = join(dir, 'connector', 'bundle', 'islet-1-draft', 'repo', 'files', 'data', 'extracted', 'context_evidence_graph_v1.json');
@@ -54,6 +55,7 @@ function makeFixtureCopy() {
     .map((entry) => `<a href="/contributions#${entry.contribution.toLowerCase()}">${entry.contribution}</a>`)
     .join('\n');
   const gen = 'gen-0123456789abcdef';
+  writeWithDir(join(dir, snapshotPath), JSON.stringify({generation: gen, entries: []}));
   const syntheticCeg = Buffer.from('{"studies":{},"arms":{},"outcomes":{},"links":[]}\n', 'utf8');
   const syntheticSha = createHash('sha256').update(syntheticCeg).digest('hex');
 
@@ -177,16 +179,16 @@ describe('check-live-build.mjs R2-backed CEG byte-hash, static cap, and release 
     }
   });
 
-  it('fails when dist/openislet-starter-pack.md is not pinned to active bundle generation', () => {
+  it('fails when dist/openislet-starter-pack.md is not pinned to active published generation', () => {
     const dir = makeFixtureCopy();
     try {
-      const metaPath = join(dir, 'connector', 'bundle', 'islet-1-draft', 'meta.json');
+      const metaPath = join(dir, 'src/data/published-sources.json');
       const meta = JSON.parse(readFileSync(metaPath, 'utf8'));
       meta.generation = 'gen-ffffffffffffffff';
       writeFileSync(metaPath, JSON.stringify(meta, null, 2));
       const res = runCheck(dir);
       assert.notEqual(res.status, 0);
-      assert.match(res.stderr, /not pinned to active bundle generation/);
+      assert.match(res.stderr, /not pinned to active published generation/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

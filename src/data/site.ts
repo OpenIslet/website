@@ -5,7 +5,6 @@ import releaseData from './release.json';
 export const release = releaseData;
 
 export const navItems = [
-  { href: '/just-diagnosed', label: 'Just diagnosed?', id: 'just-diagnosed' },
   { href: '/#problem', label: 'The problem', id: 'problem' },
   { href: '/blueprint', label: 'Blueprint', id: 'blueprint' },
   { href: '/therapeutics', label: 'Therapeutics', id: 'therapeutics' },
@@ -13,6 +12,7 @@ export const navItems = [
   { href: '/roadmap', label: 'Roadmap', id: 'roadmap' },
   { href: '/future', label: 'The Future', id: 'future' },
   { href: '/contributions', label: 'Contributions', id: 'contributions' },
+  { href: '/just-diagnosed', label: 'Just diagnosed?', id: 'just-diagnosed' },
   { href: '/about', label: 'About', id: 'about' },
 ];
 
@@ -58,23 +58,7 @@ export const fullBlueprintUrl = repoFile('ISLET-1-BLUEPRINT.md');
  * blueprint that explains it. The starter pack and the Start here guide both list these, so an AI that cannot search for a
  * file, or a person who has to hand it over, is never left guessing the name or where it lives.
  */
-export const technicalSources = [
-  { part: 'The Context–Evidence Graph', section: '9.0', data: 'data/extracted/context_evidence_graph_v1.json', code: 'scripts/build_context_evidence_graph.py' },
-  { part: 'All 2,160 design scores & stepping stones', section: '10', data: 'data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json', code: 'scripts/rank_islet1_stacks.py' },
-  { part: 'Four-arm Design Y-FullStack v2 & Route 3P portfolio', section: '10', data: 'data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json', code: 'scripts/verify_iip0034_planar_and_portfolio.py' },
-  { part: 'Five-arm autologous D1b-Auto-C v2 portfolio (2^20)', section: '10', data: 'data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json', code: 'scripts/verify_iip0035_d1b_auto_and_portfolio.py' },
-  { part: 'Wave-5 multi-layer portfolio & Track-B crosswalk (2^20)', section: '10', data: 'data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json', code: 'scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py' },
-  { part: 'Wave-6 6-arm portfolio crosswalk & Gate 37 verification (2^24)', section: '10', data: 'data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json', code: 'scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py' },
-  { part: 'Wave-7 CellGemma-Islet exposure-specific 2^24 crosswalk & Gates 40–43', section: '9.0', data: 'data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json', code: 'scripts/verify_wave7_cellgemma_2p24_rebase.py' },
-  { part: 'Wave-7 CellGemma-Islet provenance receipt (zero-GPU)', section: '9.0', data: 'data/extracted/cellgemma_islet_v0_1_receipt.json', code: 'scripts/verify_cellgemma_islet_v0_1.py' },
-  { part: 'Foundry v1.3 clean-room biologics verification (Islet-SHIELD / SORT / GUARD)', section: '9.2', data: 'data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json', code: 'scripts/verify_iip0044_foundry_v1_3_biologics.py' },
-  { part: 'Whole-graft Gate 0V viral safety & 3D FVM NW-08 oxygen calibration', section: '9.3', data: 'data/extracted/iip0043_wholegraft_gate0v_and_calibration_v0.8.0.json', code: 'scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py' },
-  { part: 'Stage-0 36-run dish comparison & pass gates', section: '11', data: 'data/protocols/hip_core_fractional_factorial_v0.6.2.json', code: 'scripts/wetlab_contract.py' },
-  { part: 'The DNA edits', section: '9.1', data: 'data/extracted/layer2_regulatory_and_perturbation_atlas.json', code: 'scripts/run_layer2_perturbation_and_regulatory_plane.py' },
-  { part: 'The proteins', section: '9.2', data: 'data/extracted/layer3_structural_verification_atlas.json', code: 'scripts/run_layer3_structural_binder_plane.py' },
-  { part: 'Oxygen and tissue', section: '9.3', data: 'data/extracted/layer4_tissue_and_metabolic_twin_atlas.json', code: 'scripts/run_layer4_tissue_and_metabolic_twin.py' },
-  { part: 'The simulated patients', section: '9.4', data: 'data/extracted/layer5_personalized_patient_and_crispr_atlas.json', code: 'scripts/run_layer5_personalized_patient_compiler.py' },
-] as const;
+export { default as technicalSources } from './technical-sources.json';
 
 /** How to reach a person. The address forwards to the project owner. The Contact page, footer and 404 page use it. */
 export const contact = {
@@ -153,9 +137,10 @@ export const shareImage = {
  */
 export const pageShareImages = {
   ceg: { src: '/og/ceg.jpg', alt: 'OpenIslet, open method. Context–Evidence Graph (CEG): an open method to read studies with AI without losing the experimental context.' },
-  blueprint: { src: '/og/blueprint.jpg', alt: 'OpenIslet, Blueprint. The Islet-1 blueprint: three designs for a personalised type 1 diabetes cure, as a drawing, a specification and open data.' },
+  blueprint: { src: '/og/reference-designs.png', alt: 'OpenIslet reference designs. Six research designs that may include patented parts.' },
+  widerAccess: { src: '/og/wider-access.png', alt: 'OpenIslet open designs. Four proposals aiming to be patent-free.' },
   'idea-graveyard': { src: '/og/idea-graveyard.jpg', alt: 'OpenIslet, Idea Graveyard. Ideas ruled out on paper, or flagged as risky: a public list, so nobody repeats a dead end.' },
-  roadmap: { src: '/og/roadmap-v2.jpg', alt: 'OpenIslet, Roadmap. The path to patients: seven stages, from the open blueprint to the first person cured. The goal: 2030.' },
+  roadmap: { src: '/og/roadmap-v2.jpg', alt: 'OpenIslet, Roadmap. The path to patients: seven stages, from computer design to a first human trial and tailored treatment.' },
   future: { src: '/og/future.jpg', alt: 'OpenIslet, The Future. Faster paths and full safety checks: how AI, automated labs and physics checks could shorten waiting without cutting safety.' },
   contributions: { src: '/og/contributions.jpg', alt: 'OpenIslet, Contributions. Who has helped, and what they did: every Islet Improvement Proposal, what it changed, and who sent it.' },
   start: { src: '/og/start.jpg', alt: 'OpenIslet, Start here. Help in six steps: give any AI chat the blueprint, and it leads, one question at a time.' },

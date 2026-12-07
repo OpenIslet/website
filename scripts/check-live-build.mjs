@@ -136,12 +136,20 @@ if (!submit || !home || !start || !blueprint || !pack) {
     if (hex64.test(String(bMeta.source?.ceg_sha256 ?? '')) && actualR2Sha !== bMeta.source.ceg_sha256) {
       problems.push(`R2-backed CEG artifact SHA-256 (${actualR2Sha.slice(0, 12)}) does not match connector bundle meta.json (${bMeta.source.ceg_sha256.slice(0, 12)}).`);
     }
-    if (typeof bMeta.generation === 'string' && /^gen-[0-9a-f]{16}$/.test(bMeta.generation)) {
-      if (!pack.includes(bMeta.generation)) {
-        problems.push(`dist/openislet-starter-pack.md is not pinned to active bundle generation ${bMeta.generation}. Rebuild after running connector bundle.`);
+    const publishedPath = 'src/data/published-sources.json';
+    const published = existsSync(publishedPath) && JSON.parse(readFileSync(publishedPath, 'utf8'));
+    if (!/^gen-[0-9a-f]{16}$/.test(published?.generation)) {
+      problems.push('Missing a valid published catalog generation.');
+    } else {
+      const pinned = new Set([...pack.matchAll(/\/(?:source|files)\/(gen-[0-9a-f]{16})\//g)].map(m => m[1]));
+      if (pinned.size !== 1 || !pinned.has(published.generation) || !pack.includes('/files/' + published.generation + '/catalog.json')) {
+        problems.push('Starter pack is not pinned to active published generation ' + published.generation);
       }
-      if (!pack.includes(`/files/${bMeta.generation}/catalog.json`)) {
-        problems.push(`dist/openislet-starter-pack.md is missing pinned catalog URL /files/${bMeta.generation}/catalog.json.`);
+      for (const entry of published.entries) {
+        if (!pack.includes('/files/' + published.generation + '/' + entry.path) ||
+            (entry.slug && !pack.includes('/source/' + published.generation + '/' + entry.slug))) {
+          problems.push('Missing published starter-pack citation for ' + entry.path);
+        }
       }
     }
   }

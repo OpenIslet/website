@@ -2,14 +2,10 @@
 // Keep every description short, calm and readable for non-specialists.
 // Deep patent dockets, legal disclaimers and technical verification receipts live in Downloads.
 
-export interface OpenTrackExplain {
-  kicker: string;
-  heading: string;
-  body: string;
-}
+export type OpenDesignId = 'd-open' | 'o-haplo' | 'x-open' | 'o-null';
 
 export interface OpenTrackDesign {
-  id: string;
+  id: OpenDesignId;
   name: string;
   role: string;
   badgeKind: 'pass' | 'neutral' | 'warn';
@@ -64,33 +60,15 @@ export const openTrackArmOdds: OpenTrackArmOdds[] = [
   },
 ];
 
-export const openTrackExplain: OpenTrackExplain[] = [
-  {
-    kicker: 'Why a separate track',
-    heading: 'Aiming for a cure that is completely patent-free',
-    body: 'The main blueprint uses some commercial tools locked up by biotech patents into the 2040s. This parallel track replaces them so any hospital, university or public health system can eventually make and share it without commercial monopolies.',
-  },
-  {
-    kicker: 'Where it stands today',
-    heading: 'Version 1 clears the biggest monopolies; more work is underway',
-    body: 'This first version drops proprietary cloaks, drug coatings and patented support proteins. A few older third-party patents on gene editing, coatings and cell-growth recipes still expire across 2026–2037—early trials can run under research exemptions, and we are actively redesigning those remaining steps to aim for a completely patent-free blueprint.',
-  },
-  {
-    kicker: 'What stays the same',
-    heading: 'Same biology, same safety bar, zero drugs in the pouch',
-    body: 'The patent-free track faces the same four biological hurdles and the same strict lab safety checks before any human trial. Nothing here changes the main blueprint’s designs or odds.',
-  },
-];
-
 export const openTrackDesigns: OpenTrackDesign[] = [
   {
     id: 'd-open',
     name: 'Patient’s own cells (D-Open)',
-    role: 'Global lead',
+    role: 'Lead design',
     badgeKind: 'pass',
-    summary: 'Made from each person’s own stem cells, so the body already recognises them as self—no patented donor-rejection cloak is needed.',
-    how: 'Uses just two edits: an open safety switch and an anti-stress shield, paired with an open clotting barrier and drug-free polymer pouch.',
-    status: 'Works across all ancestries; highest priority for open-access development.',
+    summary: 'Would use the person’s own cells. The research question is whether the new islets could withstand the autoimmune attack that caused their diabetes.',
+    how: 'The first choice is a fold of the omentum inside the abdomen. A flat, porous removable pouch is the backup.',
+    status: 'No donor match needed.',
   },
   {
     id: 'o-haplo',
@@ -112,12 +90,12 @@ export const openTrackDesigns: OpenTrackDesign[] = [
   },
   {
     id: 'o-null',
-    name: 'Off-patent universal (O-Null)',
-    role: 'Universal option',
+    name: 'Future donor bank (O-Null)',
+    role: 'Future option',
     badgeKind: 'warn',
     summary: 'A single universal off-the-shelf cell bank built with standard immune-flag removal once foundational editing and cloak patents expire.',
     how: 'Removes both sets of foreign tissue flags without adding proprietary commercial proteins, paired with open complement shields.',
-    status: 'Current editing and cloak patents clear around 2032–2033; we are studying ways to reach patent freedom sooner.',
+    status: 'Availability depends on future patent expiry and clearance. See Gate 46 for the assumptions.',
   },
 ];
 

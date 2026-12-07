@@ -224,8 +224,13 @@ export async function serveSource(request, env, extra = {}) {
   if (!manifestObj) return htmlResponse('Missing chunks', '<p>Precomputed sections for this source are unavailable.</p>', { status: 503, extra });
   const cm = JSON.parse(await manifestObj.text());
 
-  const reqChunk = Number.parseInt(url.searchParams.get('chunk') ?? '0', 10);
-  const chunkIdx = Number.isInteger(reqChunk) && reqChunk >= 0 && reqChunk < cm.total_chunks ? reqChunk : 0;
+  const requested = url.searchParams.getAll('chunk');
+  const chunkTextIndex = requested[0] ?? '0';
+  const chunkIdx = Number(chunkTextIndex);
+  if (requested.length > 1 || !/^\d+$/.test(chunkTextIndex) || !Number.isSafeInteger(chunkIdx) || chunkIdx >= cm.total_chunks) {
+    const firstSection = '/source/' + encodeURIComponent(ctx.generation) + '/' + encodeURIComponent(entry.slug);
+    return htmlResponse('Source section not found', '<p>This citation does not identify an available section in this release. <a href="' + firstSection + '">Open the first section of this source</a>.</p>', { status: 404, extra });
+  }
   const chunkObj = await env.BUNDLE.get(`${ACTIVE_BUNDLE}/generations/${ctx.generation}/repo/chunks/${entry.slug}/${chunkIdx}.txt`);
   if (!chunkObj) return htmlResponse('Missing section', '<p>Requested section could not be loaded.</p>', { status: 503, extra });
   const chunkText = await chunkObj.text();

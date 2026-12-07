@@ -58,7 +58,7 @@ import { queueApi } from '../../data/site';
         'Nothing changed. Your files are still on the form, and your iD, if you added one, is shown as stated by you.',
       );
     }
-    if (!code || !state) return show('There is nothing to finish here', 'This page is where ORCID sends you after you press “Verify my ORCID iD” on the form.');
+    if (!code || !state) return show('No ORCID verification to finish', 'Return to the form and choose “Verify my ORCID iD” to start a new check. You can also submit without a verified iD.');
     if (!binding) {
       if (!store.works()) return show('Your browser is blocking storage', STORAGE_BLOCKED);
       return show('We can’t finish this in a different browser or tab', 'The check has to be finished in the tab where you pressed “Verify my ORCID iD”. Go back to the form and press it again there.');

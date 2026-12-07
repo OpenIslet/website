@@ -528,7 +528,7 @@ import {
                         </td>
                         <td>
                           <span class={`sev sev--${m.tone}`}>{m.verdictLabel}</span>
-                          <a class="rtable__trace" href={m.traceHref} download>
+                          <a class="rtable__trace" href={m.traceHref} download aria-label={`Download trace ${m.traceHref.split('/').pop()}`}>
                             100-frame JSON
                           </a>
                         </td>
@@ -737,11 +737,11 @@ import {
                   </div>
                   <div class="assets__btns">
                     {item.externalView ? (
-                      <a class="btn btn--quiet" href={item.href} target="_blank" rel="noopener">
+                      <a class="btn btn--quiet" href={item.externalView ? releaseMeta.standaloneViewerHref : item.href} target="_blank" rel="noopener">
                         Open viewer<span class="sr-only"> (opens in a new tab)</span>
                       </a>
                     ) : (
-                      <a class="btn btn--quiet" href={item.href} download>
+                      <a class="btn btn--quiet" href={item.href} download aria-label={`Download ${item.name} (${item.format})`}>
                         Download
                       </a>
                     )}
@@ -1762,7 +1762,8 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
   .data__meta {
     margin-top: 1.25rem;
   }
-  .data__meta .mono-chip {
+  .mono-chip {
+    max-width: 100%;
     overflow-wrap: anywhere;
   }
   .dlgroup {

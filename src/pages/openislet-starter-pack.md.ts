@@ -4,11 +4,10 @@
 //
 // It is plain Markdown at /openislet-starter-pack.md. The Start here guide has Copy and Download buttons for it.
 import type { APIRoute } from 'astro';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import publishedSources from '../data/published-sources.json';
 import * as spec from '../content/blueprint-spec.md';
 import { fillTokens } from '../data/specTokens';
-import { release, longDate, pubmed, repo, repoFile, fullBlueprintUrl, technicalSources, siteOrigin, fileUrl, sourceUrl } from '../data/site';
+import { release, longDate, pubmed, repo, fullBlueprintUrl, technicalSources, siteOrigin, fileUrl, sourceUrl } from '../data/site';
 import { rules } from '../data/graveyard';
 import { draft, cadence } from '../data/versions';
 import { stages, laterStages } from '../data/roadmap';
@@ -80,41 +79,9 @@ const openQuestions = (questions as { id: string; title: string; plain: string; 
 // ---- the roadmap, from the same data as the Roadmap page ----
 const roadmap = stages.map((s) => `- **Stage ${s.id} · ${s.name}** (${s.state}): ${s.summary}`).join('\n');
 
-// ---- pinned release generation and exact source slugs from the shared R2 release catalog (when built) ----
-type CatalogLite = {
-  total_catalog_entries?: number;
-  inventory_count?: number;
-  public_inventory_total?: number;
-  entries?: Array<{ path: string; slug: string; access_mode?: string; shipped_in_r2?: boolean; kind?: string }>;
-};
-const bundleRoot = join(process.cwd(), 'connector', 'bundle', 'islet-1-draft');
-const bundleMetaPath = join(bundleRoot, 'meta.json');
-const bundleCatalogPath = join(bundleRoot, 'repo', 'catalog.json');
-let pinnedGen = 'latest';
-if (existsSync(bundleMetaPath)) {
-  try {
-    const m = JSON.parse(readFileSync(bundleMetaPath, 'utf8'));
-    if (typeof m.generation === 'string' && /^gen-[0-9a-f]{16}$/.test(m.generation)) pinnedGen = m.generation;
-  } catch {
-    /* keep 'latest' fallback for clean checkouts without a built bundle */
-  }
-}
-const catalogByPath = new Map<string, { slug: string; access_mode?: string; shipped_in_r2?: boolean; kind?: string }>();
-let publicInventoryTotal = 0;
-let readableSourceCount = 0;
-if (existsSync(bundleCatalogPath)) {
-  try {
-    const cat = JSON.parse(readFileSync(bundleCatalogPath, 'utf8')) as CatalogLite;
-    publicInventoryTotal = Number(cat.total_catalog_entries ?? cat.inventory_count ?? cat.public_inventory_total ?? 0);
-    for (const e of cat.entries ?? []) {
-      catalogByPath.set(e.path, e);
-      if (e.access_mode === 'openislet_source' && e.kind !== 'meta' && e.kind !== 'test') readableSourceCount++;
-    }
-  } catch {
-    /* keep fallback */
-  }
-}
-
+// Cite the release that readers can actually open, even on a fresh checkout.
+const {generation: pinnedGen, total: publicInventoryTotal, readable: readableSourceCount} = publishedSources;
+const catalogByPath = new Map(publishedSources.entries.map(entry => [entry.path, entry]));
 const pinnedCatalogUrl = `${siteOrigin}/files/${pinnedGen}/catalog.json`;
 const pinnedFullCatalogUrl = `${siteOrigin}/files/${pinnedGen}/catalog.json?include=all`;
 const latestCatalogUrl = `${siteOrigin}/files/latest/catalog.json`;
@@ -125,7 +92,8 @@ const openQueuePageUrl = `${siteOrigin}/source/queue`;
 function formatSourceLinks(path: string, label: string): string {
   const raw = fileUrl(path, pinnedGen);
   const entry = catalogByPath.get(path);
-  if (entry?.access_mode === 'openislet_source') {
+  if (!entry) throw new Error('Missing starter-pack citation in the published catalog: ' + path);
+  if (entry.slug) {
     const page = sourceUrl(entry.slug, pinnedGen);
     return `[${label} raw](${raw}) · [source page](${page})`;
   }
@@ -139,7 +107,7 @@ const sources = technicalSources
 
 // ---- the four-hurdle computational odds, from the same data as /blueprint#odds ----
 const oddsSummary = [
-  ` Computational estimates across the four hurdles (portfolio assessment updated ${longDate(oddsLastUpdated)}, up from about ${oddsLaunchThree}% across three designs and about ${oddsLaunchSingle}% for one design alone when the open draft opened on ${longDate(draft.opens)}; core A, B and X hurdle figures unchanged while staged portfolios incorporate Design Y-FullStack v2 from IIP-0034, autologous D1b-Auto-C v2 from IIP-0035, Wave-5 Mode-B CIITA CD64t + IL1RN & Foundry v1.3 biologics from IIP-0041–IIP-0044, Wave-6 SafeCell-2.0 / mini-FH, Route 4 omental bilayer, Foundry v2.0, Arm Z-EnSC & Islet-SORT v2.0 from IIP-0055–IIP-0058, and Wave-7 optional non-Design-A local pirfenidone/deucravacitinib coating & GY-032 Channel-c Stage-0 screens from IIP-0062–IIP-0065; not clinical cure rates or lab measurements; +0.00 pp live wet-lab credit):`,
+  ` Computational estimates across the four hurdles (portfolio assessment updated ${longDate(oddsLastUpdated)}, up from about ${oddsLaunchThree}% across three designs and about ${oddsLaunchSingle}% for one design alone when the open draft opened on ${longDate(draft.opens)}; core A, B and X hurdle figures unchanged while staged portfolios incorporate Design Y-FullStack v2 from IIP-0034, autologous D1b-Auto-C v2 from IIP-0035, Wave-5 Mode-B CIITA CD64t + IL1RN & Foundry v1.3 biologics from IIP-0041–IIP-0044, Wave-6 SafeCell-2.0 / mini-FH, Route 4 omental bilayer, Foundry v2.0, Arm Z-EnSC & Islet-SORT v2.0 from IIP-0055–IIP-0058, and the historical coating scenarios and early screens from IIP-0062–IIP-0065. IIP-0072 retired pirfenidone and moved deucravacitinib to reserve. These figures describe the model before lab testing):`,
   `- **Design A (lead baseline):** about ${wholePercent(oddsDesignA)}% (${oddsGates.map((g) => `${g.singleArmPct}%`).join(' × ')})`,
   `- **Design B (matched HLA-C and 140 µm bead-free sheet):** about ${wholePercent(oddsDesignB)}% (${oddsGates.map((g) => `${g.designBPct}%`).join(' × ')})`,
   `- **Design X (simulated Stage-0 frontier upgrades):** about ${wholePercent(oddsDesignX)}% (${oddsGates.map((g) => `${g.designXPct}%`).join(' × ')})`,
@@ -194,7 +162,7 @@ If they want to help, or to submit an Islet Improvement Proposal (IIP), which is
 
 ## Technical sources
 
-Every authorized public file in release ${release.version} (bundle \`${pinnedGen}\`${publicInventoryTotal ? `: ${publicInventoryTotal} public files, including ${readableSourceCount} readable OpenIslet docs, protocols, crosswalks, constructs and scripts` : ''}) is indexed in one release-pinned catalog served directly from \`openislet.org\` (outside this starter pack so chat paste size stays compact). Use the first-party raw URL if you can fetch web pages, or give the person the matching \`/source/\` page so they can tap **"Copy this section"** or **"Download as text (.txt)"**.
+The published source release ${publishedSources.blueprintRelease} (bundle \`${pinnedGen}\`${publicInventoryTotal ? `: ${publicInventoryTotal} public files, including ${readableSourceCount} readable OpenIslet docs, protocols, crosswalks, constructs and scripts` : ''}) is indexed in one release-pinned catalog served directly from \`openislet.org\` (outside this starter pack so chat paste size stays compact). Use the first-party raw URL if you can fetch web pages, or give the person the matching \`/source/\` page so they can tap **"Copy this section"** or **"Download as text (.txt)"**.
 
 - **Release-pinned file catalog (OpenIslet-authored docs, protocols, crosswalks, constructs, scripts & manifest):** [${pinnedCatalogUrl}](${pinnedCatalogUrl}) (complete inventory including archived study records: [${pinnedFullCatalogUrl}](${pinnedFullCatalogUrl}); latest pointer: [${latestCatalogUrl}](${latestCatalogUrl}))
 - **Live open IIP queue (currently submitted and waiting for review):** [JSON feed](${openQueueFeedUrl}) · [phone recovery page](${openQueuePageUrl}) · [GitHub Issues](${repo.url}/issues?q=is%3Aissue+is%3Aopen+label%3Asubmission)
@@ -205,7 +173,13 @@ ${sources}
 
 ---
 
-# Part 1. The concise specification
+# Part 1. The blueprint
+
+## Open designs
+
+The goal is a patent-free treatment. D-Open would use the person’s own cells, with the omental fold as the first delivery option and a flat, porous removable pouch as backup. O-Haplo uses a matched bank, X-Open depends on a university licence, and O-Null is a future option. See the [drawings](https://openislet.org/blueprint) and ${formatSourceLinks('docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md', 'published proposal')}.
+
+## Reference designs
 
 ## Four-hurdle computational odds (https://openislet.org/blueprint#odds)
 

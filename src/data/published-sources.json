@@ -1,0 +1,136 @@
+{
+  "generation": "gen-948aa44423486259",
+  "blueprintRelease": "v0.8.0",
+  "total": 981,
+  "readable": 218,
+  "entries": [
+    {
+      "path": "ISLET-1-BLUEPRINT.md",
+      "slug": "islet-1-blueprint"
+    },
+    {
+      "path": "docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md",
+      "slug": "iip-0069-open-track-fto-clean-cure-architecture"
+    },
+    {
+      "path": "data/extracted/context_evidence_graph_v1.json",
+      "slug": null
+    },
+    {
+      "path": "scripts/build_context_evidence_graph.py",
+      "slug": "build-context-evidence-graph"
+    },
+    {
+      "path": "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json",
+      "slug": "islet1-combinatorial-pareto-and-ladder-v0-8-0"
+    },
+    {
+      "path": "scripts/rank_islet1_stacks.py",
+      "slug": "rank-islet1-stacks"
+    },
+    {
+      "path": "data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json",
+      "slug": "islet1-multiparadigm-portfolio-v0-8-0"
+    },
+    {
+      "path": "scripts/verify_iip0034_planar_and_portfolio.py",
+      "slug": "verify-iip0034-planar-and-portfolio"
+    },
+    {
+      "path": "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json",
+      "slug": "islet1-5arm-autologous-portfolio-v0-8-0"
+    },
+    {
+      "path": "scripts/verify_iip0035_d1b_auto_and_portfolio.py",
+      "slug": "verify-iip0035-d1b-auto-and-portfolio"
+    },
+    {
+      "path": "data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json",
+      "slug": "iip0042-master-multilayer-portfolio-crosswalk-v0-8-0"
+    },
+    {
+      "path": "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py",
+      "slug": "verify-iip0042-master-multilayer-portfolio-crosswalk"
+    },
+    {
+      "path": "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json",
+      "slug": "iip0058-armz-ensc-isletsort-v2-and-2p24-portfolio-v0-9-0"
+    },
+    {
+      "path": "scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py",
+      "slug": "verify-iip0058-armz-ensc-isletsort-v2-and-2p24-portfolio"
+    },
+    {
+      "path": "data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json",
+      "slug": "wave7-cellgemma-iip0062-0065-2p24-portfolio-v0-9-0"
+    },
+    {
+      "path": "scripts/verify_wave7_cellgemma_2p24_rebase.py",
+      "slug": "verify-wave7-cellgemma-2p24-rebase"
+    },
+    {
+      "path": "data/extracted/cellgemma_islet_v0_1_receipt.json",
+      "slug": "cellgemma-islet-v0-1-receipt"
+    },
+    {
+      "path": "scripts/verify_cellgemma_islet_v0_1.py",
+      "slug": "verify-cellgemma-islet-v0-1"
+    },
+    {
+      "path": "data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",
+      "slug": "iip0044-tier1-metrics-cleanroom-summary-v0-8-0"
+    },
+    {
+      "path": "scripts/verify_iip0044_foundry_v1_3_biologics.py",
+      "slug": "verify-iip0044-foundry-v1-3-biologics"
+    },
+    {
+      "path": "data/extracted/iip0043_wholegraft_gate0v_and_calibration_v0.8.0.json",
+      "slug": "iip0043-wholegraft-gate0v-and-calibration-v0-8-0"
+    },
+    {
+      "path": "scripts/verify_iip0043_wholegraft_gate0v_and_calibration.py",
+      "slug": "verify-iip0043-wholegraft-gate0v-and-calibration"
+    },
+    {
+      "path": "data/protocols/hip_core_fractional_factorial_v0.6.2.json",
+      "slug": "hip-core-fractional-factorial-v0-6-2"
+    },
+    {
+      "path": "scripts/wetlab_contract.py",
+      "slug": "wetlab-contract"
+    },
+    {
+      "path": "data/extracted/layer2_regulatory_and_perturbation_atlas.json",
+      "slug": "layer2-regulatory-and-perturbation-atlas"
+    },
+    {
+      "path": "scripts/run_layer2_perturbation_and_regulatory_plane.py",
+      "slug": "run-layer2-perturbation-and-regulatory-plane"
+    },
+    {
+      "path": "data/extracted/layer3_structural_verification_atlas.json",
+      "slug": "layer3-structural-verification-atlas"
+    },
+    {
+      "path": "scripts/run_layer3_structural_binder_plane.py",
+      "slug": "run-layer3-structural-binder-plane"
+    },
+    {
+      "path": "data/extracted/layer4_tissue_and_metabolic_twin_atlas.json",
+      "slug": "layer4-tissue-and-metabolic-twin-atlas"
+    },
+    {
+      "path": "scripts/run_layer4_tissue_and_metabolic_twin.py",
+      "slug": "run-layer4-tissue-and-metabolic-twin"
+    },
+    {
+      "path": "data/extracted/layer5_personalized_patient_and_crispr_atlas.json",
+      "slug": "layer5-personalized-patient-and-crispr-atlas"
+    },
+    {
+      "path": "scripts/run_layer5_personalized_patient_compiler.py",
+      "slug": "run-layer5-personalized-patient-compiler"
+    }
+  ]
+}

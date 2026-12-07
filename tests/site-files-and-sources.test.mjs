@@ -389,3 +389,12 @@ test('ASTRA-16: GitHub fallback queue uses issue number for record_id even when 
     clearOpenQueueCacheForTests();
   }
 });
+
+test('an invalid section never returns unrelated section text under its citation', async () => {
+  const env = makeMockEnv();
+  for (const query of ['chunk=99', 'chunk=-1', 'chunk=1extra', 'chunk=0.5', 'chunk=0&chunk=1', 'chunk=']) {
+    const res = await serveSource(req('/source/' + GEN + '/iip0042-crosswalk?' + query), env);
+    assert.equal(res.status, 404, query);
+    assert.match(await res.text(), /Open the first section of this source/);
+  }
+});

@@ -63,7 +63,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     <div class="container top__inner">
       <p class="top__eyebrow">Contributions</p>
       <h1>Who has helped, and what they did</h1>
-      <p class="top__lead">Everything that has improved the blueprint, with the people and AI models behind it. Each contribution is credited to the version it lands in: the open draft (from {longDate(draft.opens)}), then Islet-1.0 when it is locked on {longDate(planned[0].lock)}.</p>
+      <p class="top__lead">See who proposed a change, how it was reviewed and what happened to it. Each contribution is credited to the version it lands in: the open draft (from {longDate(draft.opens)}), then the Islet-1.0 release planned for {longDate(planned[0].lock)}.</p>
 
       <div class="invite">
         <article class="invite__card">
@@ -302,6 +302,9 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                                   <span class={s.chip}>{s.label}</span>
                                 </span>
                               </div>
+                              {(x.id === 'IIP-0062' || x.id === 'IIP-0063') &&
+                                <p><a class="chip" href="#iip-0072">{x.id === 'IIP-0062' ? 'Coating retired' : 'Coating moved to reserve'} in IIP-0072 →</a></p>}
+                              {x.id === 'IIP-0072' && <p><a class="textlink" href="/idea-graveyard#gy-040">Read the current coating decision (GY-040) →</a></p>}
                               <p class="citem__meta">
                                 <span class="chip chip--quiet">{x.type}</span>
                                 {o?.key_change && x.landed_in && <span class="chip chip--ink">Key change in {versionName(x.landed_in)}</span>}

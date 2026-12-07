@@ -1,15 +1,8 @@
 ---
-// The launch film, full screen, in the browser's own player. With `auto` (Home only) it opens by itself on a first visit; any link
-// marked data-film-open on the page opens it at any time (Home's hero, and the poster on About).
 import { film } from '../data/film';
-
-interface Props {
-  auto?: boolean;
-}
-const { auto = false } = Astro.props;
 ---
-
-<dialog class="film" id="film" aria-label="The OpenIslet launch film" data-large={film.large} data-small={film.small} data-auto={auto ? 'true' : undefined}>
+<dialog class="film" id="film" aria-label="The OpenIslet launch film" data-large={film.large} data-small={film.small}>
+  <p class="film__date">November 2026 launch film. The current roadmap places the first human trial at Stage 5. <a href="/launch-film-transcript">Read the transcript</a></p>
   <div class="film__stage">
     <video class="film__video" id="film-video" playsinline preload="none" controls poster={film.poster}></video>
   </div>
@@ -19,16 +12,9 @@ const { auto = false } = Astro.props;
 </dialog>
 
 <script>
-  // The browser's own player (Kev, 31 October 2026), always with the sound on: the film is never started muted. A browser starts
-  // a video with sound by itself only on a site the person has used before, so on most first visits it waits on its first
-  // picture, and the player's own play button starts it, with sound. The small ✕ in the corner skips it, Esc closes it, and it closes by
-  // itself at the end. On Home it opens by itself once, because the browser remembers, but never for a link to a part of the
-  // page (such as /#problem) or in an automated browser (the site's own audits). On a device set to reduce motion or save data it
-  // waits for play. Nothing is downloaded until it opens.
   const dialog = document.getElementById('film') as HTMLDialogElement | null;
   const video = document.getElementById('film-video') as HTMLVideoElement | null;
   const skip = document.getElementById('film-skip') as HTMLButtonElement | null;
-  const SEEN = 'openislet.film.seen';
 
   if (dialog && video && skip && typeof dialog.showModal === 'function') {
     const open = (now: boolean) => {
@@ -71,23 +57,11 @@ const { auto = false } = Astro.props;
       });
     }
 
-    // On Home only. Opens by itself only once it is sure to be remembered, or it would open on every visit.
-    if (dialog.dataset.auto === 'true') {
-      let seen = true;
-      try {
-        seen = localStorage.getItem(SEEN) === '1';
-        if (!seen) localStorage.setItem(SEEN, '1');
-      } catch {
-        seen = true;
-      }
-      const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || saveData;
-      if (!seen && !location.hash && !navigator.webdriver) open(!calm);
-    }
   }
 </script>
 
 <style>
+  .film__date{position:absolute;z-index:2;top:0;left:0;right:3.5rem;margin:0;padding:.6rem 1rem;background:#122235;color:white;font-size:.88rem}.film__date a{color:#dce6ff}.film__stage{padding-top:3.25rem;box-sizing:border-box}
   .film {
     width: 100vw;
     height: 100vh;

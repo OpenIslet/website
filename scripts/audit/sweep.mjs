@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 const here = new URL('.', import.meta.url).pathname;
 const BASE = process.env.BASE ?? 'http://127.0.0.1:4500';
-const pages = ['/', '/start', '/blueprint', '/idea-graveyard', '/roadmap', '/contributions', '/contact', '/about', '/just-diagnosed', '/submit', '/submit/finish', '/nope'];
+const pages = ['/', '/start', '/blueprint', '/blueprint/reference', '/idea-graveyard', '/roadmap', '/future', '/ceg', '/therapeutics', '/launch-film-transcript', '/contributions', '/contact', '/about', '/just-diagnosed', '/submit', '/submit/finish', '/submit/orcid', '/nope'];
 const widths = (process.env.WIDTHS ?? '320,375,430,600,768,1024,1280,1920,2560').split(',').map(Number);
 const probe = () => {
   const W = innerWidth, over = [];

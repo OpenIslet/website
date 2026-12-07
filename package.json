@@ -5,10 +5,17 @@
   "version": "0.1.0",
   "description": "The OpenIslet website (openislet.org) and the connector that lets AI assistants read the blueprint.",
   "license": "Apache-2.0",
-  "repository": { "type": "git", "url": "git+https://github.com/openislet/website.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openislet/website.git"
+  },
   "homepage": "https://openislet.org",
-  "bugs": { "url": "https://github.com/openislet/website/issues" },
-  "engines": { "node": "^22.23.4 || >=24.12.0" },
+  "bugs": {
+    "url": "https://github.com/openislet/website/issues"
+  },
+  "engines": {
+    "node": "^22.23.4 || >=24.12.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -19,7 +26,8 @@
     "sync-data": "node scripts/sync-data.mjs",
     "changelog": "node scripts/add-changelog-entry.mjs",
     "predev": "node scripts/sync-data.mjs --soft",
-    "prebuild": "node scripts/sync-data.mjs --soft"
+    "prebuild": "node scripts/sync-data.mjs --soft",
+    "precheck:live": "node scripts/published-sources.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.0",

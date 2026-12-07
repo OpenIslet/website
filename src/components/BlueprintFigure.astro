@@ -11,6 +11,7 @@
 //   - the graft: a cross-section to scale (350 µm CaO2+catalase slab for A/B/X; 180–200 µm Route 3P removable planar envelope with
 //     65 µm staggered cluster bilayer for staged Design Y, D1b-Auto and Design Z / optional Route 4).
 // Keep the parts apart: a number sits beside the part it names, never on top of it.
+import BlueprintCellBody from './BlueprintCellBody.astro';
 import { release } from '../data/site';
 import { allBlueprintDesigns, type Elem } from '../data/blueprint';
 import changelog from '../data/changelog.json';
@@ -64,7 +65,7 @@ const cellZ = [
   { n: 1, id: 'spec-designz', title: 'B2M (chr15)', text: 'ID flags (class I) off; HLA-E and CD47 on (EnSC single-pass edit)', lines: ['ID flags (class I) off;', 'HLA-E and CD47 on'] },
   { n: 2, id: 'spec-ciita', title: 'CIITA (chr16)', text: 'Second set of ID flags (class II) switched off by RNP', lines: ['Second set of ID flags', '(class II) off by RNP'] },
   { n: 3, id: 'spec-designz', title: 'CLYBL (chr13)', text: 'Adds TM-mini-FH complement shield, CD59 and CXCL10::SERPINB9 + PD-L1', lines: ['TM-mini-FH, CD59 and', 'CXCL10::SERPINB9 + PD-L1'] },
-  { n: 4, id: 'spec-aavs1', title: 'TBP (chr6)', text: 'Primary pan-lineage safety switch (iCasp9, AP1903)', lines: ['Primary pan-lineage switch', '(iCasp9, chr6 TBP)'] },
+  { n: 4, id: 'spec-z-tbp', title: 'TBP (chr6)', text: 'Primary pan-lineage safety switch (iCasp9, AP1903)', lines: ['Primary pan-lineage switch', '(iCasp9, chr6 TBP)'] },
   { n: 5, id: 'spec-designz', title: 'CDK1 (chr10)', text: 'Dividing-cell backup safety switch (HSV-TK) on chr10', lines: ['Dividing backup switch', '(HSV-TK, chr10 CDK1)'] },
 ];
 const cells: Record<D, { n: number; id: string; title: string; text: string; lines: string[] }[]> = {
@@ -154,7 +155,6 @@ const X = release.designs.find((d) => d.id === 'X')!;
 // ---------------------------------------------------------------------------------------------------------------------------------
 const C = { x: 262, y: 300 }; // centre of the cell
 const R = 138; // the membrane
-const NUC = 60; // the nucleus
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const pt = (deg: number, r: number): [number, number] => [Math.round((C.x + r * Math.cos(rad(deg))) * 10) / 10, Math.round((C.y + r * Math.sin(rad(deg))) * 10) / 10];
 const num = (v: number) => Math.round(v * 10) / 10;
@@ -198,10 +198,6 @@ const capsule = pt(-165, 96); // iCasp9, safety switch #1
 const tyk2 = pt(160, 96); // Design B: TYK2, switched off
 const switch2 = pt(154, 96); // Design Y & D1b-Auto: chr13 CLYBL hTMPK switch #2
 const insMark: [number, number] = [C.x + 32, C.y - 30]; // Designs B and X: INS base edit, inside the nucleus
-const mito = [
-  { x: 276, y: 206, rx: 21, ry: 8, rot: -8 },
-  { x: 262, y: 410, rx: 22, ry: 8, rot: 0 },
-];
 
 // ---------------------------------------------------------------------------------------------------------------------------------
 // Numbered parts on the cell
@@ -421,14 +417,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
     <line x1="704" y1="50" x2="704" y2="610" stroke="#e9eeff" stroke-opacity="0.35" stroke-dasharray="6 8"></line>
 
     <!-- ============================== THE CELL ============================== -->
-    <g fill="none" stroke="#e9eeff" stroke-width="2.5">
-      <circle cx={C.x} cy={C.y} r={R} fill="#ffffff" fill-opacity="0.04"></circle>
-      <circle cx={C.x} cy={C.y} r={R - 8} stroke-opacity="0.5" stroke-width="1.5"></circle>
-      {mito.map((m) => <ellipse cx={m.x} cy={m.y} rx={m.rx} ry={m.ry} transform={`rotate(${m.rot} ${m.x} ${m.y})`} stroke-opacity="0.55"></ellipse>)}
-      <circle cx={C.x} cy={C.y} r={NUC} fill="#ffffff" fill-opacity="0.08"></circle>
-      <path d={`M${C.x - 28} ${C.y} C${C.x - 18} ${C.y - 16}, ${C.x - 8} ${C.y - 16}, ${C.x} ${C.y} S${C.x + 18} ${C.y + 16}, ${C.x + 28} ${C.y}`} stroke="#ffbf47" stroke-width="3" stroke-linecap="round"></path>
-      <path d={`M${C.x - 28} ${C.y} C${C.x - 18} ${C.y + 16}, ${C.x - 8} ${C.y + 16}, ${C.x} ${C.y} S${C.x + 18} ${C.y - 16}, ${C.x + 28} ${C.y}`} stroke="#e9eeff" stroke-width="3" stroke-linecap="round"></path>
-    </g>
+    <BlueprintCellBody x={C.x} y={C.y} />
 
     <!-- zoom lines from the nucleus to the DNA strip -->
     <g stroke="#e9eeff" stroke-opacity="0.5" stroke-dasharray="5 6" fill="none">

@@ -91,7 +91,7 @@ import { queueApi, issuesUrl } from '../../data/site';
       return;
     }
     if (!code || !state) {
-      show('There is nothing to finish here', ['This page is where GitHub sends you after you sign in. Start from the submission form.'], [{ text: 'Open the form', href: '/submit', primary: true }]);
+      show('No GitHub sign-in to finish', ['This link has no sign-in response. If you already submitted, check the public queue. To send a new proposal, open the form.'], [{ text: 'Open the form', href: '/submit', primary: true }]);
       return;
     }
     const binding = store.get(bindingKey(state)) ?? elsewhere?.secret ?? null;
