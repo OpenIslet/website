@@ -11,7 +11,7 @@
     {
       "name": "get_blueprint_overview",
       "category": "read_only_anonymous",
-      "description": "Read the OpenIslet blueprint (Islet-1) in plain English. Start here. Sections: summary (what it is), tests (the five tests a design must pass), designs (original reference designs A, B and X). For the open designs, look up IIP-0069 with find_repo_sources. Other sections include roadmap (the seven stages), versions (draft and locked versions), help (how to contribute). Set detail to \"full\" to add the technical text from the concise specification.",
+      "description": "Read the OpenIslet blueprint (Islet-1) in plain English. Start here. Returns both published families: four open designs aiming to be patent-free (Open-Self, Open-Match, Open-HLA-C and Open-Null, shown first; IIP-0069 aliases D-Open, O-Haplo, X-Open and O-Null also resolve) and six reference designs — core scored designs A, B and X plus staged research concepts Y, D (selector D1) and Z (Arm Z-EnSC). Sections: summary (both families and overview), tests (the five tests a design must pass), designs (all ten published designs), roadmap (the seven stages), versions (draft and locked versions), help (how to contribute). Pass design to read any one of the ten designs directly. Set detail to \"full\" to add the technical text from the concise specification.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -28,12 +28,19 @@
             ]
           },
           "design": {
-            "description": "Read one design. X separates the scored grid challenger from the unmaterialized molecular proposal.",
+            "description": "Read one published design directly: open designs \"Open-Self\", \"Open-Match\", \"Open-HLA-C\", \"Open-Null\", or reference designs \"A\", \"B\", \"X\" (core), \"Y\", \"D\", \"Z\" (staged). Legacy aliases (D-Open, O-Haplo, X-Open, O-Null, D1, Arm Z-EnSC) also resolve. Open-Self is distinct from Design D; Open-HLA-C is distinct from Design X.",
             "type": "string",
             "enum": [
+              "Open-Self",
+              "Open-Match",
+              "Open-HLA-C",
+              "Open-Null",
               "A",
               "B",
-              "X"
+              "X",
+              "Y",
+              "D",
+              "Z"
             ]
           },
           "detail": {

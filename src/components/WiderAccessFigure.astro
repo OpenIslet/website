@@ -4,21 +4,21 @@ import WiderAccessSymbols from './WiderAccessSymbols.astro';
 import { openTrackDesigns, type OpenDesignId } from '../data/openTrack';
 
 const drawings = {
-  'd-open': {
-    code: 'D-Open', symbol: 'self-art', source: 'Own cells',
-    caption: 'D-Open would use lab-grown islets made from the person’s own cells. The graft would sit on the surface of the omentum, a sheet of tissue inside the abdomen, which would fold over it.',
+  'open-self': {
+    code: 'Open-Self', symbol: 'self-art', source: 'Patient’s own cells',
+    caption: 'Open-Self would use lab-grown islets made from the person’s own cells. The graft would sit on the surface of the omentum, a sheet of tissue inside the abdomen, which would fold over it.',
   },
-  'o-haplo': {
-    code: 'O-Haplo', symbol: 'matched-art', source: 'Matched bank',
-    caption: 'O-Haplo would use islets made from a donor whose tissue type matches the recipient. The graft would sit in a flat, porous pouch that could be removed.',
+  'open-match': {
+    code: 'Open-Match', symbol: 'matched-art', source: 'Matched donor bank',
+    caption: 'Open-Match would use islets made from a volunteer donor whose tissue type matches the recipient. The graft would sit in a flat, porous pouch that could be removed.',
   },
-  'x-open': {
-    code: 'X-Open', symbol: 'selected-art', source: 'Licensed bank',
-    caption: 'X-Open would use a selected donor line under a university licence. The islets would sit in a flat, porous removable pouch.',
+  'open-hla-c': {
+    code: 'Open-HLA-C', symbol: 'selected-art', source: 'Academic HLA-C bank',
+    caption: 'Open-HLA-C would use a selected donor line keeping HLA-C under a university licence. The islets would sit in a flat, porous removable pouch.',
   },
-  'o-null': {
-    code: 'O-Null', symbol: 'future-art', source: 'Future bank',
-    caption: 'O-Null proposes a shared donor product for many recipients. The islets would sit in a flat, porous removable pouch.',
+  'open-null': {
+    code: 'Open-Null', symbol: 'future-art', source: 'Off-patent HLA-null bank',
+    caption: 'Open-Null proposes an off-patent shared donor bank for many recipients once foundational patents expire. The islets would sit in a flat, porous removable pouch.',
   },
 } satisfies Record<OpenDesignId, { code: string; symbol: string; source: string; caption: string }>;
 
@@ -32,14 +32,14 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
     ))}
   </nav>
   {designs.map(d => {
-    const fold = d.id === 'd-open';
+    const fold = d.id === 'open-self';
     return (
       <section id={d.id} data-plate aria-label={d.code}>
         <OpenDesignBlueprint id={d.id} code={d.code} role={d.role} />
         <figure class="concept" id={`${d.id}-concept`} aria-labelledby={`${d.id}-concept-title`}>
           <figcaption>
             <h4 id={`${d.id}-concept-title`}>Concept view</h4>
-            <p>{d.caption}{fold && <> <span id="d-open-note-4" tabindex="-1">A flat, porous removable pouch is the backup option.</span></>}</p>
+            <p>{d.caption}{fold && <> <span id="open-self-note-4" tabindex="-1">A flat, porous removable pouch is the backup option.</span></>}</p>
           </figcaption>
           <div class="concept-art">
             <div class="concept-view" id={`${d.id}-note-1`} tabindex="-1">
@@ -53,7 +53,7 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
               <span id={`${d.id}-note-2`} tabindex="-1">{fold ? 'Omental fold' : 'Porous pouch'}</span>
               <small id={`${d.id}-note-3`} tabindex="-1">{fold ? 'Graft on the inner surface' : 'Vessels reach the outer wall'}</small>
             </div>
-            {fold && <a class="backup" href="#d-open-note-4">
+            {fold && <a class="backup" href="#open-self-note-4">
               <svg viewBox="12 43 176 90" aria-hidden="true"><use href="#pouch-art" /></svg>
               Backup option · flat porous removable pouch
             </a>}
@@ -64,6 +64,20 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
   })}
 </div>
 <script>
+  const LEGACY_PREFIX: [string, string][] = [
+    ['d-open', 'open-self'],
+    ['o-haplo', 'open-match'],
+    ['x-open', 'open-hla-c'],
+    ['o-null', 'open-null'],
+  ];
+  function resolveTargetId(raw: string): string {
+    const lower = raw.trim().toLowerCase();
+    for (const [oldId, newId] of LEGACY_PREFIX) {
+      if (lower === oldId) return newId;
+      if (lower.startsWith(`${oldId}-`)) return `${newId}${lower.slice(oldId.length)}`;
+    }
+    return lower;
+  }
   for (const root of document.querySelectorAll('[data-access-plates]')) {
     const nav = root.querySelector('nav')!;
     const tabs = [...nav.querySelectorAll('a')];
@@ -77,8 +91,16 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
       tabs.forEach((tab,i) => {tab.tabIndex=i===index?0:-1; tab.setAttribute('aria-selected',String(i===index)); panels[i].hidden=i!==index;});
     }
     function sync() {
-      const target=document.getElementById(location.hash.slice(1))?.closest<HTMLElement>('[data-plate]');
-      if (target && panels.includes(target)) select(panels.indexOf(target));
+      const fromQuery = new URLSearchParams(location.search).get('design') ?? '';
+      const rawHash = location.hash.slice(1);
+      const mapped = resolveTargetId(rawHash || fromQuery);
+      if (!mapped) return;
+      const el = document.getElementById(mapped);
+      const target = el?.closest<HTMLElement>('[data-plate]');
+      if (target && panels.includes(target)) {
+        select(panels.indexOf(target));
+        if (rawHash && mapped !== rawHash) history.replaceState(null, '', `#${mapped}`);
+      }
     }
     function activate(i:number) {
       select(i);

@@ -1,17 +1,28 @@
-// Plain-English content for the Patent-Free Track (Track 2 / IIP-0069 / Gate 46) on /blueprint?track=open.
+// Plain-English content for the Open Designs track (Track 2 / IIP-0069 / Gate 46) on /blueprint.
 // Keep every description short, calm and readable for non-specialists.
 // Deep patent dockets, legal disclaimers and technical verification receipts live in Downloads.
 
-export type OpenDesignId = 'd-open' | 'o-haplo' | 'x-open' | 'o-null';
+export type OpenDesignId = 'open-self' | 'open-match' | 'open-hla-c' | 'open-null';
+export type OpenDesignCode = 'Open-Self' | 'Open-Match' | 'Open-HLA-C' | 'Open-Null';
 
 export interface OpenTrackDesign {
   id: OpenDesignId;
+  code: OpenDesignCode;
+  /** Earlier Track-2-v1 working label used in the historical IIP-0069 repository dossier. */
+  legacyCode: 'D-Open' | 'O-Haplo' | 'X-Open' | 'O-Null';
+  legacyId: 'd-open' | 'o-haplo' | 'x-open' | 'o-null';
   name: string;
+  subtitle: string;
   role: string;
   badgeKind: 'pass' | 'neutral' | 'warn';
   summary: string;
   how: string;
   status: string;
+  delivery: string;
+  switchSite: string;
+  safetySwitch: string;
+  /** Reference design most often confused with this open design, if any. */
+  distinctFrom: string | null;
 }
 
 export interface OpenTrackSwap {
@@ -21,7 +32,8 @@ export interface OpenTrackSwap {
 }
 
 export interface OpenTrackArmOdds {
-  id: string;
+  id: OpenDesignId;
+  code: OpenDesignCode;
   name: string;
   sub: string;
   group: 'core' | 'regional';
@@ -31,30 +43,34 @@ export interface OpenTrackArmOdds {
 
 export const openTrackArmOdds: OpenTrackArmOdds[] = [
   {
-    id: 'd-open',
-    name: 'Design D-Open',
+    id: 'open-self',
+    code: 'Open-Self',
+    name: 'Open-Self',
     sub: 'Patient’s own cells · omental fold-back',
     group: 'core',
     hurdles: [78, 92, 68, 80],
   },
   {
-    id: 'o-null',
-    name: 'Design O-Null',
-    sub: 'Off-patent universal · removable pouch',
+    id: 'open-null',
+    code: 'Open-Null',
+    name: 'Open-Null',
+    sub: 'Off-patent HLA-null universal bank · removable pouch',
     group: 'core',
     hurdles: [88, 80, 72, 72],
   },
   {
-    id: 'x-open',
-    name: 'Design X-Open',
-    sub: 'Academic HLA-C universal · removable pouch',
+    id: 'open-hla-c',
+    code: 'Open-HLA-C',
+    name: 'Open-HLA-C',
+    sub: 'Academic HLA-C universal bank · removable pouch',
     group: 'regional',
     hurdles: [82, 82, 68, 72],
   },
   {
-    id: 'o-haplo',
-    name: 'Design O-Haplo',
-    sub: 'Matched donor bank · removable pouch',
+    id: 'open-match',
+    code: 'Open-Match',
+    name: 'Open-Match',
+    sub: 'Matched volunteer donor bank · removable pouch',
     group: 'regional',
     hurdles: [75, 45, 64, 72],
   },
@@ -62,40 +78,72 @@ export const openTrackArmOdds: OpenTrackArmOdds[] = [
 
 export const openTrackDesigns: OpenTrackDesign[] = [
   {
-    id: 'd-open',
-    name: 'Patient’s own cells (D-Open)',
+    id: 'open-self',
+    code: 'Open-Self',
+    legacyCode: 'D-Open',
+    legacyId: 'd-open',
+    name: 'Open-Self · Patient’s own cells',
+    subtitle: 'Patient’s own cells',
     role: 'Lead design',
     badgeKind: 'pass',
     summary: 'Would use the person’s own cells. The research question is whether the new islets could withstand the autoimmune attack that caused their diabetes.',
     how: 'The first choice is a fold of the omentum inside the abdomen. A flat, porous removable pouch is the backup.',
-    status: 'No donor match needed.',
+    status: 'No donor match needed. Listed as D-Open in the IIP-0069 dossier (distinct from reference Design D).',
+    delivery: 'Omental fold-back (primary); flat, porous removable pouch (backup)',
+    switchSite: 'ACTB · chr 7',
+    safetySwitch: 'iCasp8',
+    distinctFrom: 'Design D',
   },
   {
-    id: 'o-haplo',
-    name: 'Matched donor bank (O-Haplo)',
+    id: 'open-match',
+    code: 'Open-Match',
+    legacyCode: 'O-Haplo',
+    legacyId: 'o-haplo',
+    name: 'Open-Match · Matched volunteer donor bank',
+    subtitle: 'Matched volunteer donor bank',
     role: 'Regional option',
     badgeKind: 'neutral',
     summary: 'Uses donated stem-cell lines matched to common tissue types from public volunteer banks, housed inside a removable pouch.',
     how: 'Avoids commercial cloaking patents by relying on tissue matching rather than universal immune-cloaking genes.',
-    status: 'Useful regionally, though tissue-matched banks cannot cover every ancestry equally.',
+    status: 'Useful regionally, though tissue-matched banks cannot cover every ancestry equally. Listed as O-Haplo in IIP-0069.',
+    delivery: 'Flat, porous removable pouch',
+    switchSite: 'TBP · chr 6',
+    safetySwitch: 'iCasp9',
+    distinctFrom: null,
   },
   {
-    id: 'x-open',
-    name: 'Academic universal (X-Open)',
+    id: 'open-hla-c',
+    code: 'Open-HLA-C',
+    legacyCode: 'X-Open',
+    legacyId: 'x-open',
+    name: 'Open-HLA-C · Academic HLA-C universal bank',
+    subtitle: 'Academic HLA-C universal bank',
     role: 'Academic licence',
     badgeKind: 'neutral',
     summary: 'Removes standard foreign tissue flags while keeping one calming HLA-C signal under a non-exclusive university licence.',
     how: 'A small set of ~12 cell lines is designed to match most people without using private commercial cloak patents.',
-    status: 'Depends on a non-exclusive academic licence and removable-pouch delivery.',
+    status: 'Depends on a non-exclusive academic licence and removable-pouch delivery. Listed as X-Open in IIP-0069 (distinct from reference Design X).',
+    delivery: 'Flat, porous removable pouch',
+    switchSite: 'ACTB · chr 7',
+    safetySwitch: 'iCasp9',
+    distinctFrom: 'Design X',
   },
   {
-    id: 'o-null',
-    name: 'Future donor bank (O-Null)',
+    id: 'open-null',
+    code: 'Open-Null',
+    legacyCode: 'O-Null',
+    legacyId: 'o-null',
+    name: 'Open-Null · Off-patent HLA-null universal bank',
+    subtitle: 'Off-patent HLA-null universal bank',
     role: 'Future option',
     badgeKind: 'warn',
     summary: 'A single universal off-the-shelf cell bank built with standard immune-flag removal once foundational editing and cloak patents expire.',
     how: 'Removes both sets of foreign tissue flags without adding proprietary commercial proteins, paired with open complement shields.',
-    status: 'Availability depends on future patent expiry and clearance. See Gate 46 for the assumptions.',
+    status: 'Availability depends on future patent expiry and clearance. Listed as O-Null in IIP-0069. See Gate 46 for the assumptions.',
+    delivery: 'Flat, porous removable pouch',
+    switchSite: 'Donor stem cells (future shared line)',
+    safetySwitch: 'Planned open safety switch',
+    distinctFrom: null,
   },
 ];
 

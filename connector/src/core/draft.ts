@@ -271,10 +271,11 @@ export function designsNamed(value: string | undefined): { letters: DesignLetter
   const word = '(?:design|Design|DESIGN)s?';
   const stripped = (value ?? '')
     .normalize('NFKC')
+    .replace(/[‐‑–—]/g, '-')
     .replace(/\(\s*(?:not|excluding|except|without|neither)\b[^)]*\)/gi, ' ')
     .replace(
       new RegExp(
-        `\\b(?:not|excluding|except|without|other\\s+than|rather\\s+than|neither|nor)\\s+(?:${word}\\s+[ABXYDZabxydz](?:\\s*(?:,|and|or|nor|&|\\/)\\s*(?:${word}\\s+)?[ABXYDZabxydz])*|islet-x|blueprint\\s+x)\\b`,
+        `\\b(?:not|excluding|except|without|other\\s+than|rather\\s+than|neither|nor)\\s+(?:${word}\\s+(?:D1|[ABXYDZabxydz])(?:\\s*(?:,|and|or|nor|&|\\/)\\s*(?:${word}\\s+)?(?:D1|[ABXYDZabxydz]))*|islet-x|blueprint\\s+x|arm\\s+z-ensc|z-ensc|d1)\\b`,
         'gi',
       ),
       ' ',
@@ -282,14 +283,20 @@ export function designsNamed(value: string | undefined): { letters: DesignLetter
   const v = normalise(stripped);
   const found = new Set<DesignLetter>();
   if (/\ball three\b/.test(v)) for (const l of ['a', 'b', 'x'] as const) found.add(l);
-  // "Design A", "Designs A, B and X", "Design A / Design B". After the first one, a bare letter must be a capital, so an
+  // "Design A", "Designs A, B and X", "Design A / Design B", "Design D1". After the first one, a bare letter must be a capital, so an
   // ordinary "a" (as in "Design B and a new promoter") is not taken for Design A.
-  const list = new RegExp(`\\b${word}\\s+([ABXYDZabxydz])\\b((?:\\s*(?:,|and|And|AND|&|\\/|\\+|or|Or|OR)\\s*(?:${word}\\s+[ABXYDZabxydz]|[ABXYDZ])\\b)*)`, 'g');
+  const list = new RegExp(`\\b${word}\\s+(D1|[ABXYDZabxydz])\\b((?:\\s*(?:,|and|And|AND|&|\\/|\\+|or|Or|OR)\\s*(?:${word}\\s+(?:D1|[ABXYDZabxydz])|D1|[ABXYDZ])\\b)*)`, 'g');
+  const addToken = (tok: string) => {
+    const low = tok.toLowerCase();
+    found.add((low === 'd1' ? 'd' : low) as DesignLetter);
+  };
   for (const m of stripped.matchAll(list)) {
-    found.add(m[1].toLowerCase() as DesignLetter);
-    for (const more of m[2].matchAll(new RegExp(`${word}\\s+([ABXYDZabxydz])\\b|\\b([ABXYDZ])\\b`, 'g'))) found.add((more[1] ?? more[2]).toLowerCase() as DesignLetter);
+    addToken(m[1]);
+    for (const more of m[2].matchAll(new RegExp(`${word}\\s+(D1|[ABXYDZabxydz])\\b|\\b(D1|[ABXYDZ])\\b`, 'g'))) addToken(more[1] ?? more[2]);
   }
   if (/\b(?:islet-x|blueprint x)\b/.test(v)) found.add('x');
+  if (/\bd1\b/.test(v)) found.add('d');
+  if (/\b(?:arm z-ensc|z-ensc)\b/.test(v)) found.add('z');
   // Legacy bare "Both" (from when there were only Designs A and B) applies only when no explicit design letters were named,
   // so "Design A and Design X — both share..." resolves to A and X rather than A, B and X (IIP-0008).
   if (found.size === 0 && /\bboth\b/.test(v)) {
@@ -306,8 +313,20 @@ const LAST_STAGE = 6;
 const STAGE_RUN = /\bstages?\s+\d+(?:\s*(?:,\s*(?:and|or)\s+|,|\band\b|\bor\b|\bto\b|\bthrough\b|&|-|\/)\s*\d+)*/g;
 /** A line as plain lower-case text: emphasis marks gone, dashes and spaces folded. */
 const plain = (value: string | undefined): string => normalise((value ?? '').replace(/[*_]/g, ''));
-/** Whether a line names a design in so many words ("Design A", "Designs A and B", "Islet-X"), not only "both" or "all three". */
-const mentionsDesign = (value: string | undefined): boolean => /\bdesigns?\b|\bislet-x\b|\bblueprint x\b/.test(plain(value));
+/** Open design canonical names and legacy Track-2-v1 IIP-0069 shorthand aliases. */
+const OPEN_DESIGN_RE = /\b(?:open-self|open-match|open-hla-c|open-null|d-open|o-haplo|x-open|o-null)\b/i;
+const OPEN_DESIGN_CANONICAL: Record<string, { label: string; title: string }> = {
+  'open-self': { label: 'design:open-self', title: 'Open-Self' },
+  'd-open': { label: 'design:open-self', title: 'Open-Self' },
+  'open-match': { label: 'design:open-match', title: 'Open-Match' },
+  'o-haplo': { label: 'design:open-match', title: 'Open-Match' },
+  'open-hla-c': { label: 'design:open-hla-c', title: 'Open-HLA-C' },
+  'x-open': { label: 'design:open-hla-c', title: 'Open-HLA-C' },
+  'open-null': { label: 'design:open-null', title: 'Open-Null' },
+  'o-null': { label: 'design:open-null', title: 'Open-Null' },
+};
+/** Whether a line names a design in so many words ("Design A", "Designs A and B", "Islet-X", "D1", "Arm Z-EnSC"), not only "both" or "all three". */
+const mentionsDesign = (value: string | undefined): boolean => /\bdesigns?\b|\bislet-x\b|\bblueprint x\b|\barm z-ensc\b|\bz-ensc\b|\bd1\b/.test(plain(value));
 
 /**
  * The roadmap stage a draft says it changes ("Roadmap stage 4", "Roadmap stages 2 and 3", "Roadmap (a new stage)", "Roadmap"), or null.
@@ -318,7 +337,8 @@ export function roadmapNamed(value: string | undefined): string | null {
   // The template's option copied without filling it in says nothing yet.
   if (!v || v.includes('(say which)')) return null;
   const saysRoadmap = /\broadmap\b/.test(v);
-  if ((mentionsDesign(value) && designsNamed(value).letters.length || /\b(?:d-open|x-open|o-haplo|o-null)\b/.test(v)) && !saysRoadmap) return null;
+  const normalizedDashes = (value ?? '').normalize('NFKC').replace(/[‐‑–—]/g, '-');
+  if ((mentionsDesign(value) && designsNamed(value).letters.length || OPEN_DESIGN_RE.test(normalizedDashes)) && !saysRoadmap) return null;
   if (/\bnew (?:roadmap )?stage(?![\w-])/.test(v)) return 'Roadmap (a new stage)';
   const stages = [...new Set([...v.matchAll(STAGE_RUN)].flatMap((m) => m[0].match(/\d+/g) ?? []).map(Number))]
     .filter((n) => n >= 1 && n <= LAST_STAGE)
@@ -332,10 +352,23 @@ export function roadmapNamed(value: string | undefined): string | null {
 /** The label and the plain wording for the designs or the roadmap stage a draft names, or nothing if it names none. */
 export function designLabels(value: string | undefined): { labels: string[]; text: string | null } {
   const text = (value ?? '').normalize('NFKC').replace(/[‐‑–—]/g, '-');
-  const openName = /\b(?:D-Open|O-Haplo|X-Open|O-Null)\b/gi;
-  const positive = text.replace(/\(\s*(?:not|excluding|except|without|neither)\b[^)]*\)/gi, ' ')
-    .replace(/\b(?:not|excluding|except|without|rather than|other than|neither|nor)\s+(?:design\s+)?(?:D-Open|O-Haplo|X-Open|O-Null)\b(?:\s*(?:,|and|or|nor)\s*(?:design\s+)?(?:D-Open|O-Haplo|X-Open|O-Null)\b)*/gi, ' ');
-  const open = [...new Set((positive.match(openName) ?? []).map(name => name.toLowerCase()))];
+  const openToken = '(?:Open-Self|Open-Match|Open-HLA-C|Open-Null|D-Open|O-Haplo|X-Open|O-Null)';
+  const openName = new RegExp(`\\b${openToken}\\b`, 'gi');
+  const positive = text
+    .replace(/\(\s*(?:not|excluding|except|without|neither)\b[^)]*\)/gi, ' ')
+    .replace(
+      new RegExp(
+        `\\b(?:not|excluding|except|without|rather\\s+than|other\\s+than|neither|nor)\\s+(?:design\\s+)?${openToken}\\b(?:\\s*(?:,|and|or|nor)\\s*(?:design\\s+)?${openToken}\\b)*`,
+        'gi',
+      ),
+      ' ',
+    );
+  const seenOpen = new Map<string, { label: string; title: string }>();
+  for (const raw of positive.match(openName) ?? []) {
+    const canon = OPEN_DESIGN_CANONICAL[raw.toLowerCase()];
+    if (canon && !seenOpen.has(canon.label)) seenOpen.set(canon.label, canon);
+  }
+  const open = [...seenOpen.values()];
   const families: [RegExp, string, string][] = [
     [/\b(?:both (?:design )?families)\b/i, 'both-families', 'Both design families'],
     [/\b(?:open designs?|patent[- ]free designs?|designs for wider access|wider[- ]access( designs)?|track 2)\b/i, 'wider-access', 'Open designs'],
@@ -345,17 +378,17 @@ export function designLabels(value: string | undefined): { labels: string[]; tex
   let remainder = text.replace(openName, ' ').replace(/\bboth (?:design )?families\b/gi, ' ');
   if (open.length) remainder = remainder.replace(/\bboth\b/gi, ' ');
   const designs = designOnlyLabels(remainder);
-  const extra = open.map(name => ({label: 'design:' + name, title: name[0].toUpperCase() + '-' + name[2].toUpperCase() + name.slice(3)}));
-  if (family && !open.length && !designs.labels.length) extra.push({label: 'design:' + family[1], title: family[2]});
+  const extra = [...open];
+  if (family && !open.length && !designs.labels.length) extra.push({ label: 'design:' + family[1], title: family[2] });
   if (extra.length) {
-    const names = [...extra.map(item => item.title), ...(designs.text && designs.text !== 'Neither' ? [designs.text] : [])];
-    designs.labels = [...extra.map(item => item.label), ...designs.labels.filter(label => label !== 'design:neither')];
+    const names = [...extra.map((item) => item.title), ...(designs.text && designs.text !== 'Neither' ? [designs.text] : [])];
+    designs.labels = [...extra.map((item) => item.label), ...designs.labels.filter((label) => label !== 'design:neither')];
     designs.text = names.join(' and ');
   }
   const road = roadmapNamed(value);
   if (!road) return designs;
   // Beside a roadmap stage, "both" or "all three" without the word "design" are about the stages, not the designs.
-  const named = (mentionsDesign(value) || extra.length > 0) ? designs.labels.filter((l) => l !== 'design:neither') : [];
+  const named = mentionsDesign(value) || extra.length > 0 ? designs.labels.filter((l) => l !== 'design:neither') : [];
   return { labels: [...named, 'design:roadmap'], text: named.length ? `${designs.text} and ${road.charAt(0).toLowerCase()}${road.slice(1)}` : road };
 }
 

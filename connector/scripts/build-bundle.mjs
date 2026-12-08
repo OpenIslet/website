@@ -1487,12 +1487,87 @@ const marksToTests = (marks) => {
 const scoreCaveat =
   `These scores are model estimates on a 0 to 1 scale, not predictions and not chances of success. ${specTokens.assumptions}% of the spread comes from the team's starting assumptions and only ${specTokens.findingsShare}% from published findings. ` +
   'They are Prior-Anchored Scenario Outputs: a structured way to compare designs and to see where the weak points are. Nothing in the blueprint has been tested in the lab yet.';
+const openArmById = new Map(site.openTrackArmOdds.map((a) => [a.id, a]));
 const designs = {};
+for (const od of site.openTrackDesigns) {
+  const arm = openArmById.get(od.id);
+  const hurdles = arm ? arm.hurdles : null;
+  designs[od.code] = {
+    id: od.code,
+    slug: od.id,
+    name: od.code,
+    subtitle: od.subtitle,
+    family: 'open',
+    tier: 'open',
+    role: od.role,
+    status: `${od.role} (unmeasured Stage-0 open design; not scored on the 2,160-design grid)`,
+    scored_on_grid: false,
+    legacy_aliases: [od.legacyCode, od.legacyId],
+    distinct_from: od.distinctFrom,
+    headline: `${od.code}: ${od.subtitle.toLowerCase()}`,
+    summary: od.summary,
+    how_it_works: od.how,
+    for_whom: od.summary,
+    main_risk: od.status,
+    delivery: od.delivery,
+    switch_site: od.switchSite,
+    safety_switch: od.safetySwitch,
+    hurdles: hurdles
+      ? {
+          h1_pct: hurdles[0],
+          h2_pct: hurdles[1],
+          h3_pct: hurdles[2],
+          h4_pct: hurdles[3],
+          combined_pct: site.wholePercent(site.combine(hurdles)),
+          route: arm.sub,
+        }
+      : null,
+    sources: {
+      website: `https://openislet.org/blueprint#${od.id}`,
+      dossier_path: 'docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md',
+      gate_path: 'docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md',
+      iip: 'IIP-0069',
+      gate: 'GATE-46',
+    },
+  };
+}
+const refCoreMeta = {
+  A: {
+    subtitle: 'Design A (core reference lead)',
+    status: 'Core reference lead (scored on the 2,160-design grid; unmeasured)',
+    legacy_aliases: ['Design A'],
+    distinct_from: null,
+    hurdles_pct: site.wholePercent(site.oddsDesignA),
+  },
+  B: {
+    subtitle: 'Design B (core HLA-C comparison)',
+    status: 'Core reference comparison (scored on the 2,160-design grid; unmeasured)',
+    legacy_aliases: ['Design B', 'B1', 'B2'],
+    distinct_from: null,
+    hurdles_pct: site.wholePercent(site.oddsDesignB),
+  },
+  X: {
+    subtitle: 'Design X / Islet-X (core challenger)',
+    status: 'Core reference challenger (scored grid edit plus separate unmeasured Stage-0 proposals)',
+    legacy_aliases: ['Design X', 'Islet-X'],
+    distinct_from: 'Open-HLA-C (IIP-0069 X-Open)',
+    hurdles_pct: site.wholePercent(site.oddsDesignX),
+  },
+};
 for (const sc of site.scenarios) {
   const score = site.designScore(sc.id);
+  const metaRef = refCoreMeta[sc.id];
   designs[sc.id] = {
     id: sc.id,
+    website_selector: sc.id,
     name: sc.name,
+    subtitle: metaRef.subtitle,
+    family: 'reference',
+    tier: 'core',
+    status: metaRef.status,
+    scored_on_grid: true,
+    legacy_aliases: metaRef.legacy_aliases,
+    distinct_from: metaRef.distinct_from,
     headline: sc.headline,
     summary: sc.summary,
     for_whom: sc.aim,
@@ -1500,8 +1575,83 @@ for (const sc of site.scenarios) {
     ...(sc.proposals ? { still_on_paper: sc.proposals.map((p) => ({ title: p.title, text: p.text })) } : {}),
     gene_edits: score.edits,
     base_edits: score.baseEdits,
+    hurdles_pct: metaRef.hurdles_pct,
     edits: sc.rows.map((r) => ({ what: r.name, how: r.sub, ...marksToTests(r.marks) })),
     loci: sc.loci.map((l) => ({ id: l.id, title: l.title, action: l.action, tests: l.gates, notes: l.notes, pmids: l.pmids })),
+    sources: {
+      website: 'https://openislet.org/blueprint/reference#designs',
+      blueprint_path: 'ISLET-1-BLUEPRINT.md',
+    },
+  };
+}
+const refStagedMeta = {
+  Y: {
+    id: 'Y',
+    subtitle: 'Design Y-FullStack v2 (staged universal landing-pad concept)',
+    legacy_aliases: ['Design Y', 'Design Y-FullStack v2'],
+    distinct_from: null,
+    hurdles_pct: site.wholePercent(site.oddsDesignY),
+    sources: {
+      website: 'https://openislet.org/blueprint/reference#designs',
+      blueprint_path: 'ISLET-1-BLUEPRINT.md',
+      iip: 'IIP-0034',
+      data_path: 'data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json',
+      construct_path: 'data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta',
+    },
+  },
+  D1: {
+    id: 'D',
+    subtitle: 'Design D / Autologous D1b-Auto-C v2 (staged patient-derived reference concept; selector D1)',
+    legacy_aliases: ['Design D', 'D1', 'D1b-Auto-C'],
+    distinct_from: 'Open-Self (IIP-0069 D-Open)',
+    hurdles_pct: site.wholePercent(site.oddsDesignD1),
+    sources: {
+      website: 'https://openislet.org/blueprint/reference#designs',
+      blueprint_path: 'ISLET-1-BLUEPRINT.md',
+      iip: 'IIP-0035',
+      data_path: 'data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json',
+      construct_path: 'data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta',
+    },
+  },
+  Z: {
+    id: 'Z',
+    subtitle: 'Design Z / Arm Z-EnSC (staged endoderm stem-cell universal concept)',
+    legacy_aliases: ['Design Z', 'Arm Z-EnSC', 'Z-EnSC'],
+    distinct_from: null,
+    hurdles_pct: site.wholePercent(site.oddsDesignZ),
+    sources: {
+      website: 'https://openislet.org/blueprint/reference#designs',
+      blueprint_path: 'ISLET-1-BLUEPRINT.md',
+      iip: 'IIP-0058',
+      gate: 'GATE-37',
+      data_path: 'data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json',
+    },
+  },
+};
+for (const sc of site.stagedScenarios) {
+  const metaRef = refStagedMeta[sc.id];
+  designs[metaRef.id] = {
+    id: metaRef.id,
+    website_selector: sc.id,
+    name: sc.name,
+    subtitle: metaRef.subtitle,
+    family: 'reference',
+    tier: 'staged',
+    status: 'Staged research concept (unmeasured; not scored on the 2,160-design grid; evaluated in six-design odds)',
+    staged_notice: sc.stagedNotice,
+    scored_on_grid: false,
+    legacy_aliases: metaRef.legacy_aliases,
+    distinct_from: metaRef.distinct_from,
+    headline: sc.headline,
+    summary: sc.summary,
+    for_whom: sc.aim,
+    main_risk: sc.risk,
+    gene_edits: null,
+    base_edits: null,
+    hurdles_pct: metaRef.hurdles_pct,
+    edits: sc.rows.map((r) => ({ what: r.name, how: r.sub, ...marksToTests(r.marks) })),
+    loci: sc.loci.map((l) => ({ id: l.id, title: l.title, action: l.action, tests: l.gates, notes: l.notes, pmids: l.pmids })),
+    sources: metaRef.sources,
   };
 }
 put('blueprint/scores.json', {
@@ -1605,10 +1755,37 @@ put('blueprint/overview.json', {
       mega_wave_tristate_phold_0_upper_sens_arch1_modular_pct: site.oddsPortfolioScenarios.megaWaveTristatePhold0UpperSensArch1ModularPct,
       mega_wave_live_gate28a_regulated_90_only_modular_pct: site.oddsPortfolioScenarios.megaWaveLiveGate28ARegulated90OnlyModularPct,
     },
+    open_designs: {
+      headline_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13XEligiblePct,
+      headline_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13XEligibleLockedPct,
+      without_open_hla_c_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXPct,
+      without_open_hla_c_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXLockedPct,
+      open_self_only_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowPct,
+      open_self_only_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowLockedPct,
+      upper_conditional_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondHighPct,
+      upper_conditional_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondHighLockedPct,
+      arms: Object.fromEntries(
+        site.openTrackArmOdds.map((a) => [
+          a.code,
+          {
+            combined_pct: site.wholePercent(site.combine(a.hurdles)),
+            hurdles_pct: a.hurdles,
+            route: a.sub,
+            group: a.group,
+          },
+        ]),
+      ),
+    },
     hurdles: site.oddsGates,
   },
   tests: site.gates.map((g) => ({ id: g.id, number: g.n, short: g.short, name: g.name, question: g.ask, explanation: g.explain, parts: g.parts ?? null })),
+  design_families: {
+    open: site.openTrackDesigns.map((d) => d.code),
+    reference_core: site.scenarios.map((s) => s.id),
+    reference_staged: site.stagedScenarios.map((s) => (s.id === 'D1' ? 'D' : s.id)),
+  },
   designs,
+  open_track_swaps: site.openTrackSwaps,
   champion_challenger_portfolio: release.champion_challenger_portfolio ?? null,
   environment: site.niche.map((n) => ({ what: n.k, detail: n.v })),
   roadmap: site.stages.map((s) => ({

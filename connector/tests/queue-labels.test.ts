@@ -149,11 +149,24 @@ describe('the type line, with or without emphasis marks', () => {
 });
 
 
-describe('published wider-access and reference design labels', () => {
-  it('keeps named bank designs distinct from single-letter reference designs', () => {
-    expect(designLabels('Design X-Open and Design Z, not D-Open').labels).toEqual(['design:x-open','design:z']);
-    expect(designLabels('O-Haplo and O-Null').labels).toEqual(['design:o-haplo','design:o-null']);
-    expect(designLabels('D-Open and roadmap stage 2').labels).toEqual(['design:d-open','design:roadmap']);
+describe('published open-design and reference design labels', () => {
+  it('labels all four canonical open designs and normalises legacy IIP-0069 aliases cleanly', () => {
+    expect(designLabels('Open-Self')).toEqual({ labels: ['design:open-self'], text: 'Open-Self' });
+    expect(designLabels('Open-Match')).toEqual({ labels: ['design:open-match'], text: 'Open-Match' });
+    expect(designLabels('Open-HLA-C')).toEqual({ labels: ['design:open-hla-c'], text: 'Open-HLA-C' });
+    expect(designLabels('Open-Null')).toEqual({ labels: ['design:open-null'], text: 'Open-Null' });
+    expect(designLabels('Open-HLA-C and Design Z, not Open-Self').labels).toEqual(['design:open-hla-c', 'design:z']);
+    expect(designLabels('Open-Self (not Design D)').labels).toEqual(['design:open-self']);
+    expect(designLabels('Design D (not Open-Self)').labels).toEqual(['design:d']);
+    expect(designLabels('Open-Self and Design D').labels).toEqual(['design:open-self', 'design:d']);
+    expect(designLabels('Open-HLA-C and Design X').labels).toEqual(['design:open-hla-c', 'design:x']);
+    expect(designLabels('Design D1')).toEqual({ labels: ['design:d'], text: 'Design D' });
+    expect(designLabels('Arm Z-EnSC')).toEqual({ labels: ['design:z'], text: 'Design Z' });
+    // Legacy IIP-0069 shorthand aliases resolve cleanly to canonical labels without duplicating or leaking into single letters.
+    expect(designLabels('Design X-Open and Design Z, not D-Open').labels).toEqual(['design:open-hla-c', 'design:z']);
+    expect(designLabels('O-Haplo and O-Null').labels).toEqual(['design:open-match', 'design:open-null']);
+    expect(designLabels('D-Open and roadmap stage 2').labels).toEqual(['design:open-self', 'design:roadmap']);
+    expect(designLabels('Open-Self (D-Open)')).toEqual({ labels: ['design:open-self'], text: 'Open-Self' });
     for (const family of ['Open designs', 'Patent-free designs', 'Designs for wider access']) {
       expect(designLabels(family)).toEqual({ labels: ['design:wider-access'], text: 'Open designs' });
     }

@@ -235,7 +235,7 @@
   },
   {
     "group": "read",
-    "title": "IIP-0069 dossier: Prospective low-IP open-access Track 2 architecture (D-Open, O-Haplo, X-Open, O-Null)",
+    "title": "IIP-0069 dossier: Open designs architecture — Open-Self, Open-Match, Open-HLA-C, Open-Null (working labels D-Open, O-Haplo, X-Open, O-Null)",
     "path": "docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
