@@ -26,19 +26,19 @@ describe('Published designs and Design X in the connector', () => {
 
   it('lists both families (four open designs first, then six reference designs) in summary and designs', async () => {
     const summary = await s.call('get_blueprint_overview');
-    expect(summary.text).toContain('Open-Self');
-    expect(summary.text).toContain('Open-Match');
-    expect(summary.text).toContain('Open-HLA-C');
-    expect(summary.text).toContain('Open-Null');
+    expect(summary.text).toContain('Open-S');
+    expect(summary.text).toContain('Open-M');
+    expect(summary.text).toContain('Open-C');
+    expect(summary.text).toContain('Open-N');
     expect(summary.text).toContain('Design X');
     expect(summary.text).toContain('Design Y');
     expect(summary.text).toContain('Design D');
     expect(summary.text).toContain('Design Z');
-    expect(summary.text.indexOf('Open-Self')).toBeLessThan(summary.text.indexOf('Design A'));
+    expect(summary.text.indexOf('Open-S')).toBeLessThan(summary.text.indexOf('Design A'));
     expect((summary.structuredContent as any).designs).toEqual([...PUBLISHED_DESIGNS]); // eslint-disable-line @typescript-eslint/no-explicit-any
 
     const designs = await s.call('get_blueprint_overview', { section: 'designs' });
-    expect(designs.text).toContain('Open-Self');
+    expect(designs.text).toContain('Open-S');
     expect(designs.text).toContain('Design X: Design A plus one small insulin-gene edit');
     expect(designs.text).toContain('Still on paper');
     expect(designs.text).toContain('Design Y: single-site universal build');
@@ -57,14 +57,30 @@ describe('Published designs and Design X in the connector', () => {
     }
 
     const aliases: [string, string][] = [
-      ['D-Open', 'Open-Self'],
-      ['d-open', 'Open-Self'],
-      ['O-Haplo', 'Open-Match'],
-      ['o-haplo', 'Open-Match'],
-      ['X-Open', 'Open-HLA-C'],
-      ['x-open', 'Open-HLA-C'],
-      ['O-Null', 'Open-Null'],
-      ['o-null', 'Open-Null'],
+      ['Open S', 'Open-S'],
+      ['open-s', 'Open-S'],
+      ['Open-Self', 'Open-S'],
+      ['open-self', 'Open-S'],
+      ['D-Open', 'Open-S'],
+      ['d-open', 'Open-S'],
+      ['Open M', 'Open-M'],
+      ['open-m', 'Open-M'],
+      ['Open-Match', 'Open-M'],
+      ['open-match', 'Open-M'],
+      ['O-Haplo', 'Open-M'],
+      ['o-haplo', 'Open-M'],
+      ['Open C', 'Open-C'],
+      ['open-c', 'Open-C'],
+      ['Open-HLA-C', 'Open-C'],
+      ['open-hla-c', 'Open-C'],
+      ['X-Open', 'Open-C'],
+      ['x-open', 'Open-C'],
+      ['Open N', 'Open-N'],
+      ['open-n', 'Open-N'],
+      ['Open-Null', 'Open-N'],
+      ['open-null', 'Open-N'],
+      ['O-Null', 'Open-N'],
+      ['o-null', 'Open-N'],
       ['D1', 'D'],
       ['Design D', 'D'],
       ['Arm Z-EnSC', 'Z'],
@@ -80,23 +96,23 @@ describe('Published designs and Design X in the connector', () => {
       expect((r.structuredContent as any).design, alias).toBe(expected); // eslint-disable-line @typescript-eslint/no-explicit-any
     }
 
-    const openSelf = await s.call('get_blueprint_overview', { design: 'Open-Self' });
+    const openS = await s.call('get_blueprint_overview', { design: 'Open-S' });
     const refD = await s.call('get_blueprint_overview', { design: 'D' });
-    expect((openSelf.structuredContent as any).family).toBe('open'); // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect((openS.structuredContent as any).family).toBe('open'); // eslint-disable-line @typescript-eslint/no-explicit-any
     expect((refD.structuredContent as any).family).toBe('reference'); // eslint-disable-line @typescript-eslint/no-explicit-any
-    expect(openSelf.text).toContain('D-Open');
-    expect(openSelf.text).toContain('Design D');
-    expect(openSelf.text).toContain('IIP-0069');
+    expect(openS.text).toContain('D-Open');
+    expect(openS.text).toContain('Design D');
+    expect(openS.text).toContain('IIP-0069');
     expect(refD.text).toContain('D1');
-    expect(refD.text).toContain('Open-Self');
+    expect(refD.text).toContain('Open-S');
 
-    const openHlaC = await s.call('get_blueprint_overview', { design: 'Open-HLA-C' });
+    const openC = await s.call('get_blueprint_overview', { design: 'Open-C' });
     const refX = await s.call('get_blueprint_overview', { design: 'X' });
-    expect((openHlaC.structuredContent as any).family).toBe('open'); // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect((openC.structuredContent as any).family).toBe('open'); // eslint-disable-line @typescript-eslint/no-explicit-any
     expect((refX.structuredContent as any).family).toBe('reference'); // eslint-disable-line @typescript-eslint/no-explicit-any
-    expect(openHlaC.text).toContain('X-Open');
-    expect(openHlaC.text).toContain('Design X');
-    expect(refX.text).toContain('Open-HLA-C');
+    expect(openC.text).toContain('X-Open');
+    expect(openC.text).toContain('Design X');
+    expect(refX.text).toContain('Open-C');
 
     const refZ = await s.call('get_blueprint_overview', { design: 'Z' });
     expect(refZ.text).toContain('Arm Z-EnSC');
@@ -127,10 +143,8 @@ describe('Published designs and Design X in the connector', () => {
   it('includes all four open designs and all six reference designs in the draft and blind-review prompts', async () => {
     const draft = JSON.stringify((await s.client.getPrompt({ name: 'draft_a_proposal' })).messages);
     const review = JSON.stringify((await s.client.getPrompt({ name: 'blind_review' })).messages);
-    for (const token of ['Open-Self', 'Open-Match', 'Open-HLA-C', 'Open-Null', 'Design A', 'Design B', 'Design X', 'Design Y', 'Design D', 'Design Z']) {
+    for (const token of ['Open-S', 'Open-M', 'Open-C', 'Open-N', 'Design A', 'Design B', 'Design X', 'Design Y', 'Design D', 'Design Z']) {
       expect(draft, `draft missing ${token}`).toContain(token);
-    }
-    for (const token of ['Open-Self', 'Open-Match', 'Open-HLA-C', 'Open-Null']) {
       expect(review, `review missing ${token}`).toContain(token);
     }
   });

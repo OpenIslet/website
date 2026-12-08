@@ -1502,7 +1502,7 @@ for (const od of site.openTrackDesigns) {
     role: od.role,
     status: `${od.role} (unmeasured Stage-0 open design; not scored on the 2,160-design grid)`,
     scored_on_grid: false,
-    legacy_aliases: [od.legacyCode, od.legacyId],
+    legacy_aliases: od.aliases,
     distinct_from: od.distinctFrom,
     headline: `${od.code}: ${od.subtitle.toLowerCase()}`,
     summary: od.summary,
@@ -1550,7 +1550,7 @@ const refCoreMeta = {
     subtitle: 'Design X / Islet-X (core challenger)',
     status: 'Core reference challenger (scored grid edit plus separate unmeasured Stage-0 proposals)',
     legacy_aliases: ['Design X', 'Islet-X'],
-    distinct_from: 'Open-HLA-C (IIP-0069 X-Open)',
+    distinct_from: 'Open-C (IIP-0069 X-Open)',
     hurdles_pct: site.wholePercent(site.oddsDesignX),
   },
 };
@@ -1603,7 +1603,7 @@ const refStagedMeta = {
     id: 'D',
     subtitle: 'Design D / Autologous D1b-Auto-C v2 (staged patient-derived reference concept; selector D1)',
     legacy_aliases: ['Design D', 'D1', 'D1b-Auto-C'],
-    distinct_from: 'Open-Self (IIP-0069 D-Open)',
+    distinct_from: 'Open-S (IIP-0069 D-Open)',
     hurdles_pct: site.wholePercent(site.oddsDesignD1),
     sources: {
       website: 'https://openislet.org/blueprint/reference#designs',
@@ -1758,10 +1758,10 @@ put('blueprint/overview.json', {
     open_designs: {
       headline_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13XEligiblePct,
       headline_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13XEligibleLockedPct,
-      without_open_hla_c_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXPct,
-      without_open_hla_c_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXLockedPct,
-      open_self_only_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowPct,
-      open_self_only_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowLockedPct,
+      without_open_c_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXPct,
+      without_open_c_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXLockedPct,
+      open_s_only_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowPct,
+      open_s_only_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowLockedPct,
       upper_conditional_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondHighPct,
       upper_conditional_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondHighLockedPct,
       arms: Object.fromEntries(

@@ -313,17 +313,21 @@ const LAST_STAGE = 6;
 const STAGE_RUN = /\bstages?\s+\d+(?:\s*(?:,\s*(?:and|or)\s+|,|\band\b|\bor\b|\bto\b|\bthrough\b|&|-|\/)\s*\d+)*/g;
 /** A line as plain lower-case text: emphasis marks gone, dashes and spaces folded. */
 const plain = (value: string | undefined): string => normalise((value ?? '').replace(/[*_]/g, ''));
-/** Open design canonical names and legacy Track-2-v1 IIP-0069 shorthand aliases. */
-const OPEN_DESIGN_RE = /\b(?:open-self|open-match|open-hla-c|open-null|d-open|o-haplo|x-open|o-null)\b/i;
+/** Open design canonical names and backward-compatible aliases (space/hyphen, interim Open-Self/Match/HLA-C/Null, and IIP-0069 D-Open/O-Haplo/X-Open/O-Null). */
+const OPEN_DESIGN_RE = /\b(?:open[- ](?:self|match|hla[- ]c|null|s|m|c|n)|d-open|o-haplo|x-open|o-null)\b/i;
 const OPEN_DESIGN_CANONICAL: Record<string, { label: string; title: string }> = {
-  'open-self': { label: 'design:open-self', title: 'Open-Self' },
-  'd-open': { label: 'design:open-self', title: 'Open-Self' },
-  'open-match': { label: 'design:open-match', title: 'Open-Match' },
-  'o-haplo': { label: 'design:open-match', title: 'Open-Match' },
-  'open-hla-c': { label: 'design:open-hla-c', title: 'Open-HLA-C' },
-  'x-open': { label: 'design:open-hla-c', title: 'Open-HLA-C' },
-  'open-null': { label: 'design:open-null', title: 'Open-Null' },
-  'o-null': { label: 'design:open-null', title: 'Open-Null' },
+  'open-s': { label: 'design:open-s', title: 'Open-S' },
+  'open-self': { label: 'design:open-s', title: 'Open-S' },
+  'd-open': { label: 'design:open-s', title: 'Open-S' },
+  'open-m': { label: 'design:open-m', title: 'Open-M' },
+  'open-match': { label: 'design:open-m', title: 'Open-M' },
+  'o-haplo': { label: 'design:open-m', title: 'Open-M' },
+  'open-c': { label: 'design:open-c', title: 'Open-C' },
+  'open-hla-c': { label: 'design:open-c', title: 'Open-C' },
+  'x-open': { label: 'design:open-c', title: 'Open-C' },
+  'open-n': { label: 'design:open-n', title: 'Open-N' },
+  'open-null': { label: 'design:open-n', title: 'Open-N' },
+  'o-null': { label: 'design:open-n', title: 'Open-N' },
 };
 /** Whether a line names a design in so many words ("Design A", "Designs A and B", "Islet-X", "D1", "Arm Z-EnSC"), not only "both" or "all three". */
 const mentionsDesign = (value: string | undefined): boolean => /\bdesigns?\b|\bislet-x\b|\bblueprint x\b|\barm z-ensc\b|\bz-ensc\b|\bd1\b/.test(plain(value));
@@ -352,7 +356,7 @@ export function roadmapNamed(value: string | undefined): string | null {
 /** The label and the plain wording for the designs or the roadmap stage a draft names, or nothing if it names none. */
 export function designLabels(value: string | undefined): { labels: string[]; text: string | null } {
   const text = (value ?? '').normalize('NFKC').replace(/[‐‑–—]/g, '-');
-  const openToken = '(?:Open-Self|Open-Match|Open-HLA-C|Open-Null|D-Open|O-Haplo|X-Open|O-Null)';
+  const openToken = '(?:Open[- ]Self|Open[- ]Match|Open[- ]HLA[- ]C|Open[- ]Null|Open[- ]S|Open[- ]M|Open[- ]C|Open[- ]N|D-Open|O-Haplo|X-Open|O-Null)';
   const openName = new RegExp(`\\b${openToken}\\b`, 'gi');
   const positive = text
     .replace(/\(\s*(?:not|excluding|except|without|neither)\b[^)]*\)/gi, ' ')
@@ -365,7 +369,7 @@ export function designLabels(value: string | undefined): { labels: string[]; tex
     );
   const seenOpen = new Map<string, { label: string; title: string }>();
   for (const raw of positive.match(openName) ?? []) {
-    const canon = OPEN_DESIGN_CANONICAL[raw.toLowerCase()];
+    const canon = OPEN_DESIGN_CANONICAL[raw.toLowerCase().replace(/\s+/g, '-')];
     if (canon && !seenOpen.has(canon.label)) seenOpen.set(canon.label, canon);
   }
   const open = [...seenOpen.values()];

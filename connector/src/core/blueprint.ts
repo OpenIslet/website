@@ -7,7 +7,7 @@ import { longDate } from './text';
 export const SECTIONS = ['summary', 'tests', 'designs', 'roadmap', 'versions', 'help'] as const;
 export type Section = (typeof SECTIONS)[number];
 
-export const OPEN_DESIGNS = ['Open-Self', 'Open-Match', 'Open-HLA-C', 'Open-Null'] as const;
+export const OPEN_DESIGNS = ['Open-S', 'Open-M', 'Open-C', 'Open-N'] as const;
 export const CORE_REFERENCE_DESIGNS = ['A', 'B', 'X'] as const;
 export const STAGED_REFERENCE_DESIGNS = ['Y', 'D', 'Z'] as const;
 export const PUBLISHED_DESIGNS = [
@@ -22,22 +22,39 @@ export type StagedReferenceDesignId = (typeof STAGED_REFERENCE_DESIGNS)[number];
 export type PublishedDesignId = (typeof PUBLISHED_DESIGNS)[number];
 
 const DESIGN_ALIASES: Record<string, PublishedDesignId> = {
-  'open-self': 'Open-Self',
-  openself: 'Open-Self',
-  'd-open': 'Open-Self',
-  dopen: 'Open-Self',
-  'open-match': 'Open-Match',
-  openmatch: 'Open-Match',
-  'o-haplo': 'Open-Match',
-  ohaplo: 'Open-Match',
-  'open-hla-c': 'Open-HLA-C',
-  openhlac: 'Open-HLA-C',
-  'x-open': 'Open-HLA-C',
-  xopen: 'Open-HLA-C',
-  'open-null': 'Open-Null',
-  opennull: 'Open-Null',
-  'o-null': 'Open-Null',
-  onull: 'Open-Null',
+  'open-s': 'Open-S',
+  'open s': 'Open-S',
+  opens: 'Open-S',
+  'open-self': 'Open-S',
+  'open self': 'Open-S',
+  openself: 'Open-S',
+  'd-open': 'Open-S',
+  dopen: 'Open-S',
+  'open-m': 'Open-M',
+  'open m': 'Open-M',
+  openm: 'Open-M',
+  'open-match': 'Open-M',
+  'open match': 'Open-M',
+  openmatch: 'Open-M',
+  'o-haplo': 'Open-M',
+  ohaplo: 'Open-M',
+  'open-c': 'Open-C',
+  'open c': 'Open-C',
+  openc: 'Open-C',
+  'open-hla-c': 'Open-C',
+  'open hla-c': 'Open-C',
+  'open hla c': 'Open-C',
+  openhlac: 'Open-C',
+  'x-open': 'Open-C',
+  xopen: 'Open-C',
+  'open-n': 'Open-N',
+  'open n': 'Open-N',
+  openn: 'Open-N',
+  'open-null': 'Open-N',
+  'open null': 'Open-N',
+  opennull: 'Open-N',
+  'o-null': 'Open-N',
+  onull: 'Open-N',
   a: 'A',
   b: 'B',
   b1: 'B',
@@ -128,10 +145,10 @@ export async function blueprintOverview(
     const proposals: { title: string; text: string }[] = x?.still_on_paper ?? [];
     const sources = x?.sources ?? { website: 'https://openislet.org/blueprint/reference#designs', blueprint_path: 'ISLET-1-BLUEPRINT.md' };
     return {
-      summary: 'Design X is the core reference challenger, and the name covers two separate ideas: Design A plus one base edit in the insulin gene (scored, K=4, B=1), and a separate set of proposed upgrades (K=4, B=0) with no built DNA and no score. Neither is experimentally qualified or promoted. Design X is distinct from the open design Open-HLA-C (listed as X-Open in IIP-0069).',
+      summary: 'Design X is the core reference challenger, and the name covers two separate ideas: Design A plus one base edit in the insulin gene (scored, K=4, B=1), and a separate set of proposed upgrades (K=4, B=0) with no built DNA and no score. Neither is experimentally qualified or promoted. Design X is distinct from the open design Open-C (listed as X-Open in IIP-0069).',
       body:
         md.h(1, x?.headline ?? 'Design X') +
-        `\n*Family:* Reference design (core, scored on the 2,160-design grid) · *Distinct from:* Open-HLA-C (listed as X-Open in IIP-0069)\n` +
+        `\n*Family:* Reference design (core, scored on the 2,160-design grid) · *Distinct from:* Open-C (listed as X-Open in IIP-0069)\n` +
         (x ? `\n*Who it is for:* ${x.for_whom}\n\n*Main risk:* ${x.main_risk}\n` : '') +
         md.h(2, 'Two things are meant by Design X') +
         md.bullets([
@@ -150,7 +167,7 @@ export async function blueprintOverview(
         family: 'reference',
         tier: 'core',
         scored_on_grid: true,
-        distinct_from: 'Open-HLA-C (IIP-0069 X-Open)',
+        distinct_from: 'Open-C (IIP-0069 X-Open)',
         sources,
         evaluation_scope: 'COMBINATORIAL_GRID_ONLY',
         grid: cfg.scenarioScores ? grid : null,
@@ -206,12 +223,16 @@ export async function blueprintOverview(
       }
       if (full && overview.odds?.open_designs) {
         const od = overview.odds.open_designs;
+        const withoutOpenCMod = od.without_open_c_modular_pct ?? od.without_open_hla_c_modular_pct;
+        const withoutOpenCLock = od.without_open_c_locked_pct ?? od.without_open_hla_c_locked_pct;
+        const openSOnlyMod = od.open_s_only_modular_pct ?? od.open_self_only_modular_pct;
+        const openSOnlyLock = od.open_s_only_locked_pct ?? od.open_self_only_locked_pct;
         parts.push(
           md.h(2, 'Open-designs portfolio estimate (computational, pre-lab)') +
             md.bullets([
-              `**Three open designs across two drug-free routes (Open-Self + Open-HLA-C + Open-Null, PD-L1-free):** about ${Math.round(od.headline_modular_pct)}% (${od.headline_modular_pct.toFixed(2)}% modular / ${od.headline_locked_pct.toFixed(2)}% locked)`,
-              `**Without Open-HLA-C (Open-Self + Open-Null):** ${od.without_open_hla_c_modular_pct.toFixed(2)}% modular / ${od.without_open_hla_c_locked_pct.toFixed(2)}% locked`,
-              `**Open-Self alone (zero academic licences):** ${od.open_self_only_modular_pct.toFixed(2)}% modular / ${od.open_self_only_locked_pct.toFixed(2)}% locked`,
+              `**Three open designs across two drug-free routes (Open-S + Open-C + Open-N, PD-L1-free):** about ${Math.round(od.headline_modular_pct)}% (${od.headline_modular_pct.toFixed(2)}% modular / ${od.headline_locked_pct.toFixed(2)}% locked)`,
+              `**Without Open-C (Open-S + Open-N):** ${withoutOpenCMod.toFixed(2)}% modular / ${withoutOpenCLock.toFixed(2)}% locked`,
+              `**Open-S alone (zero academic licences):** ${openSOnlyMod.toFixed(2)}% modular / ${openSOnlyLock.toFixed(2)}% locked`,
               `**Upper conditional model (requires extra legal clearance):** ${od.upper_conditional_modular_pct.toFixed(2)}% modular / ${od.upper_conditional_locked_pct.toFixed(2)}% locked`,
             ]),
         );
@@ -333,7 +354,12 @@ export async function blueprintOverview(
         return `**${d.name}${zTag}**${sel} *(staged research concept, not on the 2,160-design grid)*: ${d.summary}. ${d.for_whom}${distinct}`;
       });
       const openOddsBullet = overview.odds?.open_designs
-        ? `**Open designs (three open designs across two drug-free routes, PD-L1-free):** about ${Math.round(overview.odds.open_designs.headline_modular_pct)}% (${overview.odds.open_designs.headline_modular_pct.toFixed(2)}% modular / ${overview.odds.open_designs.headline_locked_pct.toFixed(2)}% locked; without Open-HLA-C: ${overview.odds.open_designs.without_open_hla_c_modular_pct.toFixed(2)}% modular; Open-Self alone: ${overview.odds.open_designs.open_self_only_modular_pct.toFixed(2)}% modular; upper conditional: ${overview.odds.open_designs.upper_conditional_modular_pct.toFixed(2)}% modular). Single open designs: ${OPEN_DESIGNS.map((id) => `${id} about ${overview.odds.open_designs.arms?.[id]?.combined_pct ?? '?'}%`).join(' · ')}.`
+        ? (() => {
+            const od = overview.odds.open_designs;
+            const withoutOpenCMod = od.without_open_c_modular_pct ?? od.without_open_hla_c_modular_pct;
+            const openSOnlyMod = od.open_s_only_modular_pct ?? od.open_self_only_modular_pct;
+            return `**Open designs (three open designs across two drug-free routes, PD-L1-free):** about ${Math.round(od.headline_modular_pct)}% (${od.headline_modular_pct.toFixed(2)}% modular / ${od.headline_locked_pct.toFixed(2)}% locked; without Open-C: ${withoutOpenCMod.toFixed(2)}% modular; Open-S alone: ${openSOnlyMod.toFixed(2)}% modular; upper conditional: ${od.upper_conditional_modular_pct.toFixed(2)}% modular). Single open designs: ${OPEN_DESIGNS.map((id) => `${id} about ${od.arms?.[id]?.combined_pct ?? '?'}%`).join(' · ')}.`;
+          })()
         : null;
       body =
         md.h(1, 'Islet-1') +
@@ -358,7 +384,7 @@ export async function blueprintOverview(
               `**Design A:** about ${overview.odds.design_a_pct}% · **Design B:** about ${overview.odds.design_b_pct}% · **Design X:** about ${overview.odds.design_x_pct}% · ${typeof overview.odds.design_z_pct === 'number' ? `**Staged Design Y / D / Z (Route 3P baseline):** about ${overview.odds.design_y_pct}% / ${overview.odds.design_d1_pct}% / ${overview.odds.design_z_pct}% · ` : ''}${overview.odds.portfolio_scenarios?.mega_wave_booking_a_headline_modular_pct ? `**Mega-Wave Booking A staged six-arm stack (IIP-0069–IIP-0072 / DEC-151–DEC-154 / GATE-46 / GY-038–GY-040: ΔK = -1 retiring INS-L82I & pirfenidone Gate 40, passive ≤ 3.5 µm linear zwitterionic brush Track-1 primary anti-FBR Stage-0 hypothesis, Gate 41 in Track-1 cold-storage fallback, strict Gate 42 uncoated-only, Design A frozen):** headline held flat at about ${Math.round(overview.odds.portfolio_scenarios.mega_wave_booking_a_headline_modular_pct)}% (${overview.odds.portfolio_scenarios.mega_wave_booking_a_headline_modular_pct}% modular / ${overview.odds.portfolio_scenarios.mega_wave_booking_a_headline_locked_pct}% locked / ${overview.odds.portfolio_scenarios.mega_wave_booking_a_headline_ceiling_pct}% ceiling, +0.00 pp pre-lab); primary drug-free track ${overview.odds.portfolio_scenarios.mega_wave_primary_drug_free_strict_g28a_modular_pct}%–${overview.odds.portfolio_scenarios.mega_wave_primary_drug_free_arch1_modular_pct}% (D H2 = 0.92 held fixed; uncalibrated conditional D H2 = 0.93 sensitivity ${overview.odds.portfolio_scenarios.mega_wave_uncalibrated_cond_d_h2_093_strict_g28a_modular_pct}%–${overview.odds.portfolio_scenarios.mega_wave_uncalibrated_cond_d_h2_093_arch1_modular_pct}%); tri-state HOLD-aware 2,304-state EV ${overview.odds.portfolio_scenarios.mega_wave_tristate_phold_1_no_fallback_strict_g28a_modular_pct}%–${overview.odds.portfolio_scenarios.mega_wave_tristate_phold_0_upper_sens_arch1_modular_pct}%; regulated Gate 28-A 88% -> 90% ${overview.odds.portfolio_scenarios.mega_wave_live_gate28a_regulated_90_only_modular_pct}% · ` : ''}${overview.odds.portfolio_scenarios?.wave7_six_arm_central_modular_pct ? `**Wave-7 exposure-specific staged six-arm stack (IIP-0062–IIP-0065 / Gates 40–43 / GY-037: Wave-6 + optional strictly non-Design-A local pirfenidone & deucravacitinib coatings on Y/R3P & B/R2 + 100% drug-free GY-032 Channel-c screen, exact 2^24, H1 88% locked, Design A frozen):** about ${Math.round(overview.odds.portfolio_scenarios.wave7_six_arm_central_modular_pct)}% (modular; ${overview.odds.portfolio_scenarios.wave7_six_arm_central_modular_pct}% exact, band ${overview.odds.portfolio_scenarios.wave7_six_arm_ceil_lift_low_pct}%–${overview.odds.portfolio_scenarios.wave7_six_arm_ceil_lift_high_pct}%), or about ${Math.round(overview.odds.portfolio_scenarios.wave7_six_arm_central_locked_pct)}% (${overview.odds.portfolio_scenarios.wave7_six_arm_central_locked_pct}% exact) locked (ceiling ${overview.odds.portfolio_scenarios.wave7_six_arm_central_ceiling_pct}%; 192-state pre-wet-lab average ${overview.odds.portfolio_scenarios.wave7_scenario_avg_192_central_modular_pct}% modular; +0.00 pp live wet-lab credit) · ` : ''}${overview.odds.portfolio_scenarios?.wave6_six_arm_central_modular_pct ? `**Wave-6 staged six-arm baseline (100% zero-drug: A/B/X/Y/D + Arm Z-EnSC across 4 routes + SafeCell-2.0/mini-FH + Route 4 omentum + Foundry v2.0 + Islet-SORT v2.0, exact 2^24, H1 88% locked, Design A frozen):** about ${Math.round(overview.odds.portfolio_scenarios.wave6_six_arm_central_modular_pct)}% (modular; ${overview.odds.portfolio_scenarios.wave6_six_arm_central_modular_pct}% exact), or about ${Math.round(overview.odds.portfolio_scenarios.wave6_six_arm_central_locked_pct)}% (${overview.odds.portfolio_scenarios.wave6_six_arm_central_locked_pct}% exact) locked (ceiling ${overview.odds.portfolio_scenarios.wave6_six_arm_central_ceiling_pct}%; 5-arm central ${overview.odds.portfolio_scenarios.wave6_five_arm_central_modular_pct}% modular; 24-state pre-wet-lab average ${overview.odds.portfolio_scenarios.wave6_scenario_avg_24_central_modular_pct}% modular [${overview.odds.portfolio_scenarios.wave6_scenario_avg_24_central_lp_low_pct}%–${overview.odds.portfolio_scenarios.wave6_scenario_avg_24_central_lp_high_pct}%]; +0.00 pp live wet-lab credit) · ` : ''}${overview.odds.portfolio_scenarios?.wave5_zero_drug_modular_pct ? `**Wave-5 staged five-arm baseline (2^20 φ = 0.25):** about ${Math.round(overview.odds.portfolio_scenarios.wave5_zero_drug_modular_pct)}% (modular; ${overview.odds.portfolio_scenarios.wave5_zero_drug_modular_pct}% exact), or about ${Math.round(overview.odds.portfolio_scenarios.wave5_zero_drug_locked_pct)}% (${overview.odds.portfolio_scenarios.wave5_zero_drug_locked_pct}% exact) locked (ceiling ${overview.odds.portfolio_scenarios.wave5_zero_drug_ceiling_pct}%; up to about ${Math.round(overview.odds.portfolio_scenarios.wave5_with_reset_modular_pct)}% / ${overview.odds.portfolio_scenarios.wave5_with_reset_modular_pct}% modular and ${overview.odds.portfolio_scenarios.wave5_with_reset_locked_pct}% locked with optional Track-B 0.5 mg/kg ATG reset while Design A stays drug-free) · ` : ''}${overview.odds.portfolio_scenarios?.five_arm_staged_modular_pct ? `**Five-design baseline without Wave-5/6 biologics (three pouch routes, 2^20 W_U3 zero-H3-lift, p1 = 0.62):** about ${Math.round(overview.odds.portfolio_scenarios.five_arm_staged_modular_pct)}% (modular; ${overview.odds.portfolio_scenarios.five_arm_staged_modular_pct}% exact, registered routes), or about ${Math.round(overview.odds.portfolio_scenarios.five_arm_staged_locked_pct)}% (${overview.odds.portfolio_scenarios.five_arm_staged_locked_pct}% exact) locked (ceiling ${overview.odds.portfolio_scenarios.five_arm_staged_ceiling_pct}%; nested upside ${overview.odds.portfolio_scenarios.five_arm_nested_modular_pct}% modular) · ` : ''}**Three designs side by side (two pouch routes):** ${overview.odds.portfolio_scenarios ? `about ${Math.round(overview.odds.portfolio_scenarios.shared_ax_two_route_modular_pct)}% (modular; ${overview.odds.portfolio_scenarios.shared_ax_two_route_modular_pct}% exact, pairing the winning cell line with the winning pouch once Stage-0 compatibility checks pass), or about ${Math.round(overview.odds.portfolio_scenarios.shared_ax_two_route_locked_pct)}% (${overview.odds.portfolio_scenarios.shared_ax_two_route_locked_pct}% exact) locked to one fixed blueprint (common-shock ceiling ${overview.odds.portfolio_scenarios.common_shock_ceiling_pct}%; legacy three-slot figure: about ${overview.odds.three_designs_pct}% / ${overview.odds.portfolio_scenarios.legacy_three_slot_locked_pct}% locked)` : `about ${overview.odds.three_designs_pct}%`} (portfolio assessment updated ${longDate(overview.odds.last_updated)}, up from about ${overview.odds.launch_baseline.three_designs_pct}% across three designs and about ${overview.odds.launch_baseline.single_design_pct}% for one design alone at launch; conditional computational judgements assuming lab safety and function checks pass).`,
             ])
           : '') +
-        '\nPass design="Open-Self", "Open-Match", "Open-HLA-C", "Open-Null", "A", "B", "X", "Y", "D" or "Z" to read any one design directly (legacy aliases D-Open, O-Haplo, X-Open, O-Null, D1 and Arm Z-EnSC also resolve).\n' +
+        '\nPass design="Open-S", "Open-M", "Open-C", "Open-N", "A", "B", "X", "Y", "D" or "Z" to read any one design directly (aliases Open S/M/C/N, Open-Self/Match/HLA-C/Null, D-Open, O-Haplo, X-Open, O-Null, D1 and Arm Z-EnSC also resolve).\n' +
         '\n' +
         md.h(2, 'What the evidence is') +
         md.bullets([
@@ -408,7 +434,7 @@ export async function blueprintOverview(
       if (openRecords.length) {
         parts.push(md.h(2, 'Open designs (shown first; aiming to be patent-free)'));
         parts.push(
-          'Source: https://openislet.org/blueprint · `docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md` (IIP-0069) · `docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md` (Gate 46). Unmeasured Stage-0 proposals (not scored on the 2,160-design grid). Open-Self (IIP-0069 `D-Open`) is distinct from reference Design D, and Open-HLA-C (IIP-0069 `X-Open`) is distinct from reference Design X.\n',
+          'Source: https://openislet.org/blueprint · `docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md` (IIP-0069) · `docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md` (Gate 46). Unmeasured Stage-0 proposals (not scored on the 2,160-design grid). Open-S (IIP-0069 `D-Open`) is distinct from reference Design D, and Open-C (IIP-0069 `X-Open`) is distinct from reference Design X.\n',
         );
         parts.push(
           md.table(

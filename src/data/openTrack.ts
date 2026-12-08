@@ -2,8 +2,8 @@
 // Keep every description short, calm and readable for non-specialists.
 // Deep patent dockets, legal disclaimers and technical verification receipts live in Downloads.
 
-export type OpenDesignId = 'open-self' | 'open-match' | 'open-hla-c' | 'open-null';
-export type OpenDesignCode = 'Open-Self' | 'Open-Match' | 'Open-HLA-C' | 'Open-Null';
+export type OpenDesignId = 'open-s' | 'open-m' | 'open-c' | 'open-n';
+export type OpenDesignCode = 'Open-S' | 'Open-M' | 'Open-C' | 'Open-N';
 
 export interface OpenTrackDesign {
   id: OpenDesignId;
@@ -11,6 +11,8 @@ export interface OpenTrackDesign {
   /** Earlier Track-2-v1 working label used in the historical IIP-0069 repository dossier. */
   legacyCode: 'D-Open' | 'O-Haplo' | 'X-Open' | 'O-Null';
   legacyId: 'd-open' | 'o-haplo' | 'x-open' | 'o-null';
+  /** Additional aliases supported for lookup/routing compatibility. */
+  aliases: string[];
   name: string;
   subtitle: string;
   role: string;
@@ -43,33 +45,33 @@ export interface OpenTrackArmOdds {
 
 export const openTrackArmOdds: OpenTrackArmOdds[] = [
   {
-    id: 'open-self',
-    code: 'Open-Self',
-    name: 'Open-Self',
+    id: 'open-s',
+    code: 'Open-S',
+    name: 'Open-S',
     sub: 'Patient’s own cells · omental fold-back',
     group: 'core',
     hurdles: [78, 92, 68, 80],
   },
   {
-    id: 'open-null',
-    code: 'Open-Null',
-    name: 'Open-Null',
+    id: 'open-n',
+    code: 'Open-N',
+    name: 'Open-N',
     sub: 'Off-patent HLA-null universal bank · removable pouch',
     group: 'core',
     hurdles: [88, 80, 72, 72],
   },
   {
-    id: 'open-hla-c',
-    code: 'Open-HLA-C',
-    name: 'Open-HLA-C',
+    id: 'open-c',
+    code: 'Open-C',
+    name: 'Open-C',
     sub: 'Academic HLA-C universal bank · removable pouch',
     group: 'regional',
     hurdles: [82, 82, 68, 72],
   },
   {
-    id: 'open-match',
-    code: 'Open-Match',
-    name: 'Open-Match',
+    id: 'open-m',
+    code: 'Open-M',
+    name: 'Open-M',
     sub: 'Matched volunteer donor bank · removable pouch',
     group: 'regional',
     hurdles: [75, 45, 64, 72],
@@ -78,11 +80,12 @@ export const openTrackArmOdds: OpenTrackArmOdds[] = [
 
 export const openTrackDesigns: OpenTrackDesign[] = [
   {
-    id: 'open-self',
-    code: 'Open-Self',
+    id: 'open-s',
+    code: 'Open-S',
     legacyCode: 'D-Open',
     legacyId: 'd-open',
-    name: 'Open-Self · Patient’s own cells',
+    aliases: ['D-Open', 'd-open', 'Open-Self', 'open-self', 'Open S', 'open-s'],
+    name: 'Open-S · Patient’s own cells',
     subtitle: 'Patient’s own cells',
     role: 'Lead design',
     badgeKind: 'pass',
@@ -95,11 +98,12 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     distinctFrom: 'Design D',
   },
   {
-    id: 'open-match',
-    code: 'Open-Match',
+    id: 'open-m',
+    code: 'Open-M',
     legacyCode: 'O-Haplo',
     legacyId: 'o-haplo',
-    name: 'Open-Match · Matched volunteer donor bank',
+    aliases: ['O-Haplo', 'o-haplo', 'Open-Match', 'open-match', 'Open M', 'open-m'],
+    name: 'Open-M · Matched volunteer donor bank',
     subtitle: 'Matched volunteer donor bank',
     role: 'Regional option',
     badgeKind: 'neutral',
@@ -112,11 +116,12 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     distinctFrom: null,
   },
   {
-    id: 'open-hla-c',
-    code: 'Open-HLA-C',
+    id: 'open-c',
+    code: 'Open-C',
     legacyCode: 'X-Open',
     legacyId: 'x-open',
-    name: 'Open-HLA-C · Academic HLA-C universal bank',
+    aliases: ['X-Open', 'x-open', 'Open-HLA-C', 'open-hla-c', 'Open C', 'open-c'],
+    name: 'Open-C · Academic HLA-C universal bank',
     subtitle: 'Academic HLA-C universal bank',
     role: 'Academic licence',
     badgeKind: 'neutral',
@@ -129,11 +134,12 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     distinctFrom: 'Design X',
   },
   {
-    id: 'open-null',
-    code: 'Open-Null',
+    id: 'open-n',
+    code: 'Open-N',
     legacyCode: 'O-Null',
     legacyId: 'o-null',
-    name: 'Open-Null · Off-patent HLA-null universal bank',
+    aliases: ['O-Null', 'o-null', 'Open-Null', 'open-null', 'Open N', 'open-n'],
+    name: 'Open-N · Off-patent HLA-null universal bank',
     subtitle: 'Off-patent HLA-null universal bank',
     role: 'Future option',
     badgeKind: 'warn',
