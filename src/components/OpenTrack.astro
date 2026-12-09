@@ -1,42 +1,40 @@
 ---
-// Plain-English Open-Access Track (Track 2 v2 / IIP-0073..0076 / Gates 46..50) view for /blueprint?track=open.
-// Mirrors the Main Blueprint modular odds card layout; all percentages come from successProbability.ts & openTrack.ts.
-import { openTrackDesigns, openTrackStagedFollowOns, openTrackSwaps, openTrackArmOdds } from '../data/openTrack';
+// Plain-English Open-Access Track (Track 2 v2 / IIP-0073..0076 / Gates 46..50) view for /blueprint.
+// Mirrors the Reference Blueprint's 4-hurdle illustrated cards and modular odds layout.
+// All percentages come from successProbability.ts & openTrack.ts (zero hardcoded percentages in markup).
+import {
+  openTrackDesigns,
+  openTrackStagedFollowOns,
+  openTrackSwaps,
+  openTrackArmOdds,
+  openTrackHurdles,
+  openTrackDesignDetails,
+} from '../data/openTrack';
 import { combine, oddsPortfolioScenarios, wholePercent } from '../data/successProbability';
+import { pubmed } from '../data/site';
+import OddsArt from './odds/OddsArt.astro';
 
 const mainHeadlineWhole = wholePercent(oddsPortfolioScenarios.wave7SixArmCentralModularPct);
+const mainHeadlineExact = oddsPortfolioScenarios.wave7SixArmCentralModularPct.toFixed(2);
 
-const t2v2E0Exact = oddsPortfolioScenarios.track2V2BaselineE0ModularPct.toFixed(2);
-const t2v2NoPdl1Exact = oddsPortfolioScenarios.track2V2CounterfactualNoPdl1PreG48ModularPct.toFixed(2);
-const t2v2Core3ArmZdExact = oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugModularPct.toFixed(2);
-const t2v2Core3ArmZdWhole = wholePercent(oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugModularPct);
-const t2v2Core3ArmZdLockExact = oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugLockedPct.toFixed(2);
-const t2v2Core3ArmZdPhi025Exact = oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugPhi025ModularPct.toFixed(2);
-const t2v2NoX2ArmZdExact = oddsPortfolioScenarios.track2V2EarnedCore2ArmNoXZeroDrugModularPct.toFixed(2);
-const t2v2G28a3ArmZdExact = oddsPortfolioScenarios.track2V2EarnedGate28A3ArmZeroDrugModularPct.toFixed(2);
-const t2v2G28a3ArmZdPhi025Exact = oddsPortfolioScenarios.track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct.toFixed(2);
-const t2v2Core3ArmAtgExact = oddsPortfolioScenarios.track2V2EarnedCore3ArmMeldAtgModularPct.toFixed(2);
-const t2v2G28a3ArmAtgExact = oddsPortfolioScenarios.track2V2EarnedGate28A3ArmMeldAtgModularPct.toFixed(2);
-const t2v2Core3ArmAtgAeExact = oddsPortfolioScenarios.track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct.toFixed(2);
-const t2v2G28a3ArmAtgAeExact = oddsPortfolioScenarios.track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct.toFixed(2);
-const t2v2Core3ArmAtgPhi025Exact = oddsPortfolioScenarios.track2V2EarnedCore3ArmMeldAtgPhi025ModularPct.toFixed(2);
-const t2v2Core3ArmAtgAePhi025Exact = oddsPortfolioScenarios.track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
-const t2v2G28a3ArmAtgPhi025Exact = oddsPortfolioScenarios.track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct.toFixed(2);
-const t2v2G28a3ArmAtgAePhi025Exact = oddsPortfolioScenarios.track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
-const t2v2Staged5ArmZdExact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugModularPct.toFixed(2);
-const t2v2Staged5ArmZdWhole = wholePercent(oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugModularPct);
-const t2v2Staged5ArmZdLockExact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugLockedPct.toFixed(2);
-const t2v2Staged5ArmZdPhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct.toFixed(2);
-const t2v2G28a5ArmZdExact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmZeroDrugModularPct.toFixed(2);
-const t2v2G28a5ArmZdPhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct.toFixed(2);
-const t2v2Staged5ArmAtgExact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgModularPct.toFixed(2);
-const t2v2G28a5ArmAtgExact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmMeldAtgModularPct.toFixed(2);
-const t2v2Staged5ArmAtgAeExact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgAeDownsideModularPct.toFixed(2);
-const t2v2G28a5ArmAtgAeExact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct.toFixed(2);
-const t2v2Staged5ArmAtgPhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgPhi025ModularPct.toFixed(2);
-const t2v2Staged5ArmAtgAePhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
-const t2v2G28a5ArmAtgPhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct.toFixed(2);
-const t2v2G28a5ArmAtgAePhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
+// Primary apples-to-apples Open headline (same central coupling φ = 0.25 as Reference headline)
+const openStagedPhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct.toFixed(2);
+const openStagedPhi025Whole = wholePercent(oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct);
+const openStagedG28aPhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct.toFixed(2);
+
+// Stricter coupling (φ = 0.50) staged & locked core figures
+const openStagedPhi050Exact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugModularPct.toFixed(2);
+const openStagedPhi050LockExact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugLockedPct.toFixed(2);
+const openCorePhi025Exact = oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugPhi025ModularPct.toFixed(2);
+const openCorePhi050Exact = oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugModularPct.toFixed(2);
+const openNoXPhi025Exact = oddsPortfolioScenarios.track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct.toFixed(2);
+const openNoXPhi050Exact = oddsPortfolioScenarios.track2V2EarnedCore2ArmNoXZeroDrugModularPct.toFixed(2);
+const openNoPdl1Exact = oddsPortfolioScenarios.track2V2CounterfactualNoPdl1PreG48ModularPct.toFixed(2);
+
+// Optional 1-day Thymoglobuline (unvalidated scenario + paired side-effect downside at φ = 0.25)
+const openStagedAtgPhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgPhi025ModularPct.toFixed(2);
+const openStagedAtgG28aPhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct.toFixed(2);
+const openStagedAtgAePhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
 
 const formatArm = (a: (typeof openTrackArmOdds)[number]) => ({
   ...a,
@@ -45,130 +43,121 @@ const formatArm = (a: (typeof openTrackArmOdds)[number]) => ({
 });
 
 const coreArms = openTrackArmOdds.filter((a) => a.group === 'core').map(formatArm);
-const regionalArms = openTrackArmOdds.filter((a) => a.group === 'regional').map(formatArm);
+const stagedArms = openTrackArmOdds.filter((a) => a.group === 'regional').map(formatArm);
+const armById = new Map(openTrackArmOdds.map((a) => [a.id, a]));
+
+const hurdleScens = openTrackDesignDetails.map((d) => ({
+  id: d.id,
+  label: `One design (${d.shortLabel})`,
+  hurdles: armById.get(d.id)?.hurdles ?? null,
+}));
 
 const chipClass = {
   pass: 'chip chip--pass',
   neutral: 'chip',
   warn: 'chip chip--warn',
 } as const;
+
+const hurdleChipClass = {
+  shown: 'chip chip--pass',
+  partial: 'chip',
+  unknown: 'chip chip--warn',
+} as const;
 ---
 
 <div class="opentrack">
-  <section class="ot-section ot-section--tinted" aria-labelledby="ot-designs-h">
+  <section class="ot-section ot-section--tinted" id="open-odds" aria-labelledby="ot-odds-h">
     <div class="container">
-      <h2 class="h2" id="ot-designs-h">Where each design stands</h2>
+      <p class="eyebrow">Odds</p>
+      <h2 class="h2" id="ot-odds-h">Chance of clearing four hurdles: our rough estimate</h2>
       <p class="lead ot-lead">
-        Track 2 v2 (IIP-0073 to IIP-0076) separates three donor-locked core designs from two conditional staged follow-ons, while keeping all four failed Wave-2 biologics at zero credit.
+        Nobody can know yet, so we show our working instead of one confident number. We split the question into four hurdles, give our best computer estimate for each open design (use the buttons above to switch the hurdle bars), and multiply them together.
       </p>
-      <p class="footnote ot-licences">The plans (CC BY 4.0) and code (Apache 2.0) are open, and the 3-arm locked core includes X-Open-v2 (Open-C), which requires an executed Kyoto/CiRA licence agreement under Gate 46; the 2-arm no-X fallback excludes Kyoto/CiRA. OpenFokI-Het-v1 is the governed provisional US and global primary editor (OpenFokI-Het-v2 is US-held pending Gate 46 counsel review), and zero pre-Gate-49 editor lift is claimed. Open-M (O-Haplo) remains an optional regional matched-bank fallback.</p>
 
-      <div class="ot-grid">
+      <div class="ot-hurdles">
         {
-          openTrackDesigns.map((d) => (
-            <article class="card ot-card">
-              <div class="ot-card__head">
-                <h3>{d.name}</h3>
-                <span class={chipClass[d.badgeKind]}>{d.role}</span>
+          openTrackHurdles.map((g) => (
+            <article class="ot-odd">
+              <div class="ot-odd__vis"><OddsArt id={g.id} /></div>
+              <div class="ot-odd__head">
+                <p class="ot-odd__n">Hurdle {g.number}</p>
+                <span class={hurdleChipClass[g.badgeKind]}>{g.badge}</span>
               </div>
-              <p class="ot-card__sum pretty">{d.summary}</p>
-              <p class="ot-card__how pretty">{d.how}</p>
-              <p class="ot-card__status footnote">{d.status}</p>
+              <h3 class="ot-odd__t">{g.title}</h3>
+              <ul class="ot-odd__est">
+                <li>
+                  {hurdleScens.map((s) => {
+                    const pct = s.hurdles ? s.hurdles[g.hurdleIndex] : null;
+                    return (
+                      <div class="ot-odd__scen" data-open-scen={s.id} hidden={s.id !== 'open-s'}>
+                        <span class="ot-odd__lab">{s.label}</span>
+                        <strong class="mono ot-odd__pct">{pct !== null ? `${pct}%` : 'Regional'}</strong>
+                        <span class="bar ot-odd__bar" aria-hidden="true">
+                          <span style={`width:${pct ?? 0}%`}></span>
+                        </span>
+                      </div>
+                    );
+                  })}
+                </li>
+                <li class="ot-odd__row">
+                  <span class="ot-odd__lab">Five open designs side by side</span>
+                  <strong class="mono ot-odd__pct">{g.portfolioPct}%</strong>
+                  <span class="bar ot-odd__bar ot-odd__bar--all" aria-hidden="true">
+                    <span style={`width:${g.portfolioPct}%`}></span>
+                  </span>
+                </li>
+              </ul>
+              <p class="ot-odd__plain pretty">{g.plain}</p>
+              <p class="ot-odd__ev footnote">
+                {g.evidence}
+                {g.pmid && <> <a href={pubmed(g.pmid)} target="_blank" rel="noopener">PMID {g.pmid}</a></>}
+                {g.followUpPmid && <> (14-month follow-up, n = 1: <a href={pubmed(g.followUpPmid)} target="_blank" rel="noopener">PMID {g.followUpPmid}</a>)</>}
+                {g.next && <span class="ot-odd__next">{g.next}</span>}
+              </p>
             </article>
           ))
         }
       </div>
 
-      <div class="ot-staged">
-        <h3 class="ot-staged__h">Conditional staged follow-on options</h3>
-        <p class="footnote ot-staged__sub">Tracked strictly outside the Tier-1 locked 3-arm headline pending follow-on donor construction (O-miR-Open) and Gate 37 bank-stage plus Gate 47 hardware qualification (Arm-Z-Open-EP).</p>
-        <div class="ot-grid ot-grid--staged">
-          {
-            openTrackStagedFollowOns.map((d) => (
-              <article class="card ot-card ot-card--staged">
-                <div class="ot-card__head">
-                  <h3>{d.name}</h3>
-                  <span class={chipClass[d.badgeKind]}>{d.role}</span>
-                </div>
-                <p class="ot-card__sum pretty">{d.summary}</p>
-                <p class="ot-card__how pretty">{d.how}</p>
-                <p class="ot-card__status footnote">{d.status}</p>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ot-section" aria-labelledby="ot-swaps-h">
-    <div class="container">
-      <p class="eyebrow">What changed</p>
-      <h2 class="h2" id="ot-swaps-h">How these designs differ from the reference designs</h2>
-      <p class="lead ot-lead">
-        These proposals replace proprietary cloaks, commercial CRISPR editors, and drug coatings with open-access alternatives. Every component still awaits Stage-0 lab, biophysical, and patent-counsel checks.
-      </p>
-
-      <div class="ot-swaps">
-        {
-          openTrackSwaps.map((s) => (
-            <div class="ot-swap">
-              <h3>{s.area}</h3>
-              <p class="ot-swap__row"><span class="ot-swap__lab">Avoids</span> {s.replaced}</p>
-              <p class="ot-swap__row"><span class="ot-swap__lab ot-swap__lab--open">Uses instead</span> {s.openChoice}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="ot-section ot-section--tinted" id="open-odds" aria-labelledby="ot-odds-h">
-    <div class="container">
-      <p class="eyebrow">Odds</p>
-      <h2 class="h2" id="ot-odds-h">What are the modelled odds?</h2>
-      <p class="lead ot-lead">
-        The model asks whether an open cell design and a compatible delivery route could clear all four hurdles, reporting locked donor-backed designs separately from conditional staged follow-ons.
-      </p>
-
       <div class="card ot-sum">
+        <h3 class="h3">Putting the four hurdles together</h3>
         <p class="ot-scope">
-          These computer estimates assume each design works as modelled and passes its Stage-0 lab, biophysical, and legal safety checks before any human trial. They are not the chance of a cure.
+          These computer estimates assume each design works as modelled and passes its lab safety and patent checks before any human trial. They are not the chance of a cure.
         </p>
 
         <div class="ot-hero">
           <div class="ot-herohead">
             <div class="ot-herotitle">
-              <p class="ot-k"><strong>Track 2 v2 · Locked 3-arm core across four open routes</strong></p>
-              <p class="ot-herosub">Three locked designs (D-Open-v2, O-Null-v2, and Kyoto/CiRA licence-dependent X-Open-v2) across four delivery routes · strictly drug-free default (2-arm fallback excludes Kyoto/CiRA; two staged follow-ons tracked separately at about {t2v2Staged5ArmZdWhole}%).</p>
+              <p class="ot-k"><strong>Five open designs staged side by side</strong></p>
+              <p class="ot-herosub">Three ready-to-build open designs plus two follow-ons across four drug-free routes · same model setting as the reference designs (about {mainHeadlineWhole}%).</p>
             </div>
-            <p class="ot-big mono"><span class="ot-about">about</span> {t2v2Core3ArmZdWhole}% <span class="ot-mod">(modular · zero-drug)</span></p>
+            <p class="ot-big mono"><span class="ot-about">about</span> {openStagedPhi025Whole}% <span class="ot-mod">(modular · zero-drug)</span></p>
           </div>
-          <span class="ot-herobar" aria-hidden="true"><span style={`width:${t2v2Core3ArmZdWhole}%`}></span></span>
+          <span class="ot-herobar" aria-hidden="true"><span style={`width:${openStagedPhi025Whole}%`}></span></span>
 
           <dl class="ot-stats">
             <div>
-              <dt>Locked 3-arm core · Strictly zero-drug</dt>
-              <dd class="mono"><strong>{t2v2Core3ArmZdExact}% / {t2v2G28a3ArmZdExact}%</strong> <span>Core / Gate 28-A at &phi;=0.50 ({t2v2Core3ArmZdLockExact}% locked; {t2v2Core3ArmZdPhi025Exact}% / {t2v2G28a3ArmZdPhi025Exact}% at &phi;=0.25; X-Open-v2 requires Kyoto/CiRA licence; Excludes Kyoto/CiRA (2-Arm No-X): {t2v2NoX2ArmZdExact}%)</span></dd>
+              <dt>Staged 5-design headline</dt>
+              <dd class="mono"><strong>{openStagedPhi025Exact}%</strong> <span>{openStagedPhi050Exact}% stricter · {openStagedPhi050LockExact}% locked</span></dd>
             </div>
             <div>
-              <dt>Staged 5-arm follow-on · Strictly zero-drug</dt>
-              <dd class="mono"><strong>{t2v2Staged5ArmZdExact}% / {t2v2G28a5ArmZdExact}%</strong> <span>Core / Gate 28-A at &phi;=0.50 ({t2v2Staged5ArmZdLockExact}% locked; {t2v2Staged5ArmZdPhi025Exact}% / {t2v2G28a5ArmZdPhi025Exact}% at &phi;=0.25; pending follow-on donor construction (O-miR-Open) and bank-stage qualification (Arm-Z-Open-EP), respectively)</span></dd>
+              <dt>Ready-to-build core (3)</dt>
+              <dd class="mono"><strong>{openCorePhi025Exact}%</strong> <span>{openCorePhi050Exact}% stricter · {openNoXPhi025Exact}% / {openNoXPhi050Exact}% no licence</span></dd>
             </div>
             <div>
-              <dt>Optional 1-day Thymoglobuline (3-arm core)</dt>
-              <dd class="mono"><strong>{t2v2Core3ArmAtgExact}% / {t2v2G28a3ArmAtgExact}%</strong> <span>Core / Gate 28-A at &phi;=0.50 vs AE downside {t2v2Core3ArmAtgAeExact}% / {t2v2G28a3ArmAtgAeExact}% at &phi;=0.50 (&phi;=0.25 core: {t2v2Core3ArmAtgPhi025Exact}% nom / {t2v2Core3ArmAtgAePhi025Exact}% AE; Gate 28-A: {t2v2G28a3ArmAtgPhi025Exact}% nom / {t2v2G28a3ArmAtgAePhi025Exact}% AE)</span></dd>
+              <dt>With higher cell-yield check</dt>
+              <dd class="mono"><strong>{openStagedG28aPhi025Exact}%</strong> <span>Zero-drug · matches reference {mainHeadlineExact}% setting</span></dd>
             </div>
             <div>
-              <dt>Optional 1-day Thymoglobuline (5-arm staged)</dt>
-              <dd class="mono"><strong>{t2v2Staged5ArmAtgExact}% / {t2v2G28a5ArmAtgExact}%</strong> <span>Core / Gate 28-A at &phi;=0.50 vs AE downside {t2v2Staged5ArmAtgAeExact}% / {t2v2G28a5ArmAtgAeExact}% at &phi;=0.50 (&phi;=0.25 core: {t2v2Staged5ArmAtgPhi025Exact}% nom / {t2v2Staged5ArmAtgAePhi025Exact}% AE; Gate 28-A: {t2v2G28a5ArmAtgPhi025Exact}% nom / {t2v2G28a5ArmAtgAePhi025Exact}% AE)</span></dd>
+              <dt>Optional 1-day drug reset</dt>
+              <dd class="mono"><strong>{openStagedAtgPhi025Exact}%</strong> <span>{openStagedAtgG28aPhi025Exact}% yield · {openStagedAtgAePhi025Exact}% downside</span></dd>
             </div>
           </dl>
         </div>
 
         <div class="ot-arms">
           <div class="ot-armgroup">
-            <p class="ot-k"><strong>One design on its own · Core open leads</strong> <span>Locked 3-arm Track 2 v2 core on each arm’s home route</span></p>
+            <p class="ot-k"><strong>One design on its own · Main open designs</strong> <span>Ready-to-build open core on each design’s home route</span></p>
             <ul class="ot-stack">
               {
                 coreArms.map((a) => (
@@ -186,10 +175,10 @@ const chipClass = {
           </div>
 
           <div class="ot-armgroup">
-            <p class="ot-k"><strong>Conditional staged follow-on options</strong> <span>Pending follow-on donor or bank-stage qualification</span></p>
+            <p class="ot-k"><strong>Follow-on open designs</strong> <span>Staged pending follow-on donor or cell-bank checks</span></p>
             <ul class="ot-stack">
               {
-                regionalArms.map((a) => (
+                stagedArms.map((a) => (
                   <li class="ot-armitem">
                     <div class="ot-armhead">
                       <p class="ot-armname"><strong>{a.name}</strong> <span>{a.sub}</span></p>
@@ -205,99 +194,77 @@ const chipClass = {
         </div>
 
         <p class="ot-rule">
-          Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. Multi-design modular totals combine open designs across all four open-access routes (refillable active-O2 held pending Gate 47 perifusion and pressure-envelope testing; central shared-biology coupling &phi; = 0.50, alongside &phi; = 0.25).
+          Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The about {openStagedPhi025Whole}% headline uses the same central shared-biology coupling (&phi; = 0.25) as the about {mainHeadlineWhole}% reference headline; stricter coupling (&phi; = 0.50) gives {openStagedPhi050Exact}% staged and {openCorePhi050Exact}% for the three ready-to-build designs.
         </p>
 
         <div class="ot-notes">
-          <p><strong>Two-tier honesty and zero unearned credit.</strong> The headline tracks three donor-locked designs at {t2v2Core3ArmZdExact}% (about {t2v2Core3ArmZdWhole}% vs about {mainHeadlineWhole}% on the reference track, up from {t2v2NoPdl1Exact}% without PD-L1 and {t2v2E0Exact}% in Track 2 v1) with zero pre-Gate-49 editor lift. X-Open-v2 requires an executed Kyoto/CiRA licence under Gate 46, while the 2-arm no-X fallback ({t2v2NoX2ArmZdExact}%) excludes Kyoto/CiRA. O-miR-Open and Arm-Z-Open-EP stay segregated in the {t2v2Staged5ArmZdExact}% staged tier, and all four failed Wave-2 biologics earn zero credit under GY-041.</p>
-          <p><strong>Optional one-day Thymoglobuline vs MELD-ATG.</strong> Both nominal Thymoglobuline figures and paired adverse-event downside (halved lift, lower ceiling, 1.5-point engraftment hit) are unvalidated graft-model scenarios, not measured transplant outcomes. Separately, the MELD-ATG trial (PMID 40976248) studied Sanofi Thymoglobuline in recent-onset stage three T1D for native C-peptide preservation (roughly one-third serum sickness, nearly one-quarter cytokine-release syndrome), not islet transplants; Design A is excluded.</p>
-          <p><strong>Additive oxygen chamber (4A-OpenV3, Gate 47).</strong> 4A-OpenV3 is a non-pumped passive silicone gas chamber staged strictly as an additive fourth route that never displaces passive pouches (GY-039). Modelled clearance applies only to centered monolayers at nominal 80 µm slab thickness and fifteen tested linear ground-pressure schedules (up to 800 m at standard tissue gas clearance); swelled slabs, off-center clusters, untested or nonlinear pressure changes, Day-0 ascents, and commercial aviation stay held pending Gate 47 bench tests.</p>
-          <p><strong>Provisional patent boundaries (Gates 46–49).</strong> Patent horizons are technical estimates awaiting written patent-counsel review. OpenFokI-Het-v1 is our provisional CRISPR-free primary editor while OpenFokI-Het-v2 stays US-held pending counsel review, allogeneic omental delivery stays held until Gate 48 dual-switch checks pass, and Arm-Z-Open-EP follows an EU-first or post-March 2027 US progenitor path. Full claim charts, swelled-slab sweeps, and shared-gate sensitivity math live in the specification and Downloads below.</p>
+          <p><strong>How this compares to reference designs.</strong> On the same model setting, five staged open designs reach about {openStagedPhi025Whole}% ({openStagedPhi025Exact}% zero-drug; up from {openNoPdl1Exact}% without commercial PD-L1) versus about {mainHeadlineWhole}% ({mainHeadlineExact}%) for six reference designs. Under stricter coupling, the locked three sit at {openCorePhi050Exact}% ({openNoXPhi050Exact}% without Open-C’s university licence).</p>
+          <p><strong>Zero credit for failed candidates.</strong> Every open design avoids commercial cloaks, CRISPR patents and drug coatings. Four early protein candidates failed our computer stress tests and earn zero credit (GY-041), and our open CRISPR-free editor earns no bonus until lab checks pass.</p>
+          <p><strong>Optional one-day Thymoglobuline.</strong> Adding one low dose of Thymoglobuline is modelled separately as an unvalidated scenario ({openStagedAtgPhi025Exact}% nominal; {openStagedAtgAePhi025Exact}% with side-effect downside). The cited MELD-ATG trial tested native cells in recent-onset T1D—not transplants—with serum sickness in roughly one-third.</p>
+          <p><strong>What still needs testing.</strong> All estimates assume lab safety checks, bench oxygen tests on the optional gas chamber (which never replaces passive pouches, GY-039), and written patent-counsel review all pass. Full receipts, strict sweeps and claim charts live in the specification and downloads.</p>
         </div>
       </div>
 
       <div class="ot-actions">
-        <a class="btn btn--primary" href="/downloads/docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md" download>Download Track 2 v2 portfolio &amp; GY-041 dossier</a>
-        <a class="btn btn--quiet" href="/downloads/docs/WS7_PORTFOLIO_VERIFIER_REPORT.md" download>Download WS7 verifier report</a>
-        <a class="btn btn--quiet" href="/downloads/data/extracted/ws7_open80_receipt.json" download>Download WS7 receipt (JSON)</a>
-        <a class="btn btn--quiet" href="/downloads/docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md" download>Download Gate 46 protocol</a>
-        <a class="btn btn--quiet" href="/blueprint/reference">Compare the reference designs</a>
+        <a class="btn btn--primary" href="/downloads/docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md" download>Download open-track dossier</a>
+        <a class="btn btn--quiet" href="/downloads/data/extracted/ws7_open80_receipt.json" download>Download model receipt (JSON)</a>
+        <a class="btn btn--quiet" href="/blueprint/reference">Compare reference designs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-section" aria-labelledby="ot-designs-h">
+    <div class="container">
+      <p class="eyebrow">At a glance</p>
+      <h2 class="h2" id="ot-designs-h">Where each open design stands</h2>
+      <p class="lead ot-lead">
+        Three ready-to-build core designs, one regional donor-bank option, and two staged follow-ons. The plans (CC BY 4.0) and code (Apache 2.0) are open; Open-C requires a Kyoto/CiRA academic licence.
+      </p>
+
+      <div class="ot-grid ot-grid--compact">
+        {
+          [...openTrackDesigns, ...openTrackStagedFollowOns].map((d) => {
+            const isStaged = d.id === 'open-mir' || d.id === 'open-z';
+            return (
+              <article class={`card ot-card ${isStaged ? 'ot-card--staged' : ''}`}>
+                <div class="ot-card__head">
+                  <h3>{d.name}</h3>
+                  <span class={chipClass[d.badgeKind]}>{d.role}</span>
+                </div>
+                <p class="ot-card__sum pretty">{d.summary}</p>
+                <p class="ot-card__status footnote">{d.status}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="ot-section ot-section--tinted" aria-labelledby="ot-swaps-h">
+    <div class="container">
+      <p class="eyebrow">What changed</p>
+      <h2 class="h2" id="ot-swaps-h">How open designs differ from reference designs</h2>
+      <p class="lead ot-lead">
+        These designs replace patented cloaks, commercial gene editors and drug coatings with open-access alternatives. Every part still awaits lab and patent-counsel checks.
+      </p>
+
+      <div class="ot-swaps">
+        {
+          openTrackSwaps.map((s) => (
+            <div class="ot-swap">
+              <h3>{s.area}</h3>
+              <p class="ot-swap__row"><span class="ot-swap__lab">Avoids</span> {s.replaced}</p>
+              <p class="ot-swap__row"><span class="ot-swap__lab ot-swap__lab--open">Uses instead</span> {s.openChoice}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
   </section>
 </div>
 
 <style>
-  .ot-explorer {padding-bottom: clamp(2rem, 4vw, 3rem);}
-  .ot-tools {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: .25rem 1rem;
-    border-top: 1px solid var(--line);
-    padding-block: .3rem .35rem;
-  }
-  .ot-tools h2 {font-size: clamp(1.125rem, 1.55vw, 1.375rem); line-height: 1.35;}
-  .ot-tools a {gap: .25rem; font-size: .9375rem;}
-  .ot-licences {margin-top: .5rem; max-width: 75ch;}
-  .ot-staged {
-    margin-top: 2.25rem;
-    padding-top: 1.75rem;
-    border-top: 1px dashed var(--line);
-  }
-  .ot-staged__h {
-    font-size: 1.1875rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-  .ot-staged__sub {
-    margin-top: 0.375rem;
-    max-width: 72ch;
-  }
-  .ot-grid--staged {
-    margin-top: 1.25rem;
-  }
-  .ot-card--staged {
-    background: var(--tint);
-  }
-  .ot-explain {
-    margin-top: 2.25rem;
-    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-  @media (max-width: 56em) {
-    .ot-explain {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .ot-explain__item {
-    padding-top: 0.25rem;
-    border-top: 3px solid var(--accent);
-  }
-  .ot-explain__k {
-    margin-top: 0.875rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .ot-explain__item h2 {
-    margin-top: 0.25rem;
-    font-size: 1.1875rem;
-    line-height: 1.25;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .ot-explain__item p:last-child {
-    margin-top: 0.5rem;
-    font-size: 1rem;
-    color: var(--body);
-    text-wrap: pretty;
-  }
-
   .ot-section {
     padding-block: clamp(2.75rem, 5vw, 4.25rem);
     border-top: 1px solid var(--line);
@@ -311,57 +278,181 @@ const chipClass = {
   }
   .ot-lead {
     margin-top: 0.75rem;
-    max-width: 46rem;
+    max-width: 48rem;
   }
 
-  .ot-grid {
+  /* 4-hurdle illustrated cards mirroring Odds.astro */
+  .ot-hurdles {
     margin-top: 2rem;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem 1.75rem;
   }
-  @media (max-width: 52em) {
+  .ot-odd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  @media (min-width: 40em) {
+    .ot-hurdles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 0.75rem;
+    }
+    .ot-odd {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 6;
+      gap: 0;
+      margin-bottom: 1.75rem;
+    }
+  }
+  @media (min-width: 75em) {
+    .ot-hurdles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .ot-odd {
+      margin-bottom: 0;
+    }
+  }
+  .ot-odd__vis {
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--ink-2);
+  }
+  .ot-odd__vis :global(svg) {
+    display: block;
+    width: 100%;
+    max-height: 10.5rem;
+    height: auto;
+  }
+  .ot-odd__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.375rem 0.75rem;
+  }
+  .ot-odd__n {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .ot-odd__t {
+    font-size: 1.1875rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .ot-odd__est {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .ot-odd__row,
+  .ot-odd__scen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.125rem 0.75rem;
+  }
+  .ot-odd__scen[hidden] {
+    display: none;
+  }
+  .ot-odd__lab {
+    font-size: 0.9375rem;
+    color: var(--body);
+  }
+  .ot-odd__pct {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    text-align: right;
+  }
+  .ot-odd__bar {
+    grid-column: 1 / -1;
+    height: 0.625rem;
+  }
+  .ot-odd__bar--all > span {
+    background: #6b7c88;
+  }
+  .ot-odd__plain {
+    font-size: 0.96875rem;
+    color: var(--body);
+  }
+  .ot-odd__ev {
+    margin-top: 0.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  @media (min-width: 40em) {
+    .ot-odd__ev {
+      margin-top: 0;
+      align-self: start;
+    }
+  }
+  .ot-odd__next {
+    display: block;
+    margin-top: 0.375rem;
+    color: var(--body);
+    font-weight: 600;
+  }
+
+  /* Compact 3-column overview cards */
+  .ot-grid {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.125rem;
+  }
+  @media (max-width: 64em) {
+    .ot-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 42em) {
     .ot-grid {
       grid-template-columns: minmax(0, 1fr);
     }
   }
   .ot-card {
-    padding: 1.5rem;
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.625rem;
+  }
+  .ot-card--staged {
+    background: var(--tint);
   }
   .ot-card__head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
   .ot-card__head h3 {
-    font-size: 1.1875rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
   .ot-card__sum {
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--ink);
-  }
-  .ot-card__how {
-    font-size: 0.9375rem;
-    color: var(--body);
   }
   .ot-card__status {
     margin-top: auto;
-    padding-top: 0.75rem;
+    padding-top: 0.625rem;
     border-top: 1px solid var(--line);
   }
 
   .ot-swaps {
-    margin-top: 2rem;
+    margin-top: 1.75rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 2rem;
+    gap: 1.25rem 2rem;
   }
   @media (max-width: 52em) {
     .ot-swaps {
@@ -369,18 +460,18 @@ const chipClass = {
     }
   }
   .ot-swap {
-    padding-top: 1rem;
+    padding-top: 0.875rem;
     border-top: 1px solid var(--line);
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
   .ot-swap h3 {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     font-weight: 600;
   }
   .ot-swap__row {
-    font-size: 0.96875rem;
+    font-size: 0.95rem;
     color: var(--body);
   }
   .ot-swap__lab {
@@ -390,7 +481,7 @@ const chipClass = {
     border-radius: 0.3125rem;
     background: var(--neutral-bg);
     color: var(--ink);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -402,10 +493,11 @@ const chipClass = {
 
   /* Modular odds summary mirroring Odds.astro */
   .ot-sum {
-    margin-top: 2rem;
+    margin-top: 2.5rem;
     padding: clamp(1.25rem, 3vw, 2rem);
   }
   .ot-scope {
+    margin-top: 0.5rem;
     font-size: 1rem;
     color: var(--body);
     max-width: 54rem;

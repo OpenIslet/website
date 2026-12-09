@@ -72,12 +72,14 @@ try {
   }
   await openTabs[0]?.click();
 
-  // Capture /blueprint (Open track) header, dot-matrix, edit-by-edit cassettes, odds, and #spec (closed & open).
+  // Capture /blueprint (Open track) header, dot-matrix, edit-by-edit cassettes, 4-hurdle odds, summary, overview, and #spec (closed & open).
   for (const [name, sel] of [
     ['08_open_track_header', '.intro'],
     ['09_open_designs_matrix', '#open-designs'],
     ['10_open_edits', '#open-edits'],
     ['11_open_spec_closed', '#spec'],
+    ['13a_open_hurdles', '.ot-hurdles'],
+    ['13b_open_odds_sum', '.ot-sum'],
     ['13_open_odds', '#open-odds'],
   ]) {
     const el = await page.$(sel);

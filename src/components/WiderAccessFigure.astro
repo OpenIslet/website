@@ -6,19 +6,19 @@ import { openTrackDesigns, type OpenDesignId } from '../data/openTrack';
 const drawings = {
   'open-s': {
     code: 'Open-S', symbol: 'self-art', source: 'Patient’s own cells',
-    caption: 'Open-S (D-Open-v2) uses lab-grown islets made from the person’s own cells with OSH-1/OSH-2 safe harbors and 100% human OpenSwitch-2. The graft sits on the folded omentum (R4-Open).',
+    caption: 'Open-S uses lab-grown islets made from the person’s own cells with two human safety switches, placed on a folded flap of abdominal tissue.',
   },
   'open-m': {
     code: 'Open-M', symbol: 'matched-art', source: 'Matched donor bank',
-    caption: 'Open-M (O-Haplo) is an optional regional fallback using a volunteer HLA-homozygous donor line matched to the recipient inside a flat, porous removable pouch (R3P-Open).',
+    caption: 'Open-M is a regional fallback using a matched volunteer donor line inside a flat, porous removable pouch.',
   },
   'open-c': {
-    code: 'Open-C', symbol: 'selected-art', source: 'Academic HLA-C bank',
-    caption: 'Open-C (X-Open-v2) uses a selected donor line keeping one matched SP-1C HLA-C copy under a Kyoto/CiRA licence, edited CRISPR-free with OpenFokI-Het-v1 inside a removable drug-free polymer-brush pouch (R3P-Open).',
+    code: 'Open-C', symbol: 'selected-art', source: 'Matched HLA-C bank',
+    caption: 'Open-C uses a shared donor line keeping one calming HLA-C signal (Kyoto/CiRA licence), edited CRISPR-free inside a removable drug-free pouch.',
   },
   'open-n': {
     code: 'Open-N', symbol: 'future-art', source: 'CRISPR-free universal',
-    caption: 'Open-N (O-Null-v2) is a single CRISPR-free HLA-null universal bank carrying phased OSH-1/OSH-2 payloads and OpenSwitch-2 inside a pre-vascularized drug-free passive sheet (R2-Open).',
+    caption: 'Open-N is one shared CRISPR-free universal bank with two human safety switches inside a pre-vascularised drug-free sheet.',
   },
 } satisfies Record<OpenDesignId, { code: string; symbol: string; source: string; caption: string }>;
 
@@ -33,7 +33,7 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
   </nav>
   <div class="staged-banner" data-open-staged-banner hidden role="status" aria-live="polite">
     <p>
-      <strong data-staged-name></strong> is a Tier-2 conditional staged follow-on tracked outside the 3-arm locked core. Showing closest universal base plate (<span data-staged-base>Open-N</span>); compare its tests and DNA edits below, or <a href="#spec-open-track" data-staged-spec data-spec="spec-open-track">read its specification →</a>
+      <strong data-staged-name></strong> is a follow-on open design. Showing the closest base drawing (<span data-staged-base>Open-N</span>); compare its tests, odds and edits below, or <a href="#spec-open-track" data-staged-spec data-spec="spec-open-track">read its specification →</a>
     </p>
   </div>
   {designs.map((d) => {

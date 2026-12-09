@@ -114,8 +114,8 @@ const mwArch192Exact = oddsPortfolioScenarios.megaWavePrimaryDrugFreeArch1Modula
 const mwEvNoFbStrictExact = oddsPortfolioScenarios.megaWaveTristatePhold1NoFallbackStrictG28AModularPct.toFixed(2);
 const mwEvUpperArch1Exact = oddsPortfolioScenarios.megaWaveTristatePhold0UpperSensArch1ModularPct.toFixed(2);
 const t2v2Core3ArmZdExact = oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugModularPct.toFixed(2);
-const t2v2NoX2ArmZdExact = oddsPortfolioScenarios.track2V2EarnedCore2ArmNoXZeroDrugModularPct.toFixed(2);
-const t2v2Staged5ArmZdExact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugModularPct.toFixed(2);
+const t2v2Staged5ArmPhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct.toFixed(2);
+const t2v2Staged5ArmPhi025Whole = wholePercent(oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct);
 const designAExact = oddsDesignA.toFixed(2);
 
 const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip chip--warn' } as const;
@@ -248,7 +248,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
         <p><strong>What these numbers are.</strong> Our computational estimates for each design, anchored to human trials where partial proof exists (hurdles 1 and 2) and 3D physics and protein models where it does not yet (hurdles 3 and 4). None of these figures is a lab measurement or the chance of a cure.</p>
         <p><strong>Why six designs and four routes.</strong> No single blueprint is strong enough alone (A about {aVal}%, B about {bVal}%, X about {xVal}%). Running independent edits and routes raises the odds to about {sharedAxModularVal}% ({sharedAxModularExact}% modular / {sharedAxLockedExact}% locked) for the core three, and <strong>about {wave7SixArmCentralModularVal}%</strong> ({wave7SixArmCentralModularExact}% modular / {wave7ScenarioAvg192ModularExact}% Wave-7 pre-lab avg; {mwEvNoFbStrictExact}%–{mwEvUpperArch1Exact}% drug-free pre-lab avg) across all six — see the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>full blueprint</a> and <a href="/downloads/data/extracted/phase1_megawave_receipt.json" download>model receipt</a>.</p>
         <p><strong>Not the same as the model score.</strong> The 0 to 1 scores on the home page rank fixed-grid designs against each other. They are not percentages, and they are not these odds.</p>
-        <p><strong>Updated as designs evolve.</strong> Up from about {oddsLaunchThree}% across three designs ({oddsLaunchSingle}% solo) on {longDate(draft.opens)} to {sharedAxModularExact}% (core three), {fiveArmModularExact}% (five-arm), {wave5ZeroDrugModularExact}% (Wave-5), {wave6SixArmCentralModularExact}% (Wave-6), and <strong>about {wave7SixArmCentralModularVal}%</strong> ({wave7SixArmCentralModularExact}% headline; {wave7SixArmCentralCeilingExact}% ceiling). Core A, B and X stay unchanged; our drug-free Open Track is {t2v2Core3ArmZdExact}% (3 locked; Kyoto/CiRA licence on X-Open-v2, {t2v2NoX2ArmZdExact}% no-X) and {t2v2Staged5ArmZdExact}% (5 staged); see <a href="/blueprint?track=open">Open Track</a> for optional 1-day Thymoglobuline and adverse-event downside. Updated {longDate(oddsLastUpdated)}.</p>
+        <p><strong>Updated as designs evolve.</strong> Up from about {oddsLaunchThree}% ({oddsLaunchSingle}% solo) on {longDate(draft.opens)} to {sharedAxModularExact}% (core three), {fiveArmModularExact}% (five-arm), {wave5ZeroDrugModularExact}% (Wave-5), {wave6SixArmCentralModularExact}% (Wave-6), and <strong>about {wave7SixArmCentralModularVal}%</strong> ({wave7SixArmCentralModularExact}%). On the same setting, our drug-free <a href="/blueprint">Open designs</a> reach about {t2v2Staged5ArmPhi025Whole}% ({t2v2Staged5ArmPhi025Exact}% staged; {t2v2Core3ArmZdExact}% stricter core). Updated {longDate(oddsLastUpdated)}.</p>
       </div>
     </div>
   </div>

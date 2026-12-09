@@ -238,6 +238,20 @@ test('/blueprint visibly renders sticky .subnav, Open dot-matrix, Best for/Main 
 
   const openOddsH = dom.byId.get('ot-odds-h');
   assertVisibleContainer(dom, '/blueprint #ot-odds-h', openOddsH);
+
+  const openHurdleCards = dom.elements.filter((e) => e.classes.has('ot-odd') && e.ancestorIds.has('open-odds'));
+  assert.equal(openHurdleCards.length, 4, '/blueprint #open-odds must visibly render 4 illustrated Open hurdle cards');
+  for (const [idx, card] of openHurdleCards.entries()) {
+    assertVisibleContainer(dom, `/blueprint .ot-odd #${idx + 1}`, card);
+  }
+  const openHurdleBars = dom.elements.filter(
+    (e) => e.classes.has('ot-odd__scen') && e.attrs.get('data-open-scen') === 'open-s' && !e.hasOwnHidden && !e.hasHiddenAncestor,
+  );
+  assert.equal(openHurdleBars.length, 4, '/blueprint #open-odds must visibly render 4 active Open-S hurdle bars');
+
+  assert.ok(html.includes('69.94%'), '/blueprint must render apples-to-apples 69.94% Open staged headline');
+  assert.ok(html.includes('63.71%'), '/blueprint must keep stricter 63.71% Open locked core visible');
+  assert.ok(html.includes('66.87%'), '/blueprint must keep stricter 66.87% Open staged figure visible');
 });
 
 test('/blueprint/reference visibly renders sticky .subnav, all 6 design switchers, #designs dot-matrix, #odds, and #edits', (t) => {

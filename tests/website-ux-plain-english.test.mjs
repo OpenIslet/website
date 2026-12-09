@@ -131,7 +131,7 @@ test('New contributions entries (from 2026-12-06 onward) stay short and plain En
   }
 });
 
-test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain English with no hardcoded percentages', () => {
+test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain English, anti-bloat, and has no hardcoded percentages', () => {
   const ts = read('src/data/openTrack.ts');
   for (const re of BANNED_PUBLIC_JARGON) {
     assert.ok(!re.test(ts), `src/data/openTrack.ts contains banned internal audit jargon matching ${re}`);
@@ -140,11 +140,52 @@ test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain En
   const markup = astro.slice(0, astro.indexOf('<style>'));
   assert.ok(!/\b\d{2}(?:\.\d{2})?\s*%/.test(markup), 'OpenTrack.astro must pull percentages from successProbability.ts instead of typing them inline');
   assert.ok(!/\bpre-G48-08\b|\bc1_psc\b/.test(markup), 'OpenTrack.astro must not leak internal audit tags (pre-G48-08, c1_psc)');
+
+  const heroTitleMatch = /<div class="ot-herotitle">[\s\S]*?<p class="ot-k">([\s\S]*?)<\/p>/.exec(markup);
+  assert.ok(heroTitleMatch, 'expected .ot-herotitle .ot-k in OpenTrack.astro');
+  assertPlainEnglish('OpenTrack.astro hero title', stripTagsAndExprs(heroTitleMatch[1]), 80);
+
+  const heroSubMatch = /<p class="ot-herosub">([\s\S]*?)<\/p>/.exec(markup);
+  assert.ok(heroSubMatch, 'expected .ot-herosub in OpenTrack.astro');
+  assertPlainEnglish('OpenTrack.astro hero subtitle', stripTagsAndExprs(heroSubMatch[1]), 185);
+
+  const statsMatch = /<dl class="ot-stats">([\s\S]*?)<\/dl>/.exec(markup);
+  assert.ok(statsMatch, 'expected .ot-stats in OpenTrack.astro');
+  const tileSpans = [...statsMatch[1].matchAll(/<dd[^>]*>[\s\S]*?<span>([\s\S]*?)<\/span>/g)];
+  assert.equal(tileSpans.length, 4, 'OpenTrack.astro hero stat grid must have exactly 4 tiles');
+  tileSpans.forEach((m, i) => {
+    assertPlainEnglish(`OpenTrack.astro stat tile #${i + 1}`, stripTagsAndExprs(m[1]), 95);
+  });
+
   const notesMatch = /<div class="ot-notes">([\s\S]*?)<\/div>/.exec(markup);
   assert.ok(notesMatch, 'expected .ot-notes in OpenTrack.astro');
   const otParagraphs = [...notesMatch[1].matchAll(/<p>([\s\S]*?)<\/p>/g)];
   assert.equal(otParagraphs.length, 4, `OpenTrack.astro .ot-notes must have strictly 4 balanced paragraphs, found ${otParagraphs.length}`);
   otParagraphs.forEach((m, i) => {
-    assertPlainEnglish(`OpenTrack.astro .ot-notes paragraph #${i + 1}`, stripTagsAndExprs(m[1]), 600);
+    assertPlainEnglish(`OpenTrack.astro .ot-notes paragraph #${i + 1}`, stripTagsAndExprs(m[1]), 450);
+  });
+
+  const hurdlesMatch = /export const openTrackHurdles:[\s\S]*?\n\];/.exec(ts);
+  assert.ok(hurdlesMatch, 'expected openTrackHurdles array in src/data/openTrack.ts');
+  const hurdlePlains = [...hurdlesMatch[0].matchAll(/plain:\s*'([^']+)'/g)];
+  assert.equal(hurdlePlains.length, 4, 'openTrackHurdles must contain strictly 4 hurdle cards');
+  hurdlePlains.forEach((m, i) => {
+    assertPlainEnglish(`openTrack.ts hurdle #${i + 1}`, m[1], 380);
+  });
+
+  const nicheMatch = /export const openTrackNiche = \[([\s\S]*?)\];/.exec(ts);
+  assert.ok(nicheMatch, 'expected openTrackNiche array in src/data/openTrack.ts');
+  const nicheRows = [...nicheMatch[1].matchAll(/\{\s*k:\s*'([^']+)',\s*v:\s*'([^']+)'\s*\}/g)];
+  assert.equal(nicheRows.length, 6, 'expected 6 environment cards in openTrackNiche');
+  for (const [, k, v] of nicheRows) {
+    assertPlainEnglish(`openTrack.ts niche "${k}"`, v, 250);
+  }
+
+  const swapsMatch = /export const openTrackSwaps:[\s\S]*?\n\];/.exec(ts);
+  assert.ok(swapsMatch, 'expected openTrackSwaps array in src/data/openTrack.ts');
+  const swapChoices = [...swapsMatch[0].matchAll(/openChoice:\s*'([^']+)'/g)];
+  assert.equal(swapChoices.length, 6, 'expected 6 swap rows in openTrackSwaps');
+  swapChoices.forEach((m, i) => {
+    assertPlainEnglish(`openTrack.ts swap #${i + 1}`, m[1], 200);
   });
 });
