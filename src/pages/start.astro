@@ -67,7 +67,7 @@ const pipeline: { t: string; d: string; more?: string; who: string }[] = [
 ];
 
 const tools: [string, string, string][] = [
-  ['get_blueprint_overview', 'The blueprint in plain English: the five tests, the three designs, the roadmap, the versions and how to help.', 'No'],
+  ['get_blueprint_overview', 'The blueprint in plain English: the five tests, the ten designs (four open and six reference), the roadmap, the versions and how to help.', 'No'],
   ['list_versions', 'The open draft, the locked versions and the planned dates.', 'No'],
   ['search_studies', `Search the ${count(release.counts.cegStudies)} Context–Evidence Graph records and ${count(release.counts.cegOutcomes)} structured outcomes by keyword, gene, test, fidelity tier or year.`, 'No'],
   ['get_study', 'One study’s structured Context–Evidence Graph record (arms, outcomes, paper location pins, source link and SHA-256 quote fingerprints; zero third-party verbatim quotes are republished).', 'No'],
@@ -422,7 +422,7 @@ const tools: [string, string, string][] = [
                     </li>
                   </ul>
                   <p class="pack__status" role="status" aria-live="polite" data-pack-status></p>
-                  <p class="do__fine">About 40,000 words: the blueprint, the four-hurdle odds, the intermediate stepping stones, the Idea Graveyard, the open questions and the roadmap. Every underlying protocol, JSON crosswalk, construct file and script in this release also has a release-pinned page in <a href="/source">All sources</a> (with “Copy this section” and “Download as text”) and a machine-readable catalog at <a href="/files/latest/catalog.json">/files/latest/catalog.json</a>.</p>
+                  <p class="do__fine">About 45,000 words: the blueprint, the four-hurdle odds, the intermediate stepping stones, the Idea Graveyard, the open questions and the roadmap. Every underlying protocol, JSON crosswalk, construct file and script in this release also has a release-pinned page in <a href="/source">All sources</a> (with “Copy this section” and “Download as text”) and a machine-readable catalog at <a href="/files/latest/catalog.json">/files/latest/catalog.json</a>.</p>
                   <p class="do__fine">The open repository mirror is also on GitHub: <a href={repo.url} rel="noopener">the repository</a> and <a href={fullBlueprintUrl} rel="noopener">the full blueprint</a>.</p>
                 </div>
               </li>
@@ -483,7 +483,7 @@ const tools: [string, string, string][] = [
               <span class="do__n">2</span>
               <div class="do__body">
                 <p class="do__t">Answer your AI’s questions</p>
-                <p class="do__fine">Keep going until you have one clear idea. If it doesn’t give a source, ask: “Give me the PubMed ID and the exact sentence.” Then open the paper and check the sentence yourself.</p>
+                <p class="do__fine">Keep going until you have one clear idea. If it doesn’t give a source, ask: “Give me the PubMed ID and where it appears in the paper.” Then open the paper and check the source yourself.</p>
               </div>
             </li>
           </ol>

@@ -1,7 +1,8 @@
 {
-  "source_manifest_sha256": "d9634cf08d047342ce9a7dbda2e8aac8a40b393ec483133c468e404308a9f601",
+  "source_manifest_sha256": "49ea139a634d570651cf74c30f700dbf414d493266f4126757b434337c108967",
   "source_ranking_sha256": "1d8852b2b8eebf938aec914499cabea9934ea49ebb80bab127256037fb169c76",
   "source_ceg_sha256": "b825f6baf8de9e2ec90bfe51ae3bc65658f0533ce7002587bbb399795c971c37",
+  "source_registry_sha256": "918a04ad38daa62b95b50f256b1649caa7b0279c051d731924acaf7a2ffb17f9",
   "champion_challenger_portfolio": {
     "slots": {
       "A": {
@@ -203,6 +204,12 @@
   },
   "version": "v0.8.0",
   "date": "2026-11-01",
+  "baselineSchemaVersion": "v0.8.0",
+  "draftRevision": "v0.8.0-iip0076",
+  "lastUpdated": "2026-12-09",
+  "latestIip": "IIP-0076",
+  "latestDecision": "DEC-158",
+  "publishedDesignsTotal": 10,
   "counts": {
     "studies": 642,
     "arms": 783,
@@ -217,10 +224,10 @@
     "designs": 2160,
     "feasible": 480,
     "blocked": 1680,
-    "graveyardRules": 40,
+    "graveyardRules": 41,
     "graveyardGridRules": 10,
-    "graveyardOffGridRules": 30,
-    "pinnedFiles": 1763,
+    "graveyardOffGridRules": 31,
+    "pinnedFiles": 1780,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,

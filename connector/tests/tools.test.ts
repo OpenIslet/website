@@ -71,18 +71,26 @@ describe('get_blueprint_overview', () => {
   it('opens with the plain-English summary and the numbers the website prints', async () => {
     const r = await s.call('get_blueprint_overview');
     expect(r.text).toContain('Islet-1');
-    expect(r.text).toContain('1,259 study records');
+    expect(r.text).toContain(`${release.counts.studies.toLocaleString('en-GB')} study records`);
+    expect(r.text).toContain(release.counts.findings.toLocaleString('en-GB'));
+    expect(r.text).toContain('1,259 typed evidence records');
     expect(r.text).toContain((14397).toLocaleString('en-GB'));
     expect(r.text).toContain('cure the first person with type 1 diabetes by 2030');
     expect(r.text).toContain('requiring evidence and safety checks before each clinical step');
     expect(r.text).toContain('Nothing in it has been tested in the lab');
-    expect(r.structuredContent?.counts?.studies).toBe(1259);
-    expect(r.structuredContent?.counts?.findings).toBe(14397);
+    expect(r.structuredContent?.counts?.studies).toBe(release.counts.studies);
+    expect(r.structuredContent?.counts?.findings).toBe(release.counts.findings);
+    expect(r.structuredContent?.counts?.cegStudies).toBe(1259);
+    expect(r.structuredContent?.counts?.cegOutcomes).toBe(14397);
     expect(r.structuredContent?.counts?.designs).toBe(release.counts.designs);
   });
 
-  it('gives all six sections, and the technical text on request', async () => {
-    for (const section of ['summary', 'tests', 'designs', 'roadmap', 'versions', 'help']) expect((await s.call('get_blueprint_overview', { section })).isError, section).toBeFalsy();
+  it('gives all nine sections, and the technical text on request without truncation', async () => {
+    for (const section of ['summary', 'tests', 'designs', 'edits', 'environment', 'odds', 'roadmap', 'versions', 'help']) {
+      const res = await s.call('get_blueprint_overview', { section });
+      expect(res.isError, section).toBeFalsy();
+      expect(res.text, section).not.toContain('[Cut here');
+    }
     const plain = await s.call('get_blueprint_overview', { section: 'tests' });
     const full = await s.call('get_blueprint_overview', { section: 'tests', detail: 'full' });
     expect(full.text.length).toBeGreaterThan(plain.text.length);

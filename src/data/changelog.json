@@ -1,6 +1,62 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-09",
+    "title": "Track 2 v2 earned open-track odds (63.71% core / 66.87% staged), Thymoglobuline downside & GY-041 (IIP-0076)",
+    "summary": "Updates the Open Track to Track 2 v2 earned-only models: 63.71% strictly drug-free across three locked designs (including Kyoto/CiRA licence-dependent X-Open-v2; 61.88% 2-arm no-X fallback) and 66.87% across five staged arms, with zero credit for four failed Wave-2 biologics and new rule GY-041. Track 1 (73.52%), Core (54.12%), and Design A (27%) stay unchanged.",
+    "changes": [
+      {
+        "kind": "changed",
+        "text": "Split locked 3-arm core (63.71% / 65.00% zero-drug; 61.88% no-X) from 5-arm follow-ons (66.87% / 67.77%). Unvalidated 1-day Thymoglobuline graft models (66.76%–70.65% vs 64.18%–68.09% AE) stay separate from MELD-ATG native-islet trial (PMID 40976248)."
+      },
+      {
+        "kind": "added",
+        "text": "Added permanent Idea Graveyard rule GY-041 blocking five structural, gas-physics, epigenetic, and biologic failure modes (41 rules total) with zero credit for failed Wave-2 biologics, plus the WS7 v2.14.0 verifier report and receipt in Downloads."
+      }
+    ],
+    "contribution": "IIP-0076"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-09",
+    "title": "CRISPR-free OpenFokI-Het-v1 editing & modular 6-finger zinc-finger candidates with zero pre-lab lift (IIP-0075)",
+    "summary": "Replaces commercial CRISPR and prime editors on the Open Track with governed provisional US and global primary OpenFokI-Het-v1 plus pre-selection modular 6-finger zinc-finger candidates. Holds OpenFokI-Het-v2 out of US execution pending Gate 46 patent-counsel review and takes zero pre-Gate-49 editor odds credit before lab tests.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added IIP-0075 and Gate 49 specifying CRISPR-free OpenFokI-Het-v1 primary editing and modular 6-finger zinc-finger candidates with zero pre-lab editor lift, holding OpenFokI-Het-v2 out of US execution and earned headlines pending patent-counsel review."
+      }
+    ],
+    "contribution": "IIP-0075"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-09",
+    "title": "Zero-CpG OSH-1/OSH-2 diploid safe harbors, locked 7-donor registry & human OpenSwitch-2 (IIP-0074)",
+    "summary": "Locks seven single-unit DNA donors across zero-core-CpG diploid safe harbors (OSH-1 and OSH-2) with a complete four-allele occupancy map and the 100% human OpenSwitch-2 safety switch. Keeps allogeneic omental delivery held pending Gate 48 checks and segregates the deferred O-miR-Open donor outside the locked 3-arm core.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added IIP-0074 and Gate 48 locking the 7-donor registry across zero-core-CpG OSH-1 and OSH-2 diploid safe harbors plus 100% human OpenSwitch-2, keeping allogeneic R4-Open held and deferred O-miR-Open donors segregated outside the 3-arm core."
+      }
+    ],
+    "contribution": "IIP-0074"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-09",
+    "title": "Additive 4A-OpenV3 passive active-oxygen candidate lead & 2026/2028 patent boundaries (IIP-0073)",
+    "summary": "Stages 4A-OpenV3—a non-pumped passive 50 µm PDMS gas-diffusion chamber with a subcutaneous micro-canister—strictly as an additive 4th route that never displaces passive pouches (GY-039). Held as candidate lead pending Gate 47 perifusion, swelled-slab and off-center checks, pressure-envelope testing, and patent-counsel review.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added IIP-0073 and Gate 47 scoping 4A-OpenV3 (64.0–65.0 µm clusters, 13.58 µm centered-monolayer B0 ceiling, nominal 80.0 µm slab) with swelled slabs, off-center placements, untested/nonlinear pressure schedules, Day-0 ascents, aviation, and counsel review held."
+      }
+    ],
+    "contribution": "IIP-0073"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-06",
     "title": "Drug-free polymer pouch coating, retiring pirfenidone & Design D clotting screen (IIP-0072)",
     "summary": "Simplifies the staged designs by retiring pirfenidone drug coatings and an extra gene edit (INS-L82I), replacing them with a thin, drug-free polymer brush on the pouch to calm scarring. Adds an early blood-clotting and oxygen screen for Design D while keeping the staged headline flat at 73.52% and core Designs A, B and X unchanged.",
@@ -32,12 +88,12 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-06",
-    "title": "Stricter lab oxygen-flow checks & hardware graveyard rules GY-038 and GY-039 (IIP-0070)",
-    "summary": "Tightens how lab insulin and oxygen flow tests check for timing lag and mass recovery, and adds two Idea Graveyard rules warning against permanently implanted pouch sensors, pumps, refill ports, and mechanical oxygenators.",
+    "title": "Stricter lab washout checks & perfusion/split graveyard rules GY-038 and GY-039 (IIP-0070)",
+    "summary": "Tightens how lab insulin and tracer flow tests check for timing lag and mass recovery, and adds Idea Graveyard rules blocking ~340 mL/min blood-shunt perfused cartridges (GY-038) and actively pumped 40 mL/min thin-wall circulating grafts plus 50:50 Design D lot splits (GY-039).",
     "changes": [
       {
         "kind": "added",
-        "text": "Added Idea Graveyard rules GY-038 (implanted pouch sensors) and GY-039 (pumps, refill ports, and hardware oxygenators) after 0 of 16 low-reserve test cases passed, plus verification files in Downloads."
+        "text": "Added GY-038 (blood-shunt ~340 mL/min cartridges requiring anticoagulation and risking 90 µm gap jamming) and GY-039 (pumped 40 mL/min thin-wall circulating grafts failing 0/16 cases on film/shear/H2 and 50:50 Design D splits), plus verification files."
       }
     ],
     "contribution": "IIP-0070"

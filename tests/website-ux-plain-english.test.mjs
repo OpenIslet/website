@@ -139,4 +139,12 @@ test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain En
   const astro = read('src/components/OpenTrack.astro');
   const markup = astro.slice(0, astro.indexOf('<style>'));
   assert.ok(!/\b\d{2}(?:\.\d{2})?\s*%/.test(markup), 'OpenTrack.astro must pull percentages from successProbability.ts instead of typing them inline');
+  assert.ok(!/\bpre-G48-08\b|\bc1_psc\b/.test(markup), 'OpenTrack.astro must not leak internal audit tags (pre-G48-08, c1_psc)');
+  const notesMatch = /<div class="ot-notes">([\s\S]*?)<\/div>/.exec(markup);
+  assert.ok(notesMatch, 'expected .ot-notes in OpenTrack.astro');
+  const otParagraphs = [...notesMatch[1].matchAll(/<p>([\s\S]*?)<\/p>/g)];
+  assert.equal(otParagraphs.length, 4, `OpenTrack.astro .ot-notes must have strictly 4 balanced paragraphs, found ${otParagraphs.length}`);
+  otParagraphs.forEach((m, i) => {
+    assertPlainEnglish(`OpenTrack.astro .ot-notes paragraph #${i + 1}`, stripTagsAndExprs(m[1]), 600);
+  });
 });

@@ -5777,5 +5777,133 @@
     "journal": "N Engl J Med",
     "year": 2000,
     "doi": ""
+  },
+  "12031968": {
+    "title": "cFLIP protein prevents tumor necrosis factor-alpha-mediated induction of caspase-8-dependent apoptosis in insulin-secreting betaTc-Tet cells.",
+    "authors": [
+      "Cottet S"
+    ],
+    "journal": "Diabetes",
+    "year": 2002
+  },
+  "12853576": {
+    "title": "Human inhibitory receptors Ig-like transcript 2 (ILT2) and ILT4 compete with CD8 for MHC class I binding and bind preferentially to HLA-G.",
+    "authors": [
+      "Shiroishi M"
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2003
+  },
+  "16305801": {
+    "title": "Entropically driven MHC class I recognition by human inhibitory receptor leukocyte Ig-like receptor B1 (LILRB1/ILT2/CD85j).",
+    "authors": [
+      "Shiroishi M"
+    ],
+    "journal": "J Mol Biol",
+    "year": 2006
+  },
+  "16455647": {
+    "title": "Efficient leukocyte Ig-like receptor signaling and crystal structure of disulfide-linked HLA-G dimer.",
+    "authors": [
+      "Shiroishi M"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2006
+  },
+  "30429614": {
+    "title": "Linking a cell-division gene and a suicide gene to define and improve cell therapy safety.",
+    "authors": [
+      "Liang Q"
+    ],
+    "journal": "Nature",
+    "year": 2018
+  },
+  "23616575": {
+    "title": "Rational engineering of a minimized immune inhibitor with unique triple-targeting properties.",
+    "authors": [
+      "Schmidt CQ"
+    ],
+    "journal": "J Immunol",
+    "year": 2013
+  },
+  "37306457": {
+    "title": "The Complement-Targeted Inhibitor Mini-FH Protects against Experimental Periodontitis via Both C3-Dependent and C3-Independent Mechanisms.",
+    "authors": [
+      "Li X"
+    ],
+    "journal": "J Immunol",
+    "year": 2023
+  },
+  "32923626": {
+    "title": "Immunotherapy via PD-L1-presenting biomaterials leads to long-term islet graft survival.",
+    "authors": [
+      "Coronel MM"
+    ],
+    "journal": "Sci Adv",
+    "year": 2020
+  },
+  "11242052": {
+    "title": "A conserved XIAP-interaction motif in caspase-9 and Smac/DIABLO regulates caspase activity and apoptosis.",
+    "authors": [
+      "Srinivasula SM"
+    ],
+    "journal": "Nature",
+    "year": 2001
+  },
+  "23307570": {
+    "title": "A ubiquitous chromatin opening element prevents transgene silencing in pluripotent stem cells and their differentiated progeny.",
+    "authors": [
+      "Pfaff N"
+    ],
+    "journal": "Stem Cells",
+    "year": 2013
+  },
+  "26455413": {
+    "title": "Efficient Recombinase-Mediated Cassette Exchange in hPSCs to Study the Hepatocyte Lineage Reveals AAVS1 Locus-Mediated Transgene Inhibition.",
+    "authors": [
+      "Ordovás L"
+    ],
+    "journal": "Stem Cell Reports",
+    "year": 2015
+  },
+  "28526819": {
+    "title": "Systematic comparison of 2A peptides for cloning multi-genes in a polycistronic vector.",
+    "authors": [
+      "Liu Z"
+    ],
+    "journal": "Sci Rep",
+    "year": 2017
+  },
+  "28813417": {
+    "title": "CMTM6 maintains the expression of PD-L1 and regulates anti-tumour immunity.",
+    "authors": [
+      "Burr ML"
+    ],
+    "journal": "Nature",
+    "year": 2017
+  },
+  "28860464": {
+    "title": "Characterization of a core region in the A2UCOE that confers effective anti-silencing activity.",
+    "authors": [
+      "Zhang F"
+    ],
+    "journal": "Sci Rep",
+    "year": 2017
+  },
+  "30778232": {
+    "title": "Hypoimmunogenic derivatives of induced pluripotent stem cells evade immune rejection in fully immunocompetent allogeneic recipients.",
+    "authors": [
+      "Deuse T"
+    ],
+    "journal": "Nat Biotechnol",
+    "year": 2019
+  },
+  "30952982": {
+    "title": "Inhibiting PD-L1 palmitoylation enhances T-cell immune responses against tumours.",
+    "authors": [
+      "Yao H"
+    ],
+    "journal": "Nat Biomed Eng",
+    "year": 2019
   }
 }

@@ -1,8 +1,13 @@
-// Checks that new wet-lab metadata keys, newly triaged genes and four-hurdle computational odds propagate into the MCP bundle and tools.
+// Checks that new wet-lab metadata keys, newly triaged genes, unified 10-design spec parity,
+// 41 graveyard rules, and dual-track four-hurdle computational odds propagate cleanly into the MCP bundle and tools.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { bundleDir, connect, readJson } from './helpers';
+import { bundleDir, connect, readJson, websiteRoot } from './helpers';
+import { PUBLISHED_DESIGNS } from '../src/core/blueprint';
+import { fillTokens } from '../../src/data/specTokens';
+import { scoresTableMarkdown } from '../../src/data/scenarios';
 import contract from '../src/core/wetlab-endpoint-contract.json';
 import oddsFile from '../../src/data/success-probability.json';
 import changelogFile from '../../src/data/changelog.json';
@@ -37,10 +42,35 @@ describe('cross-surface propagation in the connector', () => {
     expect(odds.portfolio_scenarios?.wave5_zero_drug_ceiling_pct).toBe(70.59);
     expect(odds.portfolio_scenarios?.wave5_with_reset_locked_pct).toBe(66.65);
     expect(odds.portfolio_scenarios?.wave5_with_reset_modular_pct).toBe(67.21);
+    expect(odds.portfolio_scenarios?.mega_wave_booking_a_headline_modular_pct).toBe(73.52);
+    expect(odds.portfolio_scenarios?.mega_wave_booking_a_headline_locked_pct).toBe(72.42);
+    expect(odds.portfolio_scenarios?.mega_wave_primary_drug_free_strict_g28a_modular_pct).toBe(73.05);
+    expect(odds.portfolio_scenarios?.mega_wave_primary_drug_free_arch1_modular_pct).toBe(73.20);
+    // Exact Track 2 v2 earned-only open-track parity (all 43 keys + structured summary)
+    expect(odds.open_designs?.headline_modular_pct).toBe(63.71);
+    expect(odds.open_designs?.headline_locked_pct).toBe(59.28);
+    expect(odds.open_designs?.without_open_c_modular_pct).toBe(61.88);
+    expect(odds.open_designs?.without_open_c_locked_pct).toBe(55.34);
+    expect(odds.open_designs?.staged_5arm_modular_pct).toBe(66.87);
+    expect(odds.open_designs?.staged_5arm_locked_pct).toBe(64.33);
+    const expectedT2V2Keys = Object.entries(oddsFile.portfolioScenarios).filter(([k]) => k.startsWith('track2V2'));
+    expect(expectedT2V2Keys).toHaveLength(43);
+    for (const [key, val] of expectedT2V2Keys) {
+      expect(odds.open_designs?.track2_v2?.[key], `track2_v2.${key}`).toBe(val);
+    }
     expect(odds.design_y_pct).toBe(43);
     expect(odds.design_d1_pct).toBe(28);
     expect(odds.hurdles.find((h: { id: string }) => h.id === 'cloak')?.followUpPmid).toBe('42430558');
     expect(res.text).toContain(`about ${odds.three_designs_pct}%`);
+    expect(res.text).toContain('73.52%');
+    expect(res.text).toContain('72.42%');
+    expect(res.text).toContain('73.05%');
+    expect(res.text).toContain('73.2%');
+    expect(res.text).toContain('63.71%');
+    expect(res.text).toContain('61.88%');
+    expect(res.text).toContain('66.87%');
+    expect(res.text).toContain('MELD-ATG');
+    expect(res.text).not.toContain('about ?%');
     expect(res.text).toContain('about 67% (modular');
     expect(res.text).toContain('66.57%');
     expect(res.text).toContain('67.21%');
@@ -52,6 +82,9 @@ describe('cross-surface propagation in the connector', () => {
     expect(res.text).toContain('54.12%');
     expect(res.text).toContain('typed evidence records');
     expect(res.text).not.toContain('1,151');
+    const ver = (res.structuredContent as any).version; // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(ver?.draft_revision).toBeTruthy();
+    expect(ver?.last_updated).toBeTruthy();
 
     const evidenceLayer = await s.call('get_layer_atlas', { layer: 'evidence' });
     expect(evidenceLayer.text).toContain('typed evidence records');
@@ -112,8 +145,15 @@ describe('cross-surface propagation in the connector', () => {
     const ledger = readJson('contributions/ledger.json') as { records: Array<{ id: string }> };
 
     expect(gys).toHaveLength(10);
-    expect(publicRules.length).toBeGreaterThanOrEqual(25);
-    expect(publicRules.map((r) => r.id)).toEqual(expect.arrayContaining(['GY-011', 'GY-012', 'GY-013', 'GY-014', 'GY-015', 'GY-016', 'GY-017', 'GY-024', 'GY-025', 'GY-026', 'GY-027', 'GY-028', 'GY-029', 'GY-030', 'GY-031', 'GY-032']));
+    expect(publicRules).toHaveLength(41);
+    expect(publicRules.map((r) => r.id)).toEqual(
+      expect.arrayContaining([
+        'GY-011', 'GY-012', 'GY-013', 'GY-014', 'GY-015', 'GY-016', 'GY-017',
+        'GY-024', 'GY-025', 'GY-026', 'GY-027', 'GY-028', 'GY-029', 'GY-030',
+        'GY-031', 'GY-032', 'GY-033', 'GY-034', 'GY-035', 'GY-036', 'GY-037',
+        'GY-038', 'GY-039', 'GY-040', 'GY-041',
+      ]),
+    );
     expect(scores.pareto_by_edits).toHaveLength(8);
     expect(scores.stepping_stones?.find((st) => st.id === 'MINIMAL_HIP_NICHE_PLUS_SWITCH')).toMatchObject({ rank: 45, children: 0.0531 });
 
@@ -145,5 +185,63 @@ describe('cross-surface propagation in the connector', () => {
 
     const gy007 = gys.find((g) => g.graveyard_id.startsWith('GRAVEYARD_007'));
     expect(gy007?.why_it_fails).toContain('IIP-0018');
+  });
+
+  it('keeps MCP bundle spec.md byte-identical to filled website blueprint-spec.md and serves unified 10-design full text across all designs and Track 2 v2 aliases', async () => {
+    const rawSiteSpec = fs.readFileSync(path.join(websiteRoot, 'src/content/blueprint-spec.md'), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '');
+    const expectedBundleSpec =
+      fillTokens(rawSiteSpec)
+        .replace(/<!--figure:scores-->/, () => scoresTableMarkdown())
+        .replace(/<!--figure:\w+-->\n?/g, '')
+        .replace(/<a id="[^"]*"><\/a>\n*/g, '')
+        .replace(/\]\(#ref-(\d+)\)/g, (_, id) => `](https://pubmed.ncbi.nlm.nih.gov/${id}/)`)
+        .replace(/\]\(\/(\w*)\)/g, (_, p) => `](https://openislet.org/${p})`)
+        .replace(/\n{3,}/g, '\n\n')
+        .trim() + '\n';
+    const actualBundleSpec = fs.readFileSync(path.join(bundleDir, 'blueprint/spec.md'), 'utf8');
+    const sha = (t: string) => createHash('sha256').update(t, 'utf8').digest('hex');
+    expect(sha(actualBundleSpec)).toBe(sha(expectedBundleSpec));
+
+    for (const sec of ['summary', 'tests', 'designs', 'edits', 'environment', 'odds', 'roadmap', 'versions', 'help'] as const) {
+      const r = await s.call('get_blueprint_overview', { section: sec, detail: 'full' });
+      expect(r.isError, `section=${sec} detail=full`).toBeFalsy();
+      expect(r.text, `section=${sec} detail=full truncated!`).not.toContain('[Cut here');
+    }
+
+    const designsFull = await s.call('get_blueprint_overview', { section: 'designs', detail: 'full' });
+    expect(designsFull.isError).toBeFalsy();
+    expect(designsFull.text).toContain('Ten designs');
+    expect(designsFull.text).not.toContain('## 3. Six designs');
+
+    const oddsFull = await s.call('get_blueprint_overview', { section: 'odds', detail: 'full' });
+    expect(oddsFull.isError).toBeFalsy();
+    expect(oddsFull.text).not.toContain('[Cut here');
+    expect(oddsFull.text).toContain('73.52%');
+    expect(oddsFull.text).toContain('63.71%');
+    expect(oddsFull.text).toContain('66.87%');
+
+    const allOqs = await s.call('get_open_questions', {});
+    expect(allOqs.isError).toBeFalsy();
+    expect(allOqs.text).not.toContain('[Cut here');
+    expect(allOqs.text).toContain('OQ-020');
+
+    const iip76 = await s.call('find_repo_sources', { iip: 'IIP-0076' });
+    expect(iip76.isError).toBeFalsy();
+    expect((iip76.structuredContent as any).matches?.[0]?.path).toContain('IIP_0076'); // eslint-disable-line @typescript-eslint/no-explicit-any
+
+    const sections = readJson<{ sections: Array<{ id: string; title: string; markdown: string }> }>('blueprint/sections.json').sections;
+    const sec3 = sections.find((sec) => sec.id === 'ten-designs-open-track-and-reference-track');
+    const sec7 = sections.find((sec) => sec.id === 'how-the-designs-are-scored-and-dual-track-odds');
+    expect(sec3?.markdown).toContain('## 3. Ten designs: Open track and Reference track');
+    expect(sec7?.markdown).toContain('## 7. How the designs are scored and dual-track odds');
+    expect(sec7?.markdown).toContain('73.52%');
+    expect(sec7?.markdown).toContain('63.71%');
+    expect(sec7?.markdown).toContain('66.87%');
+
+    for (const id of [...PUBLISHED_DESIGNS, 'D-Open-v2', 'O-Null-v2', 'X-Open-v2']) {
+      const r = await s.call('get_blueprint_overview', { design: id, detail: 'full' });
+      expect(r.isError, `design=${id} detail=full`).toBeFalsy();
+      expect(r.text, `design=${id} detail=full`).not.toContain('about ?%');
+    }
   });
 });

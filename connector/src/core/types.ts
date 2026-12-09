@@ -76,6 +76,10 @@ export interface Meta {
   frozen: boolean;
   doi: string | null;
   blueprint_release: string;
+  draft_revision?: string | null;
+  last_updated?: string | null;
+  latest_iip?: string | null;
+  latest_decision?: string | null;
   release_date: string;
   fingerprint: string;
   counts: {

@@ -306,7 +306,28 @@ export async function serveFiles(request, env, extra = {}) {
     const ctx = await resolveGenerationContext(env, 'latest');
     if (!ctx) return plainError(503, 'Active release metadata unavailable.', extra);
     const entry = ctx.byPath.get(relPath);
-    if (!entry || !entry.shipped_in_r2) return plainError(404, 'Not found.', extra);
+    if (!entry || !entry.shipped_in_r2) {
+      // Allow pre-R2 static Pages fallback ONLY for safe public /downloads/docs/* and /downloads/scripts/* files
+      // (never withheld study_archive files, percent-encoded backslashes, or traversal paths).
+      let decodedRelPath = '';
+      try {
+        decodedRelPath = decodeURIComponent(relPath);
+      } catch {
+        return plainError(404, 'Not found.', extra);
+      }
+      const isSafeStaticPath =
+        /^[a-zA-Z0-9._/-]+$/.test(decodedRelPath) &&
+        !decodedRelPath.includes('..') &&
+        !decodedRelPath.includes('//') &&
+        !decodedRelPath.startsWith('/');
+      const isStaticFallbackPrefix = R2_DOWNLOAD_PREFIXES.some((prefix) => url.pathname.startsWith(prefix));
+      const isWithheldStudy = entry?.kind === 'study_archive' || entry?.access_mode === 'study_record_via_ceg';
+      if (isSafeStaticPath && isStaticFallbackPrefix && !isWithheldStudy && env?.ASSETS && typeof env.ASSETS.fetch === 'function') {
+        const assetRes = await env.ASSETS.fetch(request);
+        if (assetRes && assetRes.status !== 404) return assetRes;
+      }
+      return plainError(404, 'Not found.', extra);
+    }
     const key = `${ACTIVE_BUNDLE}/generations/${ctx.generation}/repo/files/${entry.path}`;
     const pinnedUrl = `${origin}/files/${ctx.generation}/${entry.path}`;
     return streamR2Object(request, env.BUNDLE, key, {

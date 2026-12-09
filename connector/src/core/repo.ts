@@ -89,7 +89,13 @@ export async function findRepoSources(bundle: Bundle, config: Config, input: Fin
     // By default hide raw legacy study_archive noise unless explicitly queried by exact path or kind
     if (e.kind === 'study_archive' && !pathNorm && kindNorm !== 'study_archive') continue;
     if (kindNorm && e.kind !== kindNorm) continue;
-    if (iipNorm && !e.iip_ids.includes(iipNorm) && !e.path.toLowerCase().includes(iipNorm.replace('-', '').toLowerCase())) continue;
+    if (
+      iipNorm &&
+      !e.iip_ids.includes(iipNorm) &&
+      !e.path.toLowerCase().includes(iipNorm.replace('-', '').toLowerCase()) &&
+      !e.path.toLowerCase().includes(iipNorm.replace('-', '_').toLowerCase())
+    )
+      continue;
     if (oqNorm && !e.oq_ids.includes(oqNorm)) continue;
     if (gateNorm && !e.gate_ids.includes(gateNorm)) continue;
 
@@ -118,9 +124,15 @@ export async function findRepoSources(bundle: Bundle, config: Config, input: Fin
       }
     }
 
-    // Boost files where the queried IIP appears in path/header (primary subject) ahead of incidental later-body mentions
-    if (iipNorm && (lp.includes(iipNorm.replace('-', '').toLowerCase()) || (e.primary_iip_ids ?? []).includes(iipNorm))) {
-      score += 35;
+    // Boost files whose path/filename directly names the queried IIP (dedicated IIP dossier/receipt/script) highest,
+    // followed by files naming the IIP in primary_iip_ids (header subject), ahead of incidental body mentions.
+    if (iipNorm) {
+      const hasIipInPath =
+        lp.includes(iipNorm.replace('-', '').toLowerCase()) ||
+        lp.includes(iipNorm.replace('-', '_').toLowerCase()) ||
+        lp.includes(iipNorm.toLowerCase());
+      if (hasIipInPath) score += 60;
+      else if ((e.primary_iip_ids ?? []).includes(iipNorm)) score += 35;
     }
     // Prefer scientific docs/protocols/verifications/portfolios ahead of scripts/tests when scores tie
     if (['doc', 'protocol', 'verification', 'portfolio', 'construct'].includes(e.kind)) score += 5;

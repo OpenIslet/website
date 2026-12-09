@@ -6,6 +6,7 @@ import { rules } from './graveyard';
 
 const n = (v: number | null | undefined) => typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString('en-US') : 'unavailable';
 const c = release.counts;
+const relMeta = release as Record<string, unknown>;
 const a = designScore('A');
 const b = designScore('B');
 const x = designScore('X');
@@ -14,6 +15,11 @@ const xa = xAgainstA();
 export const specTokens: Record<string, string> = {
   version: release.version,
   date: longDate(release.date),
+  draftRevision: typeof relMeta.draftRevision === 'string' ? relMeta.draftRevision : release.version,
+  lastUpdated: longDate(typeof relMeta.lastUpdated === 'string' ? relMeta.lastUpdated : release.date),
+  latestIip: typeof relMeta.latestIip === 'string' ? relMeta.latestIip : 'IIP-0076',
+  latestDecision: typeof relMeta.latestDecision === 'string' ? relMeta.latestDecision : 'DEC-158',
+  publishedDesignsTotal: String(typeof relMeta.publishedDesignsTotal === 'number' ? relMeta.publishedDesignsTotal : 10),
   studies: n(c.studies),
   arms: n(c.arms),
   findings: n(c.findings),
@@ -36,6 +42,8 @@ export const specTokens: Record<string, string> = {
   gridRulesWarn: String(rules.filter((r) => r.gridRule !== false && r.level === 'WARN').length),
   dnaChanges: n(c.dnaChanges),
   constructs: String(c.constructs),
+  experimentalStructures: String(c.experimentalStructures),
+  predictedStructures: String(c.predictedStructures),
   structures: String(c.experimentalStructures + c.predictedStructures),
   proteinPairs: String(c.proteinPairs),
   virtualPatients: n(c.virtualPatients),

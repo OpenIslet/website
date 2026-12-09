@@ -48,6 +48,36 @@
     "code": "scripts/verify_cellgemma_islet_v0_1.py"
   },
   {
+    "part": "Mega-Wave Booking A & Track 2 FTO receipt (2^24)",
+    "section": "10",
+    "data": "data/extracted/phase1_megawave_receipt.json",
+    "code": "scripts/verify_phase1_megawave_2p24.py"
+  },
+  {
+    "part": "Unified blueprint spec registry (10 designs & dual-track odds)",
+    "section": "10",
+    "data": "data/protocols/blueprint_spec_registry.json",
+    "code": "scripts/build_blueprint_spec_registry.py"
+  },
+  {
+    "part": "Track 2 v2 Earned-Only open-track portfolio receipt (WS7 v2.14.0)",
+    "section": "10",
+    "data": "data/extracted/ws7_open80_receipt.json",
+    "code": "scripts/verify_track2_v2_open80.py"
+  },
+  {
+    "part": "Track 2 v2 4A-OpenV3 active-oxygen hardware results (Gate 47)",
+    "section": "9.3",
+    "data": "data/extracted/ws6_4a_openv3_results.json",
+    "code": "scripts/verify_iip0073_0076_wave.py"
+  },
+  {
+    "part": "Track 2 v2 wave receipt (IIP-0073–IIP-0076, Gates 47–50, GY-041)",
+    "section": "10",
+    "data": "data/extracted/receipt_iip0073_0076_wave.json",
+    "code": "scripts/verify_iip0073_0076_wave.py"
+  },
+  {
     "part": "Foundry v1.3 clean-room biologics verification (Islet-SHIELD / SORT / GUARD)",
     "section": "9.2",
     "data": "data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",

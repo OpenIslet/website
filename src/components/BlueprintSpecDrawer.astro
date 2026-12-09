@@ -1,0 +1,679 @@
+---
+import BlueprintFigure from './BlueprintFigure.astro';
+import { pubmed, release, longDate, showScenarioIndices } from '../data/site';
+import { indices, scoresCaption, steppingStones, paretoByEdits, steppingStonesNote } from '../data/scenarios';
+import { testShort } from '../data/gates';
+import { fillTokens } from '../data/specTokens';
+import changelog from '../data/changelog.json';
+import references from '../data/references.json';
+import * as spec from '../content/blueprint-spec.md';
+
+interface Props {
+  activeTrack: 'open' | 'reference';
+}
+
+const { activeTrack } = Astro.props;
+
+const n = (v: number) => v.toLocaleString('en-US');
+const c = release.counts;
+const relMeta = release as Record<string, unknown>;
+const lastUpdatedIso = changelog[0]?.date ?? (typeof relMeta.lastUpdated === 'string' ? relMeta.lastUpdated : release.date);
+const draftRevision = typeof relMeta.draftRevision === 'string' ? relMeta.draftRevision : release.version;
+const publishedDesignsTotal = typeof relMeta.publishedDesignsTotal === 'number' ? relMeta.publishedDesignsTotal : 10;
+
+let html = await spec.compiledContent();
+html = fillTokens(html);
+html = html
+  .replace(/<p>((?:<a id="[^"]+"><\/a>\s*)+)<\/p>/g, '$1')
+  .replace(/<(\/?)h4/g, '<$1h5')
+  .replace(/<(\/?)h3/g, '<$1h4')
+  .replace(/<(\/?)h2/g, '<$1h3')
+  .replace(
+    /<p>The corpus contains [\s\S]*?<\/p>/,
+    (block) => '<details class="spec-evidence"><summary>Read the evidence behind the blueprint</summary>' + block + '</details>',
+  )
+  .replace(/<table>/g, '<div class="tablewrap"><table>')
+  .replace(/<\/table>/g, '</table></div>');
+const parts = html.split(/<!--figure:(\w+)-->/);
+
+const toc = spec.getHeadings().filter((h) => h.depth === 2);
+const cited = [...new Set([...spec.rawContent().matchAll(/#ref-(\d{5,9})/g)].map((m) => m[1]))];
+type Ref = { pmid: string; title?: string; authors?: string[]; journal?: string; year?: number; doi?: string };
+const refList = cited
+  .map((id) => (references as Record<string, Ref>)[id])
+  .filter(Boolean)
+  .sort((x, y) => (x.authors?.[0] ?? '').localeCompare(y.authors?.[0] ?? ''));
+const authorsOf = (r: Ref) => {
+  const list = r.authors ?? [];
+  return list.length > 3 ? `${list.slice(0, 3).join(', ')}, et al.` : list.join(', ');
+};
+const refLabel = (r: Ref) => {
+  const first = (r.authors?.[0] ?? '').split(' ')[0];
+  return first ? `${first}${(r.authors?.length ?? 0) > 1 ? ' et al.' : ''} ${r.year ?? ''}`.trim() : `PMID ${r.pmid}`;
+};
+
+const familyJumps =
+  activeTrack === 'open'
+    ? [
+        { href: '#spec-open-track', label: 'Open designs (§3A · §4A)', active: true },
+        { href: '#spec-reference-track', label: 'Reference designs (§3B · §4B)', active: false },
+      ]
+    : [
+        { href: '#spec-reference-track', label: 'Reference designs (§3B · §4B)', active: true },
+        { href: '#spec-open-track', label: 'Open designs (§3A · §4A)', active: false },
+      ];
+---
+
+<section class="specsec">
+  <div class="container">
+    <details class="specwrap" id="spec">
+      <summary class="specwrap__sum">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>
+        <span class="specwrap__t">
+          <strong>Blueprint specification</strong>
+          <span>{release.version} · updated {longDate(lastUpdatedIso)} · {publishedDesignsTotal} published designs (4 Open + 6 Reference) · plus 2 Track 2 v2 staged follow-ons · with references, figures and tables</span>
+        </span>
+        <span class="specwrap__open"><span class="when-closed">Open</span><span class="when-open">Close</span></span>
+      </summary>
+
+      <div class="specdoc">
+        <nav class="toc" aria-label="Specification contents">
+          <div class="toc__jump" aria-label="Jump to design family">
+            {familyJumps.map((j) => (
+              <a class:list={['toc__pill', { 'toc__pill--active': j.active }]} href={j.href} aria-current={j.active ? 'true' : undefined}>
+                {j.label}
+              </a>
+            ))}
+          </div>
+          <p class="toc__k">Contents</p>
+          <ol>
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            <li><a href="#references">References</a></li>
+          </ol>
+          <div class="toc__actions">
+            <button type="button" class="btn btn--quiet" data-print>Print or save as PDF</button>
+            <a class="textlink" href="/downloads/ISLET-1-BLUEPRINT.md" download>Download the full, long version →</a>
+          </div>
+        </nav>
+
+        <article class="paper">
+          <header class="paper__head">
+            <p class="paper__k">Unified specification · {release.version} ({draftRevision}) · updated {longDate(lastUpdatedIso)}</p>
+            <h2 class="paper__title">{spec.frontmatter.title}</h2>
+            <p class="paper__meta">
+              Status: design stage, not yet tested in the lab. Licence: CC BY 4.0. Cite as: OpenIslet (2026), Islet-1 blueprint {release.version}.
+              <a href="#changelog">See what changed</a>.
+            </p>
+          </header>
+
+          {
+            parts.map((p, i) => {
+              if (i % 2 === 0) return <Fragment set:html={p} />;
+              if (p === 'blueprint')
+                return (
+                  <figure class="paperfig">
+                    <BlueprintFigure interactive={false} design="A" idp="bpp" />
+                    <figcaption>
+                      <strong>Figure 1.</strong> Islet-1 Reference track as an engineering drawing. The cell with its gene edits is on the left, and a cross-section of the graft is on the right.
+                      {activeTrack === 'reference'
+                        ? ' Use the Design A, B, X, Y, D and Z buttons at the top of the page to switch.'
+                        : ' Open the Reference designs page to switch across Designs A, B, X, Y, D and Z.'}
+                    </figcaption>
+                  </figure>
+                );
+              if (p === 'scores')
+                return (
+                  <div class="papertable">
+                    {showScenarioIndices ? (
+                      <>
+                        <div class="tablewrap tablewrap--responsive" tabindex="0" role="region" aria-labelledby="table-3-caption" data-label="Scores for each design on each test">
+                          <table>
+                            <thead>
+                              <tr><th scope="col">Design</th><th scope="col">Rank of {n(c.designs)} (overall score)</th><th scope="col">Gene edits</th><th scope="col">Model score (child profile)</th><th scope="col">Weakest test</th></tr>
+                            </thead>
+                            <tbody>
+                              {indices.map((r) => (
+                                <tr>
+                                  <th scope="row">
+                                    {r.name}
+                                    {r.reference && <span class="refnote">Another group’s design, scored as a check on the model</span>}
+                                  </th>
+                                  <td>{r.rank}</td>
+                                  <td>{r.sub.replace('reference · ', '')}</td>
+                                  <td class="mono">{r.value.toFixed(4)}</td>
+                                  <td>{testShort[r.weakestTest]}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                        <p id="table-3-caption" class="caption"><strong>Table 3.</strong> {scoresCaption}</p>
+
+                        <details class="stepstones" id="table-3-stepping-stones">
+                          <summary class="stepstones__sum">
+                            Show intermediate stepping stones (#246 → #45 → #32 → #5 → #1) and best design at each edit count (K = 0 to 7)
+                          </summary>
+                          <div class="stepstones__body">
+                            <p class="stepstones__lead">{steppingStonesNote}</p>
+
+                            <div class="tablewrap tablewrap--responsive" tabindex="0" role="region" aria-labelledby="table-3a-caption">
+                              <table>
+                                <caption id="table-3a-caption" class="sr-only">Table 3A: Controlled stepping stones from Sana UP421 (#246) through minimal HIP in the Islet-1 setting (#45) to Design A (#1)</caption>
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Step-by-step comparison</th>
+                                    <th scope="col">Rank of {n(c.designs)}</th>
+                                    <th scope="col">Gene edits</th>
+                                    <th scope="col">Child score</th>
+                                    <th scope="col">Overall score</th>
+                                    <th scope="col">Weakest test</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {steppingStones.map((s) => (
+                                    <tr>
+                                      <th scope="row">
+                                        {s.label}
+                                        <span class="refnote">{s.whatChanged}{s.unswitchedHold ? ' · clinical hold: no safety switch' : ''}</span>
+                                      </th>
+                                      <td>#{s.rank}</td>
+                                      <td>{s.edits}{s.baseEdits ? ` + ${s.baseEdits} base` : ''}</td>
+                                      <td class="mono">{s.children.toFixed(4)}</td>
+                                      <td class="mono">{s.composite.toFixed(4)}</td>
+                                      <td>{testShort[s.weakestTest]}</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                            <p class="caption">
+                              <strong>Table 3A.</strong> Controlled one-step-at-a-time bridge from naked Sana UP421 (#246) through setting- and switch-matched minimal HIP (#45) to Design A (#1).
+                            </p>
+
+                            <div class="tablewrap tablewrap--responsive" tabindex="0" role="region" aria-labelledby="table-3b-caption">
+                              <table>
+                                <caption id="table-3b-caption" class="sr-only">Table 3B: Best safety-switched design at each gene-edit count K = 0 to 7</caption>
+                                <thead>
+                                  <tr>
+                                    <th scope="col">Edit count (K)</th>
+                                    <th scope="col">Best clinically switched design at this edit count</th>
+                                    <th scope="col">Rank of {n(c.designs)}</th>
+                                    <th scope="col">Child score</th>
+                                    <th scope="col">Overall score</th>
+                                    <th scope="col">Weakest test</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {paretoByEdits.map((p) => (
+                                    <tr>
+                                      <th scope="row">K = {p.edits}{p.bestSwitchedBaseEdits ? ` (+${p.bestSwitchedBaseEdits} base)` : ''}</th>
+                                      <td>
+                                        {p.summary}
+                                        {p.overallBestUnswitchedHold && (
+                                          <span class="refnote">
+                                            Unswitched clinical-hold stack at K = {p.edits}: #{p.overallBestRank} ({p.overallBestComposite.toFixed(4)} overall)
+                                          </span>
+                                        )}
+                                      </td>
+                                      <td>#{p.bestSwitchedRank}</td>
+                                      <td class="mono">{p.bestSwitchedChildren.toFixed(4)}</td>
+                                      <td class="mono">{p.bestSwitchedComposite.toFixed(4)}</td>
+                                      <td>{testShort[p.bestSwitchedWeakestTest]}</td>
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                            <p class="caption">
+                              <strong>Table 3B.</strong> Best safety-switched design at each gene-edit count (K = 0 to 7). Download <a href="/downloads/data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json" download>all 2,160 scored combinations (JSON)</a> or the <a href="/downloads/data/protocols/hip_core_fractional_factorial_v0.6.2.json" download>36-run Stage-0 dish protocol (JSON)</a>.
+                            </p>
+                          </div>
+                        </details>
+                      </>
+                    ) : (
+                      <>
+                        <p class="footnote">Model scores are not shown in this version.</p>
+                        <p class="caption"><strong>Table 3.</strong> {scoresCaption}</p>
+                      </>
+                    )}
+                  </div>
+                );
+              return null;
+            })
+          }
+
+          <section id="references" class="refs">
+            <h3>References</h3>
+            <ol>
+              {
+                refList.map((r) => (
+                  <li id={`ref-${r.pmid}`}>
+                    <span class="refs__label">{refLabel(r)}</span>
+                    {authorsOf(r)}{r.year ? ` (${r.year}). ` : ' '}{r.title} <em>{r.journal}</em>.
+                    <a href={pubmed(r.pmid)} target="_blank" rel="noopener">PMID {r.pmid}</a>
+                    {r.doi && <> · <a href={`https://doi.org/${r.doi}`} target="_blank" rel="noopener">doi:{r.doi}</a></>}
+                  </li>
+                ))
+              }
+            </ol>
+          </section>
+        </article>
+      </div>
+    </details>
+  </div>
+</section>
+
+<style>
+  .paper, .specdoc { overflow-wrap: anywhere; }
+  .paper { min-width: 0; }
+  :global(.spec-evidence > summary) { cursor: pointer; font-weight: 600; padding-block: 0.65rem; }
+
+  .specsec {
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 0.75rem);
+  }
+  .specwrap {
+    border: 1px solid var(--line-strong);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: var(--shadow);
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 0.75rem);
+  }
+  .specwrap__sum {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.5rem;
+    padding: 0.75rem 1.5rem;
+    color: var(--accent);
+    cursor: pointer;
+    list-style: none;
+  }
+  .specwrap__sum::-webkit-details-marker { display: none; }
+  .specwrap__t {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+  }
+  .specwrap__t strong {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .specwrap__t span {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  @media (max-width: 40em) {
+    .specwrap__sum {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.5rem 1rem;
+      padding-block: 1rem;
+    }
+    .specwrap__open {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+  .specwrap__open {
+    flex: none;
+    padding: 0.5rem 1.125rem;
+    border-radius: 0.5rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .when-open,
+  .specwrap[open] .when-closed { display: none; }
+  .specwrap[open] .when-open { display: inline; }
+  .specwrap[open] > .specwrap__sum { border-bottom: 1px solid var(--line); }
+
+  .specdoc {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+    padding: clamp(1rem, 3vw, 2.25rem);
+  }
+  .toc {
+    position: sticky;
+    top: 4.25rem;
+    font-size: 0.9375rem;
+  }
+  .toc__jump {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc__pill {
+    display: block;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--line-strong);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.84375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .toc__pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .toc__pill--active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .toc__pill--active:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .toc__k {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+  .toc ol a {
+    display: block;
+    padding: 0.3125rem 0.5rem;
+    border-radius: 0.375rem;
+    color: var(--body);
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .toc ol a:hover {
+    background: var(--paper);
+    color: var(--accent);
+  }
+  .toc__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .paper {
+    min-width: 0;
+    max-width: 50rem;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .paper__k {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .paper__title {
+    margin-top: 0.5rem;
+    font-size: clamp(1.5rem, 3vw, 2.125rem);
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .paper__meta {
+    margin-top: 0.75rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+  .paper :global(h3) {
+    margin-top: 2.25rem;
+    font-size: 1.4375rem;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
+  }
+  .paper :global(h4) {
+    margin-top: 1.75rem;
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
+  }
+  .paper :global(h5) {
+    margin-top: 1.35rem;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--ink);
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
+  }
+  .paper :global(p) {
+    margin-top: 0.875rem;
+    text-wrap: pretty;
+  }
+  .paper :global(a) { color: var(--accent); }
+  .paper :global(ul) {
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .paper :global(blockquote) {
+    margin: 1rem 0 0;
+    padding-left: 1rem;
+    border-left: 3px solid var(--accent);
+  }
+  .paper :global(blockquote p) { margin: 0; }
+  .paper :global(a[id]) {
+    display: block;
+    height: 0;
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
+  }
+  .paper :global(.tablewrap) {
+    margin-top: 1rem;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+  }
+  .paper :global(table) {
+    width: 100%;
+    min-width: 36rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .paper :global(th),
+  .paper :global(td) {
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--line-soft);
+    text-align: left;
+    vertical-align: top;
+  }
+  .paper :global(.tablewrap tr > :first-child) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fff;
+  }
+  .paper :global(thead th),
+  .paper :global(.tablewrap thead tr > :first-child) {
+    background: var(--paper);
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .paper :global(tbody tr:last-child td),
+  .paper :global(tbody tr:last-child th) { border-bottom: none; }
+  .paper :global(em) { font-style: italic; }
+  .paper :global(.flash) { animation: flash 1.6s ease-out; }
+  @keyframes flash {
+    0% { background: rgba(242, 169, 59, 0.45); }
+    100% { background: transparent; }
+  }
+  .paperfig { margin: 1.5rem 0 0; }
+  .paperfig figcaption,
+  .caption {
+    margin-top: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .papertable { margin-top: 1rem; }
+  .papertable .mono { font-size: 0.875rem; }
+  .papertable .refnote {
+    display: block;
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .paper :global(.tablewrap--responsive) {
+    max-inline-size: 100%;
+    container-type: inline-size;
+  }
+  .paper :global(.tablewrap--responsive thead) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 2;
+  }
+  .paper :global(.tablewrap--responsive tbody th) {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    background: #fff;
+  }
+  .stepstones {
+    margin-top: 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--paper);
+  }
+  .stepstones__sum {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5ch;
+    padding: 0.75rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .stepstones__sum::-webkit-details-marker { display: none; }
+  .stepstones__sum::before {
+    content: "";
+    inline-size: 1em;
+    block-size: 1em;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+    rotate: -90deg;
+  }
+  .stepstones__sum:dir(rtl)::before { rotate: 90deg; }
+  .stepstones[open] > .stepstones__sum { border-bottom: 1px solid var(--line); }
+  .stepstones[open] > .stepstones__sum::before { rotate: 0deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .stepstones__sum::before { transition: rotate 0.2s; }
+  }
+  .stepstones__body {
+    padding: 0.875rem 1rem 1rem;
+    background: #fff;
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+  .stepstones__lead {
+    margin-top: 0 !important;
+    font-size: 0.9375rem;
+    color: var(--body);
+  }
+  .refs {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: var(--bar, 3.5rem);
+  }
+  .refs ol {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .refs li {
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
+    color: var(--body);
+  }
+  .refs__label {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .refs li:target { background: rgba(242, 169, 59, 0.25); }
+
+  @media (max-width: 62em) {
+    .specdoc {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+    .toc { position: static; }
+    .toc__jump {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .toc ol {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+    .toc ol a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding-inline: 0.75rem;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+  }
+
+  @media print {
+    .toc,
+    .specwrap__sum { display: none !important; }
+    .specwrap,
+    .paper {
+      border: none;
+      box-shadow: none;
+    }
+    .specdoc {
+      display: block;
+      padding: 0;
+      background: #fff;
+    }
+    .paper {
+      max-width: none;
+      padding: 0;
+    }
+    .paperfig {
+      break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>

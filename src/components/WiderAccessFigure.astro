@@ -6,32 +6,37 @@ import { openTrackDesigns, type OpenDesignId } from '../data/openTrack';
 const drawings = {
   'open-s': {
     code: 'Open-S', symbol: 'self-art', source: 'Patient’s own cells',
-    caption: 'Open-S would use lab-grown islets made from the person’s own cells. The graft would sit on the surface of the omentum, a sheet of tissue inside the abdomen, which would fold over it.',
+    caption: 'Open-S (D-Open-v2) uses lab-grown islets made from the person’s own cells with OSH-1/OSH-2 safe harbors and 100% human OpenSwitch-2. The graft sits on the folded omentum (R4-Open).',
   },
   'open-m': {
     code: 'Open-M', symbol: 'matched-art', source: 'Matched donor bank',
-    caption: 'Open-M would use islets made from a volunteer donor whose tissue type matches the recipient. The graft would sit in a flat, porous pouch that could be removed.',
+    caption: 'Open-M (O-Haplo) is an optional regional fallback using a volunteer HLA-homozygous donor line matched to the recipient inside a flat, porous removable pouch (R3P-Open).',
   },
   'open-c': {
     code: 'Open-C', symbol: 'selected-art', source: 'Academic HLA-C bank',
-    caption: 'Open-C would use a selected donor line keeping HLA-C under a university licence. The islets would sit in a flat, porous removable pouch.',
+    caption: 'Open-C (X-Open-v2) uses a selected donor line keeping one matched SP-1C HLA-C copy under a Kyoto/CiRA licence, edited CRISPR-free with OpenFokI-Het-v1 inside a removable drug-free polymer-brush pouch (R3P-Open).',
   },
   'open-n': {
-    code: 'Open-N', symbol: 'future-art', source: 'Off-patent HLA-null bank',
-    caption: 'Open-N proposes an off-patent shared donor bank for many recipients once foundational patents expire. The islets would sit in a flat, porous removable pouch.',
+    code: 'Open-N', symbol: 'future-art', source: 'CRISPR-free universal',
+    caption: 'Open-N (O-Null-v2) is a single CRISPR-free HLA-null universal bank carrying phased OSH-1/OSH-2 payloads and OpenSwitch-2 inside a pre-vascularized drug-free passive sheet (R2-Open).',
   },
 } satisfies Record<OpenDesignId, { code: string; symbol: string; source: string; caption: string }>;
 
-const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.id] }));
+const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[design.id] }));
 ---
 <WiderAccessSymbols />
 <div class="explorer" data-access-plates>
   <nav class="selector" aria-label="Choose an open design">
-    {designs.map(d => (
-      <a href={`#${d.id}`} id={`tab-${d.id}`}><strong>{d.code}</strong><span>{d.source}</span></a>
+    {designs.map((d) => (
+      <a href={`#${d.id}`} id={`tab-${d.id}`} data-plate-tab={d.id}><strong>{d.code}</strong><span>{d.source}</span></a>
     ))}
   </nav>
-  {designs.map(d => {
+  <div class="staged-banner" data-open-staged-banner hidden role="status" aria-live="polite">
+    <p>
+      <strong data-staged-name></strong> is a Tier-2 conditional staged follow-on tracked outside the 3-arm locked core. Showing closest universal base plate (<span data-staged-base>Open-N</span>); compare its tests and DNA edits below, or <a href="#spec-open-track" data-staged-spec data-spec="spec-open-track">read its specification →</a>
+    </p>
+  </div>
+  {designs.map((d) => {
     const fold = d.id === 'open-s';
     return (
       <section id={d.id} data-plate aria-label={d.code}>
@@ -39,7 +44,7 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
         <figure class="concept" id={`${d.id}-concept`} aria-labelledby={`${d.id}-concept-title`}>
           <figcaption>
             <h4 id={`${d.id}-concept-title`}>Concept view</h4>
-            <p>{d.caption}{fold && <> <span id="open-s-note-4" tabindex="-1">A flat, porous removable pouch is the backup option.</span></>}</p>
+            <p>{d.caption}{fold && <> <span id="open-s-note-4" tabindex="-1">A flat, porous removable pouch (R2-Open / R3P-Open) is the backup option.</span></>}</p>
           </figcaption>
           <div class="concept-art">
             <div class="concept-view" id={`${d.id}-note-1`} tabindex="-1">
@@ -50,8 +55,8 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
               <svg viewBox="0 20 306 136" role="img" aria-label={fold ? 'Torso locator and a folded omentum with a thin graft on its surface' : 'Flat pouch with open pores and capillaries at its wall'}>
                 <use href={fold ? '#fold-art' : '#pouch-art'} />
               </svg>
-              <span id={`${d.id}-note-2`} tabindex="-1">{fold ? 'Omental fold' : 'Porous pouch'}</span>
-              <small id={`${d.id}-note-3`} tabindex="-1">{fold ? 'Graft on the inner surface' : 'Vessels reach the outer wall'}</small>
+              <span id={`${d.id}-note-2`} tabindex="-1">{fold ? 'Omental fold' : 'Host vessels at wall'}</span>
+              <small id={`${d.id}-note-3`} tabindex="-1">{fold ? 'Graft on the inner surface' : d.id === 'open-n' ? 'Pre-vascularized passive sheet' : 'Porous removable pouch'}</small>
             </div>
             {fold && <a class="backup" href="#open-s-note-4">
               <svg viewBox="12 43 176 90" aria-hidden="true"><use href="#pouch-art" /></svg>
@@ -65,15 +70,24 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
 </div>
 <script>
   const LEGACY_PREFIX: [string, string][] = [
+    ['d-open-v2', 'open-s'],
     ['d-open', 'open-s'],
     ['open-self', 'open-s'],
     ['o-haplo', 'open-m'],
     ['open-match', 'open-m'],
+    ['x-open-v2', 'open-c'],
     ['x-open', 'open-c'],
     ['open-hla-c', 'open-c'],
+    ['o-null-v2', 'open-n'],
     ['o-null', 'open-n'],
     ['open-null', 'open-n'],
+    ['o-mir-open', 'open-mir'],
+    ['arm-z-open-ep', 'open-z'],
   ];
+  const STAGED_META: Record<string, { name: string; plateId: string; baseLabel: string; spec: string }> = {
+    'open-mir': { name: 'O-miR-Open', plateId: 'open-n', baseLabel: 'Open-N', spec: 'spec-open-mir' },
+    'open-z': { name: 'Arm-Z-Open-EP', plateId: 'open-n', baseLabel: 'Open-N', spec: 'spec-open-z' },
+  };
   function resolveTargetId(raw: string): string {
     const lower = raw.trim().toLowerCase().replace(/\s+/g, '-');
     for (const [oldId, newId] of LEGACY_PREFIX) {
@@ -86,13 +100,46 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
     const nav = root.querySelector('nav')!;
     const tabs = [...nav.querySelectorAll('a')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-plate]')];
-    nav.setAttribute('role','tablist');
+    const banner = root.querySelector<HTMLElement>('[data-open-staged-banner]');
+    const bannerName = root.querySelector<HTMLElement>('[data-staged-name]');
+    const bannerBase = root.querySelector<HTMLElement>('[data-staged-base]');
+    const bannerSpec = root.querySelector<HTMLAnchorElement>('[data-staged-spec]');
+
+    nav.setAttribute('role', 'tablist');
     for (const [i, tab] of tabs.entries()) {
-      tab.setAttribute('role','tab'); tab.setAttribute('aria-controls',panels[i].id);
-      panels[i].setAttribute('role','tabpanel'); panels[i].setAttribute('aria-labelledby',tab.id);
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', tab.id);
     }
-    function select(index: number) {
-      tabs.forEach((tab,i) => {tab.tabIndex=i===index?0:-1; tab.setAttribute('aria-selected',String(i===index)); panels[i].hidden=i!==index;});
+    function selectPlate(index: number, stagedId?: string) {
+      tabs.forEach((tab, i) => {
+        tab.tabIndex = i === index ? 0 : -1;
+        tab.setAttribute('aria-selected', String(!stagedId && i === index));
+        panels[i].hidden = i !== index;
+      });
+      if (banner) {
+        const meta = stagedId ? STAGED_META[stagedId] : undefined;
+        banner.hidden = !meta;
+        if (meta) {
+          if (bannerName) bannerName.textContent = meta.name;
+          if (bannerBase) bannerBase.textContent = meta.baseLabel;
+          if (bannerSpec) {
+            bannerSpec.href = `#${meta.spec}`;
+            bannerSpec.dataset.spec = meta.spec;
+          }
+        }
+      }
+    }
+    function selectById(designId: string, emit = false) {
+      const staged = STAGED_META[designId];
+      const plateId = staged ? staged.plateId : designId;
+      const idx = panels.findIndex((p) => p.id === plateId);
+      if (idx < 0) return;
+      selectPlate(idx, staged ? designId : undefined);
+      if (emit) {
+        window.dispatchEvent(new CustomEvent('openislet:open-design-select', { detail: { id: designId, source: 'plates' } }));
+      }
     }
     function sync() {
       const fromQuery = new URLSearchParams(location.search).get('design') ?? '';
@@ -100,28 +147,51 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
       try { rawHash = decodeURIComponent(rawHash); } catch {}
       const mapped = resolveTargetId(rawHash || fromQuery);
       if (!mapped) return;
+      if (STAGED_META[mapped]) {
+        selectById(mapped, true);
+        return;
+      }
       const el = document.getElementById(mapped);
       const target = el?.closest<HTMLElement>('[data-plate]');
       if (target && panels.includes(target)) {
-        select(panels.indexOf(target));
+        selectPlate(panels.indexOf(target));
+        window.dispatchEvent(new CustomEvent('openislet:open-design-select', { detail: { id: target.id, source: 'plates' } }));
         if (rawHash && mapped !== rawHash) history.replaceState(null, '', `#${mapped}`);
       }
     }
-    function activate(i:number) {
-      select(i);
-      if(location.hash!=='#'+panels[i].id) history.pushState(null,'','#'+panels[i].id);
+    function activate(i: number) {
+      const id = panels[i].id;
+      selectPlate(i);
+      window.dispatchEvent(new CustomEvent('openislet:open-design-select', { detail: { id, source: 'plates' } }));
+      if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
     }
-    tabs.forEach((tab,i) => {
-      tab.addEventListener('click',e=>{if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return; e.preventDefault();activate(i);});
-      tab.addEventListener('keydown',e=>{
-        const row=matchMedia('(max-width: 640px)').matches?2:1;
-        const next=({ArrowRight:i+1,ArrowLeft:i-1,ArrowDown:i+row,ArrowUp:i-row,Home:0,End:tabs.length-1,' ':i} as Record<string,number>)[e.key];
-        if(next===undefined)return;
-        e.preventDefault();const idx=(next+tabs.length)%tabs.length;activate(idx);tabs[idx].focus();
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', (e) => {
+        if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        activate(i);
+      });
+      tab.addEventListener('keydown', (e) => {
+        const row = matchMedia('(max-width: 640px)').matches ? 2 : 1;
+        const next = ({ ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + row, ArrowUp: i - row, Home: 0, End: tabs.length - 1, ' ': i } as Record<string, number>)[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        const idx = (next + tabs.length) % tabs.length;
+        activate(idx);
+        tabs[idx].focus();
       });
     });
-    select(0);sync();
-    window.addEventListener('hashchange',()=>{if(!location.hash)select(0);else sync();});
+    window.addEventListener('openislet:open-design-select', (ev) => {
+      const detail = (ev as CustomEvent<{ id: string; source?: string }>).detail;
+      if (!detail || detail.source === 'plates') return;
+      selectById(detail.id, false);
+    });
+    selectPlate(0);
+    sync();
+    window.addEventListener('hashchange', () => {
+      if (!location.hash) selectPlate(0);
+      else sync();
+    });
   }
 </script>
 <style>
@@ -130,7 +200,10 @@ const designs = openTrackDesigns.map(design => ({ ...design, ...drawings[design.
   .selector a[aria-selected=true] {background: #20355d; color: white; border-color: #20355d;}
   .selector span {font-size: .83rem;}
   .selector a:focus-visible, .backup:focus-visible {outline: 3px solid var(--accent); outline-offset: 2px;}
-  [data-plate], .concept :target {scroll-margin-top: 4.75rem;}
+  .staged-banner {margin: 0 0 .625rem; padding: .75rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 .5rem .5rem 0; background: var(--paper); font-size: .9375rem; color: var(--body);}
+  .staged-banner p {margin: 0;}
+  .staged-banner a {color: var(--accent); font-weight: 600;}
+  [data-plate], .concept :target {scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);}
   .concept {display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); align-items: center; gap: clamp(.85rem, 2.4vw, 2.2rem); margin: .7rem 0 0; padding: clamp(.85rem, 1.6vw, 1.3rem); border: 1px solid var(--line); border-radius: .72rem; background: white;}
   .concept h4 {margin: 0 0 .35rem; color: var(--ink); font-size: 1.12rem;}
   .concept p {margin: 0; max-width: 54ch; color: var(--body); font-size: .95rem; line-height: 1.5;}

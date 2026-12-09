@@ -169,7 +169,18 @@ function makeMockEnv() {
       },
     },
     ASSETS: {
-      async fetch() {
+      async fetch(request) {
+        const pathname = new URL(request.url).pathname;
+        const staticDownloads = new Map([
+          ['/downloads/docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md', '# IIP-0073 pre-R2 static doc\n'],
+          ['/downloads/scripts/verify_track2_v2_open80.py', '#!/usr/bin/env python3\n# verify_track2_v2_open80.py\n'],
+        ]);
+        if (staticDownloads.has(pathname)) {
+          return new Response(staticDownloads.get(pathname), { status: 200 });
+        }
+        if (pathname.startsWith('/downloads/')) {
+          return new Response('Not found', { status: 404 });
+        }
         return new Response('static-fallback', { status: 200 });
       },
     },
@@ -360,6 +371,24 @@ test('ASTRA-22: serves /downloads/docs/* and /downloads/scripts/* from R2 so ISL
   assert.equal(await pyRes.text(), sampleRankScript);
   assert.equal((await serveFiles(req('/downloads/docs/nonexistent.md'), env)).status, 404);
   assert.equal((await serveFiles(req('/downloads/docs/a%5Cb'), env)).status, 404);
+});
+
+test('falls back to env.ASSETS for pre-R2 /downloads/docs/* and /downloads/scripts/* while still blocking traversal and withheld study files', async () => {
+  const env = makeMockEnv();
+  const preR2Doc = await siteWorker.fetch(req('/downloads/docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md'), env);
+  assert.equal(preR2Doc.status, 200);
+  assert.match(await preR2Doc.text(), /IIP-0073 pre-R2 static doc/);
+
+  const preR2Script = await siteWorker.fetch(req('/downloads/scripts/verify_track2_v2_open80.py'), env);
+  assert.equal(preR2Script.status, 200);
+  assert.match(await preR2Script.text(), /verify_track2_v2_open80\.py/);
+
+  // Traversal, encoded backslashes, and withheld study files must STILL be blocked (400/404)
+  assert.equal((await serveFiles(req('/downloads/docs/..%2Fsecret.md'), env)).status, 400);
+  assert.equal((await serveFiles(req('/downloads/docs/%2e%2e%2fsecret.md'), env)).status, 404);
+  assert.equal((await serveFiles(req('/downloads/docs/a%5Cb'), env)).status, 404);
+  assert.equal((await serveFiles(req(`/files/${GEN}/data/extracted/12345678.json`), env)).status, 404);
+  assert.equal((await siteWorker.fetch(req('/downloads/data/extracted/12345678.json'), env)).status, 404);
 });
 
 test('ASTRA-16: GitHub fallback queue uses issue number for record_id even when title cites an older IIP', async () => {

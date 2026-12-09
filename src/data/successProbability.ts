@@ -213,6 +213,92 @@ export interface PortfolioScenarios {
   megaWaveTrack2NoFto13NoXPct: number;
   /** Parallel Track-2 paired FTO-13-excluded T2C-3-noFTO13 endpoint (no-X universal locked). */
   megaWaveTrack2NoFto13NoXLockedPct: number;
+  /** Track 2 v2 (IIP-0073..0076 / WS7 v2.14.0): historical IIP-0069 E0 comparator modular (phi = 0.50). */
+  track2V2BaselineE0ModularPct: number;
+  /** Track 2 v2: historical IIP-0069 E0 comparator locked (phi = 0.50). */
+  track2V2BaselineE0LockedPct: number;
+  /** Track 2 v2: PD-L1-free pre-G48-08 2-route counterfactual modular (phi = 0.50). */
+  track2V2CounterfactualNoPdl1PreG48ModularPct: number;
+  /** Track 2 v2: hardware waterfall adding R2-Open only (3 passive routes, modular, phi = 0.50). */
+  track2V2HardwarePlusR2ModularPct: number;
+  /** Track 2 v2: hardware waterfall adding 4A-OpenV3 candidate lead (4 routes, modular, phi = 0.50). */
+  track2V2HardwarePlus4AModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core strictly zero-drug modular (phi = 0.50; includes Kyoto/CiRA licence-dependent X-Open-v2). */
+  track2V2EarnedCore3ArmZeroDrugModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core strictly zero-drug locked (phi = 0.50). */
+  track2V2EarnedCore3ArmZeroDrugLockedPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core strictly zero-drug modular (phi = 0.25). */
+  track2V2EarnedCore3ArmZeroDrugPhi025ModularPct: number;
+  /** Track 2 v2 Tier-1 2-arm no-X fallback strictly zero-drug modular (phi = 0.50; excludes Kyoto/CiRA licence). */
+  track2V2EarnedCore2ArmNoXZeroDrugModularPct: number;
+  /** Track 2 v2 Tier-1 2-arm no-X fallback strictly zero-drug locked (phi = 0.50). */
+  track2V2EarnedCore2ArmNoXZeroDrugLockedPct: number;
+  /** Track 2 v2 Tier-1 2-arm no-X fallback strictly zero-drug modular (phi = 0.25). */
+  track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core optional 1-day Thymoglobuline nominal modular (phi = 0.50, unvalidated graft model). */
+  track2V2EarnedCore3ArmMeldAtgModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core optional 1-day Thymoglobuline nominal locked (phi = 0.50). */
+  track2V2EarnedCore3ArmMeldAtgLockedPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core optional 1-day Thymoglobuline nominal modular (phi = 0.25). */
+  track2V2EarnedCore3ArmMeldAtgPhi025ModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core optional 1-day Thymoglobuline paired AE downside modular (phi = 0.50). */
+  track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core optional 1-day Thymoglobuline paired AE downside modular (phi = 0.25). */
+  track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core Gate 28-A shared-gate H1 strictly zero-drug modular (phi = 0.50). */
+  track2V2EarnedGate28A3ArmZeroDrugModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core Gate 28-A shared-gate H1 strictly zero-drug locked (phi = 0.50). */
+  track2V2EarnedGate28A3ArmZeroDrugLockedPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core Gate 28-A shared-gate H1 strictly zero-drug modular (phi = 0.25). */
+  track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core Gate 28-A optional 1-day Thymoglobuline nominal modular (phi = 0.50). */
+  track2V2EarnedGate28A3ArmMeldAtgModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core Gate 28-A optional 1-day Thymoglobuline nominal locked (phi = 0.50). */
+  track2V2EarnedGate28A3ArmMeldAtgLockedPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core Gate 28-A optional 1-day Thymoglobuline nominal modular (phi = 0.25). */
+  track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core Gate 28-A optional 1-day Thymoglobuline paired AE downside modular (phi = 0.50). */
+  track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct: number;
+  /** Track 2 v2 Tier-1 locked 3-arm core Gate 28-A optional 1-day Thymoglobuline paired AE downside modular (phi = 0.25). */
+  track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged follow-on strictly zero-drug modular (phi = 0.50). */
+  track2V2Staged5ArmZeroDrugModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged follow-on strictly zero-drug locked (phi = 0.50). */
+  track2V2Staged5ArmZeroDrugLockedPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged follow-on strictly zero-drug modular (phi = 0.25). */
+  track2V2Staged5ArmZeroDrugPhi025ModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 4-arm no-X follow-on strictly zero-drug modular (phi = 0.50). */
+  track2V2Staged4ArmNoXZeroDrugModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 4-arm no-X follow-on strictly zero-drug locked (phi = 0.50). */
+  track2V2Staged4ArmNoXZeroDrugLockedPct: number;
+  /** Track 2 v2 Tier-2 conditional 4-arm no-X follow-on strictly zero-drug modular (phi = 0.25). */
+  track2V2Staged4ArmNoXZeroDrugPhi025ModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged follow-on optional 1-day Thymoglobuline nominal modular (phi = 0.50). */
+  track2V2Staged5ArmMeldAtgModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged follow-on optional 1-day Thymoglobuline nominal locked (phi = 0.50). */
+  track2V2Staged5ArmMeldAtgLockedPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged follow-on optional 1-day Thymoglobuline nominal modular (phi = 0.25). */
+  track2V2Staged5ArmMeldAtgPhi025ModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged follow-on optional 1-day Thymoglobuline paired AE downside modular (phi = 0.50). */
+  track2V2Staged5ArmMeldAtgAeDownsideModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged follow-on optional 1-day Thymoglobuline paired AE downside modular (phi = 0.25). */
+  track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged Gate 28-A shared-gate dependence sensitivity strictly zero-drug modular (phi = 0.50). */
+  track2V2StagedGate28A5ArmZeroDrugModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged Gate 28-A shared-gate dependence sensitivity strictly zero-drug locked (phi = 0.50). */
+  track2V2StagedGate28A5ArmZeroDrugLockedPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged Gate 28-A shared-gate dependence sensitivity strictly zero-drug modular (phi = 0.25). */
+  track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged Gate 28-A optional 1-day Thymoglobuline nominal modular (phi = 0.50). */
+  track2V2StagedGate28A5ArmMeldAtgModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged Gate 28-A optional 1-day Thymoglobuline nominal locked (phi = 0.50). */
+  track2V2StagedGate28A5ArmMeldAtgLockedPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged Gate 28-A optional 1-day Thymoglobuline nominal modular (phi = 0.25). */
+  track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged Gate 28-A optional 1-day Thymoglobuline paired AE downside modular (phi = 0.50). */
+  track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct: number;
+  /** Track 2 v2 Tier-2 conditional 5-arm staged Gate 28-A optional 1-day Thymoglobuline paired AE downside modular (phi = 0.25). */
+  track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct: number;
 }
 
 const KINDS: readonly string[] = ['shown', 'partial', 'unknown'];
@@ -338,6 +424,49 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   megaWaveTrack2NoFto13XEligibleLockedPct: percent(rawScenarios?.megaWaveTrack2NoFto13XEligibleLockedPct ?? 59.81, 'portfolioScenarios.megaWaveTrack2NoFto13XEligibleLockedPct'),
   megaWaveTrack2NoFto13NoXPct: percent(rawScenarios?.megaWaveTrack2NoFto13NoXPct ?? 59.81, 'portfolioScenarios.megaWaveTrack2NoFto13NoXPct'),
   megaWaveTrack2NoFto13NoXLockedPct: percent(rawScenarios?.megaWaveTrack2NoFto13NoXLockedPct ?? 53.34, 'portfolioScenarios.megaWaveTrack2NoFto13NoXLockedPct'),
+  track2V2BaselineE0ModularPct: percent(rawScenarios?.track2V2BaselineE0ModularPct ?? 61.80, 'portfolioScenarios.track2V2BaselineE0ModularPct'),
+  track2V2BaselineE0LockedPct: percent(rawScenarios?.track2V2BaselineE0LockedPct ?? 59.81, 'portfolioScenarios.track2V2BaselineE0LockedPct'),
+  track2V2CounterfactualNoPdl1PreG48ModularPct: percent(rawScenarios?.track2V2CounterfactualNoPdl1PreG48ModularPct ?? 55.72, 'portfolioScenarios.track2V2CounterfactualNoPdl1PreG48ModularPct'),
+  track2V2HardwarePlusR2ModularPct: percent(rawScenarios?.track2V2HardwarePlusR2ModularPct ?? 59.37, 'portfolioScenarios.track2V2HardwarePlusR2ModularPct'),
+  track2V2HardwarePlus4AModularPct: percent(rawScenarios?.track2V2HardwarePlus4AModularPct ?? 61.72, 'portfolioScenarios.track2V2HardwarePlus4AModularPct'),
+  track2V2EarnedCore3ArmZeroDrugModularPct: percent(rawScenarios?.track2V2EarnedCore3ArmZeroDrugModularPct ?? 63.71, 'portfolioScenarios.track2V2EarnedCore3ArmZeroDrugModularPct'),
+  track2V2EarnedCore3ArmZeroDrugLockedPct: percent(rawScenarios?.track2V2EarnedCore3ArmZeroDrugLockedPct ?? 59.28, 'portfolioScenarios.track2V2EarnedCore3ArmZeroDrugLockedPct'),
+  track2V2EarnedCore3ArmZeroDrugPhi025ModularPct: percent(rawScenarios?.track2V2EarnedCore3ArmZeroDrugPhi025ModularPct ?? 66.89, 'portfolioScenarios.track2V2EarnedCore3ArmZeroDrugPhi025ModularPct'),
+  track2V2EarnedCore2ArmNoXZeroDrugModularPct: percent(rawScenarios?.track2V2EarnedCore2ArmNoXZeroDrugModularPct ?? 61.88, 'portfolioScenarios.track2V2EarnedCore2ArmNoXZeroDrugModularPct'),
+  track2V2EarnedCore2ArmNoXZeroDrugLockedPct: percent(rawScenarios?.track2V2EarnedCore2ArmNoXZeroDrugLockedPct ?? 55.34, 'portfolioScenarios.track2V2EarnedCore2ArmNoXZeroDrugLockedPct'),
+  track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct: percent(rawScenarios?.track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct ?? 64.02, 'portfolioScenarios.track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct'),
+  track2V2EarnedCore3ArmMeldAtgModularPct: percent(rawScenarios?.track2V2EarnedCore3ArmMeldAtgModularPct ?? 66.76, 'portfolioScenarios.track2V2EarnedCore3ArmMeldAtgModularPct'),
+  track2V2EarnedCore3ArmMeldAtgLockedPct: percent(rawScenarios?.track2V2EarnedCore3ArmMeldAtgLockedPct ?? 62.32, 'portfolioScenarios.track2V2EarnedCore3ArmMeldAtgLockedPct'),
+  track2V2EarnedCore3ArmMeldAtgPhi025ModularPct: percent(rawScenarios?.track2V2EarnedCore3ArmMeldAtgPhi025ModularPct ?? 69.53, 'portfolioScenarios.track2V2EarnedCore3ArmMeldAtgPhi025ModularPct'),
+  track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct: percent(rawScenarios?.track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct ?? 64.18, 'portfolioScenarios.track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct'),
+  track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct: percent(rawScenarios?.track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct ?? 67.12, 'portfolioScenarios.track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct'),
+  track2V2EarnedGate28A3ArmZeroDrugModularPct: percent(rawScenarios?.track2V2EarnedGate28A3ArmZeroDrugModularPct ?? 65.00, 'portfolioScenarios.track2V2EarnedGate28A3ArmZeroDrugModularPct'),
+  track2V2EarnedGate28A3ArmZeroDrugLockedPct: percent(rawScenarios?.track2V2EarnedGate28A3ArmZeroDrugLockedPct ?? 60.43, 'portfolioScenarios.track2V2EarnedGate28A3ArmZeroDrugLockedPct'),
+  track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct: percent(rawScenarios?.track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct ?? 68.25, 'portfolioScenarios.track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct'),
+  track2V2EarnedGate28A3ArmMeldAtgModularPct: percent(rawScenarios?.track2V2EarnedGate28A3ArmMeldAtgModularPct ?? 68.11, 'portfolioScenarios.track2V2EarnedGate28A3ArmMeldAtgModularPct'),
+  track2V2EarnedGate28A3ArmMeldAtgLockedPct: percent(rawScenarios?.track2V2EarnedGate28A3ArmMeldAtgLockedPct ?? 63.54, 'portfolioScenarios.track2V2EarnedGate28A3ArmMeldAtgLockedPct'),
+  track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct: percent(rawScenarios?.track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct ?? 70.95, 'portfolioScenarios.track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct'),
+  track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct: percent(rawScenarios?.track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct ?? 65.48, 'portfolioScenarios.track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct'),
+  track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct: percent(rawScenarios?.track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct ?? 68.48, 'portfolioScenarios.track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct'),
+  track2V2Staged5ArmZeroDrugModularPct: percent(rawScenarios?.track2V2Staged5ArmZeroDrugModularPct ?? 66.87, 'portfolioScenarios.track2V2Staged5ArmZeroDrugModularPct'),
+  track2V2Staged5ArmZeroDrugLockedPct: percent(rawScenarios?.track2V2Staged5ArmZeroDrugLockedPct ?? 64.33, 'portfolioScenarios.track2V2Staged5ArmZeroDrugLockedPct'),
+  track2V2Staged5ArmZeroDrugPhi025ModularPct: percent(rawScenarios?.track2V2Staged5ArmZeroDrugPhi025ModularPct ?? 69.94, 'portfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct'),
+  track2V2Staged4ArmNoXZeroDrugModularPct: percent(rawScenarios?.track2V2Staged4ArmNoXZeroDrugModularPct ?? 66.49, 'portfolioScenarios.track2V2Staged4ArmNoXZeroDrugModularPct'),
+  track2V2Staged4ArmNoXZeroDrugLockedPct: percent(rawScenarios?.track2V2Staged4ArmNoXZeroDrugLockedPct ?? 63.13, 'portfolioScenarios.track2V2Staged4ArmNoXZeroDrugLockedPct'),
+  track2V2Staged4ArmNoXZeroDrugPhi025ModularPct: percent(rawScenarios?.track2V2Staged4ArmNoXZeroDrugPhi025ModularPct ?? 69.33, 'portfolioScenarios.track2V2Staged4ArmNoXZeroDrugPhi025ModularPct'),
+  track2V2Staged5ArmMeldAtgModularPct: percent(rawScenarios?.track2V2Staged5ArmMeldAtgModularPct ?? 69.72, 'portfolioScenarios.track2V2Staged5ArmMeldAtgModularPct'),
+  track2V2Staged5ArmMeldAtgLockedPct: percent(rawScenarios?.track2V2Staged5ArmMeldAtgLockedPct ?? 67.28, 'portfolioScenarios.track2V2Staged5ArmMeldAtgLockedPct'),
+  track2V2Staged5ArmMeldAtgPhi025ModularPct: percent(rawScenarios?.track2V2Staged5ArmMeldAtgPhi025ModularPct ?? 72.34, 'portfolioScenarios.track2V2Staged5ArmMeldAtgPhi025ModularPct'),
+  track2V2Staged5ArmMeldAtgAeDownsideModularPct: percent(rawScenarios?.track2V2Staged5ArmMeldAtgAeDownsideModularPct ?? 67.20, 'portfolioScenarios.track2V2Staged5ArmMeldAtgAeDownsideModularPct'),
+  track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct: percent(rawScenarios?.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct ?? 69.99, 'portfolioScenarios.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct'),
+  track2V2StagedGate28A5ArmZeroDrugModularPct: percent(rawScenarios?.track2V2StagedGate28A5ArmZeroDrugModularPct ?? 67.77, 'portfolioScenarios.track2V2StagedGate28A5ArmZeroDrugModularPct'),
+  track2V2StagedGate28A5ArmZeroDrugLockedPct: percent(rawScenarios?.track2V2StagedGate28A5ArmZeroDrugLockedPct ?? 65.25, 'portfolioScenarios.track2V2StagedGate28A5ArmZeroDrugLockedPct'),
+  track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct: percent(rawScenarios?.track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct ?? 70.92, 'portfolioScenarios.track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct'),
+  track2V2StagedGate28A5ArmMeldAtgModularPct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgModularPct ?? 70.65, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgModularPct'),
+  track2V2StagedGate28A5ArmMeldAtgLockedPct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgLockedPct ?? 68.23, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgLockedPct'),
+  track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct ?? 73.34, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct'),
+  track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct ?? 68.09, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct'),
+  track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct ?? 70.96, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct'),
 };
 
 export const oddsGates: OddsGate[] = data.gates.map((g, i) => {

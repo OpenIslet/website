@@ -127,11 +127,11 @@
   },
   {
     "group": "read",
-    "title": "Gate 36 protocol: Foundry v2.0 H3 biologics (SHIELD-Fc, InvVax, INS-L82I & Cuff-v2)",
+    "title": "Gate 36 protocol: Foundry v2.0 H3 biologics (SHIELD-Fc, InvVax, archived INS-L82I & Cuff-v2)",
     "path": "docs/GATE-36-FOUNDRY-V2-SHIELD-INVVAX-INSL82I-CUFFV2-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-6 Stage-0 protocol (IIP-0057 / DEC-138 / GY-035) qualifying modular Foundry v2.0 H3 upgrades: SHIELD-Fc linked to live Gate 32 debris recall, InvVax separating pre-transplant vs Day-90 milestones, PE2max INS-L82I verified strictly on C-peptide-only ELISAs, and Cuff-v2 acellular barriers.",
+    "what": "Wave-6 Stage-0 protocol (IIP-0057 / DEC-138 / GY-035) qualifying modular Foundry v2.0 H3 upgrades: SHIELD-Fc linked to live Gate 32 debris recall, InvVax separating pre-transplant vs Day-90 milestones, archived comparator PE2max INS-L82I (retired from active paths in IIP-0072 / GY-040) verified strictly on C-peptide-only ELISAs, and Cuff-v2 acellular barriers.",
     "for": "Scientists and reviewers"
   },
   {
@@ -280,6 +280,60 @@
   },
   {
     "group": "read",
+    "title": "IIP-0073 dossier & Gate 47: 4A-OpenV3 passive active-oxygen candidate lead & 2026/2028 patent boundaries",
+    "path": "docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Track 2 v2 dossier with Gate 47 inline (§4; DEC-155): additive non-pumped 50 µm PDMS gas-diffusion chamber + subcutaneous Ti-6Al-4V micro-canister (64.0–65.0 µm clusters, 13.58 µm centered-monolayer B0 ceiling, nominal 80.0 µm slab, 15 tested linear ground schedules) held pending perifusion, swelled-slab/off-center checks, pressure-envelope tests, and written counsel review.",
+    "for": "Scientists, patent counsel and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "IIP-0074 dossier & Gate 48: Zero-core-CpG OSH-1/OSH-2 safe harbors, 7-donor registry & OpenSwitch-2",
+    "path": "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Track 2 v2 dossier with Gate 48 inline (§4; DEC-156): zero-core-CpG diploid safe harbors OSH-1 and OSH-2, locked 7-donor single-unit registry with complete 4-allele occupancy map, 100% human OpenSwitch-2 safety switch, pre-G48-08 allogeneic R4-Open hold, and segregated O-miR-Open follow-on donor.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "IIP-0075 dossier & Gate 49: CRISPR-free OpenFokI-Het-v1 & modular 6-finger zinc-finger candidates",
+    "path": "docs/IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Track 2 v2 dossier with Gate 49 inline (§4; DEC-157): governed provisional US and global primary CRISPR-free editor OpenFokI-Het-v1 plus pre-selection modular 6-finger zinc-finger candidates (OpenFokI-Het-v2 US-held pending Gate 46 counsel review; strictly zero pre-Gate-49 editor odds lift).",
+    "for": "Scientists, patent counsel and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "IIP-0076 dossier & Gate 50: Track 2 v2 two-tier earned portfolio, Thymoglobuline downside & GY-041",
+    "path": "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Track 2 v2 capstone dossier with Gate 50 inline (§4; DEC-158 / GY-041): locked 3-arm core (63.71% zero-drug; 61.88% no-X fallback) and staged 5-arm follow-on (66.87%), unvalidated 1-day Thymoglobuline graft model + AE downside separated from MELD-ATG (PMID 40976248), zero credit for failed Wave-2 biologics, and GY-041.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Track 2 v2 WS7 v2.14.0 portfolio verifier report",
+    "path": "docs/WS7_PORTFOLIO_VERIFIER_REPORT.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Human-readable WS7 v2.14.0 portfolio verification report detailing the hardware waterfall, Tier-1 locked 3-arm vs Tier-2 staged 5-arm earned models, shared-gate Gate 28-A dependence disclosure, paired Thymoglobuline AE downside stress tests, and 27/27 fail-closed self-tests.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "Track 2 v2 Website Earned-Only delta specification",
+    "path": "docs/WEBSITE_TRACK2_V2_DELTA_SPEC.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Machine-audited transparency specification (IIP-0073..0076 / DEC-155..158) documenting all 43 additive track2V2* JSON keys, Track-1 and Design-A invariance, Kyoto/CiRA licence and shared-gate disclosures, and GY-041 / GY-039 website reconciliation.",
+    "for": "Scientists, developers and reviewers"
+  },
+  {
+    "group": "read",
     "title": "Wave-7 technical dossiers A–D (pirfenidone, deucravacitinib, Channel c & guardrails)",
     "path": "docs/IIP_DRAFT_A_PIRFENIDONE_LOCAL_ANTIFBR_IEC_H4.md",
     "license": "CC-BY-4.0",
@@ -388,20 +442,20 @@
   },
   {
     "group": "check",
-    "title": "Design Y reference DNA sequences",
+    "title": "Design Y reference DNA sequences (legacy v0.8.0 comparator; hTMPK retired in Wave 6)",
     "path": "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "Six reference donor sequences for Design Y-FullStack v2: two sequential B2M landing-pad inserts (11 units) and an independent chromosome-13 safety switch.",
+    "what": "Six archived legacy v0.8.0 comparator donor sequences for Design Y-FullStack v2 (hTMPK-F105Y/AZT retired on Wave-6+ arms by IIP-0055 / GY-033; active Wave-6/Mega-Wave Design Y is ISLET1_DESIGN_Y_V3 with SafeCell-2.0 TBP::iCasp9 + CDK1::HSV-TK).",
     "for": "Wet-lab scientists and developers"
   },
   {
     "group": "check",
-    "title": "Design D reference DNA sequences",
+    "title": "Design D reference DNA sequences (legacy v0.8.0 comparator; hTMPK retired in Wave 6)",
     "path": "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "Five single-AAV6 reference donor sequences for patient-derived Design D (Autologous D1b-Auto-C v2) across CIITA, CXCL10, AAVS1 and CLYBL.",
+    "what": "Five archived legacy v0.8.0 single-AAV6 comparator donor sequences for Autologous D1b-Auto-C v2 (hTMPK and ACTB::huEGFRt retired in Wave 6 by IIP-0055 / GY-033; active Wave-6/Mega-Wave Design D is lean K=2, B=0 ISLET1_DESIGN_D1B_LEAN_K2).",
     "for": "Wet-lab scientists and developers"
   },
   {
@@ -446,7 +500,7 @@
     "path": "data/extracted/iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic Gate 36 verification receipt (IIP-0057 / DEC-138) auditing SHIELD-Fc Gate 32 linkage, InvVax milestones, C-peptide-only INS-L82I ELISA rules, and Cuff-v2 acellular barriers.",
+    "what": "Deterministic Gate 36 verification receipt (IIP-0057 / DEC-138) auditing SHIELD-Fc Gate 32 linkage, InvVax milestones, archived comparator C-peptide-only INS-L82I ELISA rules (retired from active paths in IIP-0072 / GY-040), and Cuff-v2 acellular barriers.",
     "for": "Scientists and developers"
   },
   {
@@ -550,6 +604,51 @@
   },
   {
     "group": "check",
+    "title": "Track 2 v2 WS7 v2.14.0 Earned-Only portfolio verification receipt",
+    "path": "data/extracted/ws7_open80_receipt.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Sanitized pure-CPU WS7 v2.14.0 verification receipt (IIP-0073..0076 / DEC-155..158; 27/27 fail-closed self-tests PASS) pinning all 43 track2V2* scenario figures, 6-cell Gate 28-A shared-gate dependence disclosures, Design-A invariance, and zero unearned Wave-2 biologic or pre-Gate-49 editor credit.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Track 2 v2 WS6 v1.7.8 4A-OpenV3 3D FVM oxygen & pressure-envelope results",
+    "path": "data/extracted/ws6_4a_openv3_results.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "WS6 v1.7.8 3D finite-volume oxygen, nominal 80.0 µm slab-thickness vs swelled-slab probes, centered-monolayer vs shifted-voxel checks, 15 discrete linear ground pressure schedules, and 4-phase commercial flight hyperoxia audit backing IIP-0073 and Gate 47.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Track 2 v2 unified wave verification receipt (IIP-0073..0076)",
+    "path": "data/extracted/receipt_iip0073_0076_wave.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Unified deterministic wave verification receipt (IIP-0073..0076 / DEC-155..158 / Gates 47..50 / GY-041) cross-checking all 15 public-safe Track 2 v2 artifacts, 14 verified PMIDs, and Rule C3 compliance.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Track 2 v2 public safe-harbor & OpenSwitch-2 metadata (Rule C3 sanitized)",
+    "path": "data/extracted/ws3_public_section9p1_metadata.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "CC BY 4.0 public safe-harbor registry metadata for OSH-1/OSH-2 zero-core-CpG loci, 7 locked single-unit donors, complete 4-allele diploid occupancy map, and 100% human OpenSwitch-2 (IIP-0074; zero raw AlphaGenome 2 numeric predictions).",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Blueprint specification registry (machine-readable Open + Reference tracks)",
+    "path": "data/protocols/blueprint_spec_registry.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Canonical machine-readable specification registry indexing both the Open Designs (Track 2 v2) and Reference Designs (Track 1) blueprints, gates, constructs, and invariants.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
     "title": "Wave-6 SafeCell-2.0, mini-FH & D1b-K2 reference sequences",
     "path": "data/constructs/islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta",
     "license": "CC-BY-4.0",
@@ -565,6 +664,33 @@
     "format": "FASTA",
     "what": "Reference Foundry v2.0 H3 biologic sequences for Fc-half-life-extended Islet-SHIELD and Cuff-v2 acellular barrier comparators (IIP-0057 / DEC-138).",
     "for": "Wet-lab scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "Track 2 v2 WS7 v2.14.0 portfolio verifier script",
+    "path": "scripts/verify_track2_v2_open80.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Zero-assert pure-Python verifier (27/27 fail-closed self-tests) reproducing all 43 Track 2 v2 earned portfolio figures, Design-A invariance, shared-gate Gate 28-A disclosures, and GY-041 zero-credit enforcement.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "Track 2 v2 unified wave verifier script (IIP-0073..0076)",
+    "path": "scripts/verify_iip0073_0076_wave.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Unified pure-Python verifier auditing all 15 public Track 2 v2 artifacts, Gate 47–50 definitions, GY-041 parity, and Rule C3 quarantine hygiene on any exported public bundle.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "Blueprint specification registry builder script",
+    "path": "scripts/build_blueprint_spec_registry.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Deterministic pure-Python compiler generating data/protocols/blueprint_spec_registry.json from authoritative OpenIslet receipts, graveyard rules, and dual-track design definitions.",
+    "for": "Scientists and developers"
   },
   {
     "group": "trust",

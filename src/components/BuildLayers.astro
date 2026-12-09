@@ -33,7 +33,7 @@ const layers = [
     Visual: Layer3,
     name: 'Check the proteins',
     tag: 'AlphaFold and 3D structures',
-    text: `We checked in 3D that the protective proteins can fit their targets (${word(c.proteinPairs)} pairs, using AlphaFold models and lab-measured structures). That shows it is possible, not that it works. One flexible loop can’t be settled by computer and needs a lab test.`,
+    text: `We checked in 3D that the protective proteins can fit their targets (${word(c.proteinPairs)} pairs, using ${word(c.predictedStructures)} AlphaFold models and ${n(c.experimentalStructures)} lab-measured structures). That shows it is possible, not that it works. One flexible loop can’t be settled by computer and needs a lab test.`,
   },
   {
     Visual: Layer4,

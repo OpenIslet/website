@@ -1,19 +1,20 @@
 # Updating the website
 
-The website's numbers, design scores and downloads come from data files via `npm run sync-data`, so no number is typed twice. Plain-English blueprint explanations, per-edit notes, odds and open questions live in the hand-written files listed in Step 3 and in the table below: check all eight surfaces whenever an IIP changes the blueprint.
+The website's numbers, design scores, downloads, and unified specification tables come from data files via `npm run sync-data` (and are verified fail-closed via `npm run sync-data -- --check`), so no metric or design registry entry is typed twice. Plain-English blueprint explanations, per-edit notes, odds and open questions live in the hand-written files listed in Step 3 and in the table below.
 
 ## When the blueprint changes (a new version or merged IIP)
 
-1. Update the blueprint in the OpenIslet repository (`../OpenIslet`) as usual.
-2. Refresh the website's numbers and downloads:
+1. Update the blueprint and regenerate `data/protocols/blueprint_spec_registry.json` (`PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_blueprint_spec_registry.py`) in the OpenIslet repository (`../OpenIslet`) as usual.
+2. Refresh the website's numbers, downloads, and generated `src/content/blueprint-spec.md`:
 
    ```bash
    npm run sync-data
+   npm run sync-data -- --check
    ```
 
-   This copies the data files, and rewrites `src/data/release.json` (version, date, counts, design scores) and `src/data/references.json` (citations for the specification). Every number on the site is read from those files.
+   This copies the data files, compiles `src/content/blueprint-spec.md` deterministically from `src/data/spec-template.md` + `../OpenIslet/data/protocols/blueprint_spec_registry.json` (never edit `src/content/blueprint-spec.md` by hand!), and rewrites `src/data/release.json` (version, date, counts, design scores, registry SHA-256) and `src/data/references.json` (citations for the specification). Every number on the site is read from those files.
 
-3. Walk all **eight hand-written website surfaces** so prose never lags behind the data: `/blueprint#drawing` (`src/components/BlueprintFigure.astro`), `/blueprint#spec` (`src/content/blueprint-spec.md` + `src/data/references.extra.json`, then re-run `npm run sync-data` if a new citation was added), `/blueprint#designs` & `#edits` (`src/data/blueprint.ts`), `/blueprint#odds` (`src/data/success-probability.json`), open questions (`connector/data/open-questions.json`), `/idea-graveyard` (`src/data/graveyard.json`), Home tests & layers (`src/data/gates.ts`, `src/components/BuildLayers.astro`, `connector/src/core/layers.ts`), and `/roadmap` (`src/data/roadmap.ts`).
+3. Walk all hand-written website surfaces so prose never lags behind the registry: `/blueprint` Open track (`src/data/openTrack.ts`, `src/components/OpenTrack.astro`, `src/components/OpenDesignBlueprint.astro`), `/blueprint/reference` Reference track (`src/components/BlueprintFigure.astro`, `src/data/blueprint.ts`), unified `/blueprint#spec` & `/blueprint/reference#spec` prose template (`src/data/spec-template.md` + `src/data/references.extra.json`, then re-run `npm run sync-data`), `/blueprint#odds` (`src/data/success-probability.json`), open questions (`connector/data/open-questions.json`), `/idea-graveyard` (`src/data/graveyard.json`), Home tests & layers (`src/data/gates.ts`, `src/components/BuildLayers.astro`, `connector/src/core/layers.ts`), and `/roadmap` (`src/data/roadmap.ts`).
 
 4. Record the contribution in `src/data/contributions.json` and the change in the changelog. **Only after release.** The changelog starts when the open draft opens on 1 November 2026, and nothing done before then is reported, so `src/data/changelog.json` is empty until that day and the script refuses entries dated earlier. From 1 November:
 
@@ -42,7 +43,7 @@ The website's numbers, design scores and downloads come from data files via `npm
 
 | To change | Edit |
 | :-- | :-- |
-| The concise specification on the Blueprint page | `src/content/blueprint-spec.md` (plain Markdown. Cite papers as `[Author 2024](#ref-PMID)`.) |
+| The concise specification on both `/blueprint#spec` and `/blueprint/reference#spec` | `src/data/spec-template.md` (source template) + `../OpenIslet/data/protocols/blueprint_spec_registry.json`, then run `npm run sync-data` to compile `src/content/blueprint-spec.md` (do **not** edit `src/content/blueprint-spec.md` by hand; verify with `npm run sync-data -- --check`). Cite papers as `[Author 2024](#ref-PMID)`. |
 | The "Realistic chance of working" estimates and wording on the Blueprint page | `src/data/success-probability.json` (change a percentage and `lastUpdated`; the combined figures work themselves out. See "The chance-of-working estimates" below) |
 | The changelog (empty until the open draft opens on 1 November 2026) | `npm run changelog`, or `src/data/changelog.json`. The entries from before release are kept privately in `private/` |
 | Who has contributed, and what each IIP changed | `src/data/contributions.json` (one record per IIP, with its outcome in words and any follow-ups. The outcomes and their wording are in `src/data/contributions.ts`. There are no scores) |
@@ -50,7 +51,7 @@ The website's numbers, design scores and downloads come from data files via `npm
 | Copy-paste prompts in the Start here guide (connector route and copy-and-paste route) | `src/data/prompts.ts`. Each explore prompt has `text` (with the connector) and `pasteText` (with the starter pack) |
 | The copy-and-paste starter pack | `src/pages/openislet-starter-pack.md.ts` (it reads the specification, the Idea Graveyard rules and `connector/data/open-questions.json`) |
 | The web form for sending an IIP, and where GitHub sends people back | `src/pages/submit.astro`, `src/pages/submit/finish.astro`, `src/scripts/submit.ts`. The contract with the Worker is `docs/connector/QUEUE-API.md` |
-| Design A, Design B and Design X | `src/data/blueprint.ts` (edits, notes and Design X's proposals), `src/components/BlueprintFigure.astro` (the drawing), `src/components/designs/DesignScene.astro` (what the immune system sees), `src/components/Designs.astro` (the home page cards). Scores come from `npm run sync-data` |
+| Open designs (`Open-S`, `Open-N`, `Open-C`, `Open-M`) and Reference designs (`A`, `B`, `X`, `Y`, `D`, `Z`) | `src/data/openTrack.ts` & `src/components/OpenDesignBlueprint.astro` (Open track), `src/data/blueprint.ts` (Reference edits, notes and Design X proposals), `src/components/BlueprintFigure.astro` (Reference drawing), `src/components/designs/DesignScene.astro`, `src/components/Designs.astro`. Scores and registry tables come from `npm run sync-data` |
 | How to connect each AI assistant, and the date its steps were last checked (`checkedOn`, shown on Start here). An assistant can have a second way, folded away (`alt`: the command line, or a browser) | `src/data/connect.ts` |
 | The company marks on the assistant buttons | `src/data/assistantMarks.ts` (read the note at the top first: where each file came from, each company's rules, and the Anthropic check before launch) |
 | The five tests, in plain English | `src/data/gates.ts` |
@@ -78,7 +79,7 @@ The long blueprint download (`ISLET-1-BLUEPRINT.md`) comes from the science repo
 
 ## The Blueprint drawing
 
-`src/components/BlueprintFigure.astro` draws the cell, the DNA strip and the graft for all three designs on one sheet, and shows the design the buttons choose. It is built so that it cannot drift from the rest of the site:
+`src/components/BlueprintFigure.astro` draws the cell, the DNA strip and the graft for all six Reference designs (`A`, `B`, `X`, active Wave-6/Mega-Wave `Y` [`ISLET1_DESIGN_Y_V3`], autologous `D` [`ISLET1_DESIGN_D1B_LEAN_K2`], and `Z` [`Arm Z-EnSC`]) on one sheet, and shows the design the buttons choose. It is built so that it cannot drift from the rest of the site:
 
 - **The DNA strip** is made from `src/data/blueprint.ts`: each box is one element of the locus the edit-by-edit diagrams show (protein-coding, control region, linker, insulator, switched off, kept, single-letter change), with the same widths. Change a locus there and the strip changes. The key under the strip lists only the kinds this design uses.
 - **The cell** is placed with a few numbers at the top of the file (`C`, `R`, the angles in `flags`, `balls` and `hex`, and the `pins` table). Surface proteins sit on stalks around the membrane; what is inside (SERPINB9, iCasp9, TYK2, the INS mark) has a fixed slot.

@@ -8,6 +8,8 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const scienceRepo = process.env.OPENISLET_REPO ?? resolve(root, '..', 'OpenIslet');
+const requireDist = process.env.CI_REQUIRE_DIST === '1';
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
 
@@ -49,8 +51,12 @@ test('Blueprint #odds, #designs, #spec and Home Designs carry no cross-section c
   }
 });
 
-test('every #ref-PMID in blueprint-spec.md has full bibliography metadata in references.json, and all blueprint/OQ PMIDs are well-formed', () => {
+test('every #ref-PMID in blueprint-spec.md and every locus PMID in blueprint.ts and openTrack.ts resolves to verified bibliography metadata', () => {
   const refs = readJson('src/data/references.json');
+  const refsExtra = readJson('src/data/references.extra.json');
+  const cachePath = join(scienceRepo, 'data/raw/doc_citation_metadata_cache.json');
+  const docCache = existsSync(cachePath) ? JSON.parse(readFileSync(cachePath, 'utf8')).pmids ?? {} : {};
+  const hasMetadata = (id) => Boolean(refs[id]?.title || refsExtra[id]?.title || docCache[id]?.title);
 
   const specMd = read('src/content/blueprint-spec.md');
   const missingSpec = [...specMd.matchAll(/#ref-(\d{5,9})\b/g)]
@@ -58,11 +64,14 @@ test('every #ref-PMID in blueprint-spec.md has full bibliography metadata in ref
     .filter((id) => !refs[id]?.title);
   assert.deepEqual(missingSpec, [], `Unresolved #ref-PMID citations in src/content/blueprint-spec.md: ${missingSpec.join(', ')}`);
 
-  const blueprintTs = read('src/data/blueprint.ts');
-  const badBp = [...blueprintTs.matchAll(/pmids:\s*\[([^\]]*)\]/g)]
-    .flatMap((m) => [...m[1].matchAll(/'([^']*)'/g)].map((x) => x[1]))
-    .filter((id) => !/^\d{7,9}$/.test(id));
-  assert.deepEqual(badBp, [], `Malformed pmids in src/data/blueprint.ts: ${badBp.join(', ')}`);
+  for (const rel of ['src/data/blueprint.ts', 'src/data/openTrack.ts']) {
+    const src = read(rel);
+    const extracted = [...src.matchAll(/pmids:\s*\[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/'([^']*)'/g)].map((x) => x[1]));
+    const malformed = extracted.filter((id) => !/^\d{7,9}$/.test(id));
+    assert.deepEqual(malformed, [], `Malformed pmids in ${rel}: ${malformed.join(', ')}`);
+    const unindexed = [...new Set(extracted.filter((id) => !hasMetadata(id)))];
+    assert.deepEqual(unindexed, [], `Unindexed/phantom pmids in ${rel} (not in references.json, references.extra.json, or doc_citation_metadata_cache.json): ${unindexed.join(', ')}`);
+  }
 
   const oqs = readJson('connector/data/open-questions.json');
   const badOq = oqs.flatMap((q) => (q.pmids ?? []).filter((id) => !/^\d{7,9}$/.test(String(id))).map((id) => `${q.id}:${id}`));
@@ -84,6 +93,9 @@ test('connector server derives wet-lab readout metadata keys from wetlab-endpoin
 
 test('built starter pack word count and blueprint changelog credits stay in sync when dist/ is present', () => {
   const packPath = join(root, 'dist/openislet-starter-pack.md');
+  if (requireDist) {
+    assert.ok(existsSync(packPath), 'CI_REQUIRE_DIST=1 requires built dist/openislet-starter-pack.md');
+  }
   if (existsSync(packPath)) {
     const pack = readFileSync(packPath, 'utf8');
     const actualWords = pack.trim().split(/\s+/).length;
@@ -105,6 +117,9 @@ test('built starter pack word count and blueprint changelog credits stay in sync
   }
 
   const bpHtmlPath = join(root, 'dist/blueprint/index.html');
+  if (requireDist) {
+    assert.ok(existsSync(bpHtmlPath), 'CI_REQUIRE_DIST=1 requires built dist/blueprint/index.html');
+  }
   if (existsSync(bpHtmlPath)) {
     const bpHtml = readFileSync(bpHtmlPath, 'utf8');
     assert.ok(bpHtml.includes('id="table-3-stepping-stones"'), 'dist/blueprint/index.html should render #table-3-stepping-stones beneath Table 3');
@@ -216,17 +231,39 @@ test('all six blueprint designs (A, B, X, Y, D1, Z) stay wired across drawing, m
   }
 
   const bpHtmlPath = join(root, 'dist/blueprint/index.html');
+  const bpRefHtmlPath = join(root, 'dist/blueprint/reference/index.html');
+  if (requireDist) {
+    assert.ok(existsSync(bpHtmlPath), 'CI_REQUIRE_DIST=1 requires built dist/blueprint/index.html');
+    assert.ok(existsSync(bpRefHtmlPath), 'CI_REQUIRE_DIST=1 requires built dist/blueprint/reference/index.html');
+  }
   if (existsSync(bpHtmlPath)) {
     const bpHtml = readFileSync(bpHtmlPath, 'utf8');
-    for (const id of ['A', 'B', 'X', 'Y', 'D1', 'Z']) {
-      assert.ok(bpHtml.includes(`data-scen="${id}"`), `dist/blueprint/index.html missing switcher button for ${id}`);
+    for (const id of ['open-s', 'open-n', 'open-c', 'open-m', 'open-mir', 'open-z']) {
+      assert.ok(bpHtml.includes(`data-open-scen="${id}"`), `dist/blueprint/index.html missing open switcher button for ${id}`);
     }
+    assert.ok(bpHtml.includes('id="open-designs"'), 'dist/blueprint/index.html missing #open-designs dot-matrix section');
+    assert.ok(bpHtml.includes('id="open-edits"'), 'dist/blueprint/index.html missing #open-edits DNA cassette section');
     const dataSection = bpHtml.slice(bpHtml.indexOf('id="data"'));
     assert.ok(!dataSection.includes('1,151'), 'dist/blueprint/index.html #data must not contain stale 1,151 CEG count');
     assert.ok(dataSection.includes('typed records'), 'dist/blueprint/index.html #data should render dynamic typed records CEG label');
   }
+  if (existsSync(bpRefHtmlPath)) {
+    const bpRefHtml = readFileSync(bpRefHtmlPath, 'utf8');
+    for (const id of ['A', 'B', 'X', 'Y', 'D1', 'Z']) {
+      assert.ok(bpRefHtml.includes(`data-scen="${id}"`), `dist/blueprint/reference/index.html missing switcher button for ${id}`);
+    }
+    assert.ok(bpRefHtml.includes('id="table-3-stepping-stones"'), 'dist/blueprint/reference/index.html should render #table-3-stepping-stones');
+    assert.ok(bpRefHtml.includes('0.0531'), 'dist/blueprint/reference/index.html should surface the #45 (0.0531) stepping-stone score');
+    const refDataSection = bpRefHtml.slice(bpRefHtml.indexOf('id="data"'));
+    assert.ok(!refDataSection.includes('1,151'), 'dist/blueprint/reference/index.html #data must not contain stale 1,151 CEG count');
+    assert.ok(refDataSection.includes('typed records'), 'dist/blueprint/reference/index.html #data should render dynamic typed records CEG label');
+  }
   const gyHtmlPath = join(root, 'dist/idea-graveyard/index.html');
   const packPath = join(root, 'dist/openislet-starter-pack.md');
+  if (requireDist) {
+    assert.ok(existsSync(gyHtmlPath), 'CI_REQUIRE_DIST=1 requires built dist/idea-graveyard/index.html');
+    assert.ok(existsSync(packPath), 'CI_REQUIRE_DIST=1 requires built dist/openislet-starter-pack.md');
+  }
   if (existsSync(gyHtmlPath) && existsSync(packPath)) {
     const gyHtml = readFileSync(gyHtmlPath, 'utf8');
     const pack = readFileSync(packPath, 'utf8');

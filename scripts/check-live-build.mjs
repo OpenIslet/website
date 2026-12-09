@@ -151,6 +151,19 @@ if (!submit || !home || !start || !blueprint || !pack) {
           problems.push('Missing published starter-pack citation for ' + entry.path);
         }
       }
+      for (const entry of published.pendingR2 ?? []) {
+        if (Object.hasOwn(dlMeta, entry.path)) {
+          const distDownload = join(dist, 'downloads', entry.path);
+          if (!existsSync(distDownload)) {
+            problems.push(`Pending-R2 asset listed in downloads.json is missing from ${distDownload}`);
+          }
+          if (!pack.includes(`/downloads/${entry.path}`)) {
+            problems.push(`Missing pending-R2 starter-pack download link for ${entry.path}`);
+          }
+        } else if (!pack.includes(entry.path)) {
+          problems.push(`Missing pending-R2 starter-pack citation for ${entry.path}`);
+        }
+      }
     }
   }
 }

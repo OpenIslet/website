@@ -81,6 +81,32 @@
     "year": 1997,
     "doi": "10.1093/emboj/16.10.2851"
   },
+  "9724743": {
+    "pmid": "9724743",
+    "title": "Structure of FokI has implications for DNA cleavage.",
+    "authors": [
+      "Wah DA",
+      "Bitinaite J",
+      "Schildkraut I",
+      "Aggarwal AK"
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 1998,
+    "doi": ""
+  },
+  "9724744": {
+    "pmid": "9724744",
+    "title": "FokI dimerization is required for DNA cleavage.",
+    "authors": [
+      "Bitinaite J",
+      "Wah DA",
+      "Aggarwal AK",
+      "Schildkraut I"
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 1998,
+    "doi": ""
+  },
   "10390227": {
     "pmid": "10390227",
     "title": "Single-dose pharmacokinetics and safety of abacavir (1592U89), zidovudine, and lamivudine administered alone and in combination in adults with human immunodeficiency virus infection.",
@@ -224,6 +250,21 @@
     "year": 2000,
     "doi": "10.1128/jvi.74.21.10153-10164.2000"
   },
+  "11479593": {
+    "pmid": "11479593",
+    "title": "CTCF-binding sites flank CTG/CAG repeats and form a methylation-sensitive insulator at the DM1 locus.",
+    "authors": [
+      "Filippova GN",
+      "Thienes CP",
+      "Penn BH",
+      "Cho DH",
+      "Hu YJ",
+      "Moore JM"
+    ],
+    "journal": "Nat Genet",
+    "year": 2001,
+    "doi": ""
+  },
   "11696543": {
     "pmid": "11696543",
     "title": "Control of insulin mRNA stability in rat pancreatic islets. Regulatory role of a 3'-untranslated region pyrimidine-rich sequence.",
@@ -235,6 +276,18 @@
     "journal": "J Biol Chem",
     "year": 2002,
     "doi": "10.1074/jbc.M108340200"
+  },
+  "11997516": {
+    "pmid": "11997516",
+    "title": "Conserved CTCF insulator elements flank the mouse and human beta-globin loci.",
+    "authors": [
+      "Farrell CM",
+      "West AG",
+      "Felsenfeld G"
+    ],
+    "journal": "Mol Cell Biol",
+    "year": 2002,
+    "doi": ""
   },
   "12370285": {
     "pmid": "12370285",
@@ -301,6 +354,21 @@
     "journal": "Biotechniques",
     "year": 2003,
     "doi": "10.2144/03352st06"
+  },
+  "14645543": {
+    "pmid": "14645543",
+    "title": "The c-myc insulator element and matrix attachment regions define the c-myc chromosomal domain.",
+    "authors": [
+      "Gombert WM",
+      "Farris SD",
+      "Rubio ED",
+      "Morey-Rosler KM",
+      "Schubach WH",
+      "Krumm A"
+    ],
+    "journal": "Mol Cell Biol",
+    "year": 2003,
+    "doi": ""
   },
   "15039777": {
     "pmid": "15039777",
@@ -434,6 +502,21 @@
     "year": 2006,
     "doi": "10.2337/db06-0400"
   },
+  "17368483": {
+    "pmid": "17368483",
+    "title": "Structural comparison of fucosylated and nonfucosylated Fc fragments of human immunoglobulin G1.",
+    "authors": [
+      "Matsumiya S",
+      "Yamaguchi Y",
+      "Saito J",
+      "Nagano M",
+      "Sasakawa H",
+      "Otaki S"
+    ],
+    "journal": "J Mol Biol",
+    "year": 2007,
+    "doi": ""
+  },
   "17375075": {
     "pmid": "17375075",
     "title": "Engineered human tmpk/AZT as a novel enzyme/prodrug axis for suicide gene therapy.",
@@ -512,6 +595,36 @@
     "year": 2008,
     "doi": "10.1074/jbc.M706661200"
   },
+  "18332182": {
+    "pmid": "18332182",
+    "title": "CD94-NKG2A recognition of human leukocyte antigen (HLA)-E bound to an HLA class I leader sequence.",
+    "authors": [
+      "Petrie EJ",
+      "Clements CS",
+      "Lin J",
+      "Sullivan LC",
+      "Johnson D",
+      "Huyton T"
+    ],
+    "journal": "J Exp Med",
+    "year": 2008,
+    "doi": ""
+  },
+  "18657508": {
+    "pmid": "18657508",
+    "title": "Paired receptor specificity explained by structures of signal regulatory proteins alone and complexed with CD47.",
+    "authors": [
+      "Hatherley D",
+      "Graham SC",
+      "Turner J",
+      "Harlos K",
+      "Stuart DI",
+      "Barclay AN"
+    ],
+    "journal": "Mol Cell",
+    "year": 2008,
+    "doi": ""
+  },
   "18796520": {
     "pmid": "18796520",
     "title": "Chromosome 11p15 paternal isodisomy in focal forms of neonatal hyperinsulinism.",
@@ -545,6 +658,18 @@
     "journal": "Antimicrob Agents Chemother",
     "year": 2008,
     "doi": "10.1128/AAC.00054-08"
+  },
+  "19002164": {
+    "pmid": "19002164",
+    "title": "Expanding or restricting the target site repertoire of zinc-finger nucleases: the inter-domain linker as a major determinant of target site selectivity.",
+    "authors": [
+      "Händel EM",
+      "Alwin S",
+      "Cathomen T"
+    ],
+    "journal": "Mol Ther",
+    "year": 2009,
+    "doi": ""
   },
   "19074987": {
     "pmid": "19074987",
@@ -2547,6 +2672,21 @@
     "year": 2019,
     "doi": "10.1038/s41467-019-09404-6"
   },
+  "30952805": {
+    "pmid": "30952805",
+    "title": "How C-terminal additions to insulin B-chain fragments create superagonists for T cells in mouse and human type 1 diabetes.",
+    "authors": [
+      "Wang Y",
+      "Sosinowski T",
+      "Novikov A",
+      "Crawford F",
+      "White J",
+      "Jin N"
+    ],
+    "journal": "Sci Immunol",
+    "year": 2019,
+    "doi": ""
+  },
   "31068696": {
     "pmid": "31068696",
     "title": "Charting cellular identity during human in vitro β-cell differentiation.",
@@ -3898,6 +4038,21 @@
     "year": 2024,
     "doi": "10.1038/s41587-023-02055-5"
   },
+  "38135691": {
+    "pmid": "38135691",
+    "title": "Characterizations of a neutralizing antibody broadly reactive to multiple gluten peptide:HLA-DQ2.5 complexes in the context of celiac disease.",
+    "authors": [
+      "Okura Y",
+      "Ikawa-Teranishi Y",
+      "Mizoroki A",
+      "Takahashi N",
+      "Tsushima T",
+      "Irie M"
+    ],
+    "journal": "Nat Commun",
+    "year": 2023,
+    "doi": ""
+  },
   "38508139": {
     "pmid": "38508139",
     "title": "Expression of a mutant CD47 protects against phagocytosis without inducing cell death or inhibiting angiogenesis.",
@@ -3961,6 +4116,21 @@
     "journal": "Journal of immunology (Baltimore, Md. : 1950)",
     "year": 2024,
     "doi": "10.4049/jimmunol.2300743"
+  },
+  "38768856": {
+    "pmid": "38768856",
+    "title": "A bispecific antibody targeting HLA-DQ2.5-gluten peptides potently blocks gluten-specific T cells induced by gluten ingestion in patients with celiac disease.",
+    "authors": [
+      "Hardy MY",
+      "Henneken LM",
+      "Russell AK",
+      "Okura Y",
+      "Mizoroki A",
+      "Ozono Y"
+    ],
+    "journal": "Clin Immunol",
+    "year": 2024,
+    "doi": ""
   },
   "38843830": {
     "pmid": "38843830",

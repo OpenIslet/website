@@ -1973,8 +1973,8 @@
     "id": "IIP-0070",
     "date": "2026-12-06",
     "decided": "2026-12-06",
-    "title": "Stricter lab oxygen-flow checks & hardware graveyard rules GY-038 and GY-039",
-    "summary": "Tightens how microfluidic insulin and oxygen lab tests check for timing lag and mass recovery, and adds two Idea Graveyard rules warning against permanently implanted pouch sensors, pumps, refill ports, and mechanical oxygenators.",
+    "title": "Stricter lab washout checks & perfusion/split rules GY-038 and GY-039",
+    "summary": "Tightens how microfluidic insulin and tracer lab tests check for timing lag and mass recovery, and adds Idea Graveyard rules blocking ~340 mL/min blood-shunt perfused islet cartridges (GY-038) and actively pumped 40 mL/min thin-wall circulating grafts plus 50:50 Design D cell-lot splits (GY-039).",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -1992,7 +1992,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Added Idea Graveyard rules GY-038 (implanted pouch sensors) and GY-039 (pumps, refill ports, and hardware oxygenators) after 0 of 16 low-reserve test cases passed (DEC-152)."
+      "note": "Added GY-038 (AV blood-shunt ~340 mL/min cartridges requiring chronic anticoagulation and risking 90 µm annular gap jamming) and GY-039 (pumped 40 mL/min 1 µm-wall circulating grafts failing 0/16 low-reserve cases on film/shear/H2 and 50:50 Design D lot splits, 7.8x harm-to-gain; DEC-152)."
     }
   },
   {
@@ -2045,6 +2045,110 @@
     "outcome": {
       "kind": "changed_blueprint",
       "note": "Retired pirfenidone drug coatings (Gate 40) and INS-L82I, promoted a thin drug-free polymer coating (73.05%–73.20% drug-free track), moved deucravacitinib (Gate 41) to backup reserve, added GY-040 (40 rules total), and kept the staged headline flat at 73.52% (DEC-154)."
+    }
+  },
+  {
+    "id": "IIP-0073",
+    "date": "2026-12-09",
+    "decided": "2026-12-09",
+    "title": "Additive 4A-OpenV3 passive active-oxygen candidate lead & 2026/2028 patent boundaries",
+    "summary": "Proposes 4A-OpenV3 (non-pumped 50 µm PDMS gas-diffusion chamber plus subcutaneous micro-canister) as an additive 4th open delivery route alongside passive pouches, pairing 3D finite-volume oxygen and pressure-envelope models with 2026/2028 patent boundaries held under Gate 47.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 47 and IIP-0073 holding 4A-OpenV3 as an additive candidate lead pending assembled-membrane perifusion, swelled-slab/off-center checks, ground/aviation pressure-envelope tests, and counsel review (CNRS EP3474911B1 Claim 1 vs 13, Cornell US12559867B2, Janssen EP4194548B1, Vertex US12049645B2), reconciling GY-039 (DEC-155)."
+    }
+  },
+  {
+    "id": "IIP-0074",
+    "date": "2026-12-09",
+    "decided": "2026-12-09",
+    "title": "Zero-CpG OSH-1/OSH-2 diploid safe harbors, locked 7-donor registry & human OpenSwitch-2",
+    "summary": "Establishes zero-core-CpG diploid safe harbors (OSH-1 and OSH-2), a locked 7-donor single-unit registry with a complete 4-allele occupancy map, and the 100% human OpenSwitch-2 safety switch for Track 2 v2 while holding allogeneic R4-Open pending Gate 48 qualification and segregating deferred follow-on donors.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 48 and IIP-0074 backing the three locked Track 2 v2 core arms with zero-core-CpG OSH-1/OSH-2 safe harbors, a complete 4-allele occupancy map, and 100% human OpenSwitch-2, while holding allogeneic R4-Open and segregating O-miR-Open into the staged follow-on tier (DEC-156)."
+    }
+  },
+  {
+    "id": "IIP-0075",
+    "date": "2026-12-09",
+    "decided": "2026-12-09",
+    "title": "CRISPR-free OpenFokI-Het-v1 editing & modular 6-finger zinc-finger candidates",
+    "summary": "Replaces commercial CRISPR editors on Track 2 v2 with governed provisional US and global primary OpenFokI-Het-v1 plus pre-selection modular 6-finger zinc-finger candidates, holding OpenFokI-Het-v2 out of US execution pending Gate 46 counsel review and claiming zero pre-Gate-49 editor odds lift.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Added Gate 49 and IIP-0075 establishing OpenFokI-Het-v1 plus modular 6-finger zinc-finger candidates as governed provisional US and global primary editing on Track 2 v2, keeping OpenFokI-Het-v2 US-held and withdrawn from earned headlines at +0.00 pp pre-lab editor credit (DEC-157)."
+    }
+  },
+  {
+    "id": "IIP-0076",
+    "date": "2026-12-09",
+    "decided": "2026-12-09",
+    "title": "Track 2 v2 earned open-track odds, Thymoglobuline AE downside & GY-041",
+    "summary": "Rebases Open Track computational odds to two-tier earned-only models (63.71% locked 3-arm core with 61.88% no-X fallback; 66.87% staged 5-arm follow-ons), pairs unvalidated optional 1-day Thymoglobuline graft scenarios with adverse-event downside separately from MELD-ATG (PMID 40976248), and blocks five failure modes under GY-041.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini (Antigravity)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Updated Open Track to 63.71% core (61.88% no-X) and 66.87% staged zero-drug, adding Gate 50 & GY-041 (41 rules; zero failed-biologic credit) with Track 1 (73.52%) & Design A (27%) unchanged. Unvalidated Thymoglobuline graft models (66.76%–70.65% vs 64.18%–68.09% AE) stay separate from MELD-ATG (PMID 40976248, native C-peptide)."
     }
   }
 ]

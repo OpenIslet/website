@@ -12,35 +12,42 @@ const { id, code, role } = Astro.props;
 const fold = id === 'open-s';
 const future = id === 'open-n';
 
-// Public IIP-0069 §§2.1–2.4. The flags illustrate the matching strategy.
+// Public Track 2 v2 (IIP-0073..0076) and IIP-0069. The flags illustrate the matching strategy.
 // Their shapes and numbers do not represent measured expression or a genotype.
 const cellViews = {
   'open-s': {
     marker: ['Own tissue', 'markers'], heading: 'The person’s own tissue type',
-    details: [['Switch site', 'ACTB · chr 7'], ['Safety switch', 'iCasp8']],
-    feature: 'A built-in switch is designed to shut down the graft cells if needed.',
+    pill: 'OpenSwitch-2',
+    details: [['Switch sites', 'OSH-1 · OSH-2'], ['Safety switches', 'iCasp8 + OpenSwitch-2']],
+    feature: 'Keeps the person’s own self-HLA intact with primary OSH1_Switch1 (iCasp8) and backup 100% human OpenSwitch-2 at zero-CpG OSH-1 and OSH-2.',
   },
   'open-m': {
     marker: ['Matched', 'tissue type'], heading: 'A tissue-matched donor',
+    pill: 'iCasp9',
     details: [['Switch site', 'TBP · chr 6'], ['Safety switch', 'iCasp9']],
-    feature: 'A banked line would be matched to the recipient. The design pairs a safety switch with a pouch that can be removed.',
+    feature: 'A banked line would be matched to the recipient. The design pairs a pan-lineage TBP::iCasp9 safety switch with a pouch that can be removed.',
   },
   'open-c': {
     marker: ['HLA-C', 'marker'], heading: 'A selected donor line',
-    details: [['Switch site', 'ACTB · chr 7'], ['Safety switch', 'iCasp9']],
-    feature: 'The proposed cells retain a tissue marker called HLA-C for matching. Using the selected lines would require a university licence.',
+    pill: 'OpenSwitch-2',
+    details: [['Switch sites', 'OSH-1 · OSH-2'], ['Safety switches', 'iCasp8 + OpenSwitch-2']],
+    feature: 'Retains one matched SP-1C HLA-C signal under a Kyoto/CiRA licence, edited CRISPR-free with OpenFokI-Het-v1 and dual iCasp8 + OpenSwitch-2 switches.',
   },
   'open-n': {
-    marker: ['Proposed', 'cell surface'], heading: 'One future donor line',
-    details: [['Cell source', 'Donor stem cells'], ['Bank plan', 'One shared line']],
-    feature: 'The proposed bank would serve recipients with different tissue types. Compatibility still needs testing.',
+    marker: ['HLA-null', 'universal'], heading: 'One CRISPR-free universal bank',
+    pill: 'OpenSwitch-2',
+    details: [['Switch sites', 'OSH-1 · OSH-2'], ['Safety switches', 'iCasp8 + OpenSwitch-2 + DivGuard']],
+    feature: 'Removes donor HLA class I and II flags without commercial CRISPR or CD47 cloaks, anchored by primary iCasp8, backup OpenSwitch-2, and DivGuard.',
   },
 } as const;
 const cell = cellViews[id];
-const safetySwitch = future ? null : cell.details[1][1];
+const safetySwitch = cell.pill;
 const graftDetails = fold
-  ? [['Primary route', 'Omental fold'], ['Backup', 'Porous pouch']]
-  : [['Cluster diameter', 'Up to 65 µm'], ['Cell bed depth', '100–200 µm']];
+  ? [['Primary route', 'Omental fold'], ['Backup', 'Polymer-brush pouch']]
+  : future
+    ? [['Primary route', 'Pre-vascularized passive sheet'], ['Anti-scarring', 'Linear polymer brush']]
+    : [['Cluster diameter', 'Up to 65 µm'], ['Anti-scarring', 'Linear polymer brush']];
+const specId = `spec-${id}`;
 const granules = [[230,144],[240,130],[231,127],[242,146],[225,151],[250,136]];
 const upperClusters = [92,144,196,248,300];
 const lowerClusters = [115,167,219,271];
@@ -66,8 +73,8 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
             <BlueprintCellBody x={194} y={111} scale={0.56} />
             {granules.map(([cx,cy]) => <circle cx={cx} cy={cy} r="3.2" fill="#dae2ff" stroke="#899dfa" stroke-width=".9" />)}
             {safetySwitch && <g class="cell-switch" aria-hidden="true">
-              <rect x="169" y="150" width="49" height="17" rx="8.5" />
-              <text x="193.5" y="162.5" text-anchor="middle">{safetySwitch}</text>
+              <rect x="146" y="150" width="96" height="17" rx="8.5" />
+              <text x="194" y="162.5" text-anchor="middle">{safetySwitch}</text>
             </g>}
             <g fill="none" stroke="#9ee7ca" stroke-width="2" aria-hidden="true">
               {id === 'open-s' && <>
@@ -83,16 +90,16 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
               </>}
               {future && <path d="M149 40q39-25 83-4" stroke="#c4ccf1" stroke-dasharray="3 5" />}
             </g>
-            <Pin x={303} y={32} path={future ? 'M291 32h-32l-26 4' : 'M291 32h-35l-32-11'} note={1} design={id} label={cell.heading} solid />
+            <Pin x={303} y={32} path={future ? 'M291 32h-32l-26 4' : 'M291 32h-35l-32-11'} note={1} design={id} label={cell.heading} spec={specId} solid />
             <g class="figure-label" aria-hidden="true">
               <text x="324" y="30">{cell.marker[0]}<tspan x="324" dy="18">{cell.marker[1]}</tspan></text>
-              <path class="leader" d={safetySwitch ? 'M218 158h90' : 'M244 139l26 19h38'} />
-              <text x="317" y="153">{safetySwitch ? 'Safety' : 'Insulin'}<tspan x="317" dy="18">{safetySwitch ? 'switch' : 'granules'}</tspan></text>
+              <path class="leader" d="M242 158h66" />
+              <text x="317" y="153">Safety<tspan x="317" dy="18">switch</tspan></text>
               <text x="45" y="179" text-anchor="middle">Islet cluster</text>
               <text x="194" y="213" text-anchor="middle">One beta cell</text>
             </g>
           </svg>
-          <p class="figure-key"><strong>{cell.heading}.</strong> {cell.feature}</p>
+          <p class="figure-key"><strong>{cell.heading}.</strong> {cell.feature} <a class="figure-spec" href={`#${specId}`} data-spec={specId}>Read in specification →</a></p>
           <dl class="detail-strip" aria-label="Cell specification">
             {cell.details.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
@@ -111,9 +118,9 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
               </g>
               <path class="graft-sheet" d="M67 144c49 7 112 11 172 7l38-4 6-6c-77 10-148 5-216-4Z" />
               <path d="M77 141c66 9 129 11 189 4" fill="none" stroke="#8e631f" stroke-width="3.2" stroke-dasharray="1 6" stroke-linecap="round" />
-              <Pin x={61} y={32} path="M74 32h32l22 38" note={2} design={id} label="Omental tissue" solid />
+              <Pin x={61} y={32} path="M74 32h32l22 38" note={2} design={id} label="Omental tissue" spec="spec-omentum" solid />
               <text class="figure-label" x="84" y="24">Folded omental tissue</text>
-              <Pin x={236} y={202} path="M223 202h-27l-26-57" note={3} design={id} label="Graft on the tissue surface" solid />
+              <Pin x={236} y={202} path="M223 202h-27l-26-57" note={3} design={id} label="Safe-harbor edits and graft layer" spec="spec-osh12" solid />
               <text class="figure-label" x="256" y="207">Thin graft layer</text>
             </> : <>
               <g class="vessels">
@@ -131,15 +138,16 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
                 <path d="m355 85 4-7 4 7m-8 68 4 7 4-7" />
                 <text x="378" y="119" transform="rotate(-90 378 119)" text-anchor="middle">100–200 µm</text>
               </g>
-              <Pin x={202} y={29} path="M190 29h-42l-23 17" note={3} design={id} label="Host vessels" solid />
+              <Pin x={202} y={29} path="M190 29h-42l-23 17" note={2} design={id} label="Host vessels and oxygen niche" spec="spec-niche" solid />
               <text class="figure-label" x="222" y="34">Host vessels</text>
-              <Pin x={185} y={203} path="M173 203h-24l-13-41" note={2} design={id} label="Pores in the wall" solid />
-              <text class="figure-label" x="205" y="208">Open pores in wall</text>
+              <Pin x={185} y={203} path="M173 203h-24l-13-41" note={3} design={id} label="Drug-free linear polymer brush wall" spec="spec-zwit" solid />
+              <text class="figure-label" x="205" y="208">{future ? 'Open pores in sheet' : 'Open pores in wall'}</text>
             </>}
           </svg>
           <p class="figure-key">
-            {fold ? <><strong>Omental fold.</strong> The thin graft would touch the inner tissue surface, near its blood vessels.</>
-              : <><strong>Removable pouch.</strong> Blood vessels would approach the porous wall beside two staggered layers of islet clusters.</>}
+            {fold ? <><strong>Omental fold.</strong> The thin graft touches the inner omental surface near its blood vessels. <a class="figure-spec" href="#spec-omentum" data-spec="spec-omentum">Read Route 4 spec →</a></>
+              : future ? <><strong>Pre-vascularized passive sheet.</strong> Host vessels approach the porous drug-free linear polymer-brush sheet (R2-Open) beside staggered islet clusters. <a class="figure-spec" href="#spec-zwit" data-spec="spec-zwit">Read polymer-brush spec →</a></>
+              : <><strong>Removable pouch.</strong> Blood vessels approach the porous drug-free linear polymer-brush wall (R3P-Open) beside staggered islet clusters. <a class="figure-spec" href="#spec-zwit" data-spec="spec-zwit">Read polymer-brush spec →</a></>}
           </p>
           <dl class="detail-strip" aria-label="Graft specification">
             {graftDetails.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
@@ -148,7 +156,7 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
       </div>
       <footer class="title-block">
         <span>Islet-1 <b> / </b> {code}</span>
-        <span>IIP-0069 · v1</span>
+        <span>{id === 'open-m' ? 'IIP-0069 fallback' : 'Track 2 v2 · IIP-0076'}</span>
         <span>Schematic · not to scale</span>
       </footer>
     </div>
@@ -193,6 +201,8 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
   .dimension text { fill: #e9eeff; stroke: none; font: 13px var(--mono); }
   .figure-key { margin: 0 0 .7rem; color: #dfe6ff; font-size: .9rem; line-height: 1.42; max-width: 57ch; }
   .figure-key strong { color: white; }
+  .figure-spec { color: #ffdb92; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+  .figure-spec:hover { color: #fff; }
   .detail-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; margin: auto 0 0; border: 1px solid #b4c2ffa1; background: #131f784c; }
   .detail-strip div { padding: .32rem .6rem; }
   .detail-strip div + div { border-left: 1px solid #b4c2ff91; }

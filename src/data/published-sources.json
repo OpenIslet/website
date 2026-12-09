@@ -1,8 +1,8 @@
 {
-  "generation": "gen-163f0504117ab785",
+  "generation": "gen-e10bc73252e3fa7f",
   "blueprintRelease": "v0.8.0",
-  "total": 981,
-  "readable": 218,
+  "total": 998,
+  "readable": 235,
   "entries": [
     {
       "path": "ISLET-1-BLUEPRINT.md",
@@ -11,6 +11,22 @@
     {
       "path": "docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md",
       "slug": "iip-0069-open-track-fto-clean-cure-architecture"
+    },
+    {
+      "path": "docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md",
+      "slug": "iip-0073-track2-v2-4a-openv3-active-o2-and-2026-fto"
+    },
+    {
+      "path": "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
+      "slug": "iip-0074-track2-v2-osh12-pd4-aav6-and-openswitch2"
+    },
+    {
+      "path": "docs/IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md",
+      "slug": "iip-0075-track2-v2-openfoki-het-v2-and-coda-open-zfp"
+    },
+    {
+      "path": "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
+      "slug": "iip-0076-track2-v2-earned-portfolio-side-by-side-and-gy041"
     },
     {
       "path": "data/extracted/context_evidence_graph_v1.json",
@@ -75,6 +91,42 @@
     {
       "path": "scripts/verify_cellgemma_islet_v0_1.py",
       "slug": "verify-cellgemma-islet-v0-1"
+    },
+    {
+      "path": "data/extracted/phase1_megawave_receipt.json",
+      "slug": "phase1-megawave-receipt"
+    },
+    {
+      "path": "scripts/verify_phase1_megawave_2p24.py",
+      "slug": "verify-phase1-megawave-2p24"
+    },
+    {
+      "path": "data/protocols/blueprint_spec_registry.json",
+      "slug": "blueprint-spec-registry"
+    },
+    {
+      "path": "scripts/build_blueprint_spec_registry.py",
+      "slug": "build-blueprint-spec-registry"
+    },
+    {
+      "path": "data/extracted/ws7_open80_receipt.json",
+      "slug": "ws7-open80-receipt"
+    },
+    {
+      "path": "scripts/verify_track2_v2_open80.py",
+      "slug": "verify-track2-v2-open80"
+    },
+    {
+      "path": "data/extracted/ws6_4a_openv3_results.json",
+      "slug": "ws6-4a-openv3-results"
+    },
+    {
+      "path": "scripts/verify_iip0073_0076_wave.py",
+      "slug": "verify-iip0073-0076-wave"
+    },
+    {
+      "path": "data/extracted/receipt_iip0073_0076_wave.json",
+      "slug": "receipt-iip0073-0076-wave"
     },
     {
       "path": "data/extracted/iip0044_tier1_metrics_cleanroom_summary_v0.8.0.json",

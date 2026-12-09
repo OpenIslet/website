@@ -21,8 +21,10 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+      - run: npm run build:live
       - run: npm test
-      - run: npx astro build
+        env:
+          CI_REQUIRE_DIST: '1'
 
   connector:
     runs-on: ubuntu-latest
@@ -48,6 +50,10 @@ jobs:
         working-directory: website
       - run: npm ci --prefix connector
         working-directory: website
+      - run: npm run sync-data -- --check
+        working-directory: website
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
       - run: npm run export --prefix connector
         working-directory: website
         env:
@@ -56,7 +62,11 @@ jobs:
         working-directory: website
       - run: npm run typecheck --prefix connector
         working-directory: website
-      - run: npx vitest run
-        working-directory: website/connector
+      - run: npm --prefix connector test
+        working-directory: website
       - run: npm run build:live && npm run check:live
         working-directory: website
+      - run: npm test
+        working-directory: website
+        env:
+          CI_REQUIRE_DIST: '1'

@@ -1,52 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import BlueprintFigure from '../components/BlueprintFigure.astro';
+import BlueprintSpecDrawer from '../components/BlueprintSpecDrawer.astro';
+import WiderAccessFigure from '../components/WiderAccessFigure.astro';
 import VersionsPlan from '../components/VersionsPlan.astro';
 import ProposalArt from '../components/designs/ProposalArt.astro';
 import ChangelogArt from '../components/ChangelogArt.astro';
 import Odds from '../components/Odds.astro';
 import OpenTrack from '../components/OpenTrack.astro';
 import { allBlueprintDesigns, gateColumns, niche, assets, reproduce } from '../data/blueprint';
-import { pubmed, release, longDate, showScenarioIndices, startHref } from '../data/site';
-import { indices, scoresCaption, steppingStones, paretoByEdits, steppingStonesNote } from '../data/scenarios';
-import { testShort } from '../data/gates';
-import { fillTokens } from '../data/specTokens';
+import { openTrackDesignDetails, openTrackNiche } from '../data/openTrack';
+import { pubmed, longDate } from '../data/site';
 import { draft as openDraft } from '../data/versions';
 import changelog from '../data/changelog.json';
 import ledger from '../data/contributions.json';
-import references from '../data/references.json';
 import sizes from '../data/downloads.json';
-import * as spec from '../content/blueprint-spec.md';
-
-// ---- the concise specification: Markdown text, with numbers and figures filled in ----
-const n = (v: number) => v.toLocaleString('en-US');
-const c = release.counts;
-let html = await spec.compiledContent();
-html = fillTokens(html);
-html = html
-  .replace(/<p>(<a id="[^"]+"><\/a>)<\/p>/g, '$1')
-  .replace(/<(\/?)h3/g, '<$1h4')
-  .replace(/<(\/?)h2/g, '<$1h3')
-  .replace(/<p>The corpus contains [\s\S]*?<\/p>/, block => '<details class="spec-evidence"><summary>Read the evidence behind the reference designs</summary>' + block + '</details>')
-  .replace(/<table>/g, '<div class="tablewrap"><table>')
-  .replace(/<\/table>/g, '</table></div>');
-const parts = html.split(/<!--figure:(\w+)-->/);
-
-const toc = spec.getHeadings().filter((h) => h.depth === 2);
-const cited = [...new Set([...spec.rawContent().matchAll(/#ref-(\d{5,9})/g)].map((m) => m[1]))];
-type Ref = { pmid: string; title?: string; authors?: string[]; journal?: string; year?: number; doi?: string };
-const refList = cited
-  .map((id) => (references as Record<string, Ref>)[id])
-  .filter(Boolean)
-  .sort((x, y) => (x.authors?.[0] ?? '').localeCompare(y.authors?.[0] ?? ''));
-const authorsOf = (r: Ref) => {
-  const list = r.authors ?? [];
-  return list.length > 3 ? `${list.slice(0, 3).join(', ')}, et al.` : list.join(', ');
-};
-const refLabel = (r: Ref) => {
-  const first = (r.authors?.[0] ?? '').split(' ')[0];
-  return first ? `${first}${(r.authors?.length ?? 0) > 1 ? ' et al.' : ''} ${r.year ?? ''}`.trim() : `PMID ${r.pmid}`;
-};
 
 // ---- changelog ----
 const kindLabel: Record<string, string> = { added: 'Added', changed: 'Changed', fixed: 'Fixed', removed: 'Removed' };
@@ -62,7 +30,7 @@ function keyFor(elems: { kind: string }[]) {
     items.push({ sw: 'ins', label: has('ins') && has('ko') ? 'Insulator or switched off' : has('ins') ? 'Insulator' : 'Switched off' });
   }
   if (has('keep')) items.push({ sw: 'keep', label: 'Kept as it is' });
-  if (has('edit')) items.push({ sw: 'edit', label: 'Base edit' });
+  if (has('edit')) items.push({ sw: 'edit', label: 'Edit / nuclease' });
   return items;
 }
 const handleOf = (id?: string) => (ledger as { id: string; contributor: { handle: string } }[]).find((x) => x.id === id)?.contributor.handle;
@@ -87,7 +55,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
 
 <Layout
   title={reference ? 'Reference designs' : 'Open designs'}
-  description={reference ? 'Compare six Islet-1 reference designs, their drawings and their modelled odds.' : 'Explore four open islet-cell designs aiming to be patent-free. Compare their cells, grafts and modelled odds.'}
+  description={reference ? 'Compare six Islet-1 reference designs, their drawings and their modelled odds.' : 'Explore open islet-cell designs aiming to be patent-free. Compare their cells, gene edits, grafts, specification and modelled odds.'}
   current="blueprint"
   share={reference ? 'blueprint' : 'widerAccess'}
 >
@@ -111,7 +79,8 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
     </div>
   </header>
 
-  <div id="panel-track-main" aria-labelledby="tab-track-main" data-track-panel="main" hidden={!reference}>
+  {reference ? (
+  <div id="panel-track-main" aria-labelledby="tab-track-main" data-track-panel="main">
 
   <div class="subnav">
     <div class="container subnav__inner">
@@ -155,193 +124,8 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
     </div>
   </section>
 
-  <!-- Specification -->
-  <section class="specsec">
-    <div class="container">
-      <details class="specwrap" id="spec">
-        <summary class="specwrap__sum">
-          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 12h6M9 16h6"></path></svg>
-          <span class="specwrap__t">
-            <strong>Blueprint specification</strong>
-            <span>Full technical specification with figures, tables and references · {release.version} · with references, figures and tables</span>
-          </span>
-          <span class="specwrap__open"><span class="when-closed">Open</span><span class="when-open">Close</span></span>
-        </summary>
-
-        <div class="specdoc">
-          <nav class="toc" aria-label="Specification contents">
-            <p class="toc__k">Contents</p>
-            <ol>
-              {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-              <li><a href="#references">References</a></li>
-            </ol>
-            <div class="toc__actions">
-              <button type="button" class="btn btn--quiet" data-print>Print or save as PDF</button>
-              <a class="textlink" href="/downloads/ISLET-1-BLUEPRINT.md" download>Download the full, long version →</a>
-            </div>
-          </nav>
-
-          <article class="paper">
-            <header class="paper__head">
-              <p class="paper__k">Concise specification · {release.version} · updated {longDate(changelog[0]?.date ?? release.date)}</p>
-              <h2 class="paper__title">{spec.frontmatter.title}</h2>
-              <p class="paper__meta">
-                Status: design stage, not yet tested in the lab. Licence: CC BY 4.0. Cite as: OpenIslet (2026), Islet-1 blueprint {release.version}.
-                <a href="#changelog">See what changed</a>.
-              </p>
-            </header>
-
-            {
-              parts.map((p, i) => {
-                if (i % 2 === 0) return <Fragment set:html={p} />;
-                if (p === 'blueprint')
-                  return (
-                    <figure class="paperfig">
-                      <BlueprintFigure interactive={false} design="A" idp="bpp" />
-                      <figcaption><strong>Figure 1.</strong> Islet-1 as an engineering drawing. The cell with its gene edits is on the left, and a cross-section of the graft is on the right. Use the Design A, B, X, Y, D and Z buttons at the top of the page to switch.</figcaption>
-                    </figure>
-                  );
-                if (p === 'scores')
-                  return (
-                    <div class="papertable">
-                      {showScenarioIndices ? (
-                        <>
-                          <div class="tablewrap tablewrap--responsive" tabindex="0" role="region" aria-labelledby="table-3-caption" data-label="Scores for each design on each test">
-                            <table>
-                              <thead>
-                                <tr><th scope="col">Design</th><th scope="col">Rank of {n(c.designs)} (overall score)</th><th scope="col">Gene edits</th><th scope="col">Model score (child profile)</th><th scope="col">Weakest test</th></tr>
-                              </thead>
-                              <tbody>
-                                {indices.map((r) => (
-                                  <tr>
-                                    <th scope="row">
-                                      {r.name}
-                                      {r.reference && <span class="refnote">Another group’s design, scored as a check on the model</span>}
-                                    </th>
-                                    <td>{r.rank}</td>
-                                    <td>{r.sub.replace('reference · ', '')}</td>
-                                    <td class="mono">{r.value.toFixed(4)}</td>
-                                    <td>{testShort[r.weakestTest]}</td>
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                          <p id="table-3-caption" class="caption"><strong>Table 3.</strong> {scoresCaption}</p>
-
-                          <details class="stepstones" id="table-3-stepping-stones">
-                            <summary class="stepstones__sum">
-                              Show intermediate stepping stones (#246 → #45 → #32 → #5 → #1) and best design at each edit count (K = 0 to 7)
-                            </summary>
-                            <div class="stepstones__body">
-                              <p class="stepstones__lead">{steppingStonesNote}</p>
-
-                              <div class="tablewrap tablewrap--responsive" tabindex="0" role="region" aria-labelledby="table-3a-caption">
-                                <table>
-                                  <caption id="table-3a-caption" class="sr-only">Table 3A: Controlled stepping stones from Sana UP421 (#246) through minimal HIP in the Islet-1 setting (#45) to Design A (#1)</caption>
-                                  <thead>
-                                    <tr>
-                                      <th scope="col">Step-by-step comparison</th>
-                                      <th scope="col">Rank of {n(c.designs)}</th>
-                                      <th scope="col">Gene edits</th>
-                                      <th scope="col">Child score</th>
-                                      <th scope="col">Overall score</th>
-                                      <th scope="col">Weakest test</th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    {steppingStones.map((s) => (
-                                      <tr>
-                                        <th scope="row">
-                                          {s.label}
-                                          <span class="refnote">{s.whatChanged}{s.unswitchedHold ? ' · clinical hold: no safety switch' : ''}</span>
-                                        </th>
-                                        <td>#{s.rank}</td>
-                                        <td>{s.edits}{s.baseEdits ? ` + ${s.baseEdits} base` : ''}</td>
-                                        <td class="mono">{s.children.toFixed(4)}</td>
-                                        <td class="mono">{s.composite.toFixed(4)}</td>
-                                        <td>{testShort[s.weakestTest]}</td>
-                                      </tr>
-                                    ))}
-                                  </tbody>
-                                </table>
-                              </div>
-                              <p class="caption">
-                                <strong>Table 3A.</strong> Controlled one-step-at-a-time bridge from naked Sana UP421 (#246) through setting- and switch-matched minimal HIP (#45) to Design A (#1).
-                              </p>
-
-                              <div class="tablewrap tablewrap--responsive" tabindex="0" role="region" aria-labelledby="table-3b-caption">
-                                <table>
-                                  <caption id="table-3b-caption" class="sr-only">Table 3B: Best safety-switched design at each gene-edit count K = 0 to 7</caption>
-                                  <thead>
-                                    <tr>
-                                      <th scope="col">Edit count (K)</th>
-                                      <th scope="col">Best clinically switched design at this edit count</th>
-                                      <th scope="col">Rank of {n(c.designs)}</th>
-                                      <th scope="col">Child score</th>
-                                      <th scope="col">Overall score</th>
-                                      <th scope="col">Weakest test</th>
-                                    </tr>
-                                  </thead>
-                                  <tbody>
-                                    {paretoByEdits.map((p) => (
-                                      <tr>
-                                        <th scope="row">K = {p.edits}{p.bestSwitchedBaseEdits ? ` (+${p.bestSwitchedBaseEdits} base)` : ''}</th>
-                                        <td>
-                                          {p.summary}
-                                          {p.overallBestUnswitchedHold && (
-                                            <span class="refnote">
-                                              Unswitched clinical-hold stack at K = {p.edits}: #{p.overallBestRank} ({p.overallBestComposite.toFixed(4)} overall)
-                                            </span>
-                                          )}
-                                        </td>
-                                        <td>#{p.bestSwitchedRank}</td>
-                                        <td class="mono">{p.bestSwitchedChildren.toFixed(4)}</td>
-                                        <td class="mono">{p.bestSwitchedComposite.toFixed(4)}</td>
-                                        <td>{testShort[p.bestSwitchedWeakestTest]}</td>
-                                      </tr>
-                                    ))}
-                                  </tbody>
-                                </table>
-                              </div>
-                              <p class="caption">
-                                <strong>Table 3B.</strong> Best safety-switched design at each gene-edit count (K = 0 to 7). Download <a href="/downloads/data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json" download>all 2,160 scored combinations (JSON)</a> or the <a href="/downloads/data/protocols/hip_core_fractional_factorial_v0.6.2.json" download>36-run Stage-0 dish protocol (JSON)</a>.
-                              </p>
-                            </div>
-                          </details>
-                        </>
-                      ) : (
-                        <>
-                          <p class="footnote">Model scores are not shown in this version.</p>
-                          <p class="caption"><strong>Table 3.</strong> {scoresCaption}</p>
-                        </>
-                      )}
-                    </div>
-                  );
-                return null;
-              })
-            }
-
-            <section id="references" class="refs">
-              <h3>References</h3>
-              <ol>
-                {
-                  refList.map((r) => (
-                    <li id={`ref-${r.pmid}`}>
-                      <span class="refs__label">{refLabel(r)}</span>
-                      {authorsOf(r)}{r.year ? ` (${r.year}). ` : ' '}{r.title} <em>{r.journal}</em>.
-                      <a href={pubmed(r.pmid)} target="_blank" rel="noopener">PMID {r.pmid}</a>
-                      {r.doi && <> · <a href={`https://doi.org/${r.doi}`} target="_blank" rel="noopener">doi:{r.doi}</a></>}
-                    </li>
-                  ))
-                }
-              </ol>
-            </section>
-          </article>
-        </div>
-      </details>
-    </div>
-  </section>
+  <!-- Unified Blueprint Specification Drawer (visible natively on /blueprint/reference) -->
+  <BlueprintSpecDrawer activeTrack="reference" />
 
   <!-- Six designs side by side -->
   <section class="designs" id="designs">
@@ -523,10 +307,196 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
     </div>
   </section>
   </div>
+  ) : (
+  <div id="panel-track-open" aria-labelledby="tab-track-open" data-track-panel="open">
 
-  <div id="panel-track-open" aria-labelledby="tab-track-open" data-track-panel="open" hidden={reference}>
-    <OpenTrack />
+  <div class="subnav">
+    <div class="container subnav__inner">
+      <ul class="subnav__links" data-sidescroll>
+        <li><a href="#drawing">Drawing</a></li>
+        <li><a href="#spec">Specification</a></li>
+        <li><a href="#open-designs">Open designs</a></li>
+        <li><a href="#open-odds">Odds</a></li>
+        <li><a href="#open-edits">Edit by edit</a></li>
+        <li><a href="#changelog">Changelog</a></li>
+        <li><a href="#data">Get the data</a></li>
+      </ul>
+      <div class="subnav__switch" role="group" aria-label="Choose an open design" data-sidescroll>
+        <span>Showing</span>
+        {openTrackDesignDetails.map((d, i) => (
+          <button type="button" data-open-scen={d.id} aria-pressed={String(i === 0)}>{d.shortLabel}</button>
+        ))}
+      </div>
+    </div>
   </div>
+
+  <!-- Drawing -->
+  <section class="drawing" id="drawing">
+    <div class="container">
+      <h2 class="h2">Open design drawings</h2>
+      <p class="drawing__lead">Choose a design above. Select a numbered part to open its section in the specification.</p>
+      <div class="drawing__fig"><WiderAccessFigure /></div>
+      <div class="explain">
+        <div class="explain__item">
+          <h3>What the drawings show</h3>
+          <p>Each open design pairs lab-grown islet cells with zero-CpG safe-harbor edits, 100% human OpenSwitch-2, and a drug-free delivery setting. Numbered parts open the matching section of the unified specification below.</p>
+        </div>
+        <div class="explain__item">
+          <h3>Core open designs and follow-ons</h3>
+          <p>Open-S, Open-N and Open-C form the donor-locked Tier-1 core (Open-M is an optional regional donor-bank fallback), while O-miR and Open-Z are conditional staged follow-ons. Switching designs updates the comparison matrix and DNA diagrams below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unified Blueprint Specification Drawer (visible natively on /blueprint) -->
+  <BlueprintSpecDrawer activeTrack="open" />
+
+  <!-- Open designs side by side (Dot-Matrix + Best for / Main risk) -->
+  <section class="designs" id="open-designs">
+    <div class="container">
+      <p class="eyebrow">Compare</p>
+      <h2 class="h2">The open designs, side by side</h2>
+      <p class="lead designs__lead">Three donor-locked Tier-1 open designs (Open-S, Open-N and Kyoto/CiRA licence-dependent Open-C), an optional regional fallback (Open-M), and two conditional staged follow-ons (O-miR-Open and Arm-Z-Open-EP). Each row is one edit or delivery setting, and each column is one of the five tests (with test 2 split in two). The dots show intended roles, not measured results.</p>
+
+      {
+        openTrackDesignDetails.map((s) => (
+          <div data-open-scen={s.id} hidden={s.id !== 'open-s'}>
+            <h3 class="designs__h">{s.headline}</h3>
+
+            {
+              s.stagedNotice && (
+                <div class="stagednote">
+                  <p class="stagednote__k">{s.id === 'open-m' ? 'Optional regional fallback · outside active Track 2 v2 headlines' : 'Tier-2 conditional staged follow-on · outside the locked 3-arm core'}</p>
+                  <p class="pretty">{s.stagedNotice}</p>
+                </div>
+              )
+            }
+
+            <div class="card matrix">
+              <div class="matrix__scroll" data-label={`${s.name}: which edit helps which test`}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Edit</th>
+                      {gateColumns.map((g) => (<th scope="col"><span class="colcode">Test {g.code}</span>{g.name}</th>))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.rows.map((r) => (
+                      <tr>
+                        <th scope="row"><strong>{r.name}</strong><span>{r.sub}</span></th>
+                        {r.marks.split('').map((m) => (
+                          <td>
+                            <span class={`dot dot--${m}`}></span>
+                            <span class="sr-only">{markName[m as keyof typeof markName]}</span>
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div class="legend">
+                <span><i class="dot dot--p"></i> Main job</span>
+                <span><i class="dot dot--s"></i> Helps</span>
+                <span><i class="dot dot--x"></i> Trade-off</span>
+              </div>
+            </div>
+
+            <div class="grid" style="--min: 18.75rem; --gap: 1.5rem; margin-top: 1.75rem">
+              <div class="fact">
+                <p class="kicker">Best for</p>
+                <p class="pretty">{s.aim}</p>
+                <a class="textlink" href={`#${s.specAnchor}`} data-spec={s.specAnchor}>Read {s.shortLabel} in the specification →</a>
+              </div>
+              <div class="fact fact--warn">
+                <p class="kicker kicker--warn">Main risk</p>
+                <p class="pretty">{s.risk}</p>
+                <a class="textlink" href="/idea-graveyard">See the Idea Graveyard →</a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Open Track overview, swaps and Track 2 v2 modelled odds -->
+  <OpenTrack />
+
+  <!-- Open Edit by edit -->
+  <section class="edits" id="open-edits">
+    <div class="container">
+      <p class="eyebrow">Detail</p>
+      <h2 class="h2">The open gene edits, one by one</h2>
+      <p class="lead designs__lead">Pick an edit to see how the open safe-harbor cassettes and CRISPR-free tools are built, plus the papers behind them.</p>
+
+      {
+        openTrackDesignDetails.map((s) => (
+          <div data-open-scen={s.id} class="locwrap" hidden={s.id !== 'open-s'}>
+            <div class="row" role="group" aria-label={`Choose an edit in ${s.name}`} style="--gap: 0.5rem">
+              {s.loci.map((l, i) => (
+                <button type="button" class="choice mono" data-locus={l.id} aria-pressed={String(i === 0)}>{l.label}</button>
+              ))}
+            </div>
+
+            {s.loci.map((l, i) => (
+              <div class="card locus" data-locus={l.id} hidden={i !== 0}>
+                <div class="locus__head">
+                  <h3>{l.title}</h3>
+                  <span class="locus__gates">{l.gates}</span>
+                </div>
+                <p class="locus__action">{l.action}</p>
+
+                <div class="strip__scroll" data-label={`${l.title}: how the DNA edit is built`}>
+                  <div class="strip">
+                    {l.elems.map((e) => (
+                      <div class={`elem elem--${e.kind}`} style={`flex:${e.grow} 1 0`}>
+                        <span class="elem__l">{e.label}</span>
+                        {e.sub && <span class="elem__s">{e.sub}</span>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div class="key">
+                  {keyFor(l.elems).map((k) => (<span><i class={`sw sw--${k.sw}`}></i> {k.label}</span>))}
+                </div>
+
+                <div class="grid locus__cols" style="--min: 20rem; --gap: 1.75rem 3rem">
+                  <div>
+                    <p class="label">What it does</p>
+                    <ul class="notes">
+                      {l.notes.map((note) => (<li class="pretty">{note}</li>))}
+                    </ul>
+                  </div>
+                  {l.pmids.length > 0 && (
+                    <div>
+                      <p class="label">Papers</p>
+                      <div class="row" style="--gap: 0.5rem; margin-top: 0.625rem">
+                        {l.pmids.map((p) => (
+                          <a class="pmid" href={pubmed(p)} target="_blank" rel="noopener">PMID {p}</a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        ))
+      }
+
+      <div class="niche">
+        <h3>The environment around the open cells</h3>
+        <dl class="kv">
+          {openTrackNiche.map((row) => (<div><dt>{row.k}</dt><dd>{row.v}</dd></div>))}
+        </dl>
+      </div>
+    </div>
+  </section>
+  </div>
+  )}
 
   <!-- Changelog -->
   <section class="changelog" id="changelog">
@@ -608,6 +578,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
           <details class="how__dev">
             <summary>For maintainers: the commands</summary>
             <pre data-scroll-region data-label="Commands to update the blueprint">npm run sync-data
+npm run sync-data:check
 npm run changelog -- \
   --version v0.8.1 \
   --title "A short title" \
@@ -615,7 +586,7 @@ npm run changelog -- \
   --fixed "What changed." \
   --contribution IIP-0002
 npm run build</pre>
-            <p class="footnote">Edit <span class="mono">src/content/blueprint-spec.md</span> to change the specification. See <span class="mono">docs/UPDATING.md</span>.</p>
+            <p class="footnote">Edit <span class="mono">src/data/spec-template.md</span> and run <span class="mono">npm run sync-data</span> to regenerate <span class="mono">src/content/blueprint-spec.md</span>. See <span class="mono">docs/UPDATING.md</span>.</p>
           </details>
         </aside>
       </div>
@@ -717,14 +688,61 @@ npm run build</pre>
   import { wireGroup } from '../scripts/group';
   import { revealInRow } from '../scripts/sidescroll';
 
-  // The design switch changes every panel on the page, and the drawings.
+  // Reference designs switcher (/blueprint/reference)
   const figures = Array.from(document.querySelectorAll<HTMLElement>('[data-bpfig]'));
-  wireGroup({
-    key: 'scen',
-    buttons: 'button[data-scen]',
-    panels: 'div[data-scen]',
-    onChange: (id) => figures.forEach((f) => (f.dataset.design = id)),
-  });
+  if (document.querySelector('button[data-scen]')) {
+    wireGroup({
+      key: 'scen',
+      buttons: 'button[data-scen]',
+      panels: 'div[data-scen]',
+      onChange: (id) => figures.forEach((f) => (f.dataset.design = id)),
+    });
+  }
+
+  // Open designs switcher (/blueprint) synced bidirectionally with WiderAccessFigure plates
+  if (document.querySelector('button[data-open-scen]')) {
+    let syncingFromPlates = false;
+    const selectOpen = wireGroup({
+      key: 'openScen',
+      buttons: 'button[data-open-scen]',
+      panels: 'div[data-open-scen]',
+      onChange: (id) => {
+        if (!syncingFromPlates) {
+          window.dispatchEvent(new CustomEvent('openislet:open-design-select', { detail: { id, source: 'subnav' } }));
+        }
+      },
+    });
+    window.addEventListener('openislet:open-design-select', (ev) => {
+      const detail = (ev as CustomEvent<{ id: string; source?: string }>).detail;
+      if (!detail || detail.source === 'subnav') return;
+      syncingFromPlates = true;
+      selectOpen(detail.id);
+      syncingFromPlates = false;
+    });
+    // Sync initial active open design from hash/query or active plate
+    const OPEN_ALIASES: Record<string, string> = {
+      'd-open': 'open-s', 'd-open-v2': 'open-s', 'open-self': 'open-s', 'open-s': 'open-s',
+      'o-null': 'open-n', 'o-null-v2': 'open-n', 'open-null': 'open-n', 'open-n': 'open-n',
+      'x-open': 'open-c', 'x-open-v2': 'open-c', 'open-hla-c': 'open-c', 'open-c': 'open-c',
+      'o-haplo': 'open-m', 'open-match': 'open-m', 'open-m': 'open-m',
+      'o-mir-open': 'open-mir', 'open-mir': 'open-mir',
+      'arm-z-open-ep': 'open-z', 'open-z': 'open-z',
+    };
+    const syncOpenFromUrl = () => {
+      const q = new URLSearchParams(location.search).get('design') ?? '';
+      const raw = (location.hash.slice(1) || q).trim().toLowerCase();
+      const mapped = OPEN_ALIASES[raw] ?? OPEN_ALIASES[raw.split('-concept')[0].split('-note-')[0]];
+      if (mapped) {
+        syncingFromPlates = true;
+        selectOpen(mapped);
+        syncingFromPlates = false;
+        window.dispatchEvent(new CustomEvent('openislet:open-design-select', { detail: { id: mapped, source: 'subnav' } }));
+      }
+    };
+    syncOpenFromUrl();
+    window.addEventListener('hashchange', syncOpenFromUrl);
+  }
+
   document.querySelectorAll<HTMLElement>('.locwrap').forEach((root) => {
     wireGroup({ key: 'locus', buttons: 'button[data-locus]', panels: 'div[data-locus]', root });
   });
@@ -771,9 +789,10 @@ npm run build</pre>
   );
   markSection();
 
-  // Numbered parts open their section of the specification.
-  const spec = document.getElementById('spec') as HTMLDetailsElement;
+  // Numbered parts and specification links open their section inside the shared specification drawer.
+  const spec = document.getElementById('spec') as HTMLDetailsElement | null;
   function openTo(id: string) {
+    if (!spec) return;
     spec.open = true;
     const el = document.getElementById(id);
     if (!el) return;
@@ -785,11 +804,22 @@ npm run build</pre>
     el.addEventListener('click', (e) => {
       e.preventDefault();
       const id = el.dataset.spec ?? '';
+      if (!id) return;
       history.replaceState(null, '', `#${id}`);
       openTo(id);
     });
   });
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#spec"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (!spec) return;
+      e.preventDefault();
+      spec.open = true;
+      if (location.hash !== '#spec') history.pushState(null, '', '#spec');
+      spec.scrollIntoView({ block: 'start' });
+    });
+  });
   function fromHash() {
+    if (!spec) return;
     const id = location.hash.slice(1);
     if (id && document.getElementById(id)?.closest('#spec')) openTo(id);
     else if (id === 'spec') spec.open = true;
@@ -800,19 +830,43 @@ npm run build</pre>
   // Print or save as PDF: open the paper first.
   document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
   window.addEventListener('beforeprint', () => {
-    spec.open = true;
+    if (spec) spec.open = true;
   });
 
-  // Older links used a query for wider access and a bare fragment for reference designs.
+  // Route legacy ?track=... links and track-exclusive bare hashes cleanly without ever hijacking shared #spec* anchors.
+  const REF_ONLY_HASHES = new Set(['designs', 'odds', 'edits']);
+  const OPEN_ONLY_HASHES = new Set([
+    'open-s', 'open-n', 'open-c', 'open-m', 'open-mir', 'open-z',
+    'd-open', 'd-open-v2', 'open-self',
+    'o-null', 'o-null-v2', 'open-null',
+    'x-open', 'x-open-v2', 'open-hla-c',
+    'o-haplo', 'open-match',
+    'o-mir-open', 'arm-z-open-ep',
+    'open-designs', 'ot-designs-h', 'ot-swaps-h', 'ot-odds-h', 'open-odds', 'open-edits',
+  ]);
   function restoreFamilyLink() {
     const url = new URL(location.href);
     const track = url.searchParams.get('track');
     const onReference = url.pathname.replace(/\/$/, '') === '/blueprint/reference';
-    const target = document.getElementById(url.hash.slice(1));
-    if (track === 'open' && url.hash === '#odds') url.hash = 'ot-odds-h';
-    const referenceTarget = track === 'main' || (track !== 'open' && target?.closest('[data-track-panel="main"]'));
-    if ((!onReference && referenceTarget) || (onReference && track === 'open')) {
-      url.pathname = referenceTarget ? '/blueprint/reference' : '/blueprint';
+    if (track === 'open' && url.hash === '#odds') url.hash = 'open-odds';
+    const rawHash = url.hash.slice(1).toLowerCase();
+    // Shared specification & common anchors always resolve natively on the current page.
+    const isSharedSpec = rawHash === 'spec' || rawHash.startsWith('spec-') || Boolean(rawHash && document.getElementById(rawHash)?.closest('#spec'));
+    if (isSharedSpec) {
+      if (track === 'open' || track === 'main') {
+        url.searchParams.delete('track');
+        history.replaceState(null, '', url.href);
+      }
+      return;
+    }
+    const wantReference = track === 'main' || (track !== 'open' && REF_ONLY_HASHES.has(rawHash));
+    const wantOpen = track === 'open' || (track !== 'main' && OPEN_ONLY_HASHES.has(rawHash));
+    if (!onReference && wantReference) {
+      url.pathname = '/blueprint/reference';
+      url.searchParams.delete('track');
+      location.replace(url.href);
+    } else if (onReference && wantOpen) {
+      url.pathname = '/blueprint';
       url.searchParams.delete('track');
       location.replace(url.href);
     } else if (track === 'open' || track === 'main') {
@@ -826,9 +880,7 @@ npm run build</pre>
 </script>
 
 <style>
-  .assets__what, .paper, .specdoc {overflow-wrap:anywhere}
-  .paper {min-width:0}
-  :global(.spec-evidence > summary){cursor:pointer;font-weight:600;padding-block:.65rem}
+  .assets__what { overflow-wrap: anywhere; }
   .intro {
     padding-block: clamp(1rem, 2vw, 1.625rem);
   }
@@ -1047,390 +1099,6 @@ npm run build</pre>
   }
   .drawing__fig {
     margin-top: .875rem;
-  }
-  /* specification */
-  .specsec {
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
-    scroll-margin-top: calc(var(--bar, 3.5rem) + 0.75rem);
-  }
-  .specwrap {
-    border: 1px solid var(--line-strong);
-    border-radius: 1rem;
-    background: #fff;
-    box-shadow: var(--shadow);
-    scroll-margin-top: calc(var(--bar, 3.5rem) + 0.75rem);
-  }
-  .specwrap__sum {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    min-height: 4.5rem;
-    padding: 0.75rem 1.5rem;
-    color: var(--accent);
-    cursor: pointer;
-    list-style: none;
-  }
-  .specwrap__sum::-webkit-details-marker {
-    display: none;
-  }
-  .specwrap__t {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    color: var(--ink);
-  }
-  .specwrap__t strong {
-    font-size: 1.1875rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .specwrap__t span {
-    font-size: 0.9375rem;
-    color: var(--muted);
-  }
-  @media (max-width: 40em) {
-    /* On a phone the button goes under the words, so the title is not squeezed into a narrow column. */
-    .specwrap__sum {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.5rem 1rem;
-      padding-block: 1rem;
-    }
-    .specwrap__open {
-      grid-column: 2;
-      justify-self: start;
-    }
-  }
-  .specwrap__open {
-    flex: none;
-    padding: 0.5rem 1.125rem;
-    border-radius: 0.5rem;
-    background: var(--accent);
-    color: #fff;
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
-  .when-open,
-  .specwrap[open] .when-closed {
-    display: none;
-  }
-  .specwrap[open] .when-open {
-    display: inline;
-  }
-  .specwrap[open] > .specwrap__sum {
-    border-bottom: 1px solid var(--line);
-  }
-
-  .specdoc {
-    display: grid;
-    grid-template-columns: 15rem minmax(0, 1fr);
-    gap: 2.5rem;
-    align-items: start;
-    padding: clamp(1rem, 3vw, 2.25rem);
-  }
-  .toc {
-    position: sticky;
-    top: 4.25rem;
-    font-size: 0.9375rem;
-  }
-  .toc__k {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .toc ol {
-    list-style: none;
-    padding: 0;
-    margin: 0.5rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-  }
-  .toc a {
-    display: block;
-    padding: 0.3125rem 0.5rem;
-    border-radius: 0.375rem;
-    color: var(--body);
-    line-height: 1.3;
-    text-decoration: none;
-  }
-  .toc a:hover {
-    background: var(--paper);
-    color: var(--accent);
-  }
-  .toc__actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-  }
-
-  /* The open paper is text on the specification's own white panel, not a second panel inside it. */
-  .paper {
-    min-width: 0;
-    max-width: 50rem;
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    color: var(--ink);
-  }
-  .paper__k {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .paper__title {
-    margin-top: 0.5rem;
-    font-size: clamp(1.5rem, 3vw, 2.125rem);
-    line-height: 1.15;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  .paper__meta {
-    margin-top: 0.75rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-  .paper :global(h3) {
-    margin-top: 2.25rem;
-    font-size: 1.4375rem;
-    line-height: 1.25;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
-  }
-  .paper :global(h4) {
-    margin-top: 1.75rem;
-    font-size: 1.1875rem;
-    line-height: 1.3;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
-  }
-  .paper :global(p) {
-    margin-top: 0.875rem;
-    text-wrap: pretty;
-  }
-  .paper :global(a) {
-    color: var(--accent);
-  }
-  .paper :global(ul) {
-    margin: 0.75rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .paper :global(blockquote) {
-    margin: 1rem 0 0;
-    padding-left: 1rem;
-    border-left: 3px solid var(--accent);
-  }
-  .paper :global(blockquote p) {
-    margin: 0;
-  }
-  .paper :global(a[id]) {
-    display: block;
-    height: 0;
-    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
-  }
-  .paper :global(.tablewrap) {
-    margin-top: 1rem;
-    overflow-x: auto;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-  }
-  .paper :global(table) {
-    width: 100%;
-    min-width: 36rem;
-    border-collapse: collapse;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-  .paper :global(th),
-  .paper :global(td) {
-    padding: 0.625rem 0.875rem;
-    border-bottom: 1px solid var(--line-soft);
-    text-align: left;
-    vertical-align: top;
-  }
-  /* A table that scrolls sideways keeps its first column in place, so each row stays labelled. */
-  .paper :global(.tablewrap tr > :first-child) {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    background: #fff;
-  }
-  .paper :global(thead th),
-  .paper :global(.tablewrap thead tr > :first-child) {
-    background: var(--paper);
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-  .paper :global(tbody tr:last-child td),
-  .paper :global(tbody tr:last-child th) {
-    border-bottom: none;
-  }
-  .paper :global(em) {
-    font-style: italic;
-  }
-  .paper :global(.flash) {
-    animation: flash 1.6s ease-out;
-  }
-  @keyframes flash {
-    0% {
-      background: rgba(242, 169, 59, 0.45);
-    }
-    100% {
-      background: transparent;
-    }
-  }
-  .paperfig {
-    margin: 1.5rem 0 0;
-  }
-  .paperfig figcaption,
-  .caption {
-    margin-top: 0.625rem;
-    font-size: 0.875rem;
-    color: var(--muted);
-    text-wrap: pretty;
-  }
-  .papertable {
-    margin-top: 1rem;
-  }
-  .papertable .mono {
-    font-size: 0.875rem;
-  }
-  .papertable .refnote {
-    display: block;
-    margin-top: 0.125rem;
-    font-size: 0.8125rem;
-    font-weight: 400;
-    color: var(--muted);
-  }
-  .paper :global(.tablewrap--responsive) {
-    max-inline-size: 100%;
-    container-type: inline-size;
-  }
-  .paper :global(.tablewrap--responsive thead) {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 2;
-  }
-  .paper :global(.tablewrap--responsive tbody th) {
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 1;
-    background: #fff;
-  }
-  .stepstones {
-    margin-top: 0.875rem;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: var(--paper);
-  }
-  .stepstones__sum {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 0.5ch;
-    padding: 0.75rem 1rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .stepstones__sum::-webkit-details-marker {
-    display: none;
-  }
-  .stepstones__sum::before {
-    content: "";
-    inline-size: 1em;
-    block-size: 1em;
-    flex-shrink: 0;
-    background-color: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
-    rotate: -90deg;
-  }
-  .stepstones__sum:dir(rtl)::before {
-    rotate: 90deg;
-  }
-  .stepstones[open] > .stepstones__sum {
-    border-bottom: 1px solid var(--line);
-  }
-  .stepstones[open] > .stepstones__sum::before {
-    rotate: 0deg;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .stepstones__sum::before {
-      transition: rotate 0.2s;
-    }
-  }
-  .stepstones__body {
-    padding: 0.875rem 1rem 1rem;
-    background: #fff;
-    border-radius: 0 0 0.5rem 0.5rem;
-  }
-  .stepstones__lead {
-    margin-top: 0 !important;
-    font-size: 0.9375rem;
-    color: var(--body);
-  }
-  .refs {
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-    scroll-margin-top: var(--bar, 3.5rem);
-  }
-  .refs ol {
-    list-style: none;
-    padding: 0;
-    margin: 0.75rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-  .refs li {
-    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
-    color: var(--body);
-  }
-  .refs__label {
-    display: block;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .refs li:target {
-    background: rgba(242, 169, 59, 0.25);
-  }
-
-  @media (max-width: 62em) {
-    .specdoc {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.25rem;
-    }
-    .toc {
-      position: static;
-    }
-    .toc ol {
-      flex-direction: row;
-      flex-wrap: wrap;
-      gap: 0.25rem;
-    }
-    .toc a {
-      display: flex;
-      align-items: center;
-      min-height: 2.75rem;
-      padding-inline: 0.75rem;
-      background: #fff;
-      border: 1px solid var(--line);
-    }
   }
 
   /* compare */
@@ -1777,7 +1445,6 @@ npm run build</pre>
     gap: 1.5rem;
     min-width: 0;
   }
-  /* Each version in the changelog is an entry under a hairline, not a box. */
   .cl__item {
     padding-top: 1.25rem;
     border-top: 1px solid var(--line);
@@ -1994,7 +1661,6 @@ npm run build</pre>
     font-size: 1rem;
     color: var(--body);
   }
-  /* A list of files is rows between hairlines, not a box. */
   .assets {
     list-style: none;
     padding: 0;
@@ -2090,35 +1756,15 @@ npm run build</pre>
     :global(footer),
     :global(.skip),
     :global(.odds),
+    :global(.opentrack),
     .intro,
     .subnav,
     .drawing,
     .designs,
     .edits,
     .changelog,
-    .data,
-    .toc,
-    .specwrap__sum {
+    .data {
       display: none !important;
-    }
-    .specwrap,
-    .paper {
-      border: none;
-      box-shadow: none;
-    }
-    .specdoc {
-      display: block;
-      padding: 0;
-      background: #fff;
-    }
-    .paper {
-      max-width: none;
-      padding: 0;
-    }
-    .paperfig {
-      break-inside: avoid;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
     }
   }
 

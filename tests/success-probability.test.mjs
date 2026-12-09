@@ -174,6 +174,65 @@ test('structured two-route, legacy three-slot 2^12, and staged five-arm 2^20 por
   assert.ok(s.megaWaveTristatePhold1NoFallbackStrictG28AModularPct < s.megaWaveTristatePhold050MidpointStrictG28AModularPct);
   assert.ok(s.megaWaveTristatePhold050MidpointStrictG28AModularPct < s.megaWaveTristatePhold0UpperSensStrictG28AModularPct);
   assert.ok(s.megaWavePrimaryDrugFreeStrictG28AModularPct < s.megaWaveLiveGate28ARegulated90OnlyModularPct);
+  // Track 2 v2 Earned-Only (IIP-0073..0076 / DEC-155..158 / WS7 v2.14.0): exact 43 additive track2V2* keys
+  const expectedTrack2V2 = {
+    track2V2BaselineE0ModularPct: 61.80,
+    track2V2BaselineE0LockedPct: 59.81,
+    track2V2CounterfactualNoPdl1PreG48ModularPct: 55.72,
+    track2V2HardwarePlusR2ModularPct: 59.37,
+    track2V2HardwarePlus4AModularPct: 61.72,
+    track2V2EarnedCore3ArmZeroDrugModularPct: 63.71,
+    track2V2EarnedCore3ArmZeroDrugLockedPct: 59.28,
+    track2V2EarnedCore3ArmZeroDrugPhi025ModularPct: 66.89,
+    track2V2EarnedCore2ArmNoXZeroDrugModularPct: 61.88,
+    track2V2EarnedCore2ArmNoXZeroDrugLockedPct: 55.34,
+    track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct: 64.02,
+    track2V2EarnedCore3ArmMeldAtgModularPct: 66.76,
+    track2V2EarnedCore3ArmMeldAtgLockedPct: 62.32,
+    track2V2EarnedCore3ArmMeldAtgPhi025ModularPct: 69.53,
+    track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct: 64.18,
+    track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct: 67.12,
+    track2V2EarnedGate28A3ArmZeroDrugModularPct: 65.00,
+    track2V2EarnedGate28A3ArmZeroDrugLockedPct: 60.43,
+    track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct: 68.25,
+    track2V2EarnedGate28A3ArmMeldAtgModularPct: 68.11,
+    track2V2EarnedGate28A3ArmMeldAtgLockedPct: 63.54,
+    track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct: 70.95,
+    track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct: 65.48,
+    track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct: 68.48,
+    track2V2Staged5ArmZeroDrugModularPct: 66.87,
+    track2V2Staged5ArmZeroDrugLockedPct: 64.33,
+    track2V2Staged5ArmZeroDrugPhi025ModularPct: 69.94,
+    track2V2Staged4ArmNoXZeroDrugModularPct: 66.49,
+    track2V2Staged4ArmNoXZeroDrugLockedPct: 63.13,
+    track2V2Staged4ArmNoXZeroDrugPhi025ModularPct: 69.33,
+    track2V2Staged5ArmMeldAtgModularPct: 69.72,
+    track2V2Staged5ArmMeldAtgLockedPct: 67.28,
+    track2V2Staged5ArmMeldAtgPhi025ModularPct: 72.34,
+    track2V2Staged5ArmMeldAtgAeDownsideModularPct: 67.20,
+    track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct: 69.99,
+    track2V2StagedGate28A5ArmZeroDrugModularPct: 67.77,
+    track2V2StagedGate28A5ArmZeroDrugLockedPct: 65.25,
+    track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct: 70.92,
+    track2V2StagedGate28A5ArmMeldAtgModularPct: 70.65,
+    track2V2StagedGate28A5ArmMeldAtgLockedPct: 68.23,
+    track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct: 73.34,
+    track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct: 68.09,
+    track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct: 70.96,
+  };
+  assert.equal(Object.keys(expectedTrack2V2).length, 43);
+  for (const [k, v] of Object.entries(expectedTrack2V2)) {
+    assert.equal(s[k], v, `track2V2 scenario ${k}`);
+  }
+  assert.equal(odds.wholePercent(s.track2V2EarnedCore3ArmZeroDrugModularPct), 64);
+  assert.equal(odds.wholePercent(s.track2V2Staged5ArmZeroDrugModularPct), 67);
+  assert.ok(s.track2V2CounterfactualNoPdl1PreG48ModularPct < s.track2V2HardwarePlusR2ModularPct);
+  assert.ok(s.track2V2HardwarePlusR2ModularPct < s.track2V2HardwarePlus4AModularPct);
+  assert.ok(s.track2V2HardwarePlus4AModularPct < s.track2V2EarnedCore3ArmZeroDrugModularPct);
+  assert.ok(s.track2V2EarnedCore2ArmNoXZeroDrugModularPct < s.track2V2EarnedCore3ArmZeroDrugModularPct);
+  assert.ok(s.track2V2EarnedCore3ArmZeroDrugModularPct < s.track2V2Staged5ArmZeroDrugModularPct);
+  assert.ok(s.track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct < s.track2V2EarnedCore3ArmMeldAtgModularPct);
+  assert.ok(s.track2V2Staged5ArmMeldAtgAeDownsideModularPct < s.track2V2Staged5ArmMeldAtgModularPct);
 });
 
 test('a slip in the file stops the build with a clear message', async () => {

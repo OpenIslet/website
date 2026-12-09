@@ -41,7 +41,7 @@ describe('Published designs and Design X in the connector', () => {
     expect(designs.text).toContain('Open-S');
     expect(designs.text).toContain('Design X: Design A plus one small insulin-gene edit');
     expect(designs.text).toContain('Still on paper');
-    expect(designs.text).toContain('Design Y: single-site universal build');
+    expect(designs.text).toContain('Design Y: hardened universal build');
     expect(designs.text).toContain('Design D: patient-derived cells');
     expect(designs.text).toContain('Design Z: endoderm stem-cell universal build');
     expect(designs.text.indexOf('Open designs (shown first')).toBeLessThan(designs.text.indexOf('Reference designs — core'));
@@ -63,6 +63,8 @@ describe('Published designs and Design X in the connector', () => {
       ['open-self', 'Open-S'],
       ['D-Open', 'Open-S'],
       ['d-open', 'Open-S'],
+      ['D-Open-v2', 'Open-S'],
+      ['d-open-v2', 'Open-S'],
       ['Open M', 'Open-M'],
       ['open-m', 'Open-M'],
       ['Open-Match', 'Open-M'],
@@ -75,12 +77,16 @@ describe('Published designs and Design X in the connector', () => {
       ['open-hla-c', 'Open-C'],
       ['X-Open', 'Open-C'],
       ['x-open', 'Open-C'],
+      ['X-Open-v2', 'Open-C'],
+      ['x-open-v2', 'Open-C'],
       ['Open N', 'Open-N'],
       ['open-n', 'Open-N'],
       ['Open-Null', 'Open-N'],
       ['open-null', 'Open-N'],
       ['O-Null', 'Open-N'],
       ['o-null', 'Open-N'],
+      ['O-Null-v2', 'Open-N'],
+      ['o-null-v2', 'Open-N'],
       ['D1', 'D'],
       ['Design D', 'D'],
       ['Arm Z-EnSC', 'Z'],

@@ -11,7 +11,7 @@
     {
       "name": "get_blueprint_overview",
       "category": "read_only_anonymous",
-      "description": "Read the OpenIslet blueprint (Islet-1) in plain English. Start here. Returns both published families: four open designs aiming to be patent-free (Open-S, Open-M, Open-C and Open-N, shown first; aliases Open S/M/C/N, Open-Self/Match/HLA-C/Null, and IIP-0069 D-Open, O-Haplo, X-Open and O-Null also resolve) and six reference designs — core scored designs A, B and X plus staged research concepts Y, D (selector D1) and Z (Arm Z-EnSC). Sections: summary (both families and overview), tests (the five tests a design must pass), designs (all ten published designs), roadmap (the seven stages), versions (draft and locked versions), help (how to contribute). Pass design to read any one of the ten designs directly. Set detail to \"full\" to add the technical text from the concise specification.",
+      "description": "Read the OpenIslet blueprint (Islet-1) in plain English. Start here. Returns both published families: four open designs aiming to be patent-free (Open-S, Open-M, Open-C and Open-N, shown first; aliases Open S/M/C/N, Open-Self/Match/HLA-C/Null, IIP-0069 D-Open/O-Haplo/X-Open/O-Null, and Track 2 v2 D-Open-v2/X-Open-v2/O-Null-v2 also resolve) and six reference designs — core scored designs A, B and X plus staged research concepts Y (ISLET1_DESIGN_Y_V3), D (ISLET1_DESIGN_D1B_LEAN_K2, selector D1) and Z (Arm Z-EnSC). Sections: summary (both families and overview), tests (the five tests a design must pass), designs (all ten published designs), edits (edit-by-edit DNA & safety switches), environment (oxygen, vessels, pouches and 4A-OpenV3), odds (dual-track computational odds and scoring), roadmap (the seven stages), versions (draft and locked versions), help (how to contribute). Pass design to read any one of the ten designs directly. Set detail to \"full\" to add the technical text from the concise specification without truncation.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -22,19 +22,22 @@
               "summary",
               "tests",
               "designs",
+              "edits",
+              "environment",
+              "odds",
               "roadmap",
               "versions",
               "help"
             ]
           },
           "design": {
-            "description": "Read one published design directly: open designs \"Open-S\", \"Open-M\", \"Open-C\", \"Open-N\", or reference designs \"A\", \"B\", \"X\" (core), \"Y\", \"D\", \"Z\" (staged). Aliases (Open S/M/C/N, Open-Self/Match/HLA-C/Null, D-Open, O-Haplo, X-Open, O-Null, D1, Arm Z-EnSC) also resolve. Open-S is distinct from Design D; Open-C is distinct from Design X.",
+            "description": "Read one published design directly: open designs \"Open-S\", \"Open-M\", \"Open-C\", \"Open-N\", or reference designs \"A\", \"B\", \"X\" (core), \"Y\", \"D\", \"Z\" (staged). Aliases (Open S/M/C/N, Open-Self/Match/HLA-C/Null, D-Open, D-Open-v2, O-Haplo, X-Open, X-Open-v2, O-Null, O-Null-v2, D1, Arm Z-EnSC) also resolve. Open-S is distinct from Design D; Open-C is distinct from Design X.",
             "type": "string",
             "enum": [
               "Open-S",
-              "Open-M",
-              "Open-C",
               "Open-N",
+              "Open-C",
+              "Open-M",
               "A",
               "B",
               "X",
@@ -277,6 +280,11 @@
       "inputSchema": {
         "type": "object",
         "properties": {
+          "id": {
+            "description": "Read one open question by id, for example \"OQ-020\".",
+            "type": "string",
+            "maxLength": 16
+          },
           "test": {
             "description": "Only questions that affect this test.",
             "type": "string",
@@ -290,18 +298,33 @@
             ]
           },
           "design": {
-            "description": "Only questions that affect this design.",
+            "description": "Only questions that affect this design (A, B, X, Y, D, Z, Open-S, Open-M, Open-C, or Open-N).",
             "type": "string",
             "enum": [
+              "Open-S",
+              "Open-N",
+              "Open-C",
+              "Open-M",
               "A",
               "B",
-              "X"
+              "X",
+              "Y",
+              "D",
+              "Z"
             ]
           },
           "query": {
             "description": "Words to look for.",
             "type": "string",
             "maxLength": 200
+          },
+          "detail": {
+            "description": "Unfiltered lists default to \"plain\" so all open questions render without truncation; filtered calls default to \"full\".",
+            "type": "string",
+            "enum": [
+              "plain",
+              "full"
+            ]
           },
           "version": {
             "description": "Which version to read: \"draft\" (the default, the open draft), \"latest\" (the newest locked version) or a name such as \"islet-1.0\".",

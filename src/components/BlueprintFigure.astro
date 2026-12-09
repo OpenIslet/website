@@ -1,15 +1,15 @@
 ---
 // The blueprint as an engineering drawing. Each numbered part links to its section of the specification.
-// All six designs are drawn (core Designs A, B, X plus staged Mode-B Design Y-FullStack v2, autologous D1b-Auto-C v2, and Wave-6 Arm Z-EnSC);
+// All six designs are drawn (core Designs A, B, X plus active Wave-6/Mega-Wave Design Y [ISLET1_DESIGN_Y_V3], autologous Design D [ISLET1_DESIGN_D1B_LEAN_K2], and Arm Z-EnSC [ISLET1_ARM_Z_ENSC_V090]);
 // data-design on the <figure> chooses which one shows.
 //
 // What is drawn, and where it comes from:
 //   - the cell: the surface flags (HLA class I and II) that each edit removes or keeps, the proteins that are added (HLA-E, CD47, PD-L1,
-//     CD64t/VTCN1, TM-mini-FH), and what sits inside (SERPINB9, the iCasp9 and CLYBL hTMPK / CDK1 HSV-TK safety switches, TYK2, the INS base edit);
+//     TM-mini-FH), and what sits inside (SERPINB9, the iCasp9 / ACTB::iCasp8 and SafeCell-2.0 CDK1::HSV-TK safety switches, TYK2, the INS base edit);
 //   - the DNA strip: one box per edit site, built from the same elements as the "edit by edit" diagrams (src/data/blueprint.ts), so
 //     it cannot drift from them;
 //   - the graft: a cross-section to scale (350 µm CaO2+catalase slab for A/B/X; 180–200 µm Route 3P removable planar envelope with
-//     65 µm staggered cluster bilayer for staged Design Y, D1b-Auto and Design Z / optional Route 4).
+//     65 µm staggered cluster bilayer and drug-free linear zwitterionic polymer brush / Route 4 omental fold-back for Y, D and Z).
 // Keep the parts apart: a number sits beside the part it names, never on top of it.
 import BlueprintCellBody from './BlueprintCellBody.astro';
 import { release } from '../data/site';
@@ -49,17 +49,16 @@ const cellX = [
   { n: 5, id: 'spec-designx', title: 'INS', text: 'One base edit: fewer insulin pieces for T cells to target. Insulin itself is unchanged; the effect is unmeasured.', lines: ['One base edit: fewer insulin', 'pieces for T cells to target.', 'Insulin itself is unchanged.'] },
 ];
 const cellY = [
-  { n: 1, id: 'spec-designy', title: 'B2M · Step 1', text: '7-unit landing-pad insert: HLA-E, CD47, CD64t, CD46, SERPINB9, PD-L1 and CD200', lines: ['7-unit landing-pad insert: HLA-E,', 'CD47, CD64t, CD46, SERPINB9, PD-L1'] },
-  { n: 2, id: 'spec-designy', title: 'B2M · Step 2', text: '4-unit second insert: IL1RN, VTCN1, FSP1 and iCasp9 safety switch #1', lines: ['4-unit second insert: IL1RN,', 'VTCN1, FSP1 + iCasp9 switch #1'] },
-  { n: 3, id: 'spec-designy', title: 'CLYBL (chr13)', text: 'Second dividing-cell safety switch (hTMPK) on a separate chromosome', lines: ['Second safety switch (hTMPK)', 'on a separate chromosome'] },
-  { n: 4, id: 'spec-ciita', title: 'CIITA, CXCL10', text: 'Base edits switch off class II flags and CXCL10 without DNA breaks', lines: ['Base edits switch off class II', 'flags and CXCL10 (no DNA breaks)'] },
+  { n: 1, id: 'spec-designy', title: 'B2M (chr15)', text: 'ID flags (class I) off; HLA-E and CD47 on', lines: ['ID flags (class I) off;', 'HLA-E and CD47 on'] },
+  { n: 2, id: 'spec-ciita', title: 'CIITA (chr16)', text: 'Second set of ID flags (class II) switched off by RNP', lines: ['Second set of ID flags', '(class II) off by RNP'] },
+  { n: 3, id: 'spec-designy', title: 'CLYBL (chr13)', text: 'Adds TM-mini-FH complement shield, CD59 and CXCL10::SERPINB9 + PD-L1', lines: ['TM-mini-FH, CD59 and', 'CXCL10::SERPINB9 + PD-L1'] },
+  { n: 4, id: 'spec-designy', title: 'TBP (chr6)', text: 'SafeCell-2.0 primary pan-lineage safety switch (iCasp9, AP1903)', lines: ['SafeCell-2.0 primary switch', '(iCasp9, chr6 TBP)'] },
+  { n: 5, id: 'spec-designy', title: 'CDK1 (chr10)', text: 'SafeCell-2.0 dividing-cell backup safety switch (HSV-TK, ganciclovir)', lines: ['SafeCell-2.0 backup switch', '(HSV-TK, chr10 CDK1)'] },
 ];
 const cellD1 = [
-  { n: 1, id: 'spec-designd', title: 'HLA-A, B → C', text: 'HLA-A and HLA-B switched off; patient’s own HLA-C kept intact', lines: ['HLA-A and HLA-B off;', 'patient’s own HLA-C kept'] },
-  { n: 2, id: 'spec-ciita', title: 'CIITA', text: 'Class II flags off; adds CD64t and IL1RN (or CD46 comparator)', lines: ['Class II off; adds CD64t +', 'IL1RN (or CD46 comparator)'] },
-  { n: 3, id: 'spec-cxcl10', title: 'CXCL10', text: 'SERPINB9 and PD-L1 switch on with inflammation (2A-free)', lines: ['SERPINB9 and PD-L1 switch on', 'with inflammation (2A-free)'] },
-  { n: 4, id: 'spec-aavs1', title: 'AAVS1', text: 'Adds VTCN1 T-cell brake and iCasp9 safety switch #1 (chr19)', lines: ['VTCN1 shield + iCasp9', 'safety switch #1 (chr19)'] },
-  { n: 5, id: 'spec-designd', title: 'CLYBL (chr13)', text: 'Adds FSP1 stress shield and hTMPK safety switch #2 (chr13)', lines: ['FSP1 stress shield + hTMPK', 'safety switch #2 (chr13)'] },
+  { n: 1, id: 'spec-designd', title: 'Self HLA', text: 'Native autologous HLA class I and II kept intact (K=2, B=0)', lines: ['Native self-HLA kept', 'intact (K=2, B=0)'] },
+  { n: 2, id: 'spec-designd', title: 'CXCL10 (chr4)', text: 'SERPINB9 and PD-L1[SYN6+] switch on with inflammation', lines: ['SERPINB9 and PD-L1[SYN6+]', 'switch on with inflammation'] },
+  { n: 3, id: 'spec-designd', title: 'ACTB (chr7)', text: 'Single-layer pan-lineage safety switch (ACTB::iCasp8, AP1903)', lines: ['Single-layer safety switch', '(ACTB::iCasp8, chr7)'] },
 ];
 const cellZ = [
   { n: 1, id: 'spec-designz', title: 'B2M (chr15)', text: 'ID flags (class I) off; HLA-E and CD47 on (EnSC single-pass edit)', lines: ['ID flags (class I) off;', 'HLA-E and CD47 on'] },
@@ -81,8 +80,8 @@ const sheet: Record<D, { top: number; gap: number; small: number; lead: number; 
   A: { top: 142, gap: 40, small: 14, lead: 20, head: 17 },
   B: { top: 98, gap: 27, small: 13, lead: 17, head: 15.5 },
   X: { top: 122, gap: 34, small: 13.5, lead: 19, head: 16.5 },
-  Y: { top: 124, gap: 34, small: 13.5, lead: 19, head: 16 },
-  D1: { top: 106, gap: 27, small: 13, lead: 17.5, head: 15.5 },
+  Y: { top: 106, gap: 27, small: 13, lead: 17.5, head: 15.5 },
+  D1: { top: 162, gap: 46, small: 14, lead: 20, head: 17 },
   Z: { top: 106, gap: 27, small: 13, lead: 17.5, head: 15.5 },
 };
 function legendY(d: D) {
@@ -165,15 +164,20 @@ function tag(deg: number, w: number, h: number) {
   return { from: pt(deg, R), to: pt(deg, R + STALK), at: pt(deg, R + STALK + reach), w, h };
 }
 
-// ID flags on the surface. Dashed = switched off, solid green = kept (matched HLA-C in Design B, autologous self HLA-C in D1b-Auto).
+// ID flags on the surface. Dashed = switched off, solid green = kept (matched HLA-C in Design B; native self-HLA class I and II in autologous Design D).
 const flags: { deg: number; text: string; kept?: boolean; on: D[] }[] = [
-  { deg: -128, text: 'A', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
-  { deg: -112, text: 'B', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
+  { deg: -128, text: 'A', on: ['A', 'B', 'X', 'Y', 'Z'] },
+  { deg: -128, text: 'A', kept: true, on: ['D1'] },
+  { deg: -112, text: 'B', on: ['A', 'B', 'X', 'Y', 'Z'] },
+  { deg: -112, text: 'B', kept: true, on: ['D1'] },
   { deg: -96, text: 'C', on: ['A', 'X', 'Y', 'Z'] },
   { deg: -96, text: 'C', kept: true, on: ['B', 'D1'] },
-  { deg: 160, text: 'DR', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
-  { deg: 176, text: 'DP', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
-  { deg: 192, text: 'DQ', on: ['A', 'B', 'X', 'Y', 'D1', 'Z'] },
+  { deg: 160, text: 'DR', on: ['A', 'B', 'X', 'Y', 'Z'] },
+  { deg: 160, text: 'DR', kept: true, on: ['D1'] },
+  { deg: 176, text: 'DP', on: ['A', 'B', 'X', 'Y', 'Z'] },
+  { deg: 176, text: 'DP', kept: true, on: ['D1'] },
+  { deg: 192, text: 'DQ', on: ['A', 'B', 'X', 'Y', 'Z'] },
+  { deg: 192, text: 'DQ', kept: true, on: ['D1'] },
 ].map((f) => ({ ...f, ...tag(f.deg, f.text.length > 1 ? 26 : 20, 16) }));
 
 // HLA-E and CD47 lollipops (Designs A, X, Y, and Z).
@@ -181,10 +185,6 @@ const balls = [
   { deg: -62, fill: '#7f93ff', text: 'HLA-E' },
   { deg: -40, fill: '#ffffff', text: 'CD47' },
 ].map((b) => ({ ...b, from: pt(b.deg, R), to: pt(b.deg, R + STALK), at: pt(b.deg, R + STALK + 9) }));
-
-// Extra Mode-B surface shield marker (CD64t + VTCN1/IL1RN) for Design Y & D1b-Auto.
-const shieldSurfDeg = -50;
-const shieldSurf = { from: pt(shieldSurfDeg, R), to: pt(shieldSurfDeg, R + STALK), at: pt(shieldSurfDeg, R + STALK + 10) };
 
 // PD-L1, on the surface, in all six designs.
 const hexDeg = 14;
@@ -194,9 +194,9 @@ const hexPoints = (cx: number, cy: number, r: number) =>
 
 // Inside the cell.
 const shield = pt(-12, 96); // SERPINB9
-const capsule = pt(-165, 96); // iCasp9, safety switch #1
+const capsule = pt(-165, 96); // iCasp9 (A/B/X/Y/Z) or ACTB::iCasp8 (Design D)
 const tyk2 = pt(160, 96); // Design B: TYK2, switched off
-const switch2 = pt(154, 96); // Design Y & D1b-Auto: chr13 CLYBL hTMPK switch #2
+const switch2 = pt(154, 96); // Design Y & Design Z: SafeCell-2.0 chr10 CDK1::HSV-TK backup switch #2
 const insMark: [number, number] = [C.x + 32, C.y - 30]; // Designs B and X: INS base edit, inside the nucleus
 
 // ---------------------------------------------------------------------------------------------------------------------------------
@@ -232,16 +232,15 @@ const pins: Record<D, { n: number; at: [number, number]; leads?: [number, number
   ],
   Y: [
     { n: 1, at: [390, 142], leads: [ball(-62), ball(-40)] },
-    { n: 2, at: capsulePin },
-    { n: 3, at: [176, 376] },
-    { n: 4, at: [50, 312] },
-  ],
-  D1: [
-    { n: 1, at: [216, 102], leads: [head(-128, 'A'), head(-96, 'C')] },
     { n: 2, at: [50, 312] },
     { n: 3, at: hexPin },
     { n: 4, at: capsulePin },
     { n: 5, at: [176, 376] },
+  ],
+  D1: [
+    { n: 1, at: [216, 102], leads: [head(-128, 'A'), head(-96, 'C')] },
+    { n: 2, at: hexPin },
+    { n: 3, at: capsulePin },
   ],
   Z: [
     { n: 1, at: [390, 142], leads: [ball(-62), ball(-40)] },
@@ -290,17 +289,16 @@ const sites: Record<D, Site[]> = {
     { n: 5, label: 'INS', note: 'base edit', elems: locus('X', 'ins').elems },
   ],
   Y: [
-    { n: 1, label: 'B2M Step 1', note: '7-unit insert', elems: locus('Y', 'y-b2m-a').elems },
-    { n: 2, label: 'B2M Step 2', note: '4-unit + iCasp9', elems: locus('Y', 'y-b2m-b').elems },
-    { n: 3, label: 'CLYBL', note: 'hTMPK switch #2', elems: locus('Y', 'y-clybl').elems },
-    { n: 4, label: 'CIITA, CXCL10', note: 'base edits off', elems: locus('Y', 'y-cbe').elems },
+    { n: 1, label: 'B2M', note: 'HLA-E + CD47', elems: locus('Y', 'y-b2m').elems },
+    { n: 2, label: 'CIITA', note: 'RNP off', elems: locus('Y', 'y-ciita').elems },
+    { n: 3, label: 'CLYBL', note: 'mini-FH + SB9', elems: locus('Y', 'y-clybl').elems },
+    { n: 4, label: 'TBP', note: 'iCasp9 (chr6)', elems: locus('Y', 'y-tbp').elems },
+    { n: 5, label: 'CDK1', note: 'HSV-TK (chr10)', elems: locus('Y', 'y-cdk1').elems },
   ],
   D1: [
-    { n: 1, label: 'HLA-A,B→C', note: 'self C kept', elems: locus('D1', 'd1-hla').elems },
-    { n: 2, label: 'CIITA', note: 'CD64t + IL1RN', elems: locus('D1', 'd1-l1').elems },
-    { n: 3, label: 'CXCL10', note: 'SERPINB9, PD-L1', elems: locus('D1', 'd1-l2').elems },
-    { n: 4, label: 'AAVS1', note: 'VTCN1 + iCasp9', elems: locus('D1', 'd1-l3').elems },
-    { n: 5, label: 'CLYBL', note: 'FSP1 + hTMPK', elems: locus('D1', 'd1-l4').elems },
+    { n: 1, label: 'Self HLA', note: 'native kept', elems: locus('D1', 'd1-self-hla').elems },
+    { n: 2, label: 'CXCL10', note: 'SERPINB9, PD-L1', elems: locus('D1', 'd1-cxcl10').elems },
+    { n: 3, label: 'ACTB', note: 'iCasp8 (chr7)', elems: locus('D1', 'd1-actb').elems },
   ],
   Z: [
     { n: 1, label: 'B2M', note: 'HLA-E + CD47', elems: locus('Z', 'z-b2m').elems },
@@ -411,8 +409,8 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
     <g font-family="IBM Plex Mono, monospace" font-size="15" fill="#c9d3ff" letter-spacing="1.5">
       <text x="60" y="72">CELL (CUT-AWAY)</text>
       <text x="724" y="72" class="only-A only-B only-X">GRAFT (CROSS-SECTION)</text>
-      <text x="724" y="72" class="only-Y only-D1">ROUTE 3P ENVELOPE (CROSS-SECTION)</text>
-      <text x="724" y="72" class="only-Z">ROUTE 3P / OPT. ROUTE 4 (CROSS-SECTION)</text>
+      <text x="724" y="72" class="only-Y only-Z">ROUTE 3P / OPT. ROUTE 4 (CROSS-SECTION)</text>
+      <text x="724" y="72" class="only-D1">ROUTE 4 / BACKUP ROUTE 3P (CROSS-SECTION)</text>
     </g>
     <line x1="704" y1="50" x2="704" y2="610" stroke="#e9eeff" stroke-opacity="0.35" stroke-dasharray="6 8"></line>
 
@@ -462,13 +460,6 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       <text class="bp-tag" x={num(ball(-40)[0] + 15)} y={num(ball(-40)[1] + 4)}>CD47</text>
     </g>
 
-    <!-- Autologous D1b-Auto surface shields (CD64t + VTCN1) -->
-    <g class="only-D1" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c9d3ff">
-      <path d={`M${shieldSurf.from[0]} ${shieldSurf.from[1]} L${shieldSurf.to[0]} ${shieldSurf.to[1]}`} stroke="#8fe3b8" stroke-width="3" fill="none" stroke-linecap="round"></path>
-      <circle cx={shieldSurf.at[0]} cy={shieldSurf.at[1]} r="9.5" fill="#7be0b8" stroke="#e9eeff" stroke-width="2"></circle>
-      <text class="bp-tag" x={num(shieldSurf.at[0] + 15)} y={num(shieldSurf.at[1] + 4)}>CD64t/VTCN1</text>
-    </g>
-
     <!-- PD-L1, on the surface (all six designs) -->
     <g>
       <path d={`M${hex.from[0]} ${hex.from[1]} L${hex.to[0]} ${hex.to[1]}`} stroke="#e9eeff" stroke-width="3" fill="none" stroke-linecap="round"></path>
@@ -490,10 +481,16 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       <text class="bp-tag" x={shield[0]} y={num(shield[1] + 36)} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#c9d3ff">SERPINB9</text>
     </g>
 
-    <!-- iCasp9, safety switch #1 (all six designs) -->
-    <g>
+    <!-- iCasp9, primary safety switch (Designs A, B, X, Y, Z) -->
+    <g class="only-A only-B only-X only-Y only-Z">
       <rect x={num(capsule[0] - 25)} y={num(capsule[1] - 11)} width="50" height="22" rx="11" fill="#e9eeff" fill-opacity="0.15" stroke="#e9eeff" stroke-width="2.5"></rect>
       <text x={capsule[0]} y={num(capsule[1] + 4)} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#e9eeff">iCasp9</text>
+    </g>
+
+    <!-- Design D (ISLET1_DESIGN_D1B_LEAN_K2): single-layer ACTB::iCasp8 safety switch -->
+    <g class="only-D1">
+      <rect x={num(capsule[0] - 25)} y={num(capsule[1] - 11)} width="50" height="22" rx="11" fill="#e9eeff" fill-opacity="0.15" stroke="#8fe3b8" stroke-width="2.5"></rect>
+      <text x={capsule[0]} y={num(capsule[1] + 4)} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#8fe3b8">iCasp8</text>
     </g>
 
     <!-- Design B: TYK2, switched off -->
@@ -503,14 +500,8 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       <text x={num(tyk2[0] - 5)} y={num(tyk2[1] + 4)} font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#9fb0ff">TYK2</text>
     </g>
 
-    <!-- Design Y & D1b-Auto: chr13 CLYBL hTMPK switch #2 -->
-    <g class="only-Y only-D1">
-      <rect x={num(switch2[0] - 28)} y={num(switch2[1] - 11)} width="56" height="22" rx="11" fill="#7be0b8" fill-opacity="0.18" stroke="#7be0b8" stroke-width="2.2"></rect>
-      <text x={switch2[0]} y={num(switch2[1] + 4)} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#7be0b8">hTMPK</text>
-    </g>
-
-    <!-- Design Z (Arm Z-EnSC): chr10 CDK1 HSV-TK switch #2 -->
-    <g class="only-Z">
+    <!-- Design Y (ISLET1_DESIGN_Y_V3) & Design Z (Arm Z-EnSC): SafeCell-2.0 chr10 CDK1::HSV-TK backup switch #2 -->
+    <g class="only-Y only-Z">
       <rect x={num(switch2[0] - 30)} y={num(switch2[1] - 11)} width="60" height="22" rx="11" fill="#7be0b8" fill-opacity="0.18" stroke="#7be0b8" stroke-width="2.2"></rect>
       <text x={switch2[0]} y={num(switch2[1] + 4)} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#7be0b8">HSV-TK</text>
     </g>
@@ -844,12 +835,12 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       </g>
       <g class="only-Y">
         <text x="774" y="573" font-size="16" font-weight="600">ISLET-1 · DESIGN Y (STAGED)</text>
-        <text x="774" y="599" font-size="13">Universal landing-pad build · Route 3P</text>
+        <text x="774" y="599" font-size="13">Universal Wave-6 build · Route 3P / 4</text>
         <text x="774" y="632" font-size="12" fill="#ffbf47">Staged research concept. Not tested in the lab.</text>
       </g>
       <g class="only-D1">
         <text x="774" y="573" font-size="16" font-weight="600">ISLET-1 · DESIGN D (STAGED)</text>
-        <text x="774" y="599" font-size="13">Patient-derived cells · Route 3P</text>
+        <text x="774" y="599" font-size="13">Autologous K=2, B=0 · Route 4 / 3P</text>
         <text x="774" y="632" font-size="12" fill="#ffbf47">Staged research concept. Not tested in the lab.</text>
       </g>
       <g class="only-Z">

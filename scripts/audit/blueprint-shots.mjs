@@ -60,17 +60,49 @@ try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1440, height: 960, deviceScaleFactor: 2 });
   await page.goto(`http://127.0.0.1:${port}/blueprint`, { waitUntil: 'networkidle0' });
+  await page.addStyleTag({ content: '.subnav { position: static !important; }' });
   // Each open design has an engineering sheet and a smaller concept view immediately below.
   const openTabs = await page.$$('[data-access-plates] nav a');
   for (const [index, tab] of openTabs.entries()) {
-    const id = await tab.evaluate(el => el.hash.slice(1));
+    const id = await tab.evaluate((el) => el.hash.slice(1));
     await tab.click();
     const panel = await page.waitForSelector(`[data-plate][id="${id}"]:not([hidden])`);
     const filename = index === 0 ? '00_wider_access.png' : `00_${id}.png`;
-    await panel.screenshot({path: path.join(out, filename)});
+    await panel.screenshot({ path: path.join(out, filename) });
   }
+  await openTabs[0]?.click();
+
+  // Capture /blueprint (Open track) header, dot-matrix, edit-by-edit cassettes, odds, and #spec (closed & open).
+  for (const [name, sel] of [
+    ['08_open_track_header', '.intro'],
+    ['09_open_designs_matrix', '#open-designs'],
+    ['10_open_edits', '#open-edits'],
+    ['11_open_spec_closed', '#spec'],
+    ['13_open_odds', '#open-odds'],
+  ]) {
+    const el = await page.$(sel);
+    if (!el) continue;
+    const file = path.join(out, `${name}.png`);
+    await el.screenshot({ path: file });
+    const box = await el.boundingBox();
+    console.log(`${name}.png  ${Math.round(box.width)}x${Math.round(box.height)}px`);
+  }
+  const openSpecSummary = await page.$('#spec > summary');
+  if (openSpecSummary) {
+    await openSpecSummary.click();
+    const openSpec = await page.$('#spec');
+    if (openSpec) {
+      const box = await openSpec.boundingBox();
+      await page.screenshot({
+        path: path.join(out, '12_open_spec_open.png'),
+        clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, 1400) },
+      });
+      console.log(`12_open_spec_open.png  ${Math.round(box.width)}x${Math.round(Math.min(box.height, 1400))}px (top crop of open #spec)`);
+    }
+  }
+
+  // Capture /blueprint/reference (Reference track) sections and #spec (closed & open).
   await page.goto(`http://127.0.0.1:${port}/blueprint/reference`, { waitUntil: 'networkidle0' });
-  // Hide sticky subnav during element crops so screenshots show clean section content.
   await page.addStyleTag({ content: '.subnav { position: static !important; }' });
 
   const targets = [
@@ -81,6 +113,7 @@ try {
     ['05_niche', '.niche'],
     ['06_changelog', '#changelog'],
     ['07_data', '#data'],
+    ['14_ref_spec_closed', '#spec'],
   ];
 
   for (const [name, sel] of targets) {
@@ -91,21 +124,18 @@ try {
     const box = await el.boundingBox();
     console.log(`${name}.png  ${Math.round(box.width)}x${Math.round(box.height)}px`);
   }
-
-  // Also capture Patent-Free Track view (?track=open)
-  await page.goto(`http://127.0.0.1:${port}/blueprint?track=open`, { waitUntil: 'networkidle0' });
-  await page.addStyleTag({ content: '.subnav { position: static !important; }' });
-  const otIntro = await page.$('.intro');
-  if (otIntro) {
-    await otIntro.screenshot({ path: path.join(out, '08_open_track_header.png') });
-    const b = await otIntro.boundingBox();
-    console.log(`08_open_track_header.png  ${Math.round(b.width)}x${Math.round(b.height)}px`);
-  }
-  const otPanel = await page.$('#panel-track-open');
-  if (otPanel) {
-    await otPanel.screenshot({ path: path.join(out, '09_open_track_panel.png') });
-    const b = await otPanel.boundingBox();
-    console.log(`09_open_track_panel.png  ${Math.round(b.width)}x${Math.round(b.height)}px`);
+  const refSpecSummary = await page.$('#spec > summary');
+  if (refSpecSummary) {
+    await refSpecSummary.click();
+    const refSpec = await page.$('#spec');
+    if (refSpec) {
+      const box = await refSpec.boundingBox();
+      await page.screenshot({
+        path: path.join(out, '15_ref_spec_open.png'),
+        clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, 1400) },
+      });
+      console.log(`15_ref_spec_open.png  ${Math.round(box.width)}x${Math.round(Math.min(box.height, 1400))}px (top crop of open #spec)`);
+    }
   }
 } finally {
   await browser.close();

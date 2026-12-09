@@ -49,8 +49,10 @@ describe('the bundle agrees with the website', () => {
     expect(spec).toContain(release.counts.findings.toLocaleString('en-US'));
     expect(spec).toContain(release.counts.designs.toLocaleString('en-US'));
     const overview = readJson('blueprint', 'overview.json');
-    expect(overview.counts.studies).toBe(meta.counts.studies);
-    expect(overview.counts.findings).toBe(meta.counts.findings);
+    expect(overview.counts.studies).toBe(release.counts.studies);
+    expect(overview.counts.findings).toBe(release.counts.findings);
+    expect(overview.counts.cegStudies).toBe(meta.counts.studies);
+    expect(overview.counts.cegOutcomes).toBe(meta.counts.findings);
     expect(overview.counts.designs).toBe(release.counts.designs);
   });
 
