@@ -238,10 +238,11 @@ describe('cross-surface propagation in the connector', () => {
     expect(sec7?.markdown).toContain('63.71%');
     expect(sec7?.markdown).toContain('66.87%');
 
-    for (const id of [...PUBLISHED_DESIGNS, 'D-Open-v2', 'O-Null-v2', 'X-Open-v2']) {
+    for (const id of [...PUBLISHED_DESIGNS, 'D-Open-v2', 'O-Null-v2', 'X-Open-v2', 'O-miR', 'Open-Z', 'Arm-Z-Open']) {
       const r = await s.call('get_blueprint_overview', { design: id, detail: 'full' });
       expect(r.isError, `design=${id} detail=full`).toBeFalsy();
       expect(r.text, `design=${id} detail=full`).not.toContain('about ?%');
+      expect(r.text, `design=${id} detail=full truncated!`).not.toContain('[Cut here');
     }
   });
 });

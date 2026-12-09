@@ -14,7 +14,7 @@ export interface QuestionFilter {
   detail?: 'plain' | 'full';
 }
 
-const formatDesignTag = (d: string) => (d.startsWith('Open-') ? d : `Design ${d}`);
+const formatDesignTag = (d: string) => (d.startsWith('Open-') || d === 'O-miR-Open' || d === 'Arm-Z-Open-EP' ? d : `Design ${d}`);
 
 export async function openQuestions(bundle: Bundle, filter: QuestionFilter): Promise<Answer> {
   const all = await bundle.openQuestions();

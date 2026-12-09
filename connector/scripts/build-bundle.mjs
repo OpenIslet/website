@@ -1494,9 +1494,11 @@ const latestIip = specRegistry?.versioning?.latest_iip ?? release.latestIip ?? n
 const latestDecision = specRegistry?.versioning?.latest_decision ?? release.latestDecision ?? null;
 
 const openArmById = new Map(site.openTrackArmOdds.map((a) => [a.id, a]));
+const openDetailById = new Map(site.openTrackDesignDetails.map((d) => [d.id, d]));
 const designs = {};
 for (const od of site.openTrackDesigns) {
   const arm = openArmById.get(od.id);
+  const detail = openDetailById.get(od.id);
   const hurdles = arm ? arm.hurdles : null;
   designs[od.code] = {
     id: od.code,
@@ -1510,11 +1512,12 @@ for (const od of site.openTrackDesigns) {
     scored_on_grid: false,
     legacy_aliases: od.aliases,
     distinct_from: od.distinctFrom,
-    headline: `${od.code}: ${od.subtitle.toLowerCase()}`,
+    headline: detail?.headline ?? `${od.code}: ${od.subtitle.toLowerCase()}`,
     summary: od.summary,
     how_it_works: od.how,
-    for_whom: od.summary,
-    main_risk: od.status,
+    for_whom: detail?.aim ?? od.summary,
+    main_risk: detail?.risk ?? od.status,
+    ...(detail?.stagedNotice ? { staged_notice: detail.stagedNotice } : {}),
     delivery: od.delivery,
     switch_site: od.switchSite,
     safety_switch: od.safetySwitch,
@@ -1528,12 +1531,80 @@ for (const od of site.openTrackDesigns) {
           route: arm.sub,
         }
       : null,
+    edits: detail ? detail.rows.map((r) => ({ what: r.name, how: r.sub, ...marksToTests(r.marks) })) : [],
+    loci: detail ? detail.loci.map((l) => ({ id: l.id, title: l.title, action: l.action, tests: l.gates, notes: l.notes, pmids: l.pmids })) : [],
     sources: {
       website: `https://openislet.org/blueprint#${od.id}`,
       dossier_path: 'docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md',
       gate_path: 'docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md',
       iip: 'IIP-0069 / IIP-0073–IIP-0076',
       gate: 'GATE-46–GATE-50',
+      data_path: 'data/extracted/ws7_open80_receipt.json',
+    },
+  };
+}
+const openStagedMeta = {
+  'open-mir': {
+    aliases: ['O-miR', 'o-mir', 'open-mir', 'O-miR-Open', 'o-mir-open'],
+    distinctFrom: null,
+    delivery: 'Pre-vascularised passive sheet (R2-Open primary); omental fold held until dual-switch Gate 48 passes',
+    dossierPath: 'docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md',
+    iip: 'IIP-0074 / IIP-0076',
+    gate: 'GATE-46 / GATE-48 / GATE-50',
+  },
+  'open-z': {
+    aliases: ['Open-Z', 'open-z', 'Arm-Z-Open', 'arm-z-open', 'Arm-Z-Open-EP', 'arm-z-open-ep'],
+    distinctFrom: 'Design Z (Arm Z-EnSC)',
+    delivery: 'Passive pouches/sheet primary plus optional non-pumped silicone gas chamber (4A-OpenV3, awaiting Gate 47 bench tests; never replacing passive pouches under GY-039)',
+    dossierPath: 'docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md',
+    iip: 'IIP-0073 / IIP-0076',
+    gate: 'GATE-46 / GATE-47 / GATE-50',
+  },
+};
+for (const sf of site.openTrackStagedFollowOns) {
+  const arm = openArmById.get(sf.id);
+  const detail = openDetailById.get(sf.id);
+  const metaSf = openStagedMeta[sf.id];
+  const hurdles = arm ? arm.hurdles : null;
+  designs[sf.code] = {
+    id: sf.code,
+    slug: sf.id,
+    name: sf.name,
+    subtitle: sf.subtitle,
+    family: 'open',
+    tier: 'open_staged',
+    role: sf.role,
+    status: sf.status,
+    scored_on_grid: false,
+    legacy_aliases: metaSf.aliases,
+    distinct_from: metaSf.distinctFrom,
+    headline: detail?.headline ?? `${sf.code}: ${sf.subtitle.toLowerCase()}`,
+    summary: sf.summary,
+    how_it_works: sf.how,
+    for_whom: detail?.aim ?? sf.summary,
+    main_risk: detail?.risk ?? sf.status,
+    staged_notice: detail?.stagedNotice ?? sf.status,
+    delivery: metaSf.delivery,
+    switch_site: 'OSH-1 / OSH-2 open safe sites',
+    safety_switch: '100% human OpenSwitch-2',
+    hurdles: hurdles
+      ? {
+          h1_pct: hurdles[0],
+          h2_pct: hurdles[1],
+          h3_pct: hurdles[2],
+          h4_pct: hurdles[3],
+          combined_pct: site.wholePercent(site.combine(hurdles)),
+          route: arm.sub,
+        }
+      : null,
+    edits: detail ? detail.rows.map((r) => ({ what: r.name, how: r.sub, ...marksToTests(r.marks) })) : [],
+    loci: detail ? detail.loci.map((l) => ({ id: l.id, title: l.title, action: l.action, tests: l.gates, notes: l.notes, pmids: l.pmids })) : [],
+    sources: {
+      website: `https://openislet.org/blueprint#${detail?.specAnchor ?? sf.id}`,
+      dossier_path: metaSf.dossierPath,
+      gate_path: 'docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md',
+      iip: metaSf.iip,
+      gate: metaSf.gate,
       data_path: 'data/extracted/ws7_open80_receipt.json',
     },
   };
@@ -1883,6 +1954,7 @@ put('blueprint/overview.json', {
   tests: site.gates.map((g) => ({ id: g.id, number: g.n, short: g.short, name: g.name, question: g.ask, explanation: g.explain, parts: g.parts ?? null })),
   design_families: {
     open: site.openTrackDesigns.map((d) => d.code),
+    open_staged: site.openTrackStagedFollowOns.map((d) => d.code),
     reference_core: site.scenarios.map((s) => s.id),
     reference_staged: site.stagedScenarios.map((s) => (s.id === 'D1' ? 'D' : s.id)),
   },

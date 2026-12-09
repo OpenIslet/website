@@ -175,6 +175,10 @@ describe('published open-design and reference design labels', () => {
     expect(designLabels('O-Haplo and O-Null').labels).toEqual(['design:open-m', 'design:open-n']);
     expect(designLabels('D-Open and roadmap stage 2').labels).toEqual(['design:open-s', 'design:roadmap']);
     expect(designLabels('Open-S (D-Open)')).toEqual({ labels: ['design:open-s'], text: 'Open-S' });
+    expect(designLabels('O-miR-Open')).toEqual({ labels: ['design:open-mir'], text: 'O-miR-Open' });
+    expect(designLabels('O-miR')).toEqual({ labels: ['design:open-mir'], text: 'O-miR-Open' });
+    expect(designLabels('Arm-Z-Open-EP')).toEqual({ labels: ['design:open-z'], text: 'Arm-Z-Open-EP' });
+    expect(designLabels('Open-Z and Design Z')).toEqual({ labels: ['design:open-z', 'design:z'], text: 'Arm-Z-Open-EP and Design Z' });
     for (const family of ['Open designs', 'Patent-free designs', 'Designs for wider access']) {
       expect(designLabels(family)).toEqual({ labels: ['design:wider-access'], text: 'Open designs' });
     }

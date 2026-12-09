@@ -16,7 +16,7 @@ const dated = new Date(`${draft.opens}T00:00:00Z`).toLocaleDateString('en-GB', {
     <div class="container ab__inner">
       <p class="eyebrow">About</p>
       <h1 class="h1 ab__h">Why OpenIslet exists</h1>
-      <p>OpenIslet is now comparing <a href="/blueprint">open designs that aim to be patent-free</a> with its reference designs. Below is Kev’s original launch letter.</p>
+      <p class="ab__note">OpenIslet is now comparing <a href="/blueprint">open designs that aim to be patent-free</a> with its reference designs. Below is the original launch letter.</p>
       <p class="ab__by"><time datetime={draft.opens}>{dated}</time></p>
       <a class="ab__film" href={film.large} data-film-open>
         <span class="ab__poster">
@@ -47,8 +47,13 @@ const dated = new Date(`${draft.opens}T00:00:00Z`).toLocaleDateString('en-GB', {
   .ab__h {
     margin-top: 0.5rem;
   }
+  .ab__note {
+    margin-top: 1.125rem;
+    line-height: 1.6;
+    color: var(--body);
+  }
   .ab__by {
-    margin-top: 0.75rem;
+    margin-top: 1rem;
     color: var(--muted);
   }
   /* The film's own poster, a play button on the middle of it, and the words underneath. */

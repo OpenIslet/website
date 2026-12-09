@@ -1,7 +1,7 @@
-// All ten published designs (four open designs first, then three core and three staged reference designs),
+// All published designs (four main open designs + two Track 2 v2 staged open follow-ons first, then three core and three staged reference designs),
 // plus Design X's plain-English separation between the scored challenger and the proposals on paper.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { OPEN_DESIGNS, PUBLISHED_DESIGNS } from '../src/core/blueprint';
+import { OPEN_DESIGNS, PUBLISHED_DESIGNS, STAGED_OPEN_DESIGNS } from '../src/core/blueprint';
 import { connect, readJson } from './helpers';
 
 type Session = Awaited<ReturnType<typeof connect>>;
@@ -16,20 +16,23 @@ afterAll(async () => {
 });
 
 describe('Published designs and Design X in the connector', () => {
-  it('advertises all ten published designs in tools/list, with open designs first', async () => {
+  it('advertises all twelve published designs (including O-miR-Open and Arm-Z-Open-EP) in tools/list, with open designs first', async () => {
     const { tools } = await s.client.listTools();
     const overview = tools.find((t) => t.name === 'get_blueprint_overview');
     const designProp = (overview?.inputSchema as any)?.properties?.design; // eslint-disable-line @typescript-eslint/no-explicit-any
     expect(designProp?.enum).toEqual([...PUBLISHED_DESIGNS]);
     expect(designProp?.enum.slice(0, 4)).toEqual([...OPEN_DESIGNS]);
+    expect(designProp?.enum.slice(4, 6)).toEqual([...STAGED_OPEN_DESIGNS]);
   });
 
-  it('lists both families (four open designs first, then six reference designs) in summary and designs', async () => {
+  it('lists both families (four main open designs + two open staged follow-ons first, then six reference designs) in summary and designs', async () => {
     const summary = await s.call('get_blueprint_overview');
     expect(summary.text).toContain('Open-S');
     expect(summary.text).toContain('Open-M');
     expect(summary.text).toContain('Open-C');
     expect(summary.text).toContain('Open-N');
+    expect(summary.text).toContain('O-miR-Open');
+    expect(summary.text).toContain('Arm-Z-Open-EP');
     expect(summary.text).toContain('Design X');
     expect(summary.text).toContain('Design Y');
     expect(summary.text).toContain('Design D');
@@ -87,6 +90,14 @@ describe('Published designs and Design X in the connector', () => {
       ['o-null', 'Open-N'],
       ['O-Null-v2', 'Open-N'],
       ['o-null-v2', 'Open-N'],
+      ['O-miR', 'O-miR-Open'],
+      ['o-mir', 'O-miR-Open'],
+      ['open-mir', 'O-miR-Open'],
+      ['O-miR-Open', 'O-miR-Open'],
+      ['Open-Z', 'Arm-Z-Open-EP'],
+      ['open-z', 'Arm-Z-Open-EP'],
+      ['Arm-Z-Open', 'Arm-Z-Open-EP'],
+      ['Arm-Z-Open-EP', 'Arm-Z-Open-EP'],
       ['D1', 'D'],
       ['Design D', 'D'],
       ['Arm Z-EnSC', 'Z'],
@@ -123,6 +134,23 @@ describe('Published designs and Design X in the connector', () => {
     const refZ = await s.call('get_blueprint_overview', { design: 'Z' });
     expect(refZ.text).toContain('Arm Z-EnSC');
     expect((refZ.structuredContent as any).scored_on_grid).toBe(false); // eslint-disable-line @typescript-eslint/no-explicit-any
+
+    const openMir = await s.call('get_blueprint_overview', { design: 'O-miR', detail: 'full' });
+    expect((openMir.structuredContent as any).design).toBe('O-miR-Open'); // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect((openMir.structuredContent as any).family).toBe('open'); // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect((openMir.structuredContent as any).tier).toBe('open_staged'); // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(openMir.text).toContain('HLA-G1');
+    expect(openMir.text).toContain('about 38%');
+    expect(openMir.text).not.toContain('[Cut here');
+
+    const openZ = await s.call('get_blueprint_overview', { design: 'Open-Z', detail: 'full' });
+    expect((openZ.structuredContent as any).design).toBe('Arm-Z-Open-EP'); // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect((openZ.structuredContent as any).family).toBe('open'); // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect((openZ.structuredContent as any).tier).toBe('open_staged'); // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(openZ.text).toContain('4A-OpenV3');
+    expect(openZ.text).toContain('Design Z');
+    expect(openZ.text).toContain('about 37%');
+    expect(openZ.text).not.toContain('[Cut here');
   });
 
   it('gives Design X in plain English, and keeps the scored challenger apart from the proposals', async () => {

@@ -11,7 +11,7 @@
     {
       "name": "get_blueprint_overview",
       "category": "read_only_anonymous",
-      "description": "Read the OpenIslet blueprint (Islet-1) in plain English. Start here. Returns both published families: four open designs aiming to be patent-free (Open-S, Open-M, Open-C and Open-N, shown first; aliases Open S/M/C/N, Open-Self/Match/HLA-C/Null, IIP-0069 D-Open/O-Haplo/X-Open/O-Null, and Track 2 v2 D-Open-v2/X-Open-v2/O-Null-v2 also resolve) and six reference designs — core scored designs A, B and X plus staged research concepts Y (ISLET1_DESIGN_Y_V3), D (ISLET1_DESIGN_D1B_LEAN_K2, selector D1) and Z (Arm Z-EnSC). Sections: summary (both families and overview), tests (the five tests a design must pass), designs (all ten published designs), edits (edit-by-edit DNA & safety switches), environment (oxygen, vessels, pouches and 4A-OpenV3), odds (dual-track computational odds and scoring), roadmap (the seven stages), versions (draft and locked versions), help (how to contribute). Pass design to read any one of the ten designs directly. Set detail to \"full\" to add the technical text from the concise specification without truncation.",
+      "description": "Read the OpenIslet blueprint (Islet-1) in plain English. Start here. Returns both published families: four main open designs aiming to be patent-free (Open-S, Open-N, Open-C and Open-M, shown first) plus two segregated Track 2 v2 open staged follow-ons (O-miR-Open and Arm-Z-Open-EP; aliases O-miR, Open-Z, Arm-Z-Open, Open S/N/C/M, Open-Self/Match/HLA-C/Null, IIP-0069 D-Open/O-Haplo/X-Open/O-Null, and Track 2 v2 D-Open-v2/X-Open-v2/O-Null-v2 also resolve) and six reference designs — core scored designs A, B and X plus staged research concepts Y (ISLET1_DESIGN_Y_V3), D (ISLET1_DESIGN_D1B_LEAN_K2, selector D1) and Z (Arm Z-EnSC). Sections: summary (both families and overview), tests (the five tests a design must pass), designs (all twelve published and staged open/reference designs), edits (edit-by-edit DNA & safety switches), environment (oxygen, vessels, pouches and 4A-OpenV3), odds (dual-track computational odds and scoring), roadmap (the seven stages), versions (draft and locked versions), help (how to contribute). Pass design to read any one of the twelve designs directly. Set detail to \"full\" to add the technical text from the concise specification without truncation.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -31,13 +31,15 @@
             ]
           },
           "design": {
-            "description": "Read one published design directly: open designs \"Open-S\", \"Open-M\", \"Open-C\", \"Open-N\", or reference designs \"A\", \"B\", \"X\" (core), \"Y\", \"D\", \"Z\" (staged). Aliases (Open S/M/C/N, Open-Self/Match/HLA-C/Null, D-Open, D-Open-v2, O-Haplo, X-Open, X-Open-v2, O-Null, O-Null-v2, D1, Arm Z-EnSC) also resolve. Open-S is distinct from Design D; Open-C is distinct from Design X.",
+            "description": "Read one published design directly: main open designs \"Open-S\", \"Open-N\", \"Open-C\", \"Open-M\", Track 2 v2 open staged follow-ons \"O-miR-Open\", \"Arm-Z-Open-EP\", or reference designs \"A\", \"B\", \"X\" (core), \"Y\", \"D\", \"Z\" (staged). Aliases (O-miR, Open-Z, Arm-Z-Open, Open S/N/C/M, Open-Self/Match/HLA-C/Null, D-Open, D-Open-v2, O-Haplo, X-Open, X-Open-v2, O-Null, O-Null-v2, D1, Arm Z-EnSC) also resolve. Open-S is distinct from Design D; Open-C is distinct from Design X; Arm-Z-Open-EP is distinct from Design Z.",
             "type": "string",
             "enum": [
               "Open-S",
               "Open-N",
               "Open-C",
               "Open-M",
+              "O-miR-Open",
+              "Arm-Z-Open-EP",
               "A",
               "B",
               "X",
@@ -298,13 +300,15 @@
             ]
           },
           "design": {
-            "description": "Only questions that affect this design (A, B, X, Y, D, Z, Open-S, Open-M, Open-C, or Open-N).",
+            "description": "Only questions that affect this design (A, B, X, Y, D, Z, Open-S, Open-N, Open-C, Open-M, O-miR-Open, or Arm-Z-Open-EP).",
             "type": "string",
             "enum": [
               "Open-S",
               "Open-N",
               "Open-C",
               "Open-M",
+              "O-miR-Open",
+              "Arm-Z-Open-EP",
               "A",
               "B",
               "X",
