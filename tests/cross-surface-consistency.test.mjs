@@ -273,3 +273,25 @@ test('all six blueprint designs (A, B, X, Y, D1, Z) stay wired across drawing, m
     }
   }
 });
+
+test('fail-closed GitHub IIP parity guardrail is wired into package.json, CI, and changelog/contributions parity', () => {
+  const pkg = readJson('package.json');
+  const contributions = readJson('src/data/contributions.json');
+  const changelog = readJson('src/data/changelog.json');
+
+  assert.ok(existsSync(join(root, 'scripts/check-iip-github-parity.mjs')), 'Missing scripts/check-iip-github-parity.mjs');
+  assert.equal(pkg.scripts?.['check:iips'], 'node scripts/check-iip-github-parity.mjs', 'package.json must expose npm run check:iips');
+
+  const ciRel = existsSync(join(root, '.github/workflows/ci.yml'))
+    ? '.github/workflows/ci.yml'
+    : 'scripts/export/github/workflows/ci.yml';
+  assert.ok(existsSync(join(root, ciRel)), 'Missing GitHub Actions ci.yml');
+  assert.match(read(ciRel), /npm run check:iips/, `${ciRel} must enforce npm run check:iips on every push/PR`);
+
+  const contribIds = new Set(contributions.map((r) => r.id));
+  for (const entry of changelog) {
+    if (entry.contribution) {
+      assert.ok(contribIds.has(entry.contribution), `changelog.json cites ${entry.contribution} missing from contributions.json`);
+    }
+  }
+});

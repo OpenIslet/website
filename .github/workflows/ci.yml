@@ -70,3 +70,7 @@ jobs:
         working-directory: website
         env:
           CI_REQUIRE_DIST: '1'
+      - run: npm run check:iips
+        working-directory: website
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
