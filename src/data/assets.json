@@ -226,6 +226,15 @@
   },
   {
     "group": "read",
+    "title": "Gate 51 protocol: Non-waivable macrophage phagocytosis & governed resting CD47 soft-cliff waivers",
+    "path": "docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Release-authorizing Stage-0 companion protocol (IIP-0077 / DEC-159) making primary and C3b macrophage phagocytosis (<= 5.0% point & upper95) strictly non-waivable and binding resting Hour-0 CD47 soft-cliff waivers (50,000–200,000 molecules/cell) to GY-018 4-part batch scope, external QA ledger custody, independent non-self QP approval, >= 3-donor primary human macrophage repeat assays, and paired SIRPalpha-Fc / TSP-1 functional screens.",
+    "for": "Scientists, QA leads and reviewers"
+  },
+  {
+    "group": "read",
     "title": "Gate 46 protocol (GATE-46-FTO): Prospective low-IP open-access parallel Track 2 clearance & polymer-brush gate",
     "path": "docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md",
     "license": "CC-BY-4.0",
@@ -568,20 +577,47 @@
   },
   {
     "group": "check",
-    "title": "Master Stage-0 Gate Topology registry (DEC-150 shadow mode, v0.9.1)",
+    "title": "Master Stage-0 Gate Topology registry (DEC-150 / DEC-159 shadow mode, v0.9.1)",
     "path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Read-only shadow-mode machine-readable Stage-0 Master Gate Topology registry (DEC-150; release_authorizing = false; +0.00 pp live odds) unifying all 18 Stage-0 companion gates and 2 frozen core gates across Arms A, B, X, Y, D, and Z with DAG edges, Design-A firewall, wrapped-gate non-bypassability, and scope non-promotion rules.",
+    "what": "Read-only shadow-mode machine-readable Stage-0 Master Gate Topology registry (DEC-150 / DEC-159; release_authorizing = false; +0.00 pp live odds) unifying all 19 Stage-0 companion gates (including Gate 51) and 2 frozen core gates across Arms A, B, X, Y, D, and Z with DAG edges, Design-A firewall, wrapped-gate non-bypassability, and scope non-promotion rules.",
     "for": "Scientists and developers"
   },
   {
     "group": "check",
-    "title": "Master Stage-0 Gate Topology verification receipt (DEC-150 shadow mode)",
+    "title": "Master Stage-0 Gate Topology verification receipt (DEC-150 / DEC-159 shadow mode)",
     "path": "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150), confirming acyclic 20-gate DAG integrity, 6-arm manifest parity, frozen wetlab_contract.py SHA-256 invariance, and cross-envelope shadow bundle checks under -B and -O -B.",
+    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150 / DEC-159), confirming acyclic 21-gate DAG integrity, 6-arm manifest parity, frozen wetlab_contract.py SHA-256 invariance, and 30/30 cross-envelope shadow bundle checks under -B and -O -B.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Gate 51 side contract (CD47 soft-cliff waiver governance & non-waivable phagocytosis)",
+    "path": "data/protocols/iip0077_cd47_phagocytosis_waiver_governance_side_contract_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Machine-readable Gate 51 side contract (IIP-0077 / DEC-159) specifying non-waivable <= 5.0% primary & C3b macrophage phagocytosis rules, GY-018 4-part lot identity scope, external QA waiver ledger custody, allowlisted reason codes, mandatory hypoxic/p10 floors, and Wave-6+ product-bridge policy.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "Gate 51 verification receipt (IIP-0077 / DEC-159, 28/28 self-tests)",
+    "path": "data/extracted/iip0077_cd47_phagocytosis_waiver_governance_verification_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic Gate 51 verification receipt (IIP-0077 / DEC-159) confirming 28/28 self-tests across non-waivable 10.0%/5.0% phagocytosis blocking, full measurement custody hashing, external QA ledger roster/revocation checks, Student-t n >= 6 parity, and Design-A topology bridge checks.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "IIP-0078 verification receipt (pw_base_scale interior grid & continuous-interval rank invariance)",
+    "path": "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic verification receipt (IIP-0078 / DEC-160, 15/15 checks) pinning the 15-point declared [0.05, 0.12] grid, 37-point exploratory [0.02, 0.20] grid, zero-gap continuous interval proof across all 479 feasible stacks, and live-verified lower crossover pw_crit = 0.003995.",
     "for": "Scientists and developers"
   },
   {
@@ -681,6 +717,24 @@
     "license": "Apache-2.0",
     "format": "Python",
     "what": "Unified pure-Python verifier auditing all 15 public Track 2 v2 artifacts, Gate 47–50 definitions, GY-041 parity, and Rule C3 quarantine hygiene on any exported public bundle.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "Gate 51 verifier script (IIP-0077 CD47 waiver & non-waivable phagocytosis)",
+    "path": "scripts/verify_iip0077_cd47_phagocytosis_waiver_governance.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Zero-assert pure-stdlib Gate 51 evaluator and self-test suite (28/28 tests) wrapping frozen scripts/wetlab_contract.py read-only to block phagocytosis waivers and enforce GY-018/external-ledger CD47 soft-cliff governance.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "IIP-0078 verifier script (pw_base_scale interior grid & continuous proof)",
+    "path": "scripts/verify_iip0078_pw_base_scale_rank_invariance.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Zero-assert pure-stdlib verifier (15/15 checks) replaying scripts/rank_islet1_stacks.py read-only across [0.05, 0.12] and [0.02, 0.20] and proving continuous rank-1 invariance over all 479 feasible stacks down to pw_crit = 0.003995.",
     "for": "Scientists and developers"
   },
   {

@@ -1,6 +1,36 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-10",
+    "title": "Interior grid & continuous proof that Design A stays #1 across pw_base_scale (IIP-0078)",
+    "summary": "Verifies that Design A remains ranked #1 of 2,160 candidates not only at the two ends of the declared [0.05, 0.12] range for the global scoring scale pw_base_scale, but at every interior point and continuously across both [0.05, 0.12] and the separately labeled exploratory [0.02, 0.20] interval (crossover only at 0.003995).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added deterministic interior-grid replay (15 declared and 37 exploratory points) plus a zero-gap continuous interval proof across all 479 feasible designs, wired into rendered facts, blueprint prose, OQ-007, and Downloads (DEC-160, +0.00 pp)."
+      }
+    ],
+    "contribution": "IIP-0078"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-10",
+    "title": "Non-waivable macrophage phagocytosis & independent QP governance for CD47 waivers (IIP-0077)",
+    "summary": "Closes a Stage-0 release loophole where a bare submitter-set waiver flag could bypass macrophage phagocytosis failures up to 10% or self-approve low resting CD47 lots. New Gate 51 makes macrophage phagocytosis strictly non-waivable (>5% point or upper95) and binds resting CD47 soft-cliff waivers to independent QA custody and repeat testing.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added release-authorizing Gate 51 (DEC-159, +0.00 pp live odds) making primary and C3b macrophage phagocytosis strictly non-waivable and requiring 4-part batch scope, external QA ledger verification, non-self QP approval, and repeat human donor assays."
+      },
+      {
+        "kind": "changed",
+        "text": "Normatively defined the CD47 waiver in the Stage-0 Execution Playbook, amended Idea Graveyard rule GY-018 in place (41 rules total), registered Gate 51 in the Master Stage-0 Gate Topology (21 gates), and updated OQ-001 and Downloads."
+      }
+    ],
+    "contribution": "IIP-0077"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-09",
     "title": "Track 2 v2 earned open-track odds (63.71% core / 66.87% staged), Thymoglobuline downside & GY-041 (IIP-0076)",
     "summary": "Updates the Open Track to Track 2 v2 earned-only models: 63.71% strictly drug-free across three locked designs (including Kyoto/CiRA licence-dependent X-Open-v2; 61.88% 2-arm no-X fallback) and 66.87% across five staged arms, with zero credit for four failed Wave-2 biologics and new rule GY-041. Track 1 (73.52%), Core (54.12%), and Design A (27%) stay unchanged.",

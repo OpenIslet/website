@@ -2150,5 +2150,63 @@
       "kind": "changed_blueprint",
       "note": "Updated Open Track to 63.71% core (61.88% no-X) and 66.87% staged zero-drug, adding Gate 50 & GY-041 (41 rules; zero failed-biologic credit) with Track 1 (73.52%) & Design A (27%) unchanged. Unvalidated Thymoglobuline graft models (66.76%–70.65% vs 64.18%–68.09% AE) stay separate from MELD-ATG (PMID 40976248, native C-peptide)."
     }
+  },
+  {
+    "id": "IIP-0077",
+    "date": "2026-12-09",
+    "decided": "2026-12-10",
+    "title": "The resting CD47 and phagocytosis release waiver can be self-approved with no audit trail",
+    "summary": "Shows that the lab release check for resting CD47 levels and macrophage engulfment accepts a bare submitter-set waiver flag with no independent reviewer, reason code, batch scope, or repeat evidence—letting lots with 10% macrophage attack pass while holding borderline 4.8% lots with wider error bars.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "shield",
+      "note": "Added release-authorizing Gate 51 (DEC-159, +0.00 pp live odds): macrophage phagocytosis (>5% point or upper95, including C3b) is now strictly non-waivable, while resting CD47 soft-cliff waivers require 4-part batch scope, an external QA ledger, independent QP sign-off, >=3-donor repeat assays, and functional screens."
+    }
+  },
+  {
+    "id": "IIP-0078",
+    "date": "2026-12-09",
+    "decided": "2026-12-10",
+    "title": "Only the endpoints were checked when testing whether Design A stays ranked #1",
+    "summary": "Points out that the scoring sensitivity test for the global scale factor pw_base_scale checked only the two ends of [0.05, 0.12] rather than interior values, and that the wider [0.02, 0.20] range cited in the blueprint text lacked a saved machine-readable verification grid or CI parity check.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Added full interior grid replay and a zero-gap continuous interval proof across all 479 feasible designs (DEC-160, +0.00 pp): Design A stays #1 at every point in [0.05, 0.12] and the separately labeled exploratory range [0.02, 0.20] (crossover only at 0.003995), pinned in rendered facts and CI parity checks."
+    }
   }
 ]
