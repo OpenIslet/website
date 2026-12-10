@@ -50,7 +50,15 @@ jobs:
         working-directory: website
       - run: npm ci --prefix connector
         working-directory: website
+      # sync-data --check compares the site with the science repository's working
+      # tree, including a ranking cache that the public export leaves out. It can
+      # only pass where that cache exists, so it is skipped on a public checkout.
+      # Run it locally before pushing (docs/UPDATING.md).
+      - run: python -m pip install -r requirements.txt
+        if: ${{ hashFiles('OpenIslet/data/extracted/islet1_candidate_stack_rankings.json') != '' }}
+        working-directory: OpenIslet
       - run: npm run sync-data -- --check
+        if: ${{ hashFiles('OpenIslet/data/extracted/islet1_candidate_stack_rankings.json') != '' }}
         working-directory: website
         env:
           PYTHONDONTWRITEBYTECODE: '1'
