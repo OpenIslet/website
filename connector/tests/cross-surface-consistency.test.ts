@@ -1,5 +1,5 @@
 // Checks that new wet-lab metadata keys, newly triaged genes, unified 10-design spec parity,
-// 41 graveyard rules, and dual-track four-hurdle computational odds propagate cleanly into the MCP bundle and tools.
+// 42 graveyard rules, and dual-track four-hurdle computational odds propagate cleanly into the MCP bundle and tools.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -145,13 +145,13 @@ describe('cross-surface propagation in the connector', () => {
     const ledger = readJson('contributions/ledger.json') as { records: Array<{ id: string }> };
 
     expect(gys).toHaveLength(10);
-    expect(publicRules).toHaveLength(41);
+    expect(publicRules).toHaveLength(42);
     expect(publicRules.map((r) => r.id)).toEqual(
       expect.arrayContaining([
         'GY-011', 'GY-012', 'GY-013', 'GY-014', 'GY-015', 'GY-016', 'GY-017',
         'GY-024', 'GY-025', 'GY-026', 'GY-027', 'GY-028', 'GY-029', 'GY-030',
         'GY-031', 'GY-032', 'GY-033', 'GY-034', 'GY-035', 'GY-036', 'GY-037',
-        'GY-038', 'GY-039', 'GY-040', 'GY-041',
+        'GY-038', 'GY-039', 'GY-040', 'GY-041', 'GY-042',
       ]),
     );
     expect(scores.pareto_by_edits).toHaveLength(8);

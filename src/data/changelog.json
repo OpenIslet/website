@@ -2,6 +2,23 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-10",
+    "title": "Shared PGK1_300 switch-promoter bounds, paired-clone Gate 48 audit & GY-042 (IIP-0080)",
+    "summary": "Discloses that both Track 2 v2 safety-switch layers share the identical 300-bp PGK1_300 promoter across all shielded open designs (live odds unchanged at +0.00 pp), ships an exact open-track correlation sensitivity & paired-clone Gate 48 verifier, amends OQ-012, adds revocable WARN rule GY-042 (42 rules total), and holds an EEF1A1_230_HARD_V2 swap strictly as a conditional Stage-0 contingency.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added revocable WARN rule GY-042 (42 rules total, DEC-162, +0.00 pp) and a pure-Python sensitivity verifier (39/39 checks) replaying Track 2 v2 across phi_inc in [0, 1] and all-couplings comonotone bounds (3-arm ZD 70.19% to 57.68% [56.98%]; 5-arm 73.09% to 61.00% [57.07%])."
+      },
+      {
+        "kind": "changed",
+        "text": "Disclosed PGK1_300 promoter sharing across Blueprint, Roadmap, Downloads, and OQ-012 (adding Anakök 2026 PMID 43082766, Yagyu 2016, and Wu 2014), mandated disaggregated per-layer, paired per-clone Day-60 Gate 48 checks, and kept EEF1A1_230_HARD_V2 as a conditional Stage-0 backup."
+      }
+    ],
+    "contribution": "IIP-0080"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-10",
     "title": "Complete 26-gate, 12-design master gate topology & permanent CI coverage checks (IIP-0079)",
     "summary": "Registers all five Open Track gates (Gates 46–50) and all six Open Track designs in the read-only Master Stage-0 Gate Topology alongside the six Reference Track designs (26 total gates across 12 published designs), adds route-aware and track-isolation firewalls, and enforces permanent bidirectional CI checks so new gates or designs cannot slip out.",
     "changes": [

@@ -2237,5 +2237,34 @@
       "badge": "signal",
       "note": "Registered Gates 46–50 and all six Open Track designs in the Master Stage-0 Gate Topology (26 gates across 12 published designs; DEC-161, +0.00 pp), added track isolation and domain firewalls, and installed permanent bidirectional CI registry-coverage checks across protocol docs and the blueprint registry."
     }
+  },
+  {
+    "id": "IIP-0080",
+    "date": "2026-12-10",
+    "decided": "2026-12-10",
+    "title": "Both open-track safety switches share the same PGK1_300 promoter and lack a correlation check",
+    "summary": "Shows that both Track 2 v2 safety switches (OSH-1a iCasp8 and OSH-2a OpenSwitch-2) share the identical 300-bp PGK1_300 promoter (38 CpGs) across all shielded open designs, which is unrepresented in the open-track odds model and could let methylation silence both layers together without per-layer, per-clone Gate 48 reporting.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Disclosed shared PGK1_300 switch-promoter bounds (DEC-162, +0.00 pp live odds), added revocable WARN rule GY-042 (42 rules total) and a standalone correlation-sensitivity & paired-clone Gate 48 verifier (39/39 checks), amended OQ-012, and held EEF1A1_230_HARD_V2 as a conditional Stage-0 swap contingency."
+    }
   }
 ]

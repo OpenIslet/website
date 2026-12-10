@@ -1,6 +1,6 @@
 // Guardrail #5: Idea Graveyard & Stage-0 Gate factual fidelity across website, roadmap, spec, OQs, and MCP bundle.
-// Cross-checks every GY-### citation against graveyard.json, locks exact semantic fidelity for GY-038..041 and Gate 38
-// in src/data/roadmap.ts, and enforces exact 41-rule count parity across repo, website, and connector bundle.
+// Cross-checks every GY-### citation against graveyard.json, locks exact semantic fidelity for GY-038..042 and Gate 38
+// in src/data/roadmap.ts, and enforces exact 42-rule count parity across repo, website, and connector bundle.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -14,7 +14,7 @@ const readJson = (rel) => JSON.parse(read(rel));
 test('every GY-### citation across roadmap, spec, openTrack, blueprint, and open-questions resolves to a real rule in graveyard.json', () => {
   const graveyard = readJson('src/data/graveyard.json');
   const validIds = new Set(graveyard.map((r) => r.id));
-  assert.equal(validIds.size, 41, `Expected 41 unique rules in src/data/graveyard.json, got ${validIds.size}`);
+  assert.equal(validIds.size, 42, `Expected 42 unique rules in src/data/graveyard.json, got ${validIds.size}`);
 
   const filesToScan = [
     'src/data/roadmap.ts',
@@ -34,7 +34,7 @@ test('every GY-### citation across roadmap, spec, openTrack, blueprint, and open
   assert.deepEqual(unknown, [], `Unknown GY-### rule citations found:\n- ${unknown.join('\n- ')}`);
 });
 
-test('src/data/roadmap.ts has exact factual fidelity on Gate 38 (iCasp9, NOT iCasp8) and GY-038..GY-041', () => {
+test('src/data/roadmap.ts has exact factual fidelity on Gate 38 (iCasp9, NOT iCasp8) and GY-038..GY-042', () => {
   const roadmap = read('src/data/roadmap.ts');
 
   // Gate 38 clause: must cite iCasp9 and MUST NOT cite iCasp8
@@ -75,11 +75,19 @@ test('src/data/roadmap.ts has exact factual fidelity on Gate 38 (iCasp9, NOT iCa
   assert.match(gy39Blob, /4A-OpenV3/, 'graveyard.json GY-039 must preserve Track 2 v2 4A-OpenV3 reconciliation');
 
   const previews = readJson('src/data/graveyard-previews.json');
-  for (let i = 1; i <= 41; i++) {
+  for (let i = 1; i <= 42; i++) {
     const id = `GY-${String(i).padStart(3, '0')}`;
     assert.ok(typeof previews[id] === 'string' && previews[id].trim().length > 10, `src/data/graveyard-previews.json missing curated plain-English preview for ${id}`);
   }
   assert.doesNotMatch(previews['GY-038'], /sensors?/i, 'graveyard-previews.json GY-038 must NOT mention sensors');
+
+  const gy42Card = siteGy.find((r) => r.id === 'GY-042');
+  assert.ok(gy42Card, 'Expected GY-042 in src/data/graveyard.json');
+  const gy42Blob = `${gy42Card.title} ${gy42Card.idea} ${gy42Card.why} ${gy42Card.instead}`;
+  assert.match(gy42Blob, /PGK1_300/, 'graveyard.json GY-042 must cite PGK1_300');
+  assert.match(gy42Blob, /EEF1A1_230_HARD_V2/, 'graveyard.json GY-042 must cite conditional EEF1A1_230_HARD_V2 backup');
+  assert.match(gy42Blob, /GY-002/, 'graveyard.json GY-042 must cite GY-002 for CDK1_300 exclusion');
+  assert.match(gy42Blob, /revocable/i, 'graveyard.json GY-042 must state revocable WARN status');
 
   // GY-040: 1.5 mm TMTD-alginate spheres, cross-linked zwitterionic networks, retired pirfenidone
   const gy40Match = roadmap.match(/GY-040\s*\([^)]*\)/);
@@ -93,9 +101,11 @@ test('src/data/roadmap.ts has exact factual fidelity on Gate 38 (iCasp9, NOT iCa
   assert.match(roadmap, /61\.88%/, 'src/data/roadmap.ts must cite Track 2 v2 61.88% 2-arm no-X odds');
   assert.match(roadmap, /66\.87%/, 'src/data/roadmap.ts must cite Track 2 v2 66.87% 5-arm staged odds');
   assert.match(roadmap, /Wave-2[\s\S]{0,60}biologics[\s\S]{0,60}GY-041/i, 'src/data/roadmap.ts must link failed Wave-2 biologics zero credit to GY-041');
+  assert.match(roadmap, /GY-042/, 'src/data/roadmap.ts must cite GY-042');
+  assert.match(roadmap, /PGK1_300/, 'src/data/roadmap.ts must disclose shared PGK1_300 switch promoter');
 });
 
-test('exact 41-rule Idea Graveyard count parity across idea_graveyard_v0.5.json, graveyard.json, release.json, registry, and MCP bundle', () => {
+test('exact 42-rule Idea Graveyard count parity across idea_graveyard_v0.5.json, graveyard.json, release.json, registry, and MCP bundle', () => {
   const sourceGy = readJson('src/data/idea_graveyard_v0.5.json');
   const siteGy = readJson('src/data/graveyard.json');
   const release = readJson('src/data/release.json');
@@ -107,15 +117,15 @@ test('exact 41-rule Idea Graveyard count parity across idea_graveyard_v0.5.json,
   const sourceTotal = gridCount + offGridCount;
 
   assert.equal(gridCount, 10, `Expected 10 grid rules in idea_graveyard_v0.5.json, got ${gridCount}`);
-  assert.equal(offGridCount, 31, `Expected 31 off-grid guardrails in idea_graveyard_v0.5.json, got ${offGridCount}`);
-  assert.equal(sourceTotal, 41, `Expected 41 total rules in idea_graveyard_v0.5.json, got ${sourceTotal}`);
-  assert.equal(siteGy.length, 41, `Expected 41 rules in src/data/graveyard.json, got ${siteGy.length}`);
-  assert.equal(release.counts.graveyardRules, 41);
+  assert.equal(offGridCount, 32, `Expected 32 off-grid guardrails in idea_graveyard_v0.5.json, got ${offGridCount}`);
+  assert.equal(sourceTotal, 42, `Expected 42 total rules in idea_graveyard_v0.5.json, got ${sourceTotal}`);
+  assert.equal(siteGy.length, 42, `Expected 42 rules in src/data/graveyard.json, got ${siteGy.length}`);
+  assert.equal(release.counts.graveyardRules, 42);
   assert.equal(release.counts.graveyardGridRules, 10);
-  assert.equal(release.counts.graveyardOffGridRules, 31);
-  assert.equal(registry.counts.graveyard_total, 41);
+  assert.equal(release.counts.graveyardOffGridRules, 32);
+  assert.equal(registry.counts.graveyard_total, 42);
 
-  for (let i = 1; i <= 41; i++) {
+  for (let i = 1; i <= 42; i++) {
     const id = `GY-${String(i).padStart(3, '0')}`;
     assert.ok(siteGy.some((r) => r.id === id), `src/data/graveyard.json missing ${id}`);
   }
@@ -123,8 +133,8 @@ test('exact 41-rule Idea Graveyard count parity across idea_graveyard_v0.5.json,
   const bundleRulesPath = join(root, 'connector/bundle/islet-1-draft/graveyard/rules.json');
   if (existsSync(bundleRulesPath)) {
     const bundleRules = JSON.parse(readFileSync(bundleRulesPath, 'utf8'));
-    assert.equal(bundleRules.length, 41, `connector/bundle/islet-1-draft/graveyard/rules.json expected 41 rules, got ${bundleRules.length}`);
-    for (const id of ['GY-038', 'GY-039', 'GY-040', 'GY-041']) {
+    assert.equal(bundleRules.length, 42, `connector/bundle/islet-1-draft/graveyard/rules.json expected 42 rules, got ${bundleRules.length}`);
+    for (const id of ['GY-038', 'GY-039', 'GY-040', 'GY-041', 'GY-042']) {
       assert.ok(bundleRules.some((r) => r.id === id), `MCP bundle graveyard/rules.json missing ${id}`);
     }
   }

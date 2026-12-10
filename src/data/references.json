@@ -1631,6 +1631,25 @@
     "year": 2015,
     "doi": "10.1038/nbt.3211"
   },
+  "26052521": {
+    "pmid": "26052521",
+    "title": "Development of an inducible caspase-9 safety switch for pluripotent stem cell-based therapies.",
+    "authors": [
+      "Wu C",
+      "Hong SG",
+      "Winkler T",
+      "Spencer DM",
+      "Jares A",
+      "Ichwan B",
+      "Nicolae A",
+      "Guo V",
+      "Larochelle A",
+      "Dunbar CE"
+    ],
+    "journal": "Mol Ther Methods Clin Dev",
+    "year": 2014,
+    "doi": "10.1038/mtm.2014.53"
+  },
   "26076035": {
     "pmid": "26076035",
     "title": "Urocortin3 mediates somatostatin-dependent negative feedback control of insulin secretion.",
@@ -5154,5 +5173,15 @@
     "journal": "Adv Sci (Weinh)",
     "year": 2026,
     "doi": "10.1002/advs.78124"
+  },
+  "43082766": {
+    "pmid": "43082766",
+    "title": "A Compact CBX3-Derived UCOE Lacking a Second Promoter Supports Sustained Reporter Expression in Human iPSC Cultures Undergoing Cardiomyocyte Differentiation.",
+    "authors": [
+      "Anakök ÖF"
+    ],
+    "journal": "Cells",
+    "year": 2026,
+    "doi": "10.3390/cells15222107"
   }
 }

@@ -38,8 +38,5 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
-  },
-  "overrides": {
-    "css-what": "^8.1.0"
   }
 }

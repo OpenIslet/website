@@ -5905,5 +5905,32 @@
     ],
     "journal": "Nat Biomed Eng",
     "year": 2019
+  },
+  "26052521": {
+    "title": "Development of an inducible caspase-9 safety switch for pluripotent stem cell-based therapies.",
+    "authors": [
+      "Wu C",
+      "Hong SG",
+      "Winkler T",
+      "Spencer DM",
+      "Jares A",
+      "Ichwan B",
+      "Nicolae A",
+      "Guo V",
+      "Larochelle A",
+      "Dunbar CE"
+    ],
+    "journal": "Mol Ther Methods Clin Dev",
+    "year": 2014,
+    "doi": "10.1038/mtm.2014.53"
+  },
+  "43082766": {
+    "title": "A Compact CBX3-Derived UCOE Lacking a Second Promoter Supports Sustained Reporter Expression in Human iPSC Cultures Undergoing Cardiomyocyte Differentiation.",
+    "authors": [
+      "Anakök ÖF"
+    ],
+    "journal": "Cells",
+    "year": 2026,
+    "doi": "10.3390/cells15222107"
   }
 }

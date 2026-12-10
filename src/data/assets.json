@@ -622,6 +622,15 @@
   },
   {
     "group": "check",
+    "title": "IIP-0080 verification receipt (Track 2 v2 shared PGK1_300 switch-promoter phi sensitivity & G48-02)",
+    "path": "data/extracted/iip0080_shared_switch_promoter_phi_sensitivity_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic verification receipt (IIP-0080 / DEC-162 / GY-042, 39/39 checks, +0.00 pp live odds) pinning direct DNA sequence-identity verification of 300-bp PGK1_300 (70.0% GC, 38 CpGs) across Track 2 v2 switches, exact phi_inc in [0, 1] and companion all-couplings comonotone bounds across all 10 non-AE Model 1b scenarios, and additive paired-clone G48-02 shadow self-tests.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
     "title": "Phase-1 Mega-Wave exact 2^24 portfolio & tri-state HOLD EV verification receipt (v1.5.0)",
     "path": "data/extracted/phase1_megawave_receipt.json",
     "license": "CC-BY-4.0",
@@ -735,6 +744,15 @@
     "license": "Apache-2.0",
     "format": "Python",
     "what": "Zero-assert pure-stdlib verifier (15/15 checks) replaying scripts/rank_islet1_stacks.py read-only across [0.05, 0.12] and [0.02, 0.20] and proving continuous rank-1 invariance over all 479 feasible stacks down to pw_crit = 0.003995.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "IIP-0080 verifier script (Track 2 v2 shared PGK1_300 phi sensitivity & G48-02 paired-clone audit)",
+    "path": "scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Zero-assert pure-stdlib verifier (39/39 checks) replaying frozen scripts/verify_track2_v2_open80.py read-only across phi_inc in [0, 1] and all-couplings comonotone bounds, auditing PGK1_300 / PD4 / BGH_PA sequence identity, and validating additive disaggregated per-layer paired-clone G48-02 reporting.",
     "for": "Scientists and developers"
   },
   {
