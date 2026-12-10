@@ -4,6 +4,8 @@ import { InMemoryTransport } from '@modelcontextprotocol/server';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import v8 from 'node:v8';
+import vm from 'node:vm';
 import { type Config, defaultConfig } from '../src/core/answer';
 import { Bundle } from '../src/core/bundle';
 import { FsStore } from '../src/node/fs-store';
@@ -38,4 +40,20 @@ export async function connect(config: Partial<Config> = {}) {
       await server.close();
     },
   };
+}
+
+let collect: (() => void) | undefined;
+
+/**
+ * Runs a full garbage collection, so that a heap reading taken right after it counts only memory still in use.
+ * Without it, `process.memoryUsage().heapUsed` also counts short-lived allocations that the runtime has not freed yet,
+ * and a before/after comparison changes from run to run with the timing of the runtime's own collections.
+ */
+export function forceGc(): void {
+  if (!collect) {
+    v8.setFlagsFromString('--expose-gc');
+    collect = vm.runInNewContext('gc') as () => void;
+  }
+  collect();
+  collect();
 }

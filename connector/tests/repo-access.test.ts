@@ -13,7 +13,7 @@ import { searchInFile } from '../src/core/repo';
 import { createConnectorServer } from '../src/server';
 import { FsStore } from '../src/node/fs-store';
 import type { Meta, RepoCatalogFile, RepoChunkManifest } from '../src/core/types';
-import { bundleDir, readJson } from './helpers';
+import { bundleDir, forceGc, readJson } from './helpers';
 
 const meta = readJson<Meta>('meta.json');
 const catalog = readJson<RepoCatalogFile>('repo', 'catalog.json');
@@ -205,6 +205,8 @@ describe('bounded MCP repo discovery and reading tools', () => {
     try {
       // Warm once so shared immutable generation cache is populated
       await client.callTool({ name: 'search_repo_docs', arguments: { query: 'Islet-SHIELD', limit: 4 } });
+      // The memory bound is on what these calls leave in use, so collect garbage before each heap reading.
+      forceGc();
       const heapBefore = process.memoryUsage().heapUsed;
       const t0 = performance.now();
       const tasks = Array.from({ length: 16 }, (_, i) => {
@@ -217,6 +219,7 @@ describe('bounded MCP repo discovery and reading tools', () => {
       });
       const results = await Promise.all(tasks);
       const elapsedMs = performance.now() - t0;
+      forceGc();
       const heapDeltaMb = (process.memoryUsage().heapUsed - heapBefore) / (1024 * 1024);
       for (const r of results) expect(r.isError).not.toBe(true);
       expect(elapsedMs).toBeLessThan(5000);
@@ -409,6 +412,8 @@ describe('bounded MCP repo discovery and reading tools', () => {
     const { client, close } = await openClient();
     try {
       const queries = ['iip0020_eval_summary', 'iip0020_hold_status', 'ALLOWED_CUFF_SERUM_CHALLENGE_STRATA', 'lot_release_readiness_tier'];
+      // The memory bound is on what these calls leave in use, so collect garbage before each heap reading.
+      forceGc();
       const heapBefore = process.memoryUsage().heapUsed;
       const t0 = performance.now();
       const tasks = Array.from({ length: 16 }, (_, i) =>
@@ -419,6 +424,7 @@ describe('bounded MCP repo discovery and reading tools', () => {
       );
       const results = await Promise.all(tasks);
       const elapsedMs = performance.now() - t0;
+      forceGc();
       const heapDeltaMb = (process.memoryUsage().heapUsed - heapBefore) / (1024 * 1024);
       for (const r of results) expect(r.isError).not.toBe(true);
       expect(elapsedMs).toBeLessThan(5000);
