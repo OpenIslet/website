@@ -2208,5 +2208,34 @@
       "badge": "signal",
       "note": "Added full interior grid replay and a zero-gap continuous interval proof across all 479 feasible designs (DEC-160, +0.00 pp): Design A stays #1 at every point in [0.05, 0.12] and the separately labeled exploratory range [0.02, 0.20] (crossover only at 0.003995), pinned in rendered facts and CI parity checks."
     }
+  },
+  {
+    "id": "IIP-0079",
+    "date": "2026-12-10",
+    "decided": "2026-12-10",
+    "title": "Open-track gates 46–50 and all six open designs were missing from the master gate topology",
+    "summary": "Shows that the master Stage-0 gate topology listed only the six Reference Track designs and omitted all five Open Track gates (Gates 46–50) and all six Open Track designs. Because the checker only verified self-declared counts rather than scanning protocol files and the blueprint registry, those omissions passed without error.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Registered Gates 46–50 and all six Open Track designs in the Master Stage-0 Gate Topology (26 gates across 12 published designs; DEC-161, +0.00 pp), added track isolation and domain firewalls, and installed permanent bidirectional CI registry-coverage checks across protocol docs and the blueprint registry."
+    }
   }
 ]

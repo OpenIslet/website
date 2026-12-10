@@ -2,6 +2,23 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-10",
+    "title": "Complete 26-gate, 12-design master gate topology & permanent CI coverage checks (IIP-0079)",
+    "summary": "Registers all five Open Track gates (Gates 46–50) and all six Open Track designs in the read-only Master Stage-0 Gate Topology alongside the six Reference Track designs (26 total gates across 12 published designs), adds route-aware and track-isolation firewalls, and enforces permanent bidirectional CI checks so new gates or designs cannot slip out.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Registered Gates 46–50, 13 sub-gates, and all six Open Track designs in the Master Stage-0 Gate Topology (DEC-161, +0.00 pp), with permanent bidirectional CI checks against protocol docs, the blueprint registry, and Open Track receipts."
+      },
+      {
+        "kind": "changed",
+        "text": "Hardened shadow verification with passive vs active-oxygen Gate 47 routing, Gate 48 diploid site checks, Gate 49 editor locks, Gate 50/30 Thymoglobuline coupling, and bidirectional Track 1/Track 2 firewalls, updating Downloads and spec docs."
+      }
+    ],
+    "contribution": "IIP-0079"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-10",
     "title": "Interior grid & continuous proof that Design A stays #1 across pw_base_scale (IIP-0078)",
     "summary": "Verifies that Design A remains ranked #1 of 2,160 candidates not only at the two ends of the declared [0.05, 0.12] range for the global scoring scale pw_base_scale, but at every interior point and continuously across both [0.05, 0.12] and the separately labeled exploratory [0.02, 0.20] interval (crossover only at 0.003995).",
     "changes": [

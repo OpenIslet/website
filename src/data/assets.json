@@ -577,20 +577,20 @@
   },
   {
     "group": "check",
-    "title": "Master Stage-0 Gate Topology registry (DEC-150 / DEC-159 shadow mode, v0.9.1)",
+    "title": "Master Stage-0 Gate Topology registry (DEC-150 / DEC-159 / DEC-161 shadow mode, v0.9.1)",
     "path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Read-only shadow-mode machine-readable Stage-0 Master Gate Topology registry (DEC-150 / DEC-159; release_authorizing = false; +0.00 pp live odds) unifying all 19 Stage-0 companion gates (including Gate 51) and 2 frozen core gates across Arms A, B, X, Y, D, and Z with DAG edges, Design-A firewall, wrapped-gate non-bypassability, and scope non-promotion rules.",
+    "what": "Read-only shadow-mode machine-readable Stage-0 Master Gate Topology registry (DEC-150 / DEC-159 / DEC-161; release_authorizing = false; +0.00 pp live odds) unifying all 24 Stage-0 companion gates (including Gates 46–51) and 2 frozen core gates across all 12 published designs (6 Reference Track + 6 Open Track) with DAG edges, Design-A firewall, bidirectional Track 1/Track 2 isolation, wrapped-gate non-bypassability, and scope non-promotion rules.",
     "for": "Scientists and developers"
   },
   {
     "group": "check",
-    "title": "Master Stage-0 Gate Topology verification receipt (DEC-150 / DEC-159 shadow mode)",
+    "title": "Master Stage-0 Gate Topology verification receipt (DEC-150 / DEC-159 / DEC-161 shadow mode)",
     "path": "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150 / DEC-159), confirming acyclic 21-gate DAG integrity, 6-arm manifest parity, frozen wetlab_contract.py SHA-256 invariance, and 30/30 cross-envelope shadow bundle checks under -B and -O -B.",
+    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150 / DEC-159 / DEC-161), confirming acyclic 26-gate DAG integrity, 12-design registry parity, bidirectional disk/inline-IIP gate coverage, frozen wetlab_contract.py SHA-256 invariance, and 38/38 cross-envelope shadow bundle checks under -B and -O -B.",
     "for": "Scientists and developers"
   },
   {
@@ -735,6 +735,15 @@
     "license": "Apache-2.0",
     "format": "Python",
     "what": "Zero-assert pure-stdlib verifier (15/15 checks) replaying scripts/rank_islet1_stacks.py read-only across [0.05, 0.12] and [0.02, 0.20] and proving continuous rank-1 invariance over all 479 feasible stacks down to pw_crit = 0.003995.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "Master Stage-0 Gate Topology verifier script (DEC-150 / DEC-159 / DEC-161)",
+    "path": "scripts/verify_stage0_master_gate_topology.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Zero-assert pure-stdlib read-only shadow-mode verifier (38/38 self-tests) enforcing acyclic 26-gate DAG integrity, bidirectional disk/inline-IIP gate coverage, 12-design registry parity, and bidirectional Track 1/Track 2 firewalls.",
     "for": "Scientists and developers"
   },
   {
