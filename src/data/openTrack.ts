@@ -395,7 +395,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
     specAnchor: 'spec-open-n',
     plateId: 'open-n',
     aim: 'One shared off-the-shelf donor bank built without commercial CRISPR, patented cloaks or university licences—aimed at broad global access once lab checks pass.',
-    risk: 'Removing HLA flags without commercial cloaks makes natural-killer escape a key lab test (GY-009) alongside indirect autoimmune attack (GY-010); failed biologics earn zero credit (GY-041).',
+    risk: 'Removing HLA flags with zero NK or macrophage cloak makes primary human natural-killer and macrophage survival a required lab check (Gate 52, GY-043, OQ-021) alongside indirect autoimmune attack (GY-010); failed biologics earn zero credit (GY-041).',
     rows: [
       { name: 'B2M & CIITA genes', sub: 'Switched off with CRISPR-free OpenFokI-Het-v1', marks: 'npsxnn' },
       { name: 'OSH-1a / 1b (chr 20)', sub: 'Primary safety switch (iCasp8) + VTCN1 T-cell brake', marks: 'nnsnpp' },

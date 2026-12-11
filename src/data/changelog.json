@@ -1,6 +1,23 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-11",
+    "title": "Gate 52 NK & macrophage check for cloak-free Open-N, H2 sensitivity & GY-043 / OQ-021 (IIP-0081)",
+    "summary": "Adds companion Gate 52 for cloak-free Open-N and Arm-Z-Open-EP (paired resting and IFN-gamma NK cytotoxicity across >= 6 CMV-serotyped donors plus non-waivable macrophage phagocytosis; live odds unchanged at +0.00 pp), discloses H2 sensitivity (2.85x steeper in 2-arm no-X), adds revocable WARN rule GY-043 (43 rules total), opens OQ-021, and fixes Open-N's GY-009 citation.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added Gate 52 (27 gates across 12 designs, DEC-163, +0.00 pp), revocable WARN rule GY-043 (43 rules total), and a pure-Python verifier (52/52 checks) replaying exact H2 sensitivity (3-arm 63.71% to 59.63%; 2-arm no-X 61.88% to 50.25%) and confirming 63.71%/59.28% receipt parity."
+      },
+      {
+        "kind": "changed",
+        "text": "Opened OQ-021 for cloak-free Open-N NK and macrophage survival, replaced Open-N's misplaced GY-009 citation with Gate 52 and GY-043, and published the Gate 52 protocol, receipt, and verifier in Downloads while holding pre-lab H2 unchanged pending empirical bench plates."
+      }
+    ],
+    "contribution": "IIP-0081"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-10",
     "title": "Shared PGK1_300 switch-promoter bounds, paired-clone Gate 48 audit & GY-042 (IIP-0080)",
     "summary": "Discloses that both Track 2 v2 safety-switch layers share the identical 300-bp PGK1_300 promoter across all shielded open designs (live odds unchanged at +0.00 pp), ships an exact open-track correlation sensitivity & paired-clone Gate 48 verifier, amends OQ-012, adds revocable WARN rule GY-042 (42 rules total), and holds an EEF1A1_230_HARD_V2 swap strictly as a conditional Stage-0 contingency.",

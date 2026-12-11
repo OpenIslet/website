@@ -1,5 +1,21 @@
 [
   {
+    "id": "GY-043",
+    "source": "OFFGRID_GUARD_032_",
+    "title": "Relying on cloak-free class-I-null open designs (Open-N / Arm-Z-Open-EP) without primary human NK and macrophage clearance (revocable WARN)",
+    "tests": [
+      "2",
+      "3"
+    ],
+    "idea": "Rely on an HLA class-I-null (B2M-/- CIITA-/-) Open Track design carrying zero NK-inhibitory and zero macrophage-inhibitory cloak ligands (Open-N / O-Null-v2 in the Tier-1 core or Arm-Z-Open-EP at Tier 2; zero CD47, HLA-E, HLA-G, or retained HLA-C) without passing paired resting and IFN-gamma-primed primary human NK cytotoxicity plus non-waivable macrophage phagocytosis testing (Gate 52 / GATE-46-ONULL), or score it above cloaked designs on Hurdle 2 without empirical plate data.",
+    "why": "Direct audit of the unified spec and master gate topology (IIP-0081 / DEC-163) confirmed that Open-N (O-Null-v2) is the sole Tier-1 locked core Open Track arm that deletes B2M (which also removes endogenous surface HLA-E, Parent 2021 PMID 34407395) with zero NK-inhibitory or macrophage-inhibitory cloak, yet previously held H2 = 80% (> Reference Design A's 78%, which carries HLA-E + CD47 + Gates 38 & 51) with zero NK or phagocytosis gate (Gate 51 is forbidden on CD47-free Open Track; Gate 46 covered Open-S, Open-M, and cuff arms only; and Open-N's prior citation to GY-009 pointed to a Reference-Track B2M-exon-1 HLA-E + CD47 cassette that Open-N does not build). Primary missing-self NK evidence (Gornalusse 2017 PMID 28504668; Chimienti 2022 PMID 36170817; Zhang 2025 PMID 39368806; Koenig 2019 PMID 31767837) and UP421's explicit CD47 overexpression (Carlsson 2025 PMID 40757665) sit alongside resting-null / activating-ligand / humanized-mouse counter-evidence (Parent 2021; Bogomiakova 2023 PMID 37038186; Chang 2026 PMID 42518355; plus B2M-free HLA-G caution Zhao 2013 PMID 23228393). Reconciling published 63.71% / 59.28% exactly to ws7_open80_receipt.json (63.7079 / 59.2798), exact H2 sensitivity shows 3-Arm Core moves 63.71% -> 63.61% (0.78) -> 62.69% (0.60) -> 61.67% (0.40) -> 59.63% (0.00), while 2-Arm No-X moves 61.88% -> 61.59% -> 58.97% -> 56.07% -> 50.25% (2.85x steeper exposure), and 5-Arm Staged moves 66.87% -> 66.79% -> 65.99% -> 65.03% -> 62.84% (joint H2 = 0.60 & GY-042 phi = 0.75: 59.65% 3-Arm / 57.36% No-X). Precautionary revocable WARN with zero scoring penalty and +0.00 pp live odds impact.",
+    "check": "Run verify_iip0081_onull_innate_gate_and_h2_sensitivity.py --check (52/52 fail-closed self-tests, A10 parity, exact H2 x phi_inc sensitivity) and execute Gate 52 (GATE-46-ONULL) on a physical Stage-7 O-Null-v2 / Arm-Z-Open-EP lot: paired resting and IFN-gamma-primed primary human NK cytotoxicity across n >= 6 CMV-serotyped donors (>= 2 CMV+, >= 2 CMV-; empirical & reported mean <= 15.0%, one-sided Student-t U95 <= 20.0%), non-waivable primary human macrophage phagocytosis across n >= 3 donors (<= 10.0% mean, <= 15.0% U95), >= 30% positive-control lysis, isogenic WT comparator, residual surface HLA-ABC and HLA-E < 2.0%, and complete NK-subset / activating-ligand (PVR, NECTIN2, MICA, B7-H3) stratifications.",
+    "instead": "Hold live pre-lab Track 2 v2 odds flat (+0.00 pp) while gating Open-N and Arm-Z-Open-EP on Gate 52 (OQ-021); revoke GY-043 via follow-on IIP upon empirical bench clearance, or adjust H2 / evaluate counsel-cleared remedy options separating FTO-13 barred cloaks (CD47, CD64t, NLRC5/RFXANK/TAP1, B2M+PD-L1, pending SERPINB9; GY-041 retired biologics) from FTO-14 (UW B2M/HLA-II ~2032/2033 expiry, optional academic or post-2033 B2M-locus HLA-E; Kyoto/CiRA HLA-C) and license-free activating-ligand KO comparators (PVR, NECTIN2, B7-H3; subject to GY-037).",
+    "added": "2026-12-11",
+    "version": "v0.8.0",
+    "contribution": "IIP-0081"
+  },
+  {
     "id": "GY-042",
     "source": "OFFGRID_GUARD_031_",
     "title": "Crediting dual safety switches sharing the identical PGK1_300 promoter as independent without paired per-clone correlation data (revocable WARN)",

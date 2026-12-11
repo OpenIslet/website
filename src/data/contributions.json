@@ -2266,5 +2266,34 @@
       "badge": "signal",
       "note": "Disclosed shared PGK1_300 switch-promoter bounds (DEC-162, +0.00 pp live odds), added revocable WARN rule GY-042 (42 rules total) and a standalone correlation-sensitivity & paired-clone Gate 48 verifier (39/39 checks), amended OQ-012, and held EEF1A1_230_HARD_V2 as a conditional Stage-0 swap contingency."
     }
+  },
+  {
+    "id": "IIP-0081",
+    "date": "2026-12-11",
+    "decided": "2026-12-11",
+    "title": "Cloak-free Open-N lacks an NK and macrophage gate while scoring higher on Hurdle 2 than Design A",
+    "summary": "Shows that Open-N (O-Null-v2) deletes class I HLA with zero NK or macrophage cloak yet held an 80% Hurdle-2 score (above Design A's 78%) with no NK or phagocytosis release check, while its public card cited unrelated rule GY-009 and FTO-13 was misread as barring HLA-E.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Added companion Gate 52 (DEC-163, +0.00 pp live odds) requiring paired resting and IFN-gamma NK tests (>= 6 CMV-serotyped donors) plus non-waivable macrophage phagocytosis on Open-N and Arm-Z-Open-EP, added revocable WARN rule GY-043 (43 rules total), opened OQ-021, fixed Open-N's GY-009 link, and published exact H2 sensitivity."
+    }
   }
 ]

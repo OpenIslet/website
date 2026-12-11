@@ -807,5 +807,41 @@
     "status": "open",
     "added": "2026-11-12",
     "since": "v0.8.0"
+  },
+  {
+    "id": "OQ-021",
+    "title": "Can cloak-free class-I-null Open-N (O-Null-v2) islets survive primary human NK cells and macrophages without an inhibitory cloak ligand?",
+    "plain": "Open-N deletes donor HLA class I and II flags without adding CD47, HLA-E, HLA-G or retained HLA-C, yet scored 80% on Hurdle 2—above cloaked Design A's 78%—without a dedicated natural-killer or macrophage test. New companion Gate 52 now requires paired resting and interferon-primed human NK tests across at least six CMV-serotyped donors plus non-waivable macrophage phagocytosis testing before Open-N or Arm-Z-Open-EP can advance.",
+    "detail": "Raised in IIP-0081 (DEC-163 / Gate 52 [GATE-46-ONULL] / GY-043). Direct audit of blueprint_spec_registry.json and stage0_master_gate_topology_v0.9.1.json confirmed that Open-N (O-Null-v2) is the sole tier1_locked_core Open Track arm that is B2M-/- CIITA-/- with zero NK-inhibitory or macrophage-inhibitory cloak ligands (same cloak-free chassis at Tier 2 for Arm-Z-Open-EP), yet both held H2 = 80% (> Reference Design A's 78%, which carries HLA-E + CD47 + Gates 38 & 51) with zero prior NK or phagocytosis gate (Gate 51 is forbidden on CD47-free Open Track; Gate 46 previously covered Open-S, Open-M, and cuff arms only). Removing B2M eliminates endogenous surface HLA-E (Parent et al. 2021 PMID 34407395, reporting IFN-gamma-conditional missing-self susceptibility alongside a resting null); Gornalusse 2017 (PMID 28504668), Chimienti 2022 (PMID 36170817, NKG2C+/CD16-dim divergence), Zhang 2025 (PMID 39368806, CMV+ adaptive NK escape), and Koenig 2019 (PMID 31767837, human missing-self vascular rejection) document missing-self NK killing; Carlsson 2025 (PMID 40757665, UP421) achieved zero-IS human survival explicitly with B2M/CIITA KO plus CD47 overexpression rather than a cloak-free chassis; while Bogomiakova 2023 (PMID 37038186, activating-ligand imbalance) and Chang 2026 (PMID 42518355, humanized-mouse counter-arms) provide balanced mechanistic context and Zhao 2013 (PMID 23228393) flags B2M-free HLA-G activation risk on O-miR-Open. Exact replay in scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py reconciles published Tier-1 3-Arm Core 63.71% modular / 59.28% locked directly to ws7_open80_receipt.json (63.7079 / 59.2798; 0.000000 pp drift) and bounds H2 in [0.80, 0.00] x phi_inc in [0.00, 1.00]: 3-Arm Core shifts 63.71% -> 63.61% (ordinal cap H2 = 0.78) -> 62.69% (H2 = 0.60) -> 61.67% (H2 = 0.40) -> 59.63% (H2 = 0.00; -0.5099 pp/0.10 H2), whereas 2-Arm No-X shifts 61.88% -> 61.59% -> 58.97% -> 56.07% -> 50.25% (-1.4534 pp/0.10 H2; 2.85x steeper exposure when Kyoto/CiRA licence-dependent Open-C is absent), and joint H2 = 0.60 with GY-042 phi_inc = 0.75 yields 59.65% (3-Arm) / 57.36% (2-Arm No-X). If Stage-0 Gate 52 plates fail, remedy-space branching separates FTO-13 barred cloaks (CD47, CD64t, NLRC5/RFXANK/TAP1, B2M+PD-L1, pending SERPINB9; plus GY-041 retired biologics) from FTO-14 (UW B2M/HLA-II ~2032/2033 expiry, optional academic or post-2033 B2M-locus HLA-E pending counsel; Kyoto/CiRA HLA-C) and license-free activating-ligand knockouts (B7-H3/CD276, PVR/CD155, NECTIN2; subject to Zhang 2025 T-cell conflict and GY-037 beta-cell safety checks).",
+    "tests": [
+      "2A",
+      "3"
+    ],
+    "designs": [
+      "Open-N",
+      "Arm-Z-Open-EP"
+    ],
+    "rules": [
+      "GY-043",
+      "GY-042",
+      "GY-041",
+      "GY-037"
+    ],
+    "pmids": [
+      "34407395",
+      "28504668",
+      "36170817",
+      "39368806",
+      "42518355",
+      "31767837",
+      "37038186",
+      "23228393",
+      "40757665"
+    ],
+    "settle": "Run a single physical Stage-7 O-Null-v2 (and Arm-Z-Open-EP) Gate 52 plate against isogenic WT and HLA-E+ comparators across n >= 6 CMV-serotyped primary human NK donors (>= 2 CMV+, >= 2 CMV-) in both resting and IFN-gamma-primed arms (empirical and reported mean <= 15.0%, one-sided Student-t U95 <= 20.0%, effector positive control >= 30.0%, residual surface HLA-ABC and HLA-E < 2.0%), paired non-waivable primary human macrophage phagocytosis on the same lot across n >= 3 donors (<= 10.0% mean, <= 15.0% U95), and mandatory subset/activating-ligand stratifications (NKG2A+/NKG2C-, NKG2C+/NKG2A-, CD16+/CD16-dim, CMV+/CMV-, PVR/CD155, NECTIN2, MICA, B7-H3); revoke GY-043 via follow-on IIP upon empirical clearance or branch H2 downward / activate a counsel-cleared cloak or activating-ligand-KO comparator.",
+    "source": "Concise specification section 9; Gate 52 (GATE-46-ONULL); rules GY-043, GY-042, GY-041 and GY-037; IIP-0081",
+    "status": "open",
+    "added": "2026-12-11",
+    "since": "v0.8.0"
   }
 ]

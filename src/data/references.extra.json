@@ -119,6 +119,17 @@
     "year": 1998,
     "doi": "10.1128/MCB.18.11.6387"
   },
+  "10390227": {
+    "title": "Single-dose pharmacokinetics and safety of abacavir (1592U89), zidovudine, and lamivudine administered alone and in combination in adults with human immunodeficiency virus infection.",
+    "authors": [
+      "Wang LH",
+      "Chittick GE",
+      "McDowell JA"
+    ],
+    "journal": "Antimicrob Agents Chemother",
+    "year": 1999,
+    "doi": "10.1128/AAC.43.7.1708"
+  },
   "10428963": {
     "title": "Kinetics and peptide dependency of the binding of the inhibitory NK receptor CD94/NKG2-A and the activating receptor CD94/NKG2-C to HLA-E.",
     "authors": [
@@ -240,6 +251,15 @@
     "year": 2000,
     "doi": ""
   },
+  "10655528": {
+    "title": "A novel subtype of type 1 diabetes mellitus characterized by a rapid onset and an absence of diabetes-related antibodies. Osaka IDDM Study Group.",
+    "authors": [
+      "Imagawa A"
+    ],
+    "journal": "N Engl J Med",
+    "year": 2000,
+    "doi": ""
+  },
   "10656833": {
     "title": "Active and inhibited human catalase structures: ligand and NADPH binding and catalytic mechanism.",
     "authors": [
@@ -287,6 +307,14 @@
     "year": 2000,
     "doi": "10.1128/jvi.74.21.10153-10164.2000"
   },
+  "11242052": {
+    "title": "A conserved XIAP-interaction motif in caspase-9 and Smac/DIABLO regulates caspase activity and apoptosis.",
+    "authors": [
+      "Srinivasula SM"
+    ],
+    "journal": "Nature",
+    "year": 2001
+  },
   "11325591": {
     "title": "The three-dimensional structure of human granzyme B compared to caspase-3, key mediators of cell death with cleavage specificity for aspartic acid in P1.",
     "authors": [
@@ -329,6 +357,14 @@
     "journal": "Proc Natl Acad Sci U S A",
     "year": 2002,
     "doi": "10.1073/pnas.102179399"
+  },
+  "12031968": {
+    "title": "cFLIP protein prevents tumor necrosis factor-alpha-mediated induction of caspase-8-dependent apoptosis in insulin-secreting betaTc-Tet cells.",
+    "authors": [
+      "Cottet S"
+    ],
+    "journal": "Diabetes",
+    "year": 2002
   },
   "12370285": {
     "title": "Regulation of gene expression by internal ribosome entry sites or cryptic promoters: the eIF4G story.",
@@ -407,6 +443,14 @@
     "year": 2003,
     "doi": "10.1126/science.1079469"
   },
+  "12853576": {
+    "title": "Human inhibitory receptors Ig-like transcript 2 (ILT2) and ILT4 compete with CD8 for MHC class I binding and bind preferentially to HLA-G.",
+    "authors": [
+      "Shiroishi M"
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2003
+  },
   "12879249": {
     "title": "Insulin granule dynamics in pancreatic beta cells.",
     "authors": [
@@ -454,6 +498,19 @@
     "journal": "Mol Cell Biochem",
     "year": 2004,
     "doi": "10.1023/b:mcbi.0000026059.56089.e4"
+  },
+  "15371631": {
+    "title": "Phosphorylation of thymidine and AZT in heart mitochondria: elucidation of a novel mechanism of AZT cardiotoxicity.",
+    "authors": [
+      "McKee EE",
+      "Bentley AT",
+      "Hatch M",
+      "Gingerich J",
+      "Susan-Resiga D"
+    ],
+    "journal": "Cardiovasc Toxicol",
+    "year": 2004,
+    "doi": "10.1385/ct:4:2:155"
   },
   "15538371": {
     "title": "A pancreatic islet-specific microRNA regulates insulin secretion.",
@@ -509,6 +566,36 @@
     "journal": "J Immunol",
     "year": 2005,
     "doi": "10.4049/jimmunol.175.7.4528"
+  },
+  "16305801": {
+    "title": "Entropically driven MHC class I recognition by human inhibitory receptor leukocyte Ig-like receptor B1 (LILRB1/ILT2/CD85j).",
+    "authors": [
+      "Shiroishi M"
+    ],
+    "journal": "J Mol Biol",
+    "year": 2006
+  },
+  "16455647": {
+    "title": "Efficient leukocyte Ig-like receptor signaling and crystal structure of disulfide-linked HLA-G dimer.",
+    "authors": [
+      "Shiroishi M"
+    ],
+    "journal": "J Biol Chem",
+    "year": 2006
+  },
+  "16571074": {
+    "title": "Physiologic oxygen enhances human embryonic stem cell clonal recovery and reduces chromosomal abnormalities.",
+    "authors": [
+      "Forsyth NR",
+      "Musio A",
+      "Vezzoni P",
+      "Simpson AH",
+      "Noble BS",
+      "McWhir J"
+    ],
+    "journal": "Cloning Stem Cells",
+    "year": 2006,
+    "doi": "10.1089/clo.2006.8.16"
   },
   "16897713": {
     "title": "Arenicola marina extracellular hemoglobin: a new promising blood substitute.",
@@ -658,6 +745,18 @@
     "journal": "J Clin Endocrinol Metab",
     "year": 2008,
     "doi": "10.1210/jc.2008-0673"
+  },
+  "18838591": {
+    "title": "Development of an optimized dose for coformulation of zidovudine with drugs that select for the K65R mutation using a population pharmacokinetic and enzyme kinetic simulation model.",
+    "authors": [
+      "Hurwitz SJ",
+      "Asif G",
+      "Kivel NM",
+      "Schinazi RF"
+    ],
+    "journal": "Antimicrob Agents Chemother",
+    "year": 2008,
+    "doi": "10.1128/AAC.00054-08"
   },
   "19074987": {
     "title": "Reduced adipose tissue oxygenation in human obesity: evidence for rarefaction, macrophage chemotaxis, and inflammation without an angiogenic response.",
@@ -1135,6 +1234,20 @@
     "year": 2011,
     "doi": "10.1056/NEJMoa1106152"
   },
+  "22273576": {
+    "title": "Cell fate control gene therapy based on engineered variants of human deoxycytidine kinase.",
+    "authors": [
+      "Neschadim A",
+      "Wang JC",
+      "Sato T",
+      "Fowler DH",
+      "Lavie A",
+      "Medin JA"
+    ],
+    "journal": "Mol Ther",
+    "year": 2012,
+    "doi": "10.1038/mt.2011.298"
+  },
   "22371586": {
     "title": "Preventing hypoxia-induced cell death in beta cells and islets via hydrolytically activated, oxygen-generating biomaterials.",
     "authors": [
@@ -1268,6 +1381,22 @@
     "year": 2012,
     "doi": "10.1038/cddis.2012.158"
   },
+  "23186165": {
+    "title": "Comparison of different suicide-gene strategies for the safety improvement of genetically manipulated T cells.",
+    "authors": [
+      "Marin V",
+      "Cribioli E",
+      "Philip B",
+      "Tettamanti S",
+      "Pizzitola I",
+      "Biondi A",
+      "Biagi E",
+      "Pule M"
+    ],
+    "journal": "Hum Gene Ther Methods",
+    "year": 2012,
+    "doi": "10.1089/hgtb.2012.050"
+  },
   "23190609": {
     "title": "Necrostatin-1 analogues: critical issues on the specificity, activity and in vivo use in experimental disease models.",
     "authors": [
@@ -1291,6 +1420,18 @@
     "journal": "Cell Death Dis",
     "year": 2012,
     "doi": "10.1038/cddis.2012.176"
+  },
+  "23228393": {
+    "title": "β2-Microglobulin-free HLA-G activates natural killer cells by increasing cytotoxicity and proinflammatory cytokine production.",
+    "authors": [
+      "Zhao L",
+      "Purandare B",
+      "Zhang J",
+      "Hantash BM"
+    ],
+    "journal": "Hum Immunol",
+    "year": 2013,
+    "doi": "10.1016/j.humimm.2012.11.022"
   },
   "23274902": {
     "title": "Alloantibody and autoantibody monitoring predicts islet transplantation outcome in human type 1 diabetes.",
@@ -1316,6 +1457,14 @@
     "journal": "Diabetes",
     "year": 2013,
     "doi": "10.2337/db12-1258"
+  },
+  "23307570": {
+    "title": "A ubiquitous chromatin opening element prevents transgene silencing in pluripotent stem cells and their differentiated progeny.",
+    "authors": [
+      "Pfaff N"
+    ],
+    "journal": "Stem Cells",
+    "year": 2013
   },
   "23416052": {
     "title": "Human complement receptor type 1/CD35 is an Epstein-Barr Virus receptor.",
@@ -1370,6 +1519,29 @@
     "journal": "Lancet",
     "year": 2013,
     "doi": "10.1016/S0140-6736(13)60023-9"
+  },
+  "23616575": {
+    "title": "Rational engineering of a minimized immune inhibitor with unique triple-targeting properties.",
+    "authors": [
+      "Schmidt CQ"
+    ],
+    "journal": "J Immunol",
+    "year": 2013
+  },
+  "23633667": {
+    "title": "Harnessing autophagy for cell fate control gene therapy.",
+    "authors": [
+      "Felizardo TC",
+      "Foley J",
+      "Steed K",
+      "Dropulic B",
+      "Amarnath S",
+      "Medin JA",
+      "Fowler DH"
+    ],
+    "journal": "Autophagy",
+    "year": 2013,
+    "doi": "10.4161/auto.24639"
   },
   "23698740": {
     "title": "The immunogenicity of virus-derived 2A sequences in immunocompetent individuals.",
@@ -1428,6 +1600,19 @@
     "journal": "Biomed Microdevices",
     "year": 2014,
     "doi": "10.1007/s10544-013-9808-2"
+  },
+  "24194950": {
+    "title": "The engineered thymidylate kinase (TMPK)/AZT enzyme-prodrug axis offers efficient bystander cell killing for suicide gene therapy of cancer.",
+    "authors": [
+      "Sato T",
+      "Neschadim A",
+      "Lavie A",
+      "Yanagisawa T",
+      "Medin JA"
+    ],
+    "journal": "PLoS One",
+    "year": 2013,
+    "doi": "10.1371/journal.pone.0078711"
   },
   "24222351": {
     "title": "Resident macrophages mediate islet amyloid polypeptide-induced islet IL-1β production and β-cell dysfunction.",
@@ -1531,6 +1716,22 @@
     "journal": "Genome Res",
     "year": 2014,
     "doi": "10.1101/gr.164913.113"
+  },
+  "24550292": {
+    "title": "Monoclonal antibody blocking the recognition of an insulin peptide-MHC complex modulates type 1 diabetes.",
+    "authors": [
+      "Zhang L",
+      "Crawford F",
+      "Yu L",
+      "Michels A",
+      "Nakayama M",
+      "Davidson HW",
+      "Kappler JW",
+      "Eisenbarth GS"
+    ],
+    "journal": "Proc Natl Acad Sci U S A",
+    "year": 2014,
+    "doi": "10.1073/pnas.1323436111"
   },
   "24582600": {
     "title": "Oxygen supply to encapsulated therapeutic cells.",
@@ -1805,6 +2006,24 @@
     "year": 2015,
     "doi": "10.1038/nbt.3211"
   },
+  "26052521": {
+    "title": "Development of an inducible caspase-9 safety switch for pluripotent stem cell-based therapies.",
+    "authors": [
+      "Wu C",
+      "Hong SG",
+      "Winkler T",
+      "Spencer DM",
+      "Jares A",
+      "Ichwan B",
+      "Nicolae A",
+      "Guo V",
+      "Larochelle A",
+      "Dunbar CE"
+    ],
+    "journal": "Mol Ther Methods Clin Dev",
+    "year": 2014,
+    "doi": "10.1038/mtm.2014.53"
+  },
   "26076035": {
     "title": "Urocortin3 mediates somatostatin-dependent negative feedback control of insulin secretion.",
     "authors": [
@@ -1822,6 +2041,25 @@
     "journal": "Nat Med",
     "year": 2015,
     "doi": "10.1038/nm.3872"
+  },
+  "26168013": {
+    "title": "Additive and interaction effects at three amino acid positions in HLA-DQ and HLA-DR molecules drive type 1 diabetes risk.",
+    "authors": [
+      "Hu X",
+      "Deutsch AJ",
+      "Lenz TL",
+      "Onengut-Gumuscu S",
+      "Han B",
+      "Chen WM",
+      "Howson JM",
+      "Todd JA",
+      "de Bakker PI",
+      "Rich SS",
+      "Raychaudhuri S"
+    ],
+    "journal": "Nat Genet",
+    "year": 2015,
+    "doi": "10.1038/ng.3353"
   },
   "26308506": {
     "title": "Diabetes Is Reversed in a Murine Model by Marginal Mass Syngeneic Islet Transplantation Using a Subcutaneous Cell Pouch Device.",
@@ -1866,6 +2104,14 @@
     "journal": "Mol Cell Endocrinol",
     "year": 2016,
     "doi": "10.1016/j.mce.2015.10.002"
+  },
+  "26455413": {
+    "title": "Efficient Recombinase-Mediated Cassette Exchange in hPSCs to Study the Hepatocyte Lineage Reveals AAVS1 Locus-Mediated Transgene Inhibition.",
+    "authors": [
+      "Ordovás L"
+    ],
+    "journal": "Stem Cell Reports",
+    "year": 2015
   },
   "26670609": {
     "title": "A Novel Serpin Regulatory Mechanism: SerpinB9 IS REVERSIBLY INHIBITED BY VICINAL DISULFIDE BOND FORMATION IN THE REACTIVE CENTER LOOP.",
@@ -2074,6 +2320,38 @@
     "year": 2017,
     "doi": "10.1007/s00125-016-4125-y"
   },
+  "27798614": {
+    "title": "Analysis of self-antigen specificity of islet-infiltrating T cells from human donors with type 1 diabetes.",
+    "authors": [
+      "Babon JA",
+      "DeNicola ME",
+      "Blodgett DM",
+      "Crèvecoeur I",
+      "Buttrick TS",
+      "Maehr R",
+      "Bottino R",
+      "Naji A",
+      "Kaddis J",
+      "Elyaman W",
+      "James EA",
+      "Haliyur R",
+      "Brissova M",
+      "Overbergh L",
+      "Mathieu C",
+      "Delong T",
+      "Haskins K",
+      "Pugliese A",
+      "Campbell-Thompson M",
+      "Mathews C",
+      "Atkinson MA",
+      "Powers AC",
+      "Harlan DM",
+      "Kent SC"
+    ],
+    "journal": "Nat Med",
+    "year": 2016,
+    "doi": "10.1038/nm.4203"
+  },
   "27804292": {
     "title": "Analysis of Pre-existing IgG and IgM Antibodies against Polyethylene Glycol (PEG) in the General Population.",
     "authors": [
@@ -2140,6 +2418,28 @@
     "journal": "Diabetes",
     "year": 2017,
     "doi": "10.2337/db16-0671"
+  },
+  "27920090": {
+    "title": "Islet-Derived CD4 T Cells Targeting Proinsulin in Human Autoimmune Diabetes.",
+    "authors": [
+      "Michels AW",
+      "Landry LG",
+      "McDaniel KA",
+      "Yu L",
+      "Campbell-Thompson M",
+      "Kwok WW",
+      "Jones KL",
+      "Gottlieb PA",
+      "Kappler JW",
+      "Tang Q",
+      "Roep BO",
+      "Atkinson MA",
+      "Mathews CE",
+      "Nakayama M"
+    ],
+    "journal": "Diabetes",
+    "year": 2017,
+    "doi": "10.2337/db16-1025"
   },
   "27942611": {
     "title": "Donor exosomes rather than passenger leukocytes initiate alloreactive T cell responses after transplantation.",
@@ -2315,6 +2615,14 @@
     "year": 2017,
     "doi": "10.1056/NEJMc1613959"
   },
+  "28526819": {
+    "title": "Systematic comparison of 2A peptides for cloning multi-genes in a polycistronic vector.",
+    "authors": [
+      "Liu Z"
+    ],
+    "journal": "Sci Rep",
+    "year": 2017
+  },
   "28615073": {
     "title": "CRISPR/Cas9-mediated genome editing induces exon skipping by alternative splicing or exon deletion.",
     "authors": [
@@ -2363,6 +2671,22 @@
     "journal": "Cell Rep",
     "year": 2017,
     "doi": "10.1016/j.celrep.2017.06.064"
+  },
+  "28813417": {
+    "title": "CMTM6 maintains the expression of PD-L1 and regulates anti-tumour immunity.",
+    "authors": [
+      "Burr ML"
+    ],
+    "journal": "Nature",
+    "year": 2017
+  },
+  "28860464": {
+    "title": "Characterization of a core region in the A2UCOE that confers effective anti-silencing activity.",
+    "authors": [
+      "Zhang F"
+    ],
+    "journal": "Sci Rep",
+    "year": 2017
   },
   "28867344": {
     "title": "NK Cell Alloreactivity against KIR-Ligand-Mismatched HLA-Haploidentical Tissue Derived from HLA Haplotype-Homozygous iPSCs.",
@@ -2595,6 +2919,14 @@
     "year": 2018,
     "doi": "10.1007/s00125-018-4687-y"
   },
+  "30429614": {
+    "title": "Linking a cell-division gene and a suicide gene to define and improve cell therapy safety.",
+    "authors": [
+      "Liang Q"
+    ],
+    "journal": "Nature",
+    "year": 2018
+  },
   "30478640": {
     "title": "DEXI, a candidate gene for type 1 diabetes, modulates rat and human pancreatic beta cell inflammation via regulation of the type I IFN/STAT signalling pathway.",
     "authors": [
@@ -2755,6 +3087,14 @@
     "year": 2019,
     "doi": "10.1038/s41556-018-0271-4"
   },
+  "30778232": {
+    "title": "Hypoimmunogenic derivatives of induced pluripotent stem cells evade immune rejection in fully immunocompetent allogeneic recipients.",
+    "authors": [
+      "Deuse T"
+    ],
+    "journal": "Nat Biotechnol",
+    "year": 2019
+  },
   "30799288": {
     "title": "Targeted Elimination of Senescent Beta Cells Prevents Type 1 Diabetes.",
     "authors": [
@@ -2826,6 +3166,14 @@
     "journal": "Nat Commun",
     "year": 2019,
     "doi": "10.1038/s41467-019-09404-6"
+  },
+  "30952982": {
+    "title": "Inhibiting PD-L1 palmitoylation enhances T-cell immune responses against tumours.",
+    "authors": [
+      "Yao H"
+    ],
+    "journal": "Nat Biomed Eng",
+    "year": 2019
   },
   "31068696": {
     "title": "Charting cellular identity during human in vitro β-cell differentiation.",
@@ -3037,6 +3385,41 @@
     "year": 2019,
     "doi": "10.1038/s41586-019-1705-2"
   },
+  "31767837": {
+    "title": "Missing self triggers NK cell-mediated chronic vascular rejection of solid organ transplants.",
+    "authors": [
+      "Koenig A",
+      "Chen CC",
+      "Marçais A",
+      "Barba T",
+      "Mathias V",
+      "Sicard A",
+      "Rabeyrin M",
+      "Racapé M",
+      "Duong-Van-Huyen JP",
+      "Bruneval P",
+      "Loupy A",
+      "Dussurgey S",
+      "Ducreux S",
+      "Meas-Yedid V",
+      "Olivo-Marin JC",
+      "Paidassi H",
+      "Guillemain R",
+      "Taupin JL",
+      "Callemeyn J",
+      "Morelon E",
+      "Nicoletti A",
+      "Charreau B",
+      "Dubois V",
+      "Naesens M",
+      "Walzer T",
+      "Defrance T",
+      "Thaunat O"
+    ],
+    "journal": "Nat Commun",
+    "year": 2019,
+    "doi": "10.1038/s41467-019-13113-5"
+  },
   "31782946": {
     "title": "Interference of anti-streptavidin antibodies in immunoassays: a very rare phenomenon or a more common finding?",
     "authors": [
@@ -3108,6 +3491,25 @@
     "journal": "Nat Biotechnol",
     "year": 2020,
     "doi": "10.1038/s41587-020-0430-6"
+  },
+  "32291282": {
+    "title": "Hybrid Insulin Peptides Are Recognized by Human T Cells in the Context of DRB1*04:01.",
+    "authors": [
+      "Arribas-Layton D",
+      "Guyer P",
+      "Delong T",
+      "Dang M",
+      "Chow IT",
+      "Speake C",
+      "Greenbaum CJ",
+      "Kwok WW",
+      "Baker RL",
+      "Haskins K",
+      "James EA"
+    ],
+    "journal": "Diabetes",
+    "year": 2020,
+    "doi": "10.2337/db19-0620"
   },
   "32460021": {
     "title": "Detection of Deleterious On-Target Effects after HDR-Mediated CRISPR Editing.",
@@ -3190,6 +3592,33 @@
     "year": 2020,
     "doi": "10.1186/s13619-020-00055-3"
   },
+  "32923626": {
+    "title": "Immunotherapy via PD-L1-presenting biomaterials leads to long-term islet graft survival.",
+    "authors": [
+      "Coronel MM"
+    ],
+    "journal": "Sci Adv",
+    "year": 2020
+  },
+  "33151102": {
+    "title": "A monoclonal antibody with broad specificity for the ligands of insulin B:9-23 reactive T cells prevents spontaneous type 1 diabetes in mice.",
+    "authors": [
+      "Cepeda JR",
+      "Sekhar NS",
+      "Han J",
+      "Xiong W",
+      "Zhang N",
+      "Yu L",
+      "Dai S",
+      "Davidson HW",
+      "Kappler JW",
+      "An Z",
+      "Zhang L"
+    ],
+    "journal": "MAbs",
+    "year": 2020,
+    "doi": "10.1080/19420862.2020.1836714"
+  },
   "33316848": {
     "title": "Selection of a novel AAV2/TNFAIP3 vector for local suppression of islet xenograft inflammation.",
     "authors": [
@@ -3271,6 +3700,23 @@
     "journal": "Cell",
     "year": 2021,
     "doi": "10.1016/j.cell.2021.03.025"
+  },
+  "33841327": {
+    "title": "Proinsulin-Reactive CD4 T Cells in the Islets of Type 1 Diabetes Organ Donors.",
+    "authors": [
+      "Landry LG",
+      "Anderson AM",
+      "Russ HA",
+      "Yu L",
+      "Kent SC",
+      "Atkinson MA",
+      "Mathews CE",
+      "Michels AW",
+      "Nakayama M"
+    ],
+    "journal": "Front Endocrinol (Lausanne)",
+    "year": 2021,
+    "doi": "10.3389/fendo.2021.622647"
   },
   "33990318": {
     "title": "An inverse-breathing encapsulation system for cell delivery.",
@@ -3975,6 +4421,25 @@
     "year": 2023,
     "doi": "10.1002/adhm.202300239"
   },
+  "37038186": {
+    "title": "iPSC-derived cells lack immune tolerance to autologous NK-cells due to imbalance in ligands for activating and inhibitory NK-cell receptors.",
+    "authors": [
+      "Bogomiakova ME",
+      "Sekretova EK",
+      "Anufrieva KS",
+      "Khabarova PO",
+      "Kazakova AN",
+      "Bobrovsky PA",
+      "Grigoryeva TV",
+      "Eremeev AV",
+      "Lebedeva OS",
+      "Bogomazova AN",
+      "Lagarkova MA"
+    ],
+    "journal": "Stem Cell Res Ther",
+    "year": 2023,
+    "doi": "10.1186/s13287-023-03308-5"
+  },
   "37043559": {
     "title": "Human hypoimmune primary pancreatic islets avoid rejection and autoimmunity and alleviate diabetes in allogeneic humanized mice.",
     "authors": [
@@ -4112,6 +4577,14 @@
     "journal": "Front Immunol",
     "year": 2023,
     "doi": "10.3389/fimmu.2023.1170462"
+  },
+  "37306457": {
+    "title": "The Complement-Targeted Inhibitor Mini-FH Protects against Experimental Periodontitis via Both C3-Dependent and C3-Independent Mechanisms.",
+    "authors": [
+      "Li X"
+    ],
+    "journal": "J Immunol",
+    "year": 2023
   },
   "37318185": {
     "title": "Beneficial Effects of Two Marine Oxygen Carriers, M101 and M201, on Human Islet Quality in Hypoxic Culture Conditions.",
@@ -4278,6 +4751,15 @@
     "journal": "Diabetes",
     "year": 2024,
     "doi": "10.2337/db23-0123"
+  },
+  "38684699": {
+    "title": "Treating a type 2 diabetic patient with impaired pancreatic islet function by personalized endoderm stem cell-derived islet tissue.",
+    "authors": [
+      "Wu J"
+    ],
+    "journal": "Cell Discov",
+    "year": 2024,
+    "doi": "10.1038/s41421-024-00662-3"
   },
   "38709159": {
     "title": "Engineering Pancreatic Islets to Transiently Codisplay on Their Surface Thrombomodulin and CD47 Immunomodulatory Proteins as a Means of Mitigating Instant Blood-Mediated Inflammatory Reaction following Intraportal Transplantation.",
@@ -4564,6 +5046,20 @@
     "journal": "Nat Protoc",
     "year": 2026,
     "doi": "10.1038/s41596-024-01039-2"
+  },
+  "39368806": {
+    "title": "Universal protection of allogeneic T-cell therapies from natural killer cells via CD300a agonism.",
+    "authors": [
+      "Zhang SQ",
+      "Thomas F",
+      "Fang J",
+      "Austgen K",
+      "Cowan C",
+      "Welstead GG"
+    ],
+    "journal": "Blood Adv",
+    "year": 2025,
+    "doi": "10.1182/bloodadvances.2024013436"
   },
   "39558141": {
     "title": "Ablation of FAS confers allogeneic CD3(-) CAR T cells with resistance to rejection by T cells and natural killer cells.",
@@ -5392,6 +5888,27 @@
     "year": 2026,
     "doi": "10.1056/NEJMc2604408"
   },
+  "42518355": {
+    "title": "Extending the residence period of allogeneic iPSC-derived invariant natural killer T cells in humanized mice by editing HLA class I expression.",
+    "authors": [
+      "Chang YH",
+      "Aoki T",
+      "Okoshi M",
+      "Yamaguchi M",
+      "Okura H",
+      "Sasaki S",
+      "Sasako Y",
+      "Kira S",
+      "Yakushiji-Kaminatsui N",
+      "Matsuda M",
+      "Nakayama M",
+      "Motohashi S",
+      "Koseki H"
+    ],
+    "journal": "Front Cell Dev Biol",
+    "year": 2026,
+    "doi": "10.3389/fcell.2026.1869698"
+  },
   "42547502": {
     "title": "β-cell-targeted RNA activation of vascular endothelial growth factor-A improves islet transplantation.",
     "authors": [
@@ -5507,422 +6024,6 @@
     "journal": "bioRxiv",
     "year": 2026,
     "doi": "10.64898/2026.10.01.756003"
-  },
-  "33151102": {
-    "title": "A monoclonal antibody with broad specificity for the ligands of insulin B:9-23 reactive T cells prevents spontaneous type 1 diabetes in mice.",
-    "authors": [
-      "Cepeda JR",
-      "Sekhar NS",
-      "Han J",
-      "Xiong W",
-      "Zhang N",
-      "Yu L",
-      "Dai S",
-      "Davidson HW",
-      "Kappler JW",
-      "An Z",
-      "Zhang L"
-    ],
-    "journal": "MAbs",
-    "year": 2020,
-    "doi": "10.1080/19420862.2020.1836714"
-  },
-  "33841327": {
-    "title": "Proinsulin-Reactive CD4 T Cells in the Islets of Type 1 Diabetes Organ Donors.",
-    "authors": [
-      "Landry LG",
-      "Anderson AM",
-      "Russ HA",
-      "Yu L",
-      "Kent SC",
-      "Atkinson MA",
-      "Mathews CE",
-      "Michels AW",
-      "Nakayama M"
-    ],
-    "journal": "Front Endocrinol (Lausanne)",
-    "year": 2021,
-    "doi": "10.3389/fendo.2021.622647"
-  },
-  "27798614": {
-    "title": "Analysis of self-antigen specificity of islet-infiltrating T cells from human donors with type 1 diabetes.",
-    "authors": [
-      "Babon JA",
-      "DeNicola ME",
-      "Blodgett DM",
-      "Crèvecoeur I",
-      "Buttrick TS",
-      "Maehr R",
-      "Bottino R",
-      "Naji A",
-      "Kaddis J",
-      "Elyaman W",
-      "James EA",
-      "Haliyur R",
-      "Brissova M",
-      "Overbergh L",
-      "Mathieu C",
-      "Delong T",
-      "Haskins K",
-      "Pugliese A",
-      "Campbell-Thompson M",
-      "Mathews C",
-      "Atkinson MA",
-      "Powers AC",
-      "Harlan DM",
-      "Kent SC"
-    ],
-    "journal": "Nat Med",
-    "year": 2016,
-    "doi": "10.1038/nm.4203"
-  },
-  "32291282": {
-    "title": "Hybrid Insulin Peptides Are Recognized by Human T Cells in the Context of DRB1*04:01.",
-    "authors": [
-      "Arribas-Layton D",
-      "Guyer P",
-      "Delong T",
-      "Dang M",
-      "Chow IT",
-      "Speake C",
-      "Greenbaum CJ",
-      "Kwok WW",
-      "Baker RL",
-      "Haskins K",
-      "James EA"
-    ],
-    "journal": "Diabetes",
-    "year": 2020,
-    "doi": "10.2337/db19-0620"
-  },
-  "27920090": {
-    "title": "Islet-Derived CD4 T Cells Targeting Proinsulin in Human Autoimmune Diabetes.",
-    "authors": [
-      "Michels AW",
-      "Landry LG",
-      "McDaniel KA",
-      "Yu L",
-      "Campbell-Thompson M",
-      "Kwok WW",
-      "Jones KL",
-      "Gottlieb PA",
-      "Kappler JW",
-      "Tang Q",
-      "Roep BO",
-      "Atkinson MA",
-      "Mathews CE",
-      "Nakayama M"
-    ],
-    "journal": "Diabetes",
-    "year": 2017,
-    "doi": "10.2337/db16-1025"
-  },
-  "26168013": {
-    "title": "Additive and interaction effects at three amino acid positions in HLA-DQ and HLA-DR molecules drive type 1 diabetes risk.",
-    "authors": [
-      "Hu X",
-      "Deutsch AJ",
-      "Lenz TL",
-      "Onengut-Gumuscu S",
-      "Han B",
-      "Chen WM",
-      "Howson JM",
-      "Todd JA",
-      "de Bakker PI",
-      "Rich SS",
-      "Raychaudhuri S"
-    ],
-    "journal": "Nat Genet",
-    "year": 2015,
-    "doi": "10.1038/ng.3353"
-  },
-  "24550292": {
-    "title": "Monoclonal antibody blocking the recognition of an insulin peptide-MHC complex modulates type 1 diabetes.",
-    "authors": [
-      "Zhang L",
-      "Crawford F",
-      "Yu L",
-      "Michels A",
-      "Nakayama M",
-      "Davidson HW",
-      "Kappler JW",
-      "Eisenbarth GS"
-    ],
-    "journal": "Proc Natl Acad Sci U S A",
-    "year": 2014,
-    "doi": "10.1073/pnas.1323436111"
-  },
-  "23186165": {
-    "title": "Comparison of different suicide-gene strategies for the safety improvement of genetically manipulated T cells.",
-    "authors": [
-      "Marin V",
-      "Cribioli E",
-      "Philip B",
-      "Tettamanti S",
-      "Pizzitola I",
-      "Biondi A",
-      "Biagi E",
-      "Pule M"
-    ],
-    "journal": "Hum Gene Ther Methods",
-    "year": 2012,
-    "doi": "10.1089/hgtb.2012.050"
-  },
-  "22273576": {
-    "title": "Cell fate control gene therapy based on engineered variants of human deoxycytidine kinase.",
-    "authors": [
-      "Neschadim A",
-      "Wang JC",
-      "Sato T",
-      "Fowler DH",
-      "Lavie A",
-      "Medin JA"
-    ],
-    "journal": "Mol Ther",
-    "year": 2012,
-    "doi": "10.1038/mt.2011.298"
-  },
-  "10390227": {
-    "title": "Single-dose pharmacokinetics and safety of abacavir (1592U89), zidovudine, and lamivudine administered alone and in combination in adults with human immunodeficiency virus infection.",
-    "authors": [
-      "Wang LH",
-      "Chittick GE",
-      "McDowell JA"
-    ],
-    "journal": "Antimicrob Agents Chemother",
-    "year": 1999,
-    "doi": "10.1128/AAC.43.7.1708"
-  },
-  "18838591": {
-    "title": "Development of an optimized dose for coformulation of zidovudine with drugs that select for the K65R mutation using a population pharmacokinetic and enzyme kinetic simulation model.",
-    "authors": [
-      "Hurwitz SJ",
-      "Asif G",
-      "Kivel NM",
-      "Schinazi RF"
-    ],
-    "journal": "Antimicrob Agents Chemother",
-    "year": 2008,
-    "doi": "10.1128/AAC.00054-08"
-  },
-  "15371631": {
-    "title": "Phosphorylation of thymidine and AZT in heart mitochondria: elucidation of a novel mechanism of AZT cardiotoxicity.",
-    "authors": [
-      "McKee EE",
-      "Bentley AT",
-      "Hatch M",
-      "Gingerich J",
-      "Susan-Resiga D"
-    ],
-    "journal": "Cardiovasc Toxicol",
-    "year": 2004,
-    "doi": "10.1385/ct:4:2:155"
-  },
-  "23633667": {
-    "title": "Harnessing autophagy for cell fate control gene therapy.",
-    "authors": [
-      "Felizardo TC",
-      "Foley J",
-      "Steed K",
-      "Dropulic B",
-      "Amarnath S",
-      "Medin JA",
-      "Fowler DH"
-    ],
-    "journal": "Autophagy",
-    "year": 2013,
-    "doi": "10.4161/auto.24639"
-  },
-  "24194950": {
-    "title": "The engineered thymidylate kinase (TMPK)/AZT enzyme-prodrug axis offers efficient bystander cell killing for suicide gene therapy of cancer.",
-    "authors": [
-      "Sato T",
-      "Neschadim A",
-      "Lavie A",
-      "Yanagisawa T",
-      "Medin JA"
-    ],
-    "journal": "PLoS One",
-    "year": 2013,
-    "doi": "10.1371/journal.pone.0078711"
-  },
-  "16571074": {
-    "title": "Physiologic oxygen enhances human embryonic stem cell clonal recovery and reduces chromosomal abnormalities.",
-    "authors": [
-      "Forsyth NR",
-      "Musio A",
-      "Vezzoni P",
-      "Simpson AH",
-      "Noble BS",
-      "McWhir J"
-    ],
-    "journal": "Cloning Stem Cells",
-    "year": 2006,
-    "doi": "10.1089/clo.2006.8.16"
-  },
-  "38684699": {
-    "title": "Treating a type 2 diabetic patient with impaired pancreatic islet function by personalized endoderm stem cell-derived islet tissue.",
-    "authors": [
-      "Wu J"
-    ],
-    "journal": "Cell Discov",
-    "year": 2024,
-    "doi": "10.1038/s41421-024-00662-3"
-  },
-  "10655528": {
-    "title": "A novel subtype of type 1 diabetes mellitus characterized by a rapid onset and an absence of diabetes-related antibodies. Osaka IDDM Study Group.",
-    "authors": [
-      "Imagawa A"
-    ],
-    "journal": "N Engl J Med",
-    "year": 2000,
-    "doi": ""
-  },
-  "12031968": {
-    "title": "cFLIP protein prevents tumor necrosis factor-alpha-mediated induction of caspase-8-dependent apoptosis in insulin-secreting betaTc-Tet cells.",
-    "authors": [
-      "Cottet S"
-    ],
-    "journal": "Diabetes",
-    "year": 2002
-  },
-  "12853576": {
-    "title": "Human inhibitory receptors Ig-like transcript 2 (ILT2) and ILT4 compete with CD8 for MHC class I binding and bind preferentially to HLA-G.",
-    "authors": [
-      "Shiroishi M"
-    ],
-    "journal": "Proc Natl Acad Sci U S A",
-    "year": 2003
-  },
-  "16305801": {
-    "title": "Entropically driven MHC class I recognition by human inhibitory receptor leukocyte Ig-like receptor B1 (LILRB1/ILT2/CD85j).",
-    "authors": [
-      "Shiroishi M"
-    ],
-    "journal": "J Mol Biol",
-    "year": 2006
-  },
-  "16455647": {
-    "title": "Efficient leukocyte Ig-like receptor signaling and crystal structure of disulfide-linked HLA-G dimer.",
-    "authors": [
-      "Shiroishi M"
-    ],
-    "journal": "J Biol Chem",
-    "year": 2006
-  },
-  "30429614": {
-    "title": "Linking a cell-division gene and a suicide gene to define and improve cell therapy safety.",
-    "authors": [
-      "Liang Q"
-    ],
-    "journal": "Nature",
-    "year": 2018
-  },
-  "23616575": {
-    "title": "Rational engineering of a minimized immune inhibitor with unique triple-targeting properties.",
-    "authors": [
-      "Schmidt CQ"
-    ],
-    "journal": "J Immunol",
-    "year": 2013
-  },
-  "37306457": {
-    "title": "The Complement-Targeted Inhibitor Mini-FH Protects against Experimental Periodontitis via Both C3-Dependent and C3-Independent Mechanisms.",
-    "authors": [
-      "Li X"
-    ],
-    "journal": "J Immunol",
-    "year": 2023
-  },
-  "32923626": {
-    "title": "Immunotherapy via PD-L1-presenting biomaterials leads to long-term islet graft survival.",
-    "authors": [
-      "Coronel MM"
-    ],
-    "journal": "Sci Adv",
-    "year": 2020
-  },
-  "11242052": {
-    "title": "A conserved XIAP-interaction motif in caspase-9 and Smac/DIABLO regulates caspase activity and apoptosis.",
-    "authors": [
-      "Srinivasula SM"
-    ],
-    "journal": "Nature",
-    "year": 2001
-  },
-  "23307570": {
-    "title": "A ubiquitous chromatin opening element prevents transgene silencing in pluripotent stem cells and their differentiated progeny.",
-    "authors": [
-      "Pfaff N"
-    ],
-    "journal": "Stem Cells",
-    "year": 2013
-  },
-  "26455413": {
-    "title": "Efficient Recombinase-Mediated Cassette Exchange in hPSCs to Study the Hepatocyte Lineage Reveals AAVS1 Locus-Mediated Transgene Inhibition.",
-    "authors": [
-      "Ordovás L"
-    ],
-    "journal": "Stem Cell Reports",
-    "year": 2015
-  },
-  "28526819": {
-    "title": "Systematic comparison of 2A peptides for cloning multi-genes in a polycistronic vector.",
-    "authors": [
-      "Liu Z"
-    ],
-    "journal": "Sci Rep",
-    "year": 2017
-  },
-  "28813417": {
-    "title": "CMTM6 maintains the expression of PD-L1 and regulates anti-tumour immunity.",
-    "authors": [
-      "Burr ML"
-    ],
-    "journal": "Nature",
-    "year": 2017
-  },
-  "28860464": {
-    "title": "Characterization of a core region in the A2UCOE that confers effective anti-silencing activity.",
-    "authors": [
-      "Zhang F"
-    ],
-    "journal": "Sci Rep",
-    "year": 2017
-  },
-  "30778232": {
-    "title": "Hypoimmunogenic derivatives of induced pluripotent stem cells evade immune rejection in fully immunocompetent allogeneic recipients.",
-    "authors": [
-      "Deuse T"
-    ],
-    "journal": "Nat Biotechnol",
-    "year": 2019
-  },
-  "30952982": {
-    "title": "Inhibiting PD-L1 palmitoylation enhances T-cell immune responses against tumours.",
-    "authors": [
-      "Yao H"
-    ],
-    "journal": "Nat Biomed Eng",
-    "year": 2019
-  },
-  "26052521": {
-    "title": "Development of an inducible caspase-9 safety switch for pluripotent stem cell-based therapies.",
-    "authors": [
-      "Wu C",
-      "Hong SG",
-      "Winkler T",
-      "Spencer DM",
-      "Jares A",
-      "Ichwan B",
-      "Nicolae A",
-      "Guo V",
-      "Larochelle A",
-      "Dunbar CE"
-    ],
-    "journal": "Mol Ther Methods Clin Dev",
-    "year": 2014,
-    "doi": "10.1038/mtm.2014.53"
   },
   "43082766": {
     "title": "A Compact CBX3-Derived UCOE Lacking a Second Promoter Supports Sustained Reporter Expression in Human iPSC Cultures Undergoing Cardiomyocyte Differentiation.",

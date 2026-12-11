@@ -235,6 +235,15 @@
   },
   {
     "group": "read",
+    "title": "Gate 52 protocol (GATE-46-ONULL): Cloak-free Open-N & Arm-Z-Open-EP NK cytotoxicity & macrophage phagocytosis gate",
+    "path": "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 companion protocol (IIP-0081 / DEC-163 / GY-043 / OQ-021) requiring paired resting and IFN-gamma-primed primary human NK cytotoxicity (n >= 6 CMV-serotyped donors, <= 15.0% empirical/reported mean, <= 20.0% one-sided Student-t U95), strictly non-waivable primary human macrophage phagocytosis (n >= 3 donors, <= 10.0% mean, <= 15.0% U95), active-effector and B2M-null surface-flow controls, and mandatory NK-subset/activating-ligand stratifications on cloak-free Open-N and Arm-Z-Open-EP, alongside exact H2 x phi_inc sensitivity bounds.",
+    "for": "Scientists, QA leads and reviewers"
+  },
+  {
+    "group": "read",
     "title": "Gate 46 protocol (GATE-46-FTO): Prospective low-IP open-access parallel Track 2 clearance & polymer-brush gate",
     "path": "docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md",
     "license": "CC-BY-4.0",
@@ -586,11 +595,11 @@
   },
   {
     "group": "check",
-    "title": "Master Stage-0 Gate Topology verification receipt (DEC-150 / DEC-159 / DEC-161 shadow mode)",
+    "title": "Master Stage-0 Gate Topology verification receipt (DEC-150 / DEC-159 / DEC-161 / DEC-163 shadow mode)",
     "path": "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150 / DEC-159 / DEC-161), confirming acyclic 26-gate DAG integrity, 12-design registry parity, bidirectional disk/inline-IIP gate coverage, frozen wetlab_contract.py SHA-256 invariance, and 38/38 cross-envelope shadow bundle checks under -B and -O -B.",
+    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150 / DEC-159 / DEC-161 / DEC-163), confirming acyclic 27-gate DAG integrity (including Gate 52 / GATE-46-ONULL), 12-design registry parity, 43-rule graveyard parity, bidirectional disk/inline-IIP gate coverage, frozen wetlab_contract.py SHA-256 invariance, and 39/39 cross-envelope shadow bundle checks under -B and -O -B.",
     "for": "Scientists and developers"
   },
   {
@@ -627,6 +636,15 @@
     "license": "CC-BY-4.0",
     "format": "JSON",
     "what": "Deterministic verification receipt (IIP-0080 / DEC-162 / GY-042, 39/39 checks, +0.00 pp live odds) pinning direct DNA sequence-identity verification of 300-bp PGK1_300 (70.0% GC, 38 CpGs) across Track 2 v2 switches, exact phi_inc in [0, 1] and companion all-couplings comonotone bounds across all 10 non-AE Model 1b scenarios, and additive paired-clone G48-02 shadow self-tests.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "IIP-0081 verification receipt (Gate 52 Open-N innate NK/macrophage gate, A10 parity & H2 x phi sensitivity)",
+    "path": "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic verification receipt (IIP-0081 / DEC-163 / GATE-52 / GY-043, 52/52 checks, +0.00 pp live odds) pinning 63.71%/59.28% Track 2 v2 receipt reconciliation, exact H2 in [0.80, 0.00] x phi_inc in [0.00, 1.00] sensitivity (2.85x steeper 2-Arm No-X exposure), GY-043 graveyard audit (43 rules), and fail-closed Gate 52 shadow self-tests.",
     "for": "Scientists and developers"
   },
   {
@@ -757,11 +775,20 @@
   },
   {
     "group": "trust",
-    "title": "Master Stage-0 Gate Topology verifier script (DEC-150 / DEC-159 / DEC-161)",
+    "title": "IIP-0081 verifier script (Gate 52 Open-N innate NK/macrophage gate & H2 x phi sensitivity)",
+    "path": "scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Zero-assert pure-stdlib verifier (52/52 checks) replaying frozen scripts/verify_track2_v2_open80.py read-only across H2 in [0.80, 0.00] x phi_inc in [0.00, 1.00], reconciling 63.71%/59.28% baseline parity, auditing GY-043 and Open-N/Arm-Z-Open-EP topology alignment, and adjudicating Gate 52 (GATE-46-ONULL) NK/macrophage records with exact one-sided Student-t U95 checks.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "Master Stage-0 Gate Topology verifier script (DEC-150 / DEC-159 / DEC-161 / DEC-163)",
     "path": "scripts/verify_stage0_master_gate_topology.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Zero-assert pure-stdlib read-only shadow-mode verifier (38/38 self-tests) enforcing acyclic 26-gate DAG integrity, bidirectional disk/inline-IIP gate coverage, 12-design registry parity, and bidirectional Track 1/Track 2 firewalls.",
+    "what": "Zero-assert pure-stdlib read-only shadow-mode verifier (39/39 self-tests) enforcing acyclic 27-gate DAG integrity (including Gate 52 / GATE-46-ONULL), bidirectional disk/inline-IIP gate coverage, 12-design registry parity, 43-rule graveyard parity, and bidirectional Track 1/Track 2 firewalls.",
     "for": "Scientists and developers"
   },
   {

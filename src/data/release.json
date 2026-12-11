@@ -1,8 +1,8 @@
 {
-  "source_manifest_sha256": "074e56954ec48c86e7308f6fc159ab62fd38ad909131ceb6558ae944496d0c44",
+  "source_manifest_sha256": "055801e1b8c245f82515382a7056e96d592c84cb14c03a8f2abfeb45341a9eff",
   "source_ranking_sha256": "1d8852b2b8eebf938aec914499cabea9934ea49ebb80bab127256037fb169c76",
   "source_ceg_sha256": "b825f6baf8de9e2ec90bfe51ae3bc65658f0533ce7002587bbb399795c971c37",
-  "source_registry_sha256": "5c3dd324731eb7ce85b3ff222d953cf9e261ac2d72b306ede9200d99093ddff6",
+  "source_registry_sha256": "1312c93ef58999c948bfec87eaa9ca4a0755a68340401b1cfdb47f611b7fd355",
   "champion_challenger_portfolio": {
     "slots": {
       "A": {
@@ -205,10 +205,10 @@
   "version": "v0.8.0",
   "date": "2026-11-01",
   "baselineSchemaVersion": "v0.8.0",
-  "draftRevision": "v0.8.0-iip0080",
-  "lastUpdated": "2026-12-10",
-  "latestIip": "IIP-0080",
-  "latestDecision": "DEC-162",
+  "draftRevision": "v0.8.0-iip0081",
+  "lastUpdated": "2026-12-11",
+  "latestIip": "IIP-0081",
+  "latestDecision": "DEC-163",
   "publishedDesignsTotal": 10,
   "counts": {
     "studies": 642,
@@ -224,10 +224,10 @@
     "designs": 2160,
     "feasible": 480,
     "blocked": 1680,
-    "graveyardRules": 42,
+    "graveyardRules": 43,
     "graveyardGridRules": 10,
-    "graveyardOffGridRules": 32,
-    "pinnedFiles": 1793,
+    "graveyardOffGridRules": 33,
+    "pinnedFiles": 1797,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,
