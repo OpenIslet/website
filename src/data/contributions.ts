@@ -191,7 +191,7 @@ export const contributors: Contributor[] = Object.values(
     return by;
   }, Object.create(null)),
 ).map((list) => {
-  const sorted = [...list].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+  const sorted = [...list].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '') || b.id.localeCompare(a.id));
   const did = new Map<Standing['key'], { key: Standing['key']; label: string; n: number }>();
   for (const c of list) {
     const s = standingOf(c);

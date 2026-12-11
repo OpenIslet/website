@@ -965,7 +965,7 @@
       }
     },
     "models": [
-      "Gemini 4 Carbon (high)",
+      "Gemini 4 Neon (xhigh)",
       "GPT-6.2 Sol (Ultra)",
       "GPT-6.2 Astra (Ultra)"
     ],
@@ -993,7 +993,7 @@
       }
     },
     "models": [
-      "Gemini 4 Carbon (high)",
+      "Gemini 4 Neon (xhigh)",
       "GPT-6.2 Sol (Ultra)",
       "GPT-6.2 Astra (Ultra)"
     ],
@@ -1188,8 +1188,8 @@
       }
     },
     "models": [
-      "Gemini 4 Argon (high)",
-      "ChatGPT 6.2 Sol (ultra)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1215,8 +1215,8 @@
       }
     },
     "models": [
-      "Gemini 4 Argon (high)",
-      "ChatGPT 6.2 Sol (ultra)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1242,8 +1242,8 @@
       }
     },
     "models": [
-      "Gemini 4 Argon (high)",
-      "ChatGPT 6.2 Sol (ultra)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1269,8 +1269,8 @@
       }
     },
     "models": [
-      "Gemini 4 Argon (high)",
-      "ChatGPT 6.2 Sol (ultra)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1574,8 +1574,8 @@
       }
     },
     "models": [
-      "Gemini 4 Argon (high)",
-      "ChatGPT 6.1 Sol (max)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1601,8 +1601,8 @@
       }
     },
     "models": [
-      "Gemini 4 Argon (high)",
-      "ChatGPT 6.1 Sol (max)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1628,8 +1628,8 @@
       }
     },
     "models": [
-      "Gemini 4 Argon (high)",
-      "ChatGPT 6.1 Sol (max)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1655,8 +1655,8 @@
       }
     },
     "models": [
-      "Gemini 4 Argon (high)",
-      "ChatGPT 6.1 Sol (max)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1768,7 +1768,8 @@
     },
     "models": [
       "CellGemma-E4B (local)",
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1795,7 +1796,8 @@
     },
     "models": [
       "CellGemma-E4B (local)",
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1822,7 +1824,8 @@
     },
     "models": [
       "CellGemma-E4B (local)",
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1849,7 +1852,8 @@
     },
     "models": [
       "CellGemma-E4B (local)",
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1962,7 +1966,8 @@
       }
     },
     "models": [
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -1988,7 +1993,8 @@
       }
     },
     "models": [
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -2014,7 +2020,8 @@
       }
     },
     "models": [
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -2040,7 +2047,8 @@
       }
     },
     "models": [
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -2066,7 +2074,8 @@
       }
     },
     "models": [
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Astra (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -2092,7 +2101,8 @@
       }
     },
     "models": [
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Astra (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -2118,7 +2128,8 @@
       }
     },
     "models": [
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Astra (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -2144,7 +2155,8 @@
       }
     },
     "models": [
-      "Gemini (Antigravity)"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Astra (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
@@ -2300,8 +2312,8 @@
     "id": "IIP-0082",
     "date": "2026-12-11",
     "decided": "2026-12-11",
-    "title": "Dual-switch phospho-escape warning (GY-044), Stage-0 panel & non-commercial boundary",
-    "summary": "Translates locked safety-switch DNA to flag candidate stress-kinase sites on both open-track whole-graft switches and iCasp9, proposing revocable warning GY-044 (+0.00 pp, 0 new gates), a read-only Stage-0 stressed kill-parity checklist, harmine/metformin research flags, and a permanent clean-room boundary for non-commercial kinome models.",
+    "title": "Cell stress could weaken both graft safety switches at once",
+    "summary": "Translates the blueprint’s locked safety-switch DNA to flag candidate stress-kinase sites on both open-track switches and iCasp9. Adds reversible warning GY-044 (no odds change, no new gates), a read-only lab stress checklist, harmine and metformin flags, and a permanent boundary for non-commercial AI kinome models.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -2315,20 +2327,21 @@
       }
     },
     "models": [
-      "Antigravity (Gemini, high effort)",
-      "Blind reviewer ([OPENISLET-REVIEW-v1])"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Added revocable WARN rule GY-044 (44 rules total, DEC-164, +0.00 pp, 0 new gates), a hardened construct/PDB verifier (71/71 self-tests, 12/12 PDB checks) enforcing per-aliquot attribution, independent drug-clearance aliquots, and source-resolved switch sites, plus permanent Rule C3 non-commercial kinome quarantine."
+      "note": "Logged reversible warning GY-044 (44 graveyard rules total, no odds change, no new gates), added a read-only Stage-0 lab stress checklist with strict sample-tracking checks, flagged harmine and metformin interactions for pre-lab review, and locked a permanent boundary keeping non-commercial kinome models out of the open repository."
     }
   },
   {
     "id": "IIP-0083",
     "date": "2026-12-11",
     "decided": "2026-12-11",
-    "title": "Cross-species signaling translation traps registry & Stage-0/Stage-3 shadow checker",
-    "summary": "Compares 58 public human, mouse, and canine protein records to flag 13 species-divergent phosphorylation sites (including two human-specific safety-switch sites) plus two human-only HLA-E tail landmarks, adding a read-only planning checklist (+0.00 pp, 0 new gates) reconciled with Gate 51 and Gate 52.",
+    "title": "Mouse and canine lab models miss 13 human-specific signaling sites",
+    "summary": "Compares 58 public human, mouse, and canine protein records to flag 13 species-divergent phosphorylation sites—including two human-specific safety-switch sites—plus two human-only HLA-E tail landmarks. Adds a read-only lab planning checklist (no odds change, no new gates) aligned with Gates 51 and 52.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -2342,12 +2355,13 @@
       }
     },
     "models": [
-      "Antigravity (Gemini, high effort)",
-      "Blind reviewer ([OPENISLET-REVIEW-v1])"
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.2 Sol (Ultra)",
+      "GPT-6.2 Astra (Ultra)"
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Added offline 58-protein cross-species translation-trap registry and hardened Stage-0/Stage-3 shadow checker (DEC-165, +0.00 pp, 0 new gates, 84/84 self-tests) reconciled with Gate 52 on cloak-free Open-N and Arm-Z-Open-EP, DEC-009 canine DLA-79, strict integer NK replicate bounds, and full evidence/lot linkage."
+      "note": "Added an offline 58-protein human, mouse, and canine comparison registry plus a read-only Stage-0 and animal-study planning checklist (no odds change, no new gates), aligned with Gate 51, Gate 52 on cloak-free Open-N and Arm-Z-Open-EP, and canine DLA-79 notes."
     }
   }
 ]
