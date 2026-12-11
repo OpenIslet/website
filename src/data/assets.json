@@ -244,6 +244,33 @@
   },
   {
     "group": "read",
+    "title": "IIP-0082 dossier: Dual-switch phospho-escape hypotheses (GY-044), Stage-0 phospho-panel & Rule C3 boundary",
+    "path": "docs/IIP-0082-POSTTRANSLATIONAL-SWITCH-ESCAPE-AND-PHOSPHO-PANEL.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0 shadow protocol (IIP-0082 / DEC-164 / GY-044; +0.00 pp, 0 new gates) auditing locked safety-switch translations (p38-MAPK motifs on OSH1_Switch1 iCasp8 S347 and OpenSwitch-2 CASP3 S150, ESR1 S305, and versioned iCasp9 S183/S195/S196), defining the 4-condition stressed kill-parity panel, harmine/metformin research flags, and permanent Rule C3 non-commercial kinome quarantine.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "IIP-0082 companion note: Therapeutics & newly diagnosed kinase-inhibitor horizon",
+    "path": "docs/IIP-0082-THERAPEUTICS-AND-JUST-DIAGNOSED-KINASE-UPDATE.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Companion pre-lab research note (IIP-0082 / DEC-164) summarizing verified ClinicalTrials.gov and PubMed evidence on verapamil, harmine, baricitinib, neratinib, and MAPK13 kinase modulators alongside graft safety-switch interaction flags.",
+    "for": "Scientists and curious readers"
+  },
+  {
+    "group": "read",
+    "title": "IIP-0083 dossier: Cross-species phospho-signaling translation traps & Stage-0/Stage-3 shadow checker",
+    "path": "docs/IIP-0083-CROSS-SPECIES-TRANSLATION-TRAPS-AND-EFFECTOR-PRIMING.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Stage-0/Stage-3 shadow dossier (IIP-0083 / DEC-165; +0.00 pp, 0 new gates) auditing 58 human, mouse, and canine UniProt ortholog records (13 divergence traps incl. human-specific CASP9 S196/S195 + 2 human-only HLA-E exon-7 landmarks reconciled with DEC-009 DLA-79) and Gate 51/52 effector-priming shadow attestations.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
     "title": "Gate 46 protocol (GATE-46-FTO): Prospective low-IP open-access parallel Track 2 clearance & polymer-brush gate",
     "path": "docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md",
     "license": "CC-BY-4.0",
@@ -644,7 +671,34 @@
     "path": "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt (IIP-0081 / DEC-163 / GATE-52 / GY-043, 52/52 checks, +0.00 pp live odds) pinning 63.71%/59.28% Track 2 v2 receipt reconciliation, exact H2 in [0.80, 0.00] x phi_inc in [0.00, 1.00] sensitivity (2.85x steeper 2-Arm No-X exposure), GY-043 graveyard audit (43 rules), and fail-closed Gate 52 shadow self-tests.",
+    "what": "Deterministic verification receipt (IIP-0081 / DEC-163 / GATE-52 / GY-043, 52/52 checks, +0.00 pp live odds) pinning 63.71%/59.28% Track 2 v2 receipt reconciliation, exact H2 in [0.80, 0.00] x phi_inc in [0.00, 1.00] sensitivity (2.85x steeper 2-Arm No-X exposure), GY-043 graveyard audit (44 rules), and fail-closed Gate 52 shadow self-tests.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "IIP-0082 verification receipt (Dual-switch phospho-escape hypotheses, PDB geometry & GY-044)",
+    "path": "data/extracted/iip0082_posttranslational_switch_escape_and_phospho_panel_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic verification receipt (IIP-0082 / DEC-164 / GY-044, 71/71 self-tests, 12/12 live PDB checks, +0.00 pp) pinning locked switch translations, 12-design motif matrix, live blueprint registry SHA-256, and Rule C3 boundary policy.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "IIP-0083 verification receipt (Cross-species phospho-signaling translation traps & effector priming)",
+    "path": "data/extracted/iip0083_cross_species_translation_traps_and_effector_priming_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic verification receipt (IIP-0083 / DEC-165, 84/84 self-tests, +0.00 pp) pinning linear and Gotoh affine pairwise alignments across 38 human/mouse/dog protein pairs (13 divergence traps, 49 conserved sites, 2 human-only HLA-E exon-7 landmarks) and isoform crosswalks.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
+    "title": "IIP-0083 offline UniProtKB ortholog sequence snapshot (58 human, mouse & canine accessions)",
+    "path": "data/extracted/iip0083_uniprot_ortholog_sequences_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Pinned offline UniProtKB (CC BY 4.0) sequence snapshot covering 20 core OpenIslet human proteins, 19 mouse orthologs, and 19 canine orthologs with SHA-256 and taxonomy-ID verification.",
     "for": "Scientists and developers"
   },
   {
@@ -784,11 +838,29 @@
   },
   {
     "group": "trust",
-    "title": "Master Stage-0 Gate Topology verifier script (DEC-150 / DEC-159 / DEC-161 / DEC-163)",
+    "title": "IIP-0082 verifier script (Dual-switch phospho-escape hypotheses, Stage-0 panel & Rule C3 linter)",
+    "path": "scripts/verify_iip0082_posttranslational_switch_escape_and_phospho_panel.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Zero-assert pure-stdlib verifier (71/71 self-tests, 12/12 live PDB checks) translating locked safety-switch constructs, enforcing unique per-aliquot stressed kill-parity & source-resolved switch-site attribution, and running manifest-bound Rule C3 clean-room linting.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "IIP-0083 verifier script (Cross-species phospho-signaling translation traps & effector priming)",
+    "path": "scripts/verify_iip0083_cross_species_translation_traps_and_effector_priming.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Zero-assert pure-stdlib offline verifier (84/84 self-tests) replaying linear and Gotoh affine alignments across 58 pinned UniProtKB ortholog records and adjudicating Gate 51/52-reconciled Stage-0/Stage-3 shadow attestations.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "Master Stage-0 Gate Topology verifier script (DEC-150 / DEC-159 / DEC-161 / DEC-163 / DEC-165)",
     "path": "scripts/verify_stage0_master_gate_topology.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Zero-assert pure-stdlib read-only shadow-mode verifier (39/39 self-tests) enforcing acyclic 27-gate DAG integrity (including Gate 52 / GATE-46-ONULL), bidirectional disk/inline-IIP gate coverage, 12-design registry parity, 43-rule graveyard parity, and bidirectional Track 1/Track 2 firewalls.",
+    "what": "Zero-assert pure-stdlib read-only shadow-mode verifier (39/39 self-tests) enforcing acyclic 27-gate DAG integrity (including Gate 52 / GATE-46-ONULL), bidirectional disk/inline-IIP gate coverage, 12-design registry parity, 44-rule graveyard parity, and bidirectional Track 1/Track 2 firewalls.",
     "for": "Scientists and developers"
   },
   {

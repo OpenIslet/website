@@ -14,7 +14,7 @@ const readJson = (rel) => JSON.parse(read(rel));
 test('every GY-### citation across roadmap, spec, openTrack, blueprint, and open-questions resolves to a real rule in graveyard.json', () => {
   const graveyard = readJson('src/data/graveyard.json');
   const validIds = new Set(graveyard.map((r) => r.id));
-  assert.equal(validIds.size, 43, `Expected 43 unique rules in src/data/graveyard.json, got ${validIds.size}`);
+  assert.equal(validIds.size, 44, `Expected 44 unique rules in src/data/graveyard.json, got ${validIds.size}`);
 
   const filesToScan = [
     'src/data/roadmap.ts',
@@ -114,9 +114,11 @@ test('src/data/roadmap.ts has exact factual fidelity on Gate 38 (iCasp9, NOT iCa
   assert.match(roadmap, /GY-043/, 'src/data/roadmap.ts must cite GY-043');
   assert.match(roadmap, /Gate 52/, 'src/data/roadmap.ts must cite Gate 52');
   assert.match(roadmap, /OQ-021/, 'src/data/roadmap.ts must cite OQ-021');
+  assert.match(roadmap, /GY-044/, 'src/data/roadmap.ts must cite GY-044');
+  assert.match(roadmap, /IIP-0083/, 'src/data/roadmap.ts must cite IIP-0083');
 });
 
-test('exact 43-rule Idea Graveyard count parity across idea_graveyard_v0.5.json, graveyard.json, release.json, registry, and MCP bundle', () => {
+test('exact 44-rule Idea Graveyard count parity across idea_graveyard_v0.5.json, graveyard.json, release.json, registry, and MCP bundle', () => {
   const sourceGy = readJson('src/data/idea_graveyard_v0.5.json');
   const siteGy = readJson('src/data/graveyard.json');
   const release = readJson('src/data/release.json');
@@ -128,15 +130,15 @@ test('exact 43-rule Idea Graveyard count parity across idea_graveyard_v0.5.json,
   const sourceTotal = gridCount + offGridCount;
 
   assert.equal(gridCount, 10, `Expected 10 grid rules in idea_graveyard_v0.5.json, got ${gridCount}`);
-  assert.equal(offGridCount, 33, `Expected 33 off-grid guardrails in idea_graveyard_v0.5.json, got ${offGridCount}`);
-  assert.equal(sourceTotal, 43, `Expected 43 total rules in idea_graveyard_v0.5.json, got ${sourceTotal}`);
-  assert.equal(siteGy.length, 43, `Expected 43 rules in src/data/graveyard.json, got ${siteGy.length}`);
-  assert.equal(release.counts.graveyardRules, 43);
+  assert.equal(offGridCount, 34, `Expected 34 off-grid guardrails in idea_graveyard_v0.5.json, got ${offGridCount}`);
+  assert.equal(sourceTotal, 44, `Expected 44 total rules in idea_graveyard_v0.5.json, got ${sourceTotal}`);
+  assert.equal(siteGy.length, 44, `Expected 44 rules in src/data/graveyard.json, got ${siteGy.length}`);
+  assert.equal(release.counts.graveyardRules, 44);
   assert.equal(release.counts.graveyardGridRules, 10);
-  assert.equal(release.counts.graveyardOffGridRules, 33);
-  assert.equal(registry.counts.graveyard_total, 43);
+  assert.equal(release.counts.graveyardOffGridRules, 34);
+  assert.equal(registry.counts.graveyard_total, 44);
 
-  for (let i = 1; i <= 43; i++) {
+  for (let i = 1; i <= 44; i++) {
     const id = `GY-${String(i).padStart(3, '0')}`;
     assert.ok(siteGy.some((r) => r.id === id), `src/data/graveyard.json missing ${id}`);
   }
@@ -144,8 +146,8 @@ test('exact 43-rule Idea Graveyard count parity across idea_graveyard_v0.5.json,
   const bundleRulesPath = join(root, 'connector/bundle/islet-1-draft/graveyard/rules.json');
   if (existsSync(bundleRulesPath)) {
     const bundleRules = JSON.parse(readFileSync(bundleRulesPath, 'utf8'));
-    assert.equal(bundleRules.length, 43, `connector/bundle/islet-1-draft/graveyard/rules.json expected 43 rules, got ${bundleRules.length}`);
-    for (const id of ['GY-038', 'GY-039', 'GY-040', 'GY-041', 'GY-042', 'GY-043']) {
+    assert.equal(bundleRules.length, 44, `connector/bundle/islet-1-draft/graveyard/rules.json expected 44 rules, got ${bundleRules.length}`);
+    for (const id of ['GY-038', 'GY-039', 'GY-040', 'GY-041', 'GY-042', 'GY-043', 'GY-044']) {
       assert.ok(bundleRules.some((r) => r.id === id), `MCP bundle graveyard/rules.json missing ${id}`);
     }
   }

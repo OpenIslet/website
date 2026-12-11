@@ -2,6 +2,40 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-11",
+    "title": "Cross-species signaling translation traps & Stage-0/Stage-3 shadow checklist (IIP-0083)",
+    "summary": "Compares 58 public human, mouse, and canine protein records to flag 13 signaling sites that differ across species (including two human-specific safety-switch sites) plus two human-only HLA-E tail landmarks, and adds a read-only planning checklist reconciled with Gate 51 and Gate 52 (live odds unchanged at +0.00 pp).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added a 58-protein offline cross-species registry and read-only Stage-0/Stage-3 planning checker (DEC-165, +0.00 pp, 0 new gates, 84/84 checks) flagging 13 species-divergent sites and 2 human-only HLA-E tail landmarks."
+      },
+      {
+        "kind": "changed",
+        "text": "Tightened replicate-count and evidence-linkage checks, reconciled Gate 52 on cloak-free Open-N and Arm-Z-Open-EP plus canine DLA-79 notes, and published the full protocol, sequence snapshot, and verifier in Downloads."
+      }
+    ],
+    "contribution": "IIP-0083"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-11",
+    "title": "Dual-switch stress-kinase warning (GY-044), Stage-0 panel & non-commercial boundary (IIP-0082)",
+    "summary": "Translates the locked safety-switch DNA sequences to flag candidate stress-kinase sites on both open-track whole-graft switches, logs revocable warning GY-044 (44 rules total; live odds unchanged at +0.00 pp), adds a Stage-0 stressed kill-parity checklist and harmine/metformin research flags, and quarantines non-commercial kinome models.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added revocable WARN rule GY-044 (44 rules total, DEC-164, +0.00 pp, 0 new gates), a construct/crystal-structure verifier (71/71 checks, 12/12 PDB checks), a Stage-0 stress phospho-panel, and harmine/metformin interaction flags."
+      },
+      {
+        "kind": "changed",
+        "text": "Locked a permanent non-commercial clean-room boundary for external kinome models, enforced per-aliquot attribution and switch-site resolution on the stress panel, and published the full notes and verifier in Downloads."
+      }
+    ],
+    "contribution": "IIP-0082"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-11",
     "title": "Gate 52 NK & macrophage check for cloak-free Open-N, H2 sensitivity & GY-043 / OQ-021 (IIP-0081)",
     "summary": "Adds companion Gate 52 for cloak-free Open-N and Arm-Z-Open-EP (paired resting and IFN-gamma NK cytotoxicity across >= 6 CMV-serotyped donors plus non-waivable macrophage phagocytosis; live odds unchanged at +0.00 pp), discloses H2 sensitivity (2.85x steeper in 2-arm no-X), adds revocable WARN rule GY-043 (43 rules total), opens OQ-021, and fixes Open-N's GY-009 citation.",
     "changes": [

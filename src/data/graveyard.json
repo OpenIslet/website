@@ -1,5 +1,21 @@
 [
   {
+    "id": "GY-044",
+    "source": "OFFGRID_GUARD_033_",
+    "title": "Assuming dual graft safety switches fail independently under inflammatory stress without testing shared stress-kinase motifs (revocable WARN)",
+    "tests": [
+      "4",
+      "5"
+    ],
+    "idea": "Assume that Track 2 v2's two whole-graft safety switches (OSH1_Switch1 iCasp8 and OSH2_Switch2 OpenSwitch-2) or Reference iCasp9 switches keep full kill potency under inflammatory or kinase stress without testing each unchanged switch layer across resting and stressed conditions, or edit switch residues preemptively before proving baseline stress attenuation.",
+    "why": "Direct DNA-to-protein translation of OpenIslet's locked safety-switch donors (IIP-0082 / DEC-164) confirms that both Track 2 v2 whole-graft switches retain conserved candidate p38-MAPK phosphorylation sites alongside their shared PGK1_300 promoter (GY-042): iCasp8 retains CASP8 S347 (Switch1 aa 244) and OpenSwitch-2 co-leads C/D retain CASP3 S150 (aa 253/261; Alvarado-Kristensson 2004 PMID 14970175) plus ESR1 S305 (aa 307/315; Stender 2017 PMID 28306507; Kastrati 2019 PMID 30659843), while Reference iCasp9 retains version-specific CASP9 S183/S195/S196 (Design A v0.8.0 396 aa = 163/175/176 vs V090 395 aa = 162/174/175; PMID 9812896, 10529400, 15703181, 29352269). How these sites behave inside intact chimeric switches in stem-cell islets remains unmeasured; harmine (PKA, PMID 25751815, 42766004) and metformin (AMPK / PD-L1, PMID 30118680, 30269996) are likewise tracked strictly as pre-lab research interaction flags. Precautionary revocable WARN with zero scoring penalty, zero new Gate IDs, and +0.00 pp live odds impact.",
+    "check": "Run verify_iip0082_posttranslational_switch_escape_and_phospho_panel.py --check (71/71 self-tests, 12/12 live PDB geometry checks) and add one matched resting-versus-inflammatory 4-condition Stressed Switch Kill-Parity pilot onto existing same-bank G48-07 / Gate 34 runs on the unchanged locked switch pair, measuring switch abundance and construct-resolved phosphorylation at CASP8 S347 and CASP3 S150 alongside the 8-checkpoint Stage-0 phospho-panel (unique specimen/aliquot IDs per row; source-resolved chimera attribution on CASP9_pS196/ESR1_pS305; independent drug-clearance aliquots for harmine/metformin).",
+    "instead": "Keep unchanged wild-type safety switches frozen pre-lab (+0.00 pp live odds) and pair the stressed kill-parity pilot with G48-07; revoke GY-044 via follow-on IIP upon independent review of passing stressed kill-parity data (maintaining >= 4-log10 acute kill, <= 0.5-log10 stressed attenuation, <= 2.0% basal leak while preserving Gate 48 and OQ-012), or route a construct-bound backup comparator only after a documented baseline stress failure and Rule C3-compliant MHCflurry (Apache-2.0, PMID 32711842) + IIP-0017 Swiss-Prot neoepitope screening.",
+    "added": "2026-12-11",
+    "version": "v0.8.0",
+    "contribution": "IIP-0082"
+  },
+  {
     "id": "GY-043",
     "source": "OFFGRID_GUARD_032_",
     "title": "Relying on cloak-free class-I-null open designs (Open-N / Arm-Z-Open-EP) without primary human NK and macrophage clearance (revocable WARN)",
