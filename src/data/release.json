@@ -1,8 +1,8 @@
 {
-  "source_manifest_sha256": "a41a536df4fef692958158d1269361cd71ce5d1168d4422bee5b68abd107cc0d",
+  "source_manifest_sha256": "13b37c1610040eacc4ac6443d7df3271009114a7eef874d80857b82ee5d5fc34",
   "source_ranking_sha256": "c3e902390087c1796241224669e3ac5edd5ac48ee7489351e3e5911078907129",
   "source_ceg_sha256": "3a94dfe0fa3a69556628800001adf6868f2a10172076a1413549b69aa95db697",
-  "source_registry_sha256": "5b3ab277b36f6f0838c40be2f4ddc8f179712322b60bec04778516d1011644cd",
+  "source_registry_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
   "champion_challenger_portfolio": {
     "slots": {
       "A": {
