@@ -20,6 +20,7 @@ if (!fs.existsSync(path.join(dist, 'blueprint', 'index.html'))) {
 
 const req = createRequire(path.join(here, 'package.json'));
 const puppeteer = req('puppeteer-core');
+fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 
 const mime = {
@@ -63,14 +64,16 @@ try {
   await page.addStyleTag({ content: '.subnav { position: static !important; }' });
   // Each open design has an engineering sheet and a smaller concept view immediately below.
   const openTabs = await page.$$('[data-access-plates] nav a');
+  if (openTabs.length === 0) throw new Error('Missing [data-access-plates] nav a tabs on /blueprint');
   for (const [index, tab] of openTabs.entries()) {
     const id = await tab.evaluate((el) => el.hash.slice(1));
+    if (!id) throw new Error(`Tab #${index} on /blueprint has an empty hash target`);
     await tab.click();
-    const panel = await page.waitForSelector(`[data-plate][id="${id}"]:not([hidden])`);
+    const panel = await page.waitForSelector(`[data-plate][id="${id}"]:not([hidden])`, { timeout: 5000 });
     const filename = index === 0 ? '00_wider_access.png' : `00_${id}.png`;
     await panel.screenshot({ path: path.join(out, filename) });
   }
-  await openTabs[0]?.click();
+  await openTabs[0].click();
 
   // Capture /blueprint (Open track) header, dot-matrix, edit-by-edit cassettes, 4-hurdle odds, summary, overview, and #spec (closed & open).
   for (const [name, sel] of [
@@ -83,24 +86,24 @@ try {
     ['13_open_odds', '#open-odds'],
   ]) {
     const el = await page.$(sel);
-    if (!el) continue;
+    if (!el) throw new Error(`Missing required /blueprint selector "${sel}" (${name})`);
     const file = path.join(out, `${name}.png`);
     await el.screenshot({ path: file });
     const box = await el.boundingBox();
     console.log(`${name}.png  ${Math.round(box.width)}x${Math.round(box.height)}px`);
   }
   const openSpecSummary = await page.$('#spec > summary');
-  if (openSpecSummary) {
-    await openSpecSummary.click();
-    const openSpec = await page.$('#spec');
-    if (openSpec) {
-      const box = await openSpec.boundingBox();
-      await page.screenshot({
-        path: path.join(out, '12_open_spec_open.png'),
-        clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, 1400) },
-      });
-      console.log(`12_open_spec_open.png  ${Math.round(box.width)}x${Math.round(Math.min(box.height, 1400))}px (top crop of open #spec)`);
-    }
+  if (!openSpecSummary) throw new Error('Missing #spec > summary on /blueprint');
+  await openSpecSummary.click();
+  const openSpec = await page.$('#spec');
+  if (!openSpec) throw new Error('Missing #spec after expanding on /blueprint');
+  {
+    const box = await openSpec.boundingBox();
+    await page.screenshot({
+      path: path.join(out, '12_open_spec_open.png'),
+      clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, 1400) },
+    });
+    console.log(`12_open_spec_open.png  ${Math.round(box.width)}x${Math.round(Math.min(box.height, 1400))}px (top crop of open #spec)`);
   }
 
   // Capture /blueprint/reference (Reference track) sections and #spec (closed & open).
@@ -120,24 +123,24 @@ try {
 
   for (const [name, sel] of targets) {
     const el = await page.$(sel);
-    if (!el) continue;
+    if (!el) throw new Error(`Missing required /blueprint/reference selector "${sel}" (${name})`);
     const file = path.join(out, `${name}.png`);
     await el.screenshot({ path: file });
     const box = await el.boundingBox();
     console.log(`${name}.png  ${Math.round(box.width)}x${Math.round(box.height)}px`);
   }
   const refSpecSummary = await page.$('#spec > summary');
-  if (refSpecSummary) {
-    await refSpecSummary.click();
-    const refSpec = await page.$('#spec');
-    if (refSpec) {
-      const box = await refSpec.boundingBox();
-      await page.screenshot({
-        path: path.join(out, '15_ref_spec_open.png'),
-        clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, 1400) },
-      });
-      console.log(`15_ref_spec_open.png  ${Math.round(box.width)}x${Math.round(Math.min(box.height, 1400))}px (top crop of open #spec)`);
-    }
+  if (!refSpecSummary) throw new Error('Missing #spec > summary on /blueprint/reference');
+  await refSpecSummary.click();
+  const refSpec = await page.$('#spec');
+  if (!refSpec) throw new Error('Missing #spec after expanding on /blueprint/reference');
+  {
+    const box = await refSpec.boundingBox();
+    await page.screenshot({
+      path: path.join(out, '15_ref_spec_open.png'),
+      clip: { x: box.x, y: box.y, width: box.width, height: Math.min(box.height, 1400) },
+    });
+    console.log(`15_ref_spec_open.png  ${Math.round(box.width)}x${Math.round(Math.min(box.height, 1400))}px (top crop of open #spec)`);
   }
 } finally {
   await browser.close();

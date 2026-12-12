@@ -64,7 +64,7 @@ export const steppingStones = (release.steppingStones ?? []).filter((s) => stepp
 
 const paretoNames: Record<number, string> = {
   0: 'Unedited islet cells in oxygen/vessel setting (no safety switch)',
-  1: 'Unedited allo + CXCL10(SERPINB9+PD-L1) in setting (no switch)',
+  1: 'Unedited allo + AAVS1 safety switch in setting',
   2: 'Unedited allo + CXCL10 + AAVS1 safety switch in setting',
   3: 'B2M(HLA-E+CD47) + CIITA-off + AAVS1 switch in setting (Design A without CXCL10)',
   4: 'Design A (4-locus lead)',
@@ -73,11 +73,16 @@ const paretoNames: Record<number, string> = {
   7: 'Design B + RNLS-off (7 loci + 1 INS base edit)',
 };
 
-/** Best safety-switched design at each gene-edit count K = 0..7, from pareto_frontier_by_locus_budget_K. */
-export const paretoByEdits = (release.paretoByEdits ?? []).map((p) => ({
-  ...p,
-  summary: paretoNames[p.edits] ?? p.bestSwitchedId,
-}));
+/** Best safety-switched design at each gene-edit count K = 0..7 (K = 0 has no safety-switched row; K >= 1 rows carry a safety switch). */
+export const paretoByEdits = (release.paretoByEdits ?? []).map((p) => {
+  const hasSafetySwitch = typeof p.bestSwitchedId === 'string' ? !p.bestSwitchedId.endsWith('__SAF_NONE') : p.bestSwitchedRank !== null;
+  return {
+    ...p,
+    hasSafetySwitch,
+    summary: p.bestSwitchedRank === null ? 'None (safety switch requires K >= 1)' : (paretoNames[p.edits] ?? p.bestSwitchedId),
+  };
+});
+export const paretoHasUnswitchedRows = paretoByEdits.some((p) => !p.hasSafetySwitch && p.bestSwitchedRank !== null);
 
 const stepById = (id: string) => steppingStones.find((s) => s.id === id);
 const fmt4 = (v: number | undefined, fallback: string) => (typeof v === 'number' ? v.toFixed(4) : fallback);
@@ -87,7 +92,7 @@ const stepMinHip = stepById('MINIMAL_HIP_NICHE_PLUS_SWITCH');
 const stepCloak3 = stepById('DESIGN_A_CLOAK_ONLY_3LOCUS');
 const stepLeadA = stepById('DESIGN_A_LEAD_4LOCUS');
 
-export const steppingStonesNote = `Table 3 compares the published reference designs as originally reported (for example, Sana UP421 without our oxygen-and-vessel setting or safety switch, ranked #${stepUp421?.rank ?? 246}). Putting minimal HIP cells into the exact same setting and safety switch as Design A moves them to #${stepMinHip?.rank ?? 45} (${fmt4(stepMinHip?.children, '0.0531')}), and a 3-edit version without the CXCL10 shield reaches #${stepCloak3?.rank ?? 32} (${fmt4(stepCloak3?.children, '0.0580')}). Whether 4-edit Design A (#${stepLeadA?.rank ?? 1}, ${fmt4(stepLeadA?.children, '0.1078')}) truly beats those simpler 3-edit cells is an unproven model assumption that the 36-run Stage-0 dish protocol (data/protocols/hip_core_fractional_factorial_v0.6.2.json) tests head to head.`;
+export const steppingStonesNote = `Table 3 compares the published reference designs as originally reported (for example, Sana UP421 without our oxygen-and-vessel setting or safety switch, ranked #${stepUp421?.rank ?? 246}). Putting minimal HIP cells into the exact same setting and safety switch as Design A moves them to #${stepMinHip?.rank ?? 45} (${fmt4(stepMinHip?.children, '0.0531')}), and a 3-edit version without the CXCL10 shield reaches #${stepCloak3?.rank ?? 32} (${fmt4(stepCloak3?.children, '0.0580')}). Whether 4-edit Design A (#${stepLeadA?.rank ?? 1}, ${fmt4(stepLeadA?.children, '0.1076')}) truly beats those simpler 3-edit cells is an unproven model assumption that the 36-run Stage-0 dish protocol (data/protocols/hip_core_fractional_factorial_v0.6.2.json) tests head to head.`;
 
 /** Table 3 (plus intermediate stepping stones 3A and edit-count frontier 3B) as Markdown, for the starter pack and the connector. */
 export function scoresTableMarkdown(): string {
@@ -116,10 +121,10 @@ export function scoresTableMarkdown(): string {
     [
       `${p.edits}${p.bestSwitchedBaseEdits ? ` (+${p.bestSwitchedBaseEdits} base)` : ''}`,
       p.summary,
-      p.bestSwitchedRank,
-      p.bestSwitchedChildren.toFixed(4),
-      p.bestSwitchedComposite.toFixed(4),
-      testShort[p.bestSwitchedWeakestTest],
+      p.bestSwitchedRank === null ? '—' : p.bestSwitchedRank,
+      p.bestSwitchedChildren === null ? '—' : p.bestSwitchedChildren.toFixed(4),
+      p.bestSwitchedComposite === null ? '—' : p.bestSwitchedComposite.toFixed(4),
+      p.bestSwitchedWeakestTest ? testShort[p.bestSwitchedWeakestTest] : '—',
     ].join(' | '),
   );
   const paretoK2 = paretoByEdits.find((p) => p.edits === 2);
@@ -128,6 +133,12 @@ export function scoresTableMarkdown(): string {
     paretoK2 && paretoK3
       ? `at \`K = 2\` and \`K = 3\`, higher-scoring immune-evasive stacks without a safety switch sit at #${paretoK2.overallBestRank} [\`${paretoK2.overallBestComposite.toFixed(4)}\`] and #${paretoK3.overallBestRank} [\`${paretoK3.overallBestComposite.toFixed(4)}\`] under clinical hold`
       : 'higher-scoring immune-evasive stacks without a safety switch sit under clinical hold';
+  const paretoColHead = paretoHasUnswitchedRows
+    ? 'Best non-held design at this edit count'
+    : 'Best clinically switched design at this edit count';
+  const paretoCaptionLead = paretoHasUnswitchedRows
+    ? 'Best non-held design at each gene-edit count (`K = 0` to `7`; `K = 0` and `K = 1` show unedited-allo rows without a safety switch — the best strictly safety-switched `K = 1` row is #419 at `0.0049`, and `K >= 2` rows are safety-switched'
+    : 'Best safety-switched design at each gene-edit count (`K = 0` to `7`';
   return [
     `| Design | Rank of ${totalDesigns} (overall score) | Gene edits | Model score (child profile) | Weakest test |`,
     '|---|---|---|---|---|',
@@ -141,11 +152,11 @@ export function scoresTableMarkdown(): string {
     '',
     `**Table 3A.** Controlled stepping stones from Sana UP421 (#${stepUp421?.rank ?? 246}) through minimal HIP in the Islet-1 setting (#${stepMinHip?.rank ?? 45}) to Design A (#${stepLeadA?.rank ?? 1}). ${steppingStonesNote}`,
     '',
-    `| Gene-edit count (K) | Best clinically switched design at this edit count | Rank of ${totalDesigns} | Child score | Overall score | Weakest test |`,
+    `| Gene-edit count (K) | ${paretoColHead} | Rank of ${totalDesigns} | Child score | Overall score | Weakest test |`,
     '|---|---|---|---|---|---|',
     ...paretoRows.map((r) => `| ${r} |`),
     '',
-    `**Table 3B.** Best safety-switched design at each gene-edit count (\`K = 0\` to \`7\`; ${unswitchedSummary}). Full ${totalDesigns}-stack table: \`data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json\`.`,
+    `**Table 3B.** ${paretoCaptionLead}; ${unswitchedSummary}). Full ${totalDesigns}-stack table: \`data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json\`.`,
   ].join('\n');
 }
 

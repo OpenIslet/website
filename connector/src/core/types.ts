@@ -103,8 +103,10 @@ export interface Meta {
     quote_index?: {
       indexed_outcomes: number;
       distinct_quote_digests: number;
+      primary_digests_available?: number;
       matchable_quote_spans: number;
       missing_primary_digest: number;
+      source_text_verification_status?: string;
     };
     guard: {
       description: string;
@@ -136,7 +138,7 @@ export interface StudyIndexRecord {
   journal: string;
   doi: string | null;
   pmcid: string | null;
-  kind: 'study' | 'superseded_preprint' | 'project_summary' | 'citation_only' | 'review_or_commentary';
+  kind: 'study' | 'metadata_only' | 'superseded_preprint' | 'project_summary' | 'citation_only' | 'review_or_commentary';
   source_text: string;
   source_text_type: string;
   tier: string;
@@ -158,6 +160,8 @@ export interface EdgeQualification {
   horizon: string | null;
   transfer_limits: string | null;
   cert_eligible: boolean;
+  effective_cert_eligible?: boolean;
+  exclusion_reason?: string | null;
   manuscript_tier: string;
   assay_model_class: string | null;
   evidence_scope_class: string | null;
@@ -168,6 +172,8 @@ export interface EdgeAttribution {
   relation: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis' | 'noninformative';
   applicability?: string | null;
   primary_certification_eligible?: boolean;
+  effective_cert_eligible?: boolean;
+  exclusion_reason?: string | null;
   genes: string[];
   scope: string;
   target?: string;
@@ -258,6 +264,11 @@ export interface CrossTestCoverage {
   relation: string;
   applicability: string;
   primary_certification_eligible: boolean;
+  effective_cert_eligible?: boolean;
+  cert_eligible?: boolean;
+  raw_edge_cert_eligible_before_transfer_filter?: boolean;
+  source_ceg_primary_certification_eligible?: boolean;
+  exclusion_reason?: string | null;
   note: string;
 }
 
@@ -280,6 +291,7 @@ export interface GraveyardRule {
   added: string;
   version: string;
   contribution: string | null;
+  grid_rule?: boolean;
   trigger_modules: string[];
   trigger_condition: string | null;
   cheapest_falsification_assay: string | null;

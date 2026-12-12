@@ -6,6 +6,8 @@ import { rules, levelLabel, levelClass, levelMeaning, blockCount, warnCount, tes
 import { pubmed, longDate, startHref } from '../data/site';
 
 const previews: Record<string, string> = previewLabels;
+const gridRuleCount = rules.filter((r) => r.gridRule).length;
+const offGridRuleCount = rules.length - gridRuleCount;
 const checkPrompt = 'Check this design against the OpenIslet Idea Graveyard and explain any problems: [describe your design here]';
 const firstSentence = (s: string) => {
   const sentence = s.split(/(?<=[.!?])\s/)[0];
@@ -16,7 +18,7 @@ const firstSentence = (s: string) => {
 
 <Layout
   title="Idea Graveyard"
-  description="A public list of ideas that have been ruled out on paper, or flagged as risky, so nobody repeats a dead end. None has been tested in a lab. Newest first, and filterable."
+  description="A public list of ideas ruled out on paper, or flagged as risky, so nobody repeats a dead end. None of OpenIslet’s candidate designs has been tested in a lab yet. Newest first, and filterable."
   current="graveyard"
   share="idea-graveyard"
 >
@@ -25,7 +27,7 @@ const firstSentence = (s: string) => {
       <p class="eyebrow">Idea Graveyard</p>
       <h1 class="h1 intro__h">Ideas ruled out on paper, or flagged as risky</h1>
       <p class="lead intro__lead">
-        A public list of ideas that the evidence argues against, or that carry a risk that needs a check. These are checks on paper: none has been tested in a lab.
+        A public list of ideas that the evidence argues against, or that carry a risk that needs a check. None of OpenIslet’s candidate designs has been tested in a lab yet (though individual warnings draw on published lab experiments alongside sequence, structural, and model checks).
         It is here so nobody repeats a dead end. Newest first.
       </p>
 
@@ -128,7 +130,7 @@ const firstSentence = (s: string) => {
       <div class="grid more" style="--min: 24rem; --gap: 2rem 3rem">
         <div class="fact">
           <h2>Check a whole design against this list</h2>
-          <p>Once your AI has the blueprint, it can test any design against every idea here at once. Paste this, and describe your design.</p>
+          <p>Once your AI has the blueprint, its exact rule checker tests any candidate design against all {gridRuleCount} combinatorial-grid rules (GY-001 to GY-010) at once, while the {offGridRuleCount} off-grid Stage-0 guardrails are returned for separate design-specific review. Paste this, and describe your design.</p>
           <CopyBox label="Prompt" text={checkPrompt} />
           <a class="textlink" href={`${startHref}#step-1`}>Give your AI the blueprint first →</a>
         </div>

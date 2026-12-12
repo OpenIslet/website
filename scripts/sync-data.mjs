@@ -98,7 +98,10 @@ function renderOpenDesignsTable(registry) {
       : `${arm.editor_chassis ?? ''}; ${arm.safety_switch ?? ''}`;
     const backups = (arm.allowed_routes ?? []).filter((r) => r !== arm.home_route);
     const routesCol = `Home \`${arm.home_route}\`${backups.length ? ` (backups: ${backups.map((r) => `\`${r}\``).join(', ')})` : ''}${arm.route_policy === 'PRE_G48_08_ALLO_3_ROUTE_R4_HELD' ? '; allogeneic `R4-Open` held pending Gate 48' : ''}`;
-    const gateNote = arm.licence_status ?? arm.gating_condition ?? '';
+    const rawGateNote = arm.licence_status ?? arm.gating_condition ?? '';
+    const gateNote = rawGateNote
+      .replace(/no Kyoto\/CiRA licence required;\s*pre-G48-08/i, 'no Kyoto/CiRA HLA-C licence expected; pending Gate 46 written counsel review; pre-G48-08')
+      .replace(/no Kyoto\/CiRA licence required/i, 'no Kyoto/CiRA HLA-C licence expected; pending Gate 46 written counsel review');
     const oddsCol = `${formatHurdles(arm)}. ${gateNote}`;
     return `| ${[designCol, tierCol, cellCol, harborsCol, routesCol, oddsCol].map(escCell).join(' | ')} |`;
   });
@@ -176,17 +179,17 @@ function renderDualTrackOddsTable(registry) {
   const t2 = odds.track2_v2_ws7_43_keys_2dp;
 
   return [
-    '| Portfolio / scenario | Track | Modular (`φ = 0.50` / central) | Locked / conservative | Sensitivity / scope notes |',
+    '| Portfolio / scenario | Track & coupling | Modular | Locked | Sensitivity / scope notes |',
     '| :-- | :-- | :-- | :-- | :-- |',
-    `| **Track 1 Staged 6-Arm Headline** | Reference | **${pct2(t1.staged_6arm_modular_headline_pct)}** | ${pct2(t1.staged_6arm_locked_pct)} | Modeled ceiling ${pct2(t1.staged_6arm_ceiling_pct)}; \`Gate 28-A\` \`H1\` locked at \`${t1.gate28a_h1_allo_locked_pct.toFixed(1)}%\` (post-\`Gate 28-A\` \`88% -> 90%\`: ${pct2(t1.regulated_gate28a_88_to_90_modular_pct)}) |`,
-    `| **Track 1 Drug-Free Simplified Primary** (\`IIP-0072\`) | Reference | **${pct2(t1.drug_free_simplified_strict_gate28a_modular_pct)}–${pct2(t1.drug_free_simplified_arch1_modular_pct)}** | ${pct2(t1.drug_free_simplified_strict_gate28a_locked_exact_pct)}–${pct2(t1.drug_free_simplified_arch1_locked_exact_pct)} | Strict Gate 28-A to Arch-1; \`<= 3.5 µm\` linear zwitterionic brush, \`INS-L82I\` & pirfenidone retired, \`Design D H2 = 0.92\` held fixed |`,
-    `| **Core 3-Design Baseline** (\`A / B / X\`) | Reference | **${pct2(c3.modular_pct)}** | ${pct2(c3.locked_pct)} | Common-shock ceiling ${pct2(c3.ceiling_pct)}; strictly invariant across staged waves |`,
-    `| **Design A Standalone** (frozen lead) | Reference | **${Number(t1.design_a_standalone_pct).toFixed(4)}%** | — | Strictly drug-free; \`${Number(t1.design_a_coated_route_leak_pp).toFixed(2)} pp\` coated-route leak |`,
-    `| **Track 2 v2 Tier-1 Locked 3-Arm Core · Zero-Drug** | Open | **${pct2(t2.track2V2EarnedCore3ArmZeroDrugModularPct)}** (core) / **${pct2(t2.track2V2EarnedGate28A3ArmZeroDrugModularPct)}** (Gate 28-A) | ${pct2(t2.track2V2EarnedCore3ArmZeroDrugLockedPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmZeroDrugLockedPct)} | \`φ = 0.25\`: ${pct2(t2.track2V2EarnedCore3ArmZeroDrugPhi025ModularPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct)}; includes \`X-Open-v2\` (requires executed Kyoto/CiRA licence under \`Gate 46\`); zero pre-\`Gate 49\` editor credit |`,
-    `| **Track 2 v2 Tier-1 Excludes Kyoto/CiRA (2-Arm No-X) · Zero-Drug** | Open | **${pct2(t2.track2V2EarnedCore2ArmNoXZeroDrugModularPct)}** | ${pct2(t2.track2V2EarnedCore2ArmNoXZeroDrugLockedPct)} | \`φ = 0.25\`: ${pct2(t2.track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct)}; \`D-Open-v2\` + \`O-Null-v2\` only, excluding Kyoto/CiRA completely |`,
-    `| **Track 2 v2 Tier-2 Staged 5-Arm Follow-On · Zero-Drug** | Open | **${pct2(t2.track2V2Staged5ArmZeroDrugModularPct)}** (core) / **${pct2(t2.track2V2StagedGate28A5ArmZeroDrugModularPct)}** (shared-gate Gate 28-A) | ${pct2(t2.track2V2Staged5ArmZeroDrugLockedPct)} / ${pct2(t2.track2V2StagedGate28A5ArmZeroDrugLockedPct)} | \`φ = 0.25\`: ${pct2(t2.track2V2Staged5ArmZeroDrugPhi025ModularPct)} / ${pct2(t2.track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct)}; 4-arm No-X: ${pct2(t2.track2V2Staged4ArmNoXZeroDrugModularPct)}; segregated pending \`O-miR-Open\` donor & \`Arm-Z-Open-EP\` Gate 37/47 |`,
-    `| **Track 2 v2 Optional 1-Day \`0.5 mg/kg\` Thymoglobuline (3-Arm Core)** | Open *(unvalidated)* | Nominal **${pct2(t2.track2V2EarnedCore3ArmMeldAtgModularPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgModularPct)}** | AE downside **${pct2(t2.track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct)}** | Locked nominal ${pct2(t2.track2V2EarnedCore3ArmMeldAtgLockedPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgLockedPct)}; \`φ = 0.25\` nom ${pct2(t2.track2V2EarnedCore3ArmMeldAtgPhi025ModularPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct)} vs AE ${pct2(t2.track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct)} |`,
-    `| **Track 2 v2 Optional 1-Day \`0.5 mg/kg\` Thymoglobuline (5-Arm Staged)** | Open *(unvalidated)* | Nominal **${pct2(t2.track2V2Staged5ArmMeldAtgModularPct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgModularPct)}** | AE downside **${pct2(t2.track2V2Staged5ArmMeldAtgAeDownsideModularPct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct)}** | Locked nominal ${pct2(t2.track2V2Staged5ArmMeldAtgLockedPct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgLockedPct)}; \`φ = 0.25\` nom ${pct2(t2.track2V2Staged5ArmMeldAtgPhi025ModularPct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct)} vs AE ${pct2(t2.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct)} |`,
+    `| **Track 1 Staged 6-Arm Headline** *(Wave-7 benchmark)* | Reference (\`φ = 0.25\`) | **${pct2(t1.staged_6arm_modular_headline_pct)}** | ${pct2(t1.staged_6arm_locked_pct)} | Block-independent cap ceiling ${pct2(t1.staged_6arm_ceiling_pct)}; \`Gate 28-A\` \`H1\` locked at \`${t1.gate28a_h1_allo_locked_pct.toFixed(1)}%\` |`,
+    `| **Track 1 Drug-Free-Pouch Simplified Primary** (\`IIP-0072\`) | Reference (\`φ = 0.25\`) | **${pct2(t1.drug_free_simplified_strict_gate28a_modular_pct)}–${pct2(t1.drug_free_simplified_arch1_modular_pct)}** | ${pct2(t1.drug_free_simplified_strict_gate28a_locked_exact_pct)}–${pct2(t1.drug_free_simplified_arch1_locked_exact_pct)} | Strict Gate 28-A to Arch-1; \`<= 3.5 µm\` linear zwitterionic pouch brush, \`INS-L82I\` & pirfenidone retired, \`Design D H2 = 0.92\` held fixed; zero chronic systemic immunosuppression (staged arms B/X/Y/D/Z retain chronic targeted Islet-SHIELD biologic & pre-transplant InvVax; Design A stays strictly drug- and SHIELD-free); post-\`Gate 28-A\` \`H1 88% -> 90%\`: ${pct2(t1.regulated_gate28a_88_to_90_modular_pct)} |`,
+    `| **Core 3-Design Baseline** (\`A / B / X\`) | Reference (\`φ = 0.25\`) | **${pct2(c3.modular_pct)}** | ${pct2(c3.locked_pct)} | Common-shock ceiling ${pct2(c3.ceiling_pct)}; strictly invariant across staged waves |`,
+    `| **Design A Standalone** (frozen lead) | Reference (single arm) | **${Number(t1.design_a_standalone_pct).toFixed(4)}%** | — | Strictly drug- and SHIELD-free; \`${Number(t1.design_a_coated_route_leak_pp).toFixed(2)} pp\` coated-route leak |`,
+    `| **Track 2 v2 Tier-1 Locked 3-Arm Core · Zero-Drug** | Open (\`φ = 0.50\`) | **${pct2(t2.track2V2EarnedCore3ArmZeroDrugModularPct)}** (core) / **${pct2(t2.track2V2EarnedGate28A3ArmZeroDrugModularPct)}** (Gate 28-A) | ${pct2(t2.track2V2EarnedCore3ArmZeroDrugLockedPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmZeroDrugLockedPct)} | \`φ = 0.25\`: ${pct2(t2.track2V2EarnedCore3ArmZeroDrugPhi025ModularPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmZeroDrugPhi025ModularPct)}; includes \`X-Open-v2\` (requires executed Kyoto/CiRA licence under \`Gate 46\`); zero pre-\`Gate 49\` editor credit |`,
+    `| **Track 2 v2 Tier-1 Excludes Kyoto/CiRA (2-Arm No-X) · Zero-Drug** | Open (\`φ = 0.50\`) | **${pct2(t2.track2V2EarnedCore2ArmNoXZeroDrugModularPct)}** | ${pct2(t2.track2V2EarnedCore2ArmNoXZeroDrugLockedPct)} | \`φ = 0.25\`: ${pct2(t2.track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct)}; \`D-Open-v2\` + \`O-Null-v2\` only, excluding Kyoto/CiRA completely |`,
+    `| **Track 2 v2 Tier-2 Staged 5-Arm Follow-On · Zero-Drug** | Open (\`φ = 0.50\`) | **${pct2(t2.track2V2Staged5ArmZeroDrugModularPct)}** (core) / **${pct2(t2.track2V2StagedGate28A5ArmZeroDrugModularPct)}** (shared-gate Gate 28-A) | ${pct2(t2.track2V2Staged5ArmZeroDrugLockedPct)} / ${pct2(t2.track2V2StagedGate28A5ArmZeroDrugLockedPct)} | \`φ = 0.25\`: ${pct2(t2.track2V2Staged5ArmZeroDrugPhi025ModularPct)} / ${pct2(t2.track2V2StagedGate28A5ArmZeroDrugPhi025ModularPct)} (4-arm No-X \`φ = 0.25\`: ${pct2(t2.track2V2Staged4ArmNoXZeroDrugPhi025ModularPct)}; \`φ = 0.50\`: ${pct2(t2.track2V2Staged4ArmNoXZeroDrugModularPct)}); segregated pending \`O-miR-Open\` donor & \`Arm-Z-Open-EP\` Gate 37/47 |`,
+    `| **Track 2 v2 Optional 1-Day \`0.5 mg/kg\` Thymoglobuline (3-Arm Core)** | Open (\`φ = 0.50\`, *unvalidated*) | Nominal **${pct2(t2.track2V2EarnedCore3ArmMeldAtgModularPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgModularPct)}** | ${pct2(t2.track2V2EarnedCore3ArmMeldAtgLockedPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgLockedPct)} | AE downside (\`φ = 0.50\`): **${pct2(t2.track2V2EarnedCore3ArmMeldAtgAeDownsideModularPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgAeDownsideModularPct)}**; \`φ = 0.25\` nom ${pct2(t2.track2V2EarnedCore3ArmMeldAtgPhi025ModularPct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgPhi025ModularPct)} vs AE downside ${pct2(t2.track2V2EarnedCore3ArmMeldAtgAeDownsidePhi025Pct)} / ${pct2(t2.track2V2EarnedGate28A3ArmMeldAtgAeDownsidePhi025Pct)} |`,
+    `| **Track 2 v2 Optional 1-Day \`0.5 mg/kg\` Thymoglobuline (5-Arm Staged)** | Open (\`φ = 0.50\`, *unvalidated*) | Nominal **${pct2(t2.track2V2Staged5ArmMeldAtgModularPct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgModularPct)}** | ${pct2(t2.track2V2Staged5ArmMeldAtgLockedPct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgLockedPct)} | AE downside (\`φ = 0.50\`): **${pct2(t2.track2V2Staged5ArmMeldAtgAeDownsideModularPct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct)}**; \`φ = 0.25\` nom ${pct2(t2.track2V2Staged5ArmMeldAtgPhi025ModularPct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct)} vs AE downside ${pct2(t2.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct)} / ${pct2(t2.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct)} |`,
     '',
     `*Table 4. Dual-track computational odds snapshot compiled directly from \`data/protocols/blueprint_spec_registry.json\` (\`WS7 v${odds.track2_v2_ws7_version}\`). All numbers are conditional computational judgements assuming each staged design passes Stage-0 lab, biophysical, and legal checks; they are not clinical cure probabilities.*`,
     '',
@@ -262,8 +265,11 @@ try {
 } catch (error) {
   // The science repository is edited all the time, and its own checks refuse to export while it is half-way through a change.
   // The dev server and the build (which run this with --soft) must not stop for that: they use the data already copied.
-  if (syncWorkspace) await rm(syncWorkspace, { recursive: true, force: true });
-  syncLock?.release();
+  try {
+    if (syncWorkspace) await rm(syncWorkspace, { recursive: true, force: true });
+  } finally {
+    syncLock?.release();
+  }
   if (!soft || checkOnly) throw error;
   console.warn(
     '\nThe science repository could not export its public files just now (see the message above), so the site is using the data it already has. ' +
@@ -486,12 +492,12 @@ const release = {
   })),
   paretoByEdits: (paretoSummary.pareto_frontier_by_edit_count_K ?? []).map((p) => ({
     edits: p.K,
-    bestSwitchedRank: p.clinical_switched_best.rank,
-    bestSwitchedBaseEdits: p.clinical_switched_best.B,
-    bestSwitchedChildren: p.clinical_switched_best.child_score,
-    bestSwitchedComposite: p.clinical_switched_best.composite_score,
-    bestSwitchedWeakestTest: p.clinical_switched_best.weakest_test_child,
-    bestSwitchedId: p.clinical_switched_best.combination_id,
+    bestSwitchedRank: p.clinical_switched_best?.rank ?? null,
+    bestSwitchedBaseEdits: p.clinical_switched_best?.B ?? null,
+    bestSwitchedChildren: p.clinical_switched_best?.child_score ?? null,
+    bestSwitchedComposite: p.clinical_switched_best?.composite_score ?? null,
+    bestSwitchedWeakestTest: p.clinical_switched_best?.weakest_test_child ?? null,
+    bestSwitchedId: p.clinical_switched_best?.combination_id ?? null,
     overallBestRank: p.overall_best.rank,
     overallBestComposite: p.overall_best.composite_score,
     overallBestUnswitchedHold: p.overall_best.unswitched_clinical_hold,
@@ -608,6 +614,9 @@ if (checkOnly) {
   console.log(`published ${stagedWrites.size} files from one verified science export`);
 }
 } finally {
-  if (syncWorkspace) await rm(syncWorkspace, { recursive: true, force: true });
-  syncLock?.release();
+  try {
+    if (syncWorkspace) await rm(syncWorkspace, { recursive: true, force: true });
+  } finally {
+    syncLock?.release();
+  }
 }

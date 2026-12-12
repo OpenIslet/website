@@ -178,7 +178,14 @@ export async function rollbackGenerationPointer(bucket, id, targetMetaBytes, { a
     throw new Error('Target rollback metadata must declare a valid generation and file inventory.');
   }
   const current = await bucket.get(`${id}/meta.json`);
-  const currentEtag = current?.etag ?? current?.httpEtag ?? null;
+  let currentEtag = null;
+  if (current !== null) {
+    currentEtag = current.etag ?? current.httpEtag ?? null;
+    const currentMeta = parseIdentity(Buffer.from(await current.arrayBuffer()), id);
+    if (currentMeta.frozen) {
+      throw new Error('Cannot roll back away from a frozen active bundle pointer.');
+    }
+  }
   for (const pin of targetMeta.files) {
     assertOwned();
     const obj = await bucket.get(shardKey(id, targetMeta.generation, pin.path));

@@ -321,7 +321,7 @@ for (const [name, mutate] of [
   assert.equal(result.after,result.before);
 });
 test('changelog accepts an exact release and real leap day',async()=>{
-  const result=await runChangelog([...validArgs,'--date','2028-02-29']);
+  const result=await runChangelog([...validArgs,'--date','2028-02-29'],{opens:'2026-11-01'});
   assert.equal(result.status,0,result.stderr);
   const saved=JSON.parse(result.after);
   assert.equal(saved.length,1); assert.equal(saved[0].date,'2028-02-29');
@@ -342,4 +342,10 @@ test('changelog accepts an entry from the day the open draft opens',async()=>{
 test('changelog can be told to accept an earlier entry on purpose',async()=>{
   const result=await runChangelog([...validArgs,'--date','2026-10-31'],{opens:'2026-11-01',env:{CHANGELOG_BEFORE_RELEASE:'1'}});
   assert.equal(result.status,0,result.stderr);
+});
+test('changelog fails closed when src/data/versions.ts cannot be parsed unless override is set',async()=>{
+  const result=await runChangelog([...validArgs,'--date','2028-02-29']);
+  assert.notEqual(result.status,0);
+  assert.match(result.stderr,/Could not parse the open-draft opening date/);
+  assert.equal(result.after,result.before);
 });

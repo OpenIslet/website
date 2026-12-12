@@ -501,7 +501,8 @@ function extractTitle(rel, text) {
   return path.posix.basename(rel);
 }
 
-function extractTags(rel, text) {
+// Split sequence accessions can look like question IDs at the end of a source line.
+function extractTags(rel, text, questionIds, ruleIds) {
   // Scan full canonical text so later references in long docs/JSONs are never dropped, while separately recording header/path primary IDs for ranking.
   const fullSample = `${rel}\n${text}`;
   const headSample = `${rel}\n${text.slice(0, 8192)}`;
@@ -512,7 +513,8 @@ function extractTags(rel, text) {
     }
     const oqs = new Set();
     for (const m of src.matchAll(/\bOQ[-_ ]?0*(\d{1,3})\b/gi)) {
-      oqs.add(`OQ-${m[1].padStart(3, '0')}`);
+      const id = `OQ-${m[1].padStart(3, '0')}`;
+      if (questionIds.has(id)) oqs.add(id);
     }
     const gates = new Set();
     for (const m of src.matchAll(/\bGATE[-_ ]?(0[A-Z]|\d{1,2}[A-Z]?)\b/gi)) {
@@ -520,7 +522,8 @@ function extractTags(rel, text) {
     }
     const gys = new Set();
     for (const m of src.matchAll(/\bGY[-_ ]?0*(\d{1,3})\b/gi)) {
-      gys.add(`GY-${m[1].padStart(3, '0')}`);
+      const id = `GY-${m[1].padStart(3, '0')}`;
+      if (ruleIds.has(id)) gys.add(id);
     }
     return {
       iip_ids: [...iips].sort(),
@@ -548,14 +551,15 @@ export const REPO_SEARCH_OPTIONS = {
 };
 
 function sanitizeIndexBody(text) {
-  const cleaned = text
+  // Index across the full bounded chunk (<= 24 KiB) without mid-chunk truncation so ordinary terms
+  // in the middle of long sections remain searchable while stripping hex digests, raw sequences, and dense decimals.
+  return text
     .replace(/\b[0-9a-f]{24,}\b/gi, ' ') // strip SHA-256 / long hex digests
     .replace(/\b[ACGTUN]{24,}\b/g, ' ') // strip raw nucleotide runs (FASTA headers stay indexed!)
     .replace(/\b-?\d+\.\d{3,}\b/g, ' ') // strip high-precision numeric arrays
     .replace(/[\[\]{}",:]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-  return cleaned.length > 2600 ? `${cleaned.slice(0, 1900)} ${cleaned.slice(-700)}` : cleaned;
 }
 
 function makeSnippet(text) {
@@ -570,7 +574,7 @@ function makeSnippet(text) {
 /**
  * Builds the complete shared release catalog and bounded chunks from a verified public export directory.
  */
-export function buildRepoCatalog({ exportDir, manifest, manifestBytes, releaseVersion }) {
+export function buildRepoCatalog({ exportDir, manifest, manifestBytes, releaseVersion, questionIds, ruleIds }) {
   const slugOf = makeSlugger();
   const extraFiles = new Map();
   const entries = [];
@@ -607,7 +611,7 @@ export function buildRepoCatalog({ exportDir, manifest, manifestBytes, releaseVe
     if (cls.access_mode === 'openislet_source' && bytes) {
       const text = bytes.toString('utf8');
       title = extractTitle(rel, text);
-      tags = extractTags(rel, text);
+      tags = extractTags(rel, text, questionIds, ruleIds);
       const chunks = chunkSourceFile(rel, text);
       chunkCount = chunks.length;
       locatorsPreview = chunks.slice(0, 20).map((c) => c.locator_label ?? (c.locator || '(root)'));

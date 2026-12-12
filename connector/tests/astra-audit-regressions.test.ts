@@ -209,11 +209,11 @@ describe('ASTRA evidence-connector audit regressions', () => {
     expect(models.items.every((i) => i.record_class === 'computational_model_or_simulation')).toBe(true);
   });
 
-  it('ASTRA-28: B2M PMID 8171644 keeps topic coverage cross-reference without fabricating a causal synergy claim', async () => {
+  it('ASTRA-28: B2M empirical cross-test studies keep topic coverage cross-reference without fabricating a causal synergy claim', async () => {
     const b2m = await conflictingEvidence(bundle, 'B2M', 10);
     expect(b2m.found).toBe(true);
     expect(b2m.tradeoffs).toHaveLength(0);
-    const cov = b2m.cross_test_coverage.find((c) => c.pmid === '8171644');
+    const cov = b2m.cross_test_coverage.find((c) => c.pmid === '28504668');
     expect(cov).toBeTruthy();
     expect(cov?.note).toMatch(/not a measured causal/i);
   });

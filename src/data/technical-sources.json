@@ -7,31 +7,31 @@
   },
   {
     "part": "All 2,160 design scores & stepping stones",
-    "section": "10",
+    "section": "3.2",
     "data": "data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json",
     "code": "scripts/rank_islet1_stacks.py"
   },
   {
     "part": "Four-arm Design Y-FullStack v2 & Route 3P portfolio",
-    "section": "10",
+    "section": "9.0",
     "data": "data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json",
     "code": "scripts/verify_iip0034_planar_and_portfolio.py"
   },
   {
     "part": "Five-arm autologous D1b-Auto-C v2 portfolio (2^20)",
-    "section": "10",
+    "section": "9.0",
     "data": "data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json",
     "code": "scripts/verify_iip0035_d1b_auto_and_portfolio.py"
   },
   {
     "part": "Wave-5 multi-layer portfolio & Track-B crosswalk (2^20)",
-    "section": "10",
+    "section": "9.0",
     "data": "data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json",
     "code": "scripts/verify_iip0042_master_multilayer_portfolio_crosswalk.py"
   },
   {
     "part": "Wave-6 6-arm portfolio crosswalk & Gate 37 verification (2^24)",
-    "section": "10",
+    "section": "9.0",
     "data": "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json",
     "code": "scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py"
   },
@@ -49,19 +49,19 @@
   },
   {
     "part": "Mega-Wave Booking A & Track 2 FTO receipt (2^24)",
-    "section": "10",
+    "section": "9.0",
     "data": "data/extracted/phase1_megawave_receipt.json",
     "code": "scripts/verify_phase1_megawave_2p24.py"
   },
   {
     "part": "Unified blueprint spec registry (10 designs & dual-track odds)",
-    "section": "10",
+    "section": "9.0",
     "data": "data/protocols/blueprint_spec_registry.json",
     "code": "scripts/build_blueprint_spec_registry.py"
   },
   {
     "part": "Track 2 v2 Earned-Only open-track portfolio receipt (WS7 v2.14.0)",
-    "section": "10",
+    "section": "9.0",
     "data": "data/extracted/ws7_open80_receipt.json",
     "code": "scripts/verify_track2_v2_open80.py"
   },
@@ -73,7 +73,7 @@
   },
   {
     "part": "Track 2 v2 wave receipt (IIP-0073–IIP-0076, Gates 47–50, GY-041)",
-    "section": "10",
+    "section": "9.0",
     "data": "data/extracted/receipt_iip0073_0076_wave.json",
     "code": "scripts/verify_iip0073_0076_wave.py"
   },
@@ -91,7 +91,7 @@
   },
   {
     "part": "Stage-0 36-run dish comparison & pass gates",
-    "section": "11",
+    "section": "6",
     "data": "data/protocols/hip_core_fractional_factorial_v0.6.2.json",
     "code": "scripts/wetlab_contract.py"
   },

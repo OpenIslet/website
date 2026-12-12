@@ -47,7 +47,7 @@ export const gates: Gate[] = [
       {
         code: '2A',
         title: 'Rejection of donor cells',
-        text: 'Cells from a donor carry ID flags (HLA proteins) that T cells and antibodies use to spot “not me”. Switching off the genes that build those flags (B2M and CIITA, verified against donor genome sequencing and population variant data) is meant to make the cells much harder to recognise.',
+        text: 'Cells from a donor carry ID flags (HLA proteins) that T cells and antibodies use to spot “not me”. Switching off the genes that build those flags (B2M and CIITA, screened on paper against population variant data, with 30x donor-bank genome sequencing required before lab builds) is meant to make the cells much harder to recognise.',
       },
       {
         code: '2B',
@@ -64,7 +64,7 @@ export const gates: Gate[] = [
     ask: 'In the first hours, are the cells protected from natural killer cells, macrophages, and the clotting and inflammation that blood contact can trigger?',
     explain: [
       'Cells that have lost their ID flags can look suspicious. Natural killer cells check for those flags, antibodies can still flag cells for CD16+ killer immune cells even when complement is quiet, and macrophages eat cells that don’t carry a “don’t eat me” signal. Blood contact can also set off clotting and inflammation.',
-      'So the cells are designed to carry two protective signals from the very first hour: HLA-E, which calms natural killer cells, and CD47, which tells macrophages to leave them alone—tested alongside paired intact-and-depleted serum antibody-killer checks from hour zero.',
+      'So the cells are designed to carry two protective signals from the very first hour: HLA-E, which calms natural killer cells, and CD47, which tells macrophages to leave them alone—to be tested in Stage 0 alongside paired intact-and-depleted serum antibody-killer checks from hour zero.',
     ],
   },
   {
@@ -86,7 +86,7 @@ export const gates: Gate[] = [
     ask: 'Do the cells get oxygen in the first 3 days, and can they be removed or destroyed on command if needed?',
     explain: [
       'A new graft has no blood vessels at first, so cells can run out of oxygen in the first 3 days. The baseline design uses small clusters, pre-built blood-vessel fragments and a layer that releases oxygen; 3D transport checks gate unrounded worst-face oxygen across ordered microwells (comparing dose-matched 80 µm vs 100 µm clusters), wet-sieved calcium-peroxide beads of 50 µm or less with two-timepoint macroscopic planar lamina-face recombinant human catalase (P04040) barrier films at least 20 µm thick (coupled on the exact same physical lot with empirical 336-hour half-life, Hour 0–24 oxygen anti-lag, burst peroxide and open-sink perfusion under Gate 31 / IIP-0045), alongside a 140 µm bead-free sheet comparator and separated Day-30/90 retrieval vs zero-event cell-shedding checks. Even so, the margin is thin if our assumptions are pessimistic, and nothing has been measured yet.',
-      'Every cell is designed to carry a safety switch (iCasp9). If anything goes wrong, a drug called AP1903, designed to act only on cells that carry the switch, could be given to remove them, and any batch whose mature stored insulin exceeds 138.3 IU automatically escalates into full Gate 0S burst and dump safety checks. Nothing has shown yet that the switch works in every cell.',
+      'Each design needs a way to remove the graft if something goes wrong. Design A proposes an iCasp9 switch at AAVS1, triggered by AP1903. Design D uses iCasp8, Y and Z use SafeCell-2.0, and the three core open designs pair two human switches including OpenSwitch-2. No design has shown that its switches work in every graft cell. Batches with more than 138.3 IU of mature stored insulin require full Gate 0S burst and dump safety checks.',
     ],
   },
 ];

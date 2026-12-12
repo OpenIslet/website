@@ -100,7 +100,8 @@ describe('5-open-waiting-IIPs cap on POST /api/complete (web OAuth)', () => {
       open_limit: 5,
       queue_url: 'https://github.test/openislet/openislet/issues',
     });
-    expect(sixthRes.body.message).toMatch(/at most 5 open Islet Improvement Proposals \(IIPs\)/);
+    expect(sixthRes.body.message).toMatch(/at most 5 Islet Improvement Proposals \(IIPs\) open at a time/);
+    expect(sixthRes.body.message).not.toMatch(/open Islet Improvement Proposals \(IIPs\) open/i);
     expect(sixthRes.body.message).toMatch(/Needs work/i);
     expect(sixthRes.body.message).toMatch(/Nothing was posted/);
     expect(sixthRes.body.message).toMatch(/still saved here for 24 hours/);
@@ -213,7 +214,8 @@ describe('5-open-waiting-IIPs cap on MCP signed-in submit_proposal', () => {
       queue_url: 'https://github.test/openislet/openislet/issues',
     });
     const text = sixth.result?.content.map((c) => c.text).join('\n') ?? '';
-    expect(text).toMatch(/at most 5 open Islet Improvement Proposals \(IIPs\)/);
+    expect(text).toMatch(/at most 5 Islet Improvement Proposals \(IIPs\) open at a time/);
+    expect(text).not.toMatch(/open Islet Improvement Proposals \(IIPs\) open/i);
     expect(text).toMatch(/Needs work/i);
     expect(text).toMatch(/Nothing was posted/);
     expect(world.github.issues).toHaveLength(5);

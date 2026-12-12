@@ -59,7 +59,45 @@ const confidence = (s: string): string => {
 
 const basis = (s: string): string => {
   if (s === 'direct_islet_empirical') return 'Shown directly in islet cells';
-  if (s === 'direct_in_silico_sequence_structural_and_contract_falsification' || s.startsWith('direct_in_silico_')) return 'Checked in DNA sequence, 3D structures, models and software rules';
+  if (s === 'direct_in_silico_sequence_structural_and_contract_falsification')
+    return 'Checked in DNA sequences, 3D structures, and contract rules';
+  if (s === 'direct_in_silico_3engine_structural_md_3dfvm_genomic_and_fto_falsification')
+    return 'Checked in 3D structure/MD, 3D transport models, genomics, and FTO rules';
+  if (s === 'direct_in_silico_genomic_sequence_structural_pdb_portfolio_audit_and_contract_falsification')
+    return 'Checked in DNA sequences, PDB structures, portfolio audits, and contract rules';
+  if (s === 'direct_in_silico_structural_sequence_clinical_and_contract_falsification')
+    return 'Checked in DNA sequences, 3D structures, clinical records, and contract rules';
+  if (s === 'direct_in_silico_pk_structural_genomic_and_clinical_registry_falsification')
+    return 'Checked in PK models, 3D structures, genomics, and clinical records';
+  if (s === 'direct_in_silico_3d_fvm_analytical_diffusion_clinical_audit_and_contract_falsification')
+    return 'Checked in 3D diffusion/FVM models, clinical audits, and contract rules';
+  if (s === 'direct_in_silico_hydraulics_clinical_safety_and_contract_falsification')
+    return 'Checked in hydraulic models, clinical safety limits, and contract rules';
+  if (s === 'direct_in_silico_mass_transfer_perfusion_hydraulics_and_portfolio_falsification')
+    return 'Checked in mass-transfer/hydraulic models and portfolio audits';
+  if (s === 'direct_in_silico_krogh_fick_transport_mass_balance_and_preliminary_fto_scoping')
+    return 'Checked in Krogh-Fick transport/mass-balance models and preliminary FTO checks';
+  if (s === 'direct_in_silico_pde_and_primary_literature_provenance_falsification')
+    return 'Checked in PDE transport models and primary literature provenance';
+  if (s === 'direct_in_silico_statistical_pde_and_contract_falsification')
+    return 'Checked in statistical/PDE models and contract rules';
+  if (s === 'direct_construct_translation_pdb_geometry_and_literature_kinase_audit')
+    return 'Checked in construct translations, PDB geometry, and kinase literature';
+  if (s === 'direct_in_vitro_and_contract_falsification')
+    return 'Anchored in published in-vitro assays and contract rules';
+  if (s === 'direct_primary_literature_oncogenic_and_glycan_remodeling_falsification')
+    return 'Anchored in primary oncology and glycan-remodeling literature';
+  if (s === 'literature_nk_missing_self_and_open_track_gate_topology_audit')
+    return 'Anchored in NK missing-self literature and gate topology audit';
+  if (s === 'literature_promoter_silencing_and_track2_v2_construct_inventory_audit')
+    return 'Anchored in promoter-silencing literature and construct inventory audit';
+  if (s === 'human_genetic_constraint_and_islet_physiology_synthesis')
+    return 'Synthesized from human genetic constraint and islet physiology';
+  if (s === 'mechanistic_pathway_synthesis_from_islet_components')
+    return 'Synthesized from islet signaling pathway components';
+  if (s === 'mechanistic_synthesis_across_hla_immunogenetics_and_islet_studies')
+    return 'Synthesized from HLA immunogenetics and islet studies';
+  if (s.startsWith('direct_in_silico_')) return 'Checked in computational models and contract rules';
   if (s.startsWith('literature_risk_anchored')) return 'Anchored in published risk reports and exploratory single-cell models';
   if (s.startsWith('mechanistic_precaution')) return 'Reasoned from how the biology works';
   if (s === 'project_policy_exclusion') return 'A project policy';

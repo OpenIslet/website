@@ -121,7 +121,7 @@ export interface PortfolioScenarios {
   wave7SixArmCeilLiftLowPct: number;
   /** Wave-7 combined 6-arm ceiling-lift band upper bound. */
   wave7SixArmCeilLiftHighPct: number;
-  /** Wave-7 combined 6-arm central modular holding H2 ceiling fixed (zero-H2-lift sensitivity). */
+  /** Wave-7 combined 6-arm central modular holding H2 ceiling fixed (zero-H2-ceiling-lift sensitivity). */
   wave7SixArmZeroH2LiftModularPct: number;
   /** Wave-7 combined 6-arm fixed-ceiling sensitivity lower bound. */
   wave7SixArmFixedCeilLowPct: number;
@@ -510,7 +510,7 @@ export const oddsDesignY: number = combine(oddsGates.map((g) => g.designYPct));
 export const oddsDesignD1: number = combine(oddsGates.map((g) => g.designD1Pct));
 /** All four hurdles cleared by staged Wave-6 Arm Z-EnSC @ Route 3P baseline (pre-Foundry v2.0 / Route 4). */
 export const oddsDesignZ: number = combine(oddsGates.map((g) => g.designZPct));
-/** All four hurdles cleared by at least one same design when all three are tested side by side. */
+/** Historical three-slot approximation. Use sharedAxModularPct and sharedAxLockedPct for the two-route baseline. */
 export const oddsThree: number = combine(oddsGates.map((g) => g.threeArmPct));
 
 /** The way a combined figure is shown: a whole number, never a false decimal. */

@@ -66,9 +66,12 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsedDate.getTime()) 
 // The changelog starts at release: nothing done before the open draft opens is reported (Kev, 26 October 2026). The opening date is read
 // from src/data/versions.ts. Set CHANGELOG_BEFORE_RELEASE=1 only if that rule has changed.
 const opens = await readFile(join(resolve(here, '..'), 'src/data/versions.ts'), 'utf8').then(
-  (text) => /opens:\s*'(\d{4}-\d{2}-\d{2})'/.exec(text)?.[1] ?? null,
+  (text) => /opens:\s*['"](\d{4}-\d{2}-\d{2})['"]/.exec(text)?.[1] ?? null,
   () => null,
 );
+if (!opens && process.env.CHANGELOG_BEFORE_RELEASE !== '1') {
+  invalid('Could not parse the open-draft opening date (`opens`) from src/data/versions.ts. Fix the parser or set CHANGELOG_BEFORE_RELEASE=1.');
+}
 if (opens && date < opens && process.env.CHANGELOG_BEFORE_RELEASE !== '1') {
   invalid(`The changelog starts when the open draft opens (${opens}). Nothing dated ${date} is reported before then. Set CHANGELOG_BEFORE_RELEASE=1 to add it anyway.`);
 }

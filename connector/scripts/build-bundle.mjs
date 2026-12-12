@@ -526,7 +526,9 @@ function genesIn(...texts) {
   return found;
 }
 
-const SIM_OUTCOME_RE = /\b(in silico|simulat(?:ed|ion)|finite[- ]element|computational model|ODE model|mathematical model|FEM|COMSOL|Cas-OFFinder|CRISTA|Elevation|predicted off-target)\b/i;
+const SIM_OUTCOME_RE = /\b(in silico|simulat(?:ed|ion)|finite[- ]element|computational model|ODE model|mathematical model|FEM|COMSOL|Cas-OFFinder|CRISTA|predicted off-target)\b/i;
+// Case-sensitive Elevation CRISPR off-target tool guard (never match ordinary clinical prose like "glucose/mRNA elevation").
+const ELEVATION_TOOL_RE = /\bElevation\b(?=.*(?:off[- ]?target|CRISPR|Cas-OFFinder|CRISTA|gRNA|sgRNA|score))|(?:off[- ]?target|CRISPR|Cas-OFFinder|CRISTA|gRNA|sgRNA)\b[^.;]*\bElevation\b/;
 
 // Curated multi-gene product attributions where the abstract omits explicit gene symbols
 const CURATED_PRODUCT_GENES = {
@@ -712,8 +714,9 @@ function inferOutcomeProvenance(o, recordClass, outcomeTier, epClean, compClean)
   if (recordClass === 'regulatory_or_guidance_document') return 'regulatory';
   if (recordClass === 'computational_model_or_simulation') return 'modeled';
   if (recordClass === 'correspondence_or_secondary_summary') return 'secondary_summary';
-  if (outcomeTier === 'T6_Biophysical_Model_or_Regulatory' && SIM_OUTCOME_RE.test(`${epClean} ${compClean}`)) return 'modeled';
-  if (SIM_OUTCOME_RE.test(`${epClean} ${compClean}`)) return 'modeled';
+  if (String(o.source_pin?.source_type ?? '') === 'title_or_citation_metadata_only') return 'metadata_only';
+  const simCtx = `${epClean} ${compClean}`;
+  if (outcomeTier === 'T6_Biophysical_Model_or_Regulatory' && (SIM_OUTCOME_RE.test(simCtx) || ELEVATION_TOOL_RE.test(simCtx))) return 'modeled';
   return 'empirical';
 }
 function parseNumber(val) {
@@ -737,7 +740,11 @@ function renderOutcomeText(o, pinSpan, gates) {
   else {
     const topics = (o.candidate_effector_topics ?? []).map((t) => tidy(String(t).replace(/^EFF:/, ''))).filter(Boolean);
     const gateTag = gates.length ? `Test ${gates.join('/')}` : '';
-    const statTag = o.stat_type && o.stat_type !== 'unspecified' ? tidy(o.stat_type) : '';
+    const hasReportedP = Boolean(o.p_value_or_ci && !isStructuredStub(o.p_value_or_ci) && !UNASSIGNED_P_RE.test(String(o.p_value_or_ci)));
+    const statTag =
+      o.stat_type === 'qualitative_with_pvalue' && !hasReportedP
+        ? 'qualitative (p-value not reported)'
+        : (o.stat_type && o.stat_type !== 'unspecified' ? tidy(o.stat_type) : '');
     const labelParts = [topics[0] || gateTag || 'Recorded study outcome', statTag, pinSpan !== 'see source' ? pinSpan : ''].filter(Boolean);
     bits.push(`${labelParts.join(' · ')} (paper wording withheld; verify at source)`);
   }
@@ -798,6 +805,40 @@ const crossTestCoverage = [];
 let missingPrimaryDigestCount = 0;
 const distinctQuoteDigests = new Set();
 
+function normalizeIdType(raw) {
+  const up = String(raw ?? 'PMID').trim().toUpperCase();
+  if (up === 'PMID') return 'PMID';
+  if (up === 'DOI') return 'DOI';
+  if (up === 'NCT') return 'NCT';
+  if (up === 'URL') return 'URL';
+  if (up.includes('SPL')) return 'SPL_SET_ID';
+  if (up.includes('PATENT')) return 'PATENT';
+  return up || 'CEG';
+}
+
+// Single authoritative effective-eligibility evaluator used uniformly across cross-test-coverage, findings, and study blueprint_links.
+function evaluateEdgeCertEligibility(studyObj, edgeObj, recClass) {
+  const sourceCegEligible = Boolean(edgeObj.primary_certification_eligible === true);
+  const stagedHold = studyObj.dec124_certification_status === 'STAGED_TYPED_DELTA_PENDING_FULL_GRAPH_REBUILD';
+  const wave6Authorized = isWave6EdgeApprovalAuthorized(studyObj, edgeObj);
+  const reasons = [];
+  if (recClass !== 'empirical_primary_study') reasons.push(`non_empirical_record_class:${recClass}`);
+  if (!sourceCegEligible) reasons.push('source_ceg_ineligible');
+  if (edgeObj.cert_eligible === false) reasons.push('edge_cert_eligible_false');
+  if (edgeObj.applicability === 'domain_mismatch') reasons.push('domain_mismatch');
+  if (edgeObj.applicability === 'unvalidated_transfer') reasons.push('unvalidated_transfer');
+  if (stagedHold) reasons.push('staged_certification_hold');
+  if (!wave6Authorized) reasons.push('wave6_approval_not_granted');
+  const effective = reasons.length === 0;
+  return {
+    effective_cert_eligible: effective,
+    raw_edge_cert_eligible_before_transfer_filter: sourceCegEligible,
+    source_ceg_primary_certification_eligible: sourceCegEligible,
+    staged_certification_hold: stagedHold,
+    exclusion_reason: effective ? null : reasons.join('; '),
+  };
+}
+
 const sortedStudies = Object.values(ceg.studies ?? {}).sort((a, b) =>
   studyCanonicalKey(a).localeCompare(studyCanonicalKey(b), 'en', { numeric: true }),
 );
@@ -825,11 +866,15 @@ for (const s of sortedStudies) {
   const qArms = armsByQ.get(qid) ?? [];
   const qOuts = outcomesByQ.get(qid) ?? [];
   const qEdges = edgesByQ.get(qid) ?? [];
-  const isCitationOnly =
-    recordClass === 'correspondence_or_secondary_summary' &&
+  const isMetadataOnly =
     qOuts.length > 0 &&
     qOuts.every((o) => String(o.source_pin?.source_type ?? '') === 'title_or_citation_metadata_only');
-  const kind = isCitationOnly ? 'citation_only' : (RECORD_CLASS_KIND[recordClass] ?? 'study');
+  const isCitationOnly = recordClass === 'correspondence_or_secondary_summary' && isMetadataOnly;
+  const kind = isCitationOnly
+    ? 'citation_only'
+    : isMetadataOnly && recordClass === 'empirical_primary_study'
+      ? 'metadata_only'
+      : (RECORD_CLASS_KIND[recordClass] ?? 'study');
 
   // Map each outcome_id -> citing edges; target-gene attribution is computed STRICTLY per (outcome, edge) tuple!
   const outToEdges = new Map();
@@ -851,6 +896,7 @@ for (const s of sortedStudies) {
       // Record multi-gate references honestly as non-causal topic coverage cross-references instead.
       const eGates = parseGatesToTests(e.target_gate_or_module ?? '');
       if (eGates.length >= 2) {
+        const elig = evaluateEdgeCertEligibility(s, e, recordClass);
         crossTestCoverage.push({
           pmid: canonKey,
           cite,
@@ -858,7 +904,12 @@ for (const s of sortedStudies) {
           tests: eGates.map((g) => `Test ${g}`),
           relation: e.relation,
           applicability: String(e.applicability ?? 'unspecified'),
-          primary_certification_eligible: Boolean(e.primary_certification_eligible),
+          primary_certification_eligible: elig.effective_cert_eligible,
+          effective_cert_eligible: elig.effective_cert_eligible,
+          cert_eligible: elig.effective_cert_eligible,
+          raw_edge_cert_eligible_before_transfer_filter: elig.raw_edge_cert_eligible_before_transfer_filter,
+          source_ceg_primary_certification_eligible: elig.source_ceg_primary_certification_eligible,
+          exclusion_reason: elig.exclusion_reason,
           note: 'Co-occurring blueprint gate tags (topic coverage cross-reference only; not a measured causal synergy or trade-off).',
         });
       }
@@ -916,16 +967,6 @@ for (const s of sortedStudies) {
     let attributionScope = curated?.scope ?? 'direct_cited_outcome';
     const manuscriptTier = o.manuscript_tier ?? studyTier;
     const assayModelClass = o.assay_model_class ?? (oco && typeof oco === 'object' ? oco.assay_model_class : null) ?? s.assay_model_class ?? null;
-    const isStagedHoldStudy = s.dec124_certification_status === 'STAGED_TYPED_DELTA_PENDING_FULL_GRAPH_REBUILD';
-    const isEdgeCertEligible = (edgeObj) => Boolean(
-      !isStagedHoldStudy
-      && isWave6EdgeApprovalAuthorized(s, edgeObj)
-      && recordClass === 'empirical_primary_study'
-      && edgeObj.primary_certification_eligible === true
-      && edgeObj.cert_eligible !== false
-      && edgeObj.applicability !== 'domain_mismatch'
-      && edgeObj.applicability !== 'unvalidated_transfer'
-    );
     const edgeIds = [];
     const edgeQualifications = [];
     let primaryEdgeId = null;
@@ -941,7 +982,8 @@ for (const s of sortedStudies) {
       edgeIds.push(e.edge_id);
       const rawTgt = String(e.target_gate_or_module ?? '');
       const cleanTgt = isStructuredStub(rawTgt) ? (tests.length ? `Test ${tests.join('/')}` : 'Blueprint gate target') : plainTests(rawTgt);
-      const edgeCertEligible = isEdgeCertEligible(e);
+      const elig = evaluateEdgeCertEligibility(s, e, recordClass);
+      const edgeCertEligible = elig.effective_cert_eligible;
       const edgeApplicability = e.applicability ?? null;
       const edgeHorizon = e.wave_horizon_scope ?? e.horizon ?? null;
       const edgeTransferLimits = e.transfer_limits ?? null;
@@ -954,6 +996,8 @@ for (const s of sortedStudies) {
         horizon: edgeHorizon,
         transfer_limits: edgeTransferLimits,
         cert_eligible: edgeCertEligible,
+        effective_cert_eligible: edgeCertEligible,
+        ...(elig.exclusion_reason ? { exclusion_reason: elig.exclusion_reason } : {}),
         manuscript_tier: manuscriptTier,
         assay_model_class: assayModelClass,
         evidence_scope_class: edgeEvidenceScopeClass,
@@ -981,6 +1025,8 @@ for (const s of sortedStudies) {
             edge_id: e.edge_id,
             relation: e.relation,
             primary_certification_eligible: edgeCertEligible,
+            effective_cert_eligible: edgeCertEligible,
+            ...(elig.exclusion_reason ? { exclusion_reason: elig.exclusion_reason } : {}),
             genes: pairGenes,
             scope: pairScope,
             target: cleanTgt,
@@ -1113,28 +1159,32 @@ for (const s of sortedStudies) {
     });
   }
 
-  // Determine true access scope (Abstract_Only vs Full_Text vs Registry/Regulatory) from outcome source pins & metadata
+  // Determine true access scope (Metadata_Only vs Abstract_Only vs Full_Text vs Registry/Regulatory) from outcome source pins & metadata
   const hasFullTextPin = qOuts.some((o) =>
-    /^(?:fulltext|results|figure|table|methods|discussion|supplement|main_text|body)/i.test(String(o.source_pin?.source_type ?? '')),
+    /(?:^|_)(?:fulltext|results|figure|table|methods|discussion|supplement|main_text|body)(?:$|_)/i.test(String(o.source_pin?.source_type ?? '')),
   );
   const accessScope = isCitationOnly
     ? 'Citation_Only_No_Abstract_Indexed'
-    : recordClass === 'trial_registry_protocol'
-      ? 'Registry_Protocol'
-      : recordClass === 'regulatory_or_guidance_document'
-        ? 'Regulatory_Document'
-        : s.source_access_scope === 'abstract_only' || (!hasFullTextPin && qOuts.length > 0)
-          ? 'Abstract_Only'
-          : 'Full_Text';
+    : isMetadataOnly
+      ? 'Metadata_Only'
+      : recordClass === 'trial_registry_protocol'
+        ? 'Registry_Protocol'
+        : recordClass === 'regulatory_or_guidance_document'
+          ? 'Regulatory_Document'
+          : s.source_access_scope === 'abstract_only' || (!hasFullTextPin && qOuts.length > 0)
+            ? 'Abstract_Only'
+            : 'Full_Text';
   const accessLabel = isCitationOnly
     ? 'Citation only — no abstract indexed'
-    : accessScope === 'Abstract_Only'
-      ? 'Abstract only (Context-Evidence Graph v1)'
-      : accessScope === 'Registry_Protocol'
-        ? 'Clinical trial registry protocol (Context-Evidence Graph v1)'
-        : accessScope === 'Regulatory_Document'
-          ? 'Regulatory or guidance document (Context-Evidence Graph v1)'
-          : (RECORD_CLASS_LABEL[recordClass] ?? tidy(recordClass));
+    : accessScope === 'Metadata_Only'
+      ? 'Title or citation metadata only — no abstract or full text read (Context-Evidence Graph v1)'
+      : accessScope === 'Abstract_Only'
+        ? 'Abstract only (Context-Evidence Graph v1)'
+        : accessScope === 'Registry_Protocol'
+          ? 'Clinical trial registry protocol (Context-Evidence Graph v1)'
+          : accessScope === 'Regulatory_Document'
+            ? 'Regulatory or guidance document (Context-Evidence Graph v1)'
+            : (RECORD_CLASS_LABEL[recordClass] ?? tidy(recordClass));
 
   // Synthesize sanitized, human-readable study shard (safe for BOTH get_study and openislet://study/{id}!)
   const sanitizedArms = qArms.map((a) => {
@@ -1164,19 +1214,11 @@ for (const s of sortedStudies) {
       transplant_site: null,
     };
   });
-  const studyStagedHold = s.dec124_certification_status === 'STAGED_TYPED_DELTA_PENDING_FULL_GRAPH_REBUILD';
   const outcomesByIdForMech = new Map(qOuts.map((o) => [o.outcome_id, o]));
   const sanitizedMechanisms = qEdges.map((e) => {
     const rawTgt = String(e.target_gate_or_module ?? '');
     const cleanTgt = isStructuredStub(rawTgt) ? 'Blueprint gate target' : plainTests(rawTgt);
-    const rawCertEligible = Boolean(
-      recordClass === 'empirical_primary_study'
-      && e.primary_certification_eligible === true
-      && e.cert_eligible !== false
-      && e.applicability !== 'domain_mismatch'
-      && e.applicability !== 'unvalidated_transfer'
-    );
-    const effectiveCertEligible = Boolean(!studyStagedHold && isWave6EdgeApprovalAuthorized(s, e) && rawCertEligible);
+    const elig = evaluateEdgeCertEligibility(s, e, recordClass);
     const firstCited = (e.cited_outcome_ids ?? []).map((cid) => outcomesByIdForMech.get(cid)).find(Boolean);
     const mechTier = firstCited?.manuscript_tier ?? studyTier;
     const mechAssayClass = firstCited?.assay_model_class ?? firstCited?.outcome_context_override?.assay_model_class ?? s.assay_model_class ?? null;
@@ -1184,10 +1226,13 @@ for (const s of sortedStudies) {
       from: e.edge_id,
       relation: e.relation,
       to: cleanTgt,
-      primary_certification_eligible: effectiveCertEligible,
-      cert_eligible: effectiveCertEligible,
-      raw_edge_cert_eligible: rawCertEligible,
-      staged_certification_hold: studyStagedHold,
+      primary_certification_eligible: elig.effective_cert_eligible,
+      effective_cert_eligible: elig.effective_cert_eligible,
+      cert_eligible: elig.effective_cert_eligible,
+      raw_edge_cert_eligible_before_transfer_filter: elig.raw_edge_cert_eligible_before_transfer_filter,
+      source_ceg_primary_certification_eligible: elig.source_ceg_primary_certification_eligible,
+      staged_certification_hold: elig.staged_certification_hold,
+      exclusion_reason: elig.exclusion_reason,
       applicability: e.applicability ?? null,
       horizon: e.wave_horizon_scope ?? e.horizon ?? null,
       transfer_limits: e.transfer_limits ?? null,
@@ -1201,7 +1246,7 @@ for (const s of sortedStudies) {
     };
   });
 
-  const normalizedIdType = String(s.id_type ?? 'PMID').toUpperCase() === 'PMID' ? 'PMID' : String(s.id_type ?? 'CEG');
+  const normalizedIdType = normalizeIdType(s.id_type);
   const hasHumanOutcomes = ownFindings.some((f) => HUMAN_TIERS.has(f.outcome_tier ?? f.tier));
   const studyRecord = {
     schema: 'openislet-ceg-study/1',
@@ -1485,7 +1530,7 @@ const marksToTests = (marks) => {
   return out;
 };
 const scoreCaveat =
-  `These scores are model estimates on a 0 to 1 scale, not predictions and not chances of success. ${specTokens.assumptions}% of the spread comes from the team's starting assumptions and only ${specTokens.findingsShare}% from published findings. ` +
+  `These scores are model estimates on a 0 to 1 scale, not predictions and not chances of success. Across the ${(release.counts.designs * 6).toLocaleString('en-GB')} underlying pediatric gate-logit evaluations (six gates across ${release.counts.designs.toLocaleString('en-GB')} designs—describing the latent pediatric gate-logit scale, not the 0 to 1 composite index directly), ${specTokens.assumptions}% of the logit variance comes from starting assumptions, ${specTokens.overlap}% from twice the covariance between assumptions and empirical gene signals, and ${specTokens.findingsShare}% from empirical gene signals (published literature and omics). ` +
   'They are Prior-Anchored Scenario Outputs: a structured way to compare designs and to see where the weak points are. Nothing in the blueprint has been tested in the lab yet.';
 const specRegistry = exists('data/protocols/blueprint_spec_registry.json') ? readJson('data/protocols/blueprint_spec_registry.json') : null;
 const draftRevision = specRegistry?.versioning?.draft_revision ?? release.draftRevision ?? null;
@@ -1662,13 +1707,20 @@ for (const sc of site.scenarios) {
     },
   };
 }
+// Active Wave-6 central uncoated all-pass single-arm marginals (verified in scripts/verify_iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio.py:2510-2545):
+//   Design Y (ISLET1_DESIGN_Y_V3):      0.88 * 0.85 * 0.85 * 0.72 = 45.7776% -> 45.78%
+//   Design D (ISLET1_DESIGN_D1B_LEAN_K2): 0.78 * 0.92 * 0.78 * 0.80 = 44.77824% -> 44.78%
+const WAVE6_ACTIVE_DESIGN_Y_PCT = 45.78;
+const WAVE6_ACTIVE_DESIGN_D1_PCT = 44.78;
 const refStagedMeta = {
   Y: {
     id: 'Y',
     subtitle: 'Design Y / ISLET1_DESIGN_Y_V3 (active Wave-6/Mega-Wave universal concept; SafeCell-2.0 & mini-FH)',
     legacy_aliases: ['Design Y', 'ISLET1_DESIGN_Y_V3', 'Design Y-FullStack v2 (legacy v0.8.0 comparator)'],
     distinct_from: null,
-    hurdles_pct: site.wholePercent(site.oddsDesignY),
+    hurdles_pct: WAVE6_ACTIVE_DESIGN_Y_PCT,
+    hurdles_scope: 'Active Wave-6 central uncoated all-pass single-arm marginal (88% × 85% × 85% × 72% = 45.78%); legacy W_U3 Route 3P baseline (pre-Foundry v2.0 / pre-Route 4): ~43% (88% × 84% × 80% × 72%)',
+    legacy_w_u3_route3p_hurdles_pct: site.wholePercent(site.oddsDesignY),
     sources: {
       website: 'https://openislet.org/blueprint/reference#designs',
       blueprint_path: 'ISLET-1-BLUEPRINT.md',
@@ -1683,7 +1735,9 @@ const refStagedMeta = {
     subtitle: 'Design D / ISLET1_DESIGN_D1B_LEAN_K2 (active Wave-6/Mega-Wave patient-derived concept; K=2, B=0; selector D1)',
     legacy_aliases: ['Design D', 'D1', 'ISLET1_DESIGN_D1B_LEAN_K2', 'D1b-Auto-C (legacy v0.8.0 comparator)'],
     distinct_from: 'Open-S (IIP-0069 D-Open / Track 2 v2 D-Open-v2)',
-    hurdles_pct: site.wholePercent(site.oddsDesignD1),
+    hurdles_pct: WAVE6_ACTIVE_DESIGN_D1_PCT,
+    hurdles_scope: 'Active Wave-6 central uncoated all-pass single-arm marginal (78% × 92% × 78% × 80% = 44.78%); legacy W_U3 Route 3P baseline (pre-Foundry v2.0 / pre-Route 4, screened p1 = 62%): ~28% (62% × 92% × 70% × 70%)',
+    legacy_w_u3_route3p_hurdles_pct: site.wholePercent(site.oddsDesignD1),
     sources: {
       website: 'https://openislet.org/blueprint/reference#designs',
       blueprint_path: 'ISLET-1-BLUEPRINT.md',
@@ -1699,6 +1753,7 @@ const refStagedMeta = {
     legacy_aliases: ['Design Z', 'Arm Z-EnSC', 'Z-EnSC'],
     distinct_from: null,
     hurdles_pct: site.wholePercent(site.oddsDesignZ),
+    hurdles_scope: 'Wave-6 Route 3P baseline before Foundry v2.0 / Route 4 (84% × 83% × 76% × 72% = 38.15%)',
     sources: {
       website: 'https://openislet.org/blueprint/reference#designs',
       blueprint_path: 'ISLET-1-BLUEPRINT.md',
@@ -1729,6 +1784,8 @@ for (const sc of site.stagedScenarios) {
     gene_edits: null,
     base_edits: null,
     hurdles_pct: metaRef.hurdles_pct,
+    ...(metaRef.hurdles_scope ? { hurdles_scope: metaRef.hurdles_scope } : {}),
+    ...(metaRef.legacy_w_u3_route3p_hurdles_pct !== undefined ? { legacy_w_u3_route3p_hurdles_pct: metaRef.legacy_w_u3_route3p_hurdles_pct } : {}),
     edits: sc.rows.map((r) => ({ what: r.name, how: r.sub, ...marksToTests(r.marks) })),
     loci: sc.loci.map((l) => ({ id: l.id, title: l.title, action: l.action, tests: l.gates, notes: l.notes, pmids: l.pmids })),
     sources: metaRef.sources,
@@ -1753,7 +1810,16 @@ put('blueprint/scores.json', {
   pareto_by_edits: site.paretoByEdits ?? [],
   stepping_stones_note: site.steppingStonesNote ?? '',
   prior_sensitivity: release.priorSensitivity ?? {},
-  spread: { starting_assumptions_pct: release.variance.assumptions, overlap_pct: release.variance.overlap, published_findings_pct: release.variance.findings },
+  spread: {
+    scale: 'pooled_pediatric_gate_logits',
+    n_observations: release.counts.designs * 6,
+    starting_assumptions_pct: release.variance.assumptions,
+    twice_covariance_pct: release.variance.overlap,
+    overlap_pct: release.variance.overlap,
+    empirical_gene_signal_pct: release.variance.findings,
+    published_findings_pct: release.variance.findings,
+    note: 'Variance decomposition applies strictly to the 12,960 pooled pediatric gate-logit evaluations (not the 0 to 1 composite index directly); empirical delta includes both literature and omics signals.',
+  },
 });
 put('blueprint/overview.json', {
   title: 'Islet-1: an open blueprint for a personalised, drug-free cell therapy for type 1 diabetes',
@@ -1790,9 +1856,17 @@ put('blueprint/overview.json', {
     design_b_pct: site.wholePercent(site.oddsDesignB),
     design_x_pct: site.wholePercent(site.oddsDesignX),
     design_y_pct: site.wholePercent(site.oddsDesignY),
+    design_y_pct_scope: 'Legacy W_U3 Route 3P baseline (pre-Foundry v2.0 / pre-Route 4); active Wave-6 central uncoated all-pass single-arm marginal is 45.78% (design_y_wave6_active_pct)',
+    design_y_wave6_active_pct: WAVE6_ACTIVE_DESIGN_Y_PCT,
     design_d1_pct: site.wholePercent(site.oddsDesignD1),
+    design_d1_pct_scope: 'Legacy W_U3 Route 3P baseline (pre-Foundry v2.0 / pre-Route 4, screened p1 = 62%); active Wave-6 central uncoated all-pass single-arm marginal is 44.78% (design_d1_wave6_active_pct)',
+    design_d1_wave6_active_pct: WAVE6_ACTIVE_DESIGN_D1_PCT,
     design_z_pct: site.wholePercent(site.oddsDesignZ),
+    core_three_designs_modular_pct: site.oddsPortfolioScenarios.sharedAxModularPct,
+    core_three_designs_locked_pct: site.oddsPortfolioScenarios.sharedAxLockedPct,
+    legacy_three_slot_approx_pct: site.wholePercent(site.oddsThree),
     three_designs_pct: site.wholePercent(site.oddsThree),
+    three_designs_pct_note: 'Deprecated alias of legacy_three_slot_approx_pct. Use core_three_designs_modular_pct and core_three_designs_locked_pct for the two-route baseline.',
     portfolio_scenarios: {
       shared_ax_two_route_locked_pct: site.oddsPortfolioScenarios.sharedAxLockedPct,
       shared_ax_two_route_modular_pct: site.oddsPortfolioScenarios.sharedAxModularPct,
@@ -1911,8 +1985,6 @@ put('blueprint/overview.json', {
       staged_5arm_gate28a_modular_pct: site.oddsPortfolioScenarios.track2V2StagedGate28A5ArmZeroDrugModularPct,
       staged_5arm_gate28a_locked_pct: site.oddsPortfolioScenarios.track2V2StagedGate28A5ArmZeroDrugLockedPct,
       staged_4arm_no_x_modular_pct: site.oddsPortfolioScenarios.track2V2Staged4ArmNoXZeroDrugModularPct,
-      open_s_only_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowPct,
-      open_s_only_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowLockedPct,
       upper_conditional_modular_pct: site.oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugModularPct,
       upper_conditional_locked_pct: site.oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugLockedPct,
       optional_thymoglobuline: {
@@ -1931,6 +2003,8 @@ put('blueprint/overview.json', {
         x_eligible_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13XEligibleLockedPct,
         no_x_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXPct,
         no_x_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2NoFto13NoXLockedPct,
+        open_s_only_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowPct,
+        open_s_only_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondLowLockedPct,
         cond_high_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondHighPct,
         cond_high_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondHighLockedPct,
       },
@@ -2105,6 +2179,8 @@ const repoCatalogBuilt = buildRepoCatalog({
   manifest: verifiedManifest,
   manifestBytes: verifiedManifestBytes,
   releaseVersion: release.version,
+  questionIds: new Set(openQuestions.map((q) => q.id)),
+  ruleIds: new Set(publicRules.filter((r) => r.graveyard_id).map((r) => r.id)),
 });
 for (const [rel, buf] of repoCatalogBuilt.extraFiles) {
   put(rel, buf);
@@ -2160,6 +2236,12 @@ const fingerprint = sha256(list.map((f) => `${f.path}\t${f.sha256}`).join('\n'))
 const generation = `gen-${fingerprint.slice(0, 16)}`;
 const dirtyLines = git(['status', '--porcelain']);
 
+const primaryDigestsAvailable = findings.length - missingPrimaryDigestCount;
+const quotePolicyNote =
+  missingPrimaryDigestCount === 0
+    ? `Zero verbatim third-party quotes are shipped. All ${findings.length.toLocaleString('en-GB')} outcomes preserve a SHA-256 source-quote digest, paper location pin, and source URL (source-text overlap verification runs upstream in the science-repo _SourceGuard pipeline; bundle builder source_texts_checked = ${rights.source_texts_checked}).`
+    : `Zero verbatim third-party quotes are shipped. ${primaryDigestsAvailable.toLocaleString('en-GB')} of ${findings.length.toLocaleString('en-GB')} outcomes preserve a SHA-256 source-quote digest (${missingPrimaryDigestCount} missing a primary digest — verify directly at source), alongside paper location pins and source URLs (source-text overlap verification runs upstream in the science-repo _SourceGuard pipeline; bundle builder source_texts_checked = ${rights.source_texts_checked}).`;
+
 const meta = {
   schema: 'openislet-bundle/1',
   id: opts.id,
@@ -2187,19 +2269,21 @@ const meta = {
     genes: geneList.length,
   },
   licence: {
-    summary: 'Project-authored data and text: CC BY 4.0. Code: Apache-2.0. Zero third-party verbatim quotes are shipped in the Context-Evidence Graph v1 live bundle; quote provenance is verified via SHA-256 fingerprints.',
+    summary: 'Project-authored data and text: CC BY 4.0. Code: Apache-2.0. Zero third-party verbatim quotes are shipped in the Context-Evidence Graph v1 live bundle; primary quote provenance is indexed via SHA-256 digests (verified upstream in the science-repo _SourceGuard pipeline).',
     credit: 'Credit the OpenIslet community (https://openislet.org).',
   },
   quote_policy: {
     per_paper_verbatim_ceiling_characters: 0,
     withheld_quotes: findings.length,
     shown_quotes: 0,
-    note: 'Zero verbatim third-party quotes are shipped. Each outcome preserves its SHA-256 source-quote fingerprint, paper location pin, and source URL so contributors can verify quotes deterministically.',
+    note: quotePolicyNote,
     quote_index: {
       indexed_outcomes: findings.length,
       distinct_quote_digests: distinctQuoteDigests.size,
-      matchable_quote_spans: findings.length - missingPrimaryDigestCount,
+      primary_digests_available: primaryDigestsAvailable,
+      matchable_quote_spans: primaryDigestsAvailable,
       missing_primary_digest: missingPrimaryDigestCount,
+      source_text_verification_status: rights.verified_against_source_texts ? 'verified_in_bundle_builder' : 'digest_presence_only_verified_upstream_in_science_repo',
     },
     guard: {
       description: 'CEG v1 enforces zero inline verbatim quotes and replaces copyright-scrubbed stubs with structured numeric/source-pin descriptors across studies, findings, and search. Full source-text overlap verification runs in the science-repo _SourceGuard pipeline.',

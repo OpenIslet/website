@@ -1,6 +1,7 @@
 // Tests for the shared verified release catalog, bounded MCP discovery & chunk reading,
 // zero-inline-third-party-quote preservation, and 4-way/16-way concurrent RAM/latency ceilings.
 import { createHash } from 'node:crypto';
+import questions from '../data/open-questions.json';
 import fs from 'node:fs';
 import path from 'node:path';
 import { performance } from 'node:perf_hooks';
@@ -37,6 +38,18 @@ async function openClient() {
 }
 
 describe('shared release catalog & bounded chunk invariants', () => {
+  it('only tags registered questions and graveyard rules, even with split source accessions', () => {
+    const known = new Set(questions.map((q) => q.id));
+    const tagged = new Set(catalog.entries.flatMap((entry) => entry.oq_ids));
+    expect(tagged.has('OQ-021')).toBe(true);
+    expect([...tagged].filter((id) => !known.has(id))).toEqual([]);
+    const rules = readJson<{ id: string; graveyard_id: string }[]>('graveyard', 'rules.json');
+    const registered = new Set(rules.filter((r) => r.graveyard_id).map((r) => r.id));
+    const ruleTags = new Set(catalog.entries.flatMap((entry) => entry.gy_ids));
+    expect(ruleTags.has('GY-044')).toBe(true);
+    expect([...ruleTags].filter((id) => !registered.has(id))).toEqual([]);
+  });
+
   it('catalogs every authorized public export artifact plus manifest.json with valid SHA-256 pins', () => {
     expect(catalog.schema).toBe('openislet-catalog/1');
     expect(catalog.inventory_count).toBeGreaterThanOrEqual(870);

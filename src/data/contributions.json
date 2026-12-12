@@ -3,7 +3,7 @@
     "id": "IIP-0001",
     "date": "2026-11-01",
     "title": "The initial Islet-1 blueprint",
-    "summary": "The first public version of the blueprint: {{studies}} studies and {{findings}} findings, the Idea Graveyard, {{designs}} designs scored on five tests, and the five layers of checks.",
+    "summary": "The first public version of the blueprint: 563 studies and 3,093 findings, the Idea Graveyard, 2,160 designs scored on five tests, and the five layers of checks.",
     "type": "Blueprint",
     "status": "merged",
     "version": "v0.8.0",
@@ -284,7 +284,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Reclassifies the 68-hour oxygen-release half-life as an unvalidated per-recipe target rather than a fixed material constant, publishes an 84-run sensitivity sweep showing the safe half-life window for both the 31.25 wt% and 46.39 wt% peroxide recipes, and requires Stage-0 particle-size and release-rate measurements for each recipe."
+      "note": "Reclassifies the 68-hour oxygen-release half-life as an unvalidated per-recipe target rather than a fixed material constant, publishes an 84-run sensitivity sweep showing the modeled passing half-life grid ranges (including one empty law/timing group) for both the 31.25 wt% and 46.39 wt% peroxide recipes, and requires Stage-0 particle-size and release-rate measurements for each recipe."
     }
   },
   {
@@ -496,8 +496,8 @@
     "id": "IIP-0018",
     "date": "2026-11-15",
     "decided": "2026-11-15",
-    "title": "Add Locus-3 Multi-miR(IL1R1+FAS) 6-arm challenger suite and GRCh38 zero-bystander CBE stop needles",
-    "summary": "Pre-registers a 6-arm two-strand splice- and seed-hardened Locus-3 intronic Multi-miR(IL1R1 + FAS) Stage-0 challenger suite inside the single-AAV6 cap alongside seven standalone zero-bystander FAS and IL1R1 base-editor stop comparators, and retires soluble endothelial decoy-receptor alternatives.",
+    "title": "Add Locus-3 Multi-miR(IL1R1+FAS) 6-arm challenger suite and narrow-window CBE stop comparators",
+    "summary": "Pre-registers a 6-arm two-strand splice- and seed-hardened Locus-3 intronic Multi-miR(IL1R1 + FAS) Stage-0 challenger suite inside the single-AAV6 cap alongside seven standalone FAS and IL1R1 narrow C-only [4..8]-window base-editor stop comparators (unverified for wider [3..9] C9 or residual A-deamination bystanders), and retires soluble endothelial decoy-receptor alternatives.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -519,7 +519,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Screening 112 T1D genetic regions ruled out 16 misleading gene targets (including CLEC16A vs DEXI) and converged on IL1R1 and FAS. The blueprint now ships a held 6-arm Locus-3 Multi-miR(IL1R1+FAS) synthetic-intron FASTA (inside one AAV6 cap) plus seven standalone FAS/IL1R1 base-editor stop comparators, retiring soluble endothelial IL1R2 decoys."
+      "note": "Triaged OpenTargets MONDO_0005147 top-200 to 112 germline-associated T1D genes (7/16 exclusions) alongside a separate 34-entry mechanistic beta-cell rubric (overlapping 11/112 OpenTargets genes; prioritizing FAS #1 and IL1R1 #2; all 16 exclusions). Ships a held 6-arm Locus-3 Multi-miR(IL1R1+FAS) FASTA plus seven narrow [4..8]-window CBE stop comparators, retiring soluble IL1R2 decoys."
     }
   },
   {
@@ -549,7 +549,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "The blueprint now runs an explicit-3D Layer-4 transport audit (40–60% unpatterned 100 µm cluster hypoxia at 1,500 IEQ/cm², 6.9–19.5 µM uncoated edge-bead peroxide plumes, and dose-matched 80 µm spacing) and enforces fail-closed Stage-0 gates for microwell spacing, wet-sieved beads + >= 20 µm catalase barrier films (73,800 IU retained) and two-stage Design Z oxygen checks."
+      "note": "Pairs live-replayed and archived explicit-3D Layer-4 audits (40.0% exact harmonic-face 100 µm hypoxia at 1,500 IEQ/cm², up to 60–65% on inward-biased shells; 6.9–19.5 µM uncoated edge-bead plumes; dose-matched 80 µm spacing) with fail-closed Stage-0 gates for microwell spacing, wet-sieved beads + >= 20 µm catalase barriers (73,800 IU retained) and two-stage Design Z checks."
     }
   },
   {
@@ -743,7 +743,7 @@
     "date": "2026-11-18",
     "decided": "2026-11-18",
     "title": "Harden gnomAD v4.1 and 17-record HLA-C provenance, stage 2A-free Design B comparator FASTA under 4-state lifecycle and retire INS 3′-UTR knock-ins",
-    "summary": "Replaces fixed dbSnp155 screening frequencies with a 69-key VCF-normalized gnomAD v4.1 join (49/69 AN > 0 either modality; WGS 26 PASS / 1 AS_VQSR / 42 unresolved on unrounded ratios), scopes 11 HLA-A and 6 HLA-B Exon 2–3 < 0.05 WT-CFD guides across 17 HLA-C records with matched HLA-E-only DT9 controls, stages the 6-construct 2A-free Design B comparator FASTA (c1 + c5 bound at State 3, execution_supported = false), holds PE4max and 63k/90k-GE Design Y ddPCR specs, and retires INS 3′-UTR EIF4G2 knock-ins (OQ-011) into GY-022 alongside GY-021 with zero score or odds change.",
+    "summary": "Attaches a 69-key VCF-normalized gnomAD v4.1 reference receipt (49/69 AN > 0, 20/69 absent; WGS 26 PASS / 1 AS_VQSR / 42 unresolved) alongside—without recalibrating—the 10k simulator's fixed 0.0012 rare_snp assumption, scopes 11 HLA-A and 6 HLA-B Exon 2–3 < 0.05 WT-CFD guides across 17 HLA-C records with HLA-E-only DT9 controls, stages the 6-construct 2A-free Design B comparator FASTA (State 3 hold, execution_supported = false), holds PE4max and 63k/90k-GE Design Y ddPCR specs, and retires INS 3′-UTR EIF4G2 knock-ins (OQ-011) into GY-022 alongside GY-021 (+0.00 pp).",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -999,7 +999,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Stages six non-executable Design Y-FullStack v2 Mode-B sequences (SHA-256 9826f791...de336c; 27 -> 33 products), publishes 96-cell Stage-0 contract & Playbook s4.1.19 (366 LIMS endpoints untouched), ships 2^(4N) portfolio (3ed4d53f...3cd45) & verifier (d95970fb...bd08e), and expands Ring-1 to 594 studies and CEG to 1,176 records at +0.00 pp live odds."
+      "note": "Stages six non-executable Design Y-FullStack v2 Mode-B sequences (SHA-256 9826f791...de336c; 27 -> 33 products), publishes 96-cell Stage-0 contract & Playbook s4.1.19 (366 LIMS endpoints untouched), ships 2^(4N) portfolio (3ed4d53f...3cd45) & verifier (historical verification receipt d95970fb...bd08e), and expands Ring-1 to 594 studies and CEG to 1,176 records at +0.00 pp live odds."
     }
   },
   {
@@ -1028,7 +1028,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Stages five single-AAV6 autologous D1b-Auto-C v2 Mode-B donors (SHA-256 36b5c381...1974; 33 -> 38 products), publishes 45-cell Stage-0 contract & Playbook s4.1.20 (17 protected files incl. 366-endpoint LIMS untouched), ships 2^20 5-arm portfolio (31320c0e...83ff99) & pure-Python verifier (9361b7ba...a554), and expands Ring-1 to 604 studies and CEG to 1,182 records."
+      "note": "Stages five single-AAV6 autologous D1b-Auto-C v2 Mode-B donors (SHA-256 36b5c381...1974; 33 -> 38 products), publishes 45-cell Stage-0 contract & Playbook s4.1.20 (17 protected files incl. 366-endpoint LIMS untouched), ships 2^20 5-arm portfolio (31320c0e...83ff99) & pure-Python verifier (historical verification receipt 9361b7ba...a554), and expands Ring-1 to 604 studies and CEG to 1,182 records."
     }
   },
   {
@@ -1138,7 +1138,7 @@
     ],
     "outcome": {
       "kind": "evidence",
-      "note": "Re-extracted Hu et al. 2023 (PMID:37043559) at abstract tier (4 curated findings: Tests 2A, 2B, 1 and 5), reducing CD47 impairments from 2 to 1 (Ghimire 2023 only), added a paper-scoped HIP guard cleaning PMID:36593395 and PMID:39758817, and updated OQ-003, OQ-008 and OQ-012 (0 of 2,160 named stacks changed; +0.00 pp)."
+      "note": "Re-extracted Hu et al. 2023 (PMID:37043559) at abstract tier (4 findings: Tests 2A, 2B, 1, 5), cut CD47 impairments 2 -> 1 (Ghimire 2023 only), added a paper-scoped HIP guard (PMID:36593395, 39758817), and updated OQ-003/008/012 (0/6 named ranks changed; 2,160-stack grid frozen under DEC-118, later refreshed under DEC-132 with 1,388 full-grid rank shifts and 6/6 named ranks unchanged)."
     }
   },
   {
@@ -1274,7 +1274,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Deposited 12 Tier-1 CC-BY-4.0 sequences (7 leads + 5 Comp-2 comparators; 0 hosted Tier-2 files; DEC-123), restricted Islet-GUARD to Route 1 CaO2 arms A and X, published FOUNDRY-V1-3 protocol and verifier (104/104 SHIELD, 77/77 AST symbols, 22/22 tests), keeping frozen LIMS and 2,160 stacks unchanged."
+      "note": "Deposited 12 Tier-1 CC-BY-4.0 sequences (4 program leads + 3 archived comparators in the 7-sequence bundle + 5 Comp-2 comparators; 0 hosted Tier-2 files; DEC-123), restricted Islet-GUARD to Route 1 CaO2 arms A and X, published FOUNDRY-V1-3 protocol and verifier (104/104 SHIELD, 77/77 AST symbols, 22/22 tests), keeping frozen LIMS and 2,160 stacks unchanged."
     }
   },
   {
@@ -1559,8 +1559,8 @@
     "id": "IIP-0055",
     "date": "2026-12-02",
     "decided": "2026-12-02",
-    "title": "Wave-6 v0.9.0 hygiene (TXNIP-KO removal), SafeCell-2.0 dual fail-safe & mini-FH / CD46 complement orthogonality (Gate 34 / GY-033)",
-    "summary": "Removes GY-026-prohibited TXNIP-KO across the wet-lab endpoint contract (v0.9.0) and Layer-4 twin, reconciles all 6 canonical arms under 5-lineage Gate 0V whole-graft release, and stages Gate 34 for SafeCell-2.0 (anchored to Blueprint §7 OQ-012 U95 <= 1e-8), CBX3 junction QC, and mini-FH / CD46 dual-axis complement protection.",
+    "title": "Wave-6 v0.9.0 hygiene (TXNIP-KO removal), SafeCell-2.0 dual fail-safe & TM-mini-FH-mono-v2 / CD59 orthogonality (Gate 34 / GY-033)",
+    "summary": "Removes GY-026-prohibited TXNIP-KO across the wet-lab endpoint contract (v0.9.0) and Layer-4 twin, reconciles all 6 canonical arms under 5-lineage Gate 0V whole-graft release, and stages Gate 34 for SafeCell-2.0 (anchored to Blueprint §7 OQ-012 U95 <= 1e-8), CBX3 junction QC, and TM-mini-FH-mono-v2 / CD59 dual-axis complement protection (excluding banned CD46_WT/CD55 overexpression).",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -1579,7 +1579,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Removed TXNIP-KO cleanly into wetlab_endpoint_contract_v0.9.0.json and the regenerated Layer-4 atlas (DEC-136), reconciled all 6 canonical arms under Gate 0V 5-lineage release, and added Gate 34 + GY-033 gating SafeCell-2.0 (OQ-012 U95 <= 1e-8) and mini-FH / CD46 complement comparators pending Stage-0 wet-lab validation."
+      "note": "Removed TXNIP-KO cleanly into wetlab_endpoint_contract_v0.9.0.json and the regenerated Layer-4 atlas (DEC-136), reconciled all 6 canonical arms under Gate 0V 5-lineage release, and added Gate 34 + GY-033 gating SafeCell-2.0 (OQ-012 U95 <= 1e-8) and TM-mini-FH-mono-v2 / CD59 complement comparators (excluding banned CD46_WT/CD55 overexpression) pending Stage-0 wet-lab validation."
     }
   },
   {
@@ -1951,8 +1951,8 @@
     "id": "IIP-0069",
     "date": "2026-12-06",
     "decided": "2026-12-06",
-    "title": "Parallel open-access patent-free cure track & clearance gate",
-    "summary": "Maps out a parallel open-access cure pathway (Track 2) designed to avoid proprietary commercial patents across cells, editing, pouch coatings, and support proteins, paired with a formal patent-clearance gate separating academic trials from commercial rollout.",
+    "title": "Parallel open-access track aiming to be patent-free & clearance gate",
+    "summary": "Maps out a parallel open-access pathway (Track 2) aiming to avoid proprietary commercial patents across cells, editing, pouch coatings, and support proteins, paired with a formal patent-clearance gate (Gate 46) separating academic trials from commercial rollout pending counsel review.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -1998,7 +1998,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Added GY-038 (AV blood-shunt ~340 mL/min cartridges requiring chronic anticoagulation and risking 90 µm annular gap jamming) and GY-039 (pumped 40 mL/min 1 µm-wall circulating grafts failing 0/16 low-reserve cases on film/shear/H2 and 50:50 Design D lot splits, 7.8x harm-to-gain; DEC-152)."
+      "note": "Added GY-038 (AV blood-shunt ~340 mL/min cartridges requiring chronic anticoagulation and risking 90 µm annular gap jamming) and GY-039 (pumped 40 mL/min 1 µm-wall circulating grafts passing 0/16 low-reserve cases on film/shear/H2 and 50:50 Design D lot splits, 7.8x harm-to-gain; DEC-152)."
     }
   },
   {
@@ -2006,7 +2006,7 @@
     "date": "2026-12-06",
     "decided": "2026-12-06",
     "title": "Lab checks for cell maturation and low-sugar glucagon recovery",
-    "summary": "Adds two non-blocking Stage-0 lab comparison checks to Gate 43 to verify that late-stage cell maturation recipes beat the ALK5i-free baseline on insulin output, oxygen use, and low-sugar glucagon rescue before adopting them.",
+    "summary": "Adds two non-authorizing descriptive Stage-0 lab comparison checks to Gate 43 checking whether candidate maturation media meet prespecified insulin-output, oxygen-use, and glucagon-recovery thresholds without conferring adoption authority.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -2025,7 +2025,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Updated Gate 43 with two Stage-0 maturation and carryover comparison checks and published the full technical protocol and verification receipt in Downloads (DEC-153)."
+      "note": "Updated Gate 43 with two descriptive Stage-0 maturation and carryover comparison checks; the technical protocol is in Downloads and the JSON receipt is archived in the OpenIslet science repository (DEC-153)."
     }
   },
   {
@@ -2086,8 +2086,8 @@
     "id": "IIP-0074",
     "date": "2026-12-09",
     "decided": "2026-12-09",
-    "title": "Zero-CpG OSH-1/OSH-2 diploid safe harbors, locked 7-donor registry & human OpenSwitch-2",
-    "summary": "Establishes zero-core-CpG diploid safe harbors (OSH-1 and OSH-2), a locked 7-donor single-unit registry with a complete 4-allele occupancy map, and the 100% human OpenSwitch-2 safety switch for Track 2 v2 while holding allogeneic R4-Open pending Gate 48 qualification and segregating deferred follow-on donors.",
+    "title": "Candidate OSH-1/OSH-2 safe harbors (zero-core-CpG PD4 insulators), 7-donor registry & OpenSwitch-2",
+    "summary": "Stages candidate diploid safe harbors (OSH-1 and OSH-2) with zero-core-CpG PD4 CTCF insulators (one 80-bp flank has 6 outer CpGs), a locked 7-donor single-unit registry with a 4-allele occupancy map, and human OpenSwitch-2 while holding allogeneic R4-Open pending Gate 48 checks and segregating deferred donors.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -2106,7 +2106,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Added Gate 48 and IIP-0074 backing the three locked Track 2 v2 core arms with zero-core-CpG OSH-1/OSH-2 safe harbors, a complete 4-allele occupancy map, and 100% human OpenSwitch-2, while holding allogeneic R4-Open and segregating O-miR-Open into the staged follow-on tier (DEC-156)."
+      "note": "Added Gate 48 and IIP-0074 backing the three locked Track 2 v2 core arms with candidate OSH-1/OSH-2 safe harbors (zero-core-CpG PD4 insulators), a 4-allele occupancy map, and human OpenSwitch-2, while holding allogeneic R4-Open and segregating O-miR-Open into the staged follow-on tier (DEC-156)."
     }
   },
   {
@@ -2218,7 +2218,7 @@
     "outcome": {
       "kind": "changed_blueprint",
       "badge": "signal",
-      "note": "Added full interior grid replay and a zero-gap continuous interval proof across all 479 feasible designs (DEC-160, +0.00 pp): Design A stays #1 at every point in [0.05, 0.12] and the separately labeled exploratory range [0.02, 0.20] (crossover only at 0.003995), pinned in rendered facts and CI parity checks."
+      "note": "Added full interior grid replay and a zero-gap continuous interval proof across all 479 competing feasible designs (of 480 feasible; DEC-160, +0.00 pp): Design A stays #1 across [0.05, 0.12] and exploratory [0.02, 0.20] (verified to 0.0040046; crossover 0.003995), pinned in rendered facts and CI checks."
     }
   },
   {
@@ -2276,7 +2276,7 @@
     "outcome": {
       "kind": "changed_blueprint",
       "badge": "signal",
-      "note": "Disclosed shared PGK1_300 switch-promoter bounds (DEC-162, +0.00 pp live odds), added revocable WARN rule GY-042 (42 rules total) and a standalone correlation-sensitivity & paired-clone Gate 48 verifier (39/39 checks), amended OQ-012, and held EEF1A1_230_HARD_V2 as a conditional Stage-0 swap contingency."
+      "note": "Disclosed shared PGK1_300 switch-promoter sensitivity (DEC-162, +0.00 pp live odds), added revocable WARN rule GY-042 (42 rules total) and a standalone correlation-sensitivity & paired-clone Gate 48 verifier (39/39 checks), amended OQ-012, and held EEF1A1_230_HARD_V2 as a conditional Stage-0 swap contingency."
     }
   },
   {
@@ -2340,8 +2340,8 @@
     "id": "IIP-0083",
     "date": "2026-12-11",
     "decided": "2026-12-11",
-    "title": "Mouse and canine lab models miss 13 human-specific signaling sites",
-    "summary": "Compares 58 public human, mouse, and canine protein records to flag 13 species-divergent phosphorylation sites—including two human-specific safety-switch sites—plus two human-only HLA-E tail landmarks. Adds a read-only lab planning checklist (no odds change, no new gates) aligned with Gates 51 and 52.",
+    "title": "13 candidate signaling sites that diverge in mouse and/or canine models",
+    "summary": "Compares 58 public human, mouse, and canine protein records to flag 13 candidate signaling sites (7 published, 6 exploratory motifs: 6 diverging in both species, 4 conserved in mouse, 3 in dog) plus two human-only HLA-E tail landmarks. Adds a read-only planning checklist aligned with Gates 51 and 52.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -2361,7 +2361,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Added an offline 58-protein human, mouse, and canine comparison registry plus a read-only Stage-0 and animal-study planning checklist (no odds change, no new gates), aligned with Gate 51, Gate 52 on cloak-free Open-N and Arm-Z-Open-EP, and canine DLA-79 notes."
+      "note": "Added an offline 58-protein human, mouse, and canine comparison registry (7 published sites + 6 exploratory motifs; 6 diverge in both species, 4 conserved in mouse, 3 in dog) plus a read-only planning checklist (no odds change, no new gates) aligned with Gate 51, Gate 52, and canine DLA-79 notes."
     }
   }
 ]

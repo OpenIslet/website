@@ -199,3 +199,23 @@ test('release.json counts, blueprint-spec.md dual-track table, and built starter
     }
   }
 });
+
+test('download descriptions track the master topology verification receipt', () => {
+  const assets = readJson('src/data/assets.json');
+  const receipt = assets.find((a) => a.path.includes('stage0_master_gate_topology_verification_'));
+  const r = readJson('public/downloads/' + receipt.path);
+  const registry = assets.find((a) => a.path === r.topology_path);
+  const verifier = assets.find((a) => a.path === 'scripts/verify_stage0_master_gate_topology.py');
+  for (const asset of [registry, receipt, verifier]) {
+    assert.ok(asset.title.includes(r.latest_amendment_decision_id), asset.title);
+  }
+  for (const asset of [registry, receipt]) assert.ok(asset.what.includes(r.latest_amendment_decision_id));
+  assert.ok(registry.what.includes(`${r.stage0_companion_gates_verified} Stage-0 companion gates`));
+  assert.ok(registry.what.includes(`${r.frozen_core_gates_verified} frozen core gates`));
+  assert.ok(registry.what.includes(`${r.dag_verification.node_count} gates in total`));
+  for (const asset of [receipt, verifier]) {
+    assert.ok(asset.what.includes(`${r.dag_verification.node_count}-gate DAG`));
+    assert.ok(asset.what.includes(`${r.graveyard_totals_verified.total}-rule graveyard`));
+    assert.ok(asset.what.includes(`${r.self_tests_passed}/${r.self_tests_total}`));
+  }
+});

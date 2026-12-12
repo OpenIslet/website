@@ -101,11 +101,18 @@ export async function publishFiles(root, files, { renameFile = rename, lock = nu
     publicationError = error;
     throw error;
   } finally {
-    if (stage && !keepBackup) await rm(stage, { recursive: true, force: true });
-    owner.users--;
-    if (ownLock) {
-      try { lock.release(); }
-      catch (error) { if (!publicationError) throw error; }
+    let cleanupError = null;
+    try {
+      if (stage && !keepBackup) await rm(stage, { recursive: true, force: true });
+    } catch (error) {
+      cleanupError = error;
+    } finally {
+      owner.users--;
+      if (ownLock) {
+        try { lock.release(); }
+        catch (error) { if (!publicationError && !cleanupError) cleanupError = error; }
+      }
     }
+    if (cleanupError && !publicationError) throw cleanupError;
   }
 }

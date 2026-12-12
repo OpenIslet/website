@@ -2,9 +2,10 @@
 import puppeteer from 'puppeteer-core';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { auditPages } from './routes.mjs';
 const here = new URL('.', import.meta.url).pathname;
 const BASE = process.env.BASE ?? 'http://127.0.0.1:4500';
-const pages = ['/', '/start', '/blueprint', '/blueprint/reference', '/idea-graveyard', '/roadmap', '/future', '/ceg', '/therapeutics', '/launch-film-transcript', '/contributions', '/contact', '/about', '/just-diagnosed', '/submit', '/submit/finish', '/submit/orcid', '/nope'];
+const pages = auditPages();
 const widths = (process.env.WIDTHS ?? '320,375,430,600,768,1024,1280,1920,2560').split(',').map(Number);
 const probe = () => {
   const W = innerWidth, over = [];
@@ -29,7 +30,13 @@ for (const w of widths) {
   for (const p of pages) {
     const page = await browser.newPage();
     await page.setViewport({ width: w, height: 900 });
-    await page.goto(BASE + p, { waitUntil: 'networkidle0' });
+    const resp = await page.goto(BASE + p, { waitUntil: 'networkidle0' });
+    const status = resp?.status() ?? 0;
+    if (p !== '/nope' && (status < 200 || status >= 400)) {
+      problems.push(`Chrome ${w}px ${p}: unexpected HTTP status ${status}`);
+      await page.close();
+      continue;
+    }
     await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
     const r = await page.evaluate(probe);
     checked++;
@@ -40,13 +47,23 @@ for (const w of widths) {
   const run = spawnSync(`${here}bin/webkitshot`, ['--base', BASE, '--pages', pages.join(','), '--width', String(w), '--tag', `sweep${w}`, '--out', `${here}out`, '--nopic', '--open'], { encoding: 'utf8', timeout: 200000 });
   if (run.status !== 0) { problems.push(`WebKit ${w}px: tool failed ${run.stderr.slice(0, 100)}`); continue; }
   const rep = JSON.parse(fs.readFileSync(`${here}out/webkit-sweep${w}-report.json`, 'utf8'));
+  const seenWk = new Set();
   for (const x of rep) {
+    seenWk.add(x.page);
+    if (x.error) {
+      problems.push(`WebKit ${w}px ${x.page}: load/render error: ${x.error}`);
+      continue;
+    }
     checked++;
     if (x.sidewaysOverflow || (x.overflowing && x.overflowing.length)) problems.push(`WebKit ${w}px ${x.page}: ${x.sidewaysOverflow ? 'scrolls sideways (' + x.scrollWidth + 'px) ' : ''}${(x.overflowing ?? []).join('; ')}`);
     if (x.messages?.length) problems.push(`WebKit ${w}px ${x.page}: script messages ${x.messages.join(' | ').slice(0, 120)}`);
+  }
+  for (const p of pages) {
+    if (!seenWk.has(p)) problems.push(`WebKit ${w}px ${p}: missing from report`);
   }
   console.log(`width ${w}: done`);
 }
 await browser.close();
 console.log(`\nChecked ${checked} page views. Problems: ${problems.length}`);
 problems.forEach((p) => console.log('  ' + p));
+if (problems.length) process.exit(1);

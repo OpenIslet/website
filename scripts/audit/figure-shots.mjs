@@ -17,26 +17,46 @@ const OUT = fileURLToPath(new URL('./out/', import.meta.url));
 await mkdir(OUT, { recursive: true });
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, defaultViewport: { width: WIDTH, height: 1000, deviceScaleFactor: 2 } });
-const page = await browser.newPage();
-const problems = [];
-page.on('pageerror', (error) => problems.push(error.message));
-await page.goto(`${BASE}/blueprint`, { waitUntil: 'networkidle0' });
+try {
+  const page = await browser.newPage();
+  const problems = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  await page.goto(`${BASE}/blueprint/reference`, { waitUntil: 'networkidle0' });
 
-for (const design of ['A', 'B', 'X']) {
-  await page.evaluate((d) => document.querySelector(`.subnav__switch button[data-scen="${d}"]`)?.click(), design);
-  await new Promise((resolve) => setTimeout(resolve, 400));
-  const figure = await page.$('.drawing__fig svg');
-  await figure.scrollIntoView();
-  await figure.screenshot({ path: `${OUT}figure-${design}.png` });
-  // Close-ups: the left 53% (cell, legend, DNA strip) and the right 47% (the graft and the title block). A clip is measured from the top
-  // of the whole page, so the page's scroll position is added to where the drawing sits on screen.
-  const box = await page.evaluate(() => {
-    const r = document.querySelector('.drawing__fig svg').getBoundingClientRect();
-    return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
-  });
-  const split = box.width * 0.53;
-  await page.screenshot({ path: `${OUT}figure-${design}-cell.png`, clip: { x: box.x, y: box.y, width: split, height: box.height } });
-  await page.screenshot({ path: `${OUT}figure-${design}-graft.png`, clip: { x: box.x + split, y: box.y, width: box.width - split, height: box.height } });
+  for (const design of ['A', 'B', 'X']) {
+    const btnSel = `.subnav__switch button[data-scen="${design}"]`;
+    const btn = await page.$(btnSel);
+    if (!btn) throw new Error(`Missing Reference design switcher button: ${btnSel} on /blueprint/reference`);
+    await btn.click();
+    await page.waitForFunction(
+      (d) => {
+        const b = document.querySelector(`.subnav__switch button[data-scen="${d}"]`);
+        const fig = document.querySelector('[data-bpfig]');
+        return b?.getAttribute('aria-pressed') === 'true' && (!fig || fig.dataset.design === d);
+      },
+      { timeout: 5000 },
+      design,
+    );
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    const figure = await page.$('.drawing__fig svg');
+    if (!figure) throw new Error(`Missing .drawing__fig svg for Design ${design} on /blueprint/reference`);
+    await figure.scrollIntoView();
+    await figure.screenshot({ path: `${OUT}figure-${design}.png` });
+    // Close-ups: the left 53% (cell, legend, DNA strip) and the right 47% (the graft and the title block). A clip is measured from the top
+    // of the whole page, so the page's scroll position is added to where the drawing sits on screen.
+    const box = await page.evaluate(() => {
+      const r = document.querySelector('.drawing__fig svg').getBoundingClientRect();
+      return { x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height };
+    });
+    const split = box.width * 0.53;
+    await page.screenshot({ path: `${OUT}figure-${design}-cell.png`, clip: { x: box.x, y: box.y, width: split, height: box.height } });
+    await page.screenshot({ path: `${OUT}figure-${design}-graft.png`, clip: { x: box.x + split, y: box.y, width: box.width - split, height: box.height } });
+  }
+  if (problems.length) {
+    console.error(`Script errors: ${problems.join('; ')}`);
+    process.exit(1);
+  }
+  console.log('Drawn: figure-A, figure-B and figure-X (and their -cell and -graft close-ups) in scripts/audit/out/.');
+} finally {
+  await browser.close();
 }
-await browser.close();
-console.log(problems.length ? `Script errors: ${problems.join('; ')}` : 'Drawn: figure-A, figure-B and figure-X (and their -cell and -graft close-ups) in scripts/audit/out/.');

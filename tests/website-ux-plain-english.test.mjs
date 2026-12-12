@@ -4,6 +4,8 @@
 // raw SHA-256 digests and script paths) belong strictly in downloads, the collapsible spec, and the MCP connector.
 // See docs/NOTE-FOR-ALL-AGENTS-WEBSITE-UI-UX-GATE.md.
 import test from 'node:test';
+import { openTrackArmOdds, openTrackDesigns, openTrackDesignDetails, openTrackHurdles } from '../src/data/openTrack.ts';
+import { gates } from '../src/data/gates.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -188,4 +190,42 @@ test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain En
   swapChoices.forEach((m, i) => {
     assertPlainEnglish(`openTrack.ts swap #${i + 1}`, m[1], 200);
   });
+});
+
+test('Open comparisons separate the central and stricter settings and identify staged follow-ons', () => {
+  const page = read('src/components/OpenTrack.astro');
+  assert.match(page, /central setting[^.]*\{openStagedPhi025Exact\}[^.]*\{mainHeadlineExact\}%\./);
+  assert.match(page, /stricter coupling[^.]*\{openStagedPhi050Exact\}%\. At that stricter setting[^.]*three-design[^.]*two routes[^.]*\{openNoPdl1Phi050Exact\}/);
+  assert.match(page, /const stagedArms = .*group === 'staged'/);
+  const codes = (group) => openTrackArmOdds.filter((a) => a.group === group).map((a) => a.code);
+  assert.deepEqual(codes('core'), ['Open-S', 'Open-N', 'Open-C']);
+  assert.deepEqual(codes('staged'), ['O-miR-Open', 'Arm-Z-Open-EP']);
+  assert.deepEqual(codes('regional'), []);
+});
+
+test('Open design claims distinguish pending patent review and external human evidence', () => {
+  for (const id of ['open-s', 'open-n']) {
+    const status = openTrackDesigns.find((d) => d.id === id).status;
+    const aim = openTrackDesignDetails.find((d) => d.id === id).aim;
+    for (const text of [status, aim]) {
+      assert.match(text, /Kyoto\/CiRA HLA-C licence/);
+      assert.match(text, /written patent review/i);
+      assert.doesNotMatch(text, /university licen[cs]es/i);
+    }
+    assert.match(status, /pending under Gate 46/);
+  }
+  const cloak = openTrackHurdles.find((h) => h.id === 'cloak');
+  assert.equal(cloak.badgeKind, 'unknown');
+  assert.equal(cloak.badge, 'Untested in people');
+  assert.match(cloak.plain, /separate study.*UP421.*one person.*CD47/);
+});
+
+test('Test 5 and the specification table scope the safety switch example to Design A', () => {
+  const summary = gates.find((g) => g.n === 5).explain.join(' ');
+  const row = read('src/data/spec-template.md').split('\n').find((line) => line.includes('**5. Oxygen and safety**'));
+  for (const text of [summary, row]) {
+    assert.match(text, /Design A [^.]*iCasp9[^.]*AAVS1/);
+    assert.match(text, /Design D uses iCasp8/);
+    assert.match(text, /OpenSwitch-2/);
+  }
 });

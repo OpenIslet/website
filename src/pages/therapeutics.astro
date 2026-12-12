@@ -15,12 +15,13 @@ import {
   viewerStructures,
   foundryEngines,
   downloadGroups,
+  manifestDownloadFiles,
 } from '../data/therapeutics';
 ---
 
 <Layout
   title="Therapeutics"
-  description="Three open computational protein candidates — Islet-SHIELD, Islet-SORT, and Islet-GUARD — designed and stress-tested in OpenIslet Foundry under CC-BY-4.0 and MIT."
+  description="Three open computational protein candidates — Islet-SHIELD, Islet-SORT, and Islet-GUARD — designed in OpenIslet Foundry (Tier-1 CC-BY-4.0/MIT; 5 inherited Tier-2 Boltz-2.1 files under Boltz PBC ToS §4.3)."
   current="therapeutics"
 >
   {/* ---- Opening ---- */}
@@ -56,7 +57,7 @@ import {
               DNA edits live inside the beta cell, but several real-world hurdles sit outside it. These three proteins are <strong>modular helper tools</strong> designed to tackle manufacturing purity, Day-1 clotting shock, and indirect autoimmunity without piling extra genetic cuts into the cells.
             </p>
             <p class="pretty">
-              Everything on this page is a <strong>computational hypothesis</strong> published under <span class="mono nobr">CC-BY-4.0</span> and <span class="mono">MIT</span> — no wet-lab binding, sorting, cofactor activity, or clinical efficacy has been measured yet. Core A, B and X single-design hurdles and the pre-biologic baselines stay completely unchanged (+0.00 pp live wet-lab credit), while the <a href="/blueprint#odds">Blueprint’s staged computational portfolio scenarios</a> transparently model Wave-5 Foundry v1.3, Wave-6 Foundry v2.0, and Wave-7 Stage-0 non-Design-A local coating / Channel-c feasibility screens conditional on Stage-0 lab pass gates.
+              Everything on this page is a <strong>computational hypothesis</strong> — Tier-1 designs, metrics, and docs are published under <span class="mono nobr">CC-BY-4.0</span> and OpenIslet wrapper scripts under <span class="mono">MIT</span>, with 5 inherited Tier-2 <span class="mono">boltz-2.1</span> verification files carved out under <span class="mono">Boltz PBC ToS §4.3</span> and vendored <span class="mono">3Dmol.js</span> under <span class="mono">BSD-3-Clause</span> (see <a href={releaseMeta.licenseHref}>LICENSE.txt</a>). No wet-lab binding, sorting, cofactor activity, or clinical efficacy has been measured yet. Core A, B and X single-design hurdles and the pre-biologic baselines stay completely unchanged (+0.00 pp live wet-lab credit), while the <a href="/blueprint#odds">Blueprint’s staged computational portfolio scenarios</a> transparently model Wave-5 Foundry v1.3, Wave-6 Foundry v2.0, and Wave-7 Stage-0 non-Design-A local coating / Channel-c feasibility screens conditional on Stage-0 lab pass gates.
             </p>
           </div>
           <div class="tag-guide">
@@ -432,7 +433,7 @@ import {
                 <strong>14-peptide HLA-DQ8 sweep (13/14 PASS &lt;= 0.25):</strong> Passes 4-seed <span class="mono">CLIP1</span> (12/12, 0.110–0.227) and 1-seed panels on all 5 IEDB MS-eluted human self-peptides (<span class="mono">TFRC</span>, <span class="mono">HSP60</span>, <span class="mono">ACTA2</span>, <span class="mono">F8</span>, <span class="mono">IGKC</span>: 0.132–0.226), native <span class="mono">InsA</span> (0.186), <span class="mono">C-pep</span> (0.138), 3/3 viral (<span class="mono">EBV</span>, <span class="mono">Flu</span>, <span class="mono">CMV</span>: 0.131–0.185), and 2/3 celiac epitopes (<span class="mono">glia-α1</span> 0.144, <span class="mono">glia-γ1b</span> 0.146). Sole miss: celiac <span class="mono">DQ8-glia-γ1a</span> (0.5289, contacting Helix 1).
               </li>
               <li>
-                <strong>SolubleMPNN loop polish &amp; Pareto comparators (384 sampled → 12 screened):</strong> <span class="mono">SH2_MP08</span> (2 Met, pI 6.10) locks 5/5 local <span class="mono">Boltz-2</span> models within 1.01–1.53 Å of <span class="mono">Protenix-v1</span> (proving the <span class="mono">T006</span> pose is a cross-engine global minimum) at the cost of DQα wall stickiness (<span class="mono">CLIP1</span> 0.662, <span class="mono">glia-γ1a</span> 0.794). <span class="mono">SH2_MP01</span> (W36A, 3 Met) keeps <span class="mono">CLIP1</span> 0.193 and top-2 <span class="mono">Boltz-2</span> 2.27–2.40 Å while still hitting <span class="mono">glia-γ1a</span> (0.696). <span class="mono">SH2_MP06</span> cuts <span class="mono">glia-γ1a</span> to mean 0.184 (0.142/0.145/0.264) with 5/5 <span class="mono">Boltz-2</span> 2.03–2.17 Å vs <span class="mono">T006</span> but shifts 4.15–6.19 Å in <span class="mono">Protenix-v1</span>. All 5 comparators (incl. <span class="mono">SHIELD2_QQ</span> and Register-3 specialist <span class="mono">R3_shv2_stk1</span>) ship in <span class="mono-chip">fasta/IsletSHIELD_Comp2_comparators.fasta</span>.
+                <strong>SolubleMPNN loop polish &amp; Pareto comparators (384 sampled → 12 screened):</strong> <span class="mono">SH2_MP08</span> (2 Met, pI 6.10) shows observed 5/5 local <span class="mono">Boltz-2</span> pose agreement within 1.01–1.53 Å of <span class="mono">Protenix-v1</span> (for this sequence-mutated comparator; parent <span class="mono">T006</span> itself flips 180° / 23.4 Å in <span class="mono">Boltz-2</span> and fails <span class="mono">OpenFold3</span>) at the cost of DQα wall stickiness (<span class="mono">CLIP1</span> 0.662, <span class="mono">glia-γ1a</span> 0.794). <span class="mono">SH2_MP01</span> (W36A, 3 Met) keeps <span class="mono">CLIP1</span> 0.193 and top-2 <span class="mono">Boltz-2</span> 2.27–2.40 Å while still hitting <span class="mono">glia-γ1a</span> (0.696). <span class="mono">SH2_MP06</span> cuts <span class="mono">glia-γ1a</span> to mean 0.184 (0.142/0.145/0.264) with 5/5 <span class="mono">Boltz-2</span> 2.03–2.17 Å vs <span class="mono">T006</span> but shifts 4.15–6.19 Å in <span class="mono">Protenix-v1</span>. All 5 comparators (incl. <span class="mono">SHIELD2_QQ</span> and Register-3 specialist <span class="mono">R3_shv2_stk1</span>) ship in <span class="mono-chip">fasta/IsletSHIELD_Comp2_comparators.fasta</span>.
               </li>
             </ul>
           </div>
@@ -620,7 +621,7 @@ import {
         <div class="card card--dark">
           <h3 class="h3">Two-tier clean-room IP provenance</h3>
           <p class="pretty foundry-p">
-            Every target sequence (6 HLA-DQ chains across 1 Swiss-Prot + 5 TrEMBL entries, human ITGA1/ITGA2 I-domains, proinsulin C-peptide, and wild-type THBD) is verified verbatim against <span class="mono">UniProtKB (CC-BY-4.0)</span>, with templates from <span class="mono">wwPDB (CC0 1.0)</span>. All Tier-1 designs and pre-registered audits use open-weights engines (<span class="mono">Apache-2.0</span> / <span class="mono">MIT</span>), while Tier-2 hosted <span class="mono">boltz-2.1</span> verification files are explicitly carved out under <span class="mono">Boltz PBC ToS §4.3</span> — zero non-commercial-only models are used, keeping future non-profit and at-cost GMP manufacturing clear.
+            Every target sequence (6 HLA-DQ chains across 1 Swiss-Prot + 5 TrEMBL entries, human ITGA1/ITGA2 I-domains, proinsulin C-peptide, and wild-type THBD) is verified verbatim against <span class="mono">UniProtKB (CC-BY-4.0)</span>, with templates from <span class="mono">wwPDB (CC0 1.0)</span>. All Tier-1 designs and pre-registered audits use open-weights engines (<span class="mono">Apache-2.0</span> / <span class="mono">MIT</span>), while Tier-2 hosted <span class="mono">boltz-2.1</span> verification files are explicitly carved out under <span class="mono">Boltz PBC ToS §4.3</span> — zero non-commercial-only model weights are used, keeping software and data licensing clean for future non-profit or at-cost GMP development (separate from independent patent freedom-to-operate review).
           </p>
         </div>
         <div class="card card--dark">
@@ -712,7 +713,7 @@ import {
       <p class="eyebrow">Open data · {releaseMeta.fileCount} checksummed files</p>
       <h2 class="h2 th-h2">Get the clean-room {releaseMeta.version} bundle</h2>
       <p class="lead th-lead">
-        Every report, sequence, raw audit JSON, 100-frame MD trace, and 3D coordinate file behind this page is directly downloadable below and matches the locked <span class="mono">SHA256SUMS.txt</span> manifest byte-for-byte.
+        Highlighted reports, sequences, audit JSONs, and 3D structures are grouped below, followed by the complete {manifestDownloadFiles.length}-file manifest index — every payload file behind this page is directly downloadable and matches the locked <span class="mono">SHA256SUMS.txt</span> manifest byte-for-byte.
       </p>
 
       <div class="row data__meta">
@@ -737,9 +738,14 @@ import {
                   </div>
                   <div class="assets__btns">
                     {item.externalView ? (
-                      <a class="btn btn--quiet" href={item.externalView ? releaseMeta.standaloneViewerHref : item.href} target="_blank" rel="noopener">
-                        Open viewer<span class="sr-only"> (opens in a new tab)</span>
-                      </a>
+                      <>
+                        <a class="btn btn--quiet" href={releaseMeta.standaloneViewerHref} target="_blank" rel="noopener">
+                          Open viewer<span class="sr-only"> (opens web-hosted convenience wrapper in a new tab)</span>
+                        </a>
+                        <a class="btn btn--quiet" href={item.href} download aria-label={`Download unmodified ${item.name} (${item.format}) matching SHA256SUMS.txt`}>
+                          Download raw
+                        </a>
+                      </>
                     ) : (
                       <a class="btn btn--quiet" href={item.href} download aria-label={`Download ${item.name} (${item.format})`}>
                         Download
@@ -752,6 +758,26 @@ import {
           </div>
         ))
       }
+
+      <details class="devbox">
+        <summary>Browse and download all {manifestDownloadFiles.length} checksummed manifest files (SHA256SUMS.txt index)</summary>
+        <ul class="assets" style="margin-top:0.75rem;">
+          {manifestDownloadFiles.map((file) => (
+            <li class="assets__row">
+              <div class="assets__name">
+                <span class="assets__meta mono">
+                  {file.path} · {file.format} · {file.sizeLabel}
+                </span>
+              </div>
+              <div class="assets__btns">
+                <a class="btn btn--quiet" href={file.href} download aria-label={`Download ${file.path} (${file.format})`}>
+                  Download
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <details class="devbox">
         <summary>Verify SHA-256 integrity locally</summary>

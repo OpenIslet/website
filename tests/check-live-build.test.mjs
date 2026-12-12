@@ -54,6 +54,10 @@ function makeFixtureCopy() {
     .filter((entry) => entry.contribution)
     .map((entry) => `<a href="/contributions#${entry.contribution.toLowerCase()}">${entry.contribution}</a>`)
     .join('\n');
+  const contribAnchors = changelog
+    .filter((entry) => entry.contribution)
+    .map((entry) => `<li id="${entry.contribution.toLowerCase()}">${entry.contribution}</li>`)
+    .join('\n');
   const gen = 'gen-0123456789abcdef';
   writeWithDir(join(dir, snapshotPath), JSON.stringify({generation: gen, entries: []}));
   const syntheticCeg = Buffer.from('{"studies":{},"arms":{},"outcomes":{},"links":[]}\n', 'utf8');
@@ -65,7 +69,7 @@ function makeFixtureCopy() {
   );
   writeWithDir(join(dir, 'dist', 'index.html'), '<html><head><title>OpenIslet</title></head><body>Home</body></html>');
   writeWithDir(join(dir, 'dist', 'start', 'index.html'), '<main>https://mcp.openislet.org/mcp About 10 words</main>');
-  writeWithDir(join(dir, 'dist', 'contributions', 'index.html'), '<main>Contributions</main>');
+  writeWithDir(join(dir, 'dist', 'contributions', 'index.html'), `<main><ul>${contribAnchors}</ul></main>`);
   writeWithDir(join(dir, 'dist', 'blueprint', 'index.html'), `<main>${creditLinks}</main>`);
   writeWithDir(
     join(dir, 'dist', 'openislet-starter-pack.md'),
@@ -189,6 +193,33 @@ describe('check-live-build.mjs R2-backed CEG byte-hash, static cap, and release 
       const res = runCheck(dir);
       assert.notEqual(res.status, 0);
       assert.match(res.stderr, /not pinned to active published generation/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('fails when dist/contributions/index.html is missing', () => {
+    const dir = makeFixtureCopy();
+    try {
+      rmSync(join(dir, 'dist', 'contributions', 'index.html'), { force: true });
+      const res = runCheck(dir);
+      assert.notEqual(res.status, 0);
+      assert.match(res.stderr, /not a finished build/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('fails when an intended public subpage is marked noindex', () => {
+    const dir = makeFixtureCopy();
+    try {
+      writeWithDir(
+        join(dir, 'dist', 'roadmap', 'index.html'),
+        '<html><head><meta name="robots" content="noindex, nofollow"></head><body>Roadmap</body></html>',
+      );
+      const res = runCheck(dir);
+      assert.notEqual(res.status, 0);
+      assert.match(res.stderr, /roadmap\/index\.html is marked noindex/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

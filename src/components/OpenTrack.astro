@@ -16,6 +16,7 @@ import OddsArt from './odds/OddsArt.astro';
 
 const mainHeadlineWhole = wholePercent(oddsPortfolioScenarios.wave7SixArmCentralModularPct);
 const mainHeadlineExact = oddsPortfolioScenarios.wave7SixArmCentralModularPct.toFixed(2);
+const mainPostG28aExact = oddsPortfolioScenarios.megaWaveLiveGate28ARegulated90OnlyModularPct.toFixed(2);
 
 // Primary apples-to-apples Open headline (same central coupling φ = 0.25 as Reference headline)
 const openStagedPhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct.toFixed(2);
@@ -29,12 +30,13 @@ const openCorePhi025Exact = oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDru
 const openCorePhi050Exact = oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugModularPct.toFixed(2);
 const openNoXPhi025Exact = oddsPortfolioScenarios.track2V2EarnedCore2ArmNoXZeroDrugPhi025ModularPct.toFixed(2);
 const openNoXPhi050Exact = oddsPortfolioScenarios.track2V2EarnedCore2ArmNoXZeroDrugModularPct.toFixed(2);
-const openNoPdl1Exact = oddsPortfolioScenarios.track2V2CounterfactualNoPdl1PreG48ModularPct.toFixed(2);
+const openNoPdl1Phi050Exact = oddsPortfolioScenarios.track2V2CounterfactualNoPdl1PreG48ModularPct.toFixed(2);
 
 // Optional 1-day Thymoglobuline (unvalidated scenario + paired side-effect downside at φ = 0.25)
 const openStagedAtgPhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgPhi025ModularPct.toFixed(2);
 const openStagedAtgG28aPhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct.toFixed(2);
 const openStagedAtgAePhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
+const openStagedAtgG28aAePhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
 
 const formatArm = (a: (typeof openTrackArmOdds)[number]) => ({
   ...a,
@@ -43,7 +45,7 @@ const formatArm = (a: (typeof openTrackArmOdds)[number]) => ({
 });
 
 const coreArms = openTrackArmOdds.filter((a) => a.group === 'core').map(formatArm);
-const stagedArms = openTrackArmOdds.filter((a) => a.group === 'regional').map(formatArm);
+const stagedArms = openTrackArmOdds.filter((a) => a.group === 'staged').map(formatArm);
 const armById = new Map(openTrackArmOdds.map((a) => [a.id, a]));
 
 const hurdleScens = openTrackDesignDetails.map((d) => ({
@@ -129,7 +131,7 @@ const hurdleChipClass = {
           <div class="ot-herohead">
             <div class="ot-herotitle">
               <p class="ot-k"><strong>Five open designs staged side by side</strong></p>
-              <p class="ot-herosub">Three ready-to-build open designs plus two follow-ons across four drug-free routes · same model setting as the reference designs (about {mainHeadlineWhole}%).</p>
+              <p class="ot-herosub">Three specified core open designs plus two follow-ons across four drug-free routes · same central model setting as the reference designs (about {mainHeadlineWhole}%).</p>
             </div>
             <p class="ot-big mono"><span class="ot-about">about</span> {openStagedPhi025Whole}% <span class="ot-mod">(modular · zero-drug)</span></p>
           </div>
@@ -138,26 +140,26 @@ const hurdleChipClass = {
           <dl class="ot-stats">
             <div>
               <dt>Staged 5-design headline</dt>
-              <dd class="mono"><strong>{openStagedPhi025Exact}%</strong> <span>{openStagedPhi050Exact}% stricter · {openStagedPhi050LockExact}% locked</span></dd>
+              <dd class="mono"><strong>{openStagedPhi025Exact}%</strong> <span>{openStagedPhi050Exact}% stricter · {openStagedPhi050LockExact}% stricter locked</span></dd>
             </div>
             <div>
-              <dt>Ready-to-build core (3)</dt>
-              <dd class="mono"><strong>{openCorePhi025Exact}%</strong> <span>{openCorePhi050Exact}% stricter · {openNoXPhi025Exact}% / {openNoXPhi050Exact}% no licence</span></dd>
+              <dt>Specified core (3)</dt>
+              <dd class="mono"><strong>{openCorePhi025Exact}%</strong> <span>{openCorePhi050Exact}% stricter · {openNoXPhi025Exact}% / {openNoXPhi050Exact}% without Open-C</span></dd>
             </div>
             <div>
-              <dt>With higher cell-yield check</dt>
-              <dd class="mono"><strong>{openStagedG28aPhi025Exact}%</strong> <span>Zero-drug · matches reference {mainHeadlineExact}% setting</span></dd>
+              <dt>Post-release cell-function sensitivity</dt>
+              <dd class="mono"><strong>{openStagedG28aPhi025Exact}%</strong> <span>Zero-drug · paired with reference {mainPostG28aExact}% sensitivity</span></dd>
             </div>
             <div>
               <dt>Optional 1-day drug reset</dt>
-              <dd class="mono"><strong>{openStagedAtgPhi025Exact}%</strong> <span>{openStagedAtgG28aPhi025Exact}% yield · {openStagedAtgAePhi025Exact}% downside</span></dd>
+              <dd class="mono"><strong>{openStagedAtgPhi025Exact}%</strong> <span>{openStagedAtgAePhi025Exact}% downside ({openStagedAtgG28aPhi025Exact}% / {openStagedAtgG28aAePhi025Exact}% cell-function)</span></dd>
             </div>
           </dl>
         </div>
 
         <div class="ot-arms">
           <div class="ot-armgroup">
-            <p class="ot-k"><strong>One design on its own · Main open designs</strong> <span>Ready-to-build open core on each design’s home route</span></p>
+            <p class="ot-k"><strong>One design on its own · Main open designs</strong> <span>Fully specified core on paper (pending lab and patent checks)</span></p>
             <ul class="ot-stack">
               {
                 coreArms.map((a) => (
@@ -194,14 +196,14 @@ const hurdleChipClass = {
         </div>
 
         <p class="ot-rule">
-          Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The about {openStagedPhi025Whole}% headline uses the same central shared-biology coupling (&phi; = 0.25) as the about {mainHeadlineWhole}% reference headline; stricter coupling (&phi; = 0.50) gives {openStagedPhi050Exact}% staged and {openCorePhi050Exact}% for the three ready-to-build designs.
+          Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The about {openStagedPhi025Whole}% headline uses the same central shared-biology coupling (&phi; = 0.25) as the about {mainHeadlineWhole}% reference headline; stricter coupling (&phi; = 0.50) gives {openStagedPhi050Exact}% staged and {openCorePhi050Exact}% for the three specified core designs.
         </p>
 
         <div class="ot-notes">
-          <p><strong>How this compares to reference designs.</strong> On the same model setting, five staged open designs reach about {openStagedPhi025Whole}% ({openStagedPhi025Exact}% zero-drug; up from {openNoPdl1Exact}% without commercial PD-L1) versus about {mainHeadlineWhole}% ({mainHeadlineExact}%) for six reference designs. Under stricter coupling, the locked three sit at {openCorePhi050Exact}% ({openNoXPhi050Exact}% without Open-C’s university licence).</p>
-          <p><strong>Zero credit for failed candidates.</strong> Every open design avoids commercial cloaks, CRISPR patents and drug coatings. Four early protein candidates failed our computer stress tests and earn zero credit (GY-041), and our open CRISPR-free editor earns no bonus until lab checks pass.</p>
+          <p><strong>How this compares to reference designs.</strong> At the same central setting, five staged open designs reach {openStagedPhi025Exact}% without drugs and six reference designs reach {mainHeadlineExact}%. Under stricter coupling, the five open designs reach {openStagedPhi050Exact}%. At that stricter setting, the earlier three-design model with two routes and no commercial PD-L1 gave {openNoPdl1Phi050Exact}%.</p>
+          <p><strong>Zero credit for failed candidates.</strong> The open designs aim to avoid commercial cloaks, CRISPR patents and drug coatings. Four early protein candidates failed our computer stress tests and earn zero credit (GY-041), and our open CRISPR-free editor earns no bonus until lab checks pass.</p>
           <p><strong>Optional one-day Thymoglobuline.</strong> Adding one low dose of Thymoglobuline is modelled separately as an unvalidated scenario ({openStagedAtgPhi025Exact}% nominal; {openStagedAtgAePhi025Exact}% with side-effect downside). The cited MELD-ATG trial tested native cells in recent-onset T1D—not transplants—with serum sickness in roughly one-third.</p>
-          <p><strong>What still needs testing.</strong> All estimates assume lab safety checks, bench oxygen tests on the optional gas chamber (which never replaces passive pouches, GY-039), and written patent-counsel review all pass. Full receipts, strict sweeps and claim charts live in the specification and downloads.</p>
+          <p><strong>What still needs testing.</strong> All estimates assume lab safety checks, bench oxygen tests on the optional gas chamber (which never replaces passive pouches, GY-039), and written patent-counsel review all pass. Full receipts, strict sweeps and provisional FTO screening summaries (<a href="/downloads/docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md" download>IIP-0073</a> / <a href="/downloads/docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md" download>IIP-0076</a>) live in the spec and downloads.</p>
         </div>
       </div>
 
@@ -218,7 +220,7 @@ const hurdleChipClass = {
       <p class="eyebrow">At a glance</p>
       <h2 class="h2" id="ot-designs-h">Where each open design stands</h2>
       <p class="lead ot-lead">
-        Three ready-to-build core designs, one regional donor-bank option, and two staged follow-ons. The plans (CC BY 4.0) and code (Apache 2.0) are open; Open-C requires a Kyoto/CiRA academic licence.
+        Three fully specified core designs (pending lab and Gate 46 patent-counsel checks), one regional donor-bank option, and two staged follow-ons. The plans (CC BY 4.0) and code (Apache 2.0) are open; Open-C requires a Kyoto/CiRA academic licence.
       </p>
 
       <div class="ot-grid ot-grid--compact">

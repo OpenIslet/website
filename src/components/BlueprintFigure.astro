@@ -8,7 +8,7 @@
 //     TM-mini-FH), and what sits inside (SERPINB9, the iCasp9 / ACTB::iCasp8 and SafeCell-2.0 CDK1::HSV-TK safety switches, TYK2, the INS base edit);
 //   - the DNA strip: one box per edit site, built from the same elements as the "edit by edit" diagrams (src/data/blueprint.ts), so
 //     it cannot drift from them;
-//   - the graft: a cross-section to scale (350 µm CaO2+catalase slab for A/B/X; 180–200 µm Route 3P removable planar envelope with
+//   - the graft: a schematic cross-section (not to uniform linear scale; 350 µm CaO2+catalase slab for A/B/X; 180–200 µm Route 3P removable planar envelope with
 //     65 µm staggered cluster bilayer and drug-free linear zwitterionic polymer brush / Route 4 omental fold-back for Y, D and Z).
 // Keep the parts apart: a number sits beside the part it names, never on top of it.
 import BlueprintCellBody from './BlueprintCellBody.astro';
@@ -46,7 +46,7 @@ const cellB = [
 ];
 const cellX = [
   ...cellA,
-  { n: 5, id: 'spec-designx', title: 'INS', text: 'One base edit: fewer insulin pieces for T cells to target. Insulin itself is unchanged; the effect is unmeasured.', lines: ['One base edit: fewer insulin', 'pieces for T cells to target.', 'Insulin itself is unchanged.'] },
+  { n: 5, id: 'spec-designx', title: 'INS', text: 'One base edit: aims for fewer insulin pieces for T cells to target. Insulin itself is unchanged; the effect is unmeasured.', lines: ['One base edit: aims for fewer', 'insulin pieces for T cells (unmeasured).', 'Insulin itself is unchanged.'] },
 ];
 const cellY = [
   { n: 1, id: 'spec-designy', title: 'B2M (chr15)', text: 'ID flags (class I) off; HLA-E and CD47 on', lines: ['ID flags (class I) off;', 'HLA-E and CD47 on'] },
@@ -116,7 +116,7 @@ const graftCore = [
     id: 'spec-environment',
     title: 'Oxygen layer',
     text: 'Wet-sieved peroxide beads with planar human catalase barrier films (Gate 31; or 140 µm bead-free sheet in Design B)',
-    lines: ['Wet-sieved CaO₂ beads + planar catalase', 'films (Gate 31; or 140 µm sheet)'],
+    lines: ['Wet-sieved CaO₂ beads + planar catalase', 'films (Gate 31; Design B: 140 µm sheet)'],
   },
 ];
 const graftRoute3P = [

@@ -37,6 +37,8 @@ export interface BriefFinding {
 
 export interface StudyHit {
   pmid: string;
+  id_type: string;
+  id_value: string;
   cite: string;
   title: string;
   year: number;
@@ -45,6 +47,7 @@ export interface StudyHit {
   kind: StudyIndexRecord['kind'];
   record_class?: string;
   source_text: string;
+  source_text_type?: string;
   evidence_level: string;
   tests: string[];
   genes: string[];
@@ -222,18 +225,18 @@ export async function searchStudies(bundle: Bundle, p: SearchParams): Promise<Se
     (!p.human_only || isHumanTier(f.outcome_tier ?? f.tier));
   const scope: SourceScope = p.source_scope ?? 'empirical';
   const scopeDesc: Record<SourceScope, string> = {
-    empirical: 'Primary empirical studies only; protocols, regulatory guidance, computational models, secondary summaries, and superseded preprints are excluded.',
+    empirical: 'Primary empirical studies with abstract or full-text evidence only; metadata-only citations, protocols, regulatory guidance, computational models, secondary summaries, and superseded preprints are excluded.',
     contextual: 'Non-empirical contextual records only (trial registry protocols, regulatory guidance, computational models, and secondary summaries/correspondence — not primary empirical evidence).',
     reviews: 'Non-empirical contextual records only (legacy alias for "contextual": includes trial registry protocols, regulatory guidance, computational models, and correspondence/secondary summaries — not primary empirical studies).',
     protocols: 'Clinical trial registry protocols only (administrative protocol records, not measured study outcomes).',
     regulatory: 'Regulatory and guidance documents only (non-empirical context).',
     models: 'Computational modeling and simulation records only (non-empirical primary class).',
-    all: 'All bibliographic source classes; protocols, guidance, models, secondary summaries, and superseded preprints carry no primary empirical evidence weight.',
+    all: 'All bibliographic source classes (including metadata-only citations, protocols, guidance, models, secondary summaries, and superseded preprints, which carry no primary empirical certification weight).',
   };
   interpretation.push(scopeDesc[scope]);
   const matchesScope = (s: StudyIndexRecord) => {
     if (scope === 'all') return true;
-    if (scope === 'empirical') return s.kind === 'study';
+    if (scope === 'empirical') return s.kind === 'study' && s.source_text_type !== 'Metadata_Only';
     if (scope === 'protocols') return s.record_class === 'trial_registry_protocol';
     if (scope === 'regulatory') return s.record_class === 'regulatory_or_guidance_document';
     if (scope === 'models') return s.record_class === 'computational_model_or_simulation';
@@ -324,6 +327,8 @@ export async function searchStudies(bundle: Bundle, p: SearchParams): Promise<Se
           : s.tier_plain;
     return {
       pmid,
+      id_type: s.id_type ?? (/^\d+$/.test(pmid) ? 'PMID' : /^NCT\d+$/i.test(pmid) ? 'NCT' : 'CEG'),
+      id_value: s.id_value ?? pmid,
       cite: `${s.first_author} ${s.year}`,
       title: s.title,
       year: s.year,
@@ -332,6 +337,7 @@ export async function searchStudies(bundle: Bundle, p: SearchParams): Promise<Se
       kind: s.kind,
       ...(s.record_class ? { record_class: s.record_class } : {}),
       source_text: s.source_text,
+      source_text_type: s.source_text_type,
       evidence_level: effectiveLevel,
       tests: s.tests,
       genes: s.genes,

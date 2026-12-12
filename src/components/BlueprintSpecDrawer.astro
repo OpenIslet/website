@@ -1,7 +1,7 @@
 ---
 import BlueprintFigure from './BlueprintFigure.astro';
 import { pubmed, release, longDate, showScenarioIndices } from '../data/site';
-import { indices, scoresCaption, steppingStones, paretoByEdits, steppingStonesNote } from '../data/scenarios';
+import { indices, scoresCaption, steppingStones, paretoByEdits, paretoHasUnswitchedRows, steppingStonesNote } from '../data/scenarios';
 import { testShort } from '../data/gates';
 import { fillTokens } from '../data/specTokens';
 import changelog from '../data/changelog.json';
@@ -192,11 +192,11 @@ const familyJumps =
 
                             <div class="tablewrap tablewrap--responsive" tabindex="0" role="region" aria-labelledby="table-3b-caption">
                               <table>
-                                <caption id="table-3b-caption" class="sr-only">Table 3B: Best safety-switched design at each gene-edit count K = 0 to 7</caption>
+                                <caption id="table-3b-caption" class="sr-only">Table 3B: {paretoHasUnswitchedRows ? 'Best non-held design at each gene-edit count K = 0 to 7 (safety-switched on K >= 2)' : 'Best safety-switched design at each gene-edit count K = 0 to 7'}</caption>
                                 <thead>
                                   <tr>
                                     <th scope="col">Edit count (K)</th>
-                                    <th scope="col">Best clinically switched design at this edit count</th>
+                                    <th scope="col">{paretoHasUnswitchedRows ? 'Best non-held design at this edit count' : 'Best clinically switched design at this edit count'}</th>
                                     <th scope="col">Rank of {n(c.designs)}</th>
                                     <th scope="col">Child score</th>
                                     <th scope="col">Overall score</th>
@@ -215,17 +215,17 @@ const familyJumps =
                                           </span>
                                         )}
                                       </td>
-                                      <td>#{p.bestSwitchedRank}</td>
-                                      <td class="mono">{p.bestSwitchedChildren.toFixed(4)}</td>
-                                      <td class="mono">{p.bestSwitchedComposite.toFixed(4)}</td>
-                                      <td>{testShort[p.bestSwitchedWeakestTest]}</td>
+                                      <td>{p.bestSwitchedRank === null ? '—' : `#${p.bestSwitchedRank}`}</td>
+                                      <td class="mono">{p.bestSwitchedChildren === null ? '—' : p.bestSwitchedChildren.toFixed(4)}</td>
+                                      <td class="mono">{p.bestSwitchedComposite === null ? '—' : p.bestSwitchedComposite.toFixed(4)}</td>
+                                      <td>{p.bestSwitchedWeakestTest ? testShort[p.bestSwitchedWeakestTest] : '—'}</td>
                                     </tr>
                                   ))}
                                 </tbody>
                               </table>
                             </div>
                             <p class="caption">
-                              <strong>Table 3B.</strong> Best safety-switched design at each gene-edit count (K = 0 to 7). Download <a href="/downloads/data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json" download>all 2,160 scored combinations (JSON)</a> or the <a href="/downloads/data/protocols/hip_core_fractional_factorial_v0.6.2.json" download>36-run Stage-0 dish protocol (JSON)</a>.
+                              <strong>Table 3B.</strong> {paretoHasUnswitchedRows ? 'Best non-held design at each gene-edit count (K = 0 to 7; K = 0 and K = 1 show unedited-allo rows without a safety switch — the best strictly safety-switched K = 1 stack is #419 at 0.0049, while K ≥ 2 rows carry a safety switch).' : 'Best safety-switched design at each gene-edit count (K = 0 to 7).'} Download <a href="/downloads/data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json" download>all 2,160 scored combinations (JSON)</a> or the <a href="/downloads/data/protocols/hip_core_fractional_factorial_v0.6.2.json" download>36-run Stage-0 dish protocol (JSON)</a>.
                             </p>
                           </div>
                         </details>

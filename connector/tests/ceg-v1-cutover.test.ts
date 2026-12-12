@@ -548,12 +548,13 @@ describe('CEG v1 cutover contracts (polarity, outcome-level human_only, typed ID
       expect(f.genes, `MCP-1 finding ${f.id} falsely tagged CD46`).not.toContain('CD46');
     }
 
-    // 4. getStudy projection on real CEG shard 38401844 preserves CEG arms, mechanisms, and outcome tiers/provenance + Test 2B!
+    // 4. getStudy projection on real CEG shard 38401844 preserves CEG arms, non-edit interventions, mechanisms, and outcome tiers/provenance + Test 2B!
     const s384 = await getStudy(bundle, '38401844');
     expect(s384.found).toBe(true);
     if (s384.found) {
       expect(s384.arms.length).toBeGreaterThan(0);
-      expect(s384.arms.some((a) => a.edits.length > 0)).toBe(true);
+      expect(s384.arms.some((a) => a.interventions.length > 0)).toBe(true);
+      expect(s384.arms.every((a) => !a.edits.some((e) => /^(?:none|vehicle|placebo|control|pbs)$/i.test(e.gene)))).toBe(true);
       expect(s384.mechanism.length).toBeGreaterThan(0);
       expect(s384.tests).toContain('2B');
       expect(s384.tests).toContain('3');

@@ -21,13 +21,57 @@ export interface Renderable {
   quote_withheld?: boolean;
 }
 
+export interface StudyIdLike {
+  pmid: string;
+  id_type?: string | null;
+  id_value?: string | null;
+  url?: string | null;
+}
+
+/** Formats any CEG study identifier and link label accurately by scheme (PMID, DOI, NCT, DailyMed SPL, Patent, or URL). */
+export function formatStudyId(s: StudyIdLike): { scheme: string; label: string; linkLabel: string } {
+  const rawType = String(s.id_type ?? '').trim().toUpperCase();
+  const idVal = String(s.id_value ?? s.pmid ?? '').trim();
+  const url = String(s.url ?? '');
+
+  if (rawType === 'PMID' || (!rawType && /^\d+$/.test(idVal))) {
+    return { scheme: 'PMID', label: `PMID ${idVal}`, linkLabel: 'PubMed' };
+  }
+  if (rawType === 'NCT' || /^NCT\d+$/i.test(idVal)) {
+    return { scheme: 'NCT', label: idVal.toUpperCase(), linkLabel: 'ClinicalTrials.gov' };
+  }
+  if (rawType === 'DOI' || /^10\.\d{4,9}\//.test(idVal)) {
+    return { scheme: 'DOI', label: `DOI ${idVal}`, linkLabel: 'DOI' };
+  }
+  if (rawType.includes('SPL') || url.includes('dailymed.nlm.nih.gov')) {
+    return { scheme: 'SPL', label: `DailyMed SPL ${idVal}`, linkLabel: 'DailyMed' };
+  }
+  if (rawType.includes('PATENT') || /^(?:US|EP|WO)\s*\d/i.test(idVal)) {
+    return { scheme: 'PATENT', label: `Patent ${idVal}`, linkLabel: 'Patent' };
+  }
+  if (rawType === 'URL' || /^https?:\/\//i.test(idVal)) {
+    let linkLabel = 'Source';
+    try {
+      const host = new URL(url || idVal).hostname.toLowerCase();
+      if (host.endsWith('fda.gov')) linkLabel = 'FDA';
+      else if (host.endsWith('federalregister.gov')) linkLabel = 'Federal Register';
+      else if (host.endsWith('clinicaltrials.gov')) linkLabel = 'ClinicalTrials.gov';
+      else if (host.endsWith('doi.org')) linkLabel = 'DOI';
+      else if (host.endsWith('pubmed.ncbi.nlm.nih.gov')) linkLabel = 'PubMed';
+    } catch { /* ignore */ }
+    return { scheme: 'URL', label: s.pmid, linkLabel };
+  }
+  return { scheme: rawType || 'CEG', label: s.pmid, linkLabel: 'Source' };
+}
+
 /** One finding as one line: what was changed, what happened, which test, and the exact sentence where it may be shown. */
-export function findingLine(f: Renderable): string {
+export function findingLine(f: Renderable, sourceLabel?: string): string {
   const tests = f.tests.length ? ` · Test ${f.tests.join(', ')}` : '';
+  const where = sourceLabel ? ` on ${sourceLabel}` : ' at the primary source';
   const tail = f.quote
     ? ` “${f.quote}”`
     : f.quote_withheld === false
-      ? ' (Citation only — no abstract indexed in PubMed.)'
-      : ' (The paper\'s wording is withheld: see the paper on PubMed.)';
+      ? ` (Citation only — no abstract indexed${sourceLabel ? ` in ${sourceLabel}` : ''}.)`
+      : ` (The paper's wording is withheld: see the record${where}.)`;
   return `*${clip(f.what_was_changed, 150)}* → **${resultWords[f.direction]}**${tests} · ${f.area}.${tail}`;
 }

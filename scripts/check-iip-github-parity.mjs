@@ -2,7 +2,8 @@
 // Fail-closed IIP-to-GitHub parity guardrail.
 // Verifies that every folded-in IIP in src/data/contributions.json (and src/data/changelog.json)
 // actually exists on github.com/OpenIslet/openislet/issues with matching closed/reviewed state,
-// closing comment, and (from IIP-0073 onward) embedded Box-1 Draft + Blind Box-2 Review blocks.
+// matching outcome:* label for rec.outcome.kind, non-zero comment count (fast mode checks comment
+// presence rather than body text), and (from IIP-0073 onward) embedded Box-1 Draft + Blind Box-2 Review blocks.
 //
 // Usage:
 //   node scripts/check-iip-github-parity.mjs
@@ -19,6 +20,16 @@ const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 
 const contributions = JSON.parse(readFileSync(join(root, 'src/data/contributions.json'), 'utf8'));
 const changelog = JSON.parse(readFileSync(join(root, 'src/data/changelog.json'), 'utf8'));
+
+const OUTCOME_LABEL_BY_KIND = {
+  changed_blueprint: 'outcome:changed-blueprint',
+  dead_end: 'outcome:dead-end',
+  evidence: 'outcome:evidence',
+  open_question: 'outcome:open-question',
+  later: 'outcome:later',
+  not_taken_up: 'outcome:not-taken-up',
+  already_covered: 'outcome:already-covered',
+};
 
 const problems = [];
 
@@ -108,9 +119,25 @@ for (const rec of contributions) {
     if (!labels.has('status:reviewed') && !labels.has('status:closed-triage')) {
       problems.push(`${rec.id} (#${num}) is missing label "status:reviewed" (labels: ${[...labels].join(', ') || 'none'}).`);
     }
-    const hasOutcomeLabel = [...labels].some((l) => l.startsWith('outcome:') || l.startsWith('decision:') || l === 'status:closed-triage');
-    if (!hasOutcomeLabel) {
-      problems.push(`${rec.id} (#${num}) is missing an "outcome:*" label (labels: ${[...labels].join(', ') || 'none'}).`);
+    const expectedOutcomeLabel = rec.outcome?.kind ? OUTCOME_LABEL_BY_KIND[rec.outcome.kind] : null;
+    if (rec.outcome?.kind && !expectedOutcomeLabel) {
+      problems.push(`${rec.id} (#${num}) has unknown outcome.kind "${rec.outcome.kind}" in contributions.json.`);
+    } else if (expectedOutcomeLabel) {
+      const outcomeLabels = [...labels].filter((l) => l.startsWith('outcome:'));
+      if (outcomeLabels.length > 0 && !labels.has(expectedOutcomeLabel)) {
+        problems.push(
+          `${rec.id} (#${num}) has outcome.kind="${rec.outcome.kind}" (expected "${expectedOutcomeLabel}") but GitHub issue carries ${outcomeLabels.join(', ')}.`,
+        );
+      } else if (outcomeLabels.length === 0 && !labels.has('status:closed-triage') && ![...labels].some((l) => l.startsWith('decision:'))) {
+        problems.push(
+          `${rec.id} (#${num}) is missing expected label "${expectedOutcomeLabel}" (labels: ${[...labels].join(', ') || 'none'}).`,
+        );
+      }
+    } else {
+      const hasOutcomeLabel = [...labels].some((l) => l.startsWith('outcome:') || l.startsWith('decision:') || l === 'status:closed-triage');
+      if (!hasOutcomeLabel) {
+        problems.push(`${rec.id} (#${num}) is missing an "outcome:*" label (labels: ${[...labels].join(', ') || 'none'}).`);
+      }
     }
     if ((iss.comments ?? 0) < 1) {
       problems.push(`${rec.id} (#${num}) has 0 comments — official closing comment is missing.`);

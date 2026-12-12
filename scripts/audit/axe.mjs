@@ -3,12 +3,13 @@
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import { auditPages } from './routes.mjs';
 
 const require = createRequire(import.meta.url);
 const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const BASE = process.env.BASE ?? 'http://127.0.0.1:4400';
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const pages = (process.env.PAGES ?? '/,/start,/blueprint,/ceg,/idea-graveyard,/roadmap,/contributions,/contact,/about,/just-diagnosed,/submit,/submit/finish,/nope').split(',');
+const pages = auditPages();
 const viewports = [
   { name: 'desktop', width: 1280, height: 900 },
   { name: 'phone', width: 375, height: 812, mobile: true },
@@ -18,6 +19,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
 const found = new Map(); // key -> record
 const incomplete = new Map();
+let skippedToggles = 0;
 
 async function runAxe(page, label) {
   const res = await page.evaluate(async (tags) => {
@@ -57,22 +59,37 @@ for (const vp of viewports) {
     await runAxe(page, `${label} + details open`);
     // The tabs include the five tests on the home page (one shows at a time), and the menu button is the phone menu.
     const toggles = await page.$$('button[data-client], button[data-guidepath], button[data-guideroute], button[data-scen], .path__item button, button[data-design], [role="tab"], button.nav__toggle');
-    for (const t of toggles) {
+    for (const [idx, t] of toggles.entries()) {
+      const toggleId = await t.evaluate((el, i) => {
+        const txt = (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32);
+        const attr = el.getAttribute('data-scen') || el.getAttribute('data-design') || el.getAttribute('data-client') || el.id || '';
+        return attr || txt || `toggle#${i}`;
+      }, idx);
+      const visible = await t.evaluate((el) => {
+        const cs = getComputedStyle(el);
+        const r = el.getBoundingClientRect();
+        return cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 0 && r.height > 0 && !el.disabled;
+      });
+      if (!visible) {
+        skippedToggles++;
+        continue;
+      }
       try {
         await t.click({ delay: 0 });
-        // Let the page react (for example the scroll-box helper, which runs after a panel is shown) before checking.
-        await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-        // A panel that fades in is measured once the fade is over: half-way through, its text reads as low contrast.
-        await page.evaluate(() => {
-          const finite = document.getAnimations().filter((a) => a.effect && a.effect.getComputedTiming().iterations !== Infinity);
-          const done = Promise.all(finite.map((a) => a.finished.then(() => null, () => null)));
-          const limit = new Promise((resolve) => setTimeout(resolve, 1000));
-          return Promise.race([done, limit]);
-        });
-        await runAxe(page, `${label} + toggle`);
       } catch {
-        /* not clickable at this width */
+        skippedToggles++;
+        continue;
       }
+      // Let the page react (for example the scroll-box helper, which runs after a panel is shown) before checking.
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      // A panel that fades in is measured once the fade is over: half-way through, its text reads as low contrast.
+      await page.evaluate(() => {
+        const finite = document.getAnimations().filter((a) => a.effect && a.effect.getComputedTiming().iterations !== Infinity);
+        const done = Promise.all(finite.map((a) => a.finished.then(() => null, () => null)));
+        const limit = new Promise((resolve) => setTimeout(resolve, 1000));
+        return Promise.race([done, limit]);
+      });
+      await runAxe(page, `${label} + toggle[${toggleId}]`);
     }
     await page.close();
   }
@@ -96,7 +113,8 @@ const group = (list) => {
   }
   return [...by.values()].sort((a, b) => ['critical', 'serious', 'moderate', 'minor'].indexOf(a.impact) - ['critical', 'serious', 'moderate', 'minor'].indexOf(b.impact));
 };
-console.log(`\nVIOLATIONS: ${report.violations.length} elements`);
+console.log(`\nSKIPPED NON-VISIBLE/UNCLICKABLE TOGGLES: ${skippedToggles}`);
+console.log(`VIOLATIONS: ${report.violations.length} elements`);
 for (const g of group(report.violations)) {
   console.log(`\n[${g.impact}] ${g.id}: ${g.help}  (${g.nodes} elements on ${g.pages.size} page views)`);
   g.examples.forEach((e) => console.log('    ' + e));

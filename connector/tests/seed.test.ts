@@ -264,4 +264,20 @@ describe('Immutable generation-scoped R2 seed invariants', () => {
     expect(await new Bundle(f.store, id).text('a')).toBe('v1-a');
     expect(await new Bundle(f.store, id).text('b')).toBe('v1-b');
   });
+
+  it('refuses to roll back away from a frozen active bundle pointer without any writes (R2-OPS-01)', async () => {
+    const f = fixture();
+    const r1 = await seedVerifiedBundle(f.bucket, id, payloads(false, { a: 'v1-a', b: 'v1-b' }));
+    const metaV1 = Buffer.from(f.files.get(`${id}/meta.json`)!.body);
+    const r2 = await seedVerifiedBundle(f.bucket, id, payloads(true, { a: 'v2-frozen', b: 'v2-frozen' }));
+    expect(r2.generation).not.toBe(r1.generation);
+
+    const writesBefore = f.writes.length;
+    await expect(rollbackGenerationPointer(f.bucket, id, metaV1)).rejects.toThrow(/frozen active bundle pointer/i);
+    expect(f.writes.length).toBe(writesBefore);
+    const reader = new Bundle(f.store, id);
+    expect((await reader.meta()).frozen).toBe(true);
+    expect((await reader.meta()).generation).toBe(r2.generation);
+    expect(await reader.text('a')).toBe('v2-frozen');
+  });
 });

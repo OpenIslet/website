@@ -2,10 +2,11 @@
 // Flags targets under 24 x 24 px that are not inline links in running text (WCAG 2.2 target size, minimum), unless a 24 px circle
 // around each stays clear of its neighbours (the spacing exception), and lists targets under 44 px tall (the size Apple and Google recommend).
 import puppeteer from 'puppeteer-core';
+import { auditPages } from './routes.mjs';
 
 const BASE = process.env.BASE ?? 'http://127.0.0.1:4400';
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const pages = (process.env.PAGES ?? '/,/blueprint,/roadmap,/start,/start?route=mcp,/contributions,/idea-graveyard,/contact,/submit,/nope').split(',');
+const pages = auditPages({ extra: ['/start?route=mcp'] });
 const W = +(process.env.W ?? 390), VH = +(process.env.H ?? 844);
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: 'new' });
 for (const spec of pages) {

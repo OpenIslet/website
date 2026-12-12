@@ -55,6 +55,7 @@ export interface GitHubPort {
   createComment(issueNumber: number, body: string): Promise<void>;
   countOpenSubmissionsFor(login: string): Promise<number>;
   listOpenSubmissions?(limit?: number): Promise<OpenSubmissionItem[]>;
+  listOpenSubmissionsPaginated?(maxPages?: number): Promise<{ items: OpenSubmissionItem[]; truncated: boolean }>;
 }
 
 /**
@@ -398,63 +399,91 @@ export class GitHubClient implements GitHubPort {
   }
 
   /**
-   * Lists currently open `submission`-labelled issues in the queue repository, returning ONLY sanitized short metadata
-   * (never raw contributor issue bodies or comments) so downstream AIs can avoid duplicate submissions without prompt-injection risk.
+   * Lists currently open `submission`-labelled issues in the queue repository across all pages (up to a bounded page cap),
+   * returning ONLY sanitized short metadata (never raw contributor issue bodies or comments) so downstream AIs can avoid
+   * duplicate submissions without prompt-injection risk.
    */
-  async listOpenSubmissions(limit = 50): Promise<OpenSubmissionItem[]> {
+  async listOpenSubmissionsPaginated(maxPages = OPEN_COUNT_MAX_PAGES): Promise<{ items: OpenSubmissionItem[]; truncated: boolean }> {
     const { owner, repo, appId, installationId, privateKey } = this.settings;
-    const perPage = Math.max(1, Math.min(100, Math.floor(limit) || 50));
-    const path = `/repos/${owner}/${repo}/issues?state=open&labels=submission&sort=created&direction=desc&per_page=${perPage}`;
-    let res: Response;
-    if (appId && installationId && privateKey) {
-      try {
-        res = await this.asBot(path, { method: 'GET' });
-      } catch (error) {
-        if (error instanceof GitHubError) throw new GitHubError(error.kind, error.message);
-        throw error;
-      }
-    } else {
-      res = await this.call(`${this.settings.apiBase}${path}`, {
-        method: 'GET',
-        headers: { accept: 'application/vnd.github+json', 'x-github-api-version': API_VERSION, 'user-agent': USER_AGENT },
-      });
-    }
-    if (!res.ok) throw new GitHubError(await trouble(res), `GitHub answered ${res.status} when listing open submissions`);
-    let raw: unknown;
-    try {
-      raw = await res.json();
-    } catch {
-      throw new GitHubError('unavailable', 'GitHub sent an unreadable list of open submissions');
-    }
-    if (!Array.isArray(raw)) throw new GitHubError('unavailable', 'GitHub sent a non-array list of open submissions');
+    const boundedMaxPages = Math.max(1, Math.min(OPEN_COUNT_MAX_PAGES, Math.floor(maxPages) || OPEN_COUNT_MAX_PAGES));
     const items: OpenSubmissionItem[] = [];
-    for (const entry of raw) {
-      if (!entry || typeof entry !== 'object') continue;
-      const obj = entry as Record<string, unknown>;
-      // GitHub's /issues endpoint includes pull requests; exclude them strictly.
-      if ('pull_request' in obj && obj.pull_request) continue;
-      const num = typeof obj.number === 'number' && Number.isSafeInteger(obj.number) && obj.number > 0 ? obj.number : null;
-      if (!num) continue;
-      const rawTitle = typeof obj.title === 'string' ? obj.title : '';
-      // Strip invisible/control characters, newlines, backticks, and excessive whitespace; clip to 140 chars.
-      const cleanTitle = rawTitle
-        .replace(/[\u0000-\u001F\u007F-\u009F\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, ' ')
-        .replace(/[`<>]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .slice(0, 140);
-      if (!cleanTitle) continue;
-      const rawLabels = Array.isArray(obj.labels) ? obj.labels : [];
-      const labels = rawLabels
-        .map((l) => (typeof l === 'string' ? l : l && typeof l === 'object' && typeof (l as Record<string, unknown>).name === 'string' ? String((l as Record<string, unknown>).name) : ''))
-        .filter((name) => /^(?:submission|wetlab-readout|idea-graveyard-check|possible-duplicate|stale-version|(?:type|test|design|status|needs|priority):[a-z0-9._-]{1,32})$/i.test(name))
-        .slice(0, 12);
-      const htmlUrl = typeof obj.html_url === 'string' && /^https?:\/\//.test(obj.html_url) ? obj.html_url : `${this.settings.webBase}/${owner}/${repo}/issues/${num}`;
-      const createdAt = typeof obj.created_at === 'string' ? obj.created_at.slice(0, 10) : '';
-      const updatedAt = typeof obj.updated_at === 'string' ? obj.updated_at.slice(0, 10) : createdAt;
-      // Proposal identity always derives from the GitHub issue number per QUEUE-API.md (never from an older IIP mentioned in the title).
-      const record_id = `IIP-${String(num).padStart(4, '0')}`;
-      items.push({ number: num, record_id, title: cleanTitle, labels, created_at: createdAt, updated_at: updatedAt, url: htmlUrl });
+    const seen = new Set<number>();
+    let truncated = false;
+
+    for (let page = 1; page <= boundedMaxPages; page++) {
+      const path = `/repos/${owner}/${repo}/issues?state=open&labels=submission&sort=created&direction=desc&per_page=${OPEN_COUNT_PER_PAGE}&page=${page}`;
+      let res: Response;
+      if (appId && installationId && privateKey) {
+        try {
+          res = await this.asBot(path, { method: 'GET' });
+        } catch (error) {
+          if (error instanceof GitHubError) throw new GitHubError(error.kind, error.message);
+          throw error;
+        }
+      } else {
+        res = await this.call(`${this.settings.apiBase}${path}`, {
+          method: 'GET',
+          headers: { accept: 'application/vnd.github+json', 'x-github-api-version': API_VERSION, 'user-agent': USER_AGENT },
+        });
+      }
+      if (!res.ok) throw new GitHubError(await trouble(res), `GitHub answered ${res.status} when listing open submissions`);
+      let raw: unknown;
+      try {
+        raw = await res.json();
+      } catch {
+        throw new GitHubError('unavailable', 'GitHub sent an unreadable list of open submissions');
+      }
+      if (!Array.isArray(raw)) throw new GitHubError('unavailable', 'GitHub sent a non-array list of open submissions');
+
+      for (const entry of raw) {
+        if (!entry || typeof entry !== 'object') continue;
+        const obj = entry as Record<string, unknown>;
+        // GitHub's /issues endpoint includes pull requests; exclude them strictly.
+        if ('pull_request' in obj && obj.pull_request) continue;
+        const num = typeof obj.number === 'number' && Number.isSafeInteger(obj.number) && obj.number > 0 ? obj.number : null;
+        if (!num || seen.has(num)) continue;
+        seen.add(num);
+        const rawTitle = typeof obj.title === 'string' ? obj.title : '';
+        // Strip invisible/control characters, newlines, backticks, and excessive whitespace; clip to 140 chars.
+        const cleanTitle = rawTitle
+          .replace(/[\u0000-\u001F\u007F-\u009F\u061c\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g, ' ')
+          .replace(/[`<>]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 140);
+        if (!cleanTitle) continue;
+        const rawLabels = Array.isArray(obj.labels) ? obj.labels : [];
+        const labels = rawLabels
+          .map((l) => (typeof l === 'string' ? l : l && typeof l === 'object' && typeof (l as Record<string, unknown>).name === 'string' ? String((l as Record<string, unknown>).name) : ''))
+          .filter((name) => /^(?:submission|wetlab-readout|idea-graveyard-check|possible-duplicate|stale-version|decision:needs-work|(?:type|test|design|status|needs|priority):[a-z0-9._-]{1,32})$/i.test(name))
+          .slice(0, 12);
+        const htmlUrl = typeof obj.html_url === 'string' && /^https?:\/\//.test(obj.html_url) ? obj.html_url : `${this.settings.webBase}/${owner}/${repo}/issues/${num}`;
+        const createdAt = typeof obj.created_at === 'string' ? obj.created_at.slice(0, 10) : '';
+        const updatedAt = typeof obj.updated_at === 'string' ? obj.updated_at.slice(0, 10) : createdAt;
+        // Proposal identity always derives from the GitHub issue number per QUEUE-API.md (never from an older IIP mentioned in the title).
+        const record_id = `IIP-${String(num).padStart(4, '0')}`;
+        items.push({ number: num, record_id, title: cleanTitle, labels, created_at: createdAt, updated_at: updatedAt, url: htmlUrl });
+      }
+
+      const linkHeader = res.headers.get('link') ?? '';
+      const hasNextLink = /<[^>]+>;\s*rel="next"/i.test(linkHeader);
+      if (linkHeader) {
+        if (!hasNextLink) break;
+      } else if (raw.length < OPEN_COUNT_PER_PAGE) {
+        break;
+      }
+      if (page === boundedMaxPages) {
+        truncated = true;
+      }
+    }
+    return { items, truncated };
+  }
+
+  /** Lists currently open `submission`-labelled issues across all pages (bounded cap). */
+  async listOpenSubmissions(limit?: number): Promise<OpenSubmissionItem[]> {
+    const { items } = await this.listOpenSubmissionsPaginated(OPEN_COUNT_MAX_PAGES);
+    if (typeof limit === 'number' && Number.isFinite(limit) && limit > 0) {
+      return items.slice(0, Math.floor(limit));
     }
     return items;
   }

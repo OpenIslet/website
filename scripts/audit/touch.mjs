@@ -63,23 +63,23 @@ for (const [path, label] of [['/', null], ['/blueprint', 'Blueprint'], ['/idea-g
   await page.close();
 }
 
-// Blueprint
+// Blueprint (Reference track switcher + Open track plates)
 {
-  const page = await open('/blueprint');
+  const page = await open('/blueprint/reference');
   await tap(page, '.subnav__switch button[data-scen="B"]');
   const state = await page.evaluate(() => ({ fig: document.querySelector('[data-bpfig]')?.dataset.design, panels: [...document.querySelectorAll('div[data-scen]')].filter((d) => !d.hidden).map((d) => d.dataset.scen) }));
-  ok('blueprint: Design B switches the drawing and panels', state.fig === 'B' && state.panels.every((p) => p === 'B'), JSON.stringify(state));
-  ok('blueprint: the design switch stays on screen while scrolling', await page.evaluate(async () => { window.scrollTo(0, 6000); await new Promise((r) => setTimeout(r, 300)); const r = document.querySelector('.subnav__switch').getBoundingClientRect(); return r.top >= 0 && r.bottom < 200; }));
+  ok('blueprint/reference: Design B switches the drawing and panels', state.fig === 'B' && state.panels.every((p) => p === 'B'), JSON.stringify(state));
+  ok('blueprint/reference: the design switch stays on screen while scrolling', await page.evaluate(async () => { window.scrollTo(0, 6000); await new Promise((r) => setTimeout(r, 300)); const r = document.querySelector('.subnav__switch').getBoundingClientRect(); return r.top >= 0 && r.bottom < 200; }));
   await page.evaluate(() => window.scrollTo(0, 0));
   await tap(page, '.specwrap__sum');
-  ok('blueprint: tapping the specification row opens it', await page.$eval('#spec', (d) => d.open));
+  ok('blueprint/reference: tapping the specification row opens it', await page.$eval('#spec', (d) => d.open));
   await tap(page, '.toc a[href="#references"]');
-  ok('blueprint: a contents link jumps inside the paper', await page.evaluate(() => Math.abs(document.getElementById('references').getBoundingClientRect().top) < 140), await page.evaluate(() => Math.round(document.getElementById('references').getBoundingClientRect().top)));
+  ok('blueprint/reference: a contents link jumps inside the paper', await page.evaluate(() => Math.abs(document.getElementById('references').getBoundingClientRect().top) < 140), await page.evaluate(() => Math.round(document.getElementById('references').getBoundingClientRect().top)));
   await tap(page, '.locwrap:not([hidden]) button[data-locus]:not([aria-pressed="true"])');
   const loc = await page.evaluate(() => { const w = document.querySelector('.locwrap:not([hidden])'); const b = w.querySelector('button[aria-pressed="true"]'); const p = [...w.querySelectorAll('div[data-locus]')].filter((d) => !d.hidden); return { b: b?.dataset.locus, p: p.map((d) => d.dataset.locus) }; });
-  ok('blueprint: an edit button shows that edit', loc.p.length === 1 && loc.p[0] === loc.b, JSON.stringify(loc));
+  ok('blueprint/reference: an edit button shows that edit', loc.p.length === 1 && loc.p[0] === loc.b, JSON.stringify(loc));
   const parts = await page.$$('.bp-parts a, .bp-list a, [data-spec]');
-  ok('blueprint: the numbered parts list exists below the drawing', parts.length > 0, `${parts.length} links`);
+  ok('blueprint/reference: the numbered parts list exists below the drawing', parts.length > 0, `${parts.length} links`);
   await page.close();
 }
 
@@ -118,25 +118,50 @@ for (const [path, label] of [['/', null], ['/blueprint', 'Blueprint'], ['/idea-g
 // Contributions
 {
   const page = await open('/contributions');
-  const before = await page.$eval('#rows > li details', (d) => d.open);
+  const baseline = await page.evaluate(() => {
+    const rows = [...document.querySelectorAll('#rows > li')];
+    const stressMatches = rows.filter((l) => (l.dataset.search ?? '').includes('stress')).map((l) => l.dataset.name);
+    const options = [...document.querySelectorAll('#outcome option')].map((o) => o.value).filter((v) => v && v !== 'all');
+    const byOutcome = options.map((val) => ({
+      val,
+      matches: rows.filter((l) => (l.dataset.outcomes ?? '').split(' ').includes(val)).map((l) => l.dataset.name),
+    }));
+    const targetOutcome = byOutcome.find((x) => x.matches.length > 0 && x.matches.length < rows.length) ?? byOutcome.find((x) => x.matches.length > 0) ?? byOutcome[0];
+    return { total: rows.length, stressMatches, targetOutcome };
+  });
   await tap(page, '#rows > li:nth-child(2) summary');
   ok('contributions: tapping a row opens it', await page.$eval('#rows > li:nth-child(2) details', (d) => d.open));
   await page.type('#q', 'stress');
   await wait(300);
-  const n = await page.evaluate(() => [...document.querySelectorAll('#rows > li')].filter((l) => !l.hidden).length);
-  ok('contributions: search filters the board', n >= 1 && n < 4, `${n} rows shown`);
-  ok('contributions: the outcome filter narrows the board', await page.evaluate(() => {
+  const searchCheck = await page.evaluate(() => {
+    const shown = [...document.querySelectorAll('#rows > li')].filter((l) => !l.hidden);
+    return { names: shown.map((l) => l.dataset.name), allMatch: shown.every((l) => (l.dataset.search ?? '').includes('stress')) };
+  });
+  ok(
+    'contributions: search filters the board',
+    searchCheck.allMatch && searchCheck.names.length === baseline.stressMatches.length && searchCheck.names.length < baseline.total,
+    `${searchCheck.names.length}/${baseline.total} rows shown (expected ${baseline.stressMatches.length})`,
+  );
+  const outcomeCheck = await page.evaluate((target) => {
     const q = document.getElementById('q');
     q.value = '';
     q.dispatchEvent(new Event('input', { bubbles: true }));
     const o = document.getElementById('outcome');
-    o.value = 'dead_end';
+    o.value = target.val;
+    o.dispatchEvent(new Event('change', { bubbles: true }));
     o.dispatchEvent(new Event('input', { bubbles: true }));
-    const shown = [...document.querySelectorAll('#rows > li')].filter((l) => !l.hidden).length;
+    const shown = [...document.querySelectorAll('#rows > li')].filter((l) => !l.hidden);
+    const allMatch = shown.every((l) => (l.dataset.outcomes ?? '').split(' ').includes(target.val));
     o.value = 'all';
+    o.dispatchEvent(new Event('change', { bubbles: true }));
     o.dispatchEvent(new Event('input', { bubbles: true }));
-    return shown === 1;
-  }));
+    return { val: target.val, count: shown.length, expected: target.matches.length, allMatch };
+  }, baseline.targetOutcome);
+  ok(
+    'contributions: the outcome filter narrows the board',
+    outcomeCheck.allMatch && outcomeCheck.count === outcomeCheck.expected,
+    `${outcomeCheck.val}: ${outcomeCheck.count} shown (expected ${outcomeCheck.expected})`,
+  );
   await page.close();
 }
 

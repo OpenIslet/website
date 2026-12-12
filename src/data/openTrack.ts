@@ -53,7 +53,7 @@ export interface OpenTrackArmOdds {
   code: OpenArmOddsCode;
   name: string;
   sub: string;
-  group: 'core' | 'regional';
+  group: 'core' | 'staged' | 'regional';
   /** Per-hurdle percentages [H1, H2, H3, H4] on home route (WS7 v2.14.0 Earned-Only, zero pre-Gate-49 editor lift). */
   hurdles: [number, number, number, number];
 }
@@ -119,7 +119,7 @@ export const openTrackArmOdds: OpenTrackArmOdds[] = [
     code: 'O-miR-Open',
     name: 'O-miR (O-miR-Open)',
     sub: 'Follow-on · fusion-free HLA-G1 bank · passive sheet',
-    group: 'regional',
+    group: 'staged',
     hurdles: [86, 82, 74, 72],
   },
   {
@@ -127,7 +127,7 @@ export const openTrackArmOdds: OpenTrackArmOdds[] = [
     code: 'Arm-Z-Open-EP',
     name: 'Open-Z (Arm-Z-Open-EP)',
     sub: 'Follow-on · endoderm cell path · passive gas chamber',
-    group: 'regional',
+    group: 'staged',
     hurdles: [85.5, 80, 74, 72.76],
   },
 ];
@@ -141,7 +141,7 @@ export const openTrackHurdles: OpenTrackHurdle[] = [
     portfolioPct: 90,
     badge: 'Shown in people',
     badgeKind: 'shown',
-    plain: 'Yes, once they survive. In Vertex’s trial, all 12 full-dose one-year completers hit blood-sugar targets with zero severe lows, and 10 stopped insulin injections. Open designs share that clinical anchor for donor cells, price patient-derived cells lower for making each batch, and add an open endoderm path.',
+    plain: 'Yes, once cells survive—under chronic anti-rejection drugs. In Vertex’s interim one-year adult trial, all 12 full-dose completers hit blood-sugar targets with zero severe lows (days 90–365), and 10 stopped insulin. Open donor designs share that post-release clinical anchor, price patient-derived performance lower, and add an open endoderm path.',
     evidence: 'Vertex VX-880 (Reichman et al., NEJM 2025) and OpenIslet open-track models.',
     pmid: '40544428',
     next: '',
@@ -152,10 +152,10 @@ export const openTrackHurdles: OpenTrackHurdle[] = [
     hurdleIndex: 1,
     title: 'Can open designs stop rejection without anti-rejection drugs?',
     portfolioPct: 94,
-    badge: 'Seen in one person',
-    badgeKind: 'partial',
-    plain: 'It has worked once: edited donor islets lasted over a year in one person with no anti-rejection drugs. Instead of patented cloaks, Open-S uses the person’s own cells, Open-N removes donor flags using CRISPR-free tools, Open-C keeps one matched HLA-C flag, and follow-on O-miR tests an unfused HLA-G1 signal.',
-    evidence: 'Sana UP421 (Carlsson et al., NEJM 2025) plus OpenIslet open-track cloak models.',
+    badge: 'Untested in people',
+    badgeKind: 'unknown',
+    plain: 'None of the open designs has been tested in people. In a separate study, Sana’s UP421 donor islets survived for over a year in one person without anti-rejection drugs. UP421 used a proprietary CD47 shield that the open designs leave out.',
+    evidence: 'The comparison comes from Sana UP421 (Carlsson et al., NEJM 2025).',
     pmid: '40757665',
     followUpPmid: '42430558',
     next: 'Next: bench tests of CRISPR-free editing and immune-cell escape.',
@@ -201,7 +201,7 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     badgeKind: 'pass',
     summary: 'Made from the person’s own cells so there is no foreign-donor mismatch, paired with two human safety switches on a folded flap of abdominal tissue.',
     how: 'Placed on the omental fold-back, with porous drug-free pouches as backup.',
-    status: 'Ready-to-build open core (D-Open-v2). Zero university licences needed; distinct from reference Design D.',
+    status: 'Open core (D-Open-v2), distinct from Design D. No Kyoto/CiRA HLA-C licence expected. Written patent review is pending under Gate 46.',
     delivery: 'Omental fold-back (R4-Open primary); porous pouches as backup',
     switchSite: 'OSH-1 / OSH-2 open safe sites',
     safetySwitch: '100% human OpenSwitch-2',
@@ -219,7 +219,7 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     badgeKind: 'pass',
     summary: 'One shared off-the-shelf cell bank edited without commercial CRISPR or patented cloaks, housed in a pre-vascularised drug-free sheet.',
     how: 'Removes foreign tissue flags using our open CRISPR-free editor (OpenFokI-Het-v1) and carries two human safety switches.',
-    status: 'Ready-to-build open core (O-Null-v2). Zero university licences needed; omental fold held until safety-switch tests pass.',
+    status: 'Open core (O-Null-v2). No Kyoto/CiRA HLA-C licence expected. Written patent review is pending under Gate 46. The omental fold awaits safety-switch tests.',
     delivery: 'Pre-vascularised passive sheet (R2-Open primary); removable pouch as backup',
     switchSite: 'OSH-1 / OSH-2 open safe sites',
     safetySwitch: '100% human OpenSwitch-2',
@@ -237,7 +237,7 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     badgeKind: 'neutral',
     summary: 'A small shared cell panel that removes mismatched flags while keeping one calming HLA-C signal, inside a removable drug-free pouch.',
     how: 'Uses open CRISPR-free editing without commercial cloaks.',
-    status: 'Ready-to-build open core (X-Open-v2). Needs a Kyoto/CiRA licence; a 2-design fallback excludes it completely.',
+    status: 'Specified open core on paper (X-Open-v2; pending lab and Gate 46 patent-counsel checks). Needs a Kyoto/CiRA licence; a 2-design fallback excludes it completely.',
     delivery: 'Flat, porous removable pouch (R3P-Open primary); passive sheet as backup',
     switchSite: 'OSH-1 / OSH-2 open safe sites',
     safetySwitch: '100% human OpenSwitch-2',
@@ -337,7 +337,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
     headline: 'Open-S: patient’s own cells, two open safety sites and an omental fold-back',
     specAnchor: 'spec-open-s',
     plateId: 'open-s',
-    aim: 'A personalised, drug-free path with zero foreign-donor mismatch and zero university licences—built from the person’s own cells with two human safety switches.',
+    aim: 'A drug-free design using the person’s own cells and two human safety switches. It aims to avoid the Kyoto/CiRA HLA-C licence, pending written patent review.',
     risk: 'Making cells one person at a time is slower and costlier than a shared bank; the immune system can still attack beta cells without local shields (GY-010).',
     rows: [
       { name: 'Own tissue flags (self-HLA)', sub: 'Kept intact — no foreign donor mismatch', marks: 'npnpnn' },
@@ -394,7 +394,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
     headline: 'Open-N: CRISPR-free universal bank and a drug-free passive sheet',
     specAnchor: 'spec-open-n',
     plateId: 'open-n',
-    aim: 'One shared off-the-shelf donor bank built without commercial CRISPR, patented cloaks or university licences—aimed at broad global access once lab checks pass.',
+    aim: 'A shared donor bank for broad access. The design aims to avoid commercial CRISPR and the Kyoto/CiRA HLA-C licence, pending written patent review.',
     risk: 'Removing HLA flags with zero NK or macrophage cloak makes primary human natural-killer and macrophage survival a required lab check (Gate 52, GY-043, OQ-021) alongside indirect autoimmune attack (GY-010); failed biologics earn zero credit (GY-041).',
     rows: [
       { name: 'B2M & CIITA genes', sub: 'Switched off with CRISPR-free OpenFokI-Het-v1', marks: 'npsxnn' },
@@ -557,7 +557,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
     headline: 'O-miR: fusion-free B2M knockdown plus HLA-G1 calming signal (follow-on)',
     specAnchor: 'spec-open-mir',
     plateId: 'open-n',
-    stagedNotice: 'Staged follow-on design. Counted in the 5-design staged odds, and kept separate from the ready-to-build 3-design core until its donor construct is built and tested.',
+    stagedNotice: 'Staged follow-on design. Counted in the 5-design staged odds, and kept separate from the specified 3-design core until its donor construct is built and tested.',
     aim: 'A universal follow-on testing whether RNA knockdown of B2M plus an unfused HLA-G1 signal can calm natural killer cells without commercial fusion patents.',
     risk: 'The follow-on donor DNA is not built yet; partial B2M knockdown must hide from T cells while still protecting against natural killer cells in lab tests.',
     rows: [
@@ -579,7 +579,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
           { label: 'To build', sub: 'pending lab checks', kind: 'edit', grow: 1.7 },
         ],
         notes: [
-          'Kept separate from the ready-to-build 3-design core until the donor sequence is constructed and lab-verified.',
+          'Kept separate from the specified 3-design core until the donor sequence is constructed and lab-verified.',
           'Aims to calm natural killer cells through LILRB1 while avoiding single-chain fusion patents.',
         ],
         pmids: ['12853576', '16305801', '16455647'],

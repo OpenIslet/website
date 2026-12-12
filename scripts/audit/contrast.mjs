@@ -3,10 +3,11 @@
 import puppeteer from 'puppeteer-core';
 import { PNG } from 'pngjs';
 import fs from 'node:fs';
+import { auditPages } from './routes.mjs';
 
 const BASE = process.env.BASE ?? 'http://127.0.0.1:4400';
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const pages = (process.env.PAGES ?? '/,/start,/blueprint,/idea-graveyard,/roadmap,/contributions,/contact,/submit,/submit/finish,/nope').split(',');
+const pages = auditPages();
 const viewports = [
   { name: 'desktop', width: 1280, height: 900 },
   { name: 'phone', width: 375, height: 812, mobile: true },

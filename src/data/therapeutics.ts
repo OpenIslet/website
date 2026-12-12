@@ -1212,7 +1212,7 @@ export const downloadGroups: DownloadGroup[] = [
       },
       {
         name: 'Islet-SHIELD Comp. 2 · SH2_MP08 Polish Lock (Boltz-2 m0) & R3_shv2_stk1',
-        what: 'SolubleMPNN polish comparator proving 1.01–1.53 Å cross-engine pose lock on Boltz-2 (R3_shv2_stk1 Register-3 specialist also in structures/, CC-BY-4.0).',
+        what: 'SolubleMPNN polish comparator showing 5/5 local Boltz-2 pose agreement (1.01–1.53 Å vs Protenix-v1; distinct from parent T006, which flips 180° in Boltz-2; R3_shv2_stk1 Register-3 specialist also in structures/, CC-BY-4.0).',
         path: 'structures/IsletSHIELD_Comp2_MP08__DQ8_InsB_WT15_boltz2_m0.cif',
         href: `${BUNDLE_BASE}/structures/IsletSHIELD_Comp2_MP08__DQ8_InsB_WT15_boltz2_m0.cif`,
         sizeLabel: fileSizeOf('structures/IsletSHIELD_Comp2_MP08__DQ8_InsB_WT15_boltz2_m0.cif'),
@@ -1285,3 +1285,35 @@ export const downloadGroups: DownloadGroup[] = [
     ],
   },
 ];
+
+export interface ManifestDownloadFile {
+  path: string;
+  href: string;
+  sizeLabel: string;
+  format: string;
+}
+
+function formatOf(relPath: string): string {
+  const ext = relPath.split('.').pop()?.toLowerCase() ?? '';
+  if (ext === 'cif') return 'mmCIF';
+  if (ext === 'fasta' || ext === 'fa') return 'FASTA';
+  if (ext === 'json') return 'JSON';
+  if (ext === 'csv') return 'CSV';
+  if (ext === 'md') return 'MD';
+  if (ext === 'html') return 'HTML';
+  if (ext === 'py') return 'PY';
+  if (ext === 'txt') return 'TXT';
+  return ext.toUpperCase() || 'FILE';
+}
+
+export const manifestDownloadFiles: ManifestDownloadFile[] = Object.entries(
+  snapshot.fileSizes as Record<string, number>,
+)
+  .filter(([relPath]) => relPath !== 'SHA256SUMS.txt')
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([relPath, bytes]) => ({
+    path: relPath,
+    href: `${BUNDLE_BASE}/${relPath}`,
+    sizeLabel: formatBytes(bytes),
+    format: formatOf(relPath),
+  }));

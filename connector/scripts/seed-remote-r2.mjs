@@ -19,8 +19,9 @@ const connector = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
 const id = process.argv[2] ?? 'islet-1-draft';
 const bucket = 'openislet-bundle';
 const lock = await acquireSyncLock(path.resolve(connector, '..'));
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'openislet-seed-'));
+let tmp = null;
 try {
+  tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'openislet-seed-'));
   const payloads = readConnectorBundle(path.join(connector, 'bundle', id), id);
   // A throwaway config holding only the bucket, marked remote, so nothing local is read or written.
   const configPath = path.join(tmp, 'wrangler.json');
@@ -38,6 +39,9 @@ try {
       : `Loaded ${result.files} files (${(result.bytes / 1048576).toFixed(1)} MB) of bundle "${id}" into the Cloudflare R2 bucket "${bucket}".`,
   );
 } finally {
-  fs.rmSync(tmp, { recursive: true, force: true });
-  lock.release();
+  try {
+    if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
+  } finally {
+    lock.release();
+  }
 }

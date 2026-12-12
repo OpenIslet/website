@@ -33,7 +33,7 @@ const layers = [
     Visual: Layer3,
     name: 'Check the proteins',
     tag: 'AlphaFold and 3D structures',
-    text: `We checked in 3D that the protective proteins can fit their targets (${word(c.proteinPairs)} pairs, using ${word(c.predictedStructures)} AlphaFold models and ${n(c.experimentalStructures)} lab-measured structures). That shows it is possible, not that it works. One flexible loop can’t be settled by computer and needs a lab test.`,
+    text: `We checked three receptor-target crystal pairs (HLA-E/NKG2A, CD47/SIRPα, PD-L1/PD-1) and compared separate AlphaFold monomer models for SERPINB9 and Granzyme B against a Granzyme B active-site peptide crystal (using ${word(c.predictedStructures)} AlphaFold models and ${n(c.experimentalStructures)} lab-measured structures across ${word(c.proteinPairs)} pairs). Engineered fit and function remain unresolved pending lab tests, including SERPINB9’s flexible loop.`,
   },
   {
     Visual: Layer4,

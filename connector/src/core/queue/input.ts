@@ -11,6 +11,7 @@ export const BODY_MAX_BYTES = 200 * 1024;
 export type Parsed<T> = { ok: true; value: T } | { ok: false; error: ApiError };
 
 const bad = (message: string, field?: string): Parsed<never> => ({ ok: false, error: { error: 'bad_request', message, ...(field ? { field } : {}) } });
+const charCount = (s: string): number => [...s].length;
 
 type Body = Record<string, unknown>;
 
@@ -19,20 +20,20 @@ function fileText(body: Body, field: 'draft' | 'review', required: boolean): Par
   const v = body[field];
   if (v === undefined || v === null) return { ok: true, value: required ? '' : undefined };
   if (typeof v !== 'string') return bad(`The ${field} should be text.`, field);
-  if (v.length > FIELD_MAX_CHARS) return bad(`The ${field} is too long. The limit is ${FIELD_MAX_CHARS.toLocaleString('en-GB')} characters.`, field);
+  if (v.length > FIELD_MAX_CHARS && charCount(v) > FIELD_MAX_CHARS) return bad(`The ${field} is too long. The limit is ${FIELD_MAX_CHARS.toLocaleString('en-GB')} characters.`, field);
   return { ok: true, value: v };
 }
 
 function aiTools(body: Body): Parsed<AiTools | undefined> {
   const v = body.ai_tools;
   if (v === undefined || v === null) return { ok: true, value: undefined };
-  if (typeof v !== 'object' || Array.isArray(v)) return bad('The AI tools should be an object with a "draft" and a "review" entry.', 'ai_tools');
+  if (typeof v !== 'object' || Array.isArray(v)) return bad('The AI tools should be an object with optional "draft" and "review" text entries.', 'ai_tools');
   const out: AiTools = {};
   for (const key of ['draft', 'review'] as const) {
     const t = (v as Body)[key];
     if (t === undefined || t === null) continue;
     if (typeof t !== 'string') return bad(`The AI tools for the ${key} should be text.`, `ai_tools.${key}`);
-    if (t.length > AI_TOOLS_MAX_CHARS) return bad(`The AI tools for the ${key} are too long. The limit is ${AI_TOOLS_MAX_CHARS} characters.`, `ai_tools.${key}`);
+    if (charCount(t) > AI_TOOLS_MAX_CHARS) return bad(`The AI tools for the ${key} are too long. The limit is ${AI_TOOLS_MAX_CHARS} characters.`, `ai_tools.${key}`);
     if (t.trim()) out[key] = t;
   }
   return { ok: true, value: out };
@@ -41,7 +42,7 @@ function aiTools(body: Body): Parsed<AiTools | undefined> {
 function idempotencyKey(body: Body): Parsed<string | undefined> {
   const v = body.idempotency_key;
   if (v === undefined || v === null) return { ok: true, value: undefined };
-  if (typeof v !== 'string' || !v.trim() || v.length > IDEMPOTENCY_KEY_MAX_CHARS) return bad(`The idempotency key should be text of 1 to ${IDEMPOTENCY_KEY_MAX_CHARS} characters.`, 'idempotency_key');
+  if (typeof v !== 'string' || !v.trim() || charCount(v) > IDEMPOTENCY_KEY_MAX_CHARS) return bad(`The idempotency key should be text of 1 to ${IDEMPOTENCY_KEY_MAX_CHARS} characters.`, 'idempotency_key');
   return { ok: true, value: v };
 }
 

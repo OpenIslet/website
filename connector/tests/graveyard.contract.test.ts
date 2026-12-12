@@ -51,8 +51,9 @@ describe('Idea Graveyard checker versus the Python engine', () => {
     }
   });
 
-  it('reads severity and trigger modules from the Graveyard data, as the Python does', () => {
-    // Make rule 8 only trigger on a different module, and lower rule 1 to a warning: the answer must follow the data.
+  it('reads severity and trigger modules dynamically from the validated Graveyard bundle data (R2-GY-07)', () => {
+    // Python validates policy fields fail-closed against DEC-027 canonical declarations; the connector dynamically evaluates
+    // the validated bundle artifact. Lowering rule 1 or changing rule 8 in the bundle fixture must change the evaluated result.
     const changed = JSON.parse(JSON.stringify(entries)) as GraveyardEntry[];
     const r8 = changed.find((e) => e.graveyard_id.startsWith('GRAVEYARD_008_'))!;
     r8.trigger_pattern = { requires_any_module: ['CYTO_NONE'] };
@@ -62,5 +63,15 @@ describe('Idea Graveyard checker versus the Python engine', () => {
     expect(evaluateRules(sel, 0, changed, modules.modules).map((t) => t.graveyard_id.slice(0, 14))).not.toContain('GRAVEYARD_008');
     expect(evaluateRules({ ...NAMED_DESIGNS.A, cytokine: 'CYTO_STAT1_OR_TYK2_CLONAL_KO_WITH_GAS_IND_PDL1' }, 0, changed, modules.modules).find((t) => t.graveyard_id.startsWith('GRAVEYARD_001_'))?.severity_level).toBe('WARN');
     expect(bundleDir).toBeTruthy();
+  });
+
+  it('triggers GRAVEYARD_006 on caller-supplied alternate base_edits >= 2 even without on-grid base-edit modules (R2-GY-06)', () => {
+    // Design A has 0 on-grid base edits; passing base_edits = 2 exercises the off-grid count-only GY-006 check.
+    const clean = evaluateRules(NAMED_DESIGNS.A, 0, entries, modules.modules);
+    expect(clean.some((t) => t.graveyard_id.startsWith('GRAVEYARD_006_'))).toBe(false);
+    const twoBaseEdits = evaluateRules(NAMED_DESIGNS.A, 2, entries, modules.modules);
+    const g6 = twoBaseEdits.find((t) => t.graveyard_id.startsWith('GRAVEYARD_006_'));
+    expect(g6).toBeTruthy();
+    expect(g6?.severity_level).toBe('WARN');
   });
 });

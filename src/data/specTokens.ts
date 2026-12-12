@@ -11,6 +11,8 @@ const a = designScore('A');
 const b = designScore('B');
 const x = designScore('X');
 const xa = xAgainstA();
+const pwScale = (release as unknown as { priorSensitivity?: { pw_base_scale?: Record<string, unknown> } }).priorSensitivity?.pw_base_scale;
+const fmt4 = (v: unknown, fallback: string) => (typeof v === 'number' && Number.isFinite(v) ? v.toFixed(4) : fallback);
 
 export const specTokens: Record<string, string> = {
   version: release.version,
@@ -63,6 +65,12 @@ export const specTokens: Record<string, string> = {
   scoreA: a.composite.toFixed(4),
   scoreB: b.composite.toFixed(4),
   scoreX: x.composite.toFixed(4),
+  pwScaleALow: fmt4(pwScale?.design_a_composite_at_low, '0.0604'),
+  pwScaleAHigh: fmt4(pwScale?.design_a_composite_at_high, '0.2032'),
+  pwScaleASwing: fmt4(pwScale?.design_a_composite_swing, '0.1428'),
+  pwScaleBLow: fmt4(pwScale?.design_b_composite_at_low, '0.0390'),
+  pwScaleBHigh: fmt4(pwScale?.design_b_composite_at_high, '0.1205'),
+  pwScaleBSwing: fmt4(pwScale?.design_b_composite_swing, '0.0815'),
   xCompare: xa.sameTests && xa.lowerOverall
     ? 'It matches Design A on every test and sits a little lower overall, because the model charges a small manufacturing penalty for the extra base edit.'
     : 'Its test scores differ from Design A’s (see Table 3), and the model also charges a small manufacturing penalty for the extra base edit.',

@@ -4,6 +4,7 @@ import puppeteer from 'puppeteer-core';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { auditPages } from './routes.mjs';
 
 const require = createRequire(new URL('../../package.json', import.meta.url));
 const sharp = require('sharp');
@@ -14,7 +15,7 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const WEBKIT = `${here}bin/webkitshot`;
 const out = `${here}out`;
 fs.mkdirSync(out, { recursive: true });
-const pages = (process.env.PAGES ?? '/,/start,/blueprint,/idea-graveyard,/roadmap,/contributions,/contact,/submit,/submit/finish,/nope').split(',');
+const pages = auditPages();
 const views = [
   { name: 'desktop', w: 1280 },
   { name: 'phone', w: 390, mobile: true },

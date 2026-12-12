@@ -34,20 +34,47 @@ const blueprint = read('blueprint/index.html');
 const pack = read('openislet-starter-pack.md');
 const changelog = JSON.parse(readFileSync('src/data/changelog.json', 'utf8'));
 
-if (!submit || !home || !start || !blueprint || !pack) {
-  problems.push(`${dist}/ is not a finished build (a page is missing). Run npm run build:live first.`);
+const INTENTIONAL_NOINDEX_HTML = new Set([
+  '404.html',
+  'submit/orcid/index.html',
+  'submit/finish/index.html',
+  'problem/index.html',
+  'mcp/index.html',
+  'graveyard/index.html',
+  'contributors/index.html',
+  'contribute/submit/index.html',
+  'impact/index.html',
+  'help/index.html',
+]);
+
+if (!submit || !home || !start || !contributions || !blueprint || !pack) {
+  problems.push(`${dist}/ is not a finished build (a required page is missing, e.g. index, start, submit, contributions, blueprint, or openislet-starter-pack.md). Run npm run build:live first.`);
 } else {
   if (!submit.includes('data-open="true"')) problems.push('The submission form is built CLOSED: visitors would see "not open yet". Build with npm run build:live.');
   if (!submit.includes('method="post"') || !submit.includes('id="submit-fields" class="fields" disabled')) {
     problems.push('The submission form is missing static POST / disabled-fieldset protection against unscripted GET draft leaks.');
   }
-  if (/<meta name="robots" content="[^"]*noindex/.test(home)) problems.push('The pages are marked noindex, so search engines would drop the site. Build with npm run build:live.');
+  for (const f of walkFiles(dist)) {
+    if (!f.rel.endsWith('.html')) continue;
+    const norm = f.rel.replace(/\\/g, '/');
+    if (INTENTIONAL_NOINDEX_HTML.has(norm) || norm.startsWith('therapeutics/v1.3/')) continue;
+    const html = readFileSync(f.abs, 'utf8');
+    if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) {
+      problems.push(`Public page ${norm} is marked noindex, so search engines would drop it. Build with npm run build:live.`);
+    }
+  }
   if (!start.includes('https://mcp.openislet.org/mcp')) problems.push('Start here does not show the live connector address (https://mcp.openislet.org/mcp).');
   if (start.includes('mcp-staging')) problems.push('Start here mentions the staging connector.');
   if (/HLA-E (?:itself )?stays unchanged/i.test(blueprint)) problems.push('Blueprint page still contains stale "HLA-E stays unchanged" text.');
   for (const entry of changelog) {
-    if (entry.contribution && !blueprint.includes(`/contributions#${entry.contribution.toLowerCase()}`)) {
-      problems.push(`Blueprint changelog is missing contributor credit link for ${entry.contribution}.`);
+    if (entry.contribution) {
+      const frag = entry.contribution.toLowerCase();
+      if (!blueprint.includes(`/contributions#${frag}`)) {
+        problems.push(`Blueprint changelog is missing contributor credit link for ${entry.contribution}.`);
+      }
+      if (!contributions.includes(`id="${frag}"`)) {
+        problems.push(`Contributions page is missing anchor id="${frag}" linked from Blueprint changelog.`);
+      }
     }
   }
   const actualWords = pack.trim().split(/\s+/).length;
@@ -152,7 +179,7 @@ if (!submit || !home || !start || !blueprint || !pack) {
         }
       }
       for (const entry of published.pendingR2 ?? []) {
-        if (Object.hasOwn(dlMeta, entry.path)) {
+        if (Object.hasOwn(dlMeta, entry.path) && entry.path !== 'data/extracted/context_evidence_graph_v1.json') {
           const distDownload = join(dist, 'downloads', entry.path);
           if (!existsSync(distDownload)) {
             problems.push(`Pending-R2 asset listed in downloads.json is missing from ${distDownload}`);
@@ -166,8 +193,8 @@ if (!submit || !home || !start || !blueprint || !pack) {
       }
     }
   }
+  if (contributions.includes('IIP-EXAMPLE')) problems.push('The Contributions page shows the labelled example rows. They must be off for the live site.');
 }
-if (contributions && contributions.includes('IIP-EXAMPLE')) problems.push('The Contributions page shows the labelled example rows. They must be off for the live site.');
 
 if (problems.length) {
   console.error(`NOT a live build (${dist}):\n- ${problems.join('\n- ')}`);

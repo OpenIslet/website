@@ -1,5 +1,6 @@
 // One study's record, and the findings for and against a gene.
 import type { Bundle } from './bundle';
+import { formatStudyId } from './render';
 import { type BriefFinding, briefFinding, isHumanTier, normalisePmid, resolveGene, searchStudies, tierPlain, tierRank } from './search';
 import { clip, tidy } from './text';
 import type { CrossTestCoverage, Direction, EdgeAttribution, EdgeQualification, Finding, Tradeoff } from './types';
@@ -116,6 +117,8 @@ export function applyQuoteCeiling(findings: FullFinding[], ceiling: number): Ful
 export interface StudyAnswer {
   found: true;
   pmid: string;
+  id_type: string;
+  id_value: string;
   cite: string;
   title: string;
   authors: { first: string; senior: string };
@@ -127,6 +130,7 @@ export interface StudyAnswer {
   kind: string;
   record_class?: string;
   source_text: string;
+  source_text_type?: string;
   evidence_level: string;
   areas: string[];
   tests: string[];
@@ -140,6 +144,7 @@ export interface StudyAnswer {
     cells: string;
     stage: string;
     edits: { gene: string; change: string; zygosity: string | null; purpose: string }[];
+    interventions: string[];
     site: string | null;
   }[];
   findings: FullFinding[];
@@ -150,8 +155,16 @@ export interface StudyAnswer {
 export interface StudyNotFound {
   found: false;
   asked: string;
-  suggestions: { pmid: string; cite: string; title: string }[];
+  suggestions: { pmid: string; id_type?: string; id_value?: string; cite: string; title: string }[];
 }
+
+// Control/no-op descriptors that must NEVER be mapped into genetic edits[].gene.
+const CONTROL_OR_NOOP_INTERVENTION_RE =
+  /^(?:none(?:\s*\([^)]*\))?|no\s+(?:edit|edits|genetic\s+(?:edit|edits|modification|modifications)|intervention|interventions|treatment|immunosuppression|transplant)s?|untreated(?:\s+control)?|unmodified(?:\s+control)?|unedited(?:\s+control)?|wild[- ]?type(?:\s+control)?|wt(?:\s+control)?|vehicle(?:\s+control)?|dmso\s+vehicle|pbs|saline|sham(?:\s+control)?|mock(?:\s+control)?|placebo(?:\s+control)?|controls?|isotype\s+control(?:\s+antibody)?|heat[- ]inactivated\s+serum|not\s+stated(?:\s+in\s+packet)?|n\/?a)$/i;
+const LITERAL_NONE_RE = /^(?:none|not\s+stated(?:\s+in\s+packet)?|n\/?a)$/i;
+// Positive signal for genetic edits vs non-genetic interventions (drugs, cytokines, recombinant proteins, surgical routes).
+const GENETIC_EDIT_DESCRIPTOR_RE =
+  /(?:\b(?:ko|knock[- ]?out|knock[- ]?in|ki|overexpress(?:ion|ed|ing)?|oe|crispr|cas9|cas12a?|talen|zfn|base[- ]?edit(?:ing|ed)?|prime[- ]?edit(?:ing|ed)?|sirna|shrna|mirna|transgenic|deletion|disruption|ablation|mutant|mutation|transduc(?:ed|tion)|lentivir(?:al|us)|aav\d?|retrovir(?:al|us)|rnp|s?grna|icasp[89]|car[- ]?t?|cd19\s+car|cassette|promoter|knockdown|silenc(?:ed|ing)|null|deficient|swap|hypoimmune)\b|-\/-|\+\/-)/i;
 
 export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnswer | StudyNotFound> {
   const normId = normalisePmid(input) ?? input.trim();
@@ -168,7 +181,7 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
     return {
       found: false,
       asked: input,
-      suggestions: isId ? [] : hits.items.map((h) => ({ pmid: h.pmid, cite: h.cite, title: h.title })),
+      suggestions: isId ? [] : hits.items.map((h) => ({ pmid: h.pmid, id_type: h.id_type, id_value: h.id_value, cite: h.cite, title: h.title })),
     };
   }
   const own = (await bundle.findingsByPmid()).get(pmid) ?? [];
@@ -190,14 +203,27 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
       zygosity: e.zygosity_or_allelic_state ? tidy(e.zygosity_or_allelic_state) : null,
       purpose: tidy(e.functional_gate ?? ''),
     }));
-    const cegEdits = !legacyEdits.length && Array.isArray(a.edits_or_interventions)
-      ? a.edits_or_interventions.map((raw: unknown) => ({
-          gene: String(raw),
-          change: tidy(String(a.arm_role ?? 'intervention')),
+    const rawItems = !legacyEdits.length && Array.isArray(a.edits_or_interventions)
+      ? a.edits_or_interventions.map((raw: unknown) => String(raw ?? '').trim()).filter(Boolean)
+      : [];
+    const cegEdits: { gene: string; change: string; zygosity: string | null; purpose: string }[] = [];
+    const interventions: string[] = [];
+    for (const item of rawItems) {
+      if (CONTROL_OR_NOOP_INTERVENTION_RE.test(item)) {
+        if (!LITERAL_NONE_RE.test(item)) interventions.push(item);
+        continue;
+      }
+      if (!a.is_reference_control && GENETIC_EDIT_DESCRIPTOR_RE.test(item)) {
+        cegEdits.push({
+          gene: item,
+          change: tidy(String(a.arm_role ?? 'genetic_edit')),
           zygosity: null,
           purpose: tidy(String(a.causal_isolation ?? '')),
-        }))
-      : [];
+        });
+      } else {
+        interventions.push(item);
+      }
+    }
     return {
       id: a.arm_id,
       label: a.arm_label ?? a.label ?? a.arm_id,
@@ -209,6 +235,7 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
       cells: tidy(a.cell_system ?? a.gate1_substrate_and_differentiation?.cell_source_class ?? 'not stated'),
       stage: tidy(a.differentiation_stage ?? a.gate1_substrate_and_differentiation?.canonical_differentiation_stage_evaluated ?? 'not stated'),
       edits: legacyEdits.length ? legacyEdits : cegEdits,
+      interventions,
       site: (a.transplant_site ?? a.gate5_engraftment_niche?.transplant_site)
         ? tidy(a.transplant_site ?? a.gate5_engraftment_niche.transplant_site)
         : null,
@@ -248,6 +275,11 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
         'This is a review, commentary, or secondary summary. It is retained for context and carries no primary empirical evidence weight.',
     );
   }
+  if (entry.kind === 'metadata_only' || entry.source_text_type === 'Metadata_Only') {
+    notes.push(
+      'Only title or citation metadata was available for this record (no abstract or full text was read). It is excluded from default measured-empirical search and carries no primary certification eligibility.',
+    );
+  }
   if (entry.source_text_type === 'Abstract_Only') notes.push('Only the abstract of this paper was read.');
   const withheldFindings = findings.filter((f) => f.quote_withheld);
   if (withheldFindings.length) {
@@ -261,9 +293,13 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
       `${withheldFindings.length} of ${findings.length} exact sentences are not republished, to respect the publishers' copyright (at most ${meta.quote_policy.per_paper_verbatim_ceiling_characters} characters per paper are shown). ${digestSentence} Read the source at ${entry.url}.`,
     );
   }
+  const idType = entry.id_type ?? file.study_metadata?.id_type ?? (/^\d+$/.test(pmid) ? 'PMID' : /^NCT\d+$/i.test(pmid) ? 'NCT' : 'CEG');
+  const idValue = entry.id_value ?? file.study_metadata?.id_value ?? pmid;
   return {
     found: true,
     pmid,
+    id_type: idType,
+    id_value: idValue,
     cite: `${entry.first_author} ${entry.year}`,
     title: entry.title,
     authors: { first: entry.first_author, senior: entry.senior_author },
@@ -275,6 +311,7 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
     kind: entry.kind,
     ...(entry.record_class ? { record_class: entry.record_class } : {}),
     source_text: entry.source_text,
+    source_text_type: entry.source_text_type,
     evidence_level: entry.tier_plain,
     areas: entry.areas,
     tests: entry.tests,
@@ -338,7 +375,7 @@ export interface ConflictAnswer {
 }
 
 const tierOf = (tier: string): number => tierRank(tier);
-const NON_EMPIRICAL_PROVENANCE = new Set(['computational_in_silico', 'modeled', 'administrative', 'regulatory', 'secondary_summary']);
+const NON_EMPIRICAL_PROVENANCE = new Set(['computational_in_silico', 'modeled', 'administrative', 'regulatory', 'secondary_summary', 'metadata_only']);
 
 export async function conflictingEvidence(bundle: Bundle, geneInput: string, perSide = 6): Promise<ConflictAnswer> {
   const [genes, findings, byPmid, tradeoffs, crossCoverage] = await Promise.all([
@@ -402,7 +439,7 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
   };
   const named = findings.filter((f) => {
     const st = byPmid.get(f.pmid);
-    if (!st || st.kind !== 'study') return false;
+    if (!st || st.kind !== 'study' || st.source_text_type === 'Metadata_Only') return false;
     if (st.record_class && st.record_class !== 'empirical_primary_study') return false;
     if (f.outcome_provenance && NON_EMPIRICAL_PROVENANCE.has(f.outcome_provenance)) return false;
     if (isCegBundle) {
@@ -568,8 +605,9 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
   };
 }
 
-export function oneLineStudy(s: { cite: string; title: string; pmid: string }): string {
-  return `${s.cite}: ${clip(s.title, 110)} (PMID ${s.pmid})`;
+export function oneLineStudy(s: { cite: string; title: string; pmid: string; id_type?: string; id_value?: string }): string {
+  const fmt = formatStudyId(s);
+  return `${s.cite}: ${clip(s.title, 110)} (${fmt.label})`;
 }
 
 export { isHumanTier };

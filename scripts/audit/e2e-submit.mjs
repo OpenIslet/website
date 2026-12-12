@@ -5,7 +5,7 @@
 //   1. the mock GitHub        npm --prefix connector run mock-github      (http://127.0.0.1:8788)
 //   2. the Worker             npm --prefix connector run dev              (http://127.0.0.1:8787), with SITE_ORIGIN and ALLOWED_ORIGINS set to SITE
 //   3. a build of the website made with the Worker's address and the switches on, and served at SITE:
-//        PUBLIC_QUEUE_API=http://127.0.0.1:8787 PUBLIC_SUBMISSIONS_OPEN=true PUBLIC_CONNECTOR_STATUS=live \
+//        PUBLIC_QUEUE_API=http://127.0.0.1:8787 PUBLIC_SUBMISSIONS_OPEN=true PUBLIC_CONNECTOR_STATUS=live PUBLIC_ORCID_VERIFY=true \
 //          npx astro build --outDir /tmp/openislet-e2e && npx astro preview --outDir /tmp/openislet-e2e --port 4501 --host 127.0.0.1
 //
 //   SITE=http://127.0.0.1:4501 node e2e-submit.mjs

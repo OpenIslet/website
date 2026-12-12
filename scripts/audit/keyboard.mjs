@@ -1,10 +1,11 @@
 // Keyboard, motion and reflow checks that axe cannot do: walks the Tab order on every page, looks for a visible focus indicator,
 // checks the skip link, reduced-motion handling, reflow at 320px wide and text resized to 200%.
 import puppeteer from 'puppeteer-core';
+import { auditPages } from './routes.mjs';
 
 const BASE = process.env.BASE ?? 'http://127.0.0.1:4400';
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const pages = (process.env.PAGES ?? '/,/start,/blueprint,/idea-graveyard,/roadmap,/contributions,/contact,/submit,/submit/finish,/nope').split(',');
+const pages = auditPages();
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
 const problems = [];
 const note = (page, msg) => problems.push(`${page}: ${msg}`);

@@ -35,11 +35,12 @@ const entries = [];
 const pendingR2 = [];
 for (const path of paths) {
   const entry = pinned.entries.find((row) => row.path === path);
-  if (entry?.shipped_in_r2) {
+  const localEntry = localCatalog?.entries?.find((row) => row.path === path);
+  const shaChangedSinceR2 = Boolean(entry?.shipped_in_r2 && entry?.sha256 && localEntry?.sha256 && entry.sha256 !== localEntry.sha256);
+  if (entry?.shipped_in_r2 && !shaChangedSinceR2) {
     entries.push({ path, slug: entry.access_mode === 'openislet_source' ? entry.slug : null });
     continue;
   }
-  const localEntry = localCatalog?.entries?.find((row) => row.path === path);
   if (localEntry?.shipped_in_r2) {
     const publicDownloadUrl = new URL(`../public/downloads/${path}`, import.meta.url);
     if (existsSync(publicDownloadUrl) && localEntry.sha256) {
@@ -50,7 +51,11 @@ for (const path of paths) {
         );
       }
     }
-    pendingR2.push({ path, slug: localEntry.access_mode === 'openislet_source' ? localEntry.slug : null });
+    pendingR2.push({
+      path,
+      slug: localEntry.access_mode === 'openislet_source' ? localEntry.slug : null,
+      ...(shaChangedSinceR2 ? { modifiedFromR2: true } : {}),
+    });
     continue;
   }
   throw new Error('File missing from both published R2 catalog and local connector bundle: ' + path);
@@ -59,7 +64,9 @@ for (const path of paths) {
 const snapshot = {
   generation,
   blueprintRelease: pinned.blueprint_release,
+  ...(pinned.built_at || pinned.generated_at ? { r2PublishedAt: pinned.built_at ?? pinned.generated_at } : {}),
   total: pinned.total_catalog_entries,
+  shippedInR2: pinned.entries.filter((e) => e.shipped_in_r2).length,
   readable: pinned.entries.filter((e) => e.access_mode === 'openislet_source' && !['meta', 'test'].includes(e.kind)).length,
   entries,
   ...(pendingR2.length ? { pendingR2 } : {}),

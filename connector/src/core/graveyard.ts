@@ -83,7 +83,9 @@ const RULES: RuleSpec[] = [
   },
   {
     id: 'GRAVEYARD_006_MULTIPLEX_BASE_PRIME_EDIT_NICKASE_TRANSLOCATIONS',
-    defaults: ['AUTO_FULL_KO_G6PC2_SLC30A8_PLUS_BASE_INS_GAD2_IAPP_CXADR', 'ER_RNLS_KO_PLUS_IAPP_PRAMLINTIDE'],
+    // Count-only rule: fires whenever totalB >= 2 (including caller-supplied off-grid base edits).
+    // All 360 native grid stacks lacking base-edit modules have native B=0, so all 2,160 grid stacks match Python 100%.
+    defaults: [],
     severity: 'WARN',
     baseEditsAtLeast: 2,
     reason: (b) =>
@@ -205,12 +207,21 @@ export const NAMED_DESIGNS: Record<'A' | 'B' | 'X', Selection> = {
   },
 };
 
+const GRID_RULE_IDS = new Set(RULES.map((r) => r.id));
+
+function isGridRule(r: GraveyardRule | undefined, graveyardId?: string): boolean {
+  if (typeof r?.grid_rule === 'boolean') return r.grid_rule;
+  const gid = r?.graveyard_id ?? graveyardId ?? '';
+  return GRID_RULE_IDS.has(gid);
+}
+
 export interface RuleView {
   id: string;
   graveyard_id: string;
   title: string;
   level: Level;
   level_plain: string;
+  grid_rule: boolean;
   reason: string | null;
   evidence_tier?: string;
   why: string;
@@ -220,13 +231,14 @@ export interface RuleView {
 }
 
 function ruleView(rules: GraveyardRule[], graveyardId: string, trig?: Triggered): RuleView {
-  const r = rules.find((x) => x.graveyard_id === graveyardId);
+  const r = rules.find((x) => x.graveyard_id === graveyardId || x.id === graveyardId);
   return {
     id: r?.id ?? graveyardId,
-    graveyard_id: graveyardId,
+    graveyard_id: r?.graveyard_id ?? graveyardId,
     title: r?.title ?? graveyardId,
     level: (trig?.severity_level ?? r?.level ?? 'WARN') as Level,
     level_plain: r?.level_plain ?? '',
+    grid_rule: isGridRule(r, graveyardId),
     reason: trig?.reason ?? null,
     evidence_tier: trig?.evidence_tier,
     why: r?.why ?? '',
@@ -256,6 +268,10 @@ export interface ExactResult {
   base_edits_given: boolean;
   triggered: RuleView[];
   not_checked: { id: string; title: string; needs: string }[];
+  evaluated_grid_rules: number;
+  total_graveyard_rules: number;
+  off_grid_rules_not_evaluated: number;
+  scope_note: string;
   verdict: Verdict;
 }
 
@@ -336,6 +352,10 @@ export async function checkExact(bundle: Bundle, input: ExactInput): Promise<Exa
   }
 
   const views = triggered.map((t) => ruleView(rules, t.graveyard_id, t));
+  const evaluatedGridRules = RULES.length;
+  const totalGraveyardRules = Math.max(rules.length, evaluatedGridRules);
+  const offGridNotEvaluated = rules.filter((r) => !isGridRule(r)).length;
+  const scopeNote = `Exact mode evaluates only the ${evaluatedGridRules} combinatorial-grid rules (GY-001–GY-010); ${offGridNotEvaluated} off-grid molecular, structural, and biophysical guardrails require separate Stage-0 checks (or mode "suggest" / "list").`;
   const verdict: Verdict = views.some((v) => v.level === 'BLOCK') ? 'dead_end' : views.length ? 'risky' : notChecked.length ? 'nothing_found_incomplete' : 'nothing_found';
   return {
     ok: true,
@@ -349,6 +369,10 @@ export async function checkExact(bundle: Bundle, input: ExactInput): Promise<Exa
     base_edits_given: baseEditsGiven,
     triggered: views,
     not_checked: notChecked,
+    evaluated_grid_rules: evaluatedGridRules,
+    total_graveyard_rules: totalGraveyardRules,
+    off_grid_rules_not_evaluated: offGridNotEvaluated,
+    scope_note: scopeNote,
     verdict,
   };
 }
@@ -454,11 +478,15 @@ export interface ListResult {
   mode: 'list';
   axes: { axis: Axis; name: string; modules: { id: string; label: string; gene_edit_cuts: number; base_edits: number; genes: string[] }[] }[];
   designs: Record<'A' | 'B' | 'X', Selection>;
-  rules: { id: string; title: string; level: Level }[];
+  grid_rules_count: number;
+  off_grid_rules_count: number;
+  rules: { id: string; title: string; level: Level; grid_rule: boolean }[];
 }
 
 export async function listModules(bundle: Bundle): Promise<ListResult> {
   const [modules, rules] = await Promise.all([bundle.modules(), bundle.rules()]);
+  const mappedRules = rules.map((r) => ({ id: r.id, title: r.title, level: r.level, grid_rule: isGridRule(r) }));
+  const gridRulesCount = mappedRules.filter((r) => r.grid_rule).length;
   return {
     mode: 'list',
     axes: AXES.map((axis) => ({
@@ -473,6 +501,8 @@ export async function listModules(bundle: Bundle): Promise<ListResult> {
       })),
     })),
     designs: NAMED_DESIGNS,
-    rules: rules.map((r) => ({ id: r.id, title: r.title, level: r.level })),
+    grid_rules_count: gridRulesCount,
+    off_grid_rules_count: mappedRules.length - gridRulesCount,
+    rules: mappedRules,
   };
 }

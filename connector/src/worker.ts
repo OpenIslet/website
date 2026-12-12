@@ -69,12 +69,15 @@ function storeFor(env: Env): BundleStore {
   return store;
 }
 
-const home = (url: URL) =>
+const home = (url: URL, submissionsOpen = false) =>
   new Response(
     JSON.stringify(
       {
         name: 'OpenIslet connector',
-        what: 'An MCP server for the OpenIslet blueprint: read the blueprint and the evidence, check an idea against the Idea Graveyard, and (when the public queue opens) send in an Islet Improvement Proposal (IIP).',
+        what: submissionsOpen
+          ? 'An MCP server for the OpenIslet blueprint: read the blueprint and the evidence, check an idea against the Idea Graveyard, and send in an Islet Improvement Proposal (IIP).'
+          : 'An MCP server for the OpenIslet blueprint: read the blueprint and the evidence, check an idea against the Idea Graveyard, and (when submissions are open) send in an Islet Improvement Proposal (IIP).',
+        submissions_open: submissionsOpen,
         mcp_endpoint: `${url.origin}/mcp`,
         guide: 'https://openislet.org/start',
         contact: CONTACT_EMAIL,
@@ -323,7 +326,10 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const path = url.pathname;
-    if (path === '/' || path === '/healthz') return home(url);
+    if (path === '/' || path === '/healthz') {
+      const config = configFromEnv(env as unknown as Record<string, string | undefined>);
+      return home(url, config.submissionsOpen);
+    }
     if (path === '/mcp') return mcpRoute(request, env, ctx);
     if (path.startsWith('/api/')) {
       if (!hostAllowed(request, env)) return hostRefused(env);

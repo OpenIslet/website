@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { bundleDir, connect, readJson, websiteRoot } from './helpers';
-import { PUBLISHED_DESIGNS } from '../src/core/blueprint';
+import { OPEN_DESIGNS, PUBLISHED_DESIGNS, STAGED_OPEN_DESIGNS } from '../src/core/blueprint';
 import { fillTokens } from '../../src/data/specTokens';
 import { scoresTableMarkdown } from '../../src/data/scenarios';
 import contract from '../src/core/wetlab-endpoint-contract.json';
@@ -30,6 +30,16 @@ describe('cross-surface propagation in the connector', () => {
     expect(odds).toBeTruthy();
     expect(odds.last_updated).toBe(oddsFile.lastUpdated);
     expect(odds.hurdles).toHaveLength(oddsFile.gates.length);
+    expect(odds.core_three_designs_modular_pct).toBe(54.12);
+    expect(odds.core_three_designs_locked_pct).toBe(50.78);
+    expect(odds.legacy_three_slot_approx_pct).toBe(53);
+    expect(odds.three_designs_pct).toBe(odds.legacy_three_slot_approx_pct);
+    expect(odds.three_designs_pct_note).toContain('Deprecated alias of legacy_three_slot_approx_pct');
+    const arms = odds.open_designs.arms;
+    expect(Object.keys(arms)).toHaveLength(5);
+    for (const id of STAGED_OPEN_DESIGNS) expect(arms[id].group).toBe('staged');
+    for (const id of ['Open-S', 'Open-N', 'Open-C']) expect(arms[id].group).toBe('core');
+    expect(arms).not.toHaveProperty('Open-M');
     expect(odds.portfolio_scenarios?.shared_ax_two_route_locked_pct).toBe(50.78);
     expect(odds.portfolio_scenarios?.shared_ax_two_route_modular_pct).toBe(54.12);
     expect(odds.portfolio_scenarios?.legacy_three_slot_locked_pct).toBe(52.59);
@@ -213,6 +223,11 @@ describe('cross-surface propagation in the connector', () => {
     expect(designsFull.text).toContain('Ten designs');
     expect(designsFull.text).not.toContain('## 3. Six designs');
 
+    const oddsPlain = await s.call('get_blueprint_overview', { section: 'odds' });
+    expect(oddsPlain.text).toMatch(/φ = 0\.25.*69\.94%.*66\.89%/);
+    expect(oddsPlain.text).toMatch(/54\.12% modular and 50\.78% locked/);
+    expect(oddsPlain.text).toContain('Core 3 (legacy three-slot estimate)');
+
     const oddsFull = await s.call('get_blueprint_overview', { section: 'odds', detail: 'full' });
     expect(oddsFull.isError).toBeFalsy();
     expect(oddsFull.text).not.toContain('[Cut here');
@@ -243,6 +258,9 @@ describe('cross-surface propagation in the connector', () => {
       const r = await s.call('get_blueprint_overview', { design: id, detail: 'full' });
       expect(r.isError, `design=${id} detail=full`).toBeFalsy();
       expect(r.text, `design=${id} detail=full`).not.toContain('about ?%');
+      if ([...OPEN_DESIGNS, ...STAGED_OPEN_DESIGNS].some((name) => name === id)) {
+        expect(r.text, id).toMatch(/φ = 0\.25.*69\.94%.*66\.89%/);
+      }
       expect(r.text, `design=${id} detail=full truncated!`).not.toContain('[Cut here');
     }
   });

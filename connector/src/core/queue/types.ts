@@ -122,6 +122,7 @@ export interface OpenQueueSnapshot {
   queue_url: string;
   fetched_at: string;
   total_open: number;
+  truncated?: boolean;
   items: OpenSubmissionItem[];
   safety_note: string;
   note?: string;

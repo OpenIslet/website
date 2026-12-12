@@ -26,7 +26,7 @@ const { tools } = await client.listTools();
 expect(tools.length === 18, `lists 18 tools (${tools.map((t) => t.name).join(', ')})`);
 
 let r = await client.callTool({ name: 'get_blueprint_overview', arguments: {} });
-expect(!r.isError && text(r).includes('Islet-1') && r.structuredContent?.counts?.studies === 1259 && text(r).includes('study records'), 'get_blueprint_overview answers in plain English');
+expect(!r.isError && text(r).includes('Islet-1') && r.structuredContent?.counts?.studies === 642 && r.structuredContent?.counts?.ceg_studies === 1259 && text(r).includes('typed evidence records'), 'get_blueprint_overview answers in plain English');
 
 r = await client.callTool({ name: 'search_in_file', arguments: { path: 'scripts/wetlab_contract.py', query: 'iip0020_eval_summary' } });
 expect(

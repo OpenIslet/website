@@ -1,13 +1,45 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-12",
+    "title": "Round-2 blueprint & website audit fixes: odds labels, open-track parity & safety wording (DEC-167)",
+    "summary": "Maintainer audit remediation across website pages, illustrations, specs, graveyard rules, legal drafts, and QA scripts (DEC-167; zero new gates, zero live wet-lab credit added). Clarifies periodic targeted biologics on the primary Reference path, pairs matched Open vs Reference odds, updates cell-function and trial caveats, qualifies schematic graphics, and hardens build and audit checks.",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Clarified that the primary staged Reference path retains periodic targeted biologics (not zero drugs), separated no-fallback from fallback pre-lab averages, paired Open vs Reference odds on matched settings, and fixed Test 4 arrows, Test 5 caveats, and 10 broken starter-pack links."
+      },
+      {
+        "kind": "changed",
+        "text": "Qualified pre-lab claims across Blueprint, Therapeutics (76-file manifest index + Boltz-2.1 license scope), Future, Just Diagnosed, CEG, and Graveyard, linked IIP-0054/IIP-0059 changelog entries, and hardened live-build, sync-lock, diff, and route audit scripts."
+      }
+    ]
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-12",
+    "title": "Full blueprint audit fixes: washout safety, patent cleanup & evidence alignment (DEC-166)",
+    "summary": "Maintainer remediation across 82 independently verified audit findings through IIP-0083 (DEC-166; zero new gates, zero live wet-lab credit added, frozen wet-lab contract untouched). Fixes insulin-washout tail extrapolation, cleans up 13 patent and regulatory references, reconciles study weights and ranking rounding, aligns Open vs Reference odds, and expands CI replays.",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Closed the DEC-134 insulin-washout gap so any unresolved positive 15-minute residual holds instead of passing, fixed the Resp-1 oxygen-cap reference (3.9547 pure / 4.5479 whole-prep), separated Gate 31 checks from lot release, and cleaned up 13 Gate 46 patent references."
+      },
+      {
+        "kind": "changed",
+        "text": "Reclassified 38 reviewed studies and moved Layer-1 rankings to full-precision averaging (A/X/B stay #1/#2/#25 at 0.1093/0.1055/0.0673), paired Open (69.94%) and Reference (73.52%) odds at one setting, fixed MCP odds and catalog tags, and added six Python 3.12 CI replay jobs."
+      }
+    ]
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-11",
-    "title": "Cross-species signaling translation traps & Stage-0/Stage-3 shadow checklist (IIP-0083)",
-    "summary": "Compares 58 public human, mouse, and canine protein records to flag 13 signaling sites that differ across species (including two human-specific safety-switch sites) plus two human-only HLA-E tail landmarks, and adds a read-only planning checklist reconciled with Gate 51 and Gate 52 (live odds unchanged at +0.00 pp).",
+    "title": "Cross-species signaling traps: 13 sites diverging in mouse and/or canine models (IIP-0083)",
+    "summary": "Compares 58 public human, mouse, and canine protein records to flag 13 candidate signaling sites (7 published, 6 exploratory motifs: 6 diverging in both species, 4 conserved in mouse, 3 in dog) plus two human-only HLA-E tail landmarks, and adds a read-only planning checklist aligned with Gate 51 and Gate 52 (live odds unchanged at +0.00 pp).",
     "changes": [
       {
         "kind": "added",
-        "text": "Added a 58-protein offline cross-species registry and read-only Stage-0/Stage-3 planning checker (DEC-165, +0.00 pp, 0 new gates, 84/84 checks) flagging 13 species-divergent sites and 2 human-only HLA-E tail landmarks."
+        "text": "Added a 58-protein offline cross-species registry and read-only planning checker (DEC-165, +0.00 pp, 0 new gates, 84/84 checks) flagging 13 sites (7 published, 6 exploratory motifs; 6 diverge in both species, 4 conserved in mouse, 3 in dog) plus 2 human-only HLA-E landmarks."
       },
       {
         "kind": "changed",
@@ -53,12 +85,12 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-10",
-    "title": "Shared PGK1_300 switch-promoter bounds, paired-clone Gate 48 audit & GY-042 (IIP-0080)",
+    "title": "Shared PGK1_300 switch-promoter sensitivity, paired-clone Gate 48 audit & GY-042 (IIP-0080)",
     "summary": "Discloses that both Track 2 v2 safety-switch layers share the identical 300-bp PGK1_300 promoter across all shielded open designs (live odds unchanged at +0.00 pp), ships an exact open-track correlation sensitivity & paired-clone Gate 48 verifier, amends OQ-012, adds revocable WARN rule GY-042 (42 rules total), and holds an EEF1A1_230_HARD_V2 swap strictly as a conditional Stage-0 contingency.",
     "changes": [
       {
         "kind": "added",
-        "text": "Added revocable WARN rule GY-042 (42 rules total, DEC-162, +0.00 pp) and a pure-Python sensitivity verifier (39/39 checks) replaying Track 2 v2 across phi_inc in [0, 1] and all-couplings comonotone bounds (3-arm ZD 70.19% to 57.68% [56.98%]; 5-arm 73.09% to 61.00% [57.07%])."
+        "text": "Added GY-042 (DEC-162, +0.00 pp) and a verifier (39/39 checks) for shared risks across Track 2 v2. With the same fourth hurdle, maximum mixing gives 56.98% for three arms and 57.07% for five. Nesting outcomes within each earlier hurdle gives 56.51% and 56.56%."
       },
       {
         "kind": "changed",
@@ -92,7 +124,7 @@
     "changes": [
       {
         "kind": "added",
-        "text": "Added deterministic interior-grid replay (15 declared and 37 exploratory points) plus a zero-gap continuous interval proof across all 479 feasible designs, wired into rendered facts, blueprint prose, OQ-007, and Downloads (DEC-160, +0.00 pp)."
+        "text": "Added interior-grid replay (15 declared, 37 exploratory) plus a zero-gap proof over all 479 competing feasible designs (of 480 feasible; verified to 0.0040046, crossover 0.003995), wired into rendered facts, blueprint prose, and Downloads (DEC-160)."
       }
     ],
     "contribution": "IIP-0078"
@@ -147,12 +179,12 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-09",
-    "title": "Zero-CpG OSH-1/OSH-2 diploid safe harbors, locked 7-donor registry & human OpenSwitch-2 (IIP-0074)",
-    "summary": "Locks seven single-unit DNA donors across zero-core-CpG diploid safe harbors (OSH-1 and OSH-2) with a complete four-allele occupancy map and the 100% human OpenSwitch-2 safety switch. Keeps allogeneic omental delivery held pending Gate 48 checks and segregates the deferred O-miR-Open donor outside the locked 3-arm core.",
+    "title": "Candidate OSH-1/OSH-2 safe harbors (zero-core-CpG PD4), 7-donor registry & OpenSwitch-2 (IIP-0074)",
+    "summary": "Locks seven single-unit DNA donors across candidate diploid safe harbors (OSH-1 and OSH-2) with zero-core-CpG PD4 CTCF insulators (one 80-bp flank carries 6 outer CpGs), a 4-allele occupancy map, and human OpenSwitch-2. Keeps allogeneic omental delivery held pending Gate 48 checks and segregates the deferred O-miR-Open donor outside the locked 3-arm core.",
     "changes": [
       {
         "kind": "added",
-        "text": "Added IIP-0074 and Gate 48 locking the 7-donor registry across zero-core-CpG OSH-1 and OSH-2 diploid safe harbors plus 100% human OpenSwitch-2, keeping allogeneic R4-Open held and deferred O-miR-Open donors segregated outside the 3-arm core."
+        "text": "Added IIP-0074 and Gate 48 locking the 7-donor registry across candidate OSH-1/OSH-2 diploid safe harbors (zero-core-CpG PD4 insulators) plus human OpenSwitch-2, keeping allogeneic R4-Open held and deferred O-miR-Open donors segregated outside the 3-arm core."
       }
     ],
     "contribution": "IIP-0074"
@@ -191,11 +223,11 @@
     "version": "v0.8.0",
     "date": "2026-12-06",
     "title": "Lab checks for cell maturation and low-sugar glucagon recovery (IIP-0071)",
-    "summary": "Adds two non-blocking lab comparison checks to Gate 43 to verify that late-stage cell maturation recipes beat the ALK5i-free baseline on insulin output, oxygen use, and low-sugar glucagon rescue before adopting them.",
+    "summary": "Adds two non-authorizing descriptive lab comparison checks to Gate 43 checking whether candidate maturation media meet prespecified insulin-output, oxygen-use, and glucagon-recovery thresholds without conferring adoption authority.",
     "changes": [
       {
         "kind": "added",
-        "text": "Added two Stage-0 maturation and carryover comparison checks to Gate 43 along with the full technical protocol and verification receipt in Downloads."
+        "text": "Added two descriptive Stage-0 maturation and carryover comparison checks to Gate 43; the technical protocol is in Downloads and the JSON verification receipt is archived in the OpenIslet science repository."
       }
     ],
     "contribution": "IIP-0071"
@@ -208,7 +240,7 @@
     "changes": [
       {
         "kind": "added",
-        "text": "Added GY-038 (blood-shunt ~340 mL/min cartridges requiring anticoagulation and risking 90 µm gap jamming) and GY-039 (pumped 40 mL/min thin-wall circulating grafts failing 0/16 cases on film/shear/H2 and 50:50 Design D splits), plus verification files."
+        "text": "Added GY-038 (blood-shunt ~340 mL/min cartridges requiring anticoagulation and risking 90 µm gap jamming) and GY-039 (pumped 40 mL/min thin-wall circulating grafts passing 0/16 cases on film/shear/H2 and 50:50 Design D splits), plus verification files."
       }
     ],
     "contribution": "IIP-0070"
@@ -216,8 +248,8 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-06",
-    "title": "Parallel open-access patent-free cure track & clearance gate (IIP-0069)",
-    "summary": "Maps out a parallel open-access pathway (Track 2) designed to avoid proprietary commercial patents across cells, gene editing, pouch coatings, and support proteins, paired with a formal patent-clearance gate (Gate 46) separating academic trials from commercial rollout.",
+    "title": "Parallel open-access track aiming to be patent-free & clearance gate (IIP-0069)",
+    "summary": "Maps out a parallel open-access pathway (Track 2) aiming to avoid proprietary commercial patents across cells, gene editing, pouch coatings, and support proteins, paired with a formal patent-clearance gate (Gate 46) separating academic trials from commercial rollout pending counsel review.",
     "changes": [
       {
         "kind": "added",
@@ -409,7 +441,8 @@
         "kind": "changed",
         "text": "Synchronized OQ-001, OQ-007, OQ-008, and OQ-012, verified all 7 linked PubMed citations live (0 missing, 0 retracted), and preserved frozen scripts/wetlab_contract.py, wetlab_endpoint_contract_v0.8.0.json & v0.9.0.json, construct FASTAs, 36 Idea Graveyard rules, and live headline odds (+0.00 pp)."
       }
-    ]
+    ],
+    "contribution": "IIP-0059"
   },
   {
     "version": "v0.8.0",
@@ -469,8 +502,8 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-02",
-    "title": "Wave-6 v0.9.0 hygiene (TXNIP-KO removal), SafeCell-2.0 dual fail-safe & mini-FH / CD46 orthogonality (IIP-0055)",
-    "summary": "Folded in IIP-0055 (DEC-136 / Gate 34 / GY-033): removes GY-026-prohibited TXNIP-KO cleanly into wetlab_endpoint_contract_v0.9.0.json and the regenerated 336-hour Layer-4 atlas, reconciles all 6 canonical arms under live GY-030 5-lineage Gate 0V whole-graft release, and registers Gate 34 anchoring SafeCell-2.0 to live Blueprint §7 OQ-012 (k = 0, n_eff >= 299,573,228, U95 <= 1e-8) plus mini-FH / CD46 dual-axis complement verification.",
+    "title": "Wave-6 v0.9.0 hygiene (TXNIP-KO removal), SafeCell-2.0 dual fail-safe & TM-mini-FH-mono-v2 / CD59 orthogonality (IIP-0055)",
+    "summary": "Folded in IIP-0055 (DEC-136 / Gate 34 / GY-033): removes GY-026-prohibited TXNIP-KO cleanly into wetlab_endpoint_contract_v0.9.0.json and the regenerated 336-hour Layer-4 atlas, reconciles all 6 canonical arms under live GY-030 5-lineage Gate 0V whole-graft release, and registers Gate 34 anchoring SafeCell-2.0 to live Blueprint §7 OQ-012 (k = 0, n_eff >= 299,573,228, U95 <= 1e-8) plus TM-mini-FH-mono-v2 / CD59 dual-axis complement verification (excluding banned CD46_WT/CD55 overexpression).",
     "changes": [
       {
         "kind": "changed",
@@ -497,7 +530,8 @@
         "kind": "changed",
         "text": "Synchronized OQ-005, OQ-006, and OQ-018, cached Forsyth et al. 2006 (PMID:16571074) in doc_citation_metadata_cache.json and references.extra.json, and preserved all frozen LIMS contracts, construct FASTAs, 32 Idea Graveyard rules, 642-study Layer-1 corpus, and live headline odds (+0.00 pp)."
       }
-    ]
+    ],
+    "contribution": "IIP-0054"
   },
   {
     "version": "v0.8.0",
@@ -638,7 +672,7 @@
     "version": "v0.8.0",
     "date": "2026-11-30",
     "title": "Foundry v1.3 clean-room Tier-1 protein biologics registration (Islet-SHIELD 2-component cocktail, Islet-SORT, Islet-GUARD) & Gate 30-SHIELD-SPR alignment",
-    "summary": "Wave-5 Track 4 (IIP-0044 / DEC-123, Option-2 Zero-LIMS-Touch): deposits 12 frozen 100% Tier-1 CC-BY-4.0 protein sequences across 3 programs (openislet_cleanroom_v1_3_all_leads.fasta [7 leads] & islet_shield_comp2_comparators_v1_3.fasta [5 Comp-2 bench comparators]), publishes unvarnished Stage-0 Tier-1 computational metrics, restricts Islet-GUARD (THBD M406L) strictly to Route 1 CaO2 arms A and X, and aligns Gate 30-SHIELD-SPR (104/104 tests, 77/77 shared AST symbols) across both verifiers with 0 hosted Tier-2 files deposited.",
+    "summary": "Wave-5 Track 4 (IIP-0044 / DEC-123, Option-2 Zero-LIMS-Touch): deposits 12 frozen 100% Tier-1 CC-BY-4.0 protein sequences across 3 programs (openislet_cleanroom_v1_3_all_leads.fasta [4 program leads + 3 archived comparators = 7 sequences] & islet_shield_comp2_comparators_v1_3.fasta [5 Comp-2 bench comparators]), publishes unvarnished Stage-0 Tier-1 computational metrics, restricts Islet-GUARD (THBD M406L) strictly to Route 1 CaO2 arms A and X, and aligns Gate 30-SHIELD-SPR (104/104 tests, 77/77 shared AST symbols) across both verifiers with 0 hosted Tier-2 files deposited.",
     "changes": [
       {
         "kind": "added",
@@ -731,7 +765,7 @@
     "changes": [
       {
         "kind": "fixed",
-        "text": "Registered PMID:37043559 in CURATED_LANDMARK_PMIDS at Abstract_Only tier with four curated findings: Test 2A allogeneic survival/glycemic cure, Test 2B autologous autoimmune evasion, Test 1 manufacturing contamination tolerance, and Test 5 deliberate anti-CD47 antibody clearance (DEC-118; CD47 conflicting-evidence impairments 2 to 1; 0 of 2,160 named stacks changed)."
+        "text": "Registered PMID:37043559 in CURATED_LANDMARK_PMIDS at Abstract_Only tier with four curated findings: Test 2A allogeneic engraftment and diabetes amelioration in diabetic humanized mice, Test 2B autologous autoimmune evasion, Test 1 manufacturing contamination tolerance, and Test 5 deliberate anti-CD47 antibody clearance (DEC-118; CD47 conflicting-evidence impairments 2 to 1; 0 of 6 named architecture ranks changed — 2,160-stack grid intentionally left frozen under DEC-118 and subsequently refreshed under DEC-132 with 1,388 full-grid rank shifts and 6/6 named ranks unchanged)."
       },
       {
         "kind": "fixed",
@@ -803,7 +837,7 @@
     "version": "v0.8.0",
     "date": "2026-11-27",
     "title": "Autologous D1b-Auto-C v2 Mode-B donors, 45-cell D1 Stage-0 contract, 5-arm 2^20 portfolio & pure-Python verifier, +10 Ring-1 / +6 CEG studies, and #odds 5-arm update (~62% modular)",
-    "summary": "Stages five non-executable single-AAV6 autologous D1b-Auto-C v2 Mode-B reference donors (SHA-256 36b5c381...1974; 33 -> 38 product definitions bound to ROUTE_3P_MODULAR_PLANAR_ENVELOPE), publishes a versioned 45-cell (5 x 9) Stage-0 gate contract in stage0_decision_tree_v1.json and Playbook section 4.1.20 (leaving all 17 protected files including wetlab_contract.py, ingest_wetlab_results.py, wetlab_endpoint_contract_v0.8.0.json at 366/77/122, frozen IIP-0033/IIP-0034, Pareto, and 8 prior FASTAs 0-byte untouched), ships 2^20 5-arm autologous portfolio data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json (SHA-256 31320c0e...83ff99) and pure-Python cross-runtime verifier scripts/verify_iip0035_d1b_auto_and_portfolio.py (SHA-256 9361b7ba...a554), adds 10 curated primary Ring-1 studies (594 -> 604 studies, 693 -> 708 arms, 3,158 -> 3,174 effects) and 6 net-new Context-Evidence Graph records (1,176 -> 1,182 records, 7,749 arms, 14,175 outcomes, 2,494 links [2,273 eligible / 221 ineligible]), and updates /blueprint#odds to display the staged 5-arm computational portfolio headline (about 62% modular / 61.59% exact, 60.64% locked, 66.41% ceiling under conservative zero-H3-lift W_U3 at p1 = 0.62) alongside the unchanged core 3-design baseline (about 54% / 54.12% modular, 50.78% locked, 57.92% ceiling).",
+    "summary": "Stages five non-executable single-AAV6 autologous D1b-Auto-C v2 Mode-B reference donors (SHA-256 36b5c381...1974; 33 -> 38 product definitions bound to ROUTE_3P_MODULAR_PLANAR_ENVELOPE), publishes a versioned 45-cell (5 x 9) Stage-0 gate contract in stage0_decision_tree_v1.json and Playbook section 4.1.20 (leaving all 17 protected files including wetlab_contract.py, ingest_wetlab_results.py, wetlab_endpoint_contract_v0.8.0.json at 366/77/122, frozen IIP-0033/IIP-0034, Pareto, and 8 prior FASTAs 0-byte untouched), ships 2^20 5-arm autologous portfolio data/extracted/islet1_5arm_autologous_portfolio_v0.8.0.json (SHA-256 31320c0e...83ff99) and pure-Python cross-runtime verifier scripts/verify_iip0035_d1b_auto_and_portfolio.py (historical verification output JSON SHA-256 9361b7ba...a554), adds 10 curated primary Ring-1 studies (594 -> 604 studies, 693 -> 708 arms, 3,158 -> 3,174 effects) and 6 net-new Context-Evidence Graph records (1,176 -> 1,182 records, 7,749 arms, 14,175 outcomes, 2,494 links [2,273 eligible / 221 ineligible]), and updates /blueprint#odds to display the staged 5-arm computational portfolio headline (about 62% modular / 61.59% exact, 60.64% locked, 66.41% ceiling under conservative zero-H3-lift W_U3 at p1 = 0.62) alongside the unchanged core 3-design baseline (about 54% / 54.12% modular, 50.78% locked, 57.92% ceiling).",
     "changes": [
       {
         "kind": "added",
@@ -828,7 +862,7 @@
     "version": "v0.8.0",
     "date": "2026-11-25",
     "title": "Design Y-FullStack v2 Mode-B sequences, 96-cell Route 3P planar Stage-0 contract, 2^(4N) scenario portfolio & verifier, and +5 studies",
-    "summary": "Stages six non-executable Mode-B Design Y-FullStack v2 reference sequences (SHA-256 9826f791...de336c; 27 -> 33 product definitions bound to ROUTE_3P_MODULAR_PLANAR_ENVELOPE), publishes an authoritative 96-cell (6 x 16) typed Stage-0 gate contract and 30-row DEC-102 crosswalk in stage0_decision_tree_v1.json and Playbook section 4.1.19 (leaving wetlab_contract.py, ingest_wetlab_results.py, and wetlab_endpoint_contract_v0.8.0.json untouched at 366 endpoints / 77 metadata keys / 122 boolean policy keys), ships compatibility-constrained 2^(4N) scenario portfolio data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json (SHA-256 3ed4d53f...3cd45; +0.00 pp live) and standalone cross-runtime verifier scripts/verify_iip0034_planar_and_portfolio.py (SHA-256 d95970fb...bd08e, byte-exact across Python 3.12, 3.9.6, and python -O), adds 5 curated primary Ring-1 studies (589 -> 594 studies, 673 -> 693 arms, 3,148 -> 3,158 total / 3,056 active effects), and expands the Context-Evidence Graph (1,172 -> 1,176 typed records, 7,740 arms, 14,167 outcomes, 2,483 links [2,283 eligible / 200 ineligible]).",
+    "summary": "Stages six non-executable Mode-B Design Y-FullStack v2 reference sequences (SHA-256 9826f791...de336c; 27 -> 33 product definitions bound to ROUTE_3P_MODULAR_PLANAR_ENVELOPE), publishes an authoritative 96-cell (6 x 16) typed Stage-0 gate contract and 30-row DEC-102 crosswalk in stage0_decision_tree_v1.json and Playbook section 4.1.19 (leaving wetlab_contract.py, ingest_wetlab_results.py, and wetlab_endpoint_contract_v0.8.0.json untouched at 366 endpoints / 77 metadata keys / 122 boolean policy keys), ships compatibility-constrained 2^(4N) scenario portfolio data/extracted/islet1_multiparadigm_portfolio_v0.8.0.json (SHA-256 3ed4d53f...3cd45; +0.00 pp live) and standalone cross-runtime verifier scripts/verify_iip0034_planar_and_portfolio.py (historical verification output JSON SHA-256 d95970fb...bd08e, byte-exact across Python 3.12, 3.9.6, and python -O), adds 5 curated primary Ring-1 studies (589 -> 594 studies, 673 -> 693 arms, 3,148 -> 3,158 total / 3,056 active effects), and expands the Context-Evidence Graph (1,172 -> 1,176 typed records, 7,740 arms, 14,167 outcomes, 2,483 links [2,283 eligible / 200 ineligible]).",
     "changes": [
       {
         "kind": "added",
@@ -1000,7 +1034,7 @@
     "version": "v0.8.0",
     "date": "2026-11-18",
     "title": "69-key gnomAD v4.1 variant join, 17-record HLA-C guide scoping, staged 2A-free Design B comparator FASTA on State-3 hold, and INS 3′-UTR knock-in retirement",
-    "summary": "Replaces fixed dbSnp155 screening frequencies with a 69-key VCF-normalized gnomAD v4.1 join, scopes HLA-A/B guides across 17 HLA-C records paired with matched HLA-E-only DT9 specificity controls, stages the 6-construct 2A-free Design B research-comparator FASTA on State-3 hold (execution_supported = false), holds PE4max and 63k/90k-GE Design Y ddPCR specs, and retires INS 3′-UTR EIF4G2 knock-ins (OQ-011) into Idea Graveyard rule GY-022 alongside GY-021 with zero change to scores or headline odds.",
+    "summary": "Attaches a 69-key VCF-normalized gnomAD v4.1 reference receipt alongside—without yet recalibrating—the 10k simulator's fixed 0.0012 rare_snp assumption, scopes HLA-A/B guides across 17 HLA-C records paired with matched HLA-E-only DT9 specificity controls, stages the 6-construct 2A-free Design B research-comparator FASTA on State-3 hold (execution_supported = false), holds PE4max and 63k/90k-GE Design Y ddPCR specs, and retires INS 3′-UTR EIF4G2 knock-ins (OQ-011) into Idea Graveyard rule GY-022 alongside GY-021 with zero change to scores or headline odds.",
     "changes": [
       {
         "kind": "added",
@@ -1008,7 +1042,7 @@
       },
       {
         "kind": "fixed",
-        "text": "Replaced fixed dbSnp155 screening frequencies in Layer 5 with iterative left-boundary-guarded 69-key VCF-normalized gnomAD v4.1 (gnomad_r4, CC0-1.0) AC/AN/FILTER joins (49/69 AN > 0 either modality, 20/69 unresolved; WGS 26 PASS / 1 AS_VQSR / 42 unresolved on unrounded ratios), scoped 11 HLA-A and 6 HLA-B Exon 2–3 < 0.05 WT-CFD candidates across 17 coordinate-preserved HLA-C records (recording 114/115 nominal-cut vs 106/108 full-23mer exon boundary counts, 0 external weight tables bundled, separate Mode-A AGC 0.003310/0.002058 vs held Mode-B ACC playbook rows, and matched HLA-E-only DT9 specificity controls per Corrah et al. 2011 PMID 21248048), replaced the EXON1 literal with typed CIITA Exon-5 routing, and enforced 3-path Direct/Ingest/Replay Stage-0 parity across 315 Stage-0 endpoints and 93 boolean flags (fixing S7 missing-evidence and SCT-without-MLC branches; GY-021)."
+        "text": "Attached iterative left-boundary-guarded 69-key VCF-normalized gnomAD v4.1 (gnomad_r4, CC0-1.0) AC/AN/FILTER reference receipts in Layer 5 (49/69 AN > 0 either modality, 20/69 unresolved; WGS 26 PASS / 1 AS_VQSR / 42 unresolved on unrounded ratios; 10k simulator's fixed 0.0012 rare_snp assumption kept separate pending recalibration), scoped 11 HLA-A and 6 HLA-B Exon 2–3 < 0.05 WT-CFD candidates across 17 coordinate-preserved HLA-C records (recording 114/115 nominal-cut vs 106/108 full-23mer exon boundary counts, 0 external weight tables bundled, separate Mode-A AGC 0.003310/0.002058 vs held Mode-B ACC playbook rows, and matched HLA-E-only DT9 specificity controls per Corrah et al. 2011 PMID 21248048), replaced the EXON1 literal with typed CIITA Exon-5 routing, and enforced 3-path Direct/Ingest/Replay Stage-0 parity across 315 Stage-0 endpoints and 93 boolean flags (fixing S7 missing-evidence and SCT-without-MLC branches; GY-021)."
       },
       {
         "kind": "fixed",
@@ -1050,7 +1084,7 @@
       },
       {
         "kind": "added",
-        "text": "Replaced small-sample asymptotic normal z cut-offs with exact one-sided Student-t (df = n - 1, n >= 6), enforced Donor-1 paired lot blocking (n >= 6) plus >= 2 unrelated ABO O/O seedlines (pi_hat < 0.05) with 6 + 6 unpooled Welch 90% TOST equivalence (97.00% power vs 41.38% at 6 + 3, <= 5.04% boundary size), and registered 23 synchronized Stage-0 endpoints (286 total) for conjunctive 11p15.5 IC1/IC2 + 14q32.2 IG-DMR methylation (MEG3-DMR routed to diagnostic HOLD), female 46,XX XCI (k >= 279 / 300), paired bank-and-Stage-7 1q32.1 MDM4 + 20q11.21 copy number ([1.85, 2.15] + >= 299-cell mosaicism), and >= 1,000x NUMT-filtered mtDNA (< 5% SNV VAF, < 1% deletions, Seahorse reserve >= 1.5x; GY-019)."
+        "text": "Replaced small-sample asymptotic normal z cut-offs (which inflate 5%-alpha false passes to 8.05% [1.61x] at n = 6 and 12.09% [2.42x] at n = 3) with exact one-sided Student-t (df = n - 1, n >= 6), enforced Donor-1 paired lot blocking (n >= 6) plus >= 2 unrelated ABO O/O seedlines (pi_hat < 0.05) with 6 + 6 unpooled Welch 90% TOST equivalence (97.00% vs 72.09% power at 0% drift; 62.29% vs 41.38% at +15% drift; <= 5.04% boundary size), and registered 23 synchronized Stage-0 endpoints (286 total) for conjunctive 11p15.5 IC1/IC2 + 14q32.2 IG-DMR methylation (MEG3-DMR routed to diagnostic HOLD), female 46,XX XCI (k >= 279 / 300), paired bank-and-Stage-7 1q32.1 MDM4 + 20q11.21 copy number ([1.85, 2.15] + >= 299-cell mosaicism), and >= 1,000x NUMT-filtered mtDNA (< 5% SNV VAF, < 1% deletions, Seahorse reserve >= 1.5x; GY-019)."
       },
       {
         "kind": "fixed",
@@ -1167,7 +1201,7 @@
     "changes": [
       {
         "kind": "added",
-        "text": "A Gate-3D-V-verified pure-NumPy 3D finite-volume reaction-diffusion audit in Layer 4 (reconciled against both optimistic Dirichlet and coupled Wigner–Seitz spherical closures), quantifying 40.0–60.0% unpatterned 100 µm cluster hypoxia across 160 random-sequential-adsorption clusters at 1,500 IEQ/cm² under 15 µm physical collagen (45 µm hydrogel-equivalent standoff) versus ordered microwells and dose-matched 80 µm spacing at 142.22/152.83 µm pitch (PMID 35241836; DEC-097, IIP-0019)."
+        "text": "A Gate-3D-V-verified pure-NumPy 3D finite-volume reaction-diffusion audit in Layer 4 (pairing live-replayed runs with archived precomputed sweeps, reconciled against both optimistic Dirichlet and coupled Wigner–Seitz spherical closures), quantifying 40.0% exact harmonic-face unpatterned 100 µm cluster hypoxia (up to 60.0–65.0% under thicker inward-biased surface shells) across 160 random-sequential-adsorption clusters at 1,500 IEQ/cm² under 15 µm physical collagen (45 µm hydrogel-equivalent standoff) versus ordered microwells and dose-matched 80 µm spacing at 142.22/152.83 µm pitch (PMID 35241836; DEC-097, IIP-0019)."
       },
       {
         "kind": "added",
@@ -1183,8 +1217,8 @@
   {
     "version": "v0.8.0",
     "date": "2026-11-15",
-    "title": "Locus-3 Multi-miR(IL1R1+FAS) 6-arm Stage-0 challenger suite and zero-bystander CBE stop comparators",
-    "summary": "Registers a 6-arm two-strand splice- and seed-hardened Locus-3 intronic Multi-miR(IL1R1 + FAS) Stage-0 challenger FASTA and seven standalone GRCh38 zero-bystander FAS/IL1R1 base-editor stop comparators in Layer 2, reconciles IL-1R1/IL-1RAcP and FasL/DcR3 compartment geometry in Layer 3, and binds promotion to fail-closed Stage-0 RNA, AGO2, GSIS and iCasp9 gates.",
+    "title": "Locus-3 Multi-miR(IL1R1+FAS) 6-arm Stage-0 challenger suite and narrow-window CBE stop comparators",
+    "summary": "Registers a 6-arm two-strand splice- and seed-hardened Locus-3 intronic Multi-miR(IL1R1 + FAS) Stage-0 challenger FASTA and seven standalone GRCh38 narrow C-only [4..8]-window FAS/IL1R1 base-editor stop comparators in Layer 2 (unverified for wider [3..9] C9 or residual A-deamination bystanders), reconciles IL-1R1/IL-1RAcP and FasL/DcR3 compartment geometry in Layer 3, and binds promotion to fail-closed Stage-0 RNA, AGO2, GSIS and iCasp9 gates.",
     "changes": [
       {
         "kind": "added",
@@ -1192,7 +1226,7 @@
       },
       {
         "kind": "added",
-        "text": "Screened 112 germline type 1 diabetes genetic regions (from OpenTargets top-200 MONDO_0005147 after stripping drug-target, MODY, T2D and exocrine confounders; PMID 34127860, PMID 34012112), ruling out 16 misleading beta-cell knockout traps (16p13 CLEC16A vs DEXI, PTPN2, TNFAIP3, BACH2, CTSH, SOCS1, GLIS3, DLK1, INS, CASP8, FADD, JAK1, STAT1, IFNGR1, IRF1 and TNFRSF1A; PMID 24949970, PMID 30478640, PMID 24608439, PMID 24982147, PMID 21368762) and registering seven live-verified GRCh38 zero-bystander ([4..8]) FAS and IL1R1 cytosine-base-editor stop-needle comparators alongside Layer-3 crystal-interface checks (PDB 4DEP, 3O4O, 4MSV, 4J6G) retiring soluble endothelial IL1R2 decoys (PMID 22426547)."
+        "text": "Triaged OpenTargets top-200 MONDO_0005147 to 112 germline-associated T1D genes (7/16 exclusions; PMID 34127860, PMID 34012112) alongside a separate 34-entry mechanistic/heuristic beta-cell rubric (overlapping 11/112 OpenTargets genes; prioritizing FAS #1 and IL1R1 #2; ruling out all 16 misleading beta-cell knockout traps: 16p13 CLEC16A vs DEXI, PTPN2, TNFAIP3, BACH2, CTSH, SOCS1, GLIS3, DLK1, INS, CASP8, FADD, JAK1, STAT1, IFNGR1, IRF1 and TNFRSF1A; PMID 24949970, PMID 30478640, PMID 24608439, PMID 24982147, PMID 21368762) and registered seven GRCh38 narrow C-only [4..8]-window FAS and IL1R1 cytosine-base-editor stop-needle comparators (unverified for wider [3..9] C9 or residual A-deamination bystanders) alongside Layer-3 crystal-interface checks (PDB 4DEP, 3O4O, 4MSV, 4J6G) retiring soluble endothelial IL1R2 decoys (PMID 22426547)."
       },
       {
         "kind": "added",

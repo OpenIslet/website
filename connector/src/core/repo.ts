@@ -311,6 +311,7 @@ export async function searchRepoDocs(bundle: Bundle, config: Config, input: Sear
 const MAX_SEARCH_FILE_BYTES = 3 * 1024 * 1024; // 3 MiB safety ceiling (covers all OpenIslet-authored docs, JSONs & scripts)
 const MAX_MATCH_LINE_CHARS = 260;
 const MAX_CONTEXT_LINE_CHARS = 200;
+const MAX_WINDOWS_PER_LINE = 8;
 
 function isWordChar(code: number): boolean {
   return (
@@ -347,19 +348,68 @@ function findLineMatches(haystack: string, needle: string, wholeWord: boolean): 
   return cols;
 }
 
-function clipAroundColumn(line: string, col: number, matchLen: number, maxChars: number): { text: string; clipped: boolean } {
-  if (line.length <= maxChars) return { text: line, clipped: false };
-  const budget = Math.max(40, maxChars - 2);
-  const center = col + Math.floor(matchLen / 2);
-  let start = Math.max(0, center - Math.floor(budget / 2));
-  let end = start + budget;
-  if (end > line.length) {
-    end = line.length;
-    start = Math.max(0, end - budget);
+interface MatchWindow {
+  column: number;
+  columns: number[];
+  text: string;
+}
+
+function extractMatchWindows(
+  line: string,
+  cols: number[],
+  matchLen: number,
+  maxChars: number,
+  maxWindows = MAX_WINDOWS_PER_LINE,
+): { windows: MatchWindow[]; clipped: boolean; shownOccurrences: number; omittedOccurrences: number } {
+  if (line.length <= maxChars) {
+    return {
+      windows: [{ column: cols[0] + 1, columns: cols.map((c) => c + 1), text: line }],
+      clipped: false,
+      shownOccurrences: cols.length,
+      omittedOccurrences: 0,
+    };
   }
-  const prefix = start > 0 ? '…' : '';
-  const suffix = end < line.length ? '…' : '';
-  return { text: `${prefix}${line.slice(start, end)}${suffix}`, clipped: true };
+  const budget = Math.max(40, maxChars - 2);
+  const ranges: Array<{ start: number; end: number; columns: number[]; text: string }> = [];
+  let shown = 0;
+  let omitted = 0;
+
+  for (const col of cols) {
+    const matchEnd = col + Math.max(1, matchLen);
+    const last = ranges[ranges.length - 1];
+    if (last && col >= last.start && matchEnd <= last.end) {
+      last.columns.push(col + 1);
+      shown++;
+      continue;
+    }
+    if (ranges.length >= maxWindows) {
+      omitted++;
+      continue;
+    }
+    const center = col + Math.floor(matchLen / 2);
+    let start = Math.max(0, center - Math.floor(budget / 2));
+    let end = start + budget;
+    if (end > line.length) {
+      end = line.length;
+      start = Math.max(0, end - budget);
+    }
+    const prefix = start > 0 ? '…' : '';
+    const suffix = end < line.length ? '…' : '';
+    ranges.push({
+      start,
+      end,
+      columns: [col + 1],
+      text: `${prefix}${line.slice(start, end)}${suffix}`,
+    });
+    shown++;
+  }
+
+  return {
+    windows: ranges.map((r) => ({ column: r.columns[0], columns: r.columns, text: r.text })),
+    clipped: true,
+    shownOccurrences: shown,
+    omittedOccurrences: omitted,
+  };
 }
 
 function clipPlainLine(line: string, maxChars: number): string {
@@ -524,8 +574,12 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
   interface MatchHit {
     line: number;
     column: number;
+    columns: number[];
     occurrences_on_line: number;
+    shown_occurrences_on_line: number;
+    omitted_occurrences_on_line: number;
     text: string;
+    windows: MatchWindow[];
     clipped: boolean;
     before: Array<{ line: number; text: string }>;
     after: Array<{ line: number; text: string }>;
@@ -557,7 +611,7 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
     if (chunkMeta) matchingChunkSet.add(chunkMeta.index);
 
     if (hitIndex >= offset && matches.length < limit) {
-      const clipped = clipAroundColumn(lineText, cols[0], needle.length, MAX_MATCH_LINE_CHARS);
+      const extracted = extractMatchWindows(lineText, cols, needle.length, MAX_MATCH_LINE_CHARS);
       const before: Array<{ line: number; text: string }> = [];
       if (contextLines > 0 && lineStart > 0) {
         let curEnd = lineStart - 1;
@@ -585,9 +639,13 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
       matches.push({
         line: lineNum,
         column: cols[0] + 1,
+        columns: cols.map((c) => c + 1),
         occurrences_on_line: cols.length,
-        text: clipped.text,
-        clipped: clipped.clipped,
+        shown_occurrences_on_line: extracted.shownOccurrences,
+        omitted_occurrences_on_line: extracted.omittedOccurrences,
+        text: extracted.windows[0].text,
+        windows: extracted.windows,
+        clipped: extracted.clipped,
         before,
         after,
         chunk: chunkMeta ? chunkMeta.index : null,
@@ -695,8 +753,12 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
   const matchingChunks = [...matchingChunkSet].sort((a, b) => a - b);
   const nextOffset = offset + matches.length < totalMatchingLines ? offset + matches.length : null;
   const hasMore = nextOffset !== null;
-  const complete = offset === 0 && matches.length === totalMatchingLines;
-  const isTerminalPage = !complete && nextOffset === null && matches.length > 0;
+  const lineComplete = offset === 0 && matches.length === totalMatchingLines;
+  const shownOccurrences = matches.reduce((sum, m) => sum + m.shown_occurrences_on_line, 0);
+  const omittedOccurrencesOnShownLines = matches.reduce((sum, m) => sum + m.omitted_occurrences_on_line, 0);
+  const clippedLinesCount = matches.filter((m) => m.clipped).length;
+  const complete = lineComplete && omittedOccurrencesOnShownLines === 0;
+  const isTerminalPage = !lineComplete && nextOffset === null && matches.length > 0;
 
   const baseData = {
     path: entry.path,
@@ -715,9 +777,13 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
     total_matching_lines: totalMatchingLines,
     total_occurrences: totalOccurrences,
     shown: matches.length,
+    shown_occurrences: shownOccurrences,
+    omitted_occurrences_on_shown_lines: omittedOccurrencesOnShownLines,
+    clipped_lines_count: clippedLinesCount,
     offset,
     next_offset: nextOffset,
     has_more: hasMore,
+    line_complete: lineComplete,
     complete,
     matching_chunks: matchingChunks,
     ...fileUrls,
@@ -748,24 +814,40 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
 
   const rangeText = complete
     ? `all ${totalMatchingLines} matching line${totalMatchingLines === 1 ? '' : 's'} (${totalOccurrences} occurrence${totalOccurrences === 1 ? '' : 's'})`
-    : `matches ${offset + 1}–${offset + matches.length} of ${totalMatchingLines} matching lines (${totalOccurrences} total occurrences)`;
+    : lineComplete
+      ? `all ${totalMatchingLines} matching line${totalMatchingLines === 1 ? '' : 's'} (${shownOccurrences} of ${totalOccurrences} occurrence contexts shown; ${omittedOccurrencesOnShownLines} clipped on long lines)`
+      : `matches ${offset + 1}–${offset + matches.length} of ${totalMatchingLines} matching lines (${totalOccurrences} total occurrences)`;
 
   const blocks = matches.map((m) => {
     const chunkTag = m.chunk !== null ? `chunk ${m.chunk} (\`${m.locator_label ?? m.locator}\`) · \`read_repo_file({ path: "${entry.path}", chunk: ${m.chunk} })\`` : 'JSON pointer chunked — use `read_repo_file({ path, locator })`';
+    const matchLines =
+      m.windows.length <= 1
+        ? [`> ${m.line}: ${m.text}`]
+        : m.windows.map((w) => `> ${m.line} (col ${w.column}${w.columns.length > 1 ? `..${w.columns[w.columns.length - 1]}` : ''}): ${w.text}`);
+    const omittedNote =
+      m.omitted_occurrences_on_line > 0
+        ? [`  [… ${m.omitted_occurrences_on_line} additional occurrence${m.omitted_occurrences_on_line === 1 ? '' : 's'} on line ${m.line} omitted; inspect full line via read_repo_file${m.chunk !== null ? ` chunk ${m.chunk}` : ''}]`]
+        : [];
     const ctxLines = [
       ...m.before.map((b) => `  ${b.line}: ${b.text}`),
-      `> ${m.line}: ${m.text}`,
+      ...matchLines,
+      ...omittedNote,
       ...m.after.map((a) => `  ${a.line}: ${a.text}`),
     ].join('\n');
     const fence = codeFenceFor(ctxLines);
-    return `### Line ${m.line} (col ${m.column}${m.occurrences_on_line > 1 ? `, ${m.occurrences_on_line}×` : ''}) · ${chunkTag}\nCitation: ${m.citation_url}\n${fence}\n${ctxLines}\n${fence}`;
+    const colSummary = m.columns.length > 1 ? `cols ${m.columns.slice(0, 6).join(', ')}${m.columns.length > 6 ? ', …' : ''}, ${m.occurrences_on_line}×` : `col ${m.column}`;
+    return `### Line ${m.line} (${colSummary}) · ${chunkTag}\nCitation: ${m.citation_url}\n${fence}\n${ctxLines}\n${fence}`;
   });
 
   const completenessText = complete
-    ? '**COMPLETE (all occurrences shown)**'
-    : isTerminalPage
-      ? `**END OF RESULTS (matches ${offset + 1}–${offset + matches.length} of ${totalMatchingLines}; no further pages)**`
-      : `**PARTIAL (next_offset: ${nextOffset})**`;
+    ? clippedLinesCount > 0
+      ? '**COMPLETE (all occurrences shown; long lines clipped around each match — use `read_repo_file` for full lines)**'
+      : '**COMPLETE (all occurrences shown)**'
+    : lineComplete
+      ? `**ALL MATCHING LINES SHOWN (${shownOccurrences} of ${totalOccurrences} occurrence contexts shown; ${omittedOccurrencesOnShownLines} additional occurrence${omittedOccurrencesOnShownLines === 1 ? '' : 's'} clipped on long lines — use \`read_repo_file\` chunk indices for full line context)**`
+      : isTerminalPage
+        ? `**END OF RESULTS (matches ${offset + 1}–${offset + matches.length} of ${totalMatchingLines}; no further pages)**`
+        : `**PARTIAL (next_offset: ${nextOffset})**`;
 
   const headerLines = [
     `**File:** \`${entry.path}\` · **Lines scanned:** ${totalLines.toLocaleString('en-GB')} (${entry.chunk_count} chunk${entry.chunk_count === 1 ? '' : 's'}) · **Completeness:** ${completenessText}`,
@@ -781,12 +863,83 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
     data: baseData,
     notes: [
       complete
-        ? 'Exhaustive literal scan over the full SHA-256-verified file: every matching line is included above.'
-        : nextOffset !== null
-          ? `Exhaustive literal scan found ${totalMatchingLines} matching lines; call again with offset ${nextOffset} to inspect remaining occurrences.`
-          : `Exhaustive literal scan found ${totalMatchingLines} matching lines; this terminal page shows matches ${offset + 1}–${offset + matches.length} (no further pages; pass offset 0 to inspect earlier occurrences).`,
+        ? clippedLinesCount > 0
+          ? 'Exhaustive literal scan over the full SHA-256-verified file: every matching line and occurrence context is included above (long lines are clipped around each match; use read_repo_file chunk indices for full untruncated lines).'
+          : 'Exhaustive literal scan over the full SHA-256-verified file: every matching line and occurrence is included above.'
+        : lineComplete
+          ? `Exhaustive literal scan found ${totalMatchingLines} matching lines (${totalOccurrences} occurrences); ${omittedOccurrencesOnShownLines} occurrence context(s) on very long lines were omitted — inspect matching_chunks via read_repo_file for full line context.`
+          : nextOffset !== null
+            ? `Exhaustive literal scan found ${totalMatchingLines} matching lines; call again with offset ${nextOffset} to inspect remaining occurrences.`
+            : `Exhaustive literal scan found ${totalMatchingLines} matching lines; this terminal page shows matches ${offset + 1}–${offset + matches.length} (no further pages; pass offset 0 to inspect earlier occurrences).`,
     ],
   };
+}
+
+function unescapeJsonPointerSeg(seg: string): string {
+  return seg.replace(/~1/g, '/').replace(/~0/g, '~');
+}
+
+function parseJsonPointer(ptr: string): string[] | null {
+  if (ptr === '') return [];
+  if (!ptr.startsWith('/')) return null;
+  return ptr.slice(1).split('/').map(unescapeJsonPointerSeg);
+}
+
+function resolveJsonPointerChunk<
+  T extends { locator: string; slice_keys?: string[]; array_range?: [number, number] },
+>(chunks: T[], rawLoc: string): T | null {
+  const targetSegs = parseJsonPointer(rawLoc);
+  if (!targetSegs || targetSegs.length === 0) return null;
+
+  // 1. Exact RFC 6901 pointer match
+  const exact = chunks.find((c) => c.locator === rawLoc) ?? chunks.find((c) => c.locator.toLowerCase() === rawLoc.toLowerCase());
+  if (exact) return exact;
+
+  // 2. Grouped object key slice match (chunk.locator + chunk.slice_keys)
+  let bestSlice: { chunk: T; depth: number } | null = null;
+  for (const c of chunks) {
+    if (!Array.isArray(c.slice_keys) || !c.slice_keys.length) continue;
+    const baseSegs = parseJsonPointer(c.locator);
+    if (!baseSegs || targetSegs.length <= baseSegs.length) continue;
+    if (!baseSegs.every((s, idx) => s === targetSegs[idx])) continue;
+    const nextSeg = targetSegs[baseSegs.length];
+    if (c.slice_keys.includes(nextSeg) || c.slice_keys.some((k) => k.toLowerCase() === nextSeg.toLowerCase())) {
+      const depth = baseSegs.length + 1;
+      if (!bestSlice || depth > bestSlice.depth) bestSlice = { chunk: c, depth };
+    }
+  }
+  if (bestSlice) return bestSlice.chunk;
+
+  // 3. Array slice match (chunk.locator + chunk.array_range: [start, end])
+  let bestArray: { chunk: T; depth: number } | null = null;
+  for (const c of chunks) {
+    if (!Array.isArray(c.array_range) || c.array_range.length !== 2) continue;
+    const baseSegs = parseJsonPointer(c.locator);
+    if (!baseSegs || targetSegs.length <= baseSegs.length) continue;
+    if (!baseSegs.every((s, idx) => s === targetSegs[idx])) continue;
+    const nextSeg = targetSegs[baseSegs.length];
+    if (!/^(?:0|[1-9]\d*)$/.test(nextSeg)) continue;
+    const idxNum = Number(nextSeg);
+    if (idxNum >= c.array_range[0] && idxNum <= c.array_range[1]) {
+      const depth = baseSegs.length + 1;
+      if (!bestArray || depth > bestArray.depth) bestArray = { chunk: c, depth };
+    }
+  }
+  if (bestArray) return bestArray.chunk;
+
+  // 4. Longest ancestor prefix match for deep sub-pointers inside a non-sliced leaf chunk
+  let bestAncestor: { chunk: T; depth: number } | null = null;
+  for (const c of chunks) {
+    if (c.locator === '' || (c.slice_keys?.length ?? 0) > 0 || (c.array_range?.length ?? 0) === 2) continue;
+    const baseSegs = parseJsonPointer(c.locator);
+    if (!baseSegs || baseSegs.length === 0 || targetSegs.length <= baseSegs.length) continue;
+    if (baseSegs.every((s, idx) => s === targetSegs[idx])) {
+      if (!bestAncestor || baseSegs.length > bestAncestor.depth) bestAncestor = { chunk: c, depth: baseSegs.length };
+    }
+  }
+  if (bestAncestor) return bestAncestor.chunk;
+
+  return null;
 }
 
 export interface ReadRepoFileInput {
@@ -873,17 +1026,21 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
   if (typeof input.locator === 'string') {
     const rawLoc = input.locator.trim();
     const target = rawLoc.toLowerCase();
-    // Accept "" (RFC 6901 root) or "/" for root JSON chunks, as well as exact or partial locator / locator_label / title matches
+    // Accept "" (RFC 6901 root) or "/" for root JSON chunks, RFC 6901 pointers (including grouped slice_keys & array_range),
+    // or exact/partial heading & title matches.
     if (rawLoc === '' || rawLoc === '/') {
       const rootChunk = manifest.chunks.find((c) => c.locator === '' || c.locator === '/');
       if (rootChunk) selectedIndex = rootChunk.index;
     } else {
-      const exact = manifest.chunks.find(
-        (c) =>
-          c.locator.toLowerCase() === target ||
-          (c.locator_label ?? '').toLowerCase() === target ||
-          c.title.toLowerCase() === target,
-      );
+      const pointerHit = rawLoc.startsWith('/') ? resolveJsonPointerChunk(manifest.chunks, rawLoc) : null;
+      const exact =
+        pointerHit ??
+        manifest.chunks.find(
+          (c) =>
+            c.locator.toLowerCase() === target ||
+            (c.locator_label ?? '').toLowerCase() === target ||
+            c.title.toLowerCase() === target,
+        );
       const partial =
         exact ??
         manifest.chunks.find(

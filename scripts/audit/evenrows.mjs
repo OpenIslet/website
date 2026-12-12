@@ -2,10 +2,11 @@
 // Rows of cards and columns should be even at every width (3, 4, 2 or 1 across). Inline flows that wrap like text (chips, buttons, links)
 // are listed too and are fine: read the list and judge by the names.
 import puppeteer from 'puppeteer-core';
+import { auditPages } from './routes.mjs';
 
 const BASE = process.env.BASE ?? 'http://127.0.0.1:4400';
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const pages = (process.env.PAGES ?? '/,/blueprint,/ceg,/roadmap,/start,/start?route=mcp,/contributions,/idea-graveyard,/contact,/about,/just-diagnosed,/submit,/nope').split(',');
+const pages = auditPages({ extra: ['/start?route=mcp'] });
 const widths = (process.env.WIDTHS ?? '390,600,820,1024,1280,1440').split(',').map(Number);
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });

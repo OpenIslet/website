@@ -100,20 +100,20 @@
   },
   {
     "group": "read",
-    "title": "Gate 33 protocol: Clinical AZT PK, clonogenic dynamic range & post-mitotic scope for hTMPK-F105Y",
+    "title": "RETIRED / LEGACY v0.8.0 COMPARATOR ONLY — Gate 33 protocol: Clinical AZT PK, clonogenic dynamic range & post-mitotic scope for hTMPK-F105Y",
     "path": "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Stage-0 protocol (IIP-0051 / DEC-131 / Gate 33-HTMPK-AZT-PK) binding staged Designs Y-FullStack v2 (Y-09 CDK1p) and D (D1-04 404-bp CDK1_300) to multi-day clinical AZT PK (<= 10 µM + intracellular AZT-MP/TP LC-MS), >= 10^6-cell clonogenic 4-log10 clearance, Marin 2012 counter-evidence, mature beta-cell sparing, and GY-002 post-mitotic non-substitution.",
+    "what": "RETIRED / LEGACY v0.8.0 COMPARATOR ONLY (hTMPK-F105Y/AZT retired in Wave 6 by IIP-0055 / GY-033; forbidden on Wave-6+ arms). Historical Stage-0 protocol (IIP-0051 / DEC-131 / Gate 33-HTMPK-AZT-PK) preserved only for legacy v0.8.0 comparator provenance (multi-day AZT PK, >= 10^6-cell clonogenic clearance, Marin 2012 counter-evidence, and GY-002 post-mitotic non-substitution).",
     "for": "Scientists and reviewers"
   },
   {
     "group": "read",
-    "title": "Gate 34 protocol: v0.9.0 contract hygiene, SafeCell-2.0 & mini-FH/CD46 orthogonality",
+    "title": "Gate 34 protocol: v0.9.0 contract hygiene, SafeCell-2.0 & TM-mini-FH-mono-v2 / CD59 orthogonality",
     "path": "docs/GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-6 Stage-0 protocol (IIP-0055 / DEC-136 / GY-033) removing TXNIP-KO in wetlab_endpoint_contract_v0.9.0.json, anchoring SafeCell-2.0 to OQ-012 (U95 <= 1e-8), pairing mini-FH/CD46 complement comparators, and reconciling all 6 canonical arms under GY-030 5-lineage Gate 0V.",
+    "what": "Wave-6 Stage-0 protocol (IIP-0055 / DEC-136 / GY-033) removing TXNIP-KO in wetlab_endpoint_contract_v0.9.0.json, anchoring SafeCell-2.0 to OQ-012 (U95 <= 1e-8), pairing TM-mini-FH-mono-v2 / CD59 complement comparators (excluding banned CD46_WT/CD55 overexpression), and reconciling all 6 canonical arms under GY-030 5-lineage Gate 0V.",
     "for": "Scientists and reviewers"
   },
   {
@@ -257,7 +257,7 @@
     "path": "docs/IIP-0082-THERAPEUTICS-AND-JUST-DIAGNOSED-KINASE-UPDATE.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Companion pre-lab research note (IIP-0082 / DEC-164) summarizing verified ClinicalTrials.gov and PubMed evidence on verapamil, harmine, baricitinib, neratinib, and MAPK13 kinase modulators alongside graft safety-switch interaction flags.",
+    "what": "Companion pre-lab research note (IIP-0082 / DEC-164) summarizing verified PubMed literature and a reported 2026-12-11 ClinicalTrials.gov APIv2 lookup (query ledger pending archival) on verapamil, harmine, baricitinib, neratinib, and MAPK13 kinase modulators alongside graft safety-switch interaction flags.",
     "for": "Scientists and curious readers"
   },
   {
@@ -334,11 +334,11 @@
   },
   {
     "group": "read",
-    "title": "IIP-0074 dossier & Gate 48: Zero-core-CpG OSH-1/OSH-2 safe harbors, 7-donor registry & OpenSwitch-2",
+    "title": "IIP-0074 dossier & Gate 48: Candidate OSH-1/OSH-2 safe harbors (zero-core-CpG PD4 insulators), 7-donor registry & OpenSwitch-2",
     "path": "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Track 2 v2 dossier with Gate 48 inline (§4; DEC-156): zero-core-CpG diploid safe harbors OSH-1 and OSH-2, locked 7-donor single-unit registry with complete 4-allele occupancy map, 100% human OpenSwitch-2 safety switch, pre-G48-08 allogeneic R4-Open hold, and segregated O-miR-Open follow-on donor.",
+    "what": "Track 2 v2 dossier with Gate 48 inline (§4; DEC-156): candidate diploid safe harbors OSH-1 and OSH-2 with zero-core-CpG PD4 CTCF insulators (one 80-bp flank carries 6 total CpGs outside its zero-CpG motif core), locked 7-donor single-unit registry with complete 4-allele occupancy map, 100% human OpenSwitch-2 safety switch, pre-G48-08 allogeneic R4-Open hold, and segregated O-miR-Open follow-on donor.",
     "for": "Scientists and reviewers"
   },
   {
@@ -469,11 +469,11 @@
   },
   {
     "group": "check",
-    "title": "Foundry v1.3 clean-room protein leads (7 sequences)",
+    "title": "Foundry v1.3 clean-room proteins (4 program leads + 3 archived comparators)",
     "path": "data/constructs/openislet_cleanroom_v1_3_all_leads.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "100% Tier-1 CC-BY-4.0 protein lead sequences (IIP-0044): Islet-SHIELD Component 1 (QF09_pI2) & Component 2 (Comp2_T006), Islet-SORT (CD49a t003_s10), and Route-1 Islet-GUARD (THBD M406L).",
+    "what": "100% Tier-1 CC-BY-4.0 protein sequences (IIP-0044; 4 program leads + 3 archived comparators = 7 sequences): Islet-SHIELD Component 1 (QF09_pI2) & Component 2 (Comp2_T006), Islet-SORT (CD49a t003_s10), and Route-1 Islet-GUARD (THBD M406L) plus 3 archived comparators.",
     "for": "Wet-lab scientists and developers"
   },
   {
@@ -590,7 +590,7 @@
     "path": "data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Audited zero-spillover 2^24 Wave-7 staged computational portfolio crosswalk (73.52% central modular / 72.42% locked / 76.73% ceiling / 64.44% exact 192-state pre-lab average; Design A strictly frozen; +0.00 pp live wet-lab credit) verified across 796/796 gate self-tests by scripts/verify_wave7_cellgemma_2p24_rebase.py.",
+    "what": "Audited zero-spillover 2^24 Wave-7 staged computational portfolio crosswalk (73.52% central modular / 72.42% locked / 76.73% ceiling / 64.44% exact 192-state pre-lab average; Design A strictly frozen; +0.00 pp live wet-lab credit) verified across 802/802 gate self-tests by scripts/verify_wave7_cellgemma_2p24_rebase.py.",
     "for": "Scientists and developers"
   },
   {
@@ -613,20 +613,20 @@
   },
   {
     "group": "check",
-    "title": "Master Stage-0 Gate Topology registry (DEC-150 / DEC-159 / DEC-161 shadow mode, v0.9.1)",
+    "title": "Master Stage-0 Gate Topology registry (through DEC-166, shadow mode, v0.9.1)",
     "path": "data/protocols/stage0_master_gate_topology_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Read-only shadow-mode machine-readable Stage-0 Master Gate Topology registry (DEC-150 / DEC-159 / DEC-161; release_authorizing = false; +0.00 pp live odds) unifying all 24 Stage-0 companion gates (including Gates 46–51) and 2 frozen core gates across all 12 published designs (6 Reference Track + 6 Open Track) with DAG edges, Design-A firewall, bidirectional Track 1/Track 2 isolation, wrapped-gate non-bypassability, and scope non-promotion rules.",
+    "what": "Read-only shadow-mode machine-readable Stage-0 Master Gate Topology registry (through DEC-166; release_authorizing = false; +0.00 pp live odds) covering 27 gates in total, with 25 Stage-0 companion gates (including Gates 46–52) and 2 frozen core gates across all 12 published designs (6 Reference Track + 6 Open Track) with DAG edges, Design-A firewall, bidirectional Track 1/Track 2 isolation, wrapped-gate non-bypassability, and scope non-promotion rules.",
     "for": "Scientists and developers"
   },
   {
     "group": "check",
-    "title": "Master Stage-0 Gate Topology verification receipt (DEC-150 / DEC-159 / DEC-161 / DEC-163 shadow mode)",
+    "title": "Master Stage-0 Gate Topology verification receipt (through DEC-166, shadow mode)",
     "path": "data/extracted/stage0_master_gate_topology_verification_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (DEC-150 / DEC-159 / DEC-161 / DEC-163), confirming acyclic 27-gate DAG integrity (including Gate 52 / GATE-46-ONULL), 12-design registry parity, 43-rule graveyard parity, bidirectional disk/inline-IIP gate coverage, frozen wetlab_contract.py SHA-256 invariance, and 39/39 cross-envelope shadow bundle checks under -B and -O -B.",
+    "what": "Deterministic verification receipt for the read-only shadow-mode Master Stage-0 Gate Topology (through DEC-166), confirming acyclic 27-gate DAG integrity (including Gate 52 / GATE-46-ONULL), 12-design registry parity, 44-rule graveyard parity, bidirectional disk/inline-IIP gate coverage, frozen wetlab_contract.py SHA-256 invariance, and 39/39 cross-envelope shadow bundle checks under -B and -O -B.",
     "for": "Scientists and developers"
   },
   {
@@ -653,7 +653,7 @@
     "path": "data/extracted/iip0078_pw_base_scale_rank_invariance_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt (IIP-0078 / DEC-160, 15/15 checks) pinning the 15-point declared [0.05, 0.12] grid, 37-point exploratory [0.02, 0.20] grid, zero-gap continuous interval proof across all 479 feasible stacks, and live-verified lower crossover pw_crit = 0.003995.",
+    "what": "Deterministic verification receipt (IIP-0078 / DEC-160, 15/15 checks) pinning the 15-point declared [0.05, 0.12] grid, 37-point exploratory [0.02, 0.20] grid, zero-gap continuous interval proof across all 479 competing feasible stacks (of 480 feasible), and live-verified lower crossover pw_crit = 0.003995 (verified down to pw_crit + 1e-5 = 0.0040046).",
     "for": "Scientists and developers"
   },
   {
@@ -662,7 +662,7 @@
     "path": "data/extracted/iip0080_shared_switch_promoter_phi_sensitivity_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt (IIP-0080 / DEC-162 / GY-042, 39/39 checks, +0.00 pp live odds) pinning direct DNA sequence-identity verification of 300-bp PGK1_300 (70.0% GC, 38 CpGs) across Track 2 v2 switches, exact phi_inc in [0, 1] and companion all-couplings comonotone bounds across all 10 non-AE Model 1b scenarios, and additive paired-clone G48-02 shadow self-tests.",
+    "what": "Deterministic verification receipt (IIP-0080 / DEC-162 / GY-042, 39/39 checks, +0.00 pp live odds) pinning direct DNA sequence-identity verification of 300-bp PGK1_300 (70.0% GC, 38 CpGs) across Track 2 v2 switches, exact phi_inc in [0, 1], maximum within-model mixing and nested H1-H3 comparisons with fixed H4 across all 10 non-AE Model 1b scenarios, and additive paired-clone G48-02 shadow self-tests.",
     "for": "Scientists and developers"
   },
   {
@@ -752,7 +752,7 @@
     "path": "data/extracted/ws3_public_section9p1_metadata.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "CC BY 4.0 public safe-harbor registry metadata for OSH-1/OSH-2 zero-core-CpG loci, 7 locked single-unit donors, complete 4-allele diploid occupancy map, and 100% human OpenSwitch-2 (IIP-0074; zero raw AlphaGenome 2 numeric predictions).",
+    "what": "CC BY 4.0 public safe-harbor registry metadata for candidate OSH-1/OSH-2 diploid safe harbors (zero-core-CpG PD4 CTCF insulators), 7 locked single-unit donors, complete 4-allele diploid occupancy map, and 100% human OpenSwitch-2 (IIP-0074; zero raw AlphaGenome 2 numeric predictions).",
     "for": "Scientists and developers"
   },
   {
@@ -815,7 +815,7 @@
     "path": "scripts/verify_iip0078_pw_base_scale_rank_invariance.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Zero-assert pure-stdlib verifier (15/15 checks) replaying scripts/rank_islet1_stacks.py read-only across [0.05, 0.12] and [0.02, 0.20] and proving continuous rank-1 invariance over all 479 feasible stacks down to pw_crit = 0.003995.",
+    "what": "Zero-assert pure-stdlib verifier (15/15 checks) replaying scripts/rank_islet1_stacks.py read-only across [0.05, 0.12] and [0.02, 0.20] and proving continuous rank-1 invariance over all 479 competing feasible stacks (of 480 feasible) down to pw_crit + 1e-5 = 0.0040046 (bisection crossover 0.003995).",
     "for": "Scientists and developers"
   },
   {
@@ -824,7 +824,7 @@
     "path": "scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Zero-assert pure-stdlib verifier (39/39 checks) replaying frozen scripts/verify_track2_v2_open80.py read-only across phi_inc in [0, 1] and all-couplings comonotone bounds, auditing PGK1_300 / PD4 / BGH_PA sequence identity, and validating additive disaggregated per-layer paired-clone G48-02 reporting.",
+    "what": "Zero-assert pure-stdlib verifier (39/39 checks) replaying frozen scripts/verify_track2_v2_open80.py read-only across phi_inc in [0, 1] and comparing maximum within-model mixing with nested H1-H3 outcomes at fixed H4, auditing PGK1_300 / PD4 / BGH_PA sequence identity, and validating additive disaggregated per-layer paired-clone G48-02 reporting.",
     "for": "Scientists and developers"
   },
   {
@@ -856,7 +856,7 @@
   },
   {
     "group": "trust",
-    "title": "Master Stage-0 Gate Topology verifier script (DEC-150 / DEC-159 / DEC-161 / DEC-163 / DEC-165)",
+    "title": "Master Stage-0 Gate Topology verifier script (through DEC-166)",
     "path": "scripts/verify_stage0_master_gate_topology.py",
     "license": "Apache-2.0",
     "format": "Python",
