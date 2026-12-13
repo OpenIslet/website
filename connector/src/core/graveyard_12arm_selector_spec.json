@@ -2,12 +2,21 @@
   "authority_scope": "READ_ONLY_STAGED_PATCH_SPECIFICATION",
   "current_live_state_observed": {
     "check_against_graveyard_design_enum": [
+      "Open-S",
+      "Open-N",
+      "Open-C",
+      "Open-M",
+      "O-miR-Open",
+      "Arm-Z-Open-EP",
       "A",
       "B",
-      "X"
+      "X",
+      "Y",
+      "D",
+      "Z"
     ],
-    "check_against_graveyard_design_enum_count": 3,
-    "discoverable_vs_executable_selector_gap_present": true,
+    "check_against_graveyard_design_enum_count": 12,
+    "discoverable_vs_executable_selector_gap_present": false,
     "get_blueprint_overview_design_enum": [
       "Open-S",
       "Open-N",
@@ -25,8 +34,8 @@
     "get_blueprint_overview_design_enum_count": 12,
     "target_source_sha256_pins": {
       "connector/src/core/blueprint.ts": "787003e8e02686560019dd603b91809d754b3471a790d62827c4c47b66c114d8",
-      "connector/src/core/graveyard.ts": "aa5dce8564440a574ae60b2259a509f5f9cc9b3208b4d0784e0c08b992e3b11c",
-      "connector/src/server.ts": "28eca293b962a35a26c0176f1612b625e8e872b07514760dffe6333d18552f27"
+      "connector/src/core/graveyard.ts": "f9efe4e14d29f3e9990106683b1b4e23f64e0d134e5c421e275f4e96a452eb89",
+      "connector/src/server.ts": "7eeae9906871a385a9ba6ae38ae5efa19b10214f69ceec8269b91e0edf4fdedd"
     },
     "website_audit_available": true
   },
@@ -56,13 +65,13 @@
       "target_symbol": "get_prelab_checks (new read-only tool)"
     }
   ],
-  "portable_payload_sha256": "a0cd270fb911312fece5b3677262d97656b987ff65b274768aa663fea844f481",
-  "projection_sha256": "647a9e7c0474c84734f0a1ae7abcad451b500ba24e4253299d8f54d9c5467365",
+  "portable_payload_sha256": "296f70a1a6f7ef591603bd112d6e19ae238dee7086ce60d3597e3aba3fbee1e8",
+  "projection_sha256": "9887c1d9a54723a4650c68a2c052e838f392f85a165a262f7b199f52665bb415",
   "registry_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
   "release_authorizing": false,
   "release_generation": "gen-post-audit-dec-167-2ef08257efff",
   "schema_version": "openislet_connector_graveyard_12arm_selector_spec_v1.0.0",
-  "snapshot_portable_sha256": "076977543f4621ecf9999d1d2963b2cfe76d14c4fa36b84eb3b71055b04e27a8",
+  "snapshot_portable_sha256": "e8753e7671d5a11d805ef6cd7df31380ac01881d814fd69f7c67d3a6af19533b",
   "study_denominator_non_conflation_contract": {
     "ceg_empirical_primary_studies": 1230,
     "ceg_studies": 1259,
@@ -355,9 +364,18 @@
       ]
     },
     "before_enum": [
+      "Open-S",
+      "Open-N",
+      "Open-C",
+      "Open-M",
+      "O-miR-Open",
+      "Arm-Z-Open-EP",
       "A",
       "B",
-      "X"
+      "X",
+      "Y",
+      "D",
+      "Z"
     ],
     "mixed_offgrid_design_with_grid_modules_policy": "REFUSE_EXPLICIT_ERROR: passing combinatorial-grid `modules` alongside an off-grid published `design` MUST return an explicit isError problem response rather than silently ignoring `modules` or fabricating a 6-axis grid score.",
     "normalizer_function": "resolvePublishedDesign (reused from connector/src/core/blueprint.ts)",

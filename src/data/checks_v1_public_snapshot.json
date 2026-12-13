@@ -2,7 +2,7 @@
   "authority_scope": "READ_ONLY_STAGE7_UNIFIED_IMMUTABLE_PUBLIC_SNAPSHOT",
   "claim_records": [
     {
-      "assessment_key": "7b6a02607246ae7c268bad2d1cfe62b51216715cd42f4d8a4c54eaf5bb49547a",
+      "assessment_key": "30b175020a5711636e56841077605d6a4d1791a683cef67198b460bc9657f693",
       "assessment_spec": {
         "applicability_spec": {
           "scope": "all_blueprint_registry_source_pins"
@@ -52,7 +52,7 @@
       },
       "evidence_payload": {
         "assertion_kind": "digest_pin_match",
-        "assessed_run_key": "fbc69b9049c832487bd35798ca6211373a7b74735f6a64f6d3df2d3d7049db9e",
+        "assessed_run_key": "c89247b3231b46aa106d954c397aae03973f7be1f720b3a9c0c8d7b04b2b808e",
         "biological_product_behavior_established": false,
         "checked_object_count": 13,
         "contradiction_count": 0,
@@ -154,7 +154,7 @@
           "data/protocols/blueprint_spec_registry.json": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
           "data/protocols/stage0_master_gate_topology_v0.9.1.json": "723743cb157bf736e25e8cc85cbd01b266b06cd7e869c64b647b85bf4cb4ffac",
           "data/protocols/wave6_canonical_arm_manifest.json": "0a051b69687bd791feeaf55e97c07d993e27cdd7c453e6e3b67b599d243a4235",
-          "manifest.json": "86ec8a1d313cc1108710da7fa2d7ecddea3def8df6767f398e3d4d092b30de18"
+          "manifest.json": "6b1960576d8263aa3ba6fb5fa114ae7d1e004f32a0e435dfb271cbb7c95554f0"
         },
         "reference_snapshots": {},
         "units": {
@@ -202,7 +202,7 @@
         "text_lint_hits": [],
         "withdrawn_node_ids": []
       },
-      "run_key": "fbc69b9049c832487bd35798ca6211373a7b74735f6a64f6d3df2d3d7049db9e",
+      "run_key": "c89247b3231b46aa106d954c397aae03973f7be1f720b3a9c0c8d7b04b2b808e",
       "schema_version": "openislet_checks_claim_v1.0.0",
       "state": {
         "applicability": "required_applicable",
@@ -403,7 +403,7 @@
       }
     },
     {
-      "assessment_key": "b5a697c2a4b9cf9c4a143415bce2e8c0dcbe4eacbabf1763c3b2237d83ec3617",
+      "assessment_key": "748c486f901a0847ac59bc10591fde5e9dde56caa45cf0b64f378a8cb3345eb4",
       "assessment_spec": {
         "applicability_spec": {
           "scope": "cross_surface_decision_tags"
@@ -437,7 +437,7 @@
       },
       "evidence_payload": {
         "assertion_kind": "specification_contradiction",
-        "assessed_run_key": "89ca648db4520a7caadf679667865b1e3d159d3b8e6f0be6ee4ae8ec5b6a1ab8",
+        "assessed_run_key": "72f2c7f9f05f43608fb64f9ec7c4b945b181fceaf86df18d4385c22f4a5aaf44",
         "biological_product_behavior_established": false,
         "checked_object_count": 6,
         "contradiction_count": 6,
@@ -534,7 +534,7 @@
           "docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md": "8980d433ef953f69ae25fabdf99c8ab981feb57293f998d172357aa22459c9b5",
           "docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md": "4316989a53a1ee58be81f4c7f1b7093f81cea408b836146f42f7ae9b3171179d",
           "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md": "8d74bdd70cc42e7f9343d4e7e9874137fa91b613898c7dbcf884e2bbb87a7aff",
-          "manifest.json": "86ec8a1d313cc1108710da7fa2d7ecddea3def8df6767f398e3d4d092b30de18"
+          "manifest.json": "6b1960576d8263aa3ba6fb5fa114ae7d1e004f32a0e435dfb271cbb7c95554f0"
         },
         "reference_snapshots": {},
         "units": {
@@ -548,9 +548,9 @@
         {
           "display_note": "Public-bundle contradiction: 4 public-bundle document(s) (ISLET-1-BLUEPRINT.md, README.md, docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md, docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md) reference DEC-167, while 6/6 public-bundle release/registry/topology/banner declaration surfaces still declare DEC-166 (ISLET-1-BLUEPRINT.md (banner latest decision), README.md (banner latest decision), data/extracted/documentation_facts_v0.8.0.json, data/extracted/stage0_master_gate_topology_verification_v0.9.1.json, data/protocols/blueprint_spec_registry.json, data/protocols/stage0_master_gate_topology_v0.9.1.json).",
           "finding": "contradicts_spec",
-          "finding_id": "CLM-S4-CONTRA-01-DEC166-167:b5a697c2a4b9",
-          "origin_assessment_key": "b5a697c2a4b9cf9c4a143415bce2e8c0dcbe4eacbabf1763c3b2237d83ec3617",
-          "origin_run_key": "89ca648db4520a7caadf679667865b1e3d159d3b8e6f0be6ee4ae8ec5b6a1ab8",
+          "finding_id": "CLM-S4-CONTRA-01-DEC166-167:748c486f901a",
+          "origin_assessment_key": "748c486f901a0847ac59bc10591fde5e9dde56caa45cf0b64f378a8cb3345eb4",
+          "origin_run_key": "72f2c7f9f05f43608fb64f9ec7c4b945b181fceaf86df18d4385c22f4a5aaf44",
           "status": "OPEN"
         }
       ],
@@ -663,7 +663,7 @@
         "text_lint_hits": [],
         "withdrawn_node_ids": []
       },
-      "run_key": "89ca648db4520a7caadf679667865b1e3d159d3b8e6f0be6ee4ae8ec5b6a1ab8",
+      "run_key": "72f2c7f9f05f43608fb64f9ec7c4b945b181fceaf86df18d4385c22f4a5aaf44",
       "schema_version": "openislet_checks_claim_v1.0.0",
       "state": {
         "applicability": "required_applicable",
@@ -1090,7 +1090,7 @@
       }
     },
     {
-      "assessment_key": "d095da3de54d3ebce87c311d463b6c3f0e6065ee3d3f6dbed75a6a97819e5071",
+      "assessment_key": "21ff0594d442dd9aeaa661bc652117c76082cc70e51e7689051985d8690a434f",
       "assessment_spec": {
         "applicability_spec": {
           "scope": "public_export_privacy_guard"
@@ -1123,7 +1123,7 @@
       },
       "evidence_payload": {
         "assertion_kind": "allowlist_contract_check",
-        "assessed_run_key": "7b50c4a20eb5e9d086023233ab9d6fa1682b52c3133534bc719e10afbc262db0",
+        "assessed_run_key": "cd40748aca16da8660733ad88f8120ff7db09783c0e9a38f600c17e1dad172fe",
         "biological_product_behavior_established": false,
         "checked_object_count": 39,
         "contradiction_count": 1,
@@ -1196,7 +1196,7 @@
           "tests/test_round3_supporting_boundaries.py"
         ],
         "raw_source_digests": {
-          "manifest.json": "86ec8a1d313cc1108710da7fa2d7ecddea3def8df6767f398e3d4d092b30de18",
+          "manifest.json": "6b1960576d8263aa3ba6fb5fa114ae7d1e004f32a0e435dfb271cbb7c95554f0",
           "scripts/generate_release_manifest.py": "b8b7bc58031c6abcfedaf42ee610d5cd62b22451cfad6d1bfc5619579587cb08",
           "tests/test_round3_supporting_boundaries.py": "53222c61d1a3a3c07d5ee8636282236c82d1f85973464d2d725bb658cd6ede08"
         },
@@ -1212,9 +1212,9 @@
         {
           "display_note": "PUBLIC_PACKAGE_INCLUDED_PATHS in scripts/generate_release_manifest.py has 38 entries (omitting ['.github/workflows/ci.yml'] vs manifest.json's 39 entries; extra in py: []), while tests/test_round3_supporting_boundaries.py has 1 active verify_public_bundle_privacy_guard() caller(s) passing PUBLIC_PACKAGE_INCLUDED_PATHS.",
           "finding": "contradicts_spec",
-          "finding_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:d095da3de54d",
-          "origin_assessment_key": "d095da3de54d3ebce87c311d463b6c3f0e6065ee3d3f6dbed75a6a97819e5071",
-          "origin_run_key": "7b50c4a20eb5e9d086023233ab9d6fa1682b52c3133534bc719e10afbc262db0",
+          "finding_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:21ff0594d442",
+          "origin_assessment_key": "21ff0594d442dd9aeaa661bc652117c76082cc70e51e7689051985d8690a434f",
+          "origin_run_key": "cd40748aca16da8660733ad88f8120ff7db09783c0e9a38f600c17e1dad172fe",
           "status": "OPEN"
         }
       ],
@@ -1264,7 +1264,7 @@
         "text_lint_hits": [],
         "withdrawn_node_ids": []
       },
-      "run_key": "7b50c4a20eb5e9d086023233ab9d6fa1682b52c3133534bc719e10afbc262db0",
+      "run_key": "cd40748aca16da8660733ad88f8120ff7db09783c0e9a38f600c17e1dad172fe",
       "schema_version": "openislet_checks_claim_v1.0.0",
       "state": {
         "applicability": "required_applicable",
@@ -5723,7 +5723,7 @@
     "stage6_claims": 3,
     "total_claims": 28
   },
-  "content_integrity_sha256": "8004cb95007629721299f1175d9f5bceb5b849e47e0724454b1a68e2786fafcb",
+  "content_integrity_sha256": "4e852e4b6a909624797e0f46739937cfdc99681f71ab916185c5b153356a4094",
   "cross_surface_coherence": {
     "bundle_validation": {
       "active_generation": "gen-post-audit-dec-167-2ef08257efff",
@@ -5767,7 +5767,7 @@
       ],
       "live_odds_delta_pp": 0.0,
       "odds_snapshot_sha256": "d77c46aacf7e1e419ac679f4f00e59a238d424d79a0ee824137129c65fd7f13b",
-      "projection_sha256": "647a9e7c0474c84734f0a1ae7abcad451b500ba24e4253299d8f54d9c5467365",
+      "projection_sha256": "9887c1d9a54723a4650c68a2c052e838f392f85a165a262f7b199f52665bb415",
       "registry_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
       "release_authorizing": false,
       "release_generation": "gen-post-audit-dec-167-2ef08257efff",
@@ -6166,7 +6166,7 @@
       "claims": [
         {
           "as_of_date": "2026-12-12",
-          "assessment_key": "7b6a02607246ae7c268bad2d1cfe62b51216715cd42f4d8a4c54eaf5bb49547a",
+          "assessment_key": "30b175020a5711636e56841077605d6a4d1791a683cef67198b460bc9657f693",
           "claim_id": "CLM-S4-EXACT-REG-PINS-001",
           "claim_statement": "All 13/13 source_sha256 pins in data/protocols/blueprint_spec_registry.json match live on-disk bytes and manifest.json (13/13 matched).",
           "context_horizon": "Static post-audit working-tree snapshot",
@@ -6204,7 +6204,7 @@
             "data/protocols/wave6_canonical_arm_manifest.json",
             "manifest.json"
           ],
-          "run_key": "fbc69b9049c832487bd35798ca6211373a7b74735f6a64f6d3df2d3d7049db9e",
+          "run_key": "c89247b3231b46aa106d954c397aae03973f7be1f720b3a9c0c8d7b04b2b808e",
           "state": {
             "applicability": "required_applicable",
             "authority": "non_authorizing_record",
@@ -7015,7 +7015,7 @@
         },
         {
           "as_of_date": "2026-12-12",
-          "assessment_key": "b5a697c2a4b9cf9c4a143415bce2e8c0dcbe4eacbabf1763c3b2237d83ec3617",
+          "assessment_key": "748c486f901a0847ac59bc10591fde5e9dde56caa45cf0b64f378a8cb3345eb4",
           "claim_id": "CLM-S4-CONTRA-01-DEC166-167",
           "claim_statement": "CONTRADICTION-01: Public-bundle documents (ISLET-1-BLUEPRINT.md, README.md, docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md, docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md) reference DEC-167, while 6/6 public release/banner/registry/topology declaration surfaces lag (DEC-166).",
           "context_horizon": "Live post-audit working tree",
@@ -7034,7 +7034,7 @@
           "odds_mutation_permitted": false,
           "open_adverse_count": 1,
           "open_adverse_finding_ids": [
-            "CLM-S4-CONTRA-01-DEC166-167:b5a697c2a4b9"
+            "CLM-S4-CONTRA-01-DEC166-167:748c486f901a"
           ],
           "owning_source": "data/protocols/blueprint_spec_registry.json",
           "primary_section": "unresolved_live_concerns",
@@ -7050,7 +7050,7 @@
             "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md",
             "manifest.json"
           ],
-          "run_key": "89ca648db4520a7caadf679667865b1e3d159d3b8e6f0be6ee4ae8ec5b6a1ab8",
+          "run_key": "72f2c7f9f05f43608fb64f9ec7c4b945b181fceaf86df18d4385c22f4a5aaf44",
           "state": {
             "applicability": "required_applicable",
             "authority": "requires_independent_iip_review",
@@ -7161,7 +7161,7 @@
         },
         {
           "as_of_date": "2026-12-12",
-          "assessment_key": "d095da3de54d3ebce87c311d463b6c3f0e6065ee3d3f6dbed75a6a97819e5071",
+          "assessment_key": "21ff0594d442dd9aeaa661bc652117c76082cc70e51e7689051985d8690a434f",
           "claim_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML",
           "claim_statement": "CONTRADICTION-05: PUBLIC_PACKAGE_INCLUDED_PATHS in scripts/generate_release_manifest.py lists 38 paths (omitting ['.github/workflows/ci.yml']; extra=[]) vs 39 paths in manifest.json while tests/test_round3_supporting_boundaries.py passes the Python constant to verify_public_bundle_privacy_guard().",
           "context_horizon": "Live post-audit working tree",
@@ -7179,7 +7179,7 @@
           "odds_mutation_permitted": false,
           "open_adverse_count": 1,
           "open_adverse_finding_ids": [
-            "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:d095da3de54d"
+            "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:21ff0594d442"
           ],
           "owning_source": "scripts/generate_release_manifest.py",
           "primary_section": "unresolved_live_concerns",
@@ -7188,7 +7188,7 @@
             "scripts/generate_release_manifest.py",
             "tests/test_round3_supporting_boundaries.py"
           ],
-          "run_key": "7b50c4a20eb5e9d086023233ab9d6fa1682b52c3133534bc719e10afbc262db0",
+          "run_key": "cd40748aca16da8660733ad88f8120ff7db09783c0e9a38f600c17e1dad172fe",
           "state": {
             "applicability": "required_applicable",
             "authority": "requires_independent_iip_review",
@@ -7848,7 +7848,7 @@
           "claims": [
             {
               "as_of_date": "2026-12-12",
-              "assessment_key": "b5a697c2a4b9cf9c4a143415bce2e8c0dcbe4eacbabf1763c3b2237d83ec3617",
+              "assessment_key": "748c486f901a0847ac59bc10591fde5e9dde56caa45cf0b64f378a8cb3345eb4",
               "claim_id": "CLM-S4-CONTRA-01-DEC166-167",
               "claim_statement": "CONTRADICTION-01: Public-bundle documents (ISLET-1-BLUEPRINT.md, README.md, docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md, docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md) reference DEC-167, while 6/6 public release/banner/registry/topology declaration surfaces lag (DEC-166).",
               "context_horizon": "Live post-audit working tree",
@@ -7867,7 +7867,7 @@
               "odds_mutation_permitted": false,
               "open_adverse_count": 1,
               "open_adverse_finding_ids": [
-                "CLM-S4-CONTRA-01-DEC166-167:b5a697c2a4b9"
+                "CLM-S4-CONTRA-01-DEC166-167:748c486f901a"
               ],
               "owning_source": "data/protocols/blueprint_spec_registry.json",
               "primary_section": "unresolved_live_concerns",
@@ -7883,7 +7883,7 @@
                 "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md",
                 "manifest.json"
               ],
-              "run_key": "89ca648db4520a7caadf679667865b1e3d159d3b8e6f0be6ee4ae8ec5b6a1ab8",
+              "run_key": "72f2c7f9f05f43608fb64f9ec7c4b945b181fceaf86df18d4385c22f4a5aaf44",
               "state": {
                 "applicability": "required_applicable",
                 "authority": "requires_independent_iip_review",
@@ -7994,7 +7994,7 @@
             },
             {
               "as_of_date": "2026-12-12",
-              "assessment_key": "d095da3de54d3ebce87c311d463b6c3f0e6065ee3d3f6dbed75a6a97819e5071",
+              "assessment_key": "21ff0594d442dd9aeaa661bc652117c76082cc70e51e7689051985d8690a434f",
               "claim_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML",
               "claim_statement": "CONTRADICTION-05: PUBLIC_PACKAGE_INCLUDED_PATHS in scripts/generate_release_manifest.py lists 38 paths (omitting ['.github/workflows/ci.yml']; extra=[]) vs 39 paths in manifest.json while tests/test_round3_supporting_boundaries.py passes the Python constant to verify_public_bundle_privacy_guard().",
               "context_horizon": "Live post-audit working tree",
@@ -8012,7 +8012,7 @@
               "odds_mutation_permitted": false,
               "open_adverse_count": 1,
               "open_adverse_finding_ids": [
-                "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:d095da3de54d"
+                "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:21ff0594d442"
               ],
               "owning_source": "scripts/generate_release_manifest.py",
               "primary_section": "unresolved_live_concerns",
@@ -8021,7 +8021,7 @@
                 "scripts/generate_release_manifest.py",
                 "tests/test_round3_supporting_boundaries.py"
               ],
-              "run_key": "7b50c4a20eb5e9d086023233ab9d6fa1682b52c3133534bc719e10afbc262db0",
+              "run_key": "cd40748aca16da8660733ad88f8120ff7db09783c0e9a38f600c17e1dad172fe",
               "state": {
                 "applicability": "required_applicable",
                 "authority": "requires_independent_iip_review",
@@ -8831,7 +8831,7 @@
   "odds_mutation_permitted": false,
   "package_id": "IIP-0084",
   "package_slug": "checks_v1",
-  "portable_payload_sha256": "076977543f4621ecf9999d1d2963b2cfe76d14c4fa36b84eb3b71055b04e27a8",
+  "portable_payload_sha256": "e8753e7671d5a11d805ef6cd7df31380ac01881d814fd69f7c67d3a6af19533b",
   "projection": {
     "coverage_counts": {
       "current": 24,
@@ -8849,10 +8849,10 @@
       "unassessable": {}
     },
     "live_odds_delta_pp": 0.0,
-    "projection_sha256": "647a9e7c0474c84734f0a1ae7abcad451b500ba24e4253299d8f54d9c5467365",
+    "projection_sha256": "9887c1d9a54723a4650c68a2c052e838f392f85a165a262f7b199f52665bb415",
     "public_rows": [
       {
-        "assessment_key": "7b6a02607246ae7c268bad2d1cfe62b51216715cd42f4d8a4c54eaf5bb49547a",
+        "assessment_key": "30b175020a5711636e56841077605d6a4d1791a683cef67198b460bc9657f693",
         "claim_id": "CLM-S4-EXACT-REG-PINS-001",
         "claim_statement": "All 13/13 source_sha256 pins in data/protocols/blueprint_spec_registry.json match live on-disk bytes and manifest.json (13/13 matched).",
         "evidence_type": "exact_assertion",
@@ -8864,7 +8864,7 @@
         "next_review_decision": "Release-bundle specification integrity freeze (non-authorizing for lab/clinical)",
         "open_adverse_findings": [],
         "owning_source": "data/protocols/blueprint_spec_registry.json",
-        "run_key": "fbc69b9049c832487bd35798ca6211373a7b74735f6a64f6d3df2d3d7049db9e",
+        "run_key": "c89247b3231b46aa106d954c397aae03973f7be1f720b3a9c0c8d7b04b2b808e",
         "state": {
           "applicability": "required_applicable",
           "authority": "non_authorizing_record",
@@ -8908,7 +8908,7 @@
         }
       },
       {
-        "assessment_key": "b5a697c2a4b9cf9c4a143415bce2e8c0dcbe4eacbabf1763c3b2237d83ec3617",
+        "assessment_key": "748c486f901a0847ac59bc10591fde5e9dde56caa45cf0b64f378a8cb3345eb4",
         "claim_id": "CLM-S4-CONTRA-01-DEC166-167",
         "claim_statement": "CONTRADICTION-01: Public-bundle documents (ISLET-1-BLUEPRINT.md, README.md, docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md, docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md) reference DEC-167, while 6/6 public release/banner/registry/topology declaration surfaces lag (DEC-166).",
         "evidence_type": "exact_assertion",
@@ -8922,14 +8922,14 @@
           {
             "display_note": "Public-bundle contradiction: 4 public-bundle document(s) (ISLET-1-BLUEPRINT.md, README.md, docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md, docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md) reference DEC-167, while 6/6 public-bundle release/registry/topology/banner declaration surfaces still declare DEC-166 (ISLET-1-BLUEPRINT.md (banner latest decision), README.md (banner latest decision), data/extracted/documentation_facts_v0.8.0.json, data/extracted/stage0_master_gate_topology_verification_v0.9.1.json, data/protocols/blueprint_spec_registry.json, data/protocols/stage0_master_gate_topology_v0.9.1.json).",
             "finding": "contradicts_spec",
-            "finding_id": "CLM-S4-CONTRA-01-DEC166-167:b5a697c2a4b9",
-            "origin_assessment_key": "b5a697c2a4b9cf9c4a143415bce2e8c0dcbe4eacbabf1763c3b2237d83ec3617",
-            "origin_run_key": "89ca648db4520a7caadf679667865b1e3d159d3b8e6f0be6ee4ae8ec5b6a1ab8",
+            "finding_id": "CLM-S4-CONTRA-01-DEC166-167:748c486f901a",
+            "origin_assessment_key": "748c486f901a0847ac59bc10591fde5e9dde56caa45cf0b64f378a8cb3345eb4",
+            "origin_run_key": "72f2c7f9f05f43608fb64f9ec7c4b945b181fceaf86df18d4385c22f4a5aaf44",
             "status": "OPEN"
           }
         ],
         "owning_source": "data/protocols/blueprint_spec_registry.json",
-        "run_key": "89ca648db4520a7caadf679667865b1e3d159d3b8e6f0be6ee4ae8ec5b6a1ab8",
+        "run_key": "72f2c7f9f05f43608fb64f9ec7c4b945b181fceaf86df18d4385c22f4a5aaf44",
         "state": {
           "applicability": "required_applicable",
           "authority": "requires_independent_iip_review",
@@ -9022,7 +9022,7 @@
         }
       },
       {
-        "assessment_key": "d095da3de54d3ebce87c311d463b6c3f0e6065ee3d3f6dbed75a6a97819e5071",
+        "assessment_key": "21ff0594d442dd9aeaa661bc652117c76082cc70e51e7689051985d8690a434f",
         "claim_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML",
         "claim_statement": "CONTRADICTION-05: PUBLIC_PACKAGE_INCLUDED_PATHS in scripts/generate_release_manifest.py lists 38 paths (omitting ['.github/workflows/ci.yml']; extra=[]) vs 39 paths in manifest.json while tests/test_round3_supporting_boundaries.py passes the Python constant to verify_public_bundle_privacy_guard().",
         "evidence_type": "exact_assertion",
@@ -9035,14 +9035,14 @@
           {
             "display_note": "PUBLIC_PACKAGE_INCLUDED_PATHS in scripts/generate_release_manifest.py has 38 entries (omitting ['.github/workflows/ci.yml'] vs manifest.json's 39 entries; extra in py: []), while tests/test_round3_supporting_boundaries.py has 1 active verify_public_bundle_privacy_guard() caller(s) passing PUBLIC_PACKAGE_INCLUDED_PATHS.",
             "finding": "contradicts_spec",
-            "finding_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:d095da3de54d",
-            "origin_assessment_key": "d095da3de54d3ebce87c311d463b6c3f0e6065ee3d3f6dbed75a6a97819e5071",
-            "origin_run_key": "7b50c4a20eb5e9d086023233ab9d6fa1682b52c3133534bc719e10afbc262db0",
+            "finding_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:21ff0594d442",
+            "origin_assessment_key": "21ff0594d442dd9aeaa661bc652117c76082cc70e51e7689051985d8690a434f",
+            "origin_run_key": "cd40748aca16da8660733ad88f8120ff7db09783c0e9a38f600c17e1dad172fe",
             "status": "OPEN"
           }
         ],
         "owning_source": "scripts/generate_release_manifest.py",
-        "run_key": "7b50c4a20eb5e9d086023233ab9d6fa1682b52c3133534bc719e10afbc262db0",
+        "run_key": "cd40748aca16da8660733ad88f8120ff7db09783c0e9a38f600c17e1dad172fe",
         "state": {
           "applicability": "required_applicable",
           "authority": "requires_independent_iip_review",
@@ -9832,7 +9832,7 @@
     "unknown_applicability_count": 0,
     "what_is_still_unresolved": [
       {
-        "assessment_key": "b5a697c2a4b9cf9c4a143415bce2e8c0dcbe4eacbabf1763c3b2237d83ec3617",
+        "assessment_key": "748c486f901a0847ac59bc10591fde5e9dde56caa45cf0b64f378a8cb3345eb4",
         "claim_id": "CLM-S4-CONTRA-01-DEC166-167",
         "claim_statement": "CONTRADICTION-01: Public-bundle documents (ISLET-1-BLUEPRINT.md, README.md, docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md, docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md) reference DEC-167, while 6/6 public release/banner/registry/topology declaration surfaces lag (DEC-166).",
         "evidence_type": "exact_assertion",
@@ -9846,14 +9846,14 @@
           {
             "display_note": "Public-bundle contradiction: 4 public-bundle document(s) (ISLET-1-BLUEPRINT.md, README.md, docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md, docs/GATE-51-CD47-PHAGOCYTOSIS-WAIVER-GOVERNANCE-AND-NONWAIVABLE-PHAGOCYTOSIS-PROTOCOL.md) reference DEC-167, while 6/6 public-bundle release/registry/topology/banner declaration surfaces still declare DEC-166 (ISLET-1-BLUEPRINT.md (banner latest decision), README.md (banner latest decision), data/extracted/documentation_facts_v0.8.0.json, data/extracted/stage0_master_gate_topology_verification_v0.9.1.json, data/protocols/blueprint_spec_registry.json, data/protocols/stage0_master_gate_topology_v0.9.1.json).",
             "finding": "contradicts_spec",
-            "finding_id": "CLM-S4-CONTRA-01-DEC166-167:b5a697c2a4b9",
-            "origin_assessment_key": "b5a697c2a4b9cf9c4a143415bce2e8c0dcbe4eacbabf1763c3b2237d83ec3617",
-            "origin_run_key": "89ca648db4520a7caadf679667865b1e3d159d3b8e6f0be6ee4ae8ec5b6a1ab8",
+            "finding_id": "CLM-S4-CONTRA-01-DEC166-167:748c486f901a",
+            "origin_assessment_key": "748c486f901a0847ac59bc10591fde5e9dde56caa45cf0b64f378a8cb3345eb4",
+            "origin_run_key": "72f2c7f9f05f43608fb64f9ec7c4b945b181fceaf86df18d4385c22f4a5aaf44",
             "status": "OPEN"
           }
         ],
         "owning_source": "data/protocols/blueprint_spec_registry.json",
-        "run_key": "89ca648db4520a7caadf679667865b1e3d159d3b8e6f0be6ee4ae8ec5b6a1ab8",
+        "run_key": "72f2c7f9f05f43608fb64f9ec7c4b945b181fceaf86df18d4385c22f4a5aaf44",
         "state": {
           "applicability": "required_applicable",
           "authority": "requires_independent_iip_review",
@@ -9946,7 +9946,7 @@
         }
       },
       {
-        "assessment_key": "d095da3de54d3ebce87c311d463b6c3f0e6065ee3d3f6dbed75a6a97819e5071",
+        "assessment_key": "21ff0594d442dd9aeaa661bc652117c76082cc70e51e7689051985d8690a434f",
         "claim_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML",
         "claim_statement": "CONTRADICTION-05: PUBLIC_PACKAGE_INCLUDED_PATHS in scripts/generate_release_manifest.py lists 38 paths (omitting ['.github/workflows/ci.yml']; extra=[]) vs 39 paths in manifest.json while tests/test_round3_supporting_boundaries.py passes the Python constant to verify_public_bundle_privacy_guard().",
         "evidence_type": "exact_assertion",
@@ -9959,14 +9959,14 @@
           {
             "display_note": "PUBLIC_PACKAGE_INCLUDED_PATHS in scripts/generate_release_manifest.py has 38 entries (omitting ['.github/workflows/ci.yml'] vs manifest.json's 39 entries; extra in py: []), while tests/test_round3_supporting_boundaries.py has 1 active verify_public_bundle_privacy_guard() caller(s) passing PUBLIC_PACKAGE_INCLUDED_PATHS.",
             "finding": "contradicts_spec",
-            "finding_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:d095da3de54d",
-            "origin_assessment_key": "d095da3de54d3ebce87c311d463b6c3f0e6065ee3d3f6dbed75a6a97819e5071",
-            "origin_run_key": "7b50c4a20eb5e9d086023233ab9d6fa1682b52c3133534bc719e10afbc262db0",
+            "finding_id": "CLM-S4-CONTRA-05-ALLOWLIST-CI-YML:21ff0594d442",
+            "origin_assessment_key": "21ff0594d442dd9aeaa661bc652117c76082cc70e51e7689051985d8690a434f",
+            "origin_run_key": "cd40748aca16da8660733ad88f8120ff7db09783c0e9a38f600c17e1dad172fe",
             "status": "OPEN"
           }
         ],
         "owning_source": "scripts/generate_release_manifest.py",
-        "run_key": "7b50c4a20eb5e9d086023233ab9d6fa1682b52c3133534bc719e10afbc262db0",
+        "run_key": "cd40748aca16da8660733ad88f8120ff7db09783c0e9a38f600c17e1dad172fe",
         "state": {
           "applicability": "required_applicable",
           "authority": "requires_independent_iip_review",
@@ -10803,16 +10803,16 @@
     "traffic_light_totals_permitted": false
   },
   "upstream_freshness_and_pins": {
-    "public_reproducible_stage1_payload_sha256": "f9a56fd6c68c21589ac8789d30fabdb46ce1939582470190505eaab5f657841a",
+    "public_reproducible_stage1_payload_sha256": "607cc06ae2d864da7478743950be238e2b51d384300397ae9e5f6f5bea2ba143",
     "registry_disk_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
     "registry_source_pins_verified": 13,
     "stage1_live_fasta_files_verified": 14,
     "stage1_live_source_drift_count": 0,
     "stage1_public_source_files_verified": 28,
-    "stage4_public_claims_sha256": "de7a45006ce7e1aee2c2b024adf6766ad16d31f3371371b1c3c5ea960b7910bb",
-    "stage4_public_projection_sha256": "b11814f198d9a9da5b4db32547f3df657ea0d8670bcada53fca0c210ee476afb",
+    "stage4_public_claims_sha256": "ee54f0fa2f56b580b4867aba7b16c24d5fa11c9edcb99302bf64864693200416",
+    "stage4_public_projection_sha256": "185c9ab12d26042ffcdf8a869287fad91a21324d5d320e3f579614708d914bcb",
     "stage5_live_scripts_verified": 3,
     "stage5_portable_sha256": "7f5755798809afb4f8d71bb9aa136f8d97eb6bd728382f1eaf3da675735a213a",
-    "stage6_public_portable_payload_sha256": "3bcb11c82b335d679a11cd252340b7c003adec9a24eb0567c8dfdda3e0bfd959"
+    "stage6_public_portable_payload_sha256": "5fa9e3a8f650705400da406f1fc722414d04ab42337dc09be389fbe2640110ed"
   }
 }

@@ -1,10 +1,14 @@
 {
-  "generation": "gen-30028a27aeef4745",
+  "generation": "gen-a4e06243c9788491",
   "blueprintRelease": "v0.8.0",
-  "total": 1036,
-  "shippedInR2": 385,
-  "readable": 256,
+  "total": 1048,
+  "shippedInR2": 397,
+  "readable": 266,
   "entries": [
+    {
+      "path": "ISLET-1-BLUEPRINT.md",
+      "slug": "islet-1-blueprint"
+    },
     {
       "path": "docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md",
       "slug": "iip-0069-open-track-fto-clean-cure-architecture"
@@ -180,13 +184,6 @@
     {
       "path": "scripts/run_layer5_personalized_patient_compiler.py",
       "slug": "run-layer5-personalized-patient-compiler"
-    }
-  ],
-  "pendingR2": [
-    {
-      "path": "ISLET-1-BLUEPRINT.md",
-      "slug": "islet-1-blueprint",
-      "modifiedFromR2": true
     }
   ]
 }
