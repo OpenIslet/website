@@ -271,6 +271,24 @@
   },
   {
     "group": "read",
+    "title": "IIP-0084 dossier: Claim-level pre-lab verification ledger, zero-GPU P0 checks & /checks v1",
+    "path": "docs/IIP-0084-CHECKS-V1-CLAIM-LEVEL-VERIFICATION-LEDGER.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Full IIP-0084 specification (DEC-168; +0.00 pp live odds, 0 new gates, 0.0 USD GPU, release_authorizing = false) detailing the claim-level Draft 2020-12 schema, 10 refusal cases, 4 zero-GPU P0 checks, Stage-5 transport verification, 3 worked retrospective clinical cases, and /checks v1 publication contract.",
+    "for": "Scientists and reviewers"
+  },
+  {
+    "group": "read",
+    "title": "OpenIslet pre-lab testing pipeline architecture",
+    "path": "docs/OPENISLET-PRELAB-TESTING-PIPELINE-ARCHITECTURE.md",
+    "license": "CC-BY-4.0",
+    "format": "Text (Markdown)",
+    "what": "Canonical architecture guide (IIP-0084 / DEC-168) explaining how OpenIslet separates exact checks, governance holds, conditional models, and clinical evidence across its pre-lab testing pipeline without claiming wet-lab clearance.",
+    "for": "Scientists, developers and curious readers"
+  },
+  {
+    "group": "read",
     "title": "Gate 46 protocol (GATE-46-FTO): Prospective low-IP open-access parallel Track 2 clearance & polymer-brush gate",
     "path": "docs/GATE-46-FTO-OPEN-TRACK-CLEARANCE-PROTOCOL.md",
     "license": "CC-BY-4.0",
@@ -757,6 +775,15 @@
   },
   {
     "group": "check",
+    "title": "IIP-0084 Stage-5 independent 3D insulin transport verification receipt",
+    "path": "data/extracted/iip0084_stage5_transport_verification.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Deterministic verification receipt (IIP-0084 / DEC-168; +0.00 pp, release_authorizing = false) confirming 18/18 independent transport checks across 4 exact analytic Fourier limits, 2 independent solvers (spectral + BDF2), 9 exact-rational DEC-134 full-trace adjudications, and the BPR-15 equal-half-time counterexample.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "check",
     "title": "Blueprint specification registry (machine-readable Open + Reference tracks)",
     "path": "data/protocols/blueprint_spec_registry.json",
     "license": "CC-BY-4.0",
@@ -852,6 +879,24 @@
     "license": "Apache-2.0",
     "format": "Python",
     "what": "Zero-assert pure-stdlib offline verifier (84/84 self-tests) replaying linear and Gotoh affine alignments across 58 pinned UniProtKB ortholog records and adjudicating Gate 51/52-reconciled Stage-0/Stage-3 shadow attestations.",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "IIP-0084 claim-level verification schema & P0 checks module",
+    "path": "scripts/checks_schema_v1.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Strict Draft 2020-12 JSON Schema, sticky adverse-concern lifecycle, Rule C3 provenance DAG, exact-rational DEC-134 washout adjudicator, and 4 zero-GPU P0 consistency checks backing openislet.org/checks (IIP-0084 / DEC-168).",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "trust",
+    "title": "IIP-0084 verifier script (Pre-lab /checks v1 schema, Stage-5 transport & hygiene)",
+    "path": "scripts/verify_iip0084_checks_v1.py",
+    "license": "Apache-2.0",
+    "format": "Python",
+    "what": "Zero-assert offline CLI verifier (IIP-0084 / DEC-168; +0.00 pp, 0.0 USD GPU) replaying Draft 2020-12 schema meta-validation, Stage-5 18/18 independent insulin transport verification, and AST/bytecode/Rule-C3 hygiene.",
     "for": "Scientists and developers"
   },
   {

@@ -23,7 +23,7 @@ const expect = (ok, what) => {
 const text = (r) => r.content.map((c) => c.text).join('\n');
 
 const { tools } = await client.listTools();
-expect(tools.length === 18, `lists 18 tools (${tools.map((t) => t.name).join(', ')})`);
+expect(tools.length === 19, `lists 19 tools (${tools.map((t) => t.name).join(', ')})`);
 
 let r = await client.callTool({ name: 'get_blueprint_overview', arguments: {} });
 expect(!r.isError && text(r).includes('Islet-1') && r.structuredContent?.counts?.studies === 642 && r.structuredContent?.counts?.ceg_studies === 1259 && text(r).includes('typed evidence records'), 'get_blueprint_overview answers in plain English');
@@ -42,6 +42,12 @@ expect(!r.isError && text(r).includes('pubmed.ncbi.nlm.nih.gov/38508139'), 'get_
 
 r = await client.callTool({ name: 'check_against_graveyard', arguments: { design: 'A' } });
 expect(!r.isError && r.structuredContent.triggered.map((t) => t.id).join() === 'GY-009,GY-010', 'check_against_graveyard gives Design A its two risks');
+
+r = await client.callTool({ name: 'check_against_graveyard', arguments: { design: 'Open-S' } });
+expect(!r.isError && r.structuredContent?.mode === 'off_grid_arm_lookup' && r.structuredContent?.combinatorial_grid_evaluated === false, 'check_against_graveyard handles off-grid arm Open-S honestly');
+
+r = await client.callTool({ name: 'get_prelab_checks', arguments: {} });
+expect(!r.isError && r.structuredContent?.package_id === 'IIP-0084' && r.structuredContent?.live_odds_delta_pp === 0 && r.structuredContent?.release_authorizing === false, 'get_prelab_checks serves IIP-0084 immutable /checks v1 snapshot');
 
 r = await client.callTool({ name: 'list_versions', arguments: {} });
 expect(!r.isError && firstLockText !== '' && text(r).includes(firstLockText), 'list_versions shows the first planned lock');

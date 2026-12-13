@@ -224,7 +224,7 @@
     {
       "name": "check_against_graveyard",
       "category": "read_only_anonymous",
-      "description": "The Idea Graveyard lists ideas that the evidence argues against (\"dead end\": a design scores zero in the model) or that carry a risk that needs a check. These are checks on paper, not lab results. Mode \"exact\" checks a design built from named modules (give design \"A\", \"B\" or \"X\", and/or a list of modules, and optionally the number of base edits); it evaluates the 10 combinatorial-grid rules (GY-001–GY-010) and leaves the remaining off-grid molecular/biophysical guardrails (GY-011–GY-044) to separate checks. Mode \"suggest\" takes an idea in words and returns the nearest rules across all entries, clearly labelled as suggestions, because words are not modules. Mode \"list\" shows every module and rule (tagged grid-evaluated vs off-grid). If mode is left out, it is chosen from what you give.",
+      "description": "The Idea Graveyard lists ideas that the evidence argues against (\"dead end\": a design scores zero in the model) or that carry a risk that needs a check. These are checks on paper, not lab results. Mode \"exact\" checks a core Layer-1 design built from named modules (design \"A\", \"B\" or \"X\", and/or a list of modules, and optionally base_edits) against the 10 combinatorial-grid rules (GY-001–GY-010); passing any of the 9 off-grid published designs (\"Open-S\", \"Open-N\", \"Open-C\", \"Open-M\", \"O-miR-Open\", \"Arm-Z-Open-EP\", \"Y\", \"D\", or \"Z\", or their canonical aliases) returns an honest off-grid Stage-0 guardrail lookup (GY-011–GY-044) without fabricating Layer-1 grid modules (combining an off-grid design with grid modules is refused). Mode \"suggest\" takes an idea in words and returns the nearest rules across all entries, clearly labelled as suggestions. Mode \"list\" shows every module and rule (tagged grid-evaluated vs off-grid). If mode is left out, it is chosen from what you give.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -237,12 +237,21 @@
             ]
           },
           "design": {
-            "description": "A named design from the blueprint (A, B, or emergent challenger X). Modules you also give replace the matching part.",
+            "description": "A published design from the blueprint: core combinatorial-grid designs \"A\", \"B\", or \"X\" (evaluated against the 10 grid rules; modules you also give replace the matching part), or any of the 9 off-grid designs (\"Open-S\", \"Open-N\", \"Open-C\", \"Open-M\", \"O-miR-Open\", \"Arm-Z-Open-EP\", \"Y\", \"D\", \"Z\") for off-grid Stage-0 guardrail lookup (cannot be combined with combinatorial-grid modules).",
             "type": "string",
             "enum": [
+              "Open-S",
+              "Open-N",
+              "Open-C",
+              "Open-M",
+              "O-miR-Open",
+              "Arm-Z-Open-EP",
               "A",
               "B",
-              "X"
+              "X",
+              "Y",
+              "D",
+              "Z"
             ]
           },
           "modules": {
@@ -1791,10 +1800,73 @@
         },
         "$schema": "https://json-schema.org/draft/2020-12/schema"
       }
+    },
+    {
+      "name": "get_prelab_checks",
+      "category": "read_only_anonymous",
+      "description": "Read OpenIslet's claim-level pre-lab verification ledger (IIP-0084 / DEC-168) from the exact immutable snapshot rendered on https://openislet.org/checks. Separates open holds, live specification contradictions, missing/withheld evidence (forbidden and unlisted arm-gate pairs, withheld CellGemma column, Rule C3 quarantine), retrospective clinical case studies (with honest zero-replay banner and separated prospective lane), all 12 published designs/topology arms, verified exact/synthetic transport records (18/18 checks), and refusal-boundary probes. Strictly non-authorizing (release_authorizing=false, +0.00 pp live odds impact, $0.00 GPU spend).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "section": {
+            "description": "Which /checks section to read: \"all\" (default), \"unresolved\", \"missing_and_withheld\", \"where_models_miss\", \"designs\", \"exact_and_transport\", or \"refusal_demos\".",
+            "type": "string",
+            "enum": [
+              "all",
+              "unresolved",
+              "missing_and_withheld",
+              "where_models_miss",
+              "designs",
+              "exact_and_transport",
+              "refusal_demos"
+            ]
+          },
+          "claim_id": {
+            "description": "Read one validated claim record by exact claim_id (e.g. \"CLM-S5-MODEL-TRANSPORT-SHUTOFF-001\").",
+            "type": "string",
+            "maxLength": 80
+          },
+          "design": {
+            "description": "Filter claim records and Stage-0 applicability by one of the 12 published designs (\"Open-S\", \"Open-N\", \"Open-C\", \"Open-M\", \"O-miR-Open\", \"Arm-Z-Open-EP\", \"A\", \"B\", \"X\", \"Y\", \"D\", \"Z\").",
+            "type": "string",
+            "enum": [
+              "Open-S",
+              "Open-N",
+              "Open-C",
+              "Open-M",
+              "O-miR-Open",
+              "Arm-Z-Open-EP",
+              "A",
+              "B",
+              "X",
+              "Y",
+              "D",
+              "Z"
+            ]
+          },
+          "evidence_type": {
+            "description": "Filter claims by evidence class: \"exact_assertion\", \"governance_rule\", \"conditional_model\", \"empirical_observation\", or \"exploratory_prediction\".",
+            "type": "string",
+            "enum": [
+              "exact_assertion",
+              "governance_rule",
+              "conditional_model",
+              "empirical_observation",
+              "exploratory_prediction"
+            ]
+          },
+          "version": {
+            "description": "Which version to read: \"draft\" (the default, the open draft), \"latest\" (the newest locked version) or a name such as \"islet-1.0\".",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      }
     }
   ],
   "stage1_lab_desk_and_layer_simulation_extension_schemas": {
-    "note": "Input contracts for the blueprint repository's layer scripts and wet-lab ingestor. The connector does not serve them; its 18 tools are listed above.",
+    "note": "Input contracts for the blueprint repository's layer scripts and wet-lab ingestor. The connector does not serve them; its 19 tools are listed above.",
     "layer2_perturbation_genotype_id_enum": [
       "WT_UNEDITED_CONTROL",
       "SCENARIO_A_ARM_1B_UNIVERSAL_LEAN_4LOCUS",

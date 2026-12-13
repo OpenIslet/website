@@ -1,0 +1,367 @@
+{
+  "authority_scope": "READ_ONLY_STAGED_PATCH_SPECIFICATION",
+  "current_live_state_observed": {
+    "check_against_graveyard_design_enum": [
+      "A",
+      "B",
+      "X"
+    ],
+    "check_against_graveyard_design_enum_count": 3,
+    "discoverable_vs_executable_selector_gap_present": true,
+    "get_blueprint_overview_design_enum": [
+      "Open-S",
+      "Open-N",
+      "Open-C",
+      "Open-M",
+      "O-miR-Open",
+      "Arm-Z-Open-EP",
+      "A",
+      "B",
+      "X",
+      "Y",
+      "D",
+      "Z"
+    ],
+    "get_blueprint_overview_design_enum_count": 12,
+    "target_source_sha256_pins": {
+      "connector/src/core/blueprint.ts": "787003e8e02686560019dd603b91809d754b3471a790d62827c4c47b66c114d8",
+      "connector/src/core/graveyard.ts": "aa5dce8564440a574ae60b2259a509f5f9cc9b3208b4d0784e0c08b992e3b11c",
+      "connector/src/server.ts": "28eca293b962a35a26c0176f1612b625e8e872b07514760dffe6333d18552f27"
+    },
+    "website_audit_available": true
+  },
+  "live_odds_delta_pp": 0.0,
+  "package_id": "IIP-0084",
+  "package_slug": "checks_v1",
+  "patch_hunks": [
+    {
+      "after": "design: z.preprocess(resolvePublishedDesign, z.enum(PUBLISHED_DESIGNS)).optional()",
+      "before": "design: z.enum(['A', 'B', 'X']).optional()",
+      "behavior_note": "Delegates A/B/X to checkExact() unchanged; routes the 9 off-grid arms (Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP, Y, D, Z) to checkOffGridArmGuardrails() returning combinatorial_grid_evaluated=false plus applicable off-grid GY-011..GY-044 Stage-0 guardrails and open holds, and refuses calls that combine an off-grid design with combinatorial-grid `modules`.",
+      "file": "connector/src/server.ts",
+      "target_symbol": "check_against_graveyard.inputSchema.design"
+    },
+    {
+      "after": "design?: PublishedDesignId (with NAMED_DESIGNS strictly preserved for A/B/X)",
+      "before": "design?: 'A' | 'B' | 'X'",
+      "behavior_note": "Keeps evaluateRules() and NAMED_DESIGNS 100% invariant for all 2,160 grid stacks so tests/graveyard.contract.test.ts remains bit-identical, while adding explicit off-grid arm lookup with zero grid-score fabrication.",
+      "file": "connector/src/core/graveyard.ts",
+      "target_symbol": "ExactInput / checkExact / checkOffGridArmGuardrails"
+    },
+    {
+      "after": "Registers get_prelab_checks wired to connector/src/core/checks.ts over checks_v1_public_snapshot.json",
+      "before": "not registered",
+      "behavior_note": "Exposes identical snapshot_portable_sha256, projection_sha256, registry_sha256, release_generation, counts, exclusions, and +0.00 pp odds isolation as /checks.",
+      "file": "connector/src/server.ts",
+      "target_symbol": "get_prelab_checks (new read-only tool)"
+    }
+  ],
+  "portable_payload_sha256": "a0cd270fb911312fece5b3677262d97656b987ff65b274768aa663fea844f481",
+  "projection_sha256": "647a9e7c0474c84734f0a1ae7abcad451b500ba24e4253299d8f54d9c5467365",
+  "registry_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
+  "release_authorizing": false,
+  "release_generation": "gen-post-audit-dec-167-2ef08257efff",
+  "schema_version": "openislet_connector_graveyard_12arm_selector_spec_v1.0.0",
+  "snapshot_portable_sha256": "076977543f4621ecf9999d1d2963b2cfe76d14c4fa36b84eb3b71055b04e27a8",
+  "study_denominator_non_conflation_contract": {
+    "ceg_empirical_primary_studies": 1230,
+    "ceg_studies": 1259,
+    "flagged_non_empirical_study_ids": [
+      "PMID:39266581",
+      "PMID:39919147"
+    ],
+    "release_json_dual_key_fix": {
+      "observed_overview_bundle_keys": {
+        "cegStudies": 1259,
+        "ceg_studies": 1259,
+        "dual_key_parity_exact": true,
+        "studies": 642
+      },
+      "observed_release_bundle_keys": {
+        "cegStudies": 1259,
+        "ceg_studies_present": false,
+        "latestDecision": "DEC-166",
+        "studies": 642
+      },
+      "required_keys_both_surfaces": {
+        "cegStudies": 1259,
+        "ceg_studies": 1259,
+        "studies": 642
+      }
+    },
+    "ring1_active_deduplicated": 627,
+    "ring1_active_empirical": 618,
+    "ring1_excluding_flagged_non_empirical_active": 616,
+    "ring1_excluding_flagged_non_empirical_strict_peer_reviewed": 598,
+    "ring1_must_not_equal_ceg": true,
+    "ring1_raw_studies": 642,
+    "ring1_strict_peer_reviewed_empirical": 600
+  },
+  "target_selector_contract": {
+    "after_enum": [
+      "Open-S",
+      "Open-N",
+      "Open-C",
+      "Open-M",
+      "O-miR-Open",
+      "Arm-Z-Open-EP",
+      "A",
+      "B",
+      "X",
+      "Y",
+      "D",
+      "Z"
+    ],
+    "after_enum_count": 12,
+    "arm_routing_table": [
+      {
+        "allowed_routes": [
+          "R3P-Open",
+          "R2-Open",
+          "R4-Open",
+          "4A-OpenV3"
+        ],
+        "archival_non_interchangeable_product_id": "ISLET1_OPEN_DOPEN_V1",
+        "canonical_id": "Open-S",
+        "combinatorial_grid_evaluated": false,
+        "evaluation_mode": "off_grid_stage0_guardrail_lookup_only",
+        "fabricating_grid_modules_prohibited": true,
+        "product_id": "D-Open-v2",
+        "tier": "tier1_locked_core",
+        "track": "open",
+        "track2_v2_arm_id": "D-Open-v2",
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R3P-Open",
+          "R2-Open",
+          "4A-OpenV3"
+        ],
+        "archival_non_interchangeable_product_id": "ISLET1_OPEN_ONULL_V1",
+        "canonical_id": "Open-N",
+        "combinatorial_grid_evaluated": false,
+        "evaluation_mode": "off_grid_stage0_guardrail_lookup_only",
+        "fabricating_grid_modules_prohibited": true,
+        "product_id": "O-Null-v2",
+        "tier": "tier1_locked_core",
+        "track": "open",
+        "track2_v2_arm_id": "O-Null-v2",
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R3P-Open",
+          "R2-Open",
+          "4A-OpenV3"
+        ],
+        "archival_non_interchangeable_product_id": "ISLET1_OPEN_XOPEN_V1",
+        "canonical_id": "Open-C",
+        "combinatorial_grid_evaluated": false,
+        "evaluation_mode": "off_grid_stage0_guardrail_lookup_only",
+        "fabricating_grid_modules_prohibited": true,
+        "product_id": "X-Open-v2",
+        "tier": "tier1_locked_core",
+        "track": "open",
+        "track2_v2_arm_id": "X-Open-v2",
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R3P-Open",
+          "R2-Open"
+        ],
+        "archival_non_interchangeable_product_id": null,
+        "canonical_id": "Open-M",
+        "combinatorial_grid_evaluated": false,
+        "evaluation_mode": "off_grid_stage0_guardrail_lookup_only",
+        "fabricating_grid_modules_prohibited": true,
+        "product_id": "ISLET1_OPEN_OHAPLO_V1",
+        "tier": "regional_fallback_iip0069",
+        "track": "open",
+        "track2_v2_arm_id": null,
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R3P-Open",
+          "R2-Open",
+          "4A-OpenV3"
+        ],
+        "archival_non_interchangeable_product_id": null,
+        "canonical_id": "O-miR-Open",
+        "combinatorial_grid_evaluated": false,
+        "evaluation_mode": "off_grid_stage0_guardrail_lookup_only",
+        "fabricating_grid_modules_prohibited": true,
+        "product_id": "O-miR-Open",
+        "tier": "tier2_conditional_staged_followon",
+        "track": "open",
+        "track2_v2_arm_id": "O-miR-Open",
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R3P-Open",
+          "R2-Open",
+          "4A-OpenV3"
+        ],
+        "archival_non_interchangeable_product_id": null,
+        "canonical_id": "Arm-Z-Open-EP",
+        "combinatorial_grid_evaluated": false,
+        "evaluation_mode": "off_grid_stage0_guardrail_lookup_only",
+        "fabricating_grid_modules_prohibited": true,
+        "product_id": "Arm-Z-Open-EP",
+        "tier": "tier2_conditional_staged_followon",
+        "track": "open",
+        "track2_v2_arm_id": "Arm-Z-Open-EP",
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R1",
+          "R2"
+        ],
+        "archival_non_interchangeable_product_id": null,
+        "canonical_id": "A",
+        "combinatorial_grid_evaluated": true,
+        "evaluation_mode": "exact_6axis_grid_plus_offgrid_guardrails",
+        "fabricating_grid_modules_prohibited": false,
+        "product_id": "ISLET1_DESIGN_A_V080_REF",
+        "tier": "core_3_frozen",
+        "track": "reference",
+        "track2_v2_arm_id": null,
+        "v090_hygiene_candidate_id": "ISLET1_DESIGN_A_V090_TBP_CANDIDATE"
+      },
+      {
+        "allowed_routes": [
+          "R1",
+          "R2"
+        ],
+        "archival_non_interchangeable_product_id": null,
+        "canonical_id": "B",
+        "combinatorial_grid_evaluated": true,
+        "evaluation_mode": "exact_6axis_grid_plus_offgrid_guardrails",
+        "fabricating_grid_modules_prohibited": false,
+        "product_id": "ISLET1_DESIGN_B_V090",
+        "tier": "core_3",
+        "track": "reference",
+        "track2_v2_arm_id": null,
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R1",
+          "R2"
+        ],
+        "archival_non_interchangeable_product_id": null,
+        "canonical_id": "X",
+        "combinatorial_grid_evaluated": true,
+        "evaluation_mode": "exact_6axis_grid_plus_offgrid_guardrails",
+        "fabricating_grid_modules_prohibited": false,
+        "product_id": "ISLET1_DESIGN_X_V090",
+        "tier": "core_3",
+        "track": "reference",
+        "track2_v2_arm_id": null,
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R3P",
+          "R4"
+        ],
+        "archival_non_interchangeable_product_id": null,
+        "canonical_id": "Y",
+        "combinatorial_grid_evaluated": false,
+        "evaluation_mode": "off_grid_stage0_guardrail_lookup_only",
+        "fabricating_grid_modules_prohibited": true,
+        "product_id": "ISLET1_DESIGN_Y_V3",
+        "tier": "staged_3_active_wave6_megawave",
+        "track": "reference",
+        "track2_v2_arm_id": null,
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R3P",
+          "R4"
+        ],
+        "archival_non_interchangeable_product_id": null,
+        "canonical_id": "D",
+        "combinatorial_grid_evaluated": false,
+        "evaluation_mode": "off_grid_stage0_guardrail_lookup_only",
+        "fabricating_grid_modules_prohibited": true,
+        "product_id": "ISLET1_DESIGN_D1B_LEAN_K2",
+        "tier": "staged_3_active_wave6_megawave",
+        "track": "reference",
+        "track2_v2_arm_id": null,
+        "v090_hygiene_candidate_id": null
+      },
+      {
+        "allowed_routes": [
+          "R3P",
+          "R4"
+        ],
+        "archival_non_interchangeable_product_id": null,
+        "canonical_id": "Z",
+        "combinatorial_grid_evaluated": false,
+        "evaluation_mode": "off_grid_stage0_guardrail_lookup_only",
+        "fabricating_grid_modules_prohibited": true,
+        "product_id": "ISLET1_ARM_Z_ENSC_V090",
+        "tier": "staged_3_active_wave6_megawave",
+        "track": "reference",
+        "track2_v2_arm_id": null,
+        "v090_hygiene_candidate_id": null
+      }
+    ],
+    "backward_compatibility": {
+      "core_grid_designs_unchanged": [
+        "A",
+        "B",
+        "X"
+      ],
+      "golden_graveyard_parity_preserved": true,
+      "legacy_aliases_resolved": {
+        "Arm Z-EnSC": "Z",
+        "Arm-Z-Open": "Arm-Z-Open-EP",
+        "D-Open": "Open-S",
+        "D-Open-v2": "Open-S",
+        "D1": "D",
+        "D1b": "D",
+        "ISLET1_ARM_Z_ENSC_V090": "Z",
+        "ISLET1_DESIGN_D1B_LEAN_K2": "D",
+        "ISLET1_DESIGN_Y_V3": "Y",
+        "Islet-X": "X",
+        "O-Haplo": "Open-M",
+        "O-Null": "Open-N",
+        "O-Null-v2": "Open-N",
+        "O-miR": "O-miR-Open",
+        "Open-HLA-C": "Open-C",
+        "Open-Match": "Open-M",
+        "Open-Null": "Open-N",
+        "Open-Self": "Open-S",
+        "Open-Z": "Arm-Z-Open-EP",
+        "Open-miR": "O-miR-Open",
+        "X-Open": "Open-C",
+        "X-Open-v2": "Open-C",
+        "Y-v3": "Y",
+        "Z-EnSC": "Z"
+      },
+      "non_interchangeable_identity_guards": [
+        "Open-S (D-Open-v2) MUST NOT inherit archival ISLET1_OPEN_DOPEN_V1 or alias to Reference D.",
+        "Open-C (X-Open-v2) MUST NOT alias to Reference X; GATE-46 Kyoto/CiRA licence hold stays attached.",
+        "Open-M (ISLET1_OPEN_OHAPLO_V1) preserves track2_v2_arm_id=null without fallback-joining.",
+        "Arm-Z-Open-EP MUST NOT alias to Reference Z (Arm Z-EnSC).",
+        "Reference A (ISLET1_DESIGN_A_V080_REF) MUST NOT silently merge with ISLET1_DESIGN_A_V090_TBP_CANDIDATE."
+      ]
+    },
+    "before_enum": [
+      "A",
+      "B",
+      "X"
+    ],
+    "mixed_offgrid_design_with_grid_modules_policy": "REFUSE_EXPLICIT_ERROR: passing combinatorial-grid `modules` alongside an off-grid published `design` MUST return an explicit isError problem response rather than silently ignoring `modules` or fabricating a 6-axis grid score.",
+    "normalizer_function": "resolvePublishedDesign (reused from connector/src/core/blueprint.ts)",
+    "zod_schema_replacement": "z.preprocess(resolvePublishedDesign, z.enum(PUBLISHED_DESIGNS)).optional()"
+  },
+  "target_tool": "check_against_graveyard"
+}

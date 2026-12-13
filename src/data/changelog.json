@@ -1,6 +1,23 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-13",
+    "title": "Pre-lab verification ledger, zero-GPU consistency checks & /checks page (IIP-0084)",
+    "summary": "Publishes a claim-level pre-lab checks ledger separating exact specification checks, governance holds, conditional models, and clinical evidence, with zero wet-lab clearance and no change to live odds (+0.00 pp). Launches openislet.org/checks, adds four zero-GPU consistency checks, independently verifies insulin transport bounds, and logs three retrospective clinical cases honestly.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Launched openislet.org/checks and a matching read-only MCP tool (DEC-168, +0.00 pp, 0 new gates), four zero-GPU consistency checks, ten refusal-boundary tests, and an honest 12-design off-grid guardrail lookup in the Idea Graveyard tool."
+      },
+      {
+        "kind": "changed",
+        "text": "Independently verified the 3D insulin transport bounds (18/18 checks across four analytic limits and two independent solvers), logged three worked clinical case studies with an honest zero-replay banner, and published the ledger docs and verifier in Downloads."
+      }
+    ],
+    "contribution": "IIP-0084"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-12",
     "title": "Round-2 blueprint & website audit fixes: odds labels, open-track parity & safety wording (DEC-167)",
     "summary": "Maintainer audit remediation across website pages, illustrations, specs, graveyard rules, legal drafts, and QA scripts (DEC-167; zero new gates, zero live wet-lab credit added). Clarifies periodic targeted biologics on the primary Reference path, pairs matched Open vs Reference odds, updates cell-function and trial caveats, qualifies schematic graphics, and hardens build and audit checks.",

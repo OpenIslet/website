@@ -19,7 +19,7 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 
 `npm run export` reads the blueprint repository at `../../OpenIslet` (or `OPENISLET_REPO`) and writes nothing there. A plain clone of the public repository already is the export, so it is checked and copied as it is, without its `.git` folder and Python caches. Exporting it again would change its manifest, and the website's numbers would stop matching it. The full working repository is exported with its own allowlist instead (`export_public_bundle()`). Either way the result is verified before `npm run bundle` uses it.
 
-## The eighteen tools
+## The nineteen tools
 
 | Tool | What it does |
 | --- | --- |
@@ -28,7 +28,8 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 | `search_studies` | Search the studies and their findings by words, gene, test, direction, year. Paged |
 | `get_study` | One study: groups compared, every finding, paper locations and SHA-256 quote fingerprints (zero third-party verbatim quotes are republished) |
 | `get_conflicting_evidence` | For a gene: supporting, qualifying, noninformative and contradicting evidence side by side, with domain-applicability and eligibility preserved |
-| `check_against_graveyard` | `exact`: a design from named modules (evaluates the 10 combinatorial-grid rules; 34 off-grid guardrails require separate checks). `suggest`: an idea in words, labelled as suggestions. `list`: every module and rule |
+| `check_against_graveyard` | `exact`: a core Layer-1 design (`A`, `B`, `X`) from named modules (evaluates the 10 combinatorial-grid rules), or any of the 9 off-grid published designs (`Open-S`, `Open-N`, `Open-C`, `Open-M`, `O-miR-Open`, `Arm-Z-Open-EP`, `Y`, `D`, `Z`) for an honest off-grid Stage-0 guardrail lookup without fabricating grid modules. `suggest`: an idea in words, labelled as suggestions. `list`: every module and rule |
+| `get_prelab_checks` | Read OpenIslet's claim-level pre-lab verification ledger (`openislet.org/checks`, IIP-0084): open holds, live contradictions, missing/withheld checks, worked retrospective clinical cases, 12-arm applicability, and verified synthetic transport bounds (`+0.00 pp`, non-authorizing) |
 | `get_open_questions` | Known weak spots, each with how it could be settled |
 | `get_layer_atlas` | The evidence, DNA, protein, tissue and patient layers |
 | `find_repo_sources` | Exact lookup across authorized public release files (docs, protocols, crosswalks, constructs, scripts) by IIP/OQ/Gate ID, title, or path, with release-pinned URLs |

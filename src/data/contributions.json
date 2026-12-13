@@ -2363,5 +2363,32 @@
       "kind": "changed_blueprint",
       "note": "Added an offline 58-protein human, mouse, and canine comparison registry (7 published sites + 6 exploratory motifs; 6 diverge in both species, 4 conserved in mouse, 3 in dog) plus a read-only planning checklist (no odds change, no new gates) aligned with Gate 51, Gate 52, and canine DLA-79 notes."
     }
+  },
+  {
+    "id": "IIP-0084",
+    "date": "2026-12-13",
+    "decided": "2026-12-13",
+    "title": "Claim-level pre-lab verification ledger, zero-GPU consistency checks & /checks v1",
+    "summary": "Launches openislet.org/checks and a claim-level pre-lab ledger separating exact specification checks, open holds, conditional models, and clinical evidence with no wet-lab clearance and no odds change. Adds four zero-GPU consistency checks, ten refusal tests, independent insulin-transport checks, and three worked clinical case studies.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Neon (xhigh)",
+      "GPT-6.3 Astra (xhigh)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Launched openislet.org/checks and a matching read-only MCP tool (no odds change, no new gates, zero GPU spend), added four zero-GPU consistency checks and ten refusal tests, verified 3D insulin transport bounds (18/18 checks), logged three clinical cases honestly, and extended Idea Graveyard lookup to all 12 designs."
+    }
   }
 ]

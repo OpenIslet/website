@@ -6,6 +6,7 @@
 // says so, because words are not modules.
 import MiniSearch from 'minisearch';
 import type { Bundle } from './bundle';
+import selectorSpecRaw from './graveyard_12arm_selector_spec.json';
 import { resolveGene } from './search';
 import { clip, normalise, tidy } from './text';
 import type { GraveyardEntry, GraveyardRule, Level, ModulesFile } from './types';
@@ -504,5 +505,112 @@ export async function listModules(bundle: Bundle): Promise<ListResult> {
     grid_rules_count: gridRulesCount,
     off_grid_rules_count: mappedRules.length - gridRulesCount,
     rules: mappedRules,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 12-arm off-grid guardrail lookup (IIP-0084 / DEC-168) — strictly preserves NAMED_DESIGNS & evaluateRules() for A/B/X
+// ---------------------------------------------------------------------------------------------------------------
+
+export type CoreGridDesignId = 'A' | 'B' | 'X';
+
+export interface ArmRoutingEntry {
+  canonical_id: string;
+  product_id: string;
+  tier: string;
+  track: string;
+  allowed_routes: string[];
+  combinatorial_grid_evaluated: boolean;
+  evaluation_mode: string;
+  fabricating_grid_modules_prohibited: boolean;
+  archival_non_interchangeable_product_id: string | null;
+  track2_v2_arm_id: string | null;
+  v090_hygiene_candidate_id: string | null;
+}
+
+interface SelectorSpecData {
+  target_selector_contract: {
+    arm_routing_table: ArmRoutingEntry[];
+    backward_compatibility: {
+      non_interchangeable_identity_guards: string[];
+    };
+  };
+}
+
+const SELECTOR_SPEC = selectorSpecRaw as unknown as SelectorSpecData;
+const ARM_ROUTING_BY_ID = new Map<string, ArmRoutingEntry>(
+  SELECTOR_SPEC.target_selector_contract.arm_routing_table.map((row) => [row.canonical_id, row]),
+);
+
+export function isCoreGridDesign(design: string | undefined): design is CoreGridDesignId {
+  return design === 'A' || design === 'B' || design === 'X';
+}
+
+export interface OffGridArmGuardrailResult {
+  ok: true;
+  mode: 'off_grid_arm_lookup';
+  design: string;
+  combinatorial_grid_evaluated: false;
+  fabricating_grid_modules_prohibited: true;
+  evaluation_mode: string;
+  arm_routing: ArmRoutingEntry;
+  total_graveyard_rules: number;
+  evaluated_grid_rules: 0;
+  off_grid_rules_count: number;
+  off_grid_guardrails: RuleView[];
+  non_interchangeable_identity_guards: string[];
+  scope_note: string;
+  verdict: 'off_grid_stage0_guardrails_only';
+}
+
+export async function checkOffGridArmGuardrails(
+  bundle: Bundle,
+  design: string,
+  opts?: { modules?: string[]; base_edits?: number },
+): Promise<OffGridArmGuardrailResult | InputProblem> {
+  if (opts?.modules && opts.modules.length > 0) {
+    return {
+      ok: false,
+      problem: `Design "${design}" is an off-grid published arm and cannot be combined with Layer-1 combinatorial-grid \`modules\`.`,
+      help: [
+        `Call check_against_graveyard with \`design: "${design}"\` alone to inspect its off-grid Stage-0 guardrails and routing metadata.`,
+        'To evaluate combinatorial-grid `modules`, use core grid designs "A", "B", or "X" (or pass `modules` without an off-grid design).',
+      ],
+    };
+  }
+  const routing = ARM_ROUTING_BY_ID.get(design);
+  if (!routing || routing.combinatorial_grid_evaluated) {
+    return {
+      ok: false,
+      problem: `"${design}" is not a recognized off-grid published arm.`,
+      help: ['Use one of the 12 published designs (Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP, A, B, X, Y, D, Z).'],
+    };
+  }
+  const rules = await bundle.rules();
+  const offGrid = rules.filter((r) => !isGridRule(r)).map((r) => ruleView(rules, r.graveyard_id ?? r.id));
+  const extraBaseNote =
+    opts?.base_edits !== undefined && opts.base_edits >= 2
+      ? ` Note: caller supplied base_edits=${opts.base_edits} (>= 2), which triggers precautionary GY-006 multiplex base/prime-editing structural-variant scrutiny in Stage-0 QC.`
+      : '';
+  const scopeNote =
+    `Design ${design} (${routing.product_id}, ${routing.track} track, ${routing.tier}) sits outside the 6-axis Layer-1 combinatorial grid: ` +
+    `0 combinatorial-grid rules were evaluated and fabricating Layer-1 grid modules is prohibited. ` +
+    `Returning ${offGrid.length} off-grid molecular/structural/biophysical Stage-0 guardrails (out of ${rules.length} total Graveyard rules) ` +
+    `for separate Stage-0 review.${extraBaseNote} Use get_prelab_checks with design="${design}" for claim-level holds and contradictions.`;
+  return {
+    ok: true,
+    mode: 'off_grid_arm_lookup',
+    design,
+    combinatorial_grid_evaluated: false,
+    fabricating_grid_modules_prohibited: true,
+    evaluation_mode: routing.evaluation_mode,
+    arm_routing: routing,
+    total_graveyard_rules: rules.length,
+    evaluated_grid_rules: 0,
+    off_grid_rules_count: offGrid.length,
+    off_grid_guardrails: offGrid,
+    non_interchangeable_identity_guards: SELECTOR_SPEC.target_selector_contract.backward_compatibility.non_interchangeable_identity_guards,
+    scope_note: scopeNote,
+    verdict: 'off_grid_stage0_guardrails_only',
   };
 }
