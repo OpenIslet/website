@@ -59,15 +59,15 @@ const labels: Record<string,string> = {
   .legend {gap:1.65rem; margin:1.45rem 0 .45rem; font-size:.9rem}
   .legend span {gap:.55rem}
   .line,.axis {display:grid; grid-template-columns:11rem 1fr 6.3rem; gap:1.1rem; font-size:.94rem; position:relative}
-  .track {position:relative; height:3.5rem; background:linear-gradient(#8eabc633,#8eabc633) center/100% 1px no-repeat}
-  .track::before {content:''; position:absolute; left:var(--half); height:100%; border-left:1px dashed #8ce7ff7a}
-  .track::after {content:''; position:absolute; left:var(--half); right:calc(100% - var(--late)); top:50%; height:2px; background:linear-gradient(90deg,#82e0ff,#ffce67)}
-  i {display:inline-block; width:.76rem; height:.76rem; border:2px solid #82e0ff; background:var(--ink); border-radius:50%}
+  .track {position:relative; height:3.5rem; background:linear-gradient(var(--dark-line),var(--dark-line)) center/100% 1px no-repeat}
+  .track::before {content:''; position:absolute; left:var(--half); height:100%; border-left:1px dashed var(--accent-lt); opacity:.65}
+  .track::after {content:''; position:absolute; left:var(--half); right:calc(100% - var(--late)); top:50%; height:2px; background:linear-gradient(90deg,var(--accent-lt),#ffce67)}
+  i {display:inline-block; width:.76rem; height:.76rem; border:2px solid var(--accent-lt); background:var(--ink); border-radius:50%}
   .track i {position:absolute; z-index:1; top:50%; left:var(--half); transform:translate(-50%,-50%)}
   .legend span+span i,.track i+i {left:var(--late); background:#ffcf72; border-color:#ffcf72; border-radius:2px}
   .line b {font:500 .95rem var(--mono); color:#ffdb95; text-align:right}
-  .axis div {grid-column:2; display:flex; justify-content:space-between; font:400 .8rem var(--mono); color:#a9c3de}
-  .conclusion {border-top:1px solid #44617d; margin-top:1.3rem; padding-top:1.2rem}
+  .axis div {grid-column:2; display:flex; justify-content:space-between; font:400 .8rem var(--mono); color:var(--dark-soft)}
+  .conclusion {border-top:1px solid var(--dark-line); margin-top:1.3rem; padding-top:1.2rem}
   .values {display:grid; gap:.35rem; padding-bottom:1rem; border-bottom:1px solid var(--line); margin-bottom:1rem}
   .values strong {color:var(--ink)}
   @media (max-width:49em) {

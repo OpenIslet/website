@@ -51,19 +51,27 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
       <div class="pipe">
         <svg viewBox="0 0 1280 272" class="diagram" aria-hidden="true" focusable="false">
           <defs>
+            <!-- Tint only the blue in the station artwork. Keep warm details and transparency intact. -->
+            <filter id="tunnel-blue" color-interpolation-filters="sRGB">
+              <feColorMatrix values=".82 0 .18 0 0
+                                      .22 1 -.22 0 0
+                                     -.12 0 1.12 0 0
+                                       -2 0    2 0 0"/>
+              <feComposite in2="SourceGraphic" operator="atop"/>
+            </filter>
             <linearGradient id="glass" x2="0" y2="1">
-              <stop stop-color="#143754"/><stop offset=".07" stop-color="#255578"/>
-              <stop offset=".22" stop-color="#143553"/><stop offset=".5" stop-color="#071e36"/>
-              <stop offset=".88" stop-color="#14334e"/><stop offset="1" stop-color="#0b2036"/>
+              <stop stop-color="#1e3055"/><stop offset=".07" stop-color="#304776"/>
+              <stop offset=".22" stop-color="#1c3050"/><stop offset=".5" stop-color="#0e1e36"/>
+              <stop offset=".88" stop-color="#1b2e49"/><stop offset="1" stop-color="#122239"/>
             </linearGradient>
-            <radialGradient id="aura"><stop stop-color="#5ad6ff" stop-opacity=".46"/><stop offset="1" stop-color="#3bade8" stop-opacity="0"/></radialGradient>
+            <radialGradient id="aura"><stop stop-color="var(--accent-lt)" stop-opacity=".46"/><stop offset="1" stop-color="var(--cell-beta)" stop-opacity="0"/></radialGradient>
             <linearGradient id="beam" x2="0" y2="1">
               <stop stop-color="#f9ab27" stop-opacity="0"/><stop offset=".5" stop-color="#ffb744" stop-opacity=".42"/>
               <stop offset="1" stop-color="#f9ab27" stop-opacity="0"/>
             </linearGradient>
           </defs>
           {paths.map((d,i) => (
-            <path d={d} data-wall fill={i ? 'none' : 'url(#glass)'} stroke={i === 1 ? '#fac770' : '#7ac6f5'}
+            <path d={d} data-wall fill={i ? 'none' : 'url(#glass)'} stroke={i === 1 ? '#fac770' : 'var(--accent-lt)'}
               stroke-opacity={i === 0 ? '.65' : i === 1 ? '.36' : '.24'}
               stroke-width={i < 3 ? '1.5' : '1'} stroke-dasharray={i===2 ? '1 8' : undefined}/>
           ))}
@@ -216,8 +224,8 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   .stage {
     color: var(--white);
     background:
-      linear-gradient(to right, #669aca09 1px, transparent 1px) center/2.5rem 2.5rem,
-      linear-gradient(#669aca09 1px, transparent 1px) center/2.5rem 2.5rem,
+      linear-gradient(to right, #8ea0ff09 1px, transparent 1px) center/2.5rem 2.5rem,
+      linear-gradient(#8ea0ff09 1px, transparent 1px) center/2.5rem 2.5rem,
       var(--ink);
     text-align: center;
     padding-block: clamp(1.8rem, 2.35vw, 2.5rem) .9rem;
@@ -229,26 +237,27 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   .dash {color:var(--dark-muted); font-weight:400}
   .intro {font-size:clamp(1.05rem,1.3vw,1.2rem); line-height:1.5; color:var(--dark-text); max-width:54rem; margin:.875rem auto 0; text-wrap:balance}
   .machine {position:relative; margin:2.05rem auto 1.95rem; container-type:inline-size}
-  .loop {position:absolute; inset-inline:0; color:#82c9ff; height:calc((100% - 3rem)/2); pointer-events:none; border-inline:1.25px solid; display:flex; justify-content:center; line-height:1.2}
+  .loop {position:absolute; inset-inline:0; color:var(--accent-lt); height:calc((100% - 3rem)/2); pointer-events:none; border-inline:1.25px solid; display:flex; justify-content:center; line-height:1.2}
   .top {align-items:start;top:0; border-top:1.25px solid; border-radius: clamp(1.5rem,4vw,3.75rem) clamp(1.5rem,4vw,3.75rem) 0 0}
-  .bottom {bottom:0; color:#69e1cf; border-bottom:1.25px solid; align-items:end; height:calc((100% + 3rem)/2); border-radius: 0 0 clamp(1.5rem,4vw,3.75rem) clamp(1.5rem,4vw,3.75rem)}
-  .loop span {display:block; padding:0 1rem; background:var(--ink); border-radius:.35rem; font-size:clamp(.8rem,1.24vw,1.0625rem); font-weight:500; transform:translateY(-55%)}
+  .bottom {bottom:0; border-bottom:1.25px solid; align-items:end; height:calc((100% + 3rem)/2); border-radius: 0 0 clamp(1.5rem,4vw,3.75rem) clamp(1.5rem,4vw,3.75rem)}
+  .loop span {display:block; color:var(--link-on-dark); padding:0 1rem; background:var(--ink); border-radius:.35rem; font-size:clamp(.8rem,1.24vw,1.0625rem); font-weight:500; transform:translateY(-55%)}
   .bottom span {transform:translateY(55%); background:var(--ink)}
   .loop::before,.loop::after {content:''; position:absolute; width:.45rem; height:.45rem; border-left:2px solid; border-bottom:2px solid; transform: translateY(-60%) rotate(45deg); left:15%}
   .loop::after {left:auto; right:15%}
   .bottom::before,.bottom::after {transform:translateY(60%) rotate(45deg)}
   .pipe {position:relative; padding-block:.6rem 4.55rem}
   .diagram {display:block; width:100%; overflow:visible}
-  .annotation {color:#86e5f8; font:500 21px var(--sans)}
+  .diagram image {filter:url(#tunnel-blue)}
+  .annotation {color:var(--link-on-dark); font:500 21px var(--sans)}
   .annotation .centre {color:#ffdf91}
   .annotation path,.annotation circle {fill:none; stroke:currentColor; stroke-width:1.7}
-  .annotation circle {fill:#071e36}
+  .annotation circle {fill:#0e1e36}
   .annotation text {fill:currentColor}
   .stations {position:absolute; inset:.6rem 0 1.6rem; touch-action:pan-y pinch-zoom}
   button {font:inherit; cursor:pointer; background:none; color:inherit; border:0; padding:0}
   .stage :is(a,button,summary):focus-visible {outline:3px solid #ffe18a; outline-offset:2px}
   .stations button {position:absolute; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:end; border-radius:.7rem; line-height:1.15; gap:.22rem; padding-bottom:5.8cqw; transition:background .2s}
-  .stations button:hover {background:linear-gradient(transparent 18%, #79c7ff22, transparent 90%)}
+  .stations button:hover {background:linear-gradient(transparent 18%, #8ea0ff22, transparent 90%)}
   .name {font-size:clamp(.8rem,1.19cqw,1rem); font-weight:500; white-space:nowrap}
   .number {font-family:var(--mono); font-size:clamp(.72rem,1cqw,.875rem); color:var(--link-on-dark)}
   .stations button[aria-pressed="true"] {color:#ffda80; padding-bottom:0}
@@ -265,7 +274,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   .answer {color:var(--dark-text); font-size:clamp(1.03rem,1.35vw,1.2rem); margin:.65rem auto .25rem; max-width:39rem; line-height:1.48; text-wrap:balance; min-height:3em}
   .stage a {color:var(--link-on-dark); text-decoration:none; font-weight:500; display:inline-flex; gap:.4rem; align-items:center; min-height:2.75rem}
   .stage a:hover {text-decoration:underline}
-  .instructions {color:var(--dark-soft); font-size:.9375rem; margin:.35rem auto 0; display:flex; align-items:center; justify-content:center; gap:.8rem; border-top:1px solid #9ecae32c; width:fit-content; padding-inline:1.5rem; padding-top:.45rem}
+  .instructions {color:var(--dark-soft); font-size:.9375rem; margin:.35rem auto 0; display:flex; align-items:center; justify-content:center; gap:.8rem; border-top:1px solid var(--dark-line); width:fit-content; padding-inline:1.5rem; padding-top:.45rem}
   .instructions a {color:#fff}
   .touch-tip {display:none}
   @media (pointer:coarse) {
