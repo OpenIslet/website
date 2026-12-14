@@ -9,7 +9,7 @@
 
 <p align="center">The code behind <a href="https://openislet.org">openislet.org</a>, and the connector that lets AI assistants read the blueprint and send ideas in.</p>
 
-<p align="center"><a href="https://openislet.org">Website</a> · <a href="https://openislet.org/blueprint">Blueprint</a> · <a href="https://openislet.org/start">Take part</a> · <a href="https://github.com/openislet/openislet">Blueprint repository</a></p>
+<p align="center"><a href="https://openislet.org">Website</a> · <a href="https://openislet.org/problem">The problem</a> · <a href="https://openislet.org/blueprint">Blueprint</a> · <a href="https://openislet.org/checks">Check-0</a> · <a href="https://openislet.org/start">Take part</a> · <a href="https://github.com/openislet/openislet">Blueprint repository</a></p>
 
 OpenIslet is an open effort to design a personalised cure for type 1 diabetes that aims to work without anti-rejection drugs. Our goal: cure the first person by 2030. Anyone can help, with the AI tools they already have.
 
@@ -27,15 +27,15 @@ To fix something in this repository, see [CONTRIBUTING.md](CONTRIBUTING.md). To 
 | --- | --- |
 | `src/` | The website, built with [Astro](https://astro.build). Pages are in `src/pages`, words and numbers in `src/data` and `src/content`. |
 | `public/` | Pictures, icons and the blueprint's downloads. |
-| `connector/` | The OpenIslet connector: an [MCP](https://modelcontextprotocol.io) server on Cloudflare Workers, and the queue that turns an IIP into a GitHub issue. |
-| `site-worker/` | The small Worker in front of the site. It serves the launch film from Cloudflare storage, and a password page for a private preview copy. |
+| `connector/` | The OpenIslet [MCP](https://modelcontextprotocol.io) server on Cloudflare Workers, and the queue that turns an IIP into a GitHub issue. |
+| `site-worker/` | The small Worker in front of the site. It serves the launch film from Cloudflare storage, and a private preview behind a password. |
 | `scripts/` | The data sync, and the site's checks for accessibility and layout. |
 | `tests/` | The website's tests. The connector's are in `connector/tests`. |
 | `docs/` | How to update the site, and the queue's API. |
 
-## Use it
+## Run the website locally
 
-You need [Node.js](https://nodejs.org) 22.20 or later, or 24.12 or later. The blueprint's numbers and downloads are already in this repository, so the website runs on its own:
+Use [Node.js](https://nodejs.org) 24.12.0 or later, or Node 22 starting at 22.23.4. The repository includes the published data and downloads, so you can run the site without a separate blueprint checkout.
 
 ```bash
 git clone https://github.com/openislet/website.git
@@ -44,7 +44,23 @@ npm ci
 npm run dev
 ```
 
-The site is then at <http://localhost:4321>. Run the tests with `npm test`. The launch film is kept in Cloudflare storage, not in this repository, so it won't play on your computer: press Skip.
+Open <http://localhost:4321>. The launch film streams from Cloudflare on the [live site](https://openislet.org/about). Its [transcript](https://openislet.org/launch-film-transcript) is available locally at `/launch-film-transcript`.
+
+To build the site and run the tests against its generated pages, use a second terminal in the same folder. These commands do not deploy anything.
+
+```bash
+npm run build:live
+CI_REQUIRE_DIST=1 npm test
+```
+
+## Find your way around
+
+| Page | Start here |
+| --- | --- |
+| [The problem](https://openislet.org/problem) | [Page](src/pages/problem.astro) and [illustrated comparisons shared with the homepage](src/components/ProblemSection.astro) |
+| [Blueprint](https://openislet.org/blueprint) | [Designs, drawings and specification](src/pages/blueprint.astro) |
+| [Check-0](https://openislet.org/checks) | [Pre-lab checks](src/pages/checks.astro), [interactive guide](src/components/checks/Tunnel.astro) and [data validation](src/data/checks.ts) |
+| [The Future](https://openislet.org/future) | [Interactive chapters](src/pages/future.astro) and [model assumptions](src/data/future.ts) |
 
 The connector has its own steps, because it also needs the blueprint repository: see [connector/README.md](connector/README.md). To run your own copy of it, see [connector/DEPLOY.md](connector/DEPLOY.md).
 

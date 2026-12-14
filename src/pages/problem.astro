@@ -1,0 +1,61 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageBanner from '../components/PageBanner.astro';
+import Puzzle from '../components/art/Puzzle.astro';
+import ProblemSection from '../components/ProblemSection.astro';
+
+const archive = 'https://doi.org/10.5281/zenodo.25001410';
+const priorArt = 'https://www.epo.org/en/legal/guidelines-epc/2026/g_iv_1.html';
+const licensing = 'https://www.wipo.int/en/web/wipo-magazine/articles/ip-and-business-launching-a-new-product-freedom-to-operate-34956';
+---
+<Layout title="The problem" current="problem" description="Why replacing insulin-making cells is only part of the challenge, how patents can complicate the work and why OpenIslet publishes its blueprint on Zenodo.">
+  <PageBanner mobileArt label="The problem" title="Why is a cure so hard?" seed={13}>
+    A cure for type 1 diabetes may depend on discoveries from many teams.
+    What happens if those teams can’t use each other’s work?
+    <Puzzle slot="art" />
+    <Fragment slot="actions">
+      <a class="btn btn--light" href="#patents">Why patents matter ↓</a>
+      <a href="#zenodo">Why Zenodo?</a>
+    </Fragment>
+  </PageBanner>
+  <ProblemSection standalone />
+  <article class="container story">
+    <section id="patents" aria-labelledby="patent-title">
+      <h2 class="h2" id="patent-title">When different teams hold the patents</h2>
+      <div>
+        <p>Suppose one lab finds a way to grow the cells and another finds a way to protect them. A hospital could read both papers and still need <a href={licensing}>licences from several patent holders</a> to bring the two discoveries together.</p>
+        <p>Negotiations take time and royalties can add up. There’s a funding question too. Who pays for the testing when no single company can own the result?</p>
+        <p>That’s why we publish two sets of designs. Our <a href="/blueprint/reference">Reference designs</a> may include patented parts. Our <a href="/blueprint">Open designs</a> explore alternatives that more teams could use.</p>
+      </div>
+    </section>
+    <section id="zenodo" aria-labelledby="archive-title">
+      <h2 class="h2" id="archive-title">Why we publish on Zenodo</h2>
+      <div>
+        <p>We want universities, public hospitals and companies to be able to build on the same work. The blueprint keeps changing, so we archive releases on Zenodo. Anyone can point to a specific version and see what we shared and when.</p>
+        <p>That date matters. If someone later tries to patent the same idea, a patent examiner can look at what we’ve already published. A detailed public description can count as <a href={priorArt}>prior art</a> and help show that the idea wasn’t new.</p>
+        <p>Publishing doesn’t cancel existing patents. Whether a team can use a particular design still depends on the patent claims that apply in its country.</p>
+        <a class="textlink" href={archive}>View the OpenIslet archive on Zenodo ↗</a>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .story {max-width:72rem; padding-bottom:1.5rem;}
+  .story section {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,2fr);
+    gap:clamp(2rem,5vw,5rem);
+    padding-block:clamp(2.25rem,4.25vw,4rem);
+  }
+  .story section + section {border-top:1px solid var(--line);}
+  h2 {font-size:clamp(1.65rem,2.6vw,2.15rem);}
+  .story p {font-size:clamp(1.06rem,1.4vw,1.16rem); color:var(--body); line-height:1.65;text-wrap:pretty;}
+  .story p + p {margin-top:1em;}
+  .story a {text-underline-offset:.18em;}
+  .story .textlink {margin-top:.65rem; min-height:2.75rem;}
+  @media(max-width:53rem){
+    .story {max-width:44rem;}
+    .story section {grid-template-columns:1fr;gap:1rem;}
+  }
+</style>

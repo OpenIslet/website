@@ -390,6 +390,11 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
 ---
 
 <figure class="bpfig" data-bpfig data-design={design}>
+  {interactive && <div class="magnify" hidden>
+    <button type="button" aria-pressed="false">Enlarge drawing</button>
+    <span>Scroll across for detail</span>
+  </div>}
+  <div class="sheet-viewport">
   <svg class="bp" viewBox="0 0 1200 680" role="group" aria-label="Engineering drawing of the Islet-1 design: a cell with its gene edits on the left, and a cross-section of the graft on the right. Numbered parts link to the specification.">
     <defs>
       <pattern id={`${idp}-minor`} width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity="0.07"></path></pattern>
@@ -532,6 +537,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
               const inner = (
                 <>
                   {leads.map((dd) => <path d={dd} stroke="#ffbf47" stroke-width="2" fill="none" stroke-linecap="round"></path>)}
+                  <circle class="hit" cx={p.at[0]} cy={p.at[1]} r="18" fill="transparent"/>
                   <circle class="bp-halo" cx={p.at[0]} cy={p.at[1]} r="17"></circle>
                   <circle class="bp-dot" cx={p.at[0]} cy={p.at[1]} r="13"></circle>
                   <text x={p.at[0]} y={num(p.at[1] + 5)} text-anchor="middle">{it.n}</text>
@@ -670,6 +676,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
           const inner = (
             <>
               <path d={lead} stroke="#ffbf47" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+              <circle class="hit" cx={pos[0]} cy={pos[1]} r="18" fill="transparent"/>
               <circle class="bp-halo" cx={pos[0]} cy={pos[1]} r="17"></circle>
               <circle class="bp-dot" cx={pos[0]} cy={pos[1]} r="13"></circle>
               <text x={pos[0]} y={pos[1] + 5} text-anchor="middle">{it.n}</text>
@@ -776,6 +783,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
           const inner = (
             <>
               <path d={lead} stroke="#ffbf47" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+              <circle class="hit" cx={pos[0]} cy={pos[1]} r="18" fill="transparent"/>
               <circle class="bp-halo" cx={pos[0]} cy={pos[1]} r="17"></circle>
               <circle class="bp-dot" cx={pos[0]} cy={pos[1]} r="13"></circle>
               <text x={pos[0]} y={pos[1] + 5} text-anchor="middle">{it.n}</text>
@@ -851,6 +859,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
       <text x="774" y="616" font-size="13.5">Blueprint {release.version} · {date}</text>
     </g>
   </svg>
+  </div>
 
   <ol class="bp-list" aria-label="Parts of the drawing">
     {
@@ -877,6 +886,36 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
   </ol>
 </figure>
 
+<script>
+  for(const drawing of document.querySelectorAll<HTMLElement>('.bpfig')) {
+    const control=drawing.querySelector<HTMLElement>('.magnify');
+    const button=control?.querySelector('button');
+    const sheet=drawing.querySelector<HTMLElement>('.sheet-viewport');
+    if(!control || !button || !sheet) continue;
+    control.hidden=false;
+    const fit=()=>{
+      sheet.scrollLeft=0;
+      drawing.classList.remove('enlarged');
+      sheet.removeAttribute('tabindex');
+      sheet.removeAttribute('role');
+      sheet.removeAttribute('aria-label');
+      button.setAttribute('aria-pressed','false');
+      button.textContent='Enlarge drawing';
+    };
+    button.addEventListener('click',()=>{
+      if(drawing.classList.contains('enlarged')) {fit();return;}
+      drawing.classList.add('enlarged');
+      button.setAttribute('aria-pressed','true');
+      button.textContent='Fit to screen';
+      sheet.tabIndex=0;
+      sheet.setAttribute('role','region');
+      sheet.setAttribute('aria-label','Enlarged blueprint drawing, scroll sideways');
+    });
+    new MutationObserver(()=>{if (drawing.classList.contains('enlarged')) sheet.scrollLeft=0;})
+      .observe(drawing,{attributes:true,attributeFilter:['data-design']});
+    matchMedia('(max-width: 75em)').addEventListener('change',fit);
+  }
+</script>
 <style>
   .bpfig {
     margin: 0;
@@ -999,13 +1038,27 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
     font-weight: 700;
   }
   @media (max-width: 52em) {
-    .bp .bp-legend,
-    .bp .bp-tag,
-    .bp .bp-fine {
+    .bpfig:not(.enlarged) .bp :is(.bp-tag,.bp-legend,.bp-fine) {
       display: none;
     }
     .bp-list {
       display: flex;
     }
   }
+  .magnify {display:none;}
+  .sheet-viewport {min-width:0;}
+  .magnify button {border:1px solid var(--line-strong);background:white;color:var(--accent);font-size:.94rem;font-weight:500;border-radius:.5rem;min-height:2.75rem;padding:.55rem .875rem;cursor:pointer;}
+  .magnify button:hover {border-color:var(--accent);}
+  .magnify span {font-size:.9rem;color:var(--muted);}
+  .bpfig:not(.enlarged) .magnify span {display:none;}
+  @media screen and (max-width:75em) {
+    .magnify:not([hidden]) {display:flex;align-items:center;gap:.6rem .85rem;flex-wrap:wrap;margin-bottom:.7rem;}
+    .enlarged .sheet-viewport {overflow-x:auto;overscroll-behavior-inline:contain;border-radius:.88rem;}
+    .enlarged .bp {min-width:76rem;box-shadow:none;}
+  }
+  @media screen and (max-width:52em) {
+    .bpfig:not(.enlarged) .hit {r:44px;}
+    .bpfig:not(.enlarged) .bp-pin .bp-dot {r:16px;}
+  }
+
 </style>

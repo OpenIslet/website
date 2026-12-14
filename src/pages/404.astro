@@ -1,10 +1,11 @@
 ---
+import PageBanner from '../components/PageBanner.astro';
 import Layout from '../layouts/Layout.astro';
 import { startHref, contact } from '../data/site';
 
 // Six places, so the cards sit in even rows of three, two or one.
 const places = [
-  { href: '/#problem', name: 'The problem', text: 'What type 1 diabetes does, and why a cure has been so hard to find.' },
+  { href: '/problem', name: 'The problem', text: 'What type 1 diabetes does, and why a cure has been so hard to find.' },
   { href: startHref, name: 'Start here', text: 'Help in six steps, with your AI assistant doing the thinking.' },
   { href: '/blueprint', name: 'Blueprint', text: 'The design, the five tests it must pass and the evidence behind it.' },
   { href: '/idea-graveyard', name: 'Idea Graveyard', text: 'Ideas ruled out on paper, or flagged as risky, so nobody repeats them.' },
@@ -14,18 +15,22 @@ const places = [
 ---
 
 <Layout title="Page not found" description="That page is not on OpenIslet. Here are the places most people are looking for." noindex>
-  <section class="nf">
-    <div class="container">
-      <svg class="nf__pic" viewBox="0 0 160 64" width="160" height="64" aria-hidden="true" focusable="false">
+  <PageBanner label="Page not found" title="That page isn’t here" compact seed={19}>
+    The link may be old, or mistyped. These are the places most people are looking for.
+      <svg slot="art" viewBox="0 0 160 64" width="160" height="64" aria-hidden="true" focusable="false">
         <circle cx="40" cy="32" r="22" fill="var(--cell-beta)" stroke="var(--ink)" stroke-width="2"></circle>
         <circle cx="34" cy="37" r="8" fill="var(--ink)" fill-opacity="0.28"></circle>
-        <circle cx="118" cy="32" r="22" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"></circle>
-        <text x="118" y="42" text-anchor="middle" font-size="28" font-weight="600" fill="var(--accent)" style="font-family: var(--sans)">?</text>
+        <circle cx="118" cy="32" r="22" fill="none" stroke="var(--accent-lt)" stroke-width="3" stroke-dasharray="5 6" stroke-linecap="round"></circle>
+        <text x="118" y="42" text-anchor="middle" font-size="28" font-weight="600" fill="var(--accent-lt)" style="font-family: var(--sans)">?</text>
       </svg>
-      <p class="eyebrow">Page not found</p>
-      <h1 class="h1 nf__h">That page isn’t here</h1>
-      <p class="lead nf__lead">The link may be old, or mistyped. These are the places most people are looking for.</p>
-
+    <Fragment slot="actions">
+      <a class="btn btn--light" href="/">Back to OpenIslet</a>
+      <a href="/checks">Explore Check-0 →</a>
+      <a href="/about">Read the launch letter →</a>
+    </Fragment>
+  </PageBanner>
+  <section class="nf">
+    <div class="container">
       <ul class="nf__cards">
         {
           places.map((p) => (
@@ -44,24 +49,10 @@ const places = [
 </Layout>
 
 <style>
-  .nf {
-    padding-block: clamp(3rem, 8vw, 6rem);
-  }
-  .nf__pic {
-    display: block;
-    margin-bottom: 1.5rem;
-  }
-  .nf__h {
-    max-width: 40rem;
-  }
-  .nf__lead {
-    margin-top: 0.75rem;
-    max-width: 40rem;
-  }
   .nf__cards {
     list-style: none;
     padding: 0;
-    margin: 2.5rem 0 0;
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
@@ -109,4 +100,10 @@ const places = [
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  .nf {padding-block:clamp(2rem,4vw,3.5rem);}
+  .nf__card {background:white;border-radius:.75rem;border:1px solid var(--line);padding:1.3rem;}
+  .nf__card:hover {border-color:var(--accent);}
+  .nf__name::after {content:' →';font-size:.9em;color:var(--accent);}
+  @media(max-width:36em){.nf__cards {gap:.8rem;}.nf__card {padding:1.1rem;}}
+
 </style>

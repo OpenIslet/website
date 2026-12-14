@@ -56,9 +56,9 @@ const tone = !rc && !c.is_refusal_boundary_probe && state.finding !== 'matches_s
   .record,details {scroll-margin-top:1.5rem}
   summary {display:grid; grid-template-columns:7.45rem minmax(0,1fr) 1.375rem; align-items:start; gap:.75rem; padding:1.25rem .25rem 1.25rem 0; cursor:pointer; list-style:none}
   summary::-webkit-details-marker {display:none}
-  .tag {border-radius:.35rem; padding:.22rem .55rem; justify-self:start; font-size:.84rem; line-height:1.4; font-weight:600; background:#ebeff5; color:#395272}
-  .issue {background:#fcefeb; color:#922b1c}
-  .caution {background:#fff1d7; color:#744404}
+  .tag {border-radius:.35rem; padding:.22rem .55rem; justify-self:start; font-size:.84rem; line-height:1.4; font-weight:600; background:var(--neutral-bg); color:var(--body)}
+  .issue {background:var(--block-bg); color:var(--block)}
+  .caution {background:var(--warn-bg); color:var(--warn)}
   .text {display:grid; gap:.35rem; line-height:1.48; color:var(--body)}
   .text strong {color:var(--ink); font-size:1.15rem; line-height:1.35; letter-spacing:-.014em; font-weight:600}
   summary:hover strong, details[open] .text strong {color:var(--accent)}

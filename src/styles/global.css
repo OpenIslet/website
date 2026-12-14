@@ -13,6 +13,7 @@
   --accent: #2a3fd6;
   --accent-dk: #1b2ba3;
   --accent-lt: #8ea0ff;
+  --link-on-dark: #c9d3ff;
   --tint: #e8ecfd;
   /* The arrow on drop-down lists, so they look the same in every browser (Safari draws its own small control otherwise). */
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%234b5d69' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E");
@@ -356,7 +357,7 @@ textarea::placeholder {
 
 .section--dark .textlink,
 .textlink--dark {
-  color: #c9d3ff;
+  color: var(--link-on-dark);
 }
 
 /* A button that selects one option from a group. */

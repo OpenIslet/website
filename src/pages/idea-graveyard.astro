@@ -1,4 +1,5 @@
 ---
+import PageBanner from '../components/PageBanner.astro';
 import Layout from '../layouts/Layout.astro';
 import previewLabels from '../data/graveyard-previews.json';
 import CopyBox from '../components/CopyBox.astro';
@@ -22,29 +23,23 @@ const firstSentence = (s: string) => {
   current="graveyard"
   share="idea-graveyard"
 >
-  <section class="intro">
-    <div class="container">
-      <p class="eyebrow">Idea Graveyard</p>
-      <h1 class="h1 intro__h">Ideas ruled out on paper, or flagged as risky</h1>
-      <p class="lead intro__lead">
-        A public list of ideas that the evidence argues against, or that carry a risk that needs a check. None of OpenIslet’s candidate designs has been tested in a lab yet (though individual warnings draw on published lab experiments alongside sequence, structural, and model checks).
-        It is here so nobody repeats a dead end. Newest first.
-      </p>
-
-      <ul class="stats" aria-label="What is on the list">
-        <li><b>{rules.length}</b> ideas</li>
-        <li><span class="chip chip--block">Dead end</span> <b>{blockCount}</b><span>{levelMeaning('BLOCK')}</span></li>
-        <li><span class="chip chip--warn">Risky</span> <b>{warnCount}</b><span>{levelMeaning('WARN')}</span></li>
-      </ul>
-    </div>
-  </section>
-
+  <PageBanner label="Idea Graveyard" title="Ideas ruled out on paper, or flagged as risky" seed={30}>
+    Before you suggest a change, check what others have tried and what evidence could change the decision.
+    <aside slot="aside" class="limits">
+      <p>None of OpenIslet’s candidate designs has been tested in a lab yet. Individual warnings draw on published experiments as well as sequence, structure and model checks.</p>
+    </aside>
+  </PageBanner>
   <section class="listsec">
     <div class="container">
+      <ul class="stats" aria-label="What is on the list">
+        <li class="stats__total"><b>{rules.length}</b> ideas</li>
+        <li><button disabled type="button" data-level-filter="BLOCK" aria-pressed="false"><span class="chip chip--block">Dead end</span> <b>{blockCount}</b><span>{levelMeaning('BLOCK')}</span></button></li>
+        <li><button disabled type="button" data-level-filter="WARN" aria-pressed="false"><span class="chip chip--warn">Risky</span> <b>{warnCount}</b><span>{levelMeaning('WARN')}</span></button></li>
+      </ul>
       <form class="filters" role="search">
         <label class="filters__search">
           <span>Search</span>
-          <input id="q" type="search" placeholder="A gene, a word, or a number like GY-004" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+          <input id="q" type="search" placeholder="Search by gene, PMID or idea ID" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" />
         </label>
         <label>
           <span>Status</span>
@@ -69,7 +64,10 @@ const firstSentence = (s: string) => {
           </select>
         </label>
       </form>
-      <p class="count" id="count" aria-live="polite"></p>
+      <div class="filter-meta">
+        <p class="count" id="count" aria-live="polite"></p>
+        <button type="button" id="reset-filters" hidden>Clear filters</button>
+      </div>
 
       <ol class="list" id="list">
         {
@@ -81,7 +79,7 @@ const firstSentence = (s: string) => {
               data-date={r.added}
               data-ver={r.version}
               data-id={r.id}
-              data-search={`${r.id} ${r.title} ${r.idea} ${r.why} ${r.instead}`.toLowerCase()}
+              data-search={`${r.id} ${r.title} ${r.idea} ${r.why} ${r.instead} ${r.check} ${r.papers.join(' ')} ${r.contribution ?? ''}`.toLowerCase()}
             >
               <details id={r.id.toLowerCase()}>
                 <summary>
@@ -102,7 +100,7 @@ const firstSentence = (s: string) => {
                   {r.id === 'GY-040' && <p><span class="chip">Current coating decision</span> The <a href="/contributions#iip-0072">decision in IIP-0072</a> retired pirfenidone and moved deucravacitinib to reserve.</p>}
                   <dl class="entry__grid">
                     <div><dt>The idea</dt><dd>{r.idea}</dd></div>
-                    <div><dt>Why it fails</dt><dd>{r.why}</dd></div>
+                    <div><dt>{r.level==='BLOCK' ? 'Why it fails' : 'Why it may be risky'}</dt><dd>{r.why}</dd></div>
                     <div><dt>What would settle it</dt><dd>{r.check}</dd></div>
                     <div><dt>What to do instead</dt><dd>{r.instead}</dd></div>
                   </dl>
@@ -125,6 +123,7 @@ const firstSentence = (s: string) => {
           ))
         }
       </ol>
+      <a class="textlink return-search" href="#q">Back to search ↑</a>
       <p class="empty" id="empty" hidden>Nothing matches. Clear the search or the filters.</p>
 
       <div class="grid more" style="--min: 24rem; --gap: 2rem 3rem">
@@ -157,8 +156,27 @@ const firstSentence = (s: string) => {
   const count = document.getElementById('count') as HTMLElement;
   const empty = document.getElementById('empty') as HTMLElement;
 
+  const quickFilters = [...document.querySelectorAll<HTMLButtonElement>('[data-level-filter]')];
+  const clearFilters = document.querySelector<HTMLButtonElement>('#reset-filters')!;
+  quickFilters.forEach(button=>{
+    button.disabled=false;
+    button.addEventListener('click',()=>{
+      level.value=button.getAttribute('aria-pressed')==='true'?'all':button.dataset.levelFilter!;
+      apply();
+      if(q.getBoundingClientRect().bottom>innerHeight) q.form?.scrollIntoView({block:'start'});
+    });
+  });
+  clearFilters.addEventListener('click',()=>{
+    q.form?.reset();
+    apply();
+    q.focus();
+  });
   function apply() {
-    const text = q.value.trim().toLowerCase();
+    clearFilters.hidden=!q.value && level.value==='all' && test.value==='all' && sort.value==='new';
+    quickFilters.forEach(button=>button.setAttribute('aria-pressed', String(button.dataset.levelFilter===level.value)));
+    const text = q.value.trim().toLowerCase()
+      .replace(/^gy[ -]?(\d{1,3})$/, (_, n: string) => 'gy-' + n.padStart(3, '0'))
+      .replace(/^pmid[: ]+([0-9]+)$/, '$1');
     const shown = items.filter((li) => {
       const okText = !text || (li.dataset.search ?? '').includes(text);
       const okLevel = level.value === 'all' || li.dataset.level === level.value;
@@ -203,48 +221,32 @@ const firstSentence = (s: string) => {
 </script>
 
 <style>
-  .intro {
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  .listsec {container:overview/inline-size;}
+  .limits {color:var(--dark-soft);padding-inline-start:1.65rem;line-height:1.6;border-inline-start:2px solid var(--accent-lt);text-wrap:pretty;}
+  @container banner (width < 59rem) {
+    .limits {font-size:.94rem;padding-inline-start:1rem;max-width:62ch;}
   }
-  .intro__h {
-    margin-top: 0.75rem;
-    max-width: 56.25rem;
+  .stats {display:grid;grid-template-columns:auto 1fr 1fr;gap:1.125rem;list-style:none;margin:0 0 1.5rem;padding:0;}
+  .stats__total {align-self:center;display:flex;gap:.45rem;align-items:baseline;font-weight:500;font-size:1.1rem;}
+  .stats b {font-weight:600;font-variant-numeric:tabular-nums;font-size:1.35rem;line-height:1.2;}
+  .stats button {height:100%;background:white;color:var(--ink);display:grid;align-items:center;grid-template-columns:5.75rem 1.9rem 1fr;gap:.75rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:.75rem;width:100%;text-align:left;cursor:pointer;}
+  .stats button:disabled {opacity:1;cursor:default;}
+  .stats button:enabled:hover,.stats button[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}
+  .stats button[aria-pressed=true] {background:var(--tint);}
+  .stats .chip {justify-self:start;white-space:nowrap;}
+  .stats button span:last-child {color:var(--body);font-size:.94rem;line-height:1.4;text-wrap:pretty;}
+  .filter-meta {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;margin-top:.65rem;}
+  .filter-meta .count {margin:0;}
+  #reset-filters {color:var(--accent);background:none;border:none;text-decoration:underline;text-underline-offset:.2rem;cursor:pointer;min-height:2.75rem;}
+  @container overview (width < 68rem) {.stats {grid-template-columns:1fr 1fr;gap:.6rem;} .stats__total {grid-column:1/-1;}}
+  @container overview (width < 55rem) {
+    .stats {grid-template-columns:1fr 1fr;}
+    .stats__total {grid-column:1/-1;}
+    .stats button {height:100%;grid-template-columns:auto auto;gap:.5rem;padding:.76rem;align-content:start;}
+    .stats button span:last-child {grid-column:1/-1;font-size:.89rem;}
+    .stats b {font-size:1.1rem;}
   }
-  .intro__lead {
-    margin-top: 1.125rem;
-    max-width: 46.25rem;
-  }
-  .stats {
-    list-style: none;
-    padding: 0;
-    margin: 1.75rem 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 2rem;
-    font-size: 1rem;
-    color: var(--body);
-  }
-  @media (max-width: 75em) {
-    .stats {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-  .stats li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .stats b {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .stats span:last-child:not(.chip) {
-    font-size: 0.9375rem;
-  }
-
+  @container overview (width < 22rem) {.stats {grid-template-columns:1fr;} .stats b {justify-self:end;}}
   .listsec {
     padding-block: 2rem clamp(3rem, 6vw, 5rem);
   }
@@ -461,5 +463,29 @@ const firstSentence = (s: string) => {
   }
   .more :global(.copybox) {
     align-self: stretch;
+  }
+  .filters {border-top:1px solid var(--line-strong);padding-top:1.4rem;}
+  .entry summary:hover {background:#eaf0f5;}
+  .entry details[open] {background:white;}
+  .entry .entry__title,.entry .entry__why {max-width:86ch;text-wrap:pretty;}
+  .entry .entry__title {line-height:1.36;}
+  @media(max-width:34em) {
+    .filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;}
+    .filters label:last-child {grid-column:1/-1;}
+    .listsec {padding-top:1.4rem;}
+  }
+
+  .return-search {margin-block:1.25rem;min-height:2.75rem;}
+  .list:not(:has(>li:not([hidden])))+.return-search {display:none;}
+  #q {scroll-margin-top:4rem;}
+  .stats button {border-radius:.5rem;}
+  .entry summary {padding-block:1.35rem;}
+  @media (min-width:62rem) {
+    .entry summary {grid-template-columns:8rem minmax(0,1fr) minmax(10rem,19%) 1rem;column-gap:1.6rem;}
+    .entry__top {grid-area:1/1/span 2;flex-direction:column;align-items:start;gap:.38rem;}
+    .entry__title {grid-area:1/2;text-wrap:pretty;}
+    .entry__why {grid-area:2/2;max-width:74ch;line-height:1.55;}
+    .entry__tests {grid-area:1/3/span 2;margin:0;}
+    .entry__chev {grid-area:1/4/span 2;}
   }
 </style>

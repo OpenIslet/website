@@ -4,7 +4,8 @@
 
 ## Checked
 
-- [ ] `npm test` passes
-- [ ] `npx astro build` works
-- [ ] If this touches the connector: `npm run typecheck --prefix connector` passes, and so do its tests
+- [ ] `npm run build:live` succeeds
+- [ ] `CI_REQUIRE_DIST=1 npm test` passes after the build
+- [ ] For visible changes, I checked desktop, phone and keyboard navigation
+- [ ] For connector changes, the type checks and connector tests pass
 - [ ] No personal details or secrets in the change

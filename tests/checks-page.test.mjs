@@ -32,8 +32,9 @@ test('Pre-lab limits, adverse-first order and evidence denominators stay visible
   const main = page.split('<main id="main">')[1].split('</main>')[0];
   const intro = main.split('class="machine"')[0].replaceAll('&#39;',"'");
   assert.ok(intro.includes(snapshot.epistemic_notice.split('. ')[0]));
-  assert.ok(intro.includes('+'+snapshot.live_odds_delta_pp.toFixed(2)+' pp'));
-  assert.ok(main.includes('release_authorizing: false'));
+  const [overview, ledger] = main.split('class="container ledger"');
+  assert.ok(ledger && overview.includes('How we use Check-0'));
+  assert.doesNotMatch(strip(overview), /No release authority|\+0\.00 pp|cannot authorise a release/i);
   assert.ok(main.includes(snapshot.ui_policy_invariants.replay_banner_required));
   assert.ok(main.includes(retros.original_misses_logged + ' original misses permanently logged'));
   assert.match(main,/0 independent wins/);
@@ -41,6 +42,11 @@ test('Pre-lab limits, adverse-first order and evidence denominators stay visible
   const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(ids,['unresolved','missing-withheld','where-models-miss','design-families','exact-transport','refusal-probes']);
   const audit = main.split('id="audit"')[1];
+  assert.equal(snapshot.release_authorizing, false);
+  assert.equal(snapshot.live_odds_delta_pp, 0);
+  assert.equal(snapshot.odds_mutation_permitted, false);
+  assert.ok(audit.includes('release_authorizing: false'));
+  assert.ok(audit.includes('Change to live computational odds · +' + snapshot.live_odds_delta_pp.toFixed(2) + ' pp'));
   assert.ok(audit.includes('Ring-1 corpus: <b>'+snapshot.study_denominators.ring1_raw_studies+'</b>'));
   assert.ok(audit.includes('(CEG): <b>'+snapshot.study_denominators.ceg_studies+'</b>'));
   for (const curve of retros.transport_model_limitations_and_counterexample.bpr15_equal_half_time_counterexample.curves) {

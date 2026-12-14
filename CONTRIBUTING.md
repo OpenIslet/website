@@ -8,21 +8,21 @@ A weak spot, a better design choice, or a paper we missed. Please don't open an 
 
 ## A fix to the website or the connector
 
-This repository. For a bug or a small fix, open an issue or go straight to a pull request. For anything bigger, open an issue first so we can agree on it before you spend time.
+For a bug or a small fix, open an issue or go straight to a pull request. For anything bigger, open an issue first so we can agree on it before you spend time.
 
-Before you open a pull request, run:
+Build first so the tests can inspect the generated pages. Run the following from the repository root.
 
 ```bash
 npm ci
-npm test
-npx astro build
-npm ci --prefix connector
-npm run typecheck --prefix connector
+npm run build:live
+CI_REQUIRE_DIST=1 npm test
 ```
 
-If you changed the connector, also run its tests: the steps are in [connector/README.md](connector/README.md). Then say in plain English what changed and why.
+For a visible change, check a narrow phone screen and a desktop screen. Try the controls with a keyboard and include screenshots that show what changed.
 
-Some files are copies. `src/data/release.json`, `src/data/references.json`, `src/data/idea_graveyard_v0.5.json`, `src/data/downloads.json` and everything in `public/downloads/` come from the blueprint repository, and a script rewrites them. To change what they say, send an IIP; a change to the copy here would be overwritten.
+If you changed the connector, follow [the connector setup guide](connector/README.md) and run its type checks and tests as well.
+
+For changes to the science, send an IIP. The website uses published copies of the release data, references, Idea Graveyard, Check-0 snapshot and blueprint downloads. Editing those copies here would put the site out of step with the blueprint.
 
 ## House rules
 

@@ -20,20 +20,34 @@ import { release, heroPhoto, repo, startHref, social, contact } from '../data/si
         </a>
       </div>
       <nav aria-label="Footer" class="footer__links">
-        <a href={startHref}>Start here</a>
-        <a href="/submit">Submit an IIP</a>
-        <a href="/#problem">The problem</a>
-        <a href="/blueprint">Blueprint</a>
-        <a href="/checks">Check-0</a>
-        <a href="/therapeutics">Therapeutics</a>
-        <a href="/idea-graveyard">Idea Graveyard</a>
-        <a href="/roadmap">Roadmap</a>
-        <a href="/future">The Future</a>
-        <a href="/contributions">Contributions</a>
-        <a href="/ceg">Evidence graph</a>
-        <a href="/about">About</a>
-        <a href={repo.url} rel="noopener">GitHub</a>
-        <a href={contact.href}>Contact</a>
+        <div>
+          <h2>Project</h2>
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/problem">The problem</a>
+          <a href="/just-diagnosed">Just diagnosed?</a>
+        </div>
+        <div>
+          <h2>Research</h2>
+          <a href="/blueprint">Blueprint</a>
+          <a href="/checks">Check-0</a>
+          <a href="/therapeutics">Therapeutics</a>
+          <a href="/ceg">Evidence graph</a>
+        </div>
+        <div>
+          <h2>Progress</h2>
+          <a href="/roadmap">Roadmap</a>
+          <a href="/future">The Future</a>
+          <a href="/idea-graveyard">Idea Graveyard</a>
+          <a href="/contributions">Contributions</a>
+        </div>
+        <div>
+          <h2>Get involved</h2>
+          <a href={startHref}>Start here</a>
+          <a href="/submit">Submit an IIP</a>
+          <a href={repo.url} rel="noopener">GitHub</a>
+          <a href={contact.href}>Contact</a>
+        </div>
       </nav>
     </div>
     <div class="footer__legal">
@@ -98,24 +112,27 @@ import { release, heroPhoto, repo, startHref, social, contact } from '../data/si
     text-decoration: underline;
   }
   .footer__links {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(7.5rem, 1fr));
-    gap: 0 3rem;
-    align-content: start;
+    display:grid;
+    flex: 1 1 43rem;
+    min-width:0;
+    grid-template-columns:repeat(4, minmax(0,1fr));
+    gap:1.5rem;
+    overflow-wrap:anywhere;
   }
-  /* Thirteen links: two columns on phones, four at medium width, and five on wide screens (5 + 5 + 3 — no single-link orphan).
-     Measured in rem so enlarged text (200%) steps down cleanly. */
-  @container footer (min-width: 36rem) {
-    .footer__links {
-      grid-template-columns: repeat(4, minmax(7.5rem, 1fr));
-      gap: 0 2rem;
-    }
+  .footer__links h2 {
+    color:var(--link-on-dark);
+    font-size:.83rem;
+    letter-spacing:.065em;
+    text-transform:uppercase;
+    font-weight:500;
+    margin-bottom:.45rem;
   }
-  @container footer (min-width: 50rem) {
-    .footer__links {
-      grid-template-columns: repeat(5, minmax(7.25rem, 1fr));
-      gap: 0 1.75rem;
-    }
+  .footer__brand {min-width:0;overflow-wrap:anywhere;}
+  @container footer (width < 42rem) {
+    .footer__links {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.9rem;}
+  }
+  @container footer (width < 17rem) {
+    .footer__links {grid-template-columns:minmax(0,1fr);}
   }
   .footer__links a {
     display: flex;

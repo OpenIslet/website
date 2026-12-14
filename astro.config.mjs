@@ -25,10 +25,9 @@ export default defineConfig({
       },
     },
   },
-  // Old addresses keep working: the problem and help content live on the home page,
+  // Old addresses keep working: the help content lives on the home page,
   // the connector page became the Start here guide, and Impact became Contributions.
   redirects: {
-    '/problem': '/#problem',
     '/help': '/#help',
     '/mcp': '/start',
     '/impact': '/contributions',

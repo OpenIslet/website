@@ -4,19 +4,6 @@ import releaseData from './release.json';
 
 export const release = releaseData;
 
-export const navItems = [
-  { href: '/#problem', label: 'The problem', id: 'problem' },
-  { href: '/blueprint', label: 'Blueprint', id: 'blueprint' },
-  { href: '/checks', label: 'Checks', id: 'checks' },
-  { href: '/therapeutics', label: 'Therapeutics', id: 'therapeutics', group: 'explore' },
-  { href: '/idea-graveyard', label: 'Idea Graveyard', id: 'graveyard', group: 'explore' },
-  { href: '/roadmap', label: 'Roadmap', id: 'roadmap' },
-  { href: '/future', label: 'The Future', id: 'future', group: 'explore' },
-  { href: '/contributions', label: 'Contributions', id: 'contributions', group: 'explore' },
-  { href: '/just-diagnosed', label: 'Just diagnosed?', id: 'just-diagnosed' },
-  { href: '/about', label: 'About', id: 'about', group: 'explore' },
-];
-
 /** The hand-held guide: give your AI the blueprint, explore, draft, review, submit. */
 export const startHref = '/start';
 
@@ -66,6 +53,32 @@ export const contact = {
   email: 'hello@openislet.org',
   href: '/contact',
 };
+
+/** Main destinations only. Individual views, the film transcript and submission form stay with their parent pages. */
+export const menuSections = [
+  { title: 'The project', icon: 'dawn', links: [
+    { href: '/about', label: 'About', hint: 'Why OpenIslet started' },
+    { href: '/problem', label: 'The problem', hint: 'The biology and the patents' },
+    { href: '/just-diagnosed', label: 'Just diagnosed?', hint: 'What helped one family' },
+  ] },
+  { title: 'The science', icon: 'cell', links: [
+    { href: '/blueprint', label: 'Blueprint', hint: 'Explore the Islet-1 designs' },
+    { href: '/checks', label: 'Check-0', hint: 'Pre-lab testing for biology' },
+    { href: '/therapeutics', label: 'Therapeutics', hint: 'Proposed protein tools' },
+  ] },
+  { title: 'The evidence', icon: 'graph', links: [
+    { href: '/ceg', label: 'Evidence graph', hint: 'See how studies fit together' },
+    { href: '/idea-graveyard', label: 'Idea Graveyard', hint: 'Ideas ruled out or flagged as risky' },
+    { href: '/contributions', label: 'Contributions', hint: 'Who changed what and why' },
+  ] },
+  { title: 'Next steps', icon: 'route', links: [
+    { href: '/roadmap', label: 'Roadmap', hint: 'Steps towards a first human trial' },
+    { href: '/future', label: 'The Future', hint: 'Where we could save time' },
+    { href: startHref, label: 'Start here', hint: 'Help improve a design' },
+  ] },
+];
+
+export const navItems = menuSections.flatMap(section => section.links);
 
 /** Where the project posts updates. */
 export const social = {

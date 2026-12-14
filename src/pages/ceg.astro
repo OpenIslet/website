@@ -1,4 +1,6 @@
 ---
+import PageBanner from '../components/PageBanner.astro';
+import CopyBox from '../components/CopyBox.astro';
 import Layout from '../layouts/Layout.astro';
 import { release, startHref } from '../data/site';
 import Compare from '../components/ceg/Compare.astro';
@@ -16,7 +18,7 @@ const benefits = [
     Visual: Keep,
     k: '1 · Keeps the details',
     t: 'Groups, doses and units stay attached',
-    d: 'Instead of turning a paper into one short sentence, each finding keeps its treatment and control groups, sample size, measurement unit and exact place in the paper where reported in the source.',
+    d: 'See which groups were compared, how many took part and where to find the result in the paper, whenever the authors report those details.',
   },
   {
     Visual: Lanes,
@@ -53,19 +55,25 @@ python3 -B ceg_real_text_evaluation.py`;
   share="ceg"
   description="An open method to read scientific studies with AI without losing experimental context, with a plain-English guide, methodology paper and Python verifier."
 >
+  <PageBanner label="An open method for reading research" title="Context–Evidence Graph (CEG)" seed={42}>
+    Two studies can reach opposite results and both be right. The graph keeps the dose, setting and measurements with each finding so people and AI can see why.
+    <Fragment slot="actions">
+      <a class="btn btn--light" href="#compare">Compare two studies ↓</a>
+      <a href="/ceg/context-evidence-graph.pdf" download>Download the paper (PDF)</a>
+      <a href={cegRepo} rel="noopener">Code on GitHub →</a>
+    </Fragment>
+    <aside class="graph-total" slot="aside" aria-labelledby="corpus">
+         <p id="corpus">The Islet-1 evidence graph</p>
+         <dl>
+           <div><dt>Evidence records</dt><dd>{n(c.cegStudies)}</dd></div>
+           <div><dt>Primary studies included</dt><dd>{n(c.cegEmpiricalStudies)}</dd></div>
+           <div><dt>Recorded outcomes</dt><dd>{n(c.cegOutcomes)}</dd></div>
+         </dl>
+         <a href="#sources">See the source data →</a>
+    </aside>
+  </PageBanner>
   <section class="intro">
     <div class="container">
-      <p class="eyebrow">Open method</p>
-      <h1 class="h1 intro__h">Context–Evidence Graph <span class="nobr">(CEG)</span></h1>
-      <p class="lead intro__lead">
-        Two studies can reach opposite results and both be right, because the dose, the setting or the measurement was different. A Context–Evidence Graph keeps those details attached to every result, so AI assistants and people can explore the research in any field without flattening real differences.
-      </p>
-
-      <div class="intro__cta">
-        <a class="btn btn--primary" href="/ceg/context-evidence-graph.pdf" download>Download the paper (PDF)</a>
-        <a class="btn btn--quiet" href={cegRepo} rel="noopener">Code and how-to guide on GitHub →</a>
-      </div>
-
       <ul class="explain">
         {
           benefits.map(({ Visual, k, t, d }) => (
@@ -82,7 +90,7 @@ python3 -B ceg_real_text_evaluation.py`;
   </section>
 
   <!-- The same two studies, read two ways -->
-  <section class="section section--white">
+  <section id="compare" class="section section--white">
     <div class="container">
       <p class="eyebrow">An example</p>
       <h2 class="h2 sec__h">Two studies that seem to disagree</h2>
@@ -91,6 +99,7 @@ python3 -B ceg_real_text_evaluation.py`;
       </p>
 
       <Compare />
+      <a class="textlink try-it" href="#verifier">Try the Python verifier ↓</a>
     </div>
   </section>
 
@@ -121,20 +130,18 @@ python3 -B ceg_real_text_evaluation.py`;
         </div>
       </div>
 
-      <div class="quickstart">
+      <div class="quickstart" id="verifier">
         <h3 class="h3">Try the standalone Python package</h3>
         <p class="quickstart__p pretty">
           The reference verifier (<span class="mono">ceg_reference.py</span>) uses only the Python 3 standard library. Clone the repository to run three worked examples, the 1,931-case synthetic benchmark and the 12-study PubMed evaluation, or adapt the schema and prompt templates in <span class="mono">HOW-TO-USE-CEG.md</span> to a new corpus.
         </p>
-        <div class="code on-dark">
-          <pre data-scroll-region data-label="Commands to run the Context–Evidence Graph verifier">{quickstart}</pre>
-        </div>
+        <CopyBox text={quickstart} label="Run the verifier" buttonLabel="Copy commands" />
       </div>
     </div>
   </section>
 
   <!-- Working example + resources -->
-  <section class="section section--white">
+  <section id="sources" class="section section--white">
     <div class="container">
       <p class="eyebrow">In practice</p>
       <h2 class="h2 sec__h">Paper, open code and a {n(c.cegStudies)}-record working example</h2>
@@ -170,30 +177,12 @@ python3 -B ceg_real_text_evaluation.py`;
 </Layout>
 
 <style>
-  .intro {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 4.5rem);
-  }
-  .intro__h {
-    margin-top: 0.75rem;
-    max-width: 52rem;
-  }
-  .intro__lead {
-    margin-top: 1.125rem;
-    max-width: 48rem;
-  }
-  .intro__cta {
-    margin-top: 1.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1rem;
-  }
-
+  .intro {padding-block:clamp(2rem,4vw,3.5rem);}
   /* Three across, then one, so the row is never two and one. Each item leads with its picture. */
   .explain {
     list-style: none;
     padding: 0;
-    margin: 2.5rem 0 0;
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem 2rem;
@@ -328,4 +317,19 @@ python3 -B ceg_real_text_evaluation.py`;
     gap: 0.75rem 1.25rem;
     padding-top: 0.25rem;
   }
+  .graph-total {padding-left:clamp(1.5rem,3vw,3rem);border-left:1px solid var(--dark-line);line-height:1.45;}
+  #corpus {font-size:1.15rem;font-weight:600;letter-spacing:-.02em;color:white;}
+  .graph-total dl {margin:.75rem 0 .25rem;}
+  .graph-total dl div {padding:.48rem 0;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;border-top:1px solid var(--dark-line);}
+  .graph-total dt {color:var(--dark-soft);}
+  .graph-total dd {font:500 1.2rem var(--mono);color:white;}
+  .graph-total a {display:inline-flex;min-height:2.75rem;align-items:center;font-weight:500;}
+  @container banner (width < 59rem) {
+    .graph-total {border:0;border-top:1px solid var(--dark-line);padding:1rem 0 0;max-width:40rem;}
+    .graph-total dd {font-size:1.04rem;}
+    .graph-total dt {font-size:.94rem;}
+  }
+  .quickstart :global(.copybox) {margin-top:1.2rem;}
+  .vis {border-radius:.5rem;}
+  .try-it {margin-top:1.35rem;}
 </style>

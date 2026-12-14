@@ -68,6 +68,8 @@ function makeFixtureCopy() {
     '<form id="submit-form" method="post" action="#submit-form" data-open="true"><fieldset id="submit-fields" class="fields" disabled>Submit</fieldset></form>',
   );
   writeWithDir(join(dir, 'dist', 'index.html'), '<html><head><title>OpenIslet</title></head><body>Home</body></html>');
+  writeWithDir(join(dir, 'dist', 'problem', 'index.html'), '<main><h1>The problem</h1></main>');
+  writeWithDir(join(dir, 'dist', 'sitemap.xml'), '<urlset><url><loc>https://openislet.org/problem</loc></url></urlset>');
   writeWithDir(join(dir, 'dist', 'start', 'index.html'), '<main>https://mcp.openislet.org/mcp About 10 words</main>');
   writeWithDir(join(dir, 'dist', 'contributions', 'index.html'), `<main><ul>${contribAnchors}</ul></main>`);
   writeWithDir(join(dir, 'dist', 'blueprint', 'index.html'), `<main>${creditLinks}</main>`);
@@ -209,6 +211,23 @@ describe('check-live-build.mjs R2-backed CEG byte-hash, static cap, and release 
       rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  for (const [file, content] of [
+    ['problem/index.html', '<main>Missing heading</main>'],
+    ['sitemap.xml', '<urlset><url><loc>https://openislet.org/</loc></url></urlset>'],
+  ]) {
+    it(`fails when ${file} omits The problem from the live site`, () => {
+      const dir = makeFixtureCopy();
+      try {
+        writeWithDir(join(dir, 'dist', file), content);
+        const res = runCheck(dir);
+        assert.notEqual(res.status, 0);
+        assert.match(res.stderr, /The problem is missing its page heading or sitemap entry/);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    });
+  }
 
   it('fails when an intended public subpage is marked noindex', () => {
     const dir = makeFixtureCopy();

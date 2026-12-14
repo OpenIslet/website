@@ -1,0 +1,87 @@
+---
+import CellField from './CellField.astro';
+
+interface Props {
+  title: string;
+  label: string;
+  compact?: boolean;
+  mobileArt?: boolean;
+  seed?: number;
+}
+const { title, label, compact = false, mobileArt = false, seed = 31 } = Astro.props;
+---
+<header class:list={['banner', 'on-dark', {compact, mobileArt}]}>
+  <div class="field" aria-hidden="true"><CellField seed={seed} count={42} /></div>
+  <div class:list={['container', 'banner__inner', {split: Astro.slots.has('aside')}]}>
+    <div>
+      <p class="eyebrow"><slot name="label">{label}</slot></p>
+      <h1 class="h1">{title}</h1>
+      <p class="lead"><slot /></p>
+      {Astro.slots.has('actions') && <div class="actions"><slot name="actions" /></div>}
+    </div>
+    <slot name="aside" />
+    {Astro.slots.has('art') && <div class="art" aria-hidden="true"><slot name="art" /></div>}
+  </div>
+</header>
+<style>
+  .banner {
+    position:relative;
+    isolation:isolate;
+    container:banner / inline-size;
+    overflow:hidden;
+    background:var(--ink);
+    color:var(--dark-text);
+  }
+  .field, .field::after { position:absolute; inset:0; z-index:-1; }
+  .field::after {
+    content:'';
+    z-index:0;
+    background:linear-gradient(180deg,rgba(11,27,38,.72),rgba(11,27,38,.94));
+  }
+  .banner__inner {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(13rem,29%);
+    gap:clamp(1.25rem,3vw,3rem);
+    align-items:center;
+    padding-block:clamp(2rem,3.6vw,3rem);
+  }
+  .split {grid-template-columns:minmax(0,1.6fr) minmax(20rem,1fr);gap:clamp(2rem,5vw,5rem);}
+  @container banner (width < 59rem) {
+    .split {grid-template-columns:1fr;gap:1.5rem;}
+  }
+  .compact .banner__inner {padding-block:clamp(1.6rem,3.1vw,2.6rem);}
+  .compact .art {max-width:16rem;justify-self:center;}
+  .eyebrow {color:var(--accent-lt);}
+  h1 {color:white; margin-top:.75rem;}
+  .lead {color:var(--dark-soft);margin-top:1.125rem;line-height:1.5;max-width:57ch;}
+  :is(.eyebrow,.lead,.actions) > :global(a:not(.btn)), .split > :global(aside a) {color:var(--link-on-dark);text-underline-offset:.2em;}
+  :is(.eyebrow,.lead,.actions) > :global(a:not(.btn):hover), .split > :global(aside a:hover) {color:white;}
+  .actions {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.5rem;margin-top:1.1rem;}
+  .actions > :global(a) {display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500;}
+  .art {width:100%;}
+  .art :global(svg) {display:block;width:100%;height:auto;}
+  @container banner (width < 52rem) {
+    .banner__inner:not(.split) {display:block;}
+    .art {display:none;}
+    .lead {font-size:1.075rem;}
+    .actions {gap:.25rem 1rem;}
+  }
+  @container banner (21rem <= width < 52rem) {
+    .mobileArt .banner__inner:not(.split) {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(0,29%);
+      gap:0 .5rem;
+    }
+    .mobileArt .banner__inner > div:first-child {display:contents;}
+    .mobileArt .art {display:block;grid-column:2;grid-row:1/3;}
+    .mobileArt .lead,.mobileArt .actions {grid-column:1/-1;}
+    .mobileArt h1 {font-size:clamp(1.88rem,6vw,2.65rem);}
+  }
+  @container banner (width < 36rem) {
+    .banner__inner {padding-block:1.65rem;}
+    .banner__inner:has(.actions) {padding-bottom:1.3rem;}
+    .lead {margin-top:.85rem;}
+    .actions > :global(a) {font-size:.9375rem;}
+    .actions :global(.btn) {padding-inline:1rem;}
+  }
+</style>

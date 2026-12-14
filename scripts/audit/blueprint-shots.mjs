@@ -77,7 +77,7 @@ try {
 
   // Capture /blueprint (Open track) header, dot-matrix, edit-by-edit cassettes, 4-hurdle odds, summary, overview, and #spec (closed & open).
   for (const [name, sel] of [
-    ['08_open_track_header', '.intro'],
+    ['08_open_track_header', 'main header.banner'],
     ['09_open_designs_matrix', '#open-designs'],
     ['10_open_edits', '#open-edits'],
     ['11_open_spec_closed', '#spec'],
@@ -111,7 +111,7 @@ try {
   await page.addStyleTag({ content: '.subnav { position: static !important; }' });
 
   const targets = [
-    ['01_intro', '.intro'],
+    ['01_intro', 'main header.banner'],
     ['02_designs', '#designs'],
     ['03_odds_cards', '.odds__cards'],
     ['04_odds_sum', '.odds__sum'],

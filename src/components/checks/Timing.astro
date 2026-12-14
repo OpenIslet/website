@@ -50,8 +50,8 @@ const labels: Record<string,string> = {
 </details>
 
 <style>
-  figure {padding:clamp(1rem,3.5vw,2.125rem); border-radius:1rem; background:#0b2139; color:#dbe8f6; margin:1.65rem auto 1.25rem; scroll-margin-top:1rem}
-  .overline {color:#87daf9; font:500 .85rem var(--mono); text-transform:uppercase; letter-spacing:.065em}
+  figure {padding:clamp(1rem,3.5vw,2.125rem); border-radius:1rem; background:var(--ink); color:var(--dark-text); margin:1.65rem auto 1.25rem; scroll-margin-top:1rem}
+  .overline {color:var(--link-on-dark); font:500 .85rem var(--mono); text-transform:uppercase; letter-spacing:.065em}
   h3 {font-size:clamp(1.5rem,2.2vw,2rem); line-height:1.18; font-weight:600; color:white; letter-spacing:-.02em; margin:.5rem 0 1rem; text-wrap:balance}
   strong {color:white; font-weight:600}
   p {line-height:1.56}
@@ -62,7 +62,7 @@ const labels: Record<string,string> = {
   .track {position:relative; height:3.5rem; background:linear-gradient(#8eabc633,#8eabc633) center/100% 1px no-repeat}
   .track::before {content:''; position:absolute; left:var(--half); height:100%; border-left:1px dashed #8ce7ff7a}
   .track::after {content:''; position:absolute; left:var(--half); right:calc(100% - var(--late)); top:50%; height:2px; background:linear-gradient(90deg,#82e0ff,#ffce67)}
-  i {display:inline-block; width:.76rem; height:.76rem; border:2px solid #82e0ff; background:#0b2139; border-radius:50%}
+  i {display:inline-block; width:.76rem; height:.76rem; border:2px solid #82e0ff; background:var(--ink); border-radius:50%}
   .track i {position:absolute; z-index:1; top:50%; left:var(--half); transform:translate(-50%,-50%)}
   .legend span+span i,.track i+i {left:var(--late); background:#ffcf72; border-color:#ffcf72; border-radius:2px}
   .line b {font:500 .95rem var(--mono); color:#ffdb95; text-align:right}

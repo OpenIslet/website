@@ -1,4 +1,5 @@
 ---
+import PageBanner from '../components/PageBanner.astro';
 import Layout from '../layouts/Layout.astro';
 import { contact, social, issuesUrl, orcidVerify } from '../data/site';
 
@@ -62,12 +63,21 @@ const topics = [
   title="Contact"
   description="How to reach a person at OpenIslet: email, X and GitHub, what to write to us about, and how we use your details."
 >
+  <PageBanner label="Contact" title="Reach a person" compact seed={39}>
+    Use email for private questions. Posts on X and GitHub are public.
+    <svg slot="art" viewBox="0 0 290 130" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M9 100c15-50 67-49 59-16C60 114 8 28 106 50M196 74q37 47 78-34" stroke="var(--accent-lt)" stroke-width="3" stroke-dasharray="3 9"/>
+      <g transform="rotate(-8 146 62)" stroke="var(--ink)" stroke-width="4">
+        <rect x="90" y="28" width="116" height="82" rx="9" fill="var(--cell-beta)"/>
+        <path d="m91 105 55-46 58 46" fill="var(--accent-lt)"/>
+        <path d="m92 33 54 47 58-47q0-5-7-5H99q-7 0-7 5Z" fill="var(--dark-text)"/>
+        <circle cx="146" cy="77" r="11" fill="var(--cell-beta)"/>
+      </g>
+      <path d="m235 13 4 12 12 4-12 4-4 12-4-12-12-4 12-4Z" fill="var(--accent-lt)"/>
+    </svg>
+  </PageBanner>
   <section class="ct">
     <div class="container">
-      <p class="eyebrow">Contact</p>
-      <h1 class="h1 ct__h">Reach a person</h1>
-      <p class="lead ct__lead">Write to us. Your message goes to a person. Pick the route that fits.</p>
-
       <ul class="routes">
         {
           routes.map((r) => (
@@ -101,11 +111,17 @@ const topics = [
                 <span class="route__handle mono">{r.handle}</span>
                 <span class="route__text">{r.text}</span>
               </a>
+              {r.id === 'email' && <button type="button" hidden class="copy-address" data-address={r.handle}><span data-copy-text aria-live="polite">Copy email address</span></button>}
             </li>
           ))
         }
       </ul>
 
+      <div class="contact-help">
+        <a href="#privacy">Your privacy</a>
+        <a href="#scope">What we can’t do</a>
+        <a href="/start">Help improve the blueprint →</a>
+      </div>
       <h2 class="h2 ct__sub" id="topics">What to write to us about</h2>
       <ul class="topics">
         {
@@ -120,7 +136,7 @@ const topics = [
       </ul>
 
       <div class="ct__two">
-        <section class="note">
+        <section class="note" id="scope">
           <h2>What we can’t do</h2>
           <p>
             We can’t give medical advice or comment on anyone’s treatment. OpenIslet is a research design, not a medical product. If you have questions about your own diabetes, please talk to your care team.
@@ -140,17 +156,19 @@ const topics = [
     </div>
   </section>
 </Layout>
+<script>
+  import { copyWithFlash } from '../scripts/group';
+  const address = document.querySelector<HTMLButtonElement>('.copy-address');
+  if (address?.dataset.address) {
+    const email = address.dataset.address;
+    address.addEventListener('click',()=>copyWithFlash(address, email, 'Email address copied'));
+    address.hidden = false;
+  }
+</script>
 
 <style>
   .ct {
     padding-block: clamp(3rem, 7vw, 5.5rem);
-  }
-  .ct__h {
-    max-width: 40rem;
-  }
-  .ct__lead {
-    margin-top: 0.75rem;
-    max-width: 40rem;
   }
   .ct__sub {
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
@@ -160,7 +178,7 @@ const topics = [
   .routes {
     list-style: none;
     padding: 0;
-    margin: 2.5rem 0 0;
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2rem;
@@ -170,7 +188,6 @@ const topics = [
     display: flex;
     flex-direction: column;
     gap: 0.375rem;
-    height: 100%;
     padding-top: 1.25rem;
     border-top: 3px solid var(--line-strong);
     color: var(--ink);
@@ -282,4 +299,22 @@ const topics = [
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  .ct {padding-top:clamp(2rem,4vw,3.5rem);}
+  .copy-address {background:none;font:500 .955rem var(--sans);color:var(--accent);padding:0;border:0;
+    min-height:2.75rem;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;}
+  .copy-address:hover {color:var(--accent-dk);}
+  .route__handle {font-size:1.04rem;}
+  .contact-help {display:flex;gap:.25rem 1.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem;}
+  .contact-help a {display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;font-weight:500;}
+  .contact-help a:hover {text-decoration:underline;}
+  .topic .textlink {display:inline-flex;align-items:center;min-height:2.75rem;}
+  @media(max-width:40em) {
+    .routes {gap:.8rem;}
+    .route {padding:1.1rem 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.3rem .7rem;}
+    .route__icon {grid-row:1 / span 2;margin:0;}
+    .route__text {grid-column:1/-1;}
+    .route__name {font-size:1.08rem;}
+    .route__handle {font-size:.95rem;}
+  }
+
 </style>

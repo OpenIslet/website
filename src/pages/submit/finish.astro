@@ -10,12 +10,16 @@ import { queueApi, issuesUrl } from '../../data/site';
 <Layout title="Finishing your submission" description="Finishing your OpenIslet submission after you sign in with GitHub." current="start" noindex>
   <section class="fin">
     <div class="container fin__inner">
-      <p class="eyebrow">Submit an IIP</p>
+      <p class="eyebrow">Submit an IIP <span aria-hidden="true"> / </span>GitHub sign-in</p>
       <div id="result" data-api={queueApi} data-issues={issuesUrl} aria-live="polite">
         <h1 class="h2">Finishing your submission…</h1>
         <p class="lead">One moment while we finish signing you in and post your IIP.</p>
       </div>
       <noscript><p class="lead">This page needs JavaScript to finish your submission. Please turn it on and try again from the <a href="/submit">form</a>.</p></noscript>
+      <aside class="fin__help" aria-label="More help">
+        <a href={issuesUrl} rel="noopener">Check the public queue →</a>
+        <a href="/contact">Get help</a>
+      </aside>
     </div>
   </section>
 </Layout>
@@ -208,4 +212,12 @@ import { queueApi, issuesUrl } from '../../data/site';
     gap: 0.75rem 1.5rem;
     margin: 0.5rem 0 0;
   }
+  .fin {background:linear-gradient(var(--ink) 0 11rem, var(--paper) 11rem);padding-inline:var(--gutter);}
+  .fin__inner {background:#fff;border:1px solid var(--line);border-radius:.75rem;padding:clamp(1.3rem,4.6vw,3.45rem);overflow-wrap:anywhere;}
+  .fin__inner .eyebrow {color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500;}
+  .eyebrow span {margin:0 .4rem;color:var(--accent);}
+  .fin__help {border-top:1px solid var(--line);margin-top:1.75rem;padding-top:.9rem;display:flex;flex-wrap:wrap;column-gap:1.6rem;}
+  .fin__help a {min-height:2.75rem;display:inline-flex;align-items:center;line-height:1.4;font-weight:500;text-underline-offset:.18rem;}
+  #result :global(.btn) {align-self:flex-start;max-width:100%;}
+
 </style>

@@ -1,17 +1,14 @@
 .checks {background:white; color:var(--ink); padding-bottom:clamp(2rem,7vw,6rem)}
 .checks .notice {background:var(--paper); border-bottom:1px solid var(--line)}
-.checks .notice .container {display:grid; grid-template-columns:1.8fr 1fr; gap:clamp(2rem,6vw,6rem); padding-block:clamp(2rem,3.8vw,3.5rem); align-items:center}
-.checks .notice p {font-size:1.12rem; color:var(--body); max-width:43rem; margin-top:.85rem; line-height:1.55}
-.checks .change {padding-left:clamp(1.5rem,4vw,4rem); border-left:1px solid var(--line-strong)}
-.checks .change strong {font:500 1.7rem var(--mono); letter-spacing:-.04em}
-.checks .change p {margin-top:.375rem; font-size:1rem}
+.checks .notice .container {display:grid; grid-template-columns:auto minmax(0,1.6fr); gap:clamp(2rem,6vw,6rem); padding-block:clamp(2rem,3.5vw,3rem); align-items:center}
+.checks .notice p {font-size:1.12rem; color:var(--body); max-width:45rem; line-height:1.55; text-wrap:pretty}
 .checks .ledger {display:grid; grid-template-columns: minmax(14rem,1fr) minmax(0,3.4fr); gap:clamp(2rem,5vw,6rem); padding-top:clamp(2.5rem,4vw,4rem)}
 .checks .sections {position:sticky; top:2rem; align-self:start; display:grid; gap:.15rem}
 .checks .kicker {margin-bottom:.8rem; font:500 .82rem var(--mono); color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
 .checks .sections a,.checks .back {display:flex; align-items:center; gap:.85rem; padding:.55rem .75rem; border-radius:.45rem; font-weight:500; min-height:2.75rem; text-decoration:none; color:var(--body)}
 .checks .sections a span {font:400 .8125rem var(--mono); color:var(--muted)}
 .checks .sections a:hover {background:var(--paper)}
-.checks .sections [aria-current] {background:#edf1ff; color:var(--accent-dk)}
+.checks .sections [aria-current] {background:var(--tint); color:var(--accent-dk)}
 .checks .sections a:nth-last-child(2) {border-top:1px solid var(--line); margin-top:1rem; border-radius:0; padding-top:1rem}
 .checks .sections a:last-child, .checks .back {color:var(--accent)}
 .checks .back {width:max-content; margin-top:1.5rem; padding-left:0}
@@ -30,7 +27,7 @@
 .checks .total {font:500 .64em var(--mono); color:var(--muted); vertical-align:.1em; margin-left:.4rem}
 .checks .lead-in {font-size:clamp(1.05rem,1.4vw,1.17rem); color:var(--body); max-width:46rem; line-height:1.55; margin:.85rem 0 1.6rem; text-wrap:pretty}
 .checks .lead-in + .lead-in {margin-top:-.8rem}
-.checks .replay {background:#fff5df; color:#66410b; padding:1.3rem 1.5rem; border-radius:.65rem; margin:2.2rem 0 1.5rem}
+.checks .replay {background:var(--warn-bg); color:var(--warn); padding:1.3rem 1.5rem; border-radius:.65rem; margin:2.2rem 0 1.5rem}
 .checks .replay h3 {font-weight:600; font-size:1.24rem; line-height:1.25; letter-spacing:-.015em}
 .checks .replay p {margin-top:.4rem}
 .checks .replay p:last-child {font-size:.93rem; font-weight:500}
@@ -54,9 +51,10 @@
 .checks table {font-size:.95rem; border-collapse:collapse; min-width:40rem; width:100%; background:white; overflow-wrap:normal}
 .checks caption {text-align:left; color:var(--body); padding-bottom:.85rem}
 .checks th,.checks td {text-align:left; vertical-align:top; padding:.6rem; border:1px solid var(--line)}
-.checks th {font-weight:600; background:#e8edf3; color:var(--ink)}
+.checks th {font-weight:600; background:var(--neutral-bg); color:var(--ink)}
 .checks .checks-notice {overflow-wrap:anywhere; margin-bottom:1.5rem}
 @media (max-width:63em) {
+  .checks .notice .container {grid-template-columns:1fr; gap:.85rem}
   .checks .ledger {grid-template-columns:minmax(0,1fr); gap:2rem}
   .checks .sections {position:static; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.25rem}
   .checks .sections a {font-size:.94rem; padding:.5rem; gap:.5rem}
@@ -64,10 +62,7 @@
   .checks .kicker {grid-column:1/-1; margin-bottom:.35rem}
 }
 @media (max-width:46em) {
-  .checks .notice .container {grid-template-columns:1fr; gap:1.15rem}
-  .checks .change {padding:1rem 0 0; border:0; border-top:1px solid var(--line)}
   .checks .notice p {font-size:1rem}
-  .checks .change strong {font-size:1.4rem}
   .checks .ledger {padding-top:1.55rem; gap:1.65rem}
   .checks .sections {grid-template-columns:repeat(2,minmax(0,1fr))}
   .checks .sections a {font-size:.91rem; line-height:1.3; padding:.45rem; gap:.4rem}

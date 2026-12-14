@@ -1,132 +1,132 @@
 ---
+import LetterDawn from '../components/art/LetterDawn.astro';
 import Layout from '../layouts/Layout.astro';
-import { Content } from '../content/about.md';
+import { compiledContent } from '../content/about.md';
 import { startHref } from '../data/site';
 import { draft } from '../data/versions';
 import { film } from '../data/film';
 import FilmIntro from '../components/FilmIntro.astro';
 
-// Kev's launch post, word for word from src/content/about.md. It is dated the day the open draft opens.
+// Keep the original Markdown as the single source for both parts of the letter.
+const letter = await compiledContent();
+const end = letter.indexOf('</p>');
+if (end === -1) throw new Error('The launch letter needs an opening paragraph.');
+const split = end + '</p>'.length;
 const dated = new Date(`${draft.opens}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<Layout title="About" description="Why OpenIslet started, in its founder’s own words." current="about">
+<Layout title="Why OpenIslet exists" description="Why OpenIslet started, in its founder’s own words." current="about">
   <FilmIntro />
-  <article class="ab">
-    <div class="container ab__inner">
-      <p class="eyebrow">About</p>
-      <h1 class="h1 ab__h">Why OpenIslet exists</h1>
-      <p class="ab__note">OpenIslet is now comparing <a href="/blueprint">open designs that aim to be patent-free</a> with its reference designs. Below is the original launch letter.</p>
-      <p class="ab__by"><time datetime={draft.opens}>{dated}</time></p>
-      <a class="ab__film" href={film.large} data-film-open>
-        <span class="ab__poster">
-          <img src={film.poster} width="1280" height="720" alt="" loading="lazy" decoding="async" />
-          <span class="ab__play" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="30" height="30" focusable="false"><path d="M8.5 5v14l11-7z" fill="currentColor"></path></svg>
-          </span>
-        </span>
-        <span class="ab__label">Watch the launch film ({film.minutes} min)</span>
-      </a>
-      <a class="textlink" href="/launch-film-transcript">Read the launch film transcript</a>
+  <article class="letter" aria-labelledby="letter-title">
+    <header class="letter__head">
+      <LetterDawn />
+      <div class="container heading">
+        <p>Launch letter</p>
+        <h1 id="letter-title">Why OpenIslet exists</h1>
+        <time datetime={draft.opens}>{dated}</time>
+      </div>
+    </header>
+    <div class="container measure">
       <div class="ab__body">
-        <Content />
+        <Fragment set:html={letter.slice(0, split)} />
+        <a class="watch" href={film.large} data-film-open aria-haspopup="dialog">
+          <span class="poster">
+            <img src={film.poster} alt="" width="1280" height="720" />
+            <span class="play" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.2 1.5-.85L21 11.15a1 1 0 0 1 0 1.7l-12.5 7.2a1 1 0 0 1-1.5-.85Z" fill="currentColor"/></svg>
+            </span>
+          </span>
+          <span class="film-label">Watch the launch film <span>{film.minutes} min</span></span>
+        </a>
+        <Fragment set:html={letter.slice(split)} />
         <p class="ab__sign">Kev</p>
       </div>
-      <p class="ab__next"><a class="btn btn--primary btn--lg" href={startHref}>Start here</a></p>
+      <aside aria-labelledby="after-letter">
+        <h2 id="after-letter">Since this letter</h2>
+        <p>OpenIslet now compares <a href="/blueprint">open designs</a> that aim to be patent-free with its <a href="/blueprint/reference">reference designs</a>.</p>
+        <div class="letter-actions">
+          <a class="btn btn--primary" href={startHref}>Start here</a>
+          <a class="textlink" href="/just-diagnosed">A note for newly diagnosed families →</a>
+        </div>
+      </aside>
     </div>
   </article>
 </Layout>
 
 <style>
-  .ab {
-    padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem);
+  .letter { background:white; container:letter / inline-size; overflow-wrap:anywhere; }
+  .letter__head {
+    background:#e7effb; position:relative; overflow:hidden;
+    min-height:max(18.75rem,20.834vw); display:flex; align-items:flex-start;
   }
-  .ab__inner {
-    max-width: 44rem;
-  }
-  .ab__h {
-    margin-top: 0.5rem;
-  }
-  .ab__note {
-    margin-top: 1.125rem;
-    line-height: 1.6;
-    color: var(--body);
-  }
-  .ab__by {
-    margin-top: 1rem;
-    color: var(--muted);
-  }
-  /* The film's own poster, a play button on the middle of it, and the words underneath. */
-  .ab__film {
-    display: block;
-    margin-top: 1.75rem;
-    text-decoration: none;
-  }
-  .ab__poster {
-    position: relative;
-    display: block;
-    border-radius: 0.75rem;
-    overflow: hidden;
-    background: var(--ink);
-  }
-  .ab__poster img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  /* On the cluster of cells in the poster's picture, clear of its words. */
-  .ab__play {
-    position: absolute;
-    left: 71.3%;
-    top: 49%;
-    transform: translate(-50%, -50%);
-    display: grid;
-    place-items: center;
-    width: 4.5rem;
-    height: 4.5rem;
-    border-radius: 50%;
-    background: var(--dark-text);
-    color: var(--ink);
-    box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.4);
-  }
-  .ab__film:hover .ab__play {
-    background: #fff;
-  }
-  @media (max-width: 30em) {
-    .ab__play {
-      width: 3.5rem;
-      height: 3.5rem;
-    }
-  }
-  .ab__label {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    margin-top: 0.375rem;
-    color: var(--accent);
-    font-weight: 500;
-  }
-  .ab__film:hover .ab__label {
-    text-decoration: underline;
-  }
-  .ab__sign {
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .ab__body {
-    margin-top: 2rem;
-    font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
-    line-height: 1.7;
-    color: var(--body);
-  }
-  .ab__body :global(p) {
-    margin: 0 0 1.25em;
-    text-wrap: pretty;
-  }
+  .heading { position:relative; width:100%; max-width:64rem; padding-block:3.55rem 7.5rem; }
+  .heading p { font-size:1rem; font-weight:500; color:#284ba0; display:flex; align-items:center; gap:.62rem; }
+  .heading p::before { content:""; width:1.6rem; height:1.5px; background:currentColor; }
+  h1 { font-size:3.2rem; font-weight:600; line-height:1.12; margin:.48rem 0 .67rem; letter-spacing:-.048em; text-wrap:balance; }
+  time { color:#384d65; font-size:1rem; }
+  .measure { max-width:45.5rem; padding-block:2.65rem 5rem; }
+  .ab__body { font-size:1.16rem; color:#283d4c; line-height:1.71; }
+  .ab__body :global(p) { margin-bottom:1.35em; text-wrap:pretty; }
   .ab__body :global(p:first-child) {
-    color: var(--ink);
+    font-family:Georgia,'Times New Roman',serif;
+    line-height:1.52;
+    font-size:1.54rem;
+    color:#10243b;
+    letter-spacing:-.013em;
   }
-  .ab__next {
-    margin-top: 2rem;
+  .ab__sign { font-size:1.4rem; font-weight:600; color:var(--ink); }
+  aside { margin-top:2.8rem; padding-top:1.85rem; border-top:1px solid var(--line); }
+  h2 { font-size:1.5rem; font-weight:600; letter-spacing:-.02em; }
+  aside p { font-size:1.05rem; margin:.52rem 0 1rem; color:var(--body); line-height:1.58; }
+  .watch {
+    display:block; position:relative; overflow:hidden; text-decoration:none;
+    background:#10283f; color:white; border-radius:.9rem;
+    margin:1.65rem 0 2rem; box-shadow:0 .4rem 1.25rem #142f4b14;
   }
+  .poster { display:block; position:relative; }
+  .watch img { display:block; width:100%; height:auto; }
+  .play {
+    display:grid; place-items:center; position:absolute; top:49%; left:71.4%;
+    transform:translate(-50%,-50%); width:clamp(3rem,11%,4.5rem); aspect-ratio:1;
+    background:white; color:#233bca; border-radius:50%; box-shadow:0 .25rem 1.2rem #07142880;
+    transition:transform .18s ease;
+  }
+  .play svg { width:47%; height:47%; }
+  .watch:is(:hover,:focus-visible) .play { transform:translate(-50%,-50%) scale(1.08); }
+  .film-label {
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    gap:.5rem; padding:.8rem 5.6%; font-size:1rem; font-weight:500;
+    border-top:1px solid #ffffff25; background:#112943;
+  }
+  .film-label span { font-size:.875em; font-variant-numeric:tabular-nums; }
+  @container letter (max-width:68rem) {
+    .letter__head { min-height:16rem; }
+    .heading { max-width:55rem; padding-block:3.25rem 6.5rem; }
+    h1 { font-size:2.7rem; }
+  }
+  @container letter (max-width:53rem) {
+    .letter__head { min-height:14rem; }
+    .heading { max-width:46rem; padding-block:2.1rem 5.8rem; }
+    h1 { font-size:clamp(1.94rem,4.64vw,2.38rem); }
+    .measure { padding-block:2rem 3.75rem; }
+  }
+  @container letter (max-width:39rem) {
+    .letter__head { min-height:16rem; }
+    .heading { text-align:center; padding-block:1.5rem 9.3rem; }
+    .heading p { font-size:.935rem; justify-content:center; }
+    .heading p::before { display:none; }
+    time { font-size:.88rem; }
+    h1 { font-size:clamp(1.78rem,8.45vw,2.4rem); margin:.22rem 0 .35rem; }
+    .measure { padding-inline:clamp(1.16rem,5.65vw,2rem); padding-top:1.65rem; }
+    .ab__body { font-size:1.055rem; line-height:1.65; }
+    .ab__body :global(p:first-child) { font-size:1.29rem; }
+    .watch { margin:1.25rem 0 1.65rem; border-radius:.65rem; }
+    .film-label { font-size:.86rem; padding-block:.62rem; }
+  }
+  @container letter (max-width:21rem) {
+    .film-label { padding:.55rem .75rem; }
+    .play { width:17%; }
+  }
+  .letter-actions {display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;}
+  .letter-actions .textlink {display:inline-flex;min-height:2.75rem;align-items:center;text-wrap:pretty;}
 </style>

@@ -1,0 +1,102 @@
+---
+interface Props { reference?: boolean }
+const {reference=false} = Astro.props;
+---
+<button type="button" class="picker" aria-controls="design-options" aria-expanded="false" hidden>
+  <span class="verb">Change design</span>
+  <span class="choice-label"></span>
+  <svg viewBox="0 0 16 16" fill="none" width="16" height="16" aria-hidden="true">
+    <path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>
+</button>
+<div id="design-options" class="subnav__switch" role="group" aria-label={reference?'Choose a reference design':'Choose an open design'} data-sidescroll>
+  <slot />
+</div>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.picker');
+  const options = document.getElementById('design-options');
+  if (toggle && options) {
+    const items = Array.from(options.querySelectorAll('button'));
+    const active = () => items.find(b=>b.getAttribute('aria-pressed')==='true') || items[0];
+    const label = toggle.querySelector('.choice-label')!;
+    const refresh = () => {
+      const code = active().textContent?.trim() || '';
+      label.textContent = code;
+    };
+    const showing = () => toggle.getAttribute('aria-expanded')==='true';
+    const close = () => toggle.setAttribute('aria-expanded','false');
+    toggle.addEventListener('click',()=>{
+      if (showing()) return close();
+      toggle.setAttribute('aria-expanded','true');
+      active().focus({preventScroll:true});
+    });
+    options.addEventListener('click',e=>{
+      if (e.target instanceof Element && e.target.closest('button')) {
+        close();
+        toggle.focus({preventScroll:true});
+      }
+    });
+    options.addEventListener('keydown',e=>{
+      const i=items.indexOf(e.target as HTMLButtonElement);
+      if (i<0 || e.altKey || e.metaKey || e.ctrlKey) return;
+      const key = e.key;
+      const next = key==='Home'?0:key==='End'?items.length-1:
+        key==='ArrowDown'||key==='ArrowRight'?(i+1)%items.length:
+        key==='ArrowUp'||key==='ArrowLeft'?(i+items.length-1)%items.length:-1;
+      if (next<0) return;
+      e.preventDefault();
+      items[next].focus();
+    });
+    document.addEventListener('keydown',e=>{
+      if (e.key==='Escape' && showing()) { close(); toggle.focus({preventScroll:true}); }
+    });
+    for (const type of ['click','focusin']) document.addEventListener(type,e=>{
+      if (e.target instanceof Node && !toggle.contains(e.target) && !options.contains(e.target)) close();
+    });
+    window.addEventListener('hashchange',close);
+    new MutationObserver(refresh).observe(options,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+    refresh();
+    toggle.hidden=false;
+  }
+</script>
+<style>
+  .picker {
+    font:500 .95rem var(--sans);color:var(--ink);background:none;
+    min-height:3.15rem;padding:0 .4rem;border:0;cursor:pointer;display:flex;
+    align-items:center;gap:.6rem;flex-shrink:0;
+  }
+  .picker:hover,.picker[aria-expanded=true] {color:var(--accent-dk);}
+  .picker[aria-expanded=true] svg {transform:rotate(180deg);}
+  .choice-label {font-weight:600;color:var(--accent);}
+  .verb {color:var(--muted);font-weight:400;}
+  .picker:not([hidden])[aria-expanded=false]+#design-options {display:none;}
+  .picker[aria-expanded=true]+#design-options {
+    position:absolute;top:100%;right:max(var(--gutter),calc((100% - 80rem)/2));z-index:5;
+    display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;
+    width:min(calc(100% - 2 * var(--gutter)),29rem);max-height:65dvh;overflow:auto;
+    background:white;border:1px solid var(--line);padding:.45rem;gap:0;
+    border-radius:0 0 .65rem .65rem;box-shadow:0 .85rem 1.75rem #0b1b2621;mask:none;
+  }
+  #design-options {display:flex;overflow:auto;gap:.35rem;max-width:100%;}
+  #design-options :global(button) {
+    font:600 .94rem var(--sans);color:var(--ink);cursor:pointer;
+    min-height:2.75rem;flex:none;padding:.5rem .7rem;
+    display:flex;align-items:baseline;gap:.4rem .95rem;
+    border:0;border-radius:.38rem;white-space:nowrap;background:none;
+  }
+  #design-options :global(button[aria-pressed=true]) {background:var(--tint);color:var(--accent-dk);}
+  #design-options :global(button:hover) {background:var(--paper);}
+  #design-options :global(button:focus-visible) {outline-offset:-2px;}
+  .picker[aria-expanded=true]+#design-options :global(button) {
+    display:grid;grid-template-columns:5rem minmax(0,1fr);align-items:baseline;
+    padding:.85rem .9rem;text-align:left;white-space:normal;
+  }
+  .picker[aria-expanded=true]+#design-options :global(button)::after {
+    content:attr(data-purpose);font:400 .94rem/1.35 var(--sans);color:var(--body);
+  }
+  @container chapters (width < 48rem) {
+    .verb {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+    .picker {gap:.3rem;padding:0;font-size:.93rem;}
+  }
+  @media print {.picker,#design-options {display:none;}}
+</style>

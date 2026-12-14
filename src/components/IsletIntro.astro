@@ -1,0 +1,254 @@
+---
+import CellField from './CellField.astro';
+import { film } from '../data/film';
+import { heroPhoto, goal, startHref } from '../data/site';
+import { gates } from '../data/gates';
+
+const questions = [
+  'Can the cells release insulin when needed and stop in time?',
+  'Can they avoid rejection and a return of the autoimmune attack?',
+  'Could the cells survive the first hours after a transplant?',
+  'How would the cells cope with stress and inflammation?',
+  'Could the cells get enough oxygen and be stopped safely?',
+];
+if (gates.length !== questions.length) throw new Error('Each test needs a question.');
+
+// Original artwork and copy from the launch. Each number sits on its own ring.
+// Spreading the five targets around the cluster makes them easier to touch.
+const rings = [103, 130, 157, 184, 211].map((r, i) => {
+  const a = (i * 72 - 90) * Math.PI / 180;
+  return { r, x: 230 + r * Math.cos(a), y: 230 + r * Math.sin(a) };
+});
+---
+<section class="hero on-dark" aria-labelledby="home-heading">
+    <div class="hero__bg" aria-hidden="true">
+      {
+        heroPhoto ? (
+          <picture>
+            <source type="image/webp" srcset={heroPhoto.src.replace(/\.jpg$/, '.webp')} />
+            <img class="hero__photo" src={heroPhoto.src} alt="" width="1024" height="1024" fetchpriority="high" decoding="async" />
+          </picture>
+        ) : (
+          <CellField seed={11} count={70} />
+        )
+      }
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">Project Islet-1 <a href="/roadmap">Stage 0 · Computer design</a></p>
+        <h1 id="home-heading">Help develop an open blueprint to accelerate a cure for type&nbsp;1 diabetes</h1>
+        <p class="hero__lead">
+          We are designing a personalised cure that aims to work without anti-rejection drugs, and we are doing it in the open.
+          <a class="hero__goal" href="#goal">Our goal: {goal.short}.</a>
+          Anyone can help, with the AI tools they already have.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href={`${startHref}#step-1`}>Start here</a>
+          <a class="textlink textlink--dark" href="/blueprint">See the blueprint →</a>
+          <a class="textlink textlink--dark filmlink" aria-haspopup="dialog" href={film.large} data-film-open>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 6.5v7l5.5-3.5z" fill="currentColor"></path></svg>
+            <span>Watch the <span class="long-label">launch </span>film ({film.minutes} min)</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero__art">
+        <div class="diagram">
+          <svg viewBox="0 0 460 460" aria-hidden="true" focusable="false">
+            {rings.map(({ r }, i) => (
+              <circle class="orbit" data-ring={i} cx="230" cy="230" r={r} fill="none"
+                stroke="var(--accent-lt)" stroke-width="1.4" stroke-dasharray="3 5" stroke-opacity=".54"/>
+            ))}
+            {rings.map(({r},i) => (
+              <circle data-hit={i} cx="230" cy="230" r={r} fill="none" stroke="transparent" stroke-width="26"/>
+            ))}
+          <g aria-hidden="true">
+            <g stroke="var(--ink)" stroke-width="2.5">
+              <circle cx="206" cy="226" r="34" fill="var(--cell-beta)"></circle>
+              <circle cx="252" cy="246" r="36" fill="var(--cell-beta)"></circle>
+              <circle cx="240" cy="198" r="28" fill="var(--cell-beta)"></circle>
+              <circle cx="204" cy="268" r="26" fill="var(--cell-beta)"></circle>
+              <circle cx="268" cy="286" r="22" fill="var(--cell-beta)"></circle>
+              <circle cx="170" cy="240" r="22" fill="var(--cell-alpha)"></circle>
+              <circle cx="272" cy="204" r="22" fill="var(--cell-alpha)"></circle>
+              <circle cx="226" cy="298" r="18" fill="var(--cell-alpha)"></circle>
+              <circle cx="168" cy="196" r="12" fill="var(--ink)" stroke="var(--accent-lt)"></circle>
+              <circle cx="288" cy="250" r="12" fill="var(--ink)" stroke="var(--accent-lt)"></circle>
+            </g>
+            <g fill="var(--ink)" fill-opacity="0.28">
+              <circle cx="200" cy="222" r="9"></circle><circle cx="258" cy="242" r="10"></circle>
+              <circle cx="244" cy="194" r="8"></circle><circle cx="200" cy="270" r="7"></circle>
+              <circle cx="270" cy="288" r="6"></circle>
+            </g>
+          </g>
+          </svg>
+          {rings.map(({ x, y }, i) => (
+            <a class="test-point" data-test={i} href={`#test-${gates[i].n}`}
+              aria-label={`Test ${gates[i].n} · ${gates[i].short}`}
+              style={`left:${x/4.6}%;top:${y/4.6}%`}>
+              <span>{gates[i].n}</span>
+            </a>
+          ))}
+        </div>
+        <figcaption>
+          <span class="hint">Select a number to explore the five tests.</span>
+          {gates.map((gate,i) => (
+            <a class="reading" href={`#test-${gate.n}`} hidden={i>0}>
+              <strong>{gate.short} <span aria-hidden="true">→</span></strong>
+              <span>{questions[i]}</span>
+            </a>
+          ))}
+        </figcaption>
+      </figure>
+    </div>
+</section>
+<script>
+  const cluster = document.querySelector('.hero__art');
+  if (cluster) {
+    const points = Array.from(cluster.querySelectorAll<HTMLAnchorElement>('.test-point'));
+    const readings = cluster.querySelectorAll<HTMLElement>('.reading');
+    const rings = cluster.querySelectorAll('.orbit');
+    const select = (i:number) => {
+      points.forEach((a,j) => {
+        if (i===j) a.setAttribute('aria-current','true');
+        else a.removeAttribute('aria-current');
+        rings[j].classList.toggle('selected', i===j);
+        readings[j].hidden = i!==j;
+      });
+    };
+    points.forEach((a,i)=>{
+      a.addEventListener('pointerenter', e=>{if(e.pointerType==='mouse') select(i)});
+      a.addEventListener('focus',()=>select(i));
+      // Keep all five controls as direct links, including for keyboard users.
+      a.addEventListener('click',()=>select(i));
+      a.addEventListener('keydown', e=>{
+        if(e.key.startsWith('Arrow')){
+          e.preventDefault();
+          const step = e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1;
+          points[(i+step+points.length)%points.length].focus();
+        }
+      });
+    });
+    cluster.querySelectorAll<SVGCircleElement>('[data-hit]').forEach((ring, i) => {
+      ring.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse') select(i)});
+      ring.addEventListener('click',()=>points[i].click());
+    });
+    select(0);
+  }
+</script>
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--ink);
+    color: var(--dark-text);
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(11, 27, 38, 0.94) 0%, rgba(11, 27, 38, 0.76) 42%, rgba(11, 27, 38, 0.3) 100%),
+      linear-gradient(180deg, rgba(11, 27, 38, 0) 55%, rgba(11, 27, 38, 0.92) 100%);
+  }
+  .hero__bg picture {
+    display: contents;
+  }
+  .hero__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+    opacity: 0.95;
+    filter: hue-rotate(-14deg) saturate(1.2) brightness(1.2);
+  }
+  .hero {container:home/inline-size;}
+  .hero__inner {
+    display:grid;
+    grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);
+    align-items:center;
+    gap:2rem;
+    padding-block:clamp(2.5rem,4.6vw,4.5rem);
+  }
+  .hero__eyebrow {
+    display:flex;align-items:center;flex-wrap:wrap;gap:0 .9rem;
+    color:var(--accent-lt);font-weight:500;
+  }
+  .hero__eyebrow a {
+    display:inline-flex;align-items:center;gap:.9rem;min-height:2.25rem;
+    font-size:.94rem;font-weight:400;color:var(--dark-soft);text-decoration:none;
+  }
+  .hero__eyebrow a::before {content:"";width:1px;height:1em;background:var(--dark-line);}
+  .hero__eyebrow a:hover,.filmlink:hover {text-decoration:underline;text-underline-offset:.2em;}
+  h1 {
+    margin-block:1rem 1.4rem;
+    font-size:clamp(2.5rem,4.36vw,3.95rem);line-height:1.055;
+    font-weight:600;letter-spacing:-.035em;color:white;text-wrap:balance;
+  }
+  .hero__lead {
+    max-width:34rem;font-size:clamp(1.1rem,1.46vw,1.25rem);line-height:1.54;
+    color:var(--dark-soft);text-wrap:pretty;
+  }
+  .hero__goal {color:white;font-weight:600;text-decoration-color:var(--accent-lt);text-underline-offset:.2em;}
+  .hero__goal:hover {text-decoration-color:white;}
+  .hero__cta {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;margin-top:1.7rem;}
+  .filmlink {gap:.5rem;}
+  .hero__art {text-align:center;}
+  .diagram {position:relative;width:min(100%,26.5rem);margin-inline:auto;aspect-ratio:1;}
+  .diagram svg {display:block;width:100%;height:100%;}
+  .orbit.selected {stroke-opacity:.97;stroke-width:2;stroke-dasharray:none;}
+  .test-point {
+    position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);
+    width:2.85rem;height:2.85rem;border-radius:50%;text-decoration:none;
+  }
+  .test-point span {
+    display:grid;place-items:center;width:2rem;height:2rem;
+    background:var(--ink);color:var(--dark-text);border:1.5px solid var(--accent-lt);border-radius:50%;
+    font-weight:600;
+  }
+  .test-point:is([aria-current],:hover,:focus-visible) span {color:var(--ink);background:var(--link-on-dark);border-color:white;}
+  figcaption {margin:.25rem auto 0;max-width:24rem;}
+  .hint {color:var(--dark-soft);font-size:.94rem;}
+  .reading {display:block;color:var(--dark-text);text-decoration:none;text-wrap:balance;min-height:5em;}
+  .reading strong {display:block;margin:.45rem 0 .12rem;color:var(--link-on-dark);font-size:1.08rem;font-weight:600;}
+  .reading:hover strong {text-decoration:underline;text-underline-offset:.2em;}
+  @container home (width < 55rem) {
+    .hero__inner {grid-template-columns:1fr;max-width:40rem;gap:1.25rem;padding-block:2rem;}
+    h1 {font-size:clamp(2rem,7.8vw,3.5rem);margin-block:.75rem 1rem;}
+    .diagram {width:min(95%,19.5rem);}
+    .hero__cta {margin-top:1.2rem;}
+    .hero__bg::after {background:linear-gradient(180deg,#0b1b26ed 25%,#0b1b26a6 78%,#0b1b26);}
+    .hero__lead {font-size:1.09rem;}
+    .test-point span {width:1.875rem;height:1.875rem;}
+  }
+  @container home (width < 27rem) {
+    .hero__inner {padding-block:1.35rem 1.5rem;gap:.6rem;}
+    .hero__cta {column-gap:.875rem;}
+    .hero__cta .btn {min-height:2.95rem;padding-inline:1.15rem;}
+    .filmlink {font-size:.94rem;}
+    .hero__eyebrow,.hero__eyebrow a {font-size:.875rem;gap:.6rem;}
+    .diagram {width:min(95%,17rem);}
+  }
+  @container home (width < 24rem) {
+    .hero__cta .textlink {font-size:.955rem;}
+  }
+
+  [data-hit] {cursor:pointer;}
+  .hero__goal {display:block; width:fit-content; padding:.1em 0;}
+  @container home (width < 29rem) {
+    .long-label {display:none;}
+    .hero__lead {line-height:1.48;}
+    .hero__goal {padding:.23em 0;}
+  }
+  @container home (width < 22rem) {
+    .filmlink {font-size:.885rem;gap:.3rem;}
+  }
+</style>

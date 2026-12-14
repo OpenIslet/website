@@ -10,12 +10,16 @@ import { queueApi } from '../../data/site';
 <Layout title="Checking your ORCID iD" description="Checking your ORCID iD for your OpenIslet submission." current="start" noindex>
   <section class="fin">
     <div class="container fin__inner">
-      <p class="eyebrow">Submit an IIP</p>
+      <p class="eyebrow">Submit an IIP <span aria-hidden="true"> / </span>ORCID verification</p>
       <div id="result" data-api={queueApi} aria-live="polite">
         <h1 class="h2">Checking your ORCID iD…</h1>
         <p class="lead">One moment, then you go back to the form.</p>
       </div>
       <noscript><p class="lead">This page needs JavaScript. Please turn it on and try again from the <a href="/submit">form</a>.</p></noscript>
+      <aside class="fin__help" aria-label="More help">
+        <a href="/contributions#credit">How credit works →</a>
+        <a href="/contact">Get help</a>
+      </aside>
     </div>
   </section>
 </Layout>
@@ -93,4 +97,12 @@ import { queueApi } from '../../data/site';
   #result :global(.lead) {
     max-width: 40rem;
   }
+  .fin {background:linear-gradient(var(--ink) 0 11rem, var(--paper) 11rem);padding-inline:var(--gutter);}
+  .fin__inner {background:#fff;border:1px solid var(--line);border-radius:.75rem;padding:clamp(1.3rem,4.6vw,3.45rem);overflow-wrap:anywhere;}
+  .fin__inner .eyebrow {color:var(--muted);text-transform:none;letter-spacing:0;font-weight:500;}
+  .eyebrow span {margin:0 .4rem;color:var(--accent);}
+  .fin__help {border-top:1px solid var(--line);margin-top:1.75rem;padding-top:.9rem;display:flex;flex-wrap:wrap;column-gap:1.6rem;}
+  .fin__help a {min-height:2.75rem;display:inline-flex;align-items:center;line-height:1.4;font-weight:500;text-underline-offset:.18rem;}
+  #result :global(.btn) {align-self:flex-start;max-width:100%;}
+
 </style>

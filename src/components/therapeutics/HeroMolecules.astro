@@ -1,5 +1,5 @@
 ---
-// Visual 3-molecule showcase card displayed beside the /therapeutics hero heading.
+// Visual 3-molecule showcase card beneath the /therapeutics introduction.
 // Clicking any tile scrolls smoothly to #viewer and opens that exact clean-room .cif structure.
 const tiles = [
   {
@@ -40,8 +40,8 @@ const tiles = [
 
 <figure class="hero-mol on-dark" aria-label="Visual preview of the three OpenIslet protein complexes">
   <div class="hero-mol__bar">
-    <span class="hero-mol__title">Three clean-room complexes</span>
-    <span class="hero-mol__cta mono">Click any to inspect in 3D</span>
+    <span class="hero-mol__title">Three protein models</span>
+    <span class="hero-mol__cta mono">Open in the 3D explorer ↓</span>
   </div>
 
   <div class="hero-mol__grid">
@@ -74,7 +74,7 @@ const tiles = [
   </div>
 
   <figcaption class="hero-mol__cap">
-    Illustrative 3D preview · Click any complex to inspect real atomic coordinates below.
+    Illustrations only. Select a model to inspect its predicted structure.
   </figcaption>
 </figure>
 
@@ -86,7 +86,7 @@ const tiles = [
     border-radius: 0.875rem;
     background: var(--ink);
     border: 1px solid rgba(11, 27, 38, 0.16);
-    box-shadow: var(--shadow);
+    box-shadow: none;
     overflow: hidden;
     color: var(--dark-text);
   }
@@ -108,7 +108,7 @@ const tiles = [
   }
   .hero-mol__cta {
     font-size: 0.75rem;
-    color: var(--accent-lt);
+    color: var(--link-on-dark);
   }
 
   .hero-mol__grid {
@@ -206,6 +206,14 @@ const tiles = [
     color: var(--dark-muted);
   }
 
+  @media (min-width: 48em) {
+    .hero-mol {max-width:none;}
+    .hero-mol__grid {grid-template-columns:repeat(3,minmax(0,1fr));}
+    .hero-mol__tile {grid-column:auto;aspect-ratio:1.58 / 1;background:var(--ink);}
+    .hero-mol__tile img {padding:.25rem .65rem 2.6rem;}
+    .hero-mol__name {font-size:.955rem;}
+    .hero-mol__sub, .hero-mol__cap {font-size:.83rem;}
+  }
   @media (max-width: 40em) {
     .hero-mol__tile {
       aspect-ratio: 1.05 / 1;

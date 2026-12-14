@@ -198,8 +198,8 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
 <style>
   .selector {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .4rem; margin-bottom: .625rem;}
   .selector a {display: grid; align-content: center; min-height: 3rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--ink); text-decoration: none;}
-  .selector a[aria-selected=true] {background: #20355d; color: white; border-color: #20355d;}
-  .selector a[data-staged-proxy] {background: #364e7a; border-style: dashed;}
+  .selector a[aria-selected=true] {background: var(--ink); color: white; border-color: var(--ink);}
+  .selector a[data-staged-proxy] {background: var(--accent-dk); border-style: dashed;}
   .selector span {font-size: .83rem;}
   .selector a:focus-visible, .backup:focus-visible {outline: 3px solid var(--accent); outline-offset: 2px;}
   .staged-banner {margin: 0 0 .625rem; padding: .75rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 .5rem .5rem 0; background: var(--paper); font-size: .9375rem; color: var(--body);}
@@ -214,7 +214,7 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
   .concept-view + .concept-view {border-left: 1px solid #536687;}
   .concept-view svg {display: block; width: 100%; height: clamp(4.25rem, 6.5vw, 5.7rem);}
   .concept-view small {display: block; color: #c1cfe9; font-weight: normal; font-size: .75rem;}
-  .backup {grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%; margin: .12rem auto 0; padding: .08rem .4rem; gap: .4rem; border: 1px dashed #9caac4; border-radius: .22rem; color: #ffe5b4; text-decoration: none; font-size: .73rem;}
+  .backup {min-height:2.75rem;grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; width: fit-content; max-width: 100%; margin: .12rem auto 0; padding: .08rem .4rem; gap: .4rem; border: 1px dashed #9caac4; border-radius: .22rem; color: #ffe5b4; text-decoration: none; font-size: .73rem;}
   .backup svg {width: 2.4rem; height: 1.35rem; flex: none;}
   .concept-art :target {outline: 2px solid #ffcf72; outline-offset: 2px;}
   .concept figcaption :target {background: #ffedbd;}

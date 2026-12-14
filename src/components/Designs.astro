@@ -110,11 +110,14 @@ const explainers = [
             <p class="scen__sub">{d.line} <span class="scen__k">· {d.edits}</span></p>
             <p class="scen__text">{d.text}</p>
             {d.note && <p class="scen__note pretty">{d.note}</p>}
-            <ul class="scen__list">
+            <details class="edits">
+              <summary>Gene edits in {d.name}</summary>
+              <ul class="scen__list">
               {d.list.map(([gene, what]) => (
                 <li><span class="mono-chip">{gene}</span> {what}</li>
               ))}
-            </ul>
+              </ul>
+            </details>
             <p class="scen__weak"><strong>Weakest test in the model:</strong> {testShort[d.weakest]}</p>
             <a class="textlink" href="/blueprint/reference#designs">See the details →</a>
           </article>
@@ -339,6 +342,8 @@ const explainers = [
     color: var(--ink);
     font-size: 0.9375rem;
   }
+  .edits summary {font-weight:500;color:var(--accent);cursor:pointer;padding:.65rem 0;}
+  .edits summary:hover {text-decoration:underline;text-underline-offset:.2em;}
   .scen__list {
     display: flex;
     flex-direction: column;

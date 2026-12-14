@@ -78,7 +78,7 @@ const familyJumps =
 
       <div class="specdoc">
         <nav class="toc" aria-label="Specification contents">
-          <div class="toc__jump" aria-label="Jump to design family">
+          <div class="toc__jump" role="group" aria-label="Jump to design family">
             {familyJumps.map((j) => (
               <a class:list={['toc__pill', { 'toc__pill--active': j.active }]} href={j.href} aria-current={j.active ? 'true' : undefined}>
                 {j.label}
@@ -352,7 +352,9 @@ const familyJumps =
     border-bottom: 1px solid var(--line);
   }
   .toc__pill {
-    display: block;
+    display:flex;
+    align-items:center;
+    min-height:2.75rem;
     padding: 0.45rem 0.65rem;
     border-radius: 0.5rem;
     border: 1px solid var(--line-strong);

@@ -1,4 +1,5 @@
 ---
+import PageBanner from '../components/PageBanner.astro';
 import Layout from '../layouts/Layout.astro';
 import { cadence } from '../data/versions';
 import { stages, canine, afterBlueprint, laterStages } from '../data/roadmap';
@@ -27,28 +28,18 @@ const [blueprint, ...later] = stages;
   current="roadmap"
   share="roadmap"
 >
+  <PageBanner label="Roadmap" title="The path to patients" seed={34}>
+    We’re at Stage 0, the first of seven stages. Anyone can help improve the blueprint today.
+    {laterStages} outline what partners or other teams could do next.
+    <aside slot="aside" class="goalbar">
+      <p class="goal-label">Founder’s goal</p>
+      <p class="goal-title">Cure the first person by <span>{goal.year}</span></p>
+      <p class="pretty">Safety comes first. If a test fails, we stop, learn and change the plan in the open.</p>
+    </aside>
+  </PageBanner>
   <section class="intro">
     <div class="container">
-      <p class="eyebrow">Roadmap</p>
-      <h1 class="h1 intro__h">The path to patients</h1>
-      <p class="lead intro__lead">
-        Seven stages, from the blueprint to patients. We are at Stage 0, the blueprint, which OpenIslet builds in the open and which you can help with today.
-        {laterStages} are an outline: we expect partner organisations, or anyone who takes the open blueprint, to carry them out.
-      </p>
-
-      <div class="goalbar">
-        <span class="goalbar__year mono">{goal.year}</span>
-        <p class="pretty">
-          <strong>Our goal: {goal.short}.</strong> Fast, but never at the cost of safety. If a stage’s test fails, we stop, learn and change the plan, in the open.
-        </p>
-      </div>
-
-      <div class="intro__living">
-        <p class="pretty">{cadence.roadmap}</p>
-        <a class="textlink" href="/blueprint#versions">See the version plan →</a>
-      </div>
-
-      <nav aria-label="The seven stages">
+      <nav id="stage-map" aria-label="The seven stages">
         <ol class="path">
           {
             stages.map((s) => (
@@ -66,6 +57,12 @@ const [blueprint, ...later] = stages;
           }
         </ol>
       </nav>
+      <div class="intro__living">
+        <p class="pretty">{cadence.roadmap}</p>
+        <a class="textlink" href="/blueprint#versions">See the version plan →</a>
+      </div>
+
+
     </div>
   </section>
 
@@ -127,6 +124,7 @@ const [blueprint, ...later] = stages;
               {blueprint.science?.map((t) => (<li class="pretty">{t}</li>))}
             </ul>
           </details>
+          <a class="return-map" href="#stage-map">All stages ↑</a>
         </div>
       </article>
 
@@ -204,6 +202,7 @@ const [blueprint, ...later] = stages;
                 }
 
                 <p class="stage__who pretty"><span class="label">Carried out by</span> A partner organisation, or any organisation that takes the open blueprint.</p>
+                <a class="return-map" href="#stage-map">All stages ↑</a>
               </div>
             </article>
           );
@@ -251,42 +250,17 @@ const [blueprint, ...later] = stages;
 
 <style>
   .stages :global(details li) {overflow-wrap:anywhere}
-  .intro {
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
-    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  }
-  .intro__h {
-    margin-top: 0.75rem;
-    max-width: 56.25rem;
-  }
-  .intro__lead {
-    margin-top: 1.125rem;
-    max-width: 46.25rem;
-  }
-  .goalbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.5rem;
-    max-width: 46.25rem;
-    margin-top: 1.75rem;
-    padding-left: 1.25rem;
-    border-left: 4px solid var(--threat);
-  }
-  .goalbar__year {
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1;
-    color: var(--accent);
-  }
-  .goalbar p {
-    flex: 1 1 18rem;
-    font-size: 1.0625rem;
-    color: var(--body);
-  }
-  .goalbar strong {
-    color: var(--ink);
+  .intro {container:journey / inline-size;padding-block:.35rem 2rem;}
+  .goalbar {border-left:2px solid var(--accent-lt);padding:.4rem 0 .4rem 2rem;color:var(--dark-soft);max-width:44ch;}
+  .goal-label {color:var(--accent-lt);font-weight:500;}
+  .goal-title {font-weight:600;letter-spacing:-.025em;font-size:clamp(1.35rem,1.9vw,1.65rem);line-height:1.22;color:white;margin:.45rem 0 .65rem;}
+  .goal-title span {color:var(--link-on-dark);}
+  .return-map {display:inline-flex;min-height:2.75rem;align-items:center;margin-top:.65rem;text-underline-offset:.2em;text-decoration:none;font-size:.94rem;font-weight:500;}
+  .return-map:hover {text-decoration:underline;}
+  #stage-map {scroll-margin-top:2rem;}
+  @container banner (width < 59rem) {
+    .goalbar {padding-left:1rem;max-width:62ch;}
+    .goal-title {margin:.22rem 0 .38rem;}
   }
   .intro__living {
     max-width: 46.25rem;
@@ -804,4 +778,27 @@ const [blueprint, ...later] = stages;
     align-items: center;
     gap: 0.75rem 1.5rem;
   }
+  .intro__living {flex-direction:row;flex-wrap:wrap;gap:.2rem 1rem;align-items:center;margin-top:1.7rem;max-width:none;padding-top:1.15rem;border-top:1px solid var(--line);}
+  .intro__living p {flex:1 1 32rem;max-width:80ch;}
+  .intro__living a {display:flex;align-items:center;min-height:2.75rem;}
+
+  .stage--now {box-shadow:none;border:1px solid var(--line);border-top:3px solid var(--threat);}
+  .stage__sum,.stage__why,.stage__when {max-width:72ch;}
+  .intro__living {border-top:none;margin-top:.9rem;}
+  .path__item--later .step__s {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;}
+  .step__top {justify-content:flex-start;}
+  .step {border-top-color:var(--line-strong);}
+  @media(min-width:62.01em){
+    .step {display:grid;grid-template-rows:auto 1fr;grid-template-columns:auto 1fr;gap:.75rem .6rem;align-items:center;}
+    .step__top {grid-column:1/-1;}
+    .step__t {text-wrap:balance;}
+    .step__s {font-size:.72rem;}
+  }
+  @media(max-width:62em) {
+    .path {margin-top:1.25rem;}
+    .step {border-color:var(--line);}
+    .step::after {content:'↓';color:var(--accent);order:4;}
+    .step__s--now {font-size:.71rem;}
+  }
+  @media(max-width:23rem) {.step__icon {display:none;}}
 </style>

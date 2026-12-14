@@ -164,7 +164,7 @@ const viewerPayload = JSON.stringify(
               </div>
 
               <p>These computer tests show how the model behaved. Binding and activity still need lab measurements.</p>
-              <div class="sv__metrics" aria-label="Programmatic audit metrics">
+              <div class="sv__metrics" role="group" aria-label="Programmatic audit metrics">
                 {s.metrics.map((m) => (
                   <div class="sv__metric">
                     <span class="sv__mk">{m.k}</span>
@@ -180,7 +180,7 @@ const viewerPayload = JSON.stringify(
               <div class="sv__seq-block">
                 <div class="sv__seq-head">
                   <p class="sv__kicker">Designed sequence ({s.binderSeq.length} aa)</p>
-                  <a class="sv__dl-cif" href={s.cifUrl} download aria-label={`Download coordinates for ${s.title} (.cif)`}>
+                  <a class="sv__dl-cif" href={s.cifUrl} download aria-label={`Download .cif coordinates for ${s.title}`}>
                     Download .cif
                   </a>
                 </div>
@@ -598,7 +598,7 @@ const viewerPayload = JSON.stringify(
   }
   .sv__standalone {
     font-size: 0.875rem;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     padding: 0 0.875rem;
   }
 
@@ -950,6 +950,9 @@ const viewerPayload = JSON.stringify(
     gap: 0.75rem;
   }
   .sv__dl-cif {
+    display:inline-flex;
+    align-items:center;
+    min-height:2.75rem;
     font-size: 0.8125rem;
     font-weight: 500;
     text-decoration: none;

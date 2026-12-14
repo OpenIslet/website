@@ -1,0 +1,25 @@
+---
+import Cell from './Cell.astro';
+---
+<svg viewBox="0 0 350 190" fill="none" aria-hidden="true" focusable="false">
+  <g stroke="var(--accent-lt)" stroke-width="1.25">
+    <path d="M15 95h320M175 2v186" stroke-dasharray="7 5" opacity=".68"/>
+    <path d="M76 7v176M274 7v176M42 24h266M42 166h266" opacity=".48"/>
+    <circle cx="175" cy="95" r="71" stroke-width="2"/>
+    <circle cx="175" cy="95" r="82" stroke-dasharray="3 6"/>
+    <path d="M84 24H68m8-8v16m190-8h16m-8-8v16M84 166H68m8-8v16m190-8h16m-8-8v16" stroke-width="2.5"/>
+    <path d="M309 24v142m-5-134 5-8 5 8m-10 126 5 8 5-8M42 24v142"/>
+    {Array.from({length:15},(_,i) => <path d={`M42 ${25 + i*10}h${i%7 ? 6 : 13}`}/>)}
+    <path d="M128 59 97 41H64m154 89 25 15h42" stroke-width="2"/>
+  </g>
+  <Cell x={155} y={65} r={24} />
+  <Cell x={135} y={100} r={18} kind="alpha" />
+  <Cell x={195} y={62} r={19} kind="alpha" />
+  <Cell x={216} y={95} r={21} />
+  <Cell x={156} y={130} r={19} />
+  <Cell x={195} y={129} r={20} kind="alpha" />
+  <Cell x={176} y={95} r={24} />
+  <Cell x={221} y={121} r={9} kind="delta" />
+  <Cell x={131} y={74} r={9} kind="delta" />
+  <g fill="var(--dark-text)"><circle cx="64" cy="41" r="4"/><circle cx="285" cy="145" r="4"/></g>
+</svg>

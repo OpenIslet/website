@@ -45,10 +45,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     <h1 id="checks-title"><span class="identity">Check-0</span><span class="dash"> — </span><span class="subtitle">Pre-lab testing for biology</span></h1>
     <p class="intro">A computer can prove a theorem, but it can’t prove a biological design will work. Check-0 is our open, modular Stage‑0 framework for catching critical flaws before lab testing, starting with Islet‑1.</p>
 
-    <div class="limits" role="note">
-      <p>{checksSnapshot.epistemic_notice.split('. ')[0]}.</p>
-      <p>No release authority <span>·</span> <b>+{checksSnapshot.live_odds_delta_pp.toFixed(2)} pp</b> odds impact</p>
-    </div>
+    <p class="limits" role="note">{checksSnapshot.epistemic_notice.split('. ')[0]}.</p>
     <div class="machine">
       <div class="loop top" aria-hidden="true"><span>New research updates the checks</span></div>
       <div class="pipe">
@@ -217,30 +214,26 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
 </script>
 <style>
   .stage {
-    color: #f4f8ff;
+    color: var(--white);
     background:
       linear-gradient(to right, #669aca09 1px, transparent 1px) center/2.5rem 2.5rem,
       linear-gradient(#669aca09 1px, transparent 1px) center/2.5rem 2.5rem,
-      radial-gradient(ellipse at 50% 42%, #1b4e7166, transparent 56%),
-      linear-gradient(170deg, #0b2139 0%, #061629 54%, #030e1d);
+      var(--ink);
     text-align: center;
     padding-block: clamp(1.8rem, 2.35vw, 2.5rem) .9rem;
   }
   h1 {font-size: clamp(2.25rem, 3.45vw, 3.1rem); font-weight:600; line-height:1.15; letter-spacing:-.04em; color:inherit}
-  .identity {color:#92e6ff; display:inline-block; font:500 .7em var(--mono); letter-spacing:-.05em; border:1px solid #4b8ca7; background:#103149; padding:.1em .4em .14em; border-radius:.32em; vertical-align:.09em}
+  .identity {color:var(--link-on-dark); display:inline-block; font:500 .7em var(--mono); letter-spacing:-.05em; border:1px solid var(--accent-lt); background:var(--dark-panel); padding:.1em .4em .14em; border-radius:.32em; vertical-align:.09em}
   .subtitle {font-weight:600}
-  .limits {font-size:.935rem; line-height:1.45; margin:.85rem auto 0; color:#c1d5e8; text-wrap:balance}
-  .limits p+p {margin-top:.15rem; color:#ffdb95; font-weight:500}
-  .limits span {padding-inline:.3rem}
-  .limits b {font:500 .95em var(--mono)}
-  .dash {color:#6293b6; font-weight:400}
-  .intro {font-size:clamp(1.05rem,1.3vw,1.2rem); line-height:1.5; color:#d4e5f5; max-width:54rem; margin:.875rem auto 0; text-wrap:balance}
+  .limits {font-size:.935rem; line-height:1.45; margin:.85rem auto 0; color:var(--dark-soft); text-wrap:balance}
+  .dash {color:var(--dark-muted); font-weight:400}
+  .intro {font-size:clamp(1.05rem,1.3vw,1.2rem); line-height:1.5; color:var(--dark-text); max-width:54rem; margin:.875rem auto 0; text-wrap:balance}
   .machine {position:relative; margin:2.05rem auto 1.95rem; container-type:inline-size}
   .loop {position:absolute; inset-inline:0; color:#82c9ff; height:calc((100% - 3rem)/2); pointer-events:none; border-inline:1.25px solid; display:flex; justify-content:center; line-height:1.2}
   .top {align-items:start;top:0; border-top:1.25px solid; border-radius: clamp(1.5rem,4vw,3.75rem) clamp(1.5rem,4vw,3.75rem) 0 0}
   .bottom {bottom:0; color:#69e1cf; border-bottom:1.25px solid; align-items:end; height:calc((100% + 3rem)/2); border-radius: 0 0 clamp(1.5rem,4vw,3.75rem) clamp(1.5rem,4vw,3.75rem)}
-  .loop span {display:block; padding:0 1rem; background:#0c2139; border-radius:.35rem; font-size:clamp(.8rem,1.24vw,1.0625rem); font-weight:500; transform:translateY(-55%)}
-  .bottom span {transform:translateY(55%); background:#08182c}
+  .loop span {display:block; padding:0 1rem; background:var(--ink); border-radius:.35rem; font-size:clamp(.8rem,1.24vw,1.0625rem); font-weight:500; transform:translateY(-55%)}
+  .bottom span {transform:translateY(55%); background:var(--ink)}
   .loop::before,.loop::after {content:''; position:absolute; width:.45rem; height:.45rem; border-left:2px solid; border-bottom:2px solid; transform: translateY(-60%) rotate(45deg); left:15%}
   .loop::after {left:auto; right:15%}
   .bottom::before,.bottom::after {transform:translateY(60%) rotate(45deg)}
@@ -257,22 +250,22 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   .stations button {position:absolute; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:end; border-radius:.7rem; line-height:1.15; gap:.22rem; padding-bottom:5.8cqw; transition:background .2s}
   .stations button:hover {background:linear-gradient(transparent 18%, #79c7ff22, transparent 90%)}
   .name {font-size:clamp(.8rem,1.19cqw,1rem); font-weight:500; white-space:nowrap}
-  .number {font-family:var(--mono); font-size:clamp(.72rem,1cqw,.875rem); color:#9bdcff}
+  .number {font-family:var(--mono); font-size:clamp(.72rem,1cqw,.875rem); color:var(--link-on-dark)}
   .stations button[aria-pressed="true"] {color:#ffda80; padding-bottom:0}
   .stations button[aria-pressed="true"] .name {font-size:clamp(1.1rem,1.82cqw,1.55rem); font-weight:600}
   .stations button[aria-pressed="true"] .number {font-size:1rem; color:inherit}
   .reader {margin:auto; max-width:54rem; display:grid; gap:1rem; align-items:center; grid-template-columns:auto minmax(0,1fr) auto}
-  .step {display:grid; place-items:center; width:3.1rem; height:3.1rem; border:1px solid #6585a3; border-radius:50%; background:#102a43; grid-row:1}
+  .step {display:grid; place-items:center; width:3.1rem; height:3.1rem; border:1px solid var(--dark-muted); border-radius:50%; background:var(--dark-panel); grid-row:1}
   .step:first-child {grid-column:1}
   .step:first-child svg {transform:rotate(180deg)}
   .step:nth-child(2) {grid-column:3}
-  .step:hover {color:#0c2338; background:#a3dcff}
+  .step:hover {color:var(--ink); background:var(--link-on-dark)}
   .reading {grid-column:2; grid-row:1}
   .reading h2 {font-size:clamp(1.6rem,2.35vw,2.25rem); line-height:1.13; font-weight:600; letter-spacing:-.029em; color:inherit; text-wrap:balance}
-  .answer {color:#d4e5f5; font-size:clamp(1.03rem,1.35vw,1.2rem); margin:.65rem auto .25rem; max-width:39rem; line-height:1.48; text-wrap:balance; min-height:3em}
-  .stage a {color:#85e6fa; text-decoration:none; font-weight:500; display:inline-flex; gap:.4rem; align-items:center; min-height:2.75rem}
+  .answer {color:var(--dark-text); font-size:clamp(1.03rem,1.35vw,1.2rem); margin:.65rem auto .25rem; max-width:39rem; line-height:1.48; text-wrap:balance; min-height:3em}
+  .stage a {color:var(--link-on-dark); text-decoration:none; font-weight:500; display:inline-flex; gap:.4rem; align-items:center; min-height:2.75rem}
   .stage a:hover {text-decoration:underline}
-  .instructions {color:#acbfd4; font-size:.9375rem; margin:.35rem auto 0; display:flex; align-items:center; justify-content:center; gap:.8rem; border-top:1px solid #9ecae32c; width:fit-content; padding-inline:1.5rem; padding-top:.45rem}
+  .instructions {color:var(--dark-soft); font-size:.9375rem; margin:.35rem auto 0; display:flex; align-items:center; justify-content:center; gap:.8rem; border-top:1px solid #9ecae32c; width:fit-content; padding-inline:1.5rem; padding-top:.45rem}
   .instructions a {color:#fff}
   .touch-tip {display:none}
   @media (pointer:coarse) {
@@ -292,7 +285,6 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     .stage {padding-block:1.85rem 1rem}
     h1 {font-size:1.85rem}
     .limits {font-size:.86rem}
-    .limits p+p {margin-top:.35rem}
     .subtitle {display:block; font-size:clamp(1.35rem,4.9vw,1.85rem); letter-spacing:-.024em; margin-top:.3rem}
     .dash {position:absolute; clip-path:inset(50%)}
     .intro {font-size:1rem; max-width:33rem}

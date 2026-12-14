@@ -28,6 +28,7 @@ function walkFiles(dir, prefix = '') {
 
 const submit = read('submit/index.html');
 const home = read('index.html');
+const problem = read('problem/index.html');
 const start = read('start/index.html');
 const contributions = read('contributions/index.html');
 const blueprint = read('blueprint/index.html');
@@ -38,7 +39,6 @@ const INTENTIONAL_NOINDEX_HTML = new Set([
   '404.html',
   'submit/orcid/index.html',
   'submit/finish/index.html',
-  'problem/index.html',
   'mcp/index.html',
   'graveyard/index.html',
   'contributors/index.html',
@@ -50,6 +50,9 @@ const INTENTIONAL_NOINDEX_HTML = new Set([
 if (!submit || !home || !start || !contributions || !blueprint || !pack) {
   problems.push(`${dist}/ is not a finished build (a required page is missing, e.g. index, start, submit, contributions, blueprint, or openislet-starter-pack.md). Run npm run build:live first.`);
 } else {
+  if (!problem || !problem.includes('<h1') || !read('sitemap.xml')?.includes('/problem</loc>')) {
+    problems.push('The problem is missing its page heading or sitemap entry.');
+  }
   if (!submit.includes('data-open="true"')) problems.push('The submission form is built CLOSED: visitors would see "not open yet". Build with npm run build:live.');
   if (!submit.includes('method="post"') || !submit.includes('id="submit-fields" class="fields" disabled')) {
     problems.push('The submission form is missing static POST / disabled-fieldset protection against unscripted GET draft leaks.');

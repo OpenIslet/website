@@ -1,0 +1,90 @@
+---
+/** Filter the existing download links in place. With no script, all the
+ * original links and disclosure controls remain available. */
+interface Props { example: string }
+const { example } = Astro.props;
+---
+<div class="finder" data-file-finder hidden>
+  <label>
+    <span>Find a download</span>
+    <input type="search" autocomplete="off" spellcheck="false" placeholder={example} />
+  </label>
+  <div class="feedback">
+    <span role="status" aria-live="polite"></span>
+    <button type="button" hidden>Clear search</button>
+  </div>
+</div>
+
+<script>
+  const finder = document.querySelector<HTMLElement>('[data-file-finder]');
+  const library = finder?.closest('section');
+  if (library && finder) {
+    const search = finder.querySelector('input')!;
+    const reset = finder.querySelector('button')!;
+    const label = finder.querySelector('[role="status"]')!;
+    const normalise = (s:string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    const rows = [...library.querySelectorAll<HTMLElement>('.assets__row')].map(row => {
+      const href = row.querySelector('a[download]')?.getAttribute('href') ?? '';
+      return {row, href, words:normalise([row.querySelector('.assets__name')?.textContent, href].join(' '))};
+    });
+    const groups = [...library.querySelectorAll<HTMLElement>('.dlgroup')];
+    const lists = [...library.querySelectorAll<HTMLDetailsElement>('details')].filter(d => d.querySelector('.assets'));
+    const priorState = new Map<HTMLDetailsElement, boolean>();
+    const matches = (root: HTMLElement) => root.querySelectorAll('.assets__row:not([hidden])').length;
+
+    function filter() {
+      const query = normalise(search.value);
+      const terms = query.split(' ');
+      const found = new Set<string>();
+      for (const {row, href, words} of rows) {
+        // A highlighted file may also occur in the complete manifest.
+        const match = !query || (terms.every(term => words.includes(term)) && !found.has(href));
+        if (match) found.add(href);
+        row.hidden = !match;
+      }
+      for (const list of lists) {
+        const summary = list.querySelector('summary')!;
+        if (query) {
+          if (!priorState.has(list)) {
+            priorState.set(list, list.open);
+            summary.dataset.original = summary.textContent ?? '';
+          }
+          const n = matches(list);
+          list.hidden = !n;
+          list.open = n > 0;
+          summary.textContent = (list.closest('.dlgroup') ? 'Matching files' : 'Matches in the full file list') + ' (' + n + ')';
+        } else if (priorState.has(list)) {
+          summary.textContent = summary.dataset.original ?? '';
+          delete summary.dataset.original;
+          list.hidden = false;
+          list.open = priorState.get(list)!;
+          priorState.delete(list);
+        }
+      }
+      for (const group of groups) group.hidden = !!query && !matches(group);
+      reset.hidden = !search.value;
+      label.textContent = !found.size ? 'No files found. Try a shorter search.'
+        : found.size + (found.size === 1 ? ' file' : ' files') + (query ? ' found' : ' available');
+    }
+    search.addEventListener('input',filter);
+    reset.addEventListener('click',()=>{ search.value=''; filter(); search.focus(); });
+    window.addEventListener('pageshow', filter);
+    window.addEventListener('hashchange',()=>{
+      if (!search.value) return;
+      const group = groups.find(g=>g.id && '#'+g.id===location.hash);
+      if (group) { search.value=''; filter(); group.scrollIntoView(); }
+    });
+    filter();
+    finder.hidden=false;
+  }
+</script>
+<style>
+  .finder {margin-top:1.75rem;display:flex;align-items:flex-end;gap:.35rem 1.5rem;flex-wrap:wrap;}
+  label {display:grid;gap:.4rem;flex:1 1 23rem;max-width:37rem;font-weight:600;min-width:0;}
+  input {width:100%;min-width:0;min-height:2.95rem;font:400 1rem var(--sans);
+    background:white;border:1px solid var(--line-strong);border-radius:.5rem;color:var(--ink);padding:.4rem .9rem;}
+  .feedback {display:flex;align-items:center;min-height:2.95rem;gap:0 1.2rem;flex-wrap:wrap;color:var(--muted);font-size:.96rem;}
+  button {background:none;color:var(--accent);border:0;padding:0;min-height:2.75rem;font:inherit;
+    font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;}
+  @media print {.finder {display:none;}}
+</style>

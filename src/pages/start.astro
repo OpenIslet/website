@@ -104,20 +104,25 @@ const tools: [string, string, string][] = [
   <header class="top on-dark">
     <div class="top__bg" aria-hidden="true"><CellField seed={5} count={44} /></div>
     <div class="container top__inner">
+      <div class="brief">
       <p class="top__eyebrow">Start here</p>
-      <h1 tabindex="-1">Help in six steps</h1>
-      <p class="top__lead">Your AI does the thinking and leads you through it. Each step shows exactly what to copy and paste, and you can stop after any step and come back later.</p>
+      <h1 tabindex="-1">Help improve the blueprint in six steps</h1>
+      <p class="top__lead">Your AI assistant guides you through the blueprint, a proposed change and a second opinion. Each step shows what to copy and paste. You can pause and come back later.</p>
       <p class="resume" id="resume" hidden><span class="resume__k" id="resume-k">Your place</span> <a id="resume-link" href="#step-1">Continue with step 1</a> <button type="button" class="resume__reset" id="resume-reset">Start again</button></p>
       <ul class="needs" aria-label="What you need">
-        <li>Any AI chat: ChatGPT, Claude, Gemini, Grok, Muse and others</li>
+        <li>An AI chat such as ChatGPT, Claude, Gemini, Grok or Muse</li>
         <li>A free GitHub account, only for the last step (you can make one there)</li>
       </ul>
 
+      </div>
+      <div class="setup">
       <div class="pickers">
+        <p class="picker-label">How will your AI read OpenIslet?</p>
         <div class="pathpick" role="group" aria-label="How will your AI read OpenIslet?">
           <button type="button" data-guideroute="paste" aria-pressed="true">Copy and paste</button>
           <button type="button" data-guideroute="mcp" aria-pressed="false" title="MCP, the Model Context Protocol, lets your AI read OpenIslet directly. Not sure? Use copy and paste."><McpMark /> Connect with MCP</button>
         </div>
+        <p class="picker-label">Which guide do you need?</p>
         <div class="pathpick pathpick--quiet" role="group" aria-label="Who are you?">
           <button type="button" data-guidepath="ai" aria-pressed="true">I’m using an AI assistant</button>
           <button type="button" data-guidepath="lab" aria-pressed="false">I work at an AI lab</button>
@@ -130,11 +135,16 @@ const tools: [string, string, string][] = [
           .pickers { display: none !important; }
         </style>
       </noscript>
-      <p class="routenote">
+      <details class="connection">
+        <summary>Which connection should I use?</summary>
+        <p class="routenote">
         <strong>Not sure?</strong> Use copy and paste. It works in any AI chat, including plans that cannot add outside tools.
         <strong>MCP</strong>, the Model Context Protocol, is an open standard that lets your AI read the studies itself, with no pasting.
         <a href={mcpSite} rel="noopener">What is MCP?</a>
-      </p>
+        </p>
+      </details>
+      <a class="first-step" href="#step-1">Go to step 1 <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </header>
 
@@ -2326,4 +2336,40 @@ const tools: [string, string, string][] = [
     font-size: 0.8125rem;
     overflow-wrap: anywhere;
   }
+  .top {container:choices/inline-size;}
+  .top__inner {display:grid;grid-template-columns:1fr 1fr;gap:clamp(2.5rem,6vw,6rem);align-items:center;padding-block:clamp(2.25rem,4vw,3.5rem);}
+  .top h1 {text-wrap:balance;letter-spacing:-.04em;max-width:20ch;}
+  .top__eyebrow,.picker-label {color:var(--accent-lt);}
+  .needs {flex-direction:column;align-items:start;gap:.5rem;margin-top:1.2rem;}
+  .brief,.setup {min-width:0;}
+  .setup {border-left:1px solid var(--dark-line);padding-left:clamp(1.75rem,4vw,3.5rem);}
+  .pickers {flex-direction:column;gap:.45rem;align-items:flex-start;margin:0;}
+  .picker-label {font-weight:500;}
+  .pathpick+.picker-label {margin-top:.65rem;}
+  .pathpick--quiet {align-self:flex-start;}
+  .pathpick {max-width:100%;}
+  .pathpick button {max-width:100%;line-height:1.3;}
+  .connection {margin-top:.6rem;color:var(--dark-text);}
+  .connection summary {width:fit-content;cursor:pointer;padding:.6rem 0;}
+  .connection summary:hover {text-decoration:underline;text-underline-offset:.22rem;}
+  .routenote {margin-top:.25rem;max-width:55ch;}
+  .first-step {display:inline-flex;align-items:center;gap:1.5rem;background:var(--dark-text);color:var(--ink);min-height:2.9rem;text-decoration:none;padding:.6rem 1rem;border-radius:.55rem;margin-top:1.1rem;font-weight:600;}
+  .first-step:hover {background:#fff;}
+  .gstep,.guide__main,.help-details p {overflow-wrap:anywhere;}
+  @container choices (width < 59rem) {
+    .top__inner {grid-template-columns:minmax(0,1fr);gap:1.3rem;max-width:43rem;padding-block:2rem;}
+    .setup {border-left:0;padding:1rem 0 0;border-top:1px solid var(--dark-line);}
+    .top__lead {font-size:1.08rem;margin-top:.75rem;}
+    .needs {margin-top:.85rem;}
+    .pathpick {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+    .pathpick button {justify-content:center;padding:.35rem .7rem;}
+    .pathpick--quiet {gap:1rem;}
+    .pathpick--quiet button {padding:.28rem 0;}
+  }
+  @container choices (width < 24rem) {
+    .pathpick button {font-size:.915rem;padding-inline:.36rem;}
+    .pathpick {width:100%;}
+  }
+  @container choices (width < 19rem) {.pathpick {grid-template-columns:1fr;}}
+
 </style>

@@ -27,7 +27,19 @@ const live = connectorStatus === 'live' || submissionsOpen;
     </div>
   </header>
 
-  <div class="container wrap">
+  <div class="container submit-layout">
+    <aside class="form-map" aria-labelledby="form-map">
+      <h2 id="form-map">Your proposal</h2>
+      <ol>
+        <li><a href="#h-draft">Draft</a></li>
+        <li><a href="#h-review">Blind review</a></li>
+        <li><a href="#h-credit">Credit <span>Optional</span></a></li>
+        <li><a href="#h-agree">Consent and sign-in</a></li>
+      </ol>
+      <p>Keep private information out of both files. Anyone can read a published proposal.</p>
+      <a class="textlink" href="/contact#privacy">How we handle your data →</a>
+    </aside>
+    <div class="wrap">
     <noscript>
       <p class="notice notice--warn">This form needs JavaScript to check your files and to sign in. Please turn it on, or use the MCP route in the <a href="/start">guide</a>.</p>
     </noscript>
@@ -138,6 +150,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
       </section>
       </fieldset>
     </form>
+    </div>
   </div>
 </Layout>
 
@@ -145,6 +158,19 @@ const live = connectorStatus === 'live' || submissionsOpen;
   import { quickCheck, draftProblems, reviewProblems, draftTitle, verdictOf, whatIsThis, tidy, callApi, explain, sha256Hex, newSecret, store, shared, orcidClean, bindingKey, stateOf, STORAGE_BLOCKED, STAGED_KEY, MAX_TEXT, sizeOf, splitFiles, remember, remembered, forgetIfPosted, keptOrcidProof, clearOrcidBindings, orcidAuthorizeOk, orcidBindingKey, ORCID_PROOF_KEY, ORCID_FRESH_KEY, FORM_STAGED_KEY, type Problem, type Saved } from '../scripts/submit';
 
   const form = document.getElementById('submit-form') as HTMLFormElement;
+  const steps = [...document.querySelectorAll<HTMLAnchorElement>('.form-map ol a')];
+  const showStep = (id: string) => {
+    for (const link of steps) {
+      if (link.hash === '#' + id) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  form.addEventListener('focusin', e => {
+    if (e.target instanceof Element) showStep(e.target.closest('.box')?.getAttribute('aria-labelledby') ?? '');
+  });
+  window.addEventListener('hashchange', () => showStep(location.hash.slice(1)));
+  showStep(location.hash.slice(1));
+
   const api = form.dataset.api ?? '';
   const open = form.dataset.open === 'true';
   const live = form.dataset.live === 'true';
@@ -1156,4 +1182,32 @@ const live = connectorStatus === 'live' || submissionsOpen;
     color: var(--muted);
     text-wrap: pretty;
   }
+  .submit-layout {display:grid;grid-template-columns:minmax(0,52rem) minmax(15rem,20rem);justify-content:space-between;align-items:start;gap:2rem 3rem;padding-block:2.5rem 4.5rem;}
+  .wrap {grid-area:1 / 1;min-width:0;padding:0;}
+  .form-map {grid-area:1 / 2;position:sticky;top:1.5rem;border-inline-start:1px solid var(--line-strong);padding:0 0 0 1.75rem;}
+  .form-map h2 {font-size:1.18rem;line-height:1.3;font-weight:600;}
+  .form-map ol {margin:.9rem 0;padding:0 0 1rem 1.45rem;border-bottom:1px solid var(--line);}
+  .form-map li::marker {color:var(--muted);font-family:var(--mono);font-size:.9rem;}
+  .form-map a {display:inline-flex;align-items:center;gap:.45rem;min-height:2.75rem;text-decoration:none;font-weight:500;}
+  .form-map ol a {color:var(--body);}
+  .form-map ol a[aria-current],.form-map ol a:hover {color:var(--accent);font-weight:600;}
+  .form-map li:has([aria-current])::marker {color:var(--accent);font-weight:600;}
+  .form-map a:hover {text-decoration:underline;text-underline-offset:.2em;}
+  .form-map span,.form-map p {color:var(--muted);font-size:.94rem;font-weight:400;}
+  .form-map p {margin:1rem 0 .4rem;text-wrap:pretty;}
+  .form-map .textlink {font-size:.96rem;}
+  .box h2 {font-size:1.48rem;letter-spacing:-.025em;scroll-margin-top:1.75rem;}
+  .box textarea {border-radius:.65rem;line-height:1.5;}
+  .top__inner {padding-block:clamp(2rem,4vw,3.25rem);}
+  .top__eyebrow {color:var(--accent-lt);}
+  @media (max-width:60rem) {
+    .submit-layout {display:flex;flex-direction:column;align-items:stretch;max-width:48rem;padding-top:1.45rem;gap:1.25rem;}
+    .form-map {position:static;border:0;padding:0;}
+    .form-map h2 {font-size:1.07rem;}
+    .form-map ol {display:grid;grid-template-columns:1fr 1fr;column-gap:1.8rem;margin:.5rem 0;padding-bottom:.5rem;}
+    .form-map li a {font-size:.935rem;flex-wrap:wrap;gap:.25rem;}
+    .form-map p {margin:.7rem 0 0;}
+  }
+  @media(max-height:32rem) {.form-map {position:static;}}
+
 </style>

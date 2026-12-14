@@ -1,24 +1,98 @@
 ---
+import PageBanner from '../components/PageBanner.astro';
 import Layout from '../layouts/Layout.astro';
 import { film } from '../data/film';
 ---
 <Layout title="Launch film transcript" description="Read the November 2026 OpenIslet launch film.">
+  <PageBanner label="November 2026" title="Launch film transcript" compact seed={43}>
+    The film tells Kev’s story through words on screen and music. The <a href="/roadmap">current roadmap</a> places the first human trial at Stage 5.
+    <svg slot="art" viewBox="0 0 300 135" fill="none" stroke="var(--accent-lt)" stroke-width="3" stroke-linecap="round">
+      <path d="M17 67h70m126 0h70" stroke-dasharray="4 7"/>
+      <circle cx="150" cy="67" r="58" stroke-dasharray="2 8"/>
+      <circle cx="150" cy="67" r="45" fill="var(--cell-beta)" stroke="var(--ink)"/>
+      <path d="m140 47 30 20-30 20Z" stroke-linejoin="round" stroke="white" fill="white"/>
+      <circle cx="87" cy="67" r="6" fill="var(--accent-lt)"/>
+      <circle cx="213" cy="67" r="6" fill="var(--accent-lt)"/>
+    </svg>
+  </PageBanner>
   <article class="container transcript">
-    <p class="eyebrow">November 2026</p><h1 class="h1">Launch film transcript</h1>
-    <p>The film tells Kev’s story through words on screen and music. The <a href="/roadmap">current roadmap</a> places the first human trial at Stage 5.</p>
-    <a class="textlink" href={film.large}>Watch the original film</a>
-    <section><h2><time>0:00</time> A century of diabetes research</h2><p>1869 islets discovered · 1889 the pancreas · 1922 insulin · 1974 an immune attack · 1978 insulin pumps · 1982 human insulin · 1999 continuous glucose monitors · 2000 islet transplants · 2014 lab-grown cells · 2016 automated insulin delivery · 2023 first cell therapy. Still no cure.</p></section>
-    <section><h2><time>0:12</time> The promise</h2><p><i>The opening recalls the family diagnosis described in <a href="/about">Kev’s launch letter</a>.</i> I made myself a promise: one day I will tell her she is cured. In type 1 diabetes, the immune system destroys the cells that make insulin.</p></section>
-    <section><h2><time>0:42</time> Every day</h2><p>Nearly 10 million people live with type 1 diabetes. Every meal. Every night. For life.</p></section>
-    <section><h2><time>0:54</time> Why no cure yet</h2><p>Lab-grown cells can now replace the lost ones. But the body rejects them too, unless you take drugs for life.</p></section>
-    <section><h2><time>1:06</time> OpenIslet</h2><p>So today, I'm launching OpenIslet: an open blueprint to accelerate a cure.</p></section>
-    <section><h2><time>1:15</time> The idea</h2><p>Cells designed to be left alone by the immune system. The aim: no anti-rejection drugs at all.</p></section>
-    <section><h2><time>1:27</time> How it was built</h2><p>Checked in software, before any lab work. It started by finding why today's treatments fail. The exact reasons, from the published research. Then I tried to break every design. Swarms of AI agents from leading labs, against 563 studies. Checked the DNA. Single-letter edits scored with AlphaGenome. Two protective genes wired to the cell's own inflammation alarm. Checked the proteins. Checked in 3D with AlphaFold models and lab-measured structures. Simulated the graft and the body. Oxygen over 14 days. Blood sugar over 24 hours. Matched it to each patient. Simulated in 10,000 virtual patients: a program turns each person's DNA into edits.</p></section>
-    <section><h2><time>2:05</time> The result</h2><p>The result? Islet-1.</p></section>
-    <section><h2><time>2:16</time> Together</h2><p>Anyone with an AI assistant can help improve it. AI labs: point your most powerful models at it, even unreleased ones. Together, we move faster than anyone could alone.</p></section>
-    <section><h2><time>2:31</time> How you can help</h2><p>If you can chat with an AI, you can help. Scientists: tell us why this won't work, and how to make it better. Start at openislet.org/start</p></section>
-    <section><h2><time>2:44</time> The road</h2><p>The film shows six stops: Blueprint, lab testing, blood supply and oxygen, animals and safety, first human trial, tailored treatment. Our goal: cure the first person by 2030. It's a blueprint, not a treatment. Yet.</p></section>
-    <section><h2><time>2:54</time> The ending</h2><p>Let's ride the frontier, all the way to the day every parent who made that promise can finally say: You are cured. OpenIslet.org. Spread the word — let’s accelerate a cure, together.</p></section>
+    <div class="synced">
+      <div class="player">
+        <video playsinline controls preload="none" poster={film.poster} aria-label="OpenIslet launch film with text on screen and music">
+          <source media="(max-width: 700px)" src={film.small} type="video/mp4"/>
+          <source src={film.large} type="video/mp4"/>
+        </video>
+        <p class="follow">Choose a time to play from that moment.</p>
+        <a class="textlink" href={film.large}>Watch the original film</a>
+      </div>
+      <div class="chapters">
+    <section id="scene-0"><h2><a class="cue" href={film.large+"#t=0"} data-seconds="0"><span aria-hidden="true">▶</span><time>0:00</time></a> A century of diabetes research</h2><p>1869 islets discovered · 1889 the pancreas · 1922 insulin · 1974 an immune attack · 1978 insulin pumps · 1982 human insulin · 1999 continuous glucose monitors · 2000 islet transplants · 2014 lab-grown cells · 2016 automated insulin delivery · 2023 first cell therapy. Still no cure.</p></section>
+    <section id="scene-12"><h2><a class="cue" href={film.large+"#t=12"} data-seconds="12"><span aria-hidden="true">▶</span><time>0:12</time></a> The promise</h2><p><i>The opening recalls the family diagnosis described in <a href="/about">the launch letter</a>.</i> I made myself a promise: one day I will tell her she is cured. In type 1 diabetes, the immune system destroys the cells that make insulin.</p></section>
+    <section id="scene-42"><h2><a class="cue" href={film.large+"#t=42"} data-seconds="42"><span aria-hidden="true">▶</span><time>0:42</time></a> Every day</h2><p>Nearly 10 million people live with type 1 diabetes. Every meal. Every night. For life.</p></section>
+    <section id="scene-54"><h2><a class="cue" href={film.large+"#t=54"} data-seconds="54"><span aria-hidden="true">▶</span><time>0:54</time></a> Why no cure yet</h2><p>Lab-grown cells can now replace the lost ones. But the body rejects them too, unless you take drugs for life.</p></section>
+    <section id="scene-66"><h2><a class="cue" href={film.large+"#t=66"} data-seconds="66"><span aria-hidden="true">▶</span><time>1:06</time></a> OpenIslet</h2><p>So today, I'm launching OpenIslet: an open blueprint to accelerate a cure.</p></section>
+    <section id="scene-75"><h2><a class="cue" href={film.large+"#t=75"} data-seconds="75"><span aria-hidden="true">▶</span><time>1:15</time></a> The idea</h2><p>Cells designed to be left alone by the immune system. The aim: no anti-rejection drugs at all.</p></section>
+    <section id="scene-87"><h2><a class="cue" href={film.large+"#t=87"} data-seconds="87"><span aria-hidden="true">▶</span><time>1:27</time></a> How it was built</h2><p>Checked in software, before any lab work. It started by finding why today's treatments fail. The exact reasons, from the published research. Then I tried to break every design. Swarms of AI agents from leading labs, against 563 studies. Checked the DNA. Single-letter edits scored with AlphaGenome. Two protective genes wired to the cell's own inflammation alarm. Checked the proteins. Checked in 3D with AlphaFold models and lab-measured structures. Simulated the graft and the body. Oxygen over 14 days. Blood sugar over 24 hours. Matched it to each patient. Simulated in 10,000 virtual patients: a program turns each person's DNA into edits.</p></section>
+    <section id="scene-125"><h2><a class="cue" href={film.large+"#t=125"} data-seconds="125"><span aria-hidden="true">▶</span><time>2:05</time></a> The result</h2><p>The result? Islet-1.</p></section>
+    <section id="scene-136"><h2><a class="cue" href={film.large+"#t=136"} data-seconds="136"><span aria-hidden="true">▶</span><time>2:16</time></a> Together</h2><p>Anyone with an AI assistant can help improve it. AI labs: point your most powerful models at it, even unreleased ones. Together, we move faster than anyone could alone.</p></section>
+    <section id="scene-151"><h2><a class="cue" href={film.large+"#t=151"} data-seconds="151"><span aria-hidden="true">▶</span><time>2:31</time></a> How you can help</h2><p>If you can chat with an AI, you can help. Scientists: tell us why this won't work, and how to make it better. Start at openislet.org/start</p></section>
+    <section id="scene-164"><h2><a class="cue" href={film.large+"#t=164"} data-seconds="164"><span aria-hidden="true">▶</span><time>2:44</time></a> The road</h2><p>The film shows six stops: Blueprint, lab testing, blood supply and oxygen, animals and safety, first human trial, tailored treatment. Our goal: cure the first person by 2030. It's a blueprint, not a treatment. Yet.</p></section>
+    <section id="scene-174"><h2><a class="cue" href={film.large+"#t=174"} data-seconds="174"><span aria-hidden="true">▶</span><time>2:54</time></a> The ending</h2><p>Let's ride the frontier, all the way to the day every parent who made that promise can finally say: You are cured. OpenIslet.org. Spread the word — let’s accelerate a cure, together.</p></section>
+      </div>
+    </div>
   </article>
 </Layout>
-<style>.transcript{padding-block:3rem;max-width:50rem}.transcript p{margin-block:.8rem;line-height:1.6}.transcript section{margin-top:1.6rem}.transcript h2{font-size:1.25rem}.transcript time{font-family:var(--mono);font-size:.88rem;color:var(--muted);margin-right:.65rem}</style>
+<script>
+  const film = document.querySelector<HTMLVideoElement>('.player video');
+  if (film) {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.cue')];
+    const follow = document.querySelector<HTMLElement>('.follow')!;
+    const scene = document.createElement('a');
+    let previous = -1;
+    const update = () => {
+      const index=links.filter(a=>Number(a.dataset.seconds)<=film.currentTime).length-1;
+      if (index === previous || index < 0) return;
+      previous = index;
+      const cue = links[index];
+      const heading = cue.closest('h2')!;
+      scene.href = '#' + heading.closest('section')!.id;
+      scene.textContent = heading.textContent?.slice(cue.textContent?.length ?? 0).trim() || '';
+      follow.replaceChildren('Read this scene · ', scene);
+      links.forEach((link,i)=>{
+        if(i===index) link.setAttribute('aria-current','time');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    links.forEach(link=>link.addEventListener('click',event=>{
+      if (film.error || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      film.currentTime = Number(link.dataset.seconds);
+      film.play().catch(()=>film.focus());
+      const box=film.getBoundingClientRect();
+      if (box.top<0 || box.bottom>innerHeight) film.scrollIntoView({block:'center'});
+    }));
+    film.addEventListener('timeupdate',update);
+  }
+</script>
+<style>
+  .transcript {padding-block:clamp(2rem,4vw,4rem) 5rem;max-width:78rem;container:film/inline-size;}
+  .synced {display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;}
+  .player {position:sticky;top:1.5rem;align-self:start;}
+  video {background:var(--ink);width:100%;aspect-ratio:16/9;display:block;border-radius:.75rem;}
+  video:focus,video:focus-within {outline:3px solid var(--accent);outline-offset:4px;}
+  .player p {margin-block:1rem .3rem;color:var(--muted);}
+  section {border-top:1px solid var(--line);padding:1rem 0 1.5rem;}
+  section:first-child {padding-top:0;border:0;}
+  section p {margin-top:.4rem;line-height:1.66;font-size:1.045rem;color:var(--body);}
+  h2 {display:flex;align-items:center;gap:1rem;font-weight:600;line-height:1.25;font-size:1.25rem;letter-spacing:-.018em;}
+  .cue {display:inline-flex;align-items:center;justify-content:center;gap:.45rem;flex:none;min-height:2.75rem;min-width:5rem;font:500 .93rem var(--mono);background:var(--tint);color:var(--accent);border-radius:.48rem;text-decoration:none;}
+  .cue span {font:inherit;font-family:system-ui;font-size:.7rem;}
+  .cue[aria-current],.cue:hover {color:white;background:var(--accent);}
+  @container film (width < 52rem) {.synced {grid-template-columns:1fr;gap:1.6rem;} .player {position:static;}}
+  @container film (width < 22rem) {h2 {flex-wrap:wrap;gap:.65rem;}}
+  @media(max-height:34rem){.player {position:static;}}
+
+  .chapters section {scroll-margin-top:1.5rem;}
+  .follow :global(a) {font-weight:500;text-underline-offset:.18em;}
+  .chapters section:has(.cue[aria-current]) h2 {color:var(--accent-dk);}
+</style>

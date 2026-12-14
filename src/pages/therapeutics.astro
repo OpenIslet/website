@@ -1,4 +1,7 @@
 ---
+import PageBanner from '../components/PageBanner.astro';
+import FileFinder from '../components/FileFinder.astro';
+import ChapterMenu from '../components/ChapterMenu.astro';
 import Layout from '../layouts/Layout.astro';
 import HeroMolecules from '../components/therapeutics/HeroMolecules.astro';
 import StructureViewer from '../components/therapeutics/StructureViewer.astro';
@@ -24,44 +27,42 @@ import {
   description="Three open computational protein candidates — Islet-SHIELD, Islet-SORT, and Islet-GUARD — designed in OpenIslet Foundry (Tier-1 CC-BY-4.0/MIT; 5 inherited Tier-2 Boltz-2.1 files under Boltz PBC ToS §4.3)."
   current="therapeutics"
 >
-  {/* ---- Opening ---- */}
+  <PageBanner label="OpenIslet Foundry" title="Three protein tools for beta cells" seed={40}>
+    The <a href="/blueprint">Islet-1 blueprint</a> focuses on changes inside cells. These designs would work outside them, from sorting cells before transplant to protecting them from immune attack.
+    <svg slot="art" viewBox="0 0 360 185" fill="none" stroke="var(--ink)" stroke-width="3">
+      <ellipse cx="180" cy="92" rx="151" ry="69" stroke="var(--accent-lt)" stroke-width="1.5" stroke-dasharray="3 7" transform="rotate(-12 180 92)"/>
+      <path d="M43 90Q71 26 120 66T188 88C236 9 122 11 161 107S259 129 256 93 306 61 318 90" stroke="var(--accent-lt)" stroke-width="6" />
+      {[[43,90],[58,65],[81,51],[107,57],[129,73],[153,89],[180,96],[198,74],[203,49],[184,31],[159,36],[151,62],[156,92],[168,119],[189,141],[217,149],[243,136],[255,109],[258,82],[276,65],[303,71],[318,90]].map(([cx,cy],i) => (
+        <circle cx={cx} cy={cy} r={i%5===0 ? 17 : 12} fill={i%5===0 ? 'var(--dark-text)' : (i%3===0 ? 'var(--accent-lt)' : 'var(--cell-beta)')}/>
+      ))}
+    </svg>
+    <Fragment slot="actions">
+      <a class="btn btn--light" href="#programs">Read the guide ↓</a>
+      <a href="#viewer">Explore in 3D</a>
+    </Fragment>
+  </PageBanner>
   <section class="intro">
     <div class="container">
-      <div class="intro__grid">
-        <div class="intro__text">
-          <p class="eyebrow">
-            OpenIslet Foundry · Clean-room computational release {releaseMeta.version} · {longDate(releaseMeta.releaseDate)}
-          </p>
-          <h1 class="h1 intro__h">Three open protein tools to protect, sort, and calm beta cells</h1>
-          <p class="lead intro__lead">
+      <p class="limit"><strong>Computer designs only.</strong> No wet-lab binding, sorting, cofactor activity, or clinical efficacy has been measured yet.</p>
+      <HeroMolecules />
+      {/* Why build proteins alongside the Blueprint + how to read PASS/PARTIAL/FAIL */}
+      <div class="plain-brief">
+        <details>
+          <summary>Why build proteins alongside the blueprint?</summary>
+          <p class="version">Clean-room computational release {releaseMeta.version} · {longDate(releaseMeta.releaseDate)}</p>
+          <p class="pretty">
             The <a href="/blueprint">Islet-1 blueprint</a> designs the DNA edits inside lab-grown beta cells so they can make insulin and hide from rejection. This page publishes three standalone protein tools designed to work <strong>outside the cell’s DNA</strong> at three critical moments: purifying mature beta cells before transplant (<strong class="nobr">Islet-SORT</strong>), calming the violent first-day blood-clotting storm (<strong class="nobr">Islet-GUARD</strong>), and a two-component cocktail blocking the autoimmune T cells that hunt insulin fragments (<strong class="nobr">Islet-SHIELD</strong>).
           </p>
-          <div class="row intro__actions">
-            <a class="btn btn--primary" href="#programs">Read the guide</a>
-            <a class="btn btn--quiet" href="#viewer">Explore in 3D</a>
-            <a class="btn btn--quiet" href="#gates">See the gate audit</a>
-            <a class="btn btn--quiet" href="#data">Get the open data</a>
-          </div>
-        </div>
-        <div class="intro__visual">
-          <HeroMolecules />
-        </div>
-      </div>
 
-      {/* Why build proteins alongside the Blueprint + how to read PASS/PARTIAL/FAIL */}
-      <div class="plain-brief card">
-        <div class="plain-brief__grid">
-          <div>
-            <p class="plain-brief__k">Why build proteins alongside the Blueprint?</p>
             <p class="pretty">
               DNA edits live inside the beta cell, but several real-world hurdles sit outside it. These three proteins are <strong>modular helper tools</strong> designed to tackle manufacturing purity, Day-1 clotting shock, and indirect autoimmunity without piling extra genetic cuts into the cells.
             </p>
             <p class="pretty">
-              Everything on this page is a <strong>computational hypothesis</strong> — Tier-1 designs, metrics, and docs are published under <span class="mono nobr">CC-BY-4.0</span> and OpenIslet wrapper scripts under <span class="mono">MIT</span>, with 5 inherited Tier-2 <span class="mono">boltz-2.1</span> verification files carved out under <span class="mono">Boltz PBC ToS §4.3</span> and vendored <span class="mono">3Dmol.js</span> under <span class="mono">BSD-3-Clause</span> (see <a href={releaseMeta.licenseHref}>LICENSE.txt</a>). No wet-lab binding, sorting, cofactor activity, or clinical efficacy has been measured yet. Core A, B and X single-design hurdles and the pre-biologic baselines stay completely unchanged (+0.00 pp live wet-lab credit), while the <a href="/blueprint#odds">Blueprint’s staged computational portfolio scenarios</a> transparently model Wave-5 Foundry v1.3, Wave-6 Foundry v2.0, and Wave-7 Stage-0 non-Design-A local coating / Channel-c feasibility screens conditional on Stage-0 lab pass gates.
+              Everything on this page is a <strong>computational hypothesis</strong> — Tier-1 designs, metrics, and docs are published under <span class="mono nobr">CC-BY-4.0</span> and OpenIslet wrapper scripts under <span class="mono">MIT</span>, with 5 inherited Tier-2 <span class="mono">boltz-2.1</span> verification files carved out under <span class="mono">Boltz PBC ToS §4.3</span> and vendored <span class="mono">3Dmol.js</span> under <span class="mono">BSD-3-Clause</span> (see <a href={releaseMeta.licenseHref}>LICENSE.txt</a>). No wet-lab binding, sorting, cofactor activity, or clinical efficacy has been measured yet. Core A, B and X single-design hurdles and the pre-biologic baselines stay completely unchanged (+0.00 pp live wet-lab credit), while the <a href="/blueprint/reference#odds">Blueprint’s staged computational portfolio scenarios</a> transparently model Wave-5 Foundry v1.3, Wave-6 Foundry v2.0, and Wave-7 Stage-0 non-Design-A local coating / Channel-c feasibility screens conditional on Stage-0 lab pass gates.
             </p>
-          </div>
-          <div class="tag-guide">
-            <p class="plain-brief__k">How to read the PASS, PARTIAL, and FAIL tags</p>
+        </details>
+        <details class="tag-guide">
+          <summary>What do PASS, PARTIAL and FAIL mean?</summary>
             <p class="pretty">
               We set strict pass/fail tripwires before running simulations specifically to <em>try to break our designs on a computer first</em>. Failing a strict perfection gate is very different from “no chance in a lab” — and passes do not prove a drug works in people.
             </p>
@@ -79,21 +80,23 @@ import {
                 <dd>Tripped a pre-registered alarm (e.g., engine disagreement or a look-alike flag) that bench assays must resolve.</dd>
               </div>
             </dl>
-          </div>
-        </div>
+        </details>
       </div>
     </div>
   </section>
 
   {/* ---- Sticky section navigation (matching /blueprint) ---- */}
-  <nav class="subnav" aria-label="On this page">
-    <div class="container subnav__row" data-sidescroll>
+  <nav class="subnav chapter-container" aria-label="On this page">
+    <div class="container">
+      <ChapterMenu />
+      <div class="subnav__row" id="page-chapters" data-sidescroll>
       <a href="#programs">Three programs</a>
       <a href="#viewer">3D explorer</a>
       <a href="#gates">Gate audit &amp; MD</a>
       <a href="#foundry">OpenIslet Foundry</a>
       <a href="#wetlab">Wet-lab next</a>
       <a href="#data">Get the data</a>
+      </div>
     </div>
   </nav>
 
@@ -208,7 +211,7 @@ import {
                 </div>
 
                 {p.cocktailComponents && p.cocktailComponents.length > 0 ? (
-                  <div class="cocktail-grid" aria-label={`${p.name} co-formulated components`}>
+                  <div class="cocktail-grid" role="group" aria-label={`${p.name} co-formulated components`}>
                     {p.cocktailComponents.map((comp) => (
                       <div class="cocktail-card">
                         <div class="cocktail-card__head">
@@ -529,7 +532,7 @@ import {
                         </td>
                         <td>
                           <span class={`sev sev--${m.tone}`}>{m.verdictLabel}</span>
-                          <a class="rtable__trace" href={m.traceHref} download aria-label={`Download trace ${m.traceHref.split('/').pop()}`}>
+                          <a class="rtable__trace" href={m.traceHref} download aria-label={`100-frame JSON · Download trace ${m.traceHref.split('/').pop()}`}>
                             100-frame JSON
                           </a>
                         </td>
@@ -721,6 +724,7 @@ import {
         <span class="mono-chip">SHA-256: {releaseMeta.manifestSha256}</span>
       </div>
 
+      <FileFinder example="Search by name, topic or file type" />
       {
         downloadGroups.map((group) => (
           <div class="dlgroup" id={`data-${group.id}`}>
@@ -742,7 +746,7 @@ import {
                         <a class="btn btn--quiet" href={releaseMeta.standaloneViewerHref} target="_blank" rel="noopener">
                           Open viewer<span class="sr-only"> (opens web-hosted convenience wrapper in a new tab)</span>
                         </a>
-                        <a class="btn btn--quiet" href={item.href} download aria-label={`Download unmodified ${item.name} (${item.format}) matching SHA256SUMS.txt`}>
+                        <a class="btn btn--quiet" href={item.href} download aria-label={`Download raw · Unmodified ${item.name} (${item.format}) matching SHA256SUMS.txt`}>
                           Download raw
                         </a>
                       </>
@@ -782,7 +786,7 @@ import {
       <details class="devbox">
         <summary>Verify SHA-256 integrity locally</summary>
         <div class="code">
-          <pre><code>{`# Verify the locked release manifest digest
+          <pre data-scroll-region data-label="Verify release files"><code>{`# Verify the locked release manifest digest
 shasum -a 256 SHA256SUMS.txt
 # Expected: ${releaseMeta.manifestSha256}  SHA256SUMS.txt
 
@@ -923,71 +927,16 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
 </script>
 
 <style>
-  /* ---- Intro (exact rhythm of /blueprint & /future) ---- */
-  .intro {
-    padding-block: clamp(2.5rem, 5.5vw, 4.25rem) clamp(2.5rem, 5vw, 3.75rem);
-  }
-  .intro__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.75rem, 3.5vw, 3rem);
-    align-items: center;
-  }
-  @media (min-width: 64em) {
-    .intro__grid {
-      grid-template-columns: minmax(0, 1.15fr) minmax(22rem, 0.85fr);
-    }
-  }
-  .intro__h {
-    margin-top: 0.75rem;
-    max-width: 22ch;
-  }
-  .intro__lead {
-    margin-top: 1.125rem;
-    max-width: 58ch;
-  }
-  .intro__actions {
-    margin-top: 1.5rem;
-  }
-  .intro__visual {
-    min-width: 0;
-  }
-  .plain-brief {
-    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
-    background: var(--white);
-  }
-  .plain-brief__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 2.5rem;
-  }
-  @media (max-width: 58em) {
-    .plain-brief__grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .plain-brief__k {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .plain-brief p + p {
-    margin-top: 0.625rem;
-    font-size: 0.96875rem;
-    color: var(--body);
-  }
-  .tag-guide {
-    padding-left: 1.75rem;
-    border-left: 1px solid var(--line);
-  }
-  @media (max-width: 58em) {
-    .tag-guide {
-      padding-left: 0;
-      padding-top: 1.5rem;
-      border-left: 0;
-      border-top: 1px solid var(--line);
-    }
-  }
+  .intro {padding-block:1.65rem 1rem;}
+  .limit {color:var(--body);max-width:75ch;text-wrap:pretty;line-height:1.58;margin-bottom:1.35rem;}
+  .plain-brief {margin-top:1.45rem;}
+  .plain-brief details {border-top:1px solid var(--line);}
+  .plain-brief summary {cursor:pointer;color:var(--accent);font-weight:500;padding:.9rem .25rem;}
+  .plain-brief summary:hover {text-decoration:underline;text-underline-offset:.2em;}
+  .plain-brief details[open] {padding-bottom:1.65rem;}
+  .plain-brief p,.tag-guide__list {max-width:75ch;line-height:1.62;color:var(--body);}
+  .plain-brief .version {font-size:.92rem;color:var(--muted);}
+  .plain-brief p+p {margin-top:.9rem;}
   .tag-guide__list {
     margin-top: 0.875rem;
     display: flex;
@@ -1469,7 +1418,9 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     white-space: nowrap;
   }
   .rtable__trace {
-    display: block;
+    display:flex;
+    align-items:center;
+    min-height:2.75rem;
     margin-top: 0.25rem;
     font-size: 0.8125rem;
     font-weight: 500;
@@ -1615,19 +1566,6 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
   @media (prefers-reduced-motion: no-preference) {
     .th-accordion > details > summary::before {
       transition: rotate 0.2s ease;
-    }
-  }
-  .th-accordion > details::details-content {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    contain: layout;
-  }
-  .th-accordion > details:not([open])::details-content {
-    block-size: 0;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .th-accordion > details::details-content {
-      transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out allow-discrete;
     }
   }
   .acc-body {
@@ -1894,4 +1832,8 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     color: var(--body);
     text-wrap: pretty;
   }
+  .th-section .btn {min-height:2.75rem;}
+  .acc-body {background:white;color:var(--body);}
+  .acc-body > * {overflow-wrap:anywhere;}
+
 </style>

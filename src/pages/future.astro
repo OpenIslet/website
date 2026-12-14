@@ -1,6 +1,9 @@
 ---
 // "The Future": a plain-English, evidence-sourced forward story kept strictly isolated from
-// the blueprint and the roadmap. This file is layout only; every word lives in src/data/future.ts.
+// the blueprint and the roadmap. Research text and model inputs come from the isolated future module.
+import PageBanner from '../components/PageBanner.astro';
+import TimeArt from '../components/art/Time.astro';
+import ChapterMenu from '../components/ChapterMenu.astro';
 import Layout from '../layouts/Layout.astro';
 import { startHref, contact, pubmed } from '../data/site';
 import {
@@ -38,40 +41,87 @@ const stopLabel = copy.stageLabels.stopRule;
 const classes = copy.evidence.classes;
 const terms = copy.terms;
 const { story } = copy;
+const chapterNames: Record<string,string> = {
+  '#why-push': 'Where to start',
+  '#ai-and-labs': '1 · AI and robot labs',
+  '#time-explorer': '2 · The timeline',
+  '#automated-nursery': '3 · Growing cells',
+  '#strip-implant': '4 · A replaceable implant',
+  '#pancreas-repair': '5 · Pancreas repair',
+};
 ---
 
 <Layout title={copy.meta.title} description={copy.meta.description} current="future" share="future">
   <div class="fut">
-    {/* ---- Opening & Figure 1 (Bench vs. Shelf) ---- */}
-    <section class="intro">
-      <div class="container">
-        <div class="intro__grid">
-          <div class="intro__text">
-            <p class="eyebrow">{copy.hero.eyebrow}</p>
-            <h1 class="h1 intro__h">{copy.hero.heading}</h1>
-            <p class="lead intro__lead" set:html={html(copy.hero.lead)} />
-            <p class="intro__model">
-              <span class="chip chip--ink">{copy.hero.modelPill}</span>
-              <span>{copy.hero.modelNote}</span>
-            </p>
-          </div>
-          <figure class="intro__art">
-            <BenchShelfArt copy={copy.benchShelf} />
-            <figcaption>
-              <details class="about">
-                <summary>About this picture</summary>
-                <div class="intro__caps">
-                  <p class="pretty" set:html={html(copy.benchShelf.captionBench)} />
-                  <p class="pretty" set:html={html(copy.benchShelf.captionShelf)} />
-                </div>
-              </details>
-            </figcaption>
-          </figure>
-        </div>
+    <PageBanner mobileArt label={copy.hero.eyebrow} title="Where could we save time?" seed={18}>
+      AI and automated labs could help teams test more ideas in parallel.
+      Every safety check would still take its full time.
+      <TimeArt slot="art" />
+      <Fragment slot="actions">
+        <a class="btn btn--light" href="#timeline">Try the timeline ↓</a>
+        <a href="#strip-implant">Explore future designs</a>
+      </Fragment>
+    </PageBanner>
 
-        <aside class="note" aria-label={copy.statusNote.ariaLabel}>
-          <p class="note__k">{copy.statusNote.label}</p>
-          <p class="note__t pretty" set:html={html(copy.statusNote.body)} />
+    {/* ---- Compact single-row chapter navigation ---- */}
+    <nav class="jump chapter-container" aria-label={copy.jump.ariaLabel}>
+      <div class="container">
+        <ChapterMenu label="Chapters" />
+        <ol class="jump__list" id="page-chapters" data-sidescroll>
+          {
+            copy.jump.links.map((l) => (
+              <li>
+                <a href={l.href}>{chapterNames[l.href] ?? l.label}</a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </nav>
+
+    <section class="chapter section section--white" id="why-push" tabindex="-1">
+      <div class="container">
+        <div class="prose">
+          <div class="guide">
+            <p class="eyebrow">Part 1 · The first design</p>
+            <h2 class="h2 chapter__h">What can we do while we wait?</h2>
+          </div>
+          <div class="prose__body">
+            <p>Imagine waiting six weeks for a lab result. If the experiment fails, it could take weeks more to get a second design ready. What if the team had prepared that backup while the first test ran?</p>
+            <p>In the timeline, try switching from one step at a time to preparing ahead. Watch the gaps between tests change while the time reserved for safety stays the same.</p>
+            <p class="scope">These ideas are separate from the current <a href="/blueprint">blueprint</a>. OpenIslet is not recruiting participants. This is research planning only, not medical advice.</p>
+          </div>
+        </div>
+        <aside class="reading" aria-label={copy.statusNote.ariaLabel}>
+          <details class="words">
+            <summary>How today’s odds could change</summary>
+            <div class="intro__caps">{story.prelude.paragraphs.map((p) => <p set:html={html(p)} />)}</div>
+          </details>
+          <details class="words">
+            <summary>The five research questions</summary>
+            <ol class="questions">
+              {[story.ch1, story.ch2, story.ch3, story.ch4, story.ch5].map((chapter,i) => (
+                <li><a href={copy.jump.links[i+1].href}>{chapter.heading}</a></li>
+              ))}
+            </ol>
+          </details>
+          <details class="words">
+            <summary>How to read the model</summary>
+            <div class="intro__grid">
+              <div class="intro__caps">
+                <p class="h3">{copy.hero.heading}</p>
+                <p set:html={html(copy.hero.lead)} />
+                <p set:html={html(copy.statusNote.body)} />
+              </div>
+              <figure class="intro__art">
+                <BenchShelfArt copy={copy.benchShelf} />
+                <figcaption class="intro__caps">
+                  <p set:html={html(copy.benchShelf.captionBench)} />
+                  <p set:html={html(copy.benchShelf.captionShelf)} />
+                </figcaption>
+              </figure>
+            </div>
+          </details>
           {
             terms.length > 0 && (
               <details class="words">
@@ -91,44 +141,22 @@ const { story } = copy;
       </div>
     </section>
 
-    {/* ---- Compact single-row chapter navigation ---- */}
-    <nav class="jump" aria-label={copy.jump.ariaLabel}>
-      <div class="container">
-        <ol class="jump__list" data-sidescroll>
-          {
-            copy.jump.links.map((l) => (
-              <li>
-                <a href={l.href}>{l.label}</a>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
-    </nav>
-
-    {/* ---- Prologue: Facing the odds honestly ---- */}
-    <section class="chapter section section--white" id="why-push" tabindex="-1">
-      <div class="container">
-        <div class="prose">
-          <p class="eyebrow">{story.prelude.eyebrow}</p>
-          <h2 class="h2 chapter__h">{story.prelude.heading}</h2>
-          <div class="prose__body">
-            {story.prelude.paragraphs.map((p) => <p set:html={html(p)} />)}
-          </div>
-        </div>
-      </div>
-    </section>
-
     {/* ---- Chapter 1: AI, robotic wet-labs & cloud labs ---- */}
     <section class="chapter section" id="ai-and-labs" tabindex="-1">
       <div class="container stackgap">
         <div class="prose">
           <p class="eyebrow">{story.ch1.eyebrow}</p>
-          <h2 class="h2 chapter__h">{story.ch1.heading}</h2>
+          <h2 class="h2 chapter__h">How could labs test ideas sooner?</h2>
           <div class="prose__body">
-            {story.ch1.paragraphs.map((p) => <p set:html={html(p)} />)}
+            <p>An AI model might flag a weakness in a design before a lab spends months growing cells. A robot could help run repeated tests and spot when results start to drift. Researchers would still need to test those predictions on living cells.</p>
+            <details class="long-read">
+              <summary>How AI and automated labs could work together</summary>
+              <div class="long-read__body">
+                {story.ch1.paragraphs.map((p) => <p set:html={html(p)} />)}
+                <p class="edge" set:html={html(story.ch1.edgeCallout)} />
+              </div>
+            </details>
           </div>
-          <p class="edge" set:html={html(story.ch1.edgeCallout)} />
 
           <details class="appendix">
             <summary><span class="appendix__mark" aria-hidden="true"></span>{story.ch1.sourcesLabel}</summary>
@@ -159,17 +187,28 @@ const { story } = copy;
       <div class="container stackgap">
         <div class="prose">
           <p class="eyebrow">{story.ch2.eyebrow}</p>
-          <h2 class="h2 chapter__h">{story.ch2.heading}</h2>
+          <h2 class="h2 chapter__h">Where could we cut waiting time?</h2>
           <div class="prose__body">
-            {story.ch2.paragraphsBeforeFigure.map((p) => <p set:html={html(p)} />)}
+            <p>A safety review can only begin once the results are in. While the lab waits for those results, it could book equipment and train staff for the next stage.</p>
+            <details class="long-read">
+              <summary>Which steps have to wait for evidence?</summary>
+              <div class="long-read__body">
+                {story.ch2.paragraphsBeforeFigure.map((p) => <p set:html={html(p)} />)}
+              </div>
+            </details>
           </div>
         </div>
 
-        <figure class="storyfig" aria-labelledby="fig-time-h">
+        <figure class="storyfig" id="timeline" tabindex="-1" aria-labelledby="fig-time-h">
           <figcaption class="storyfig__head">
             <p class="eyebrow">{copy.explorer.eyebrow}</p>
-            <h3 class="h3 storyfig__h" id="fig-time-h">{copy.explorer.heading}</h3>
-            <p class="storyfig__intro" set:html={html(copy.explorer.intro)} />
+            <h3 class="h3 storyfig__h" id="fig-time-h">How much time could planning ahead save?</h3>
+            <p class="storyfig__intro">Month 0 is when a partner lab starts. Grey shows waiting time. Green shows safety checks, which stay the same length in every scenario.</p>
+            <p class="storyfig__intro">{copy.hero.modelNote}</p>
+            <details class="chart-key">
+              <summary>How to read the bars</summary>
+              <p class="storyfig__intro" set:html={html(copy.explorer.intro)} />
+            </details>
           </figcaption>
           <TimelineExplorer
             scenarios={scenarios}
@@ -198,10 +237,13 @@ const { story } = copy;
         </figure>
 
         <div class="prose">
-          <div class="prose__body">
-            {story.ch2.paragraphsAfterFigure.map((p) => <p set:html={html(p)} />)}
-          </div>
-          <p class="edge edge--paper" set:html={html(story.ch2.edgeCallout)} />
+          <details class="long-read">
+            <summary>What would have to go right for the shorter timelines?</summary>
+            <div class="prose__body">
+              {story.ch2.paragraphsAfterFigure.map((p) => <p set:html={html(p)} />)}
+              <p class="edge edge--paper" set:html={html(story.ch2.edgeCallout)} />
+            </div>
+          </details>
 
           <details class="appendix">
             <summary><span class="appendix__mark" aria-hidden="true"></span>{story.ch2.sourcesLabel}</summary>
@@ -258,9 +300,15 @@ const { story } = copy;
       <div class="container stackgap">
         <div class="prose">
           <p class="eyebrow">{story.ch3.eyebrow}</p>
-          <h2 class="h2 chapter__h">{story.ch3.heading}</h2>
+          <h2 class="h2 chapter__h">Could we grow cells ahead of time?</h2>
           <div class="prose__body">
-            {story.ch3.paragraphs.map((p) => <p set:html={html(p)} />)}
+            <p>If researchers could store a batch of cells and use it later, a lab might avoid starting from scratch each time. The first question is whether those cells still work as expected after storage.</p>
+            <details class="long-read">
+              <summary>Four ideas for growing, checking and storing cells</summary>
+              <div class="long-read__body">
+                {story.ch3.paragraphs.map((p) => <p set:html={html(p)} />)}
+              </div>
+            </details>
           </div>
 
           <details class="appendix">
@@ -298,9 +346,13 @@ const { story } = copy;
     {/* ---- Part 2 signpost: transitioning cleanly from Version-1 time compression to parallel future generations ---- */}
     <aside class="partbridge on-dark" aria-labelledby="part2-bridge-h">
       <div class="container partbridge__inner">
-        <p class="eyebrow partbridge__eyebrow">{story.part2Bridge.eyebrow}</p>
-        <h2 class="h2 partbridge__h" id="part2-bridge-h">{story.part2Bridge.heading}</h2>
-        <p class="partbridge__body pretty" set:html={html(story.part2Bridge.body)} />
+        <p class="eyebrow partbridge__eyebrow">Part 2 · Future designs</p>
+        <h2 class="h2 partbridge__h" id="part2-bridge-h">What might come after the first design?</h2>
+        <p class="partbridge__body">Two ideas worth exploring now are a replaceable implant and a way to restore insulin production in the pancreas. Both are separate from the current blueprint.</p>
+        <details class="long-read">
+          <summary>Why explore these ideas now?</summary>
+          <p class="partbridge__body pretty" set:html={html(story.part2Bridge.body)} />
+        </details>
       </div>
     </aside>
 
@@ -309,9 +361,15 @@ const { story } = copy;
       <div class="container stackgap">
         <div class="prose">
           <p class="eyebrow">{story.ch4.eyebrow}</p>
-          <h2 class="h2 chapter__h">{story.ch4.heading}</h2>
+          <h2 class="h2 chapter__h">Could we replace the cells in a strip?</h2>
           <div class="prose__body">
-            {story.ch4.paragraphsBeforeFigure.map((p) => <p set:html={html(p)} />)}
+            <p>Imagine an implant with two parts. A pocket stays in place, while a strip carrying the cells can be replaced if it wears out. This is an unbuilt idea. One question is whether enough oxygen could reach the cells inside.</p>
+            <details class="long-read">
+              <summary>What the pocket and strip would have to do</summary>
+              <div class="long-read__body">
+                {story.ch4.paragraphsBeforeFigure.map((p) => <p set:html={html(p)} />)}
+              </div>
+            </details>
           </div>
         </div>
 
@@ -391,10 +449,16 @@ const { story } = copy;
     <section class="chapter section" id="pancreas-repair" tabindex="-1">
       <div class="container stackgap">
         <div class="prose">
-          <p class="eyebrow">{story.ch5.eyebrow}</p>
-          <h2 class="h2 chapter__h">{story.ch5.heading}</h2>
+          <p class="eyebrow">Chapter 5 · Generation 3 · Stage 0 hold</p>
+          <h2 class="h2 chapter__h">Could the pancreas make insulin again?</h2>
           <div class="prose__body">
-            {story.ch5.paragraphsBeforeFigure.map((p) => <p set:html={html(p)} />)}
+            <p>Could cells already in the pancreas take over the job of making insulin? This is the most distant idea on the page. All three obstacles below remain unresolved, and there’s no timetable for overcoming them.</p>
+            <details class="long-read">
+              <summary>Why all three problems would have to be solved</summary>
+              <div class="long-read__body">
+                {story.ch5.paragraphsBeforeFigure.map((p) => <p set:html={html(p)} />)}
+              </div>
+            </details>
           </div>
         </div>
 
@@ -485,13 +549,13 @@ const { story } = copy;
   if (parts.length) {
     const mark = () => {
       const line = window.innerHeight * 0.35;
-      let current: HTMLAnchorElement | null = null;
+      let current: HTMLAnchorElement | null = parts[0]?.link ?? null;
       for (const { link, part } of parts) {
         if (part.getBoundingClientRect().top <= line) current = link;
       }
       for (const { link } of parts) {
-        if (link === current) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
+        if (link === current && !link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'true');
+        else if (link !== current) link.removeAttribute('aria-current');
       }
     };
     window.addEventListener('scroll', mark, { passive: true });
@@ -517,10 +581,6 @@ const { story } = copy;
   }
 
   /* ---- Opening & Figure 1 ---- */
-  .intro {
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
-    padding-bottom: clamp(2rem, 4vw, 3rem);
-  }
   .intro__grid {
     display: grid;
     gap: clamp(1.75rem, 4vw, 3.5rem);
@@ -530,23 +590,6 @@ const { story } = copy;
     .intro__grid {
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     }
-  }
-  .intro__h {
-    margin-top: 0.75rem;
-  }
-  .intro__lead {
-    margin-top: 1.125rem;
-    max-width: 58ch;
-    line-height: 1.65;
-  }
-  .intro__model {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.75rem;
-    margin-top: 1.25rem;
-    font-size: 0.9375rem;
-    color: var(--muted);
   }
   .intro__art {
     display: grid;
@@ -561,51 +604,41 @@ const { story } = copy;
     border-radius: 1.125rem;
     box-shadow: var(--shadow);
   }
-  .about {
-    max-width: 34rem;
-    margin-inline: auto;
+  .scope {color:var(--muted);font-size:1rem;}
+  :is(.words,.long-read,.chart-key) > summary {
+    display:flex;align-items:center;gap:.625rem;list-style:none;
   }
-  .about summary {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--accent);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    cursor: pointer;
+  :is(.words,.long-read,.chart-key) > summary::-webkit-details-marker {display:none;}
+  :is(.words,.long-read,.chart-key) > summary::before {
+    content:"";width:.75rem;height:.75rem;flex:none;
+    background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+               linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
   }
-  .intro__caps {
-    display: grid;
-    gap: 0.5rem;
-    padding-bottom: 0.5rem;
-    font-size: 0.875rem;
-    color: var(--muted);
+  :is(.words,.long-read,.chart-key)[open] > summary::before {background-size:100% 2px,0 0;}
+  @media(forced-colors:active) {
+    :is(.words,.long-read,.chart-key) > summary {display:list-item;list-style:revert;}
+    :is(.words,.long-read,.chart-key) > summary::before {display:none;}
   }
-
-  .note {
-    margin-top: clamp(1.75rem, 4vw, 2.75rem);
-    padding: clamp(1rem, 2.4vw, 1.5rem) clamp(1.125rem, 2.6vw, 1.75rem);
-    border-left: 4px solid var(--accent);
-    border-radius: 0 0.75rem 0.75rem 0;
-    background: #fff;
-    box-shadow: var(--shadow);
-  }
-  .note__k {
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--accent-dk);
-  }
-  .note__t {
-    margin-top: 0.375rem;
-    line-height: 1.6;
-    color: var(--body);
-  }
-  .words {
-    margin-top: 0.5rem;
+  .words summary:hover {text-decoration:underline;text-underline-offset:.2em;}
+  .reading {border-block:1px solid var(--line);margin-top:1.45rem;display:flex;gap:0 2rem;flex-wrap:wrap;}
+  .reading:has(details[open]) {display:block;}
+  .reading:has(details[open]) .words + .words {border-top:1px solid var(--line);}
+  .words > .intro__caps {max-width:75ch;}
+  .words[open] {padding-bottom:1rem;}
+  .questions {max-width:74ch;padding-left:1.4rem;}
+  .questions a {display:block;min-height:2.75rem;padding-block:.55rem;color:var(--body);text-underline-offset:.2em;}
+  .questions a:hover {color:var(--accent);}
+  .intro__caps {display:grid;font-size:1rem;color:var(--body);gap:1rem;}
+  .guide {grid-area:1 / 1 / span 2;}
+  .guide h2 {font-size:clamp(1.75rem,2.4vw,2.28rem);line-height:1.16;}
+  #why-push {padding-block:clamp(2rem,3.5vw,3.25rem);}
+  .chapter:not(#why-push) {padding-block:clamp(2.25rem,4vw,4rem);}
+  @media(max-width:65rem){
+    .reading {display:block;max-width:48rem;margin-inline:auto;}
+    .words + .words {border-top:1px solid var(--line);}
   }
   .words summary {
-    display: inline-flex;
-    align-items: center;
+    padding-block:.75rem;
     min-height: 2.75rem;
     color: var(--accent);
     font-size: 0.9375rem;
@@ -644,6 +677,7 @@ const { story } = copy;
     border-block: 1px solid var(--line);
   }
   .jump__list {
+    justify-content:space-between;
     list-style: none;
     padding: 0;
     display: flex;
@@ -677,11 +711,25 @@ const { story } = copy;
     box-shadow: inset 0 -3px 0 var(--accent);
   }
 
-  /* ---- Full-breadth narrative sections aligned to .container ---- */
+  /* ---- Narrative chapters use a narrower reading column ---- */
   .prose {
     width: 100%;
     text-align: start;
   }
+  .long-read {margin-top:1rem;}
+  .prose > .long-read,.partbridge .long-read {margin-top:0;}
+  .long-read summary,.chart-key summary {
+    cursor:pointer;color:var(--accent);font-size:1rem;font-weight:500;
+    line-height:1.45;min-height:2.75rem;padding-block:.65rem;
+  }
+  .long-read summary:hover,.chart-key summary:hover {text-decoration:underline;text-underline-offset:.2em;}
+  .partbridge .long-read summary {color:var(--link-on-dark);}
+  .partbridge .partbridge__body, .chart-key p {max-width:74ch;}
+  .long-read__body {margin-top:.55rem;}
+  .chart-key summary {font-size:.94rem;}
+  .chapter .prose > .appendix {margin-top:.65rem;}
+  .prose:has(.chapter__h) > .appendix {border:none;background:none;}
+  .prose:has(.chapter__h) > .appendix > summary {border-top:1px solid var(--line-strong);padding-inline:0;}
   .chapter__h {
     margin-top: 0.5rem;
     text-wrap: balance;
@@ -996,7 +1044,7 @@ const { story } = copy;
   }
   .closing__lead :global(a),
   .closing__aside :global(a) {
-    color: #c9d3ff;
+    color: var(--link-on-dark);
   }
   .closing__links {
     display: grid;
@@ -1037,7 +1085,7 @@ const { story } = copy;
     border-top-color: var(--dark-line);
   }
   .closing__aside :global(.sci summary) {
-    color: #c9d3ff;
+    color: var(--link-on-dark);
   }
   .closing__aside :global(.sci__body) {
     color: var(--dark-soft);
@@ -1045,12 +1093,30 @@ const { story } = copy;
   .closing__aside :global(.pmid) {
     background: rgba(255, 255, 255, 0.08);
     border-color: var(--dark-line);
-    color: #c9d3ff;
+    color: var(--link-on-dark);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .appendix__mark::after {
       transition: none;
     }
+  }
+  .chapter .prose__body {text-wrap:pretty;}
+  .chapter .prose__body :global(a) {text-underline-offset:.19em;}
+  .jump {background:#fff;}
+  .prose {max-width:48rem;margin-inline:auto;}
+  .prose .prose__body {line-height:1.66;}
+  .reading {align-items:start;}
+  @media(max-width:42rem){
+    .storyfig {padding:1rem;}
+    .storyfig__head {gap:.55rem;}
+  }
+  @media (min-width:65rem) {
+    .chapter .prose:has(.chapter__h) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);
+      max-width:none;grid-template-rows:auto 1fr;align-items:start;column-gap:clamp(2rem,5vw,5rem);}
+    .prose>.eyebrow {grid-area:1 / 1;}
+    .prose>.chapter__h {grid-area:2 / 1;font-size:clamp(1.75rem,2.4vw,2.28rem);line-height:1.16;}
+    .prose>.prose__body {grid-area:1 / 2 / span 2;margin-top:0;max-width:72ch;}
+    .prose:has(.chapter__h) > .appendix {grid-column:2;min-width:0;}
   }
 </style>

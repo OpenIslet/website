@@ -65,11 +65,14 @@ function reveal(hash: string) {
 document.addEventListener('click', e=>{
   const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
   if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
-  if (a.closest('.sections') && !result.hidden) reset();
+  if (a.hasAttribute('data-return-search')) {
+    text.focus({preventScroll:true});
+  } else if (a.closest('.sections') && !result.hidden) reset();
   reveal(a.hash);
 });
 window.addEventListener('hashchange',()=>reveal(location.hash));
 bar.hidden = false;
+root.querySelector<HTMLElement>('[data-return-search]')!.hidden=false;
 filter();
 if (location.hash) reveal(location.hash);
 export {};

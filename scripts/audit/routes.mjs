@@ -15,6 +15,7 @@ export const AUDIT_ROUTES = [
   '/contributions',
   '/contact',
   '/about',
+  '/problem',
   '/just-diagnosed',
   '/submit',
   '/submit/finish',

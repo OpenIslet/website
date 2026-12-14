@@ -1,0 +1,65 @@
+---
+/** At narrow widths, expose the original chapter links as a single list.
+ * Keep the scrolling row (and every destination) when scripting is off. */
+interface Props { label?: string }
+const {label='Sections'}=Astro.props;
+---
+<button class="contents-trigger" type="button" aria-expanded="false" aria-controls="page-chapters" hidden>
+  <span>{label}</span>
+  <span data-current></span>
+  <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+</button>
+<script>
+  const trigger=document.querySelector<HTMLButtonElement>('.contents-trigger');
+  const list=document.getElementById('page-chapters');
+  if (trigger && list) {
+    const title=trigger.querySelector<HTMLElement>('[data-current]')!;
+    const showCurrent=()=>{
+      const current=list.querySelector('a[aria-current]');
+      const text=current?.textContent?.trim() || 'On this page';
+      if (title.textContent!==text) title.textContent=text;
+    };
+    showCurrent();
+    new MutationObserver(showCurrent).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+    const expanded=()=>trigger.getAttribute('aria-expanded')==='true';
+    function close() {trigger?.setAttribute('aria-expanded','false');}
+    trigger.addEventListener('click',()=>trigger.setAttribute('aria-expanded',String(!expanded())));
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape' && expanded()){close();trigger.focus();}
+    });
+    for(const event of ['focusin','click']){
+      document.addEventListener(event,e=>{
+        if(!(e.target instanceof Element) || trigger.contains(e.target)) return;
+        if(!list.contains(e.target) || (event==='click' && e.target.closest('a'))) close();
+      });
+    }
+    window.addEventListener('hashchange',close);
+    trigger.hidden=false;
+  }
+</script>
+<style is:global>
+  .contents-trigger {display:none;}
+  .chapter-container {container:chapters/inline-size;}
+  @container chapters (width < 68rem) {
+    .chapter-container .contents-trigger:not([hidden]) {
+      width:100%;min-height:3rem;background:none;border:0;padding:.42rem 0;cursor:pointer;
+      display:flex;align-items:center;gap:.7rem;font:500 .96rem var(--sans);color:var(--accent);
+    }
+    .contents-trigger [data-current] {
+      text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:var(--ink);
+      font-weight:500;flex:1;text-align:left;border-left:1px solid var(--line-strong);padding-left:.75rem;
+    }
+    .contents-trigger svg {flex:none;}
+    .contents-trigger[aria-expanded=true] svg {transform:rotate(180deg);}
+    .chapter-container .contents-trigger:not([hidden]) ~ #page-chapters {display:none;}
+    .chapter-container .contents-trigger[aria-expanded=true]:not([hidden]) ~ #page-chapters {
+      display:grid;grid-template-columns:1fr;position:absolute;top:100%;left:0;right:0;
+      gap:0;width:100%;max-width:none;margin:0;padding:.38rem var(--gutter) .85rem;
+      background:white;box-shadow:0 1.4rem 2.4rem #0b1b2624;max-height:60dvh;overflow:auto;
+      scrollbar-width:auto;z-index:4;border-bottom:1px solid var(--line);mask:none;
+    }
+    #page-chapters a {display:flex;padding:.7rem .5rem;white-space:normal;min-height:2.85rem;line-height:1.32;border-top:1px solid var(--line-soft);}
+    #page-chapters a[aria-current] {background:var(--tint);box-shadow:none;}
+  }
+  @media print {.chapter-container:not(main) {display:none;}}
+</style>

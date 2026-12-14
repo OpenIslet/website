@@ -17,7 +17,9 @@ function headingAbove(el: Element): string {
 function update(el: HTMLElement): void {
   const scrolls = el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;
   if (scrolls) {
-    const name = el.dataset.label ?? (headingAbove(el) ? `Table in ${headingAbove(el)}` : 'Table');
+    const caption=el.querySelector('caption')?.textContent?.trim();
+    const headings=Array.from(el.querySelectorAll('thead tr:first-child th')).slice(0,2).map(h=>h.textContent?.trim()).join(' / ');
+    const name = el.dataset.label ?? (caption || (headings ? 'Table · '+headings : '') || (headingAbove(el) ? `Table in ${headingAbove(el)}` : 'Table'));
     el.tabIndex = 0;
     el.setAttribute('role', 'region');
     el.setAttribute('aria-label', `${name} (scrolls sideways)`);

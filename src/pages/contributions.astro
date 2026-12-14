@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import CellField from '../components/CellField.astro';
 import Decides from '../components/credit/Decides.astro';
+import Community from '../components/goal/How3.astro';
 import Named from '../components/credit/Named.astro';
 import Grows from '../components/credit/Grows.astro';
 import { contributors, outcomes, outcomeKinds, quietOutcomes, showExamples, standingOf, standingsShown, type Standing } from '../data/contributions';
@@ -61,44 +62,27 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
   <header class="top on-dark">
     <div class="top__bg" aria-hidden="true"><CellField seed={21} count={46} /></div>
     <div class="container top__inner">
+      <div class="intro-text">
       <p class="top__eyebrow">Contributions</p>
       <h1>Who has helped, and what they did</h1>
-      <p class="top__lead">See who proposed a change, how it was reviewed and what happened to it. Each contribution is credited to the version it lands in: the open draft (from {longDate(draft.opens)}), then the Islet-1.0 release planned for {longDate(planned[0].lock)}.</p>
+      <p class="top__lead">Every proposal has a public record. See who suggested a change, how it was reviewed and what happened to it.</p>
 
-      <div class="invite">
-        <article class="invite__card">
-          <p class="invite__k">Anyone can contribute</p>
-          <h2>You don’t need a lab or a degree</h2>
-          <p>
-            Paste the OpenIslet starter pack into any AI chat (or connect it over MCP), and ask it to stress-test the blueprint or to find a way to improve it. Then send in what it finds, as an Islet Improvement Proposal (IIP).
-            Every IIP is checked in the open, and if it improves the plan, you are credited by name.
-          </p>
-          <a class="btn btn--light btn--lg" href={`${startHref}#step-1`}>Start here</a>
-        </article>
-        <article class="invite__card invite__card--lab">
-          <p class="invite__k">AI labs are especially welcome</p>
-          <h2>Point your best models at a problem that matters</h2>
-          <p>
-            A lot of effort goes into AI benchmarks. Far less goes into asking whether AI can solve a real problem that matters.
-            A cure for type 1 diabetes is one.
-          </p>
-          <p>
-            If your lab has models more capable than anything public, point them at the blueprint, privately and on your own computers,
-            and share only what they find. We never see your model, prompts or keys, and you choose how the model is named, even
-            “unreleased model”. Every result is public, checked and credited to you.
-          </p>
-          <a class="btn btn--outline-light btn--lg" href={`${startHref}?path=lab#step-1`}>The AI lab guide</a>
-        </article>
+      <nav class="board-links" aria-label="Find a contribution or take part">
+        <a href="#board" class="btn btn--light">Browse contributions ↓</a>
+        <a href="#take-part">How to contribute</a>
+        <a href="#credit">How credit works</a>
+      </nav>
       </div>
+      <div class="community" aria-hidden="true"><Community /></div>
     </div>
   </header>
 
   <section class="boardsec" id="board">
     <div class="container">
-      <p class="eyebrow">The board</p>
-      <h2 class="h2 boardsec__h">Who has done what</h2>
+
+      <h2 class="h2 boardsec__h">Contribution history</h2>
       <p class="lead boardsec__lead">
-        Open a row to see what each IIP changed, or read <a href="#credit">how credit works</a>.
+        Open a name to see their proposals and the decisions behind them.
       </p>
 
       {
@@ -109,7 +93,9 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
 
       {
         showBadges && (
-          <div class="badge-legend">
+          <details class="badge-legend">
+            <summary>How credit and badges work</summary>
+            <p class="badge-legend__note">Each contribution is credited to the version it lands in — the open draft (from {longDate(draft.opens)}), then the Islet-1.0 release planned for {longDate(planned[0].lock)}. <a href="#credit">Read the credit policy →</a></p>
             <p class="badge-legend__note">
               <strong>Stage 0 community contributor badges</strong> — every credited community contributor earns the shared green <strong>Islet-1 Contributor</strong> crest plus a single peak tier for their strongest verified contribution, never promoted by submission volume (founders do not receive badges; <a href="#badge-criteria">full criteria below</a>).
             </p>
@@ -129,14 +115,14 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
         )
       }
 
       <form class="filters" role="search">
         <label class="filters__search">
           <span>Search</span>
-          <input id="q" type="search" placeholder="A name or a title" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+          <input id="q" type="search" placeholder="Name, proposal title or IIP number" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" />
         </label>
         <label>
           <span>Who</span>
@@ -161,7 +147,13 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
           </select>
         </label>
       </form>
-      <p class="count" id="count" aria-live="polite"></p>
+      <div class="filter-meta">
+        <div class="matches" aria-live="polite">
+          <span class="count" id="count"></span>
+          <span class="count" id="item-count"></span>
+        </div>
+        <button type="button" id="reset-filters" hidden>Clear filters</button>
+      </div>
 
       <ol class="board" id="rows">
         {
@@ -232,7 +224,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                   <div class="crow__body">
                     {
                       showBadges && profile && (
-                        <div class="crow__stage0" aria-label="Stage 0 badges">
+                        <div class="crow__stage0" role="group" aria-label="Stage 0 badges">
                           <div class="stage0-card stage0-card--contributor">
                             <span class="stage0-card__art">
                               <Fragment set:html={badge({ tier: 'contributor', size: 84, lod: 'hi', uid: `drawer-crest-${safeUid(c.handle)}` })} />
@@ -431,6 +423,36 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     </div>
   </section>
 
+  <section class="invitation on-dark" id="take-part" aria-label="How to contribute">
+    <div class="container">
+      <div class="invite">
+        <article class="invite__card">
+          <p class="invite__k">Anyone can contribute</p>
+          <h2>You don’t need a lab or a degree</h2>
+          <p>
+            Paste the OpenIslet starter pack into any AI chat (or connect it over MCP), and ask it to stress-test the blueprint or to find a way to improve it. Then send in what it finds, as an Islet Improvement Proposal (IIP).
+            Every IIP is checked in the open, and if it improves the plan, you are credited by name.
+          </p>
+          <a class="btn btn--light btn--lg" href={`${startHref}#step-1`}>Start here</a>
+        </article>
+        <article class="invite__card invite__card--lab">
+          <p class="invite__k">AI labs are especially welcome</p>
+          <h2>Point your best models at a problem that matters</h2>
+          <p>
+            A lot of effort goes into AI benchmarks. Far less goes into asking whether AI can solve a real problem that matters.
+            A cure for type 1 diabetes is one.
+          </p>
+          <p>
+            If your lab has models more capable than anything public, point them at the blueprint, privately and on your own computers,
+            and share only what they find. We never see your model, prompts or keys, and you choose how the model is named, even
+            “unreleased model”. Every result is public, checked and credited to you.
+          </p>
+          <a class="btn btn--outline-light btn--lg" href={`${startHref}?path=lab#step-1`}>The AI lab guide</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="credit" id="credit">
     <div class="container">
       <p class="eyebrow">Credit</p>
@@ -496,44 +518,44 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
             <p class="criteria__lead">
               Badges recognize verified scientific impact from community contributors (founders do not receive badges). You cannot grind up by volume: ten <strong>Signal</strong> contributions stay <strong>Signal</strong> until a single verified IIP meets the bar for <strong>Shield</strong> or <strong>Catalyst</strong>. Uncredited outcomes (<em>Kept for later</em>, <em>Not taken up</em>, <em>Already covered</em>, <em>Needs work</em>) never earn a badge.
             </p>
-            <dl class="criteria__list">
+            <div class="criteria__list">
               <div class="criteria__card criteria__card--contributor">
                 <span class="criteria__art" aria-hidden="true">
                   <Fragment set:html={badge({ tier: 'contributor', size: 76, lod: 'hi', uid: 'criteria-contributor-' })} />
                 </span>
-                <div class="criteria__body">
+                <dl class="criteria__body">
                   <dt>Islet-1 Contributor <span class="mono">0 cells painted</span></dt>
                   <dd>Shared green Stage 0 membership crest earned automatically by every credited community contributor.</dd>
-                </div>
+                </dl>
               </div>
               <div class="criteria__card criteria__card--signal">
                 <span class="criteria__art" aria-hidden="true">
                   <Fragment set:html={badge({ tier: 'signal', size: 76, lod: 'hi', uid: 'criteria-signal-' })} />
                 </span>
-                <div class="criteria__body">
+                <dl class="criteria__body">
                   <dt>Signal <span class="mono">1 cell painted</span></dt>
                   <dd>Added verified primary evidence, raised a real lab-testable open question, ruled out a genuine dead end logged in the Idea Graveyard, or made a minor wording/citation clarification.</dd>
-                </div>
+                </dl>
               </div>
               <div class="criteria__card criteria__card--shield">
                 <span class="criteria__art" aria-hidden="true">
                   <Fragment set:html={badge({ tier: 'shield', size: 76, lod: 'hi', uid: 'criteria-shield-' })} />
                 </span>
-                <div class="criteria__body">
+                <dl class="criteria__body">
                   <dt>Shield <span class="mono">2 cells painted</span></dt>
                   <dd>Substantive change to a blueprint protocol, quantitative parameter, or safety check; a red-team catch exposing a real flaw in an active blueprint component; or an independently verified shift of <strong>&lt; 3 percentage points</strong> in the audited computational odds in either direction.</dd>
-                </div>
+                </dl>
               </div>
               <div class="criteria__card criteria__card--catalyst">
                 <span class="criteria__art" aria-hidden="true">
                   <Fragment set:html={badge({ tier: 'catalyst', size: 76, lod: 'hi', uid: 'criteria-catalyst-' })} />
                 </span>
-                <div class="criteria__body">
+                <dl class="criteria__body">
                   <dt>Catalyst <span class="mono">3 cells painted</span></dt>
                   <dd>An independently verified, folded-in shift of <strong>≥ 3 percentage points</strong> in the audited computational odds <strong>in either direction</strong> (improving the odds <em>or</em> proving they were over-optimistic) — or an explicit <strong>Key change</strong> that introduces or retires a candidate design arm, closes a major Open Question, or uncovers a critical failure mode requiring a new mandatory Stage-0 kill-gate. Odds shifts count only after independent model verification, never self-reported claims.</dd>
-                </div>
+                </dl>
               </div>
-            </dl>
+            </div>
           </div>
         )
       }
@@ -572,8 +594,17 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
   const count = document.getElementById('count') as HTMLElement;
   const empty = document.getElementById('empty') as HTMLElement;
 
+  const resetFilters = document.getElementById('reset-filters') as HTMLButtonElement | null;
+  resetFilters?.addEventListener('click',()=>{
+    q.form?.reset();
+    apply();
+    q.focus();
+  });
   function apply() {
-    const text = q.value.trim().toLowerCase();
+    if (resetFilters) resetFilters.hidden=!q.value && kind.value==='all' && outcome.value==='all' && sort.selectedIndex===0;
+    const text = q.value.trim().toLowerCase().replace(/^@/,'').replace(/^(?:iip[ -]?)?(\d{1,4})$/,(_,n)=>'iip-'+n.padStart(4,'0'));
+    const itemCount = document.getElementById('item-count');
+    let total = 0;
     const shown: HTMLElement[] = [];
 
     rows.forEach((r) => {
@@ -593,6 +624,22 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
       const showRow = okKind && visibleItems > 0;
       r.hidden = !showRow;
       if (showRow) shown.push(r);
+      total += visibleItems;
+      if (itemCount) {
+        const group = r.querySelector<HTMLDetailsElement>('.crow__details');
+        if (group) {
+          // Expand a focused search without losing any rows the visitor had open.
+          if (text && showRow && !matchesWho && visibleItems <= 3) {
+            if (!group.open) {
+              group.dataset.fromSearch = 'true';
+              group.open = true;
+            }
+          } else if (group.dataset.fromSearch) {
+            delete group.dataset.fromSearch;
+            group.open = false;
+          }
+        }
+      }
     });
 
     // No ranking: newest first, or by name.
@@ -602,6 +649,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     shown.forEach((r) => list.appendChild(r));
 
     count.textContent = `${shown.length} ${shown.length === 1 ? 'contributor' : 'contributors'}`;
+    if (itemCount) itemCount.textContent = ' · '+total+' '+(total===1?'contribution':'contributions');
     empty.hidden = shown.length > 0;
   }
 
@@ -633,6 +681,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
       apply();
     }
     const details = isContributor ? target : target.closest('details');
+    if (details?.dataset) delete details.dataset.fromSearch;
     details?.setAttribute('open', '');
     target.scrollIntoView({ block: 'start' });
   }
@@ -1264,7 +1313,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
   details[open] > .crow__sum .crow__chev {
     transform: rotate(180deg);
   }
-  @media (max-width: 64em) {
+  @container board (width < 62rem) {
     .crow__sum--badged {
       grid-template-columns: minmax(0, 1fr) auto 1rem;
       grid-template-areas: 'who badge chev' 'did did did' 'n date date';
@@ -1290,7 +1339,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
       grid-area: date;
     }
   }
-  @media (max-width: 52em) {
+  @container board (width < 50rem) {
     .crow__sum {
       grid-template-columns: minmax(0, 1fr) auto 1rem;
       grid-template-areas: 'who who chev' 'did did did' 'n date date';
@@ -1617,5 +1666,67 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     margin-top: 0.5rem;
     font-size: 1.0625rem;
     color: var(--dark-soft);
+  }
+  .top {container:boardhero/inline-size;}
+  .top__inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,28%);align-items:center;gap:2.5rem;padding-block:clamp(2rem,3.6vw,3rem);}
+  .community :global(svg) {display:block;width:100%;height:auto;}
+  .top h1 {max-width:24ch;text-wrap:balance;}
+  .top__eyebrow {color:var(--accent-lt);}
+  .board-links {display:flex;align-items:center;gap:.4rem 1.5rem;flex-wrap:wrap;margin-top:1.5rem;}
+  .board-links a {display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500;}
+  .board-links a:not(.btn) {color:var(--link-on-dark);text-underline-offset:.2rem;}
+  .boardsec {container:board/inline-size;padding-top:2.5rem;}
+  .board {container:board / inline-size;}
+  .crow__sum {margin-inline:0;}
+  .crow__details[open]>.crow__sum {background:white;border-bottom:1px solid var(--line);}
+  .crow__body,.citem,.crow__sum>*,.criteria__body {min-width:0;overflow-wrap:anywhere;}
+  .criteria__body {margin:0;}
+  .filter-meta {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;margin-top:.65rem;}
+  .filter-meta .count {margin:0;}
+  #reset-filters {color:var(--accent);background:none;border:none;text-decoration:underline;text-underline-offset:.2rem;cursor:pointer;min-height:2.75rem;}
+  .invitation {background:var(--ink);color:var(--dark-text);padding-block:clamp(2.5rem,5vw,4rem);}
+  .invite {margin-top:0;}
+  @container boardhero (width < 48rem) {
+    .top__inner {display:block;}
+    .community {display:none;}
+    .top__lead {font-size:1.075rem;}
+    .board-links {column-gap:1.15rem;margin-top:1rem;}
+    .board-links a {font-size:.96rem;}
+  }
+  @container board (width < 27rem) {
+    .crow__sum,.crow__sum--badged {padding:.9rem .3rem;column-gap:.6rem;}
+    .filters {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .filters label:first-child,.filters label:last-child {grid-column:1/-1;}
+  }
+
+  .citem__meta a {display:inline-flex;align-items:center;min-height:2rem;}
+  @media (pointer:coarse) {.citem__meta a,.citem a.chip {min-height:2.75rem;}}
+
+  .boardsec__h {margin-top:0;font-size:clamp(1.6rem,3vw,2rem);}
+  .boardsec__lead {font-size:1.04rem;margin-top:.45rem;}
+  .badge-legend {padding:0;margin: .5rem 0 0;border:0;}
+  .badge-legend summary {width:fit-content;cursor:pointer;color:var(--accent);font-weight:500;padding:.65rem 0;}
+  .badge-legend summary:hover {text-decoration:underline;text-underline-offset:.22em;}
+  .badge-legend[open] {border-bottom:1px solid var(--line);padding-bottom:1rem;}
+  .badge-legend__note {margin-top:.65rem;max-width:83ch;}
+  .filters {margin-top:1rem;}
+  .matches {color:var(--muted);font-size:.935rem;}
+  .matches .count {font-size:inherit;}
+  .board {margin-top:.35rem;}
+  .crow__sum {padding-block:1.1rem;}
+  .top h1 {max-width:none;}
+  .top__lead {max-width:55ch;line-height:1.5;text-wrap:pretty;}
+  .board-links {margin-top:1.1rem;}
+  @container boardhero (width < 48rem) {
+    .board-links .btn {min-height:2.75rem;padding-inline:1rem;}
+    .board-links a {font-size:.915rem;}
+     .board-links {display:grid;grid-template-columns:max-content max-content;gap:.25rem 1rem;}
+    .board-links .btn {grid-column:1/-1;justify-self:start;}
+    .top__inner {padding-block:1.65rem 1.25rem;}
+    .top__lead {margin-top:.85rem;}
+  }
+  @container board (width < 48rem) {
+    .boardsec>.container {padding-top:0;}
+    .filters {margin-top:.55rem;}
   }
 </style>

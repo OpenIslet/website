@@ -77,13 +77,8 @@ const title = 'Check-0 — Pre-lab testing for biology';
   <div class="checks">
     <div class="notice">
       <div class="container">
-        <div>
-          <h2>How we use Check-0</h2>
-          <p>OpenIslet’s first use of Check-0 is <a href="/blueprint">Islet-1</a>, a blueprint for replacing the insulin-making cells lost in type 1 diabetes. As the evidence changes, we can revise each check separately.</p>
-        </div>
-        <div class="change"><strong>+{checksSnapshot.live_odds_delta_pp.toFixed(2)} pp</strong>
-          <p>The modelled odds stay unchanged. “pp” means percentage points. These checks cannot authorise a release.</p>
-        </div>
+        <h2>How we use Check-0</h2>
+        <p>OpenIslet’s first use of Check-0 is <a href="/blueprint">Islet-1</a>, a blueprint for replacing the insulin-making cells lost in type 1 diabetes. As the evidence changes, we can revise each check separately.</p>
       </div>
     </div>
     <div class="container ledger">
@@ -91,6 +86,7 @@ const title = 'Check-0 — Pre-lab testing for biology';
         <p class="kicker">On this page</p>
         {sections.map(([id,name],i)=><a data-section href={'#'+id}><span>0{i+1}</span>{name}</a>)}
         <a href="#audit">Audit and sources</a>
+        <a href="#find" data-return-search hidden>Search the records</a>
         <a href="#check-0">↑ Back to the tunnel</a>
       </nav>
       <div class="body">
