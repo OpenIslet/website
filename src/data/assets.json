@@ -275,13 +275,13 @@
     "path": "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Full IIP-0085 specification (DEC-169 / GATE-53; +0.00 pp lab credit, published baselines unchanged) detailing the 13-step WS7->T5b->W6 research bridge, five eligibility regimes, all four blind-review refinements (93.91% vs literal 90% uplift, authoritative stage-home map, 79.31% pairwise 6-home counterexamples, GY-043 live-80% H2 sensitivity), 39 stresses, 18 outages, and patent-counsel docket.",
+    "what": "Full IIP-0085 specification (DEC-169 / GATE-COMP-6x6-OPEN; +0.00 pp lab credit, published baselines unchanged) detailing the 13-step WS7->T5b->W6 research bridge, five eligibility regimes, all four blind-review refinements (93.91% vs literal 90% uplift, authoritative stage-home map, 79.31% pairwise 6-home counterexamples, GY-043 live-80% H2 sensitivity), 39 stresses, 18 outages, and patent-counsel docket.",
     "for": "Scientists and reviewers"
   },
   {
     "group": "read",
-    "title": "Gate 53 protocol (GATE-53): Open80 six-route compatibility & DDIT3/IAPP readout guards",
-    "path": "docs/GATE-53-OPEN80-COMP-6X6-AND-READOUT-GUARDS.md",
+    "title": "IIP-0085 research protocol (GATE-COMP-6x6-OPEN): Open80 six-route compatibility & DDIT3/IAPP readout guards",
+    "path": "docs/OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
     "what": "Stage-0 qualification protocol (IIP-0085 / DEC-169; +0.00 pp lab credit) defining mandatory ER-stress replacement readouts when DDIT3/CHOP is deleted, proIAPP/total-IAPP unassessable 0/0 guard, unedited native CD59 (B=0), six-route physical compatibility checks, and GY-036/GY-043 credit locks.",
@@ -797,7 +797,7 @@
     "path": "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Self-contained verification receipt (IIP-0085 / DEC-169 / GATE-53; +0.00 pp lab credit) containing exact rational two-gate H4 laws, compact zero-gap primal-dual WM-PW certificates, 82,215 fixed k<=4 graph proofs, pairwise 6-home and fixed 5-deletion witnesses, 18 comparators, 39 stresses, and 18 outages.",
+    "what": "Self-contained verification receipt (IIP-0085 / DEC-169 / GATE-COMP-6x6-OPEN; +0.00 pp lab credit) containing exact rational two-gate H4 laws, compact zero-gap primal-dual WM-PW certificates, 82,215 fixed k<=4 graph proofs, pairwise 6-home and fixed 5-deletion witnesses, 18 comparators, 39 stresses, and 18 outages.",
     "for": "Scientists and developers"
   },
   {
@@ -914,7 +914,7 @@
     "path": "scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Zero-assert pure-stdlib offline 12-stage verifier (IIP-0085 / DEC-169 / GATE-53) replaying exact two-gate H4 laws, 13-step bridge, 5 regimes, primal-dual WM-PW, pairwise 6-home and 5-deletion counterexamples, 82,215 fixed k<=4 graphs, 39 stresses, and 18 outages.",
+    "what": "Zero-assert pure-stdlib offline 12-stage verifier (IIP-0085 / DEC-169 / GATE-COMP-6x6-OPEN) replaying exact two-gate H4 laws, 13-step bridge, 5 regimes, primal-dual WM-PW, pairwise 6-home and 5-deletion counterexamples, 82,215 fixed k<=4 graphs, 39 stresses, and 18 outages.",
     "for": "Scientists and developers"
   },
   {

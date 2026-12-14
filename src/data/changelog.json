@@ -2,12 +2,12 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-14",
-    "title": "Conditional six-arm Open80 research scenario, compatibility proofs & Gate 53 (IIP-0085)",
-    "summary": "Publishes a conditional six-arm, six-route drug-free research scenario (81.40% strict / 82.91% central; 79.51% without the unproven stomach-derived option) strictly separated from unchanged Open baselines (69.94% / 66.87% strict, +0.00 pp lab credit). Adds a 12-stage offline verifier, pairwise six-home counterexamples, and Gate 53 readout guards.",
+    "title": "Conditional six-arm Open80 research scenario, compatibility proofs & readout guards (IIP-0085)",
+    "summary": "Publishes a conditional six-arm, six-route drug-free research scenario (81.40% strict / 82.91% central; 79.51% without the unproven stomach-derived option) strictly separated from unchanged Open baselines (69.94% / 66.87% strict, +0.00 pp lab credit). Adds a 12-stage offline verifier, pairwise six-home counterexamples, and knockout readout guards.",
     "changes": [
       {
         "kind": "added",
-        "text": "Added Gate 53 (DEC-169, +0.00 pp lab credit) with replacement ER-stress readout requirements for DDIT3 knockouts, an IAPP ratio guard, a 12-stage verifier covering 82,215 fixed graphs and 39 stresses, and a segregated conditional research card on the Open track."
+        "text": "Added GATE-COMP-6x6-OPEN readout guards (DEC-169, +0.00 pp lab credit) requiring replacement ER-stress readouts for DDIT3 knockouts and an IAPP ratio guard, plus a 12-stage verifier and a separate conditional research card on the Open track."
       },
       {
         "kind": "changed",
