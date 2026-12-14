@@ -1,6 +1,23 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-14",
+    "title": "Conditional six-arm Open80 research scenario, compatibility proofs & Gate 53 (IIP-0085)",
+    "summary": "Publishes a conditional six-arm, six-route drug-free research scenario (81.40% strict / 82.91% central; 79.51% without the unproven stomach-derived option) strictly separated from unchanged Open baselines (69.94% / 66.87% strict, +0.00 pp lab credit). Adds a 12-stage offline verifier, pairwise six-home counterexamples, and Gate 53 readout guards.",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added Gate 53 (DEC-169, +0.00 pp lab credit) with replacement ER-stress readout requirements for DDIT3 knockouts, an IAPP ratio guard, a 12-stage verifier covering 82,215 fixed graphs and 39 stresses, and a segregated conditional research card on the Open track."
+      },
+      {
+        "kind": "changed",
+        "text": "Incorporated all blind-review refinements: disclosed 93.9% log-risk uplift transfer vs literal 90%, fixed-home pairwise counterexamples (79.31%), live-80% innate hold sensitivity (79.95%), authoritative stage-home checks, and 10 cached PubMed citations."
+      }
+    ],
+    "contribution": "IIP-0085"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-13",
     "title": "Pre-lab verification ledger, zero-GPU consistency checks & /checks page (IIP-0084)",
     "summary": "Publishes a claim-level pre-lab checks ledger separating exact specification checks, governance holds, conditional models, and clinical evidence, with zero wet-lab clearance and no change to live odds (+0.00 pp). Launches openislet.org/checks, adds four zero-GPU consistency checks, independently verifies insulin transport bounds, and logs three retrospective clinical cases honestly.",

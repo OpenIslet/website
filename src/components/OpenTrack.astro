@@ -38,6 +38,21 @@ const openStagedAtgG28aPhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28
 const openStagedAtgAePhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
 const openStagedAtgG28aAePhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
 
+// Segregated conditional Class-0 six-arm research scenario (IIP-0085 / DEC-169 / GATE-53; active baselines unchanged)
+const open80ModStrictExact = oddsPortfolioScenarios.open80Class0SixArmStrictModularPct.toFixed(2);
+const open80ModCentralExact = oddsPortfolioScenarios.open80Class0SixArmCentralModularPct.toFixed(2);
+const open80LockIndepExact = oddsPortfolioScenarios.open80Class0SixArmIndepSixHomeLockPct.toFixed(2);
+const open80WmPwFlexExact = oddsPortfolioScenarios.open80Class0SixArmFlexWmPwPct.toFixed(2);
+const open80SixHomePwCeExact = oddsPortfolioScenarios.open80Class0SixArmSixHomePwCounterexamplePct.toFixed(2);
+const open80FiveArmModExact = oddsPortfolioScenarios.open80Class0FiveArmGinsWithheldModularPct.toFixed(2);
+const open80FiveArmLockExact = oddsPortfolioScenarios.open80Class0FiveArmGinsWithheldLockedPct.toFixed(2);
+const open80NoAidLowExact = oddsPortfolioScenarios.open80Class0NoAidLockLowPct.toFixed(2);
+const open80NoAidHighExact = oddsPortfolioScenarios.open80Class0NoAidLockHighPct.toFixed(2);
+const open80StressFloorExact = oddsPortfolioScenarios.open80Class0StressLockFloorPct.toFixed(2);
+const open80UpliftShareExact = oddsPortfolioScenarios.open80Class0UpliftTransferSharePct.toFixed(1);
+const open80Lit90LockExact = oddsPortfolioScenarios.open80Class0Literal90UpliftLockPct.toFixed(2);
+const open80Gy043LockExact = oddsPortfolioScenarios.open80Class0Gy043Live80LockPct.toFixed(2);
+
 const formatArm = (a: (typeof openTrackArmOdds)[number]) => ({
   ...a,
   formula: a.hurdles.map((h) => `${h}%`).join(' × '),
@@ -205,6 +220,40 @@ const hurdleChipClass = {
           <p><strong>Optional one-day Thymoglobuline.</strong> Adding one low dose of Thymoglobuline is modelled separately as an unvalidated scenario ({openStagedAtgPhi025Exact}% nominal; {openStagedAtgAePhi025Exact}% with side-effect downside). The cited MELD-ATG trial tested native cells in recent-onset T1D—not transplants—with serum sickness in roughly one-third.</p>
           <p><strong>What still needs testing.</strong> All estimates assume lab safety checks, bench oxygen tests on the optional gas chamber (which never replaces passive pouches, GY-039), and written patent-counsel review all pass. Full receipts, strict sweeps and provisional FTO screening summaries (<a href="/downloads/docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md" download>IIP-0073</a> / <a href="/downloads/docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md" download>IIP-0076</a>) live in the spec and downloads.</p>
         </div>
+      </div>
+
+      <div class="card ot-research" id="open80-research">
+        <div class="ot-research__head">
+          <div>
+            <p class="eyebrow">Conditional research scenario · IIP-0085 (active baselines unchanged)</p>
+            <h3 class="h3">Six open designs — conditional Class-0 research model</h3>
+          </div>
+          <span class="chip chip--warn">+0.00 pp lab credit</span>
+        </div>
+        <p class="ot-research__lead">
+          Published Open baselines stay at {openStagedPhi025Exact}% central ({openStagedPhi050Exact}% stricter; {openCorePhi050Exact}% core). Separately, a conditional six-arm, six-route research scenario adds an unproven stomach-derived option (held at zero active credit under GY-036) and updated shared-failure assumptions with no anti-rejection or graft drugs while leaving native intracellular CD59 untouched.
+        </p>
+        <dl class="ot-research__stats">
+          <div>
+            <dt>Six-arm research (strict)</dt>
+            <dd class="mono"><strong>{open80ModStrictExact}%</strong> <span>{open80ModCentralExact}% central · {open80LockIndepExact}% independent 6-home</span></dd>
+          </div>
+          <div>
+            <dt>Pairwise routing bounds</dt>
+            <dd class="mono"><strong>{open80WmPwFlexExact}%</strong> <span>Flexible routing only · {open80SixHomePwCeExact}% fixed 6-home counterexample</span></dd>
+          </div>
+          <div>
+            <dt>Five-arm (no stomach option)</dt>
+            <dd class="mono"><strong>{open80FiveArmModExact}%</strong> <span>{open80FiveArmLockExact}% locked · stomach-derived option stays withheld</span></dd>
+          </div>
+          <div>
+            <dt>No extra pump benefit &amp; floor</dt>
+            <dd class="mono"><strong>{open80NoAidLowExact}%–{open80NoAidHighExact}%</strong> <span>All 12 no-extra-pump locks below target · stress floor {open80StressFloorExact}%</span></dd>
+          </div>
+        </dl>
+        <p class="ot-research__note">
+          <strong>Key caveats from blind review.</strong> The central scenario still assumes background insulin with an uncalibrated 90-day pump taper and transfers {open80UpliftShareExact}% of D-Open’s assumed autoimmune uplift via a 0.90 log-risk exponent (literal ninety-percent uplift gives {open80Lit90LockExact}% locked). Holding Open-N and Arm-Z innate scores at their live baseline drops Lead’s six-home lock to {open80Gy043LockExact}%, a five-percent outage on the second active oxygen route drops every six-home lock below target, and only two of 39 combined stresses clear all three benchmarks. Every edit, knockout readout replacement, deferred donor, device, cross-route pairing, licence, and patent check remains open (<a href="/downloads/docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md" download>IIP-0085 dossier</a> · <a href="/downloads/docs/GATE-53-OPEN80-COMP-6X6-AND-READOUT-GUARDS.md" download>Gate 53</a> · <a href="/downloads/data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json" download>receipt</a>).
+        </p>
       </div>
 
       <div class="ot-actions">
@@ -703,6 +752,81 @@ const hurdleChipClass = {
     .ot-notes {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  .ot-research {
+    margin-top: 1.5rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border-left: 3px solid var(--accent);
+  }
+  .ot-research__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+  }
+  .ot-research__head .h3 {
+    margin-top: 0.25rem;
+  }
+  .ot-research__lead {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 68ch;
+  }
+  .ot-research__stats {
+    margin-top: 1.125rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem 1.25rem;
+  }
+  @media (max-width: 64em) {
+    .ot-research__stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 36em) {
+    .ot-research__stats {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  .ot-research__stats dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .ot-research__stats dd {
+    margin-top: 0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .ot-research__stats dd strong {
+    font-size: 1.0625rem;
+    color: var(--ink);
+  }
+  .ot-research__stats dd span {
+    font-family: var(--font-sans);
+    font-size: 0.84375rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .ot-research__note {
+    margin-top: 1rem;
+    padding-top: 0.875rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .ot-research__note strong {
+    color: var(--ink);
   }
 
   .ot-actions {

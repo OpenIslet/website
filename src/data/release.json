@@ -1,5 +1,5 @@
 {
-  "source_manifest_sha256": "b3b0ef8700674b631641937dd3002de8fe638826236937148ac4019052bd6fa4",
+  "source_manifest_sha256": "a801ca39955c3821226509ccb730a1b3d5a6665b5833aff408e6c1ecc42ba157",
   "source_ranking_sha256": "c3e902390087c1796241224669e3ac5edd5ac48ee7489351e3e5911078907129",
   "source_ceg_sha256": "3a94dfe0fa3a69556628800001adf6868f2a10172076a1413549b69aa95db697",
   "source_registry_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
@@ -227,7 +227,7 @@
     "graveyardRules": 44,
     "graveyardGridRules": 10,
     "graveyardOffGridRules": 34,
-    "pinnedFiles": 1830,
+    "pinnedFiles": 1835,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,

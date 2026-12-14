@@ -299,6 +299,32 @@ export interface PortfolioScenarios {
   track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct: number;
   /** Track 2 v2 Tier-2 conditional 5-arm staged Gate 28-A optional 1-day Thymoglobuline paired AE downside modular (phi = 0.25). */
   track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct: number;
+  /** IIP-0085 conditional Class-0 six-arm research scenario strict modular (phi = 0.50; active baselines unchanged). */
+  open80Class0SixArmStrictModularPct: number;
+  /** IIP-0085 conditional Class-0 six-arm research scenario central modular (phi = 0.25). */
+  open80Class0SixArmCentralModularPct: number;
+  /** IIP-0085 conditional Class-0 six-arm independent six-home pairing lock (phi = 0.50). */
+  open80Class0SixArmIndepSixHomeLockPct: number;
+  /** IIP-0085 conditional Class-0 six-arm flexible-routing pairwise lower bound (WM-PW, 6x6 only). */
+  open80Class0SixArmFlexWmPwPct: number;
+  /** IIP-0085 feasible pairwise-constrained six-home counterexample (0 pair residue). */
+  open80Class0SixArmSixHomePwCounterexamplePct: number;
+  /** IIP-0085 five-arm comparator withholding Auto-GINS-Open under GY-036(3) modular (phi = 0.50). */
+  open80Class0FiveArmGinsWithheldModularPct: number;
+  /** IIP-0085 five-arm comparator withholding Auto-GINS-Open under GY-036(3) five-home lock (phi = 0.50). */
+  open80Class0FiveArmGinsWithheldLockedPct: number;
+  /** IIP-0085 no-extra-pump-benefit (C05a-d) six-home lock lower bound across 12 cases. */
+  open80Class0NoAidLockLowPct: number;
+  /** IIP-0085 no-extra-pump-benefit (C05a-d) six-home lock upper bound across 12 cases. */
+  open80Class0NoAidLockHighPct: number;
+  /** IIP-0085 39-stress combined six-home lock floor. */
+  open80Class0StressLockFloorPct: number;
+  /** IIP-0085 0.90 log-risk exponent absolute D-Open H3 uplift transfer share on Lead. */
+  open80Class0UpliftTransferSharePct: number;
+  /** IIP-0085 literal 90% absolute uplift six-home lock on Lead. */
+  open80Class0Literal90UpliftLockPct: number;
+  /** IIP-0085 GY-043 sensitivity holding Open-N and Arm-Z H2 at live 80% six-home lock on Lead. */
+  open80Class0Gy043Live80LockPct: number;
 }
 
 const KINDS: readonly string[] = ['shown', 'partial', 'unknown'];
@@ -467,6 +493,19 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct ?? 73.34, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct'),
   track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct ?? 68.09, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct'),
   track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct ?? 70.96, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct'),
+  open80Class0SixArmStrictModularPct: percent(rawScenarios?.open80Class0SixArmStrictModularPct ?? 81.40, 'portfolioScenarios.open80Class0SixArmStrictModularPct'),
+  open80Class0SixArmCentralModularPct: percent(rawScenarios?.open80Class0SixArmCentralModularPct ?? 82.91, 'portfolioScenarios.open80Class0SixArmCentralModularPct'),
+  open80Class0SixArmIndepSixHomeLockPct: percent(rawScenarios?.open80Class0SixArmIndepSixHomeLockPct ?? 80.12, 'portfolioScenarios.open80Class0SixArmIndepSixHomeLockPct'),
+  open80Class0SixArmFlexWmPwPct: percent(rawScenarios?.open80Class0SixArmFlexWmPwPct ?? 80.42, 'portfolioScenarios.open80Class0SixArmFlexWmPwPct'),
+  open80Class0SixArmSixHomePwCounterexamplePct: percent(rawScenarios?.open80Class0SixArmSixHomePwCounterexamplePct ?? 79.31, 'portfolioScenarios.open80Class0SixArmSixHomePwCounterexamplePct'),
+  open80Class0FiveArmGinsWithheldModularPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldModularPct ?? 79.51, 'portfolioScenarios.open80Class0FiveArmGinsWithheldModularPct'),
+  open80Class0FiveArmGinsWithheldLockedPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldLockedPct ?? 77.63, 'portfolioScenarios.open80Class0FiveArmGinsWithheldLockedPct'),
+  open80Class0NoAidLockLowPct: percent(rawScenarios?.open80Class0NoAidLockLowPct ?? 79.35, 'portfolioScenarios.open80Class0NoAidLockLowPct'),
+  open80Class0NoAidLockHighPct: percent(rawScenarios?.open80Class0NoAidLockHighPct ?? 79.85, 'portfolioScenarios.open80Class0NoAidLockHighPct'),
+  open80Class0StressLockFloorPct: percent(rawScenarios?.open80Class0StressLockFloorPct ?? 78.44, 'portfolioScenarios.open80Class0StressLockFloorPct'),
+  open80Class0UpliftTransferSharePct: percent(rawScenarios?.open80Class0UpliftTransferSharePct ?? 93.91, 'portfolioScenarios.open80Class0UpliftTransferSharePct'),
+  open80Class0Literal90UpliftLockPct: percent(rawScenarios?.open80Class0Literal90UpliftLockPct ?? 80.11, 'portfolioScenarios.open80Class0Literal90UpliftLockPct'),
+  open80Class0Gy043Live80LockPct: percent(rawScenarios?.open80Class0Gy043Live80LockPct ?? 79.95, 'portfolioScenarios.open80Class0Gy043Live80LockPct'),
 };
 
 export const oddsGates: OddsGate[] = data.gates.map((g, i) => {
