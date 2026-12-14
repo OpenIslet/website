@@ -7,13 +7,14 @@ export const release = releaseData;
 export const navItems = [
   { href: '/#problem', label: 'The problem', id: 'problem' },
   { href: '/blueprint', label: 'Blueprint', id: 'blueprint' },
-  { href: '/therapeutics', label: 'Therapeutics', id: 'therapeutics' },
-  { href: '/idea-graveyard', label: 'Idea Graveyard', id: 'graveyard' },
+  { href: '/checks', label: 'Checks', id: 'checks' },
+  { href: '/therapeutics', label: 'Therapeutics', id: 'therapeutics', group: 'explore' },
+  { href: '/idea-graveyard', label: 'Idea Graveyard', id: 'graveyard', group: 'explore' },
   { href: '/roadmap', label: 'Roadmap', id: 'roadmap' },
-  { href: '/future', label: 'The Future', id: 'future' },
-  { href: '/contributions', label: 'Contributions', id: 'contributions' },
+  { href: '/future', label: 'The Future', id: 'future', group: 'explore' },
+  { href: '/contributions', label: 'Contributions', id: 'contributions', group: 'explore' },
   { href: '/just-diagnosed', label: 'Just diagnosed?', id: 'just-diagnosed' },
-  { href: '/about', label: 'About', id: 'about' },
+  { href: '/about', label: 'About', id: 'about', group: 'explore' },
 ];
 
 /** The hand-held guide: give your AI the blueprint, explore, draft, review, submit. */

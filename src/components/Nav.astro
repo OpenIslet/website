@@ -6,6 +6,13 @@ interface Props {
   current?: string;
 }
 const { current } = Astro.props;
+const primary = navItems.filter(item => !item.group);
+const additional = navItems.filter(item => item.group === 'explore');
+const explore = [
+  { name: 'Research', links: [...additional.filter(item => ['therapeutics', 'graveyard'].includes(item.id)),
+    { href: '/ceg', label: 'Evidence graph', id: 'ceg' }] },
+  { name: 'Project', links: additional.filter(item => !['therapeutics', 'graveyard'].includes(item.id)) },
+];
 ---
 
 <header class="nav">
@@ -17,7 +24,7 @@ const { current } = Astro.props;
     <div class="nav__right">
       <nav aria-label="Primary" class="nav__links" id="nav-links" data-sidescroll>
         {
-          navItems.map((item) => (
+          primary.map((item) => (
             <a
               class="nav__link"
               href={item.href}
@@ -27,6 +34,23 @@ const { current } = Astro.props;
             </a>
           ))
         }
+        <div class="nav__more">
+          <button class="nav__link nav__explore" aria-expanded="false" aria-controls="nav-more" hidden
+            data-current={explore.some(group => group.links.some(link => link.id === current || link.href === Astro.url.pathname)) || undefined}>
+            Explore
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div id="nav-more" class="nav__panel">
+            {explore.map(group => (
+              <div class="nav__group">
+                <span class="nav__caption">{group.name}</span>
+                {group.links.map(link => (
+                  <a class="nav__link" href={link.href} aria-current={current === link.id || link.href === Astro.url.pathname ? 'page' : undefined}>{link.label}</a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
         {/* In the phone menu the X link is a row of words, not an icon in the bar. */}
         <a class="nav__link nav__link--x" href={social.x.url} target="_blank" rel="noopener me">
           Follow {social.x.handle} on X<span class="sr-only"> (opens in a new tab)</span>
@@ -55,28 +79,46 @@ const { current } = Astro.props;
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('.nav__toggle');
   const links = document.getElementById('nav-links');
-  if (toggle && links) {
-    const wide = matchMedia('(min-width: 81.01em)');
-    toggle.hidden = false;
+  const explore = document.querySelector<HTMLButtonElement>('.nav__explore');
+  const more = document.querySelector<HTMLElement>('.nav__more');
+  if (toggle && links && more && explore) {
+    const compact = matchMedia('(max-width: 66em)');
+    toggle.hidden = explore.hidden = false;
     document.documentElement.classList.add('has-menu');
+    const expand = (open: boolean) => explore.setAttribute('aria-expanded', String(open));
     const set = (open: boolean) => {
+      expand(false);
       toggle.setAttribute('aria-expanded', String(open));
       links.classList.toggle('is-open', open);
     };
-    toggle.addEventListener('click', () => set(toggle.getAttribute('aria-expanded') !== 'true'));
-    // Escape closes it and puts the keyboard back on the button; choosing a link, or a click elsewhere, closes it too.
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
-      set(false);
-      toggle.focus();
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      set(open);
+      // The menu precedes the toggle in DOM order.
+      if (open) links.querySelector('a')?.focus({ preventScroll: true });
     });
-    links.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('a')) set(false);
+    explore.addEventListener('click', () => expand(explore.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (explore.getAttribute('aria-expanded') === 'true') {
+        expand(false);
+        explore.focus();
+      } else if (toggle.getAttribute('aria-expanded') === 'true') {
+        set(false);
+        toggle.focus();
+      }
     });
-    document.addEventListener('click', (e) => {
-      if (!(e.target as HTMLElement).closest('.nav')) set(false);
+    const dismiss = (event: Event) => {
+      if (!(event.target instanceof Element)) return;
+      if (!more.contains(event.target)) expand(false);
+      if (!event.target.closest('.nav')) set(false);
+    };
+    document.addEventListener('click', dismiss);
+    document.addEventListener('focusin', dismiss);
+    links.addEventListener('click', e => {
+      if (e.target instanceof Element && e.target.closest('a')) set(false);
     });
-    wide.addEventListener('change', () => set(false));
+    compact.addEventListener('change', () => set(false));
   }
 </script>
 
@@ -123,19 +165,69 @@ const { current } = Astro.props;
     display: flex;
     align-items: center;
     min-height: 2.75rem;
-    padding: 0 0.5rem;
+    padding: 0 0.55rem;
     color: var(--ink);
     font-size: 0.9375rem;
     font-weight: 500;
     white-space: nowrap;
     text-decoration: none;
   }
-  /* Nine links since /just-diagnosed (3 Dec 2026): the padding and gaps were trimmed so the row still fits beside the logo at
-     81.01em, the narrowest width that shows it. */
-  @media (min-width: 88em) {
-    .nav__link {
-      padding: 0 0.625rem;
+  .nav__more, .nav__panel, .nav__group { display: contents; }
+  .nav__caption, .nav__explore { display: none; }
+  :global(.has-menu) .nav__caption {
+    display: block;
+    font-family: var(--mono);
+    font-weight: 500;
+    color: var(--muted);
+    font-size: .8rem;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    padding: .5rem .75rem;
+  }
+  @media (min-width: 66.01em) {
+    :global(.has-menu) .nav__more { display: block; position: relative; }
+    :global(.has-menu) .nav__explore {
+      display: flex;
+      gap: .375rem;
+      background: none;
+      font-family: inherit;
+      border: 0;
+      cursor: pointer;
     }
+    .nav__explore[aria-expanded='true'], .nav__explore[data-current] { color: var(--accent); }
+    .nav__explore[aria-expanded='true'] svg { transform: rotate(180deg); }
+    :global(.has-menu) .nav__panel {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + .5rem);
+      width: 24rem;
+      border: 1px solid var(--line);
+      background: white;
+      padding: .875rem;
+      border-radius: .875rem;
+      box-shadow: 0 1rem 3rem #06172b29;
+      grid-template-columns: 1fr 1fr;
+    }
+    :global(.has-menu) .nav__explore[aria-expanded='true'] + .nav__panel { display: grid; }
+    :global(.has-menu) .nav__group { display: block; }
+    :global(.has-menu) .nav__panel .nav__link { border-radius: .375rem; padding: 0 .75rem; }
+    .nav__panel .nav__link:is(:hover, [aria-current]) { background: var(--paper); box-shadow: none; }
+  }
+  @media (min-width: 72em) {
+    .nav__link { padding: 0 .875rem; }
+  }
+  @media (max-width: 66em) {
+    :global(.has-menu) .nav__panel {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem;
+      padding: .75rem 0;
+      border-block: 1px solid var(--line);
+    }
+    :global(.has-menu) .nav__group { display: block; }
+    :global(.has-menu) .nav__caption { padding-left: .25rem; }
+    :global(.has-menu) .nav__links.is-open .nav__panel .nav__link { font-size: 1rem; border: 0; }
   }
   .nav__link:hover {
     color: var(--accent);
@@ -157,7 +249,7 @@ const { current } = Astro.props;
   }
   /* The full row: pull the round X button out by its own padding, so the X itself sits on the page's right edge, as far in as
      the logo is from the left (Kev, 3 Dec 2026). The glyph is 20px wide inside a 2.75rem circle. */
-  @media (min-width: 81.01em) {
+  @media (min-width: 66.01em) {
     .nav__social {
       margin-right: calc((20px - 2.75rem) / 2);
     }
@@ -211,9 +303,9 @@ const { current } = Astro.props;
     margin: 0 0.25rem 0 0.5rem;
   }
 
-  /* Phones and tablets, where the nine links, the button and the X link do not fit beside the logo: logo, the main button and
+  /* Phones and tablets, where the main links, the button and the X link do not fit beside the logo: logo, the main button and
      the X link on one row, links in a single swipeable row below. */
-  @media (max-width: 81em) {
+  @media (max-width: 66em) {
     .nav__inner {
       display: grid;
       grid-template-columns: 1fr auto auto;
@@ -252,7 +344,7 @@ const { current } = Astro.props;
   .nav__link--x {
     display: none;
   }
-  @media (max-width: 81em) {
+  @media (max-width: 66em) {
     :global(.has-menu) .nav__inner {
       grid-template-columns: 1fr auto auto;
       padding-block: 0.25rem;

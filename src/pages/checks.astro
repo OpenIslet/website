@@ -1,25 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Tunnel from '../components/checks/Tunnel.astro';
+import Claim from '../components/checks/Claim.astro';
+import Gaps from '../components/checks/Gaps.astro';
+import Timing from '../components/checks/Timing.astro';
+import Designs from '../components/checks/Designs.astro';
+import { describe } from '../components/checks/copy';
 import {
-  applicabilityLabel,
-  authorityLabel,
-  checksSnapshot,
-  designCatalog,
-  evidenceTypeLabel,
-  exactAndTransport,
-  executionLabel,
-  findingBadge,
-  formatThresholdNumber,
-  freshnessLabel,
-  getTransportDisplayMode,
-  missingAndWithheld,
-  projection,
-  refusalBoundaryDemos,
-  shortSha,
-  studyDenominators,
-  unresolvedLiveConcerns,
-  whereModelsMiss,
+  checksSnapshot, exactAndTransport, formatThresholdNumber, getTransportDisplayMode,
+  projection, refusalBoundaryDemos, shortSha, studyDenominators, unresolvedLiveConcerns, whereModelsMiss,
 } from '../data/checks';
+import '../styles/checks.css';
 
 const transport = exactAndTransport.transport_verification_summary;
 const transportFailure = exactAndTransport.transport_failure_disclosure;
@@ -35,14 +26,6 @@ const heroTransportLabel =
       : transportMode === 'stale'
         ? 'exact (transport STALE)'
         : `exact (current transport checks passed; ${openPriorCountLabel})`;
-const navTransportLabel =
-  transportMode === 'verified'
-    ? 'Exact matches & verified transport'
-    : transportMode === 'current_failed'
-      ? 'Exact matches (transport verification FAILED)'
-      : transportMode === 'stale'
-        ? 'Exact matches (transport verification STALE)'
-        : `Exact matches (current transport passed; ${openPriorCountLabel})`;
 const section5AlertChipLabel =
   transportMode === 'current_failed'
     ? 'Transport verification FAILED'
@@ -67,565 +50,114 @@ const pageDescription =
       : transportMode === 'stale'
         ? 'Pre-lab checks for the OpenIslet Islet-1 blueprint: open holds, live specification contradictions, STALE transport verification awaiting reassessment, missing or withheld evidence, where models still miss, and exact specification checks. Zero lab clearance and +0.00 pp odds effect.'
         : `Pre-lab checks for the OpenIslet Islet-1 blueprint: open holds, live specification contradictions, current transport checks passed with ${openPriorCountLabel} still unresolved, missing or withheld evidence, where models still miss, and exact specification checks. Zero lab clearance and +0.00 pp odds effect.`;
-const publishedDesignsCount =
-  designCatalog.registry_open_core_public_families_count + designCatalog.reference_family_count;
-const bpr15 = whereModelsMiss.transport_model_limitations_and_counterexample.bpr15_equal_half_time_counterexample;
-const bpr15ThrDisp = formatThresholdNumber(bpr15.nadir_threshold_mM, 2);
-const disc170 = whereModelsMiss.transport_model_limitations_and_counterexample.piecewise_zc_default_discontinuity_at_170um;
-const prospective = whereModelsMiss.prospective_lane;
-const openFamily = designCatalog.open_family;
-const referenceFamily = designCatalog.reference_family;
-const unlistedEntries = Object.entries(missingAndWithheld.unlisted_arm_gate_pairs.by_gate);
+
+const w = whereModelsMiss;
+const prospective = w.prospective_lane;
+const concerns = unresolvedLiveConcerns;
+const cases = w.retrospective_cases;
+const claims = [...concerns.claims,...cases.map(c => c.claim_card),...exactAndTransport.claims,...refusalBoundaryDemos.claims];
+const statuses = [...new Set(claims.map(c=>describe(c)[0]))];
+const arms = [...new Set(claims.flatMap(c=>c.linked_canonical_arms))].sort();
+const sections = [
+  ['unresolved','Open concerns'],
+  ['missing-withheld','Missing evidence'],
+  ['where-models-miss','Where models fall short'],
+  ['design-families','The designs'],
+  ['exact-transport',transportVerified ? 'Files and calculations' : section5AlertChipLabel],
+  ['refusal-probes','Claims we reject'],
+];
+const notes = [
+  'The calculations agree within the stated limits for these simulations. We still need physical measurements.',
+  'These comparisons cover documents, design rules and computer calculations. They cannot establish how the cells will perform in a person.'
+];
+const title = 'Check-0 — Pre-lab testing for biology';
 ---
-
-<Layout title="Pre-lab checks" description={pageDescription} current="checks">
-  <section class="intro">
-    <div class="container">
-      <p class="eyebrow">Pre-lab checks ({checksSnapshot.package_slug} · {checksSnapshot.package_id})</p>
-      <h1 class="h1 intro__h">What has been checked, what is still unresolved, and where our models still miss</h1>
-      <p class="lead intro__lead">{checksSnapshot.epistemic_notice}</p>
-
-      <div class="insight checks-notice" role="note" aria-label="Epistemic and odds isolation notice">
-        <span class="insight__k">Odds isolation</span>
-        <span>
-          Live computational odds change: <b class="mono">+{checksSnapshot.live_odds_delta_pp.toFixed(2)} pp</b>
-          {' '}({checksSnapshot.odds_isolation_receipt.odds_unchanged ? 'verified unchanged against pinned registry odds snapshot' : 'check required'}).
-          {' '}Release authorization granted by this page: <b>none</b>. GPU spend: <b class="mono">${checksSnapshot.gpu_spend_usd.toFixed(2)}</b>.
-        </span>
+<Layout title={title} description={transportVerified ? 'Explore how OpenIslet checks designs for replacement insulin-making cells before lab testing, what remains unresolved and where the models fall short.' : pageDescription} current="checks">
+  <Tunnel/>
+  <div class="checks">
+    <div class="notice">
+      <div class="container">
+        <div>
+          <h2>How we use Check-0</h2>
+          <p>OpenIslet’s first use of Check-0 is <a href="/blueprint">Islet-1</a>, a blueprint for replacing the insulin-making cells lost in type 1 diabetes. As the evidence changes, we can revise each check separately.</p>
+        </div>
+        <div class="change"><strong>+{checksSnapshot.live_odds_delta_pp.toFixed(2)} pp</strong>
+          <p>The modelled odds stay unchanged. “pp” means percentage points. These checks cannot authorise a release.</p>
+        </div>
       </div>
-
-      <h2 class="sr-only">Pinned snapshot metadata and separated study denominators</h2>
-      <dl class="kv checks-meta">
-        <div>
-          <dt>Release generation &amp; pinned registry</dt>
-          <dd class="mono">
-            {checksSnapshot.release_generation} · registry {shortSha(checksSnapshot.registry_sha256)}
-          </dd>
-        </div>
-        <div>
-          <dt>Immutable snapshot &amp; projection digests</dt>
-          <dd class="mono">
-            snapshot {shortSha(checksSnapshot.portable_payload_sha256)} · projection {shortSha(projection.projection_sha256)}
-          </dd>
-        </div>
-        <div>
-          <dt>Applicable check coverage (non-authorizing)</dt>
-          <dd>
-            {projection.coverage_display} (current means executed against the pinned registry, not passing:
-            {' '}{checksSnapshot.section_reconciliation.projection_open_concerns_breakdown.live_adverse_findings} live adverse findings +
-            {' '}{checksSnapshot.section_reconciliation.projection_open_concerns_breakdown.refusal_boundary_probe_adverse_findings} synthetic refusal probes) ·
-            {' '}{checksSnapshot.claim_summary_counts.total_claims} validated claim records total
-            ({unresolvedLiveConcerns.claims_count} live unresolved, {whereModelsMiss.retrospective_cases.length} retrospective,
-            {' '}{exactAndTransport.claims.length} {heroTransportLabel}, {refusalBoundaryDemos.claims_count} synthetic refusal probes)
-          </dd>
-        </div>
-        <div>
-          <dt>Separated study denominators (never conflated)</dt>
-          <dd>
-            Ring-1 corpus: <b>{studyDenominators.ring1_raw_studies}</b> raw ({studyDenominators.ring1_active_deduplicated} active deduplicated,
-            {' '}source-reported {studyDenominators.ring1_active_empirical} active empirical / {studyDenominators.ring1_strict_peer_reviewed_empirical} strict peer-reviewed empirical;
-            {' '}excluding {studyDenominators.non_empirical_scope_limit_reconciliation.flagged_count} flagged non-empirical computational studies
-            {' '}({studyDenominators.non_empirical_scope_limit_reconciliation.flagged_study_ids.join(', ')}) yields
-            {' '}<b>{studyDenominators.ring1_excluding_flagged_non_empirical_active}</b> / <b>{studyDenominators.ring1_excluding_flagged_non_empirical_strict_peer_reviewed}</b>
-            {' '}conditional on other exclusions, without asserting every remaining paper is proven empirical).
-            {' '}Context–Evidence Graph (CEG): <b>{studyDenominators.ceg_studies}</b> total records ({studyDenominators.ceg_empirical_primary_studies} empirical primary).
-          </dd>
-        </div>
-      </dl>
-
-      <nav class="checks-toc" aria-label="Page sections">
-        <ul>
-          <li><a href="#unresolved">What is still unresolved? ({unresolvedLiveConcerns.claims_count})</a></li>
-          <li><a href="#missing-withheld">Missing applicable evidence &amp; withheld</a></li>
-          <li><a href="#where-models-miss">Where our models still miss</a></li>
-          <li><a href="#design-families">Published designs ({publishedDesignsCount}) &amp; topology arms ({designCatalog.total_arms})</a></li>
-          <li><a href="#exact-transport">{navTransportLabel}</a></li>
-          <li><a href="#refusal-probes">Refusal-boundary demonstrations ({refusalBoundaryDemos.claims_count})</a></li>
-        </ul>
+    </div>
+    <div class="container ledger">
+      <nav class="sections" aria-label="Checks on this page">
+        <p class="kicker">On this page</p>
+        {sections.map(([id,name],i)=><a data-section href={'#'+id}><span>0{i+1}</span>{name}</a>)}
+        <a href="#audit">Audit and sources</a>
+        <a href="#check-0">↑ Back to the tunnel</a>
       </nav>
-    </div>
-  </section>
-
-  <!-- 1. ADVERSE-FIRST: WHAT IS STILL UNRESOLVED? -->
-  <section id="unresolved" class="section section--white">
-    <div class="container">
-      <p class="eyebrow">Section 1 · Adverse-first live register</p>
-      <h2 class="h2">{unresolvedLiveConcerns.section_title}</h2>
-      <p class="lead section-lead">{unresolvedLiveConcerns.section_summary}</p>
-      <p class="footnote">
-        Showing {unresolvedLiveConcerns.claims_count} live unresolved claim records across {unresolvedLiveConcerns.subgroups.length} categories
-        (plus {unresolvedLiveConcerns.stage1_tracked_open_holds_total} granular Stage-1 tracked open-hold records across GATE-46..52 and Stage-0 gates).
-      </p>
-
-      {
-        unresolvedLiveConcerns.subgroups.map((group) => (
-          <div class="subgroup">
-            <h3 class="h3 subgroup__h">
-              {group.title} <span class="mono subgroup__count">({group.count})</span>
-            </h3>
-            <ol class="claim-list" role="list">
-              {group.claims.map((claim) => {
-                const badge = findingBadge(claim.state.finding);
-                return (
-                  <li class="entry" id={claim.claim_id.toLowerCase()}>
-                    <details>
-                      <summary>
-                        <span class="entry__top">
-                          <span class={badge.chipClass}>{badge.text}</span>
-                          <span class="chip chip--quiet">{evidenceTypeLabel(claim.evidence_type)}</span>
-                          <span class="chip chip--quiet">{executionLabel(claim.state.execution)}</span>
-                          <span class="entry__id mono">{claim.claim_id}</span>
-                        </span>
-                        <span class="entry__title">{claim.subject_id}</span>
-                        <span class="entry__why">{claim.display_prose}</span>
-                        <svg class="entry__chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                          <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                        </svg>
-                      </summary>
-                      <div class="entry__body">
-                        <p class="claim-statement">{claim.claim_statement}</p>
-                        <dl class="entry__grid">
-                          <div>
-                            <dt>Scope, revision &amp; as-of date</dt>
-                            <dd>
-                              Scope: {claim.context_scope}
-                              {claim.context_horizon && <> · Horizon: {claim.context_horizon}</>} · Revision: <code class="mono-chip">{claim.subject_product_revision ?? 'n/a'}</code> ·
-                              As of: <span class="mono">{claim.as_of_date}</span>
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Orthogonal state</dt>
-                            <dd>
-                              Applicability: {applicabilityLabel(claim.state.applicability)} · Execution: {executionLabel(claim.state.execution)} ·
-                              Freshness: {freshnessLabel(claim.state.freshness)} · Authority: {authorityLabel(claim.state.authority)}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Permitted public source &amp; next decision</dt>
-                            <dd>
-                              Owning source: <code class="mono-chip">{claim.owning_source}</code> ·
-                              Public locators: <span class="mono">{claim.public_source_locators.join(', ')}</span> ·
-                              Reviewer: {claim.named_reviewer} ·
-                              Next decision: {claim.decision_it_may_change}
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Explicit exclusions &amp; limits</dt>
-                            <dd>
-                              <ul class="compact-list">
-                                {claim.exclusions.map((ex) => <li>{ex}</li>)}
-                              </ul>
-                            </dd>
-                          </div>
-                          <div>
-                            <dt>Deterministic keys &amp; odds impact</dt>
-                            <dd class="mono">
-                              run {shortSha(claim.run_key)} · assessment {shortSha(claim.assessment_key)} · odds +{claim.live_odds_delta_pp.toFixed(2)} pp
-                            </dd>
-                          </div>
-                        </dl>
-                      </div>
-                    </details>
-                  </li>
-                );
-              })}
-            </ol>
+      <div class="body">
+        <div class="toolbar" id="find" role="search" aria-label="Find checks" hidden>
+          <div class="fields">
+            <label>Search {claims.length} records
+              <input type="search" placeholder="Try “safety switches”" id="keyword" autocomplete="off"/>
+            </label>
+            <label>Status<select id="status"><option value="">All statuses</option>{statuses.map(item=><option>{item}</option>)}</select></label>
+            <label>Linked design<select id="design"><option value="">All designs</option>{arms.map(item=><option>{item}</option>)}</select></label>
           </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <!-- 2. MISSING APPLICABLE EVIDENCE & WITHHELD -->
-  <section id="missing-withheld" class="section">
-    <div class="container">
-      <p class="eyebrow">Section 2 · Scope boundaries &amp; withheld items</p>
-      <h2 class="h2">{missingAndWithheld.section_title}</h2>
-      <p class="lead section-lead">{missingAndWithheld.section_summary}</p>
-
-      <div class="grid missing-grid">
-        <article class="card">
-          <h3 class="h3">Forbidden arm–gate pairs</h3>
-          <p class="metric-plain mono">
-            {missingAndWithheld.forbidden_arm_gate_pairs.count} / {missingAndWithheld.forbidden_arm_gate_pairs.denominator} pairs
-            ({missingAndWithheld.forbidden_arm_gate_pairs.share_pct.toFixed(2)}%)
-          </p>
-          <p class="card-copy">{missingAndWithheld.forbidden_arm_gate_pairs.explanation}</p>
-        </article>
-
-        <article class="card">
-          <h3 class="h3">Unlisted arm–gate pairs</h3>
-          <p class="metric-plain mono">
-            {missingAndWithheld.unlisted_arm_gate_pairs.count} / {missingAndWithheld.unlisted_arm_gate_pairs.denominator} pairs
-          </p>
-          <p class="card-copy">{missingAndWithheld.unlisted_arm_gate_pairs.explanation}</p>
-        </article>
-
-        <article class="card">
-          <h3 class="h3">Construct FASTA registry pins</h3>
-          <p class="metric-plain mono">
-            {missingAndWithheld.fasta_registry_pins.pinned_in_blueprint_spec_registry_count} / {missingAndWithheld.fasta_registry_pins.tracked_fasta_count} pinned in registry
-          </p>
-          <p class="card-copy">{missingAndWithheld.fasta_registry_pins.explanation}</p>
-        </article>
-
-        <article class="card">
-          <h3 class="h3">Withheld CellGemma column</h3>
-          <p class="metric-plain">
-            <span class="chip chip--block">Column withheld</span>
-            <span class="mono"> {missingAndWithheld.withheld_cellgemma_column.linked_guardrail_id}</span>
-          </p>
-          <p class="card-copy">
-            {missingAndWithheld.withheld_cellgemma_column.disposition}
-            {' '}Step-0 tracks: Track 1 {missingAndWithheld.withheld_cellgemma_column.track1_status},
-            {' '}Track 2 {missingAndWithheld.withheld_cellgemma_column.track2_status}
-            {' '}({missingAndWithheld.withheld_cellgemma_column.step0_cap_hits}/{missingAndWithheld.withheld_cellgemma_column.step0_total_runs} runs hit generation cap).
-          </p>
-        </article>
-
-        <article class="card">
-          <h3 class="h3">Archived unverified prior GPU runs</h3>
-          <p class="metric-plain">
-            <span class="chip chip--warn">Reported raw (unverified here)</span>
-          </p>
-          <p class="card-copy">{missingAndWithheld.archived_unverified_gpu_runs.explanation}</p>
-          <p class="footnote mono">
-            Engines: {missingAndWithheld.archived_unverified_gpu_runs.prediction_engine_ids.join(', ')} ·
-            Source: {missingAndWithheld.archived_unverified_gpu_runs.source_doc}
-          </p>
-        </article>
-
-        <article class="card">
-          <h3 class="h3">Rule C3 non-commercial quarantine policy</h3>
-          <p class="metric-plain">
-            <span class="chip chip--quiet">Excluded from public export</span>
-          </p>
-          <ul class="compact-list">
-            {missingAndWithheld.rule_c3_excluded_noncommercial_policy.excluded_categories.map((cat) => <li>{cat}</li>)}
-          </ul>
-          <p class="footnote">
-            Public rows emitted: {missingAndWithheld.rule_c3_excluded_noncommercial_policy.public_rows_emitted} ·
-            Public counts emitted: {missingAndWithheld.rule_c3_excluded_noncommercial_policy.public_counts_emitted} ·
-            Private hashes emitted: {missingAndWithheld.rule_c3_excluded_noncommercial_policy.private_hashes_emitted}.
-          </p>
-        </article>
-      </div>
-
-      <details class="sub-disclosure">
-        <summary>Inspect unlisted arm–gate pairs by gate ({unlistedEntries.length} gates, {missingAndWithheld.unlisted_arm_gate_pairs.count} pairs total)</summary>
-        <div tabindex="0" role="region" aria-labelledby="unlisted-table-caption" class="tablewrap table-wrapper">
-          <table class="data-table">
-            <caption id="unlisted-table-caption">Stage-0 gates with arm records currently marked unclassified_in_arm_record</caption>
-            <thead>
-              <tr>
-                <th scope="col">Gate</th>
-                <th scope="col">Unlisted arms count</th>
-                <th scope="col">Arms without explicit classification</th>
-              </tr>
-            </thead>
-            <tbody>
-              {unlistedEntries.map(([gateId, arms]) => (
-                <tr>
-                  <th scope="row" class="mono">{gateId}</th>
-                  <td class="mono">{arms.length}</td>
-                  <td class="mono">{arms.join(', ')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div class="results" hidden>
+            <span role="status" aria-live="polite" aria-atomic="true"></span>
+            <button type="button">Clear filters</button>
+          </div>
         </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- 3. WHERE OUR MODELS STILL MISS & RETROSPECTIVE CASES -->
-  <section id="where-models-miss" class="section section--white">
-    <div class="container">
-      <p class="eyebrow">Section 3 · Model limits, retrospective notes &amp; prospective lane</p>
-      <h2 class="h2">{whereModelsMiss.section_title}</h2>
-
-      <div class="replay-banner" role="note" aria-label="Retrospective quantitative replay eligibility banner">
-        <span class="chip chip--warn">Retrospective status</span>
-        <strong class="replay-banner__title">{whereModelsMiss.replay_banner}</strong>
-        <span class="replay-banner__detail">
-          Eligible quantitative replays: <b>{whereModelsMiss.eligible_quantitative_replays}</b> ·
-          Pooled hit rate: <b>prohibited</b> ·
-          Distinct clinical cohorts noted: <b>{whereModelsMiss.distinct_cohorts_represented}</b>
-          {' '}({whereModelsMiss.distinct_cohort_ids.join(', ')}) ·
-          Original misses permanently logged: <b>{whereModelsMiss.original_misses_logged}</b> ·
-          Abstentions silently dropped: <b>{whereModelsMiss.abstentions_silently_dropped}</b>.
-        </span>
-      </div>
-
-      <h3 class="h3 subheading">Worked retrospective cases (notes only — zero independent wins)</h3>
-      <div class="grid retro-grid">
-        {whereModelsMiss.retrospective_cases.map((rc) => {
-          const claim = rc.claim_card;
-          const badge = findingBadge(claim.state.finding);
-          return (
-            <article class="card retro-card" id={rc.case_id.toLowerCase()}>
-              <p class="entry__top">
-                <span class={badge.chipClass}>{badge.text}</span>
-                <span class="chip chip--quiet">{evidenceTypeLabel(claim.evidence_type)}</span>
-                <span class="chip chip--quiet">{rc.eligibility_status}</span>
-                <span class="mono">{rc.linked_cohort_id}</span>
-                <span class="entry__id mono">{rc.claim_id}</span>
-              </p>
-              <h4 class="card-title">{rc.display_name}</h4>
-              <p class="card-copy">{claim.display_prose}</p>
-              <dl class="entry__grid">
-                <div>
-                  <dt>Adjudication flags</dt>
-                  <dd class="mono">{rc.adjudication_classifications.join(' · ')}</dd>
-                </div>
-                <div>
-                  <dt>Replay &amp; win eligibility</dt>
-                  <dd>
-                    Quantitative replay eligible: <b>{rc.quantitative_replay_eligible ? 'Yes' : 'No'}</b> ·
-                    Independent win permitted: <b>{rc.independent_win_permitted ? 'Yes' : 'No'}</b> ·
-                    Logged misses: <b>{rc.original_misses_count}</b>
-                  </dd>
-                </div>
-              </dl>
-              <details class="sub-disclosure retro-disclosure">
-                <summary>
-                  Inspect full provenance, scope, exclusions &amp; next decision ({rc.claim_id})
-                </summary>
-                <div class="entry__body">
-                  <p class="claim-statement">{claim.claim_statement}</p>
-                  <dl class="entry__grid">
-                    <div>
-                      <dt>Scope, revision &amp; as-of date</dt>
-                      <dd>
-                        Scope: {claim.context_scope}
-                        {claim.context_horizon && <> · Horizon: {claim.context_horizon}</>} · Revision: <code class="mono-chip">{claim.subject_product_revision ?? 'n/a'}</code> ·
-                        As of: <span class="mono">{claim.as_of_date}</span>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Orthogonal state</dt>
-                      <dd>
-                        Applicability: {applicabilityLabel(claim.state.applicability)} · Execution: {executionLabel(claim.state.execution)} ·
-                        Freshness: {freshnessLabel(claim.state.freshness)} · Authority: {authorityLabel(claim.state.authority)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Permitted public source &amp; next decision</dt>
-                      <dd>
-                        Owning source: <code class="mono-chip">{claim.owning_source}</code> ·
-                        Public locators: <span class="mono">{claim.public_source_locators.join(', ')}</span> ·
-                        Reviewer: {claim.named_reviewer} ·
-                        Next decision: {claim.decision_it_may_change}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Explicit exclusions &amp; limits</dt>
-                      <dd>
-                        <ul class="compact-list">
-                          {claim.exclusions.map((ex) => <li>{ex}</li>)}
-                        </ul>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Deterministic keys &amp; odds impact</dt>
-                      <dd class="mono">
-                        run {shortSha(claim.run_key)} · assessment {shortSha(claim.assessment_key)} · odds +{claim.live_odds_delta_pp.toFixed(2)} pp
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-              </details>
-            </article>
-          );
-        })}
-      </div>
-
-      <h3 class="h3 subheading">All {whereModelsMiss.original_misses_logged} live-verified original misses (permanently retained)</h3>
-      <div tabindex="0" role="region" aria-labelledby="misses-table-caption" class="tablewrap table-wrapper">
-        <table class="data-table">
-          <caption id="misses-table-caption">Original extraction, denominator, and proxy misses logged across retrospective cases</caption>
-          <thead>
-            <tr>
-              <th scope="col">Miss ID</th>
-              <th scope="col">Programme &amp; cohort</th>
-              <th scope="col">Category</th>
-              <th scope="col">Recorded miss</th>
-              <th scope="col">Source locator</th>
-            </tr>
-          </thead>
-          <tbody>
-            {whereModelsMiss.original_misses.map((miss) => (
-              <tr>
-                <th scope="row" class="mono">{miss.miss_id}</th>
-                <td>{miss.programme_name} (<span class="mono">{miss.linked_cohort_id}</span>)</td>
-                <td class="mono">{miss.miss_category}</td>
-                <td>{miss.description}</td>
-                <td class="mono">{miss.source_locator}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <h3 class="h3 subheading">Stage 5 transport solver counterexample &amp; observed solver limitations</h3>
-      <p class="card-copy">{bpr15.takeaway}</p>
-      <div tabindex="0" role="region" aria-labelledby="bpr15-table-caption" class="tablewrap table-wrapper">
-        <table class="data-table">
-          <caption id="bpr15-table-caption">
-            Equal-half-time (t50 = {bpr15.shared_t50_min.toFixed(6)} min) counterexample demonstrating tail-driven nadir divergence
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Curve shape</th>
-              <th scope="col">Half-time t50 (min)</th>
-              <th scope="col">t90 (min)</th>
-              <th scope="col">Glucose nadir (mM)</th>
-              <th scope="col">Meets &ge; {bpr15ThrDisp} mM threshold</th>
-            </tr>
-          </thead>
-          <tbody>
-            {bpr15.curves.map((curve) => (
-              <tr>
-                <th scope="row" class="mono">{curve.curve_id}</th>
-                <td class="mono">{curve.t50_min.toFixed(6)}</td>
-                <td class="mono">{curve.t90_min.toFixed(6)}</td>
-                <td class="mono">{curve.nadir_mM.toFixed(6)}</td>
-                <td>{curve.passes_nadir_screen ? `At or above ${bpr15ThrDisp} mM (synthetic model)` : `Below ${bpr15ThrDisp} mM (hypoglycemic dip)`}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <ul class="compact-list solver-notes">
-        <li>
-          <b>Default margin discontinuity at 170 &mu;m:</b> when <code class="mono-chip">z_c_um=None</code>,
-          t50 jumps by <span class="mono">+{disc170.jump_min.toFixed(4)} min</span>
-          ({disc170.h_169p9_um_t50_min.toFixed(4)} min at 169.9 &mu;m vs {disc170.h_170p0_um_t50_min.toFixed(4)} min at 170.0 &mu;m). {disc170.note}
-        </li>
-        <li>
-          <b>Hardcoded 240-step cap at dt = 0.5 s:</b> triggered = <span class="mono">{String(whereModelsMiss.transport_model_limitations_and_counterexample.hardcoded_240_step_cap_triggered_at_dt_0p5s)}</span>.
-        </li>
-        <li>
-          <b>Stops at t50 (omits t90 &amp; late tail):</b> <span class="mono">{String(whereModelsMiss.transport_model_limitations_and_counterexample.stops_at_t50_omits_t90_and_tail)}</span>.
-        </li>
-      </ul>
-
-      <div class="card card--paper prospective-box">
-        <h3 class="h3">Prospective pre-commitment lane</h3>
-        <p class="card-copy">
-          Registered mechanism-level predictions: <b class="mono">{prospective.registered_predictions_count}</b>
-          {' '}· Gate status: <code class="mono-chip">{prospective.registration_gate_status}</code>.
-        </p>
-        <p class="card-copy">{prospective.entry_criteria_for_first_registration}</p>
-        <p class="footnote">
-          Pre-outcome lock required: <b>{prospective.pre_outcome_lock_required ? 'Yes' : 'No'}</b> ·
-          Independent RFC 3161 timestamp required: <b>{prospective.independent_timestamp_rfc3161_required ? 'Yes' : 'No'}</b> ·
-          Named company failure leaderboard prohibited: <b>{prospective.named_company_failure_leaderboard_prohibited ? 'Yes' : 'No'}</b> ·
-          Required pre-commitment fields: <b>{prospective.required_precommitment_fields_count}</b>.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. PUBLISHED DESIGN FAMILIES (12 ARMS WITH EXPLICIT TIER & STAGE LABELS) -->
-  <section id="design-families" class="section">
-    <div class="container">
-      <p class="eyebrow">Section 4 · Explicit tier, stage, and identity boundaries</p>
-      <h2 class="h2">Published designs ({publishedDesignsCount}) &amp; Stage-0 topology arms ({designCatalog.total_arms} total)</h2>
-      <p class="lead section-lead">
-        {publishedDesignsCount} published designs ({designCatalog.registry_open_core_public_families_count} public Open families + {designCatalog.reference_family_count} Reference designs: {designCatalog.registry_reference_core_count} core scored and {designCatalog.registry_reference_staged_count} staged research concepts),
-        plus {designCatalog.registry_open_staged_followons_count} conditional Tier-2 Open follow-on arms = {designCatalog.total_arms} topology arms listed without rankings, traffic lights, or pass-rate bars.
-      </p>
-
-      <h3 class="h3 subheading">Open design family ({openFamily.length} arms)</h3>
-      <div tabindex="0" role="region" aria-labelledby="open-family-caption" class="tablewrap table-wrapper">
-        <table class="data-table">
-          <caption id="open-family-caption">Open Track design arms with explicit tier, active product ID, routes, and 27-gate applicability counts</caption>
-          <thead>
-            <tr>
-              <th scope="col">Canonical arm</th>
-              <th scope="col">Tier &amp; stage label</th>
-              <th scope="col">Active product ID</th>
-              <th scope="col">Allowed routes</th>
-              <th scope="col">Stage-0 27-gate counts (req / forb / unlisted)</th>
-              <th scope="col">Licence / gating note</th>
-            </tr>
-          </thead>
-          <tbody>
-            {openFamily.map((arm) => (
-              <tr>
-                <th scope="row" class="mono">{arm.canonical_id}</th>
-                <td>
-                  <div>{arm.tier_label}</div>
-                  <div class="footnote">{arm.stage_label}</div>
-                </td>
-                <td class="mono">
-                  {arm.product_id}
-                  {arm.archival_non_interchangeable_product_id && (
-                    <div class="footnote">Archival v1 (non-interchangeable): {arm.archival_non_interchangeable_product_id}</div>
-                  )}
-                  {arm.track2_v2_arm_id_is_null && (
-                    <div class="footnote">track2_v2_arm_id: null (never fallback-joined)</div>
-                  )}
-                </td>
-                <td class="mono">{arm.allowed_routes.join(', ')} (home: {arm.home_route})</td>
-                <td class="mono">
-                  {arm.gate_counts_27.required_base} req / {arm.gate_counts_27.forbidden} forb / {arm.gate_counts_27.unclassified_in_arm_record} unlisted
-                </td>
-                <td>{arm.licence_status ?? arm.gating_condition ?? 'Subject to open Stage-0 holds'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <h3 class="h3 subheading">Reference design family ({referenceFamily.length} arms)</h3>
-      <div tabindex="0" role="region" aria-labelledby="reference-family-caption" class="tablewrap table-wrapper">
-        <table class="data-table">
-          <caption id="reference-family-caption">Reference Track design arms with explicit tier, active product ID, routes, and 27-gate applicability counts</caption>
-          <thead>
-            <tr>
-              <th scope="col">Canonical arm</th>
-              <th scope="col">Tier &amp; stage label</th>
-              <th scope="col">Active product ID</th>
-              <th scope="col">Allowed routes</th>
-              <th scope="col">Stage-0 27-gate counts (req / forb / unlisted)</th>
-              <th scope="col">Revision boundary note</th>
-            </tr>
-          </thead>
-          <tbody>
-            {referenceFamily.map((arm) => (
-              <tr>
-                <th scope="row" class="mono">{arm.canonical_id}</th>
-                <td>
-                  <div>{arm.tier_label}</div>
-                  <div class="footnote">{arm.stage_label}</div>
-                </td>
-                <td class="mono">{arm.product_id}</td>
-                <td class="mono">{arm.allowed_routes.join(', ')} (home: {arm.home_route})</td>
-                <td class="mono">
-                  {arm.gate_counts_27.required_base} req / {arm.gate_counts_27.forbidden} forb / {arm.gate_counts_27.unclassified_in_arm_record} unlisted
-                </td>
-                <td>
-                  {arm.v090_hygiene_candidate_id
-                    ? `Distinct from separately versioned v0.9.0 candidate ${arm.v090_hygiene_candidate_id} (GATE-34 applies only to v0.9.0).`
-                    : 'Pre-lab reference comparator only.'}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. EXACT MATCHES & VERIFIED EXISTING TRANSPORT (ONE CLICK AWAY) -->
-  <section id="exact-transport" class="section section--white">
-    <div class="container">
-      <p class="eyebrow">Section 5 · One click away (strictly non-authorizing)</p>
-      <h2 class="h2">{exactAndTransport.section_title}</h2>
-      <p class="lead section-lead">{exactAndTransport.epistemic_scope_note}</p>
-
+        <section id="unresolved" data-records>
+          <h2>Open concerns <span class="total">{concerns.claims_count}</span></h2>
+          <p class="lead-in">These are the questions we still need to resolve. Some block a design from moving ahead. Others flag a possible risk or a disagreement in the documents.</p>
+          {concerns.subgroups.map(group=>group.claims.map(claim=><Claim claim={claim}/>))}
+        </section>
+        <section id="missing-withheld" data-context>
+          <h2>What evidence is missing?</h2>
+          <Gaps/>
+        </section>
+        <section id="where-models-miss" data-records>
+          <h2>Where models fall short</h2>
+          <div data-context>
+            <p class="lead-in">We simulate how quickly a device stops releasing insulin. If insulin keeps flowing for longer than expected, glucose could fall too far.</p>
+            <Timing/>
+          </div>
+          <div class="replay">
+            <h3>{w.replay_banner}</h3>
+            <p>We looked back at {cases.length} cases where the results were already known. We can learn from those mistakes, but we cannot count them as independent predictions.</p>
+            <p>{w.eligible_quantitative_replays} eligible quantitative replays · {cases.filter(c=>c.independent_win_permitted).length} independent wins · {w.original_misses_logged} original misses permanently logged</p>
+          </div>
+          {cases.map(rc => <Claim claim={rc.claim_card} retrospective={rc}/>)}
+          <div data-context>
+            <details class="fold">
+              <summary>Original mistakes kept on record <span>{w.original_misses_logged} entries</span></summary>
+              <div class="inside">
+                <p>Distinct clinical groups · {w.distinct_cohorts_represented} ({w.distinct_cohort_ids.join(', ')}). No pooled hit rate is permitted. Abstentions dropped without a record · {w.abstentions_silently_dropped}.</p>
+                <dl class="facts">
+                  {w.original_misses.map(miss=><div>
+                    <dt>{miss.programme_name} · {miss.linked_cohort_id}</dt>
+                    <dd>{miss.description}</dd><dd class="mono">{miss.miss_id} · {miss.miss_category} · {miss.source_locator}</dd>
+                  </div>)}
+                </dl>
+              </div>
+            </details>
+            <details class="fold">
+              <summary>How we would test a new prediction</summary>
+              <div class="inside"><p>We would record each prediction and how to judge it before learning the outcome. Predictions registered so far · {prospective.registered_predictions_count}.</p>
+                <p>{prospective.registration_gate_status} · {prospective.entry_criteria_for_first_registration}</p>
+                <p>Outcome hidden at registration · {prospective.pre_outcome_lock_required?'Required':'Optional'} · Independent RFC 3161 timestamp · {prospective.independent_timestamp_rfc3161_required?'Required':'Optional'} · Required fields · {prospective.required_precommitment_fields_count}</p>
+              </div>
+            </details>
+          </div>
+        </section>
+        <section id="design-families" data-context>
+          <h2>Which designs are covered?</h2>
+          <Designs/>
+        </section>
+        <section id="exact-transport" data-records>
+          <h2>Files and calculations</h2>
+          <p class="lead-in">{notes[1]}</p>
+          {transportVerified && <p class="lead-in">{notes[0]}</p>}
       {!transportVerified && transportFailure && (
         <div class="insight checks-notice" role="alert" aria-label="Stage 5 transport verification status notice">
           <span class="chip chip--block">{section5AlertChipLabel}</span>
@@ -647,80 +179,13 @@ const unlistedEntries = Object.entries(missingAndWithheld.unlisted_arm_gate_pair
         </div>
       )}
 
-      <ol class="claim-list" role="list">
-        {exactAndTransport.claims.map((claim) => {
-          const badge = findingBadge(claim.state.finding);
-          return (
-            <li class="entry" id={claim.claim_id.toLowerCase()}>
-              <details>
-                <summary>
-                  <span class="entry__top">
-                    <span class={badge.chipClass}>{badge.text}</span>
-                    <span class="chip chip--quiet">{evidenceTypeLabel(claim.evidence_type)}</span>
-                    {claim.evidence_type === 'conditional_model' && (
-                      <span class="chip chip--warn">Synthetic model evidence</span>
-                    )}
-                    <span class="entry__id mono">{claim.claim_id}</span>
-                  </span>
-                  <span class="entry__title">{claim.subject_id}</span>
-                  <span class="entry__why">{claim.display_prose}</span>
-                  <svg class="entry__chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </summary>
-                <div class="entry__body">
-                  <p class="claim-statement">{claim.claim_statement}</p>
-                  <dl class="entry__grid">
-                    <div>
-                      <dt>Scope, revision &amp; as-of date</dt>
-                      <dd>
-                        Scope: {claim.context_scope}
-                        {claim.context_horizon && <> · Horizon: {claim.context_horizon}</>} · Revision: <code class="mono-chip">{claim.subject_product_revision ?? 'n/a'}</code> ·
-                        As of: <span class="mono">{claim.as_of_date}</span>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Orthogonal state</dt>
-                      <dd>
-                        Applicability: {applicabilityLabel(claim.state.applicability)} · Execution: {executionLabel(claim.state.execution)} ·
-                        Freshness: {freshnessLabel(claim.state.freshness)} · Authority: {authorityLabel(claim.state.authority)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Permitted public source &amp; next decision</dt>
-                      <dd>
-                        Owning source: <code class="mono-chip">{claim.owning_source}</code> ·
-                        Public locators: <span class="mono">{claim.public_source_locators.join(', ')}</span> ·
-                        Reviewer: {claim.named_reviewer} ·
-                        Next decision: {claim.decision_it_may_change}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Explicit exclusions &amp; limits</dt>
-                      <dd>
-                        <ul class="compact-list">
-                          {claim.exclusions.map((ex) => <li>{ex}</li>)}
-                        </ul>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Deterministic keys &amp; odds impact</dt>
-                      <dd class="mono">
-                        run {shortSha(claim.run_key)} · assessment {shortSha(claim.assessment_key)} · odds +{claim.live_odds_delta_pp.toFixed(2)} pp
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-              </details>
-            </li>
-          );
-        })}
-      </ol>
-
-      <details class="sub-disclosure">
+          {exactAndTransport.claims.map(claim=><Claim claim={claim}/>)}
+          <div data-context>
+      <details class="fold">
         <summary>
-          Inspect Stage 5 synthetic transport verification table ({section5SummaryStatusLabel})
+          Compare the numerical methods
         </summary>
+        <div class="inside"><p>{section5SummaryStatusLabel}</p><p>{exactAndTransport.epistemic_scope_note}</p>
         <div tabindex="0" role="region" aria-labelledby="transport-table-caption" class="tablewrap table-wrapper">
           <table class="data-table">
             <caption id="transport-table-caption">
@@ -738,7 +203,7 @@ const unlistedEntries = Object.entries(missingAndWithheld.unlisted_arm_gate_pair
             <tbody>
               {transport.analytic_limits.map((lim) => (
                 <tr>
-                  <th scope="row" class="mono">{lim.case_id}</th>
+                  <th scope="row" class="mono">{lim.case_id.replaceAll('_',' ')}</th>
                   <td class="mono">{lim.analytic_t50_min.toFixed(6)}</td>
                   <td class="mono">{lim.fvm_nz48_t50_min.toFixed(4)}</td>
                   <td class="mono">{lim.abs_error_min.toFixed(6)}</td>
@@ -746,7 +211,7 @@ const unlistedEntries = Object.entries(missingAndWithheld.unlisted_arm_gate_pair
                 </tr>
               ))}
               <tr>
-                <th scope="row" class="mono">reaction_limited_fast_diffusion_asymptote_1000xD</th>
+                <th scope="row" class="mono">Fast diffusion at 1,000× the usual rate</th>
                 <td class="mono">{transport.reaction_limited_fast_diffusion_asymptote.exact_asymptote_t50_min.toFixed(6)}</td>
                 <td class="mono">{transport.reaction_limited_fast_diffusion_asymptote.fvm_t50_min.toFixed(4)}</td>
                 <td class="mono">{transport.reaction_limited_fast_diffusion_asymptote.abs_error_min.toFixed(6)}</td>
@@ -770,420 +235,67 @@ const unlistedEntries = Object.entries(missingAndWithheld.unlisted_arm_gate_pair
           BDF2 diff <span class="mono">{transport.asymmetric_3d_bilayer_spectral_and_bdf2_crosscheck.bdf2_t50_abs_diff_min.toFixed(6)} min</span>;
           steady-state relative mass-balance error <span class="mono">{transport.asymmetric_3d_bilayer_spectral_and_bdf2_crosscheck.ss_rel_mass_balance_error.toExponential(3)}</span>).
         </p>
+        </div>
       </details>
+          </div>
+        </section>
+        <section id="refusal-probes" data-records>
+          <h2>Claims we reject</h2>
+          <p class="lead-in">These are invented examples. We deliberately give the checks a misleading combination of records to see whether they catch it. They are separate from the open concerns above.</p>
+          {refusalBoundaryDemos.claims.map(claim=><Claim claim={claim}/>)}
+        </section>
+        <details class="fold provenance" id="audit" data-context>
+          <summary>Audit and sources</summary>
+          <div class="inside">
+            <p>{checksSnapshot.epistemic_notice}</p>
+            <p class="mono">{checksSnapshot.package_id} · {checksSnapshot.package_slug} · release_authorizing: {String(checksSnapshot.release_authorizing)}</p>
+            <p>Change to live computational odds · +{checksSnapshot.live_odds_delta_pp.toFixed(2)} pp · {checksSnapshot.odds_isolation_receipt.odds_unchanged ? 'Unchanged against the pinned register' : 'Review required'} · GPU spend ${checksSnapshot.gpu_spend_usd.toFixed(2)}</p>
+            <p>The {concerns.claims_count} open records belong to {concerns.subgroups.length} groups. The underlying register tracks {concerns.stage1_tracked_open_holds_total} individual holds separately.</p>
+      <dl class="facts">
+        <div>
+          <dt>Release generation &amp; pinned registry</dt>
+          <dd class="mono">
+            {checksSnapshot.release_generation} · registry {shortSha(checksSnapshot.registry_sha256)}
+          </dd>
+        </div>
+        <div>
+          <dt>Immutable snapshot &amp; projection digests</dt>
+          <dd class="mono">
+            snapshot {shortSha(checksSnapshot.portable_payload_sha256)} · projection {shortSha(projection.projection_sha256)}
+          </dd>
+        </div>
+        <div>
+          <dt>Applicable check coverage (non-authorizing)</dt>
+          <dd>
+            {projection.coverage_display} (current means the check ran against the pinned registry. Outcome totals include
+            {' '}{checksSnapshot.section_reconciliation.projection_open_concerns_breakdown.live_adverse_findings} live adverse findings +
+            {' '}{checksSnapshot.section_reconciliation.projection_open_concerns_breakdown.refusal_boundary_probe_adverse_findings} synthetic refusal probes) ·
+            {' '}{checksSnapshot.claim_summary_counts.total_claims} validated claim records total
+            ({unresolvedLiveConcerns.claims_count} live unresolved, {whereModelsMiss.retrospective_cases.length} retrospective,
+            {' '}{exactAndTransport.claims.length} {heroTransportLabel}, {refusalBoundaryDemos.claims_count} synthetic refusal probes)
+          </dd>
+        </div>
+        <div>
+          <dt>Study counts by collection</dt>
+          <dd>
+            Ring-1 corpus: <b>{studyDenominators.ring1_raw_studies}</b> raw ({studyDenominators.ring1_active_deduplicated} active deduplicated,
+            {' '}source-reported {studyDenominators.ring1_active_empirical} active empirical / {studyDenominators.ring1_strict_peer_reviewed_empirical} strict peer-reviewed empirical;
+            {' '}excluding {studyDenominators.non_empirical_scope_limit_reconciliation.flagged_count} flagged non-empirical computational studies
+            {' '}({studyDenominators.non_empirical_scope_limit_reconciliation.flagged_study_ids.join(', ')}) yields
+            {' '}<b>{studyDenominators.ring1_excluding_flagged_non_empirical_active}</b> / <b>{studyDenominators.ring1_excluding_flagged_non_empirical_strict_peer_reviewed}</b>
+            {' '}conditional on other exclusions, without asserting every remaining paper is proven empirical).
+            {' '}Context–Evidence Graph (CEG): <b>{studyDenominators.ceg_studies}</b> total records ({studyDenominators.ceg_empirical_primary_studies} empirical primary).
+          </dd>
+        </div>
+      </dl>
+          </div>
+        </details>
+        <a class="back" href="#check-0">↑ Back to the tunnel</a>
+      </div>
     </div>
-  </section>
-
-  <!-- 6. REFUSAL-BOUNDARY DEMONSTRATIONS (SEPARATED FROM LIVE DISCREPANCIES) -->
-  <section id="refusal-probes" class="section">
-    <div class="container">
-      <p class="eyebrow">Section 6 · Synthetic fail-closed guard probes (not live discrepancies)</p>
-      <h2 class="h2">{refusalBoundaryDemos.section_title}</h2>
-      <p class="lead section-lead">{refusalBoundaryDemos.section_summary}</p>
-
-      <ol class="claim-list" role="list">
-        {refusalBoundaryDemos.claims.map((claim) => {
-          const badge = findingBadge(claim.state.finding, true);
-          return (
-            <li class="entry" id={claim.claim_id.toLowerCase()}>
-              <details>
-                <summary>
-                  <span class="entry__top">
-                    <span class={badge.chipClass}>{badge.text}</span>
-                    <span class="chip chip--quiet">{evidenceTypeLabel(claim.evidence_type)}</span>
-                    <span class="entry__id mono">{claim.claim_id}</span>
-                  </span>
-                  <span class="entry__title">{claim.subject_id}</span>
-                  <span class="entry__why">{claim.display_prose}</span>
-                  <svg class="entry__chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </summary>
-                <div class="entry__body">
-                  <p class="claim-statement">{claim.claim_statement}</p>
-                  <dl class="entry__grid">
-                    <div>
-                      <dt>Probe classification</dt>
-                      <dd>
-                        Live repository discrepancy: <b>No</b> (synthetic refusal-boundary probe verifying fail-closed guard behavior).
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Scope, revision &amp; as-of date</dt>
-                      <dd>
-                        Scope: {claim.context_scope}
-                        {claim.context_horizon && <> · Horizon: {claim.context_horizon}</>} · Revision: <code class="mono-chip">{claim.subject_product_revision ?? 'n/a'}</code> ·
-                        As of: <span class="mono">{claim.as_of_date}</span>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Orthogonal state</dt>
-                      <dd>
-                        Applicability: {applicabilityLabel(claim.state.applicability)} · Execution: {executionLabel(claim.state.execution)} ·
-                        Freshness: {freshnessLabel(claim.state.freshness)} · Authority: {authorityLabel(claim.state.authority)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Permitted public source &amp; next decision</dt>
-                      <dd>
-                        Owning source: <code class="mono-chip">{claim.owning_source}</code> ·
-                        Public locators: <span class="mono">{claim.public_source_locators.join(', ')}</span> ·
-                        Reviewer: {claim.named_reviewer} ·
-                        Next decision: {claim.decision_it_may_change}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Explicit exclusions &amp; limits</dt>
-                      <dd>
-                        <ul class="compact-list">
-                          {claim.exclusions.map((ex) => <li>{ex}</li>)}
-                        </ul>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Deterministic keys &amp; odds impact</dt>
-                      <dd class="mono">
-                        run {shortSha(claim.run_key)} · assessment {shortSha(claim.assessment_key)} · odds +{claim.live_odds_delta_pp.toFixed(2)} pp
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-              </details>
-            </li>
-          );
-        })}
-      </ol>
-    </div>
-  </section>
+  </div>
 </Layout>
 
-<style>
-  .intro {
-    padding-top: clamp(2.5rem, 6vw, 4.5rem);
-    padding-bottom: 2.5rem;
-  }
-  .intro__h {
-    margin-top: 0.75rem;
-    max-width: 58rem;
-  }
-  .intro__lead {
-    margin-top: 1.125rem;
-    max-width: 50rem;
-  }
-  .checks-notice {
-    margin-top: 1.5rem;
-    max-width: 54rem;
-  }
-  .checks-meta {
-    margin-top: 1.5rem;
-  }
-  .checks-toc {
-    margin-top: 1.5rem;
-  }
-  .checks-toc ul {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.25rem;
-  }
-  .checks-toc a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-  .checks-toc a:hover {
-    text-decoration: underline;
-  }
-  .checks-toc a:focus-visible,
-  .entry summary:focus-visible,
-  .sub-disclosure summary:focus-visible,
-  .table-wrapper:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 2px;
-    border-radius: 0.375rem;
-  }
-
-  .section-lead {
-    margin-top: 0.75rem;
-    max-width: 52rem;
-  }
-  .subgroup {
-    margin-top: 2rem;
-  }
-  .subgroup__h {
-    margin-bottom: 0.5rem;
-  }
-  .subgroup__count {
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--muted);
-  }
-  .subheading {
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .claim-list {
-    list-style: none;
-    padding: 0;
-    margin: 0.75rem 0 0;
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--line);
-  }
-  .entry {
-    border-bottom: 1px solid var(--line);
-    scroll-margin-top: 1.5rem;
-  }
-  .entry summary {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 1rem;
-    gap: 0.375rem 1rem;
-    align-items: start;
-    margin-inline: -0.75rem;
-    padding: 1rem 0.75rem;
-    border-radius: 0.5rem;
-    cursor: pointer;
-    list-style: none;
-  }
-  .entry summary::-webkit-details-marker {
-    display: none;
-  }
-  .entry summary:hover {
-    background: var(--paper);
-  }
-  .entry__top {
-    grid-column: 1;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.375rem 0.625rem;
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-  .entry__id {
-    font-size: 0.8125rem;
-    overflow-wrap: anywhere;
-  }
-  .entry__title {
-    grid-column: 1;
-    font-size: 1.0625rem;
-    line-height: 1.35;
-    font-weight: 600;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-  }
-  .entry__why {
-    grid-column: 1;
-    font-size: 0.96875rem;
-    color: var(--body);
-    text-wrap: pretty;
-    overflow-wrap: anywhere;
-  }
-  .entry__chev {
-    grid-column: 2;
-    grid-row: 1 / span 3;
-    align-self: center;
-    color: var(--muted);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .entry__chev {
-      transition: transform 0.15s;
-    }
-  }
-  details[open] > summary .entry__chev {
-    transform: rotate(180deg);
-  }
-  .entry__body {
-    padding: 0.25rem 0 1.25rem;
-    min-width: 0;
-  }
-  .claim-statement {
-    color: var(--ink);
-    font-size: 0.96875rem;
-    text-wrap: pretty;
-    overflow-wrap: anywhere;
-  }
-  .entry__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 2rem;
-    margin: 1rem 0 0;
-  }
-  .entry__grid dt {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .entry__grid dd {
-    margin-top: 0.25rem;
-    font-size: 0.9375rem;
-    color: var(--body);
-    overflow-wrap: anywhere;
-  }
-  .checks-meta dd,
-  .retro-card,
-  .card,
-  .card-title,
-  .card-copy,
-  .compact-list,
-  .footnote,
-  .replay-banner__detail,
-  .sub-disclosure,
-  .mono-chip {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 44em) {
-    .entry__grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-
-  .missing-grid,
-  .retro-grid {
-    --min: 20rem;
-    --gap: 1.25rem;
-    margin-top: 1.5rem;
-  }
-  .metric-plain {
-    margin-top: 0.5rem;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .card-title {
-    margin-top: 0.625rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .card-copy {
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
-    color: var(--body);
-    text-wrap: pretty;
-  }
-  .compact-list {
-    margin-top: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    font-size: 0.9375rem;
-    color: var(--body);
-  }
-
-  .replay-banner {
-    margin-top: 1.25rem;
-    padding: 1.125rem 1.25rem;
-    background: var(--warn-bg);
-    border: 1px solid var(--line-strong);
-    border-left: 4px solid var(--warn);
-    border-radius: 0.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 1rem;
-  }
-  .replay-banner__title {
-    font-size: 1.125rem;
-    color: var(--ink);
-  }
-  .replay-banner__detail {
-    font-size: 0.9375rem;
-    color: var(--body);
-  }
-
-  .sub-disclosure {
-    margin-top: 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: var(--white);
-    padding: 0.75rem 1rem;
-  }
-  .sub-disclosure summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--ink);
-    min-height: 2.75rem;
-    display: flex;
-    align-items: center;
-  }
-  .retro-disclosure {
-    margin-top: 1rem;
-  }
-
-  /* Accessible responsive data tables following Modern Web Guidance */
-  .table-wrapper {
-    margin-top: 1rem;
-    overflow: auto;
-    max-inline-size: 100%;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: var(--white);
-    container-type: inline-size;
-  }
-  .data-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    font-size: 0.9rem;
-    text-align: left;
-  }
-  .data-table caption {
-    padding: 0.75rem 1rem;
-    font-weight: 600;
-    text-align: left;
-    color: var(--muted);
-    border-bottom: 1px solid var(--line);
-    background: var(--paper);
-  }
-  .data-table thead th {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 1;
-    padding: 0.625rem 0.875rem;
-    font-weight: 600;
-    color: var(--ink);
-    background: var(--paper);
-    border-bottom: 1px solid var(--line-strong);
-  }
-  .data-table thead th:first-child {
-    inset-inline-start: 0;
-    z-index: 2;
-  }
-  .data-table tbody th,
-  .data-table tbody td {
-    padding: 0.625rem 0.875rem;
-    vertical-align: top;
-    border-bottom: 1px solid var(--line-soft);
-    color: var(--body);
-  }
-  .data-table tbody th {
-    color: var(--ink);
-    font-weight: 600;
-    position: sticky;
-    inset-inline-start: 0;
-    background: var(--white);
-  }
-  @container (width < 38rem) {
-    .data-table {
-      font-size: 0.84rem;
-    }
-    .data-table thead th,
-    .data-table tbody th,
-    .data-table tbody td {
-      padding: 0.5rem 0.625rem;
-    }
-  }
-  .solver-notes {
-    margin-top: 1rem;
-  }
-  .prospective-box {
-    margin-top: 1.75rem;
-  }
-</style>
+<script>
+  import '../components/checks/filter';
+</script>

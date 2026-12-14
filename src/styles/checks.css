@@ -1,0 +1,83 @@
+.checks {background:white; color:var(--ink); padding-bottom:clamp(2rem,7vw,6rem)}
+.checks .notice {background:var(--paper); border-bottom:1px solid var(--line)}
+.checks .notice .container {display:grid; grid-template-columns:1.8fr 1fr; gap:clamp(2rem,6vw,6rem); padding-block:clamp(2rem,3.8vw,3.5rem); align-items:center}
+.checks .notice p {font-size:1.12rem; color:var(--body); max-width:43rem; margin-top:.85rem; line-height:1.55}
+.checks .change {padding-left:clamp(1.5rem,4vw,4rem); border-left:1px solid var(--line-strong)}
+.checks .change strong {font:500 1.7rem var(--mono); letter-spacing:-.04em}
+.checks .change p {margin-top:.375rem; font-size:1rem}
+.checks .ledger {display:grid; grid-template-columns: minmax(14rem,1fr) minmax(0,3.4fr); gap:clamp(2rem,5vw,6rem); padding-top:clamp(2.5rem,4vw,4rem)}
+.checks .sections {position:sticky; top:2rem; align-self:start; display:grid; gap:.15rem}
+.checks .kicker {margin-bottom:.8rem; font:500 .82rem var(--mono); color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
+.checks .sections a,.checks .back {display:flex; align-items:center; gap:.85rem; padding:.55rem .75rem; border-radius:.45rem; font-weight:500; min-height:2.75rem; text-decoration:none; color:var(--body)}
+.checks .sections a span {font:400 .8125rem var(--mono); color:var(--muted)}
+.checks .sections a:hover {background:var(--paper)}
+.checks .sections [aria-current] {background:#edf1ff; color:var(--accent-dk)}
+.checks .sections a:nth-last-child(2) {border-top:1px solid var(--line); margin-top:1rem; border-radius:0; padding-top:1rem}
+.checks .sections a:last-child, .checks .back {color:var(--accent)}
+.checks .back {width:max-content; margin-top:1.5rem; padding-left:0}
+.checks .toolbar {margin-bottom:2.75rem; scroll-margin-top:1rem}
+.checks .fields {display:grid; grid-template-columns:1.65fr 1fr 1fr; gap:1rem}
+.checks label {display:grid; gap:.45rem; font-size:.925rem; font-weight:500; min-width:0; color:var(--body)}
+.checks :is(input,select) {appearance:none; background:white; border:1px solid #a6b4c2; padding:.7rem .85rem; border-radius:.55rem; font:400 1rem var(--sans); min-height:3rem; width:100%; min-width:0; color:var(--ink)}
+.checks input {background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%234b5d69' stroke-width='1.8' viewBox='0 0 24 24'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") .85rem center/1.25rem no-repeat; padding-left:2.65rem}
+.checks select {background:white var(--select-arrow) right .85rem center no-repeat; padding-right:2rem; cursor:pointer; text-overflow:ellipsis}
+.checks .results {display:flex; justify-content:space-between; align-items:center; gap:.8rem; margin-top:.5rem; color:var(--muted)}
+.checks .results button {border:0; background:none; cursor:pointer; font:500 .95rem var(--sans); color:var(--accent); text-decoration:underline; text-underline-offset:.2em; min-height:2.75rem; flex-shrink:0}
+.checks .body {min-width:0}
+.checks .body section {margin-bottom:clamp(3rem,6.4vw,5.5rem); scroll-margin-top:2rem}
+.checks #unresolved {scroll-margin-top:10rem}
+.checks h2 {font-size:clamp(1.7rem,2.65vw,2.4rem); font-weight:600; line-height:1.15; letter-spacing:-.034em; text-wrap:balance}
+.checks .total {font:500 .64em var(--mono); color:var(--muted); vertical-align:.1em; margin-left:.4rem}
+.checks .lead-in {font-size:clamp(1.05rem,1.4vw,1.17rem); color:var(--body); max-width:46rem; line-height:1.55; margin:.85rem 0 1.6rem; text-wrap:pretty}
+.checks .lead-in + .lead-in {margin-top:-.8rem}
+.checks .replay {background:#fff5df; color:#66410b; padding:1.3rem 1.5rem; border-radius:.65rem; margin:2.2rem 0 1.5rem}
+.checks .replay h3 {font-weight:600; font-size:1.24rem; line-height:1.25; letter-spacing:-.015em}
+.checks .replay p {margin-top:.4rem}
+.checks .replay p:last-child {font-size:.93rem; font-weight:500}
+.checks .fold {border-top:1px solid var(--line); scroll-margin-top:2rem}
+.checks .fold:last-of-type {border-bottom:1px solid var(--line)}
+.checks .fold+ .fold {border-top:1px solid var(--line)}
+.checks .fold summary {list-style:none; padding:1.05rem 2rem 1.05rem 0; font-weight:500; color:var(--ink); cursor:pointer; position:relative; display:flex; gap:.75rem; justify-content:space-between; align-items:center; font-size:1.06rem}
+.checks .fold summary::-webkit-details-marker {display:none}
+.checks .fold summary span {font-size:.93rem; font-weight:400; color:var(--muted)}
+.checks .fold summary::after {content:'+'; color:var(--accent); font:400 1.5rem var(--mono); position:absolute; right:.2rem; top:50%; transform:translateY(-50%)}
+.checks .fold[open] summary::after {content:'−'}
+.checks .fold[open] summary,.checks .fold summary:hover {color:var(--accent)}
+.checks .fold .inside {padding:1.25rem; background:var(--paper); border-radius:.6rem; font-size:.96rem; color:var(--body); overflow-wrap:anywhere; margin-bottom:1.25rem; line-height:1.56}
+.checks .inside :is(p+p,ul,.footnote) {margin-top:.85rem}
+.checks .mono {font:400 .88rem/1.6 var(--mono)}
+.checks .facts>div {border-top:1px solid var(--line); padding-top:.85rem; margin-top:.85rem}
+.checks .facts dt {color:var(--ink); font-weight:600; margin-bottom:.25rem}
+.checks .facts dd+dd {margin-top:.25rem}
+.checks li+li {margin-top:.4rem}
+.checks .tablewrap {overflow:auto; margin-block:1.25rem}
+.checks table {font-size:.95rem; border-collapse:collapse; min-width:40rem; width:100%; background:white; overflow-wrap:normal}
+.checks caption {text-align:left; color:var(--body); padding-bottom:.85rem}
+.checks th,.checks td {text-align:left; vertical-align:top; padding:.6rem; border:1px solid var(--line)}
+.checks th {font-weight:600; background:#e8edf3; color:var(--ink)}
+.checks .checks-notice {overflow-wrap:anywhere; margin-bottom:1.5rem}
+@media (max-width:63em) {
+  .checks .ledger {grid-template-columns:minmax(0,1fr); gap:2rem}
+  .checks .sections {position:static; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.25rem}
+  .checks .sections a {font-size:.94rem; padding:.5rem; gap:.5rem}
+  .checks .sections a:nth-last-child(2),.checks .sections a:last-child {display:none}
+  .checks .kicker {grid-column:1/-1; margin-bottom:.35rem}
+}
+@media (max-width:46em) {
+  .checks .notice .container {grid-template-columns:1fr; gap:1.15rem}
+  .checks .change {padding:1rem 0 0; border:0; border-top:1px solid var(--line)}
+  .checks .notice p {font-size:1rem}
+  .checks .change strong {font-size:1.4rem}
+  .checks .ledger {padding-top:1.55rem; gap:1.65rem}
+  .checks .sections {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .checks .sections a {font-size:.91rem; line-height:1.3; padding:.45rem; gap:.4rem}
+  .checks .sections a span {font-size:.72rem}
+  .checks .fields {grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem}
+  .checks .fields label:first-child {grid-column:1/-1}
+  .checks .toolbar {margin-bottom:2rem}
+  .checks #unresolved {scroll-margin-top:14.25rem}
+  .checks .fold summary {display:block; font-size:1rem}
+  .checks .fold summary span {display:block; margin-top:.25rem}
+  .checks .replay,.checks .fold .inside {padding:1rem}
+}
+@media (max-height:32em) { .checks .sections {position:static} }

@@ -4,6 +4,7 @@ export const AUDIT_ROUTES = [
   '/',
   '/start',
   '/blueprint',
+  '/checks',
   '/blueprint/reference',
   '/idea-graveyard',
   '/roadmap',

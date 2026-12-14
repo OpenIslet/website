@@ -1,0 +1,44 @@
+---
+import { missingAndWithheld as m } from '../../data/checks';
+const blocked = m.forbidden_arm_gate_pairs;
+const missing = m.unlisted_arm_gate_pairs;
+const pins = m.fasta_registry_pins;
+const ai = m.withheld_cellgemma_column;
+const archived = m.archived_unverified_gpu_runs;
+---
+<p class="lead-in">A blank result can mean different things. A check may be outside the rules for a design, still undecided or unsuitable for public use.</p>
+<details class="fold">
+  <summary>Checks the rules exclude <span>{blocked.count} of {blocked.denominator} combinations</span></summary>
+  <div class="inside">Each combination pairs one design with one check. We leave out the pairs the rules explicitly forbid.<p>{blocked.explanation}</p></div>
+</details>
+<details class="fold">
+  <summary>Checks with no decision yet <span>{missing.count} of {missing.denominator} combinations</span></summary>
+  <div class="inside">
+    <p>These design records do not say whether the check applies. They remain unclassified.</p>
+    <p>{missing.explanation}</p>
+    <dl class="facts">
+      {Object.entries(missing.by_gate).map(([gate,arms]) => <div><dt>{gate} · {arms.length}</dt><dd>{arms.join(', ')}</dd></div>)}
+    </dl>
+  </div>
+</details>
+<details class="fold">
+  <summary>Which DNA files does the design register identify? <span>{pins.pinned_in_blueprint_spec_registry_count} of {pins.tracked_fasta_count} files</span></summary>
+  <div class="inside">The release lists the sequence files separately. A file can be in that list without being linked directly to a design in the register.<p>{pins.explanation}</p></div>
+</details>
+<details class="fold">
+  <summary>Why we withheld CellGemma predictions</summary>
+  <div class="inside"><p>The tool missed both targets. Its history stays visible in the <a href={'#'+ai.linked_claim_id.toLowerCase()}>benchmark record</a>.</p>
+    <p>{ai.disposition} {ai.linked_guardrail_id} · First test {ai.track1_status} · Second test {ai.track2_status} · {ai.step0_cap_hits} of {ai.step0_total_runs} runs reached the generation limit.</p>
+  </div>
+</details>
+<details class="fold">
+  <summary>Earlier simulations we could not verify</summary>
+  <div class="inside">{archived.explanation}<p>{archived.prediction_engine_ids.join(', ')} · {archived.source_doc}</p></div>
+</details>
+<details class="fold">
+  <summary>Research we keep out of the public evidence</summary>
+  <div class="inside">
+    <p>We leave out predictions from tools restricted to non-commercial research. That includes any figures or assessments derived from those predictions.</p>
+    <ul>{m.rule_c3_excluded_noncommercial_policy.excluded_categories.map(item=><li>{item}</li>)}</ul>
+  </div>
+</details>

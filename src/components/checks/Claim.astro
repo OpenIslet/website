@@ -1,0 +1,77 @@
+---
+import {
+  type ClaimDisplayCard, type RetrospectiveCaseCard, applicabilityLabel, authorityLabel,
+  executionLabel, freshnessLabel, evidenceTypeLabel, findingBadge,
+} from '../../data/checks';
+import { describe } from './copy';
+interface Props { claim: ClaimDisplayCard; retrospective?: RetrospectiveCaseCard }
+const {claim:c, retrospective:rc} = Astro.props;
+const [label,title,summary] = describe(c);
+const {state} = c;
+const id = c.claim_id.toLowerCase();
+const tone = !rc && !c.is_refusal_boundary_probe && state.finding !== 'matches_spec' ?
+  ['hold','contradicts_spec','failed_benchmark','adverse_concern','outside_bound'].includes(state.finding) ? 'issue' : 'caution' : 'quiet';
+---
+<div class="record" data-claim data-status={label} data-arms={c.linked_canonical_arms.join(' ')} id={rc?.case_id.toLowerCase()}>
+  <details id={id}>
+    <summary>
+      <span class:list={['tag',tone]}>{label}</span>
+      <span class="text"><strong>{title}</strong><span>{summary}</span></span>
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+        <path d="M4 7l6 6 6-6" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </summary>
+    <div class="technical">
+      <div class="heading"><strong>Technical record</strong> <a href={'#'+id} aria-label={'Link to record — '+title}>Link to record</a></div>
+      <p>{c.display_prose}</p>
+      <dl class="facts">
+        {rc && <div><dt>Retrospective assessment</dt>
+          <dd>{rc.display_name} · {rc.linked_cohort_id} · {rc.eligibility_status} · {rc.adjudication_classifications.join(' · ')}</dd>
+          <dd>Eligible for quantitative replay {rc.quantitative_replay_eligible ? 'yes' : 'no'} · Independent win permitted {rc.independent_win_permitted ? 'yes' : 'no'} · Original misses {rc.original_misses_count}</dd>
+        </div>}
+        <div><dt>Claim and subject</dt><dd class="mono">{c.claim_id} · {c.subject_id}</dd><dd>{c.claim_statement}</dd></div>
+        <div><dt>Scope on {c.as_of_date}</dt>
+          <dd>{c.context_scope}{c.context_horizon && ' · '+c.context_horizon}</dd>
+          <dd>Linked designs · {c.linked_canonical_arms.join(', ') || 'None specified'}</dd>
+          <dd class="mono">{[c.subject_product_id,c.subject_product_revision,c.subject_route_id,c.subject_gate_id].filter(Boolean).join(' · ')}</dd>
+        </div>
+        <div><dt>Evidence and status</dt>
+          <dd>{evidenceTypeLabel(c.evidence_type)} · {findingBadge(state.finding).text}</dd>
+          <dd>{applicabilityLabel(state.applicability)} · {executionLabel(state.execution)} · {freshnessLabel(state.freshness)} · {authorityLabel(state.authority)}</dd>
+          {c.open_adverse_finding_ids.length > 0 && <dd>Open findings · {c.open_adverse_finding_ids.join(', ')}</dd>}
+        </div>
+        <div><dt>Source and public references</dt><dd class="mono">{c.owning_source}</dd><dd>{c.public_source_locators.join(' · ')}</dd></div>
+        <div><dt>Reviewer and next decision</dt><dd>{c.named_reviewer} · {c.decision_it_may_change}</dd></div>
+        <div><dt>Limits and exclusions</dt><dd><ul>{c.exclusions.map(ex => <li>{ex}</li>)}</ul></dd></div>
+        <div><dt>Reproducibility</dt>
+          <dd class="mono">Run · {c.run_key}</dd><dd class="mono">Assessment · {c.assessment_key}</dd>
+          <dd>Change to live odds · +{c.live_odds_delta_pp.toFixed(2)} pp</dd>
+        </div>
+      </dl>
+    </div>
+  </details>
+</div>
+<style>
+  .record {border-top:1px solid var(--line)}
+  .record,details {scroll-margin-top:1.5rem}
+  summary {display:grid; grid-template-columns:7.45rem minmax(0,1fr) 1.375rem; align-items:start; gap:.75rem; padding:1.25rem .25rem 1.25rem 0; cursor:pointer; list-style:none}
+  summary::-webkit-details-marker {display:none}
+  .tag {border-radius:.35rem; padding:.22rem .55rem; justify-self:start; font-size:.84rem; line-height:1.4; font-weight:600; background:#ebeff5; color:#395272}
+  .issue {background:#fcefeb; color:#922b1c}
+  .caution {background:#fff1d7; color:#744404}
+  .text {display:grid; gap:.35rem; line-height:1.48; color:var(--body)}
+  .text strong {color:var(--ink); font-size:1.15rem; line-height:1.35; letter-spacing:-.014em; font-weight:600}
+  summary:hover strong, details[open] .text strong {color:var(--accent)}
+  svg {color:var(--muted); margin-top:.2rem}
+  details[open] svg {transform:rotate(180deg)}
+  .heading {display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:.8rem; color:var(--ink)}
+  .heading a {display:flex; align-items:center; min-height:2.75rem; flex-shrink:0}
+  .technical {background:var(--paper); border-radius:.625rem; padding:1.25rem; margin:0 0 1.25rem 8.2rem; color:var(--body); font-size:.9375rem; overflow-wrap:anywhere}
+  @media(max-width:48em) {
+    summary {grid-template-columns:minmax(0,1fr) 1.375rem; gap:.65rem; padding-block:1.1rem}
+    .text {grid-column:1/-1}
+    svg {grid-area:1/2}
+    .technical {margin-left:0; padding:1rem}
+    .text strong {font-size:1.1rem}
+  }
+</style>

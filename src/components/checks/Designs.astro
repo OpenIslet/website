@@ -1,0 +1,43 @@
+---
+import { designCatalog as d } from '../../data/checks';
+const published = d.registry_open_core_public_families_count + d.reference_family_count;
+const keys = {
+  required_base:'Required', forbidden:'Excluded', optional_module_only:'Optional component',
+  route_conditional_only:'Depends on delivery method', route_conditional_and_optional_module:'Delivery method and optional component',
+  v090_candidate_extra_only:'Additional candidate checks', unclassified_in_arm_record:'Undecided'
+};
+---
+<p class="lead-in">The Blueprint lists {published} designs. We also track {d.registry_open_staged_followons_count} proposed variations, making {d.total_arms} records here. Each version has its own evidence and requirements.</p>
+<div class="families">
+  {['Open designs', 'Reference designs'].map((title,i) => (
+    <div>
+      <h3>{title}</h3>
+      <p>{i ? d.registry_reference_core_count + ' core designs and ' + d.registry_reference_staged_count + ' research concepts.' : d.registry_open_core_public_families_count + ' published designs and ' + d.registry_open_staged_followons_count + ' proposed variations.'}</p>
+      {(i ? d.reference_family : d.open_family).map(arm=> (
+        <details class="fold">
+          <summary>{arm.canonical_id}</summary>
+          <div class="inside">
+            <p>{arm.tier_label} · {arm.stage_label}</p>
+            <dl class="facts">
+              <div><dt>Current product</dt><dd>{arm.product_id}</dd></div>
+              <div><dt>Delivery options</dt><dd>{arm.allowed_routes.join(', ')} · Default {arm.home_route}</dd></div>
+              {arm.licence_status && <div><dt>Licensing</dt><dd>{arm.licence_status}</dd></div>}
+              {arm.gating_condition && <div><dt>Conditions</dt><dd>{arm.gating_condition}</dd></div>}
+              {arm.archival_non_interchangeable_product_id && <div><dt>Archived separately</dt><dd>{arm.archival_non_interchangeable_product_id}</dd></div>}
+              {arm.track2_v2_arm_id_is_null && <div><dt>Separate identity</dt><dd>There is no Track 2 version 2 identifier. This record stays separate.</dd></div>}
+              {arm.v090_hygiene_candidate_id && <div><dt>Separate candidate</dt><dd>{arm.v090_hygiene_candidate_id}</dd></div>}
+              {d.non_interchangeable_identity_boundaries.filter(bound=>bound.canonical_id===arm.canonical_id).map(bound=><div><dt>Version rule</dt><dd>{String(bound.rule)}</dd></div>)}
+            </dl>
+            <ul>{Object.entries(arm.gate_counts_27).map(([key,value])=><li>{keys[key as keyof typeof keys]} · {value}</li>)}</ul>
+          </div>
+        </details>
+      ))}
+    </div>
+  ))}
+</div>
+<style>
+  .families {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.25rem}
+  h3 {font-size:1.2rem; font-weight:600; letter-spacing:-.02em}
+  h3+p {font-size:.96rem; color:var(--body); margin:.25rem 0 1rem}
+  @media(max-width:42em){.families{grid-template-columns:minmax(0,1fr)}}
+</style>

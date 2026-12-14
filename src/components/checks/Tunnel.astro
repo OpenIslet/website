@@ -1,0 +1,335 @@
+---
+import { count, initial, focus, pct, tube } from './geometry';
+import { checksSnapshot, studyDenominators, unresolvedLiveConcerns, whereModelsMiss } from '../../data/checks';
+
+const chambers = [
+  ['Idea', 'What should the cells do?', 'The aim is to replace the insulin-making cells lost in type 1 diabetes. They need to respond when blood sugar rises and ease off when it falls.', 'Explore the designs', '#design-families'],
+  ['Evidence', 'What did the studies actually measure?', 'Our evidence graph links ' + studyDenominators.ceg_studies.toLocaleString('en-US') + ' research records. We check who was studied and whether the results apply to this design.', 'Explore the evidence graph', '/ceg'],
+  ['Screening', 'Which ideas need a closer look?', 'A design can look promising on paper and still rely on missing evidence. We flag those gaps before anyone draws a conclusion.', 'See the missing evidence', '#missing-withheld'],
+  ['DNA', 'Could both safety switches fail together?', 'The switches share a stretch of DNA that controls when they turn on. A single fault there could affect both.', 'See the shared risk', '#clm-s4-p0-4-pgk1-shared-promoter'],
+  ['Proteins', 'Would a protein work as intended?', 'A computer can suggest how a protein might fold. A predicted shape alone cannot tell us whether it will do its job in a cell.', 'See what is still missing', '#missing-withheld'],
+  ['Tissue', 'Can oxygen reach the centre?', 'Outer cells use oxygen first. An average for the whole cluster can hide a shortage in the middle.', 'Explore oxygen supply', '/future#fig-o2-h'],
+  ['People', 'How might the immune system react?', 'Some designs could still trigger an immune attack. We need evidence from human immune cells to judge that risk.', 'See the open question', '#clm-s4-hold-gate52-openn'],
+  ['AI checks', 'When should we set an AI result aside?', 'CellGemma missed the targets set before testing. We’ve left its predictions out of the design comparison.', 'See the benchmark', '#clm-s4-emp-cellgemma-step0'],
+  ['Review', 'What might a second look reveal?', 'Reviewers found errors in how earlier studies were read. We keep all ' + whereModelsMiss.original_misses_logged + ' original mistakes on record so you can see what changed.', 'Read the case notes', '#where-models-miss'],
+  ['Odds', 'What do the odds mean?', 'The estimate assumes the lab checks succeed. It asks whether any design and delivery method could clear all four hurdles. It cannot predict a patient’s outcome.', 'See the current model estimates', '/blueprint#open-odds'],
+  ['Lab tests', 'What would a lab need to measure?', 'One question is how fast insulin output falls after a signal to stop. Models can agree at halfway and give very different answers later.', 'Compare the simulations', '#insulin-timing'],
+];
+if (count !== chambers.length) throw new Error('Each chamber needs a caption');
+const {cells, paths} = tube(focus(initial));
+// Each callout points to the enlarged illustration. Leave room for neighbours
+// even when the first or last chamber expands at the edge of the tube.
+const annotations = [
+  'First blueprint · Islet-1',
+  studyDenominators.ceg_studies.toLocaleString('en-US') + ' research records',
+  'Evidence gaps',
+  'Shared DNA control',
+  'Predicted shape',
+  'Oxygen supply',
+  'Human immune response',
+  'CellGemma · results withheld',
+  whereModelsMiss.retrospective_cases.length + ' past cases',
+  'Conditional estimate',
+  'Proposed measurements',
+].map((label,i)=>{
+  const cell = tube(focus(i)).cells[i];
+  const x = cell.x + cell.w/2;
+  const side = i<initial ? 1 : -1;
+  return { label, x, side };
+});
+const number = (i: number) => String(i + 1).padStart(2, '0');
+---
+
+<section class="stage" aria-labelledby="checks-title" id="check-0">
+  <div class="container">
+    <h1 id="checks-title"><span class="identity">Check-0</span><span class="dash"> — </span><span class="subtitle">Pre-lab testing for biology</span></h1>
+    <p class="intro">A computer can prove a theorem, but it can’t prove a biological design will work. Check-0 is our open, modular Stage‑0 framework for catching critical flaws before lab testing, starting with Islet‑1.</p>
+
+    <div class="limits" role="note">
+      <p>{checksSnapshot.epistemic_notice.split('. ')[0]}.</p>
+      <p>No release authority <span>·</span> <b>+{checksSnapshot.live_odds_delta_pp.toFixed(2)} pp</b> odds impact</p>
+    </div>
+    <div class="machine">
+      <div class="loop top" aria-hidden="true"><span>New research updates the checks</span></div>
+      <div class="pipe">
+        <svg viewBox="0 0 1280 272" class="diagram" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="glass" x2="0" y2="1">
+              <stop stop-color="#143754"/><stop offset=".07" stop-color="#255578"/>
+              <stop offset=".22" stop-color="#143553"/><stop offset=".5" stop-color="#071e36"/>
+              <stop offset=".88" stop-color="#14334e"/><stop offset="1" stop-color="#0b2036"/>
+            </linearGradient>
+            <radialGradient id="aura"><stop stop-color="#5ad6ff" stop-opacity=".46"/><stop offset="1" stop-color="#3bade8" stop-opacity="0"/></radialGradient>
+            <linearGradient id="beam" x2="0" y2="1">
+              <stop stop-color="#f9ab27" stop-opacity="0"/><stop offset=".5" stop-color="#ffb744" stop-opacity=".42"/>
+              <stop offset="1" stop-color="#f9ab27" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          {paths.map((d,i) => (
+            <path d={d} data-wall fill={i ? 'none' : 'url(#glass)'} stroke={i === 1 ? '#fac770' : '#7ac6f5'}
+              stroke-opacity={i === 0 ? '.65' : i === 1 ? '.36' : '.24'}
+              stroke-width={i < 3 ? '1.5' : '1'} stroke-dasharray={i===2 ? '1 8' : undefined}/>
+          ))}
+          <rect width="1280" height="25" y="123.5" fill="url(#beam)"/>
+          <path d="M0 136H1280" stroke="#ffc357" stroke-width="3"/>
+          <path d="M0 136H1280" stroke="#ffeec5" stroke-width="1"/>
+          {cells.slice(0,-1).map(c => <image data-ring href="/checks/ring.webp" width="100" height="100" preserveAspectRatio="none" transform={c.join}/>)}
+          {cells.map((c,i) => (
+            <g data-art transform={c.art}>
+              <circle cx="50" cy="50" r="53" fill="url(#aura)"/>
+              <image href={'/checks/' + number(i) + '.webp'} width="100" height="100"/>
+            </g>
+          ))}
+          {annotations.map(({label,x,side},i) => (
+            <g class="annotation" data-note opacity={i===initial?1:0} transform={'translate('+x+' 0)'}>
+              <g transform={'scale('+side+' 1)'}>
+                <path d="M288 63H180C149 63 160 41 141 41H106Q92 41 92 55"/>
+                <circle cx="92" cy="55" r="4"/>
+              </g>
+              <text x={side*302} y="70" text-anchor={side>0?'start':'end'}>{label}</text>
+              {i===initial && <g class="centre">
+                <path d="M293 63H194C160 63 142 136 99 136H19"/>
+                <circle cx="19" cy="136" r="5"/>
+                <text x="308" y="70">Cluster centre</text>
+              </g>}
+            </g>
+          ))}
+        </svg>
+        <div class="stations" role="group" aria-label="Explore the checks. Use the arrow keys to move between stations." hidden>
+          {cells.map((c,i) => (
+            <button type="button" data-station aria-label={number(i) + ' ' + chambers[i][0]}
+              aria-pressed={i===initial?'true':'false'} tabindex={i===initial?0:-1}
+              style={'left:'+pct(c.x)+';width:'+pct(c.w)}>
+              <span class="number">{number(i)}</span>
+              <span class="name">{chambers[i][0]}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="loop bottom" aria-hidden="true"><span>Lab results would guide the next design</span></div>
+    </div>
+
+    <div class="reader">
+      {[-1,1].map(step => (
+        <button hidden class="step" type="button" data-step={step} aria-label={step < 0 ? 'Previous station' : 'Next station'}>
+          <svg height="22" width="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12h16m-7-7 7 7-7 7"/>
+          </svg>
+        </button>
+      ))}
+      <div class="reading" aria-live="polite" aria-atomic="true">
+        {chambers.map(([name,question,copy,link,href],i) => (
+          <div data-reading hidden={initial!==i}>
+            <p class="sr-only">{name}, station {i+1} of {count}</p>
+            <h2>{question}</h2>
+            <p class="answer">{copy}</p>
+            <a href={href}>{link} <span aria-hidden="true">{href.startsWith('#') ? '↓' : '→'}</span></a>
+          </div>
+        ))}
+      </div>
+    </div>
+    <noscript>
+      <details class="guide">
+        <summary>Read all {count} stations</summary>
+        {chambers.map(([name,question,copy,link,href]) => <div><h3>{name} · {question}</h3><p>{copy}</p><a href={href}>{link}</a></div>)}
+      </details>
+    </noscript>
+    <div class="instructions" hidden><div>Choose a station <span class="desktop-tip">or use the arrow keys</span><span class="touch-tip">or swipe to explore</span></div> <span class="separator">·</span> <a href="#unresolved">Jump to {unresolvedLiveConcerns.claims_count} open concerns ↓</a></div>
+  </div>
+</section>
+
+<script>
+  import { count, initial, focus, pct, tube } from './geometry';
+  const root = document.querySelector<HTMLElement>('#check-0')!;
+  const items = <T extends Element>(selector: string) => Array.from(root.querySelectorAll<T>(selector));
+  const buttons = items<HTMLButtonElement>('[data-station]');
+  const notes = items<HTMLElement>('[data-reading]');
+  const labels = items<SVGGElement>('[data-note]');
+  const pipe = root.querySelector<HTMLElement>('.pipe')!;
+  let renderedWidth = pipe.getBoundingClientRect().width;
+  const walls = items<SVGPathElement>('[data-wall]');
+  const rings = items<SVGImageElement>('[data-ring]');
+  const art = items<SVGGElement>('[data-art]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = initial;
+  let weights = focus(initial);
+  let frame = 0;
+
+  function paint() {
+    const {cells, paths} = tube(weights, renderedWidth);
+    walls.forEach((node, i) => node.setAttribute('d', paths[i]));
+    cells.forEach((c,i) => {
+      labels[i].setAttribute('opacity', String(Math.max(0, (weights[i]-.92)/.08)));
+      art[i].setAttribute('transform', c.art);
+      rings[i]?.setAttribute('transform', c.join);
+      buttons[i].style.left = pct(c.x);
+      buttons[i].style.width = pct(c.w);
+    });
+  }
+  function select(index: number, moveFocus = false) {
+    active = (index + count) % count;
+    buttons.forEach((el,i) => {
+      el.setAttribute('aria-pressed', String(i===active));
+      el.tabIndex = i===active ? 0 : -1;
+      notes[i].hidden = i!==active;
+    });
+    if (moveFocus) buttons[active].focus({preventScroll:true});
+    cancelAnimationFrame(frame);
+    const start = performance.now();
+    const from = weights;
+    const target = focus(active);
+    function animate(now: number) {
+      const t = motion.matches ? 1 : Math.min(1, Math.max(0, (now-start)/525));
+      const blend = (1-Math.cos(t*Math.PI))/2;
+      weights = from.map((v,i) => v + blend*(target[i]-v));
+      paint();
+      if (t < 1) frame = requestAnimationFrame(animate);
+    }
+    animate(start);
+  }
+  buttons.forEach((el,i) => el.addEventListener('click', () => select(i)));
+  const group = root.querySelector<HTMLElement>('.stations')!;
+  group.addEventListener('keydown', event => {
+    const next: Record<string,number> = { ArrowRight: active+1, ArrowLeft: active-1, Home:0, End:count-1 };
+    if (event.key in next) {
+      event.preventDefault();
+      select(next[event.key],true);
+    }
+  });
+  let start: Touch | undefined;
+  group.addEventListener('touchstart', e => { start = e.touches.length===1 ? e.touches[0] : undefined; }, {passive:true});
+  group.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX-start.clientX;
+    if (Math.abs(dx)>40 && Math.abs(dx)>2*Math.abs(e.changedTouches[0].clientY-start.clientY)) select(active+(dx>0?-1:1));
+    start = undefined;
+  }, {passive:true});
+  items<HTMLButtonElement>('[data-step]').forEach(b => {
+    b.hidden = false;
+    b.addEventListener('click', () => select(active+Number(b.dataset.step)));
+  });
+  new ResizeObserver(([entry])=>{
+    renderedWidth = entry.contentRect.width;
+    paint();
+  }).observe(pipe);
+  group.hidden = false;
+  root.querySelector<HTMLElement>('.instructions')!.hidden = false;
+</script>
+<style>
+  .stage {
+    color: #f4f8ff;
+    background:
+      linear-gradient(to right, #669aca09 1px, transparent 1px) center/2.5rem 2.5rem,
+      linear-gradient(#669aca09 1px, transparent 1px) center/2.5rem 2.5rem,
+      radial-gradient(ellipse at 50% 42%, #1b4e7166, transparent 56%),
+      linear-gradient(170deg, #0b2139 0%, #061629 54%, #030e1d);
+    text-align: center;
+    padding-block: clamp(1.8rem, 2.35vw, 2.5rem) .9rem;
+  }
+  h1 {font-size: clamp(2.25rem, 3.45vw, 3.1rem); font-weight:600; line-height:1.15; letter-spacing:-.04em; color:inherit}
+  .identity {color:#92e6ff; display:inline-block; font:500 .7em var(--mono); letter-spacing:-.05em; border:1px solid #4b8ca7; background:#103149; padding:.1em .4em .14em; border-radius:.32em; vertical-align:.09em}
+  .subtitle {font-weight:600}
+  .limits {font-size:.935rem; line-height:1.45; margin:.85rem auto 0; color:#c1d5e8; text-wrap:balance}
+  .limits p+p {margin-top:.15rem; color:#ffdb95; font-weight:500}
+  .limits span {padding-inline:.3rem}
+  .limits b {font:500 .95em var(--mono)}
+  .dash {color:#6293b6; font-weight:400}
+  .intro {font-size:clamp(1.05rem,1.3vw,1.2rem); line-height:1.5; color:#d4e5f5; max-width:54rem; margin:.875rem auto 0; text-wrap:balance}
+  .machine {position:relative; margin:2.05rem auto 1.95rem; container-type:inline-size}
+  .loop {position:absolute; inset-inline:0; color:#82c9ff; height:calc((100% - 3rem)/2); pointer-events:none; border-inline:1.25px solid; display:flex; justify-content:center; line-height:1.2}
+  .top {align-items:start;top:0; border-top:1.25px solid; border-radius: clamp(1.5rem,4vw,3.75rem) clamp(1.5rem,4vw,3.75rem) 0 0}
+  .bottom {bottom:0; color:#69e1cf; border-bottom:1.25px solid; align-items:end; height:calc((100% + 3rem)/2); border-radius: 0 0 clamp(1.5rem,4vw,3.75rem) clamp(1.5rem,4vw,3.75rem)}
+  .loop span {display:block; padding:0 1rem; background:#0c2139; border-radius:.35rem; font-size:clamp(.8rem,1.24vw,1.0625rem); font-weight:500; transform:translateY(-55%)}
+  .bottom span {transform:translateY(55%); background:#08182c}
+  .loop::before,.loop::after {content:''; position:absolute; width:.45rem; height:.45rem; border-left:2px solid; border-bottom:2px solid; transform: translateY(-60%) rotate(45deg); left:15%}
+  .loop::after {left:auto; right:15%}
+  .bottom::before,.bottom::after {transform:translateY(60%) rotate(45deg)}
+  .pipe {position:relative; padding-block:.6rem 4.55rem}
+  .diagram {display:block; width:100%; overflow:visible}
+  .annotation {color:#86e5f8; font:500 21px var(--sans)}
+  .annotation .centre {color:#ffdf91}
+  .annotation path,.annotation circle {fill:none; stroke:currentColor; stroke-width:1.7}
+  .annotation circle {fill:#071e36}
+  .annotation text {fill:currentColor}
+  .stations {position:absolute; inset:.6rem 0 1.6rem; touch-action:pan-y pinch-zoom}
+  button {font:inherit; cursor:pointer; background:none; color:inherit; border:0; padding:0}
+  .stage :is(a,button,summary):focus-visible {outline:3px solid #ffe18a; outline-offset:2px}
+  .stations button {position:absolute; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:end; border-radius:.7rem; line-height:1.15; gap:.22rem; padding-bottom:5.8cqw; transition:background .2s}
+  .stations button:hover {background:linear-gradient(transparent 18%, #79c7ff22, transparent 90%)}
+  .name {font-size:clamp(.8rem,1.19cqw,1rem); font-weight:500; white-space:nowrap}
+  .number {font-family:var(--mono); font-size:clamp(.72rem,1cqw,.875rem); color:#9bdcff}
+  .stations button[aria-pressed="true"] {color:#ffda80; padding-bottom:0}
+  .stations button[aria-pressed="true"] .name {font-size:clamp(1.1rem,1.82cqw,1.55rem); font-weight:600}
+  .stations button[aria-pressed="true"] .number {font-size:1rem; color:inherit}
+  .reader {margin:auto; max-width:54rem; display:grid; gap:1rem; align-items:center; grid-template-columns:auto minmax(0,1fr) auto}
+  .step {display:grid; place-items:center; width:3.1rem; height:3.1rem; border:1px solid #6585a3; border-radius:50%; background:#102a43; grid-row:1}
+  .step:first-child {grid-column:1}
+  .step:first-child svg {transform:rotate(180deg)}
+  .step:nth-child(2) {grid-column:3}
+  .step:hover {color:#0c2338; background:#a3dcff}
+  .reading {grid-column:2; grid-row:1}
+  .reading h2 {font-size:clamp(1.6rem,2.35vw,2.25rem); line-height:1.13; font-weight:600; letter-spacing:-.029em; color:inherit; text-wrap:balance}
+  .answer {color:#d4e5f5; font-size:clamp(1.03rem,1.35vw,1.2rem); margin:.65rem auto .25rem; max-width:39rem; line-height:1.48; text-wrap:balance; min-height:3em}
+  .stage a {color:#85e6fa; text-decoration:none; font-weight:500; display:inline-flex; gap:.4rem; align-items:center; min-height:2.75rem}
+  .stage a:hover {text-decoration:underline}
+  .instructions {color:#acbfd4; font-size:.9375rem; margin:.35rem auto 0; display:flex; align-items:center; justify-content:center; gap:.8rem; border-top:1px solid #9ecae32c; width:fit-content; padding-inline:1.5rem; padding-top:.45rem}
+  .instructions a {color:#fff}
+  .touch-tip {display:none}
+  @media (pointer:coarse) {
+    .desktop-tip {display:none}
+    .touch-tip {display:inline}
+  }
+  .guide {padding:1rem; text-align:left}
+  .guide summary {cursor:pointer}
+  .guide h3 {color:inherit; margin-top:1rem}
+  @media (max-width:66em) {
+    .machine {margin-inline:-.5rem}
+    .name {font-size:1.23cqw}
+    .stations button {padding-bottom:4.4cqw}
+  }
+  @media (max-width:53em) {
+    .annotation {display:none}
+    .stage {padding-block:1.85rem 1rem}
+    h1 {font-size:1.85rem}
+    .limits {font-size:.86rem}
+    .limits p+p {margin-top:.35rem}
+    .subtitle {display:block; font-size:clamp(1.35rem,4.9vw,1.85rem); letter-spacing:-.024em; margin-top:.3rem}
+    .dash {position:absolute; clip-path:inset(50%)}
+    .intro {font-size:1rem; max-width:33rem}
+    .pipe {padding-block:1.7rem 5.45rem}
+    .stations button {padding-bottom:.85rem}
+    .stations button[aria-pressed="true"] {padding-bottom:.15rem}
+    .stations button[aria-pressed="false"] .name {display:none}
+    .stations button[aria-pressed="true"] .name {font-size:1.05rem}
+    .stations button[aria-pressed="true"] .number {font-size:.875rem}
+    .number {font-size:clamp(.68rem,2.95vw,.875rem)}
+    .loop span {padding-inline:.5rem}
+    .loop::before {left:7%}
+    .loop::after {right:7%}
+    .step {width:2.75rem; height:2.75rem}
+    .instructions {padding-inline:0; gap:.45rem; font-size:.875rem}
+  }
+  @media (max-width:39em) {
+    .reader {position:relative; display:block}
+    .reading h2 {min-height:2.3em; display:grid; align-content:center; font-size:clamp(1.4rem,5.9vw,1.65rem); padding-inline:2.8rem}
+    .step {position:absolute; top:calc(1.15 * clamp(1.4rem,5.9vw,1.65rem) - 1.375rem)}
+    .step:nth-child(2) {right:0}
+    .answer {margin-top:.75rem; font-size:1rem; min-height:3em; padding-inline:.15rem}
+    .instructions {display:block; width:100%; padding-top:.75rem}
+    .instructions .separator {display:none}
+    .instructions a {display:flex; justify-content:center; font-size:1rem}
+    .loop span {font-size:clamp(.72rem,3.35vw,.9rem)}
+    .stage {padding-top:1.35rem}
+    .limits {font-size:.85rem; margin-top:.7rem}
+    .name {font-size:1rem}
+    .reader {margin-inline:-.25rem}
+    .machine {margin-top:1.8rem}
+  }
+  @media(max-width:23em) {
+    .stations button[aria-pressed="true"] .name {font-size:.85rem}
+    .loop span {padding-inline:.22rem}
+    .loop::after, .loop::before {display:none}
+    .reading h2 {font-size:1.26rem}
+    .step {top:calc(1.15 * 1.26rem - 1.375rem)}
+  }
+</style>
