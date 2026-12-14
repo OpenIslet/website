@@ -38,12 +38,15 @@ const openStagedAtgG28aPhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28
 const openStagedAtgAePhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
 const openStagedAtgG28aAePhi025Exact = oddsPortfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct.toFixed(2);
 
-// Segregated conditional Class-0 six-arm research scenario (IIP-0085 / DEC-169 / GATE-COMP-6x6-OPEN; active baselines unchanged)
+// Staged Class-0 six-arm Open headline & boundaries (IIP-0085 / DEC-169 / GATE-COMP-6x6-OPEN; central φ = 0.25 matching Reference headline)
 const open80ModStrictExact = oddsPortfolioScenarios.open80Class0SixArmStrictModularPct.toFixed(2);
 const open80ModCentralExact = oddsPortfolioScenarios.open80Class0SixArmCentralModularPct.toFixed(2);
+const open80ModCentralWhole = wholePercent(oddsPortfolioScenarios.open80Class0SixArmCentralModularPct);
+const open80LockCentralExact = oddsPortfolioScenarios.open80Class0SixArmCentralLockedPct.toFixed(2);
 const open80LockIndepExact = oddsPortfolioScenarios.open80Class0SixArmIndepSixHomeLockPct.toFixed(2);
 const open80WmPwFlexExact = oddsPortfolioScenarios.open80Class0SixArmFlexWmPwPct.toFixed(2);
 const open80SixHomePwCeExact = oddsPortfolioScenarios.open80Class0SixArmSixHomePwCounterexamplePct.toFixed(2);
+const open80FiveArmCentralExact = oddsPortfolioScenarios.open80Class0FiveArmGinsWithheldCentralModularPct.toFixed(2);
 const open80FiveArmModExact = oddsPortfolioScenarios.open80Class0FiveArmGinsWithheldModularPct.toFixed(2);
 const open80FiveArmLockExact = oddsPortfolioScenarios.open80Class0FiveArmGinsWithheldLockedPct.toFixed(2);
 const open80NoAidLowExact = oddsPortfolioScenarios.open80Class0NoAidLockLowPct.toFixed(2);
@@ -117,7 +120,7 @@ const hurdleChipClass = {
                   })}
                 </li>
                 <li class="ot-odd__row">
-                  <span class="ot-odd__lab">Five open designs side by side</span>
+                  <span class="ot-odd__lab">Six open designs side by side</span>
                   <strong class="mono ot-odd__pct">{g.portfolioPct}%</strong>
                   <span class="bar ot-odd__bar ot-odd__bar--all" aria-hidden="true">
                     <span style={`width:${g.portfolioPct}%`}></span>
@@ -145,29 +148,29 @@ const hurdleChipClass = {
         <div class="ot-hero">
           <div class="ot-herohead">
             <div class="ot-herotitle">
-              <p class="ot-k"><strong>Five open designs staged side by side</strong></p>
-              <p class="ot-herosub">Three specified core open designs plus two follow-ons across four drug-free routes · same central model setting as the reference designs (about {mainHeadlineWhole}%).</p>
+              <p class="ot-k"><strong>Six open designs staged side by side</strong></p>
+              <p class="ot-herosub">Three specified core open designs plus three staged follow-ons across six drug-free routes · same central model setting as the reference designs (about {mainHeadlineWhole}%).</p>
             </div>
-            <p class="ot-big mono"><span class="ot-about">about</span> {openStagedPhi025Whole}% <span class="ot-mod">(modular · zero-drug)</span></p>
+            <p class="ot-big mono"><span class="ot-about">about</span> {open80ModCentralWhole}% <span class="ot-mod">(modular · zero-drug)</span></p>
           </div>
-          <span class="ot-herobar" aria-hidden="true"><span style={`width:${openStagedPhi025Whole}%`}></span></span>
+          <span class="ot-herobar" aria-hidden="true"><span style={`width:${open80ModCentralWhole}%`}></span></span>
 
           <dl class="ot-stats">
             <div>
-              <dt>Staged 5-design headline</dt>
-              <dd class="mono"><strong>{openStagedPhi025Exact}%</strong> <span>{openStagedPhi050Exact}% stricter · {openStagedPhi050LockExact}% stricter locked</span></dd>
+              <dt>Staged 6-design headline</dt>
+              <dd class="mono"><strong>{open80ModCentralExact}%</strong> <span>{open80ModStrictExact}% stricter · {open80LockIndepExact}% stricter locked</span></dd>
+            </div>
+            <div>
+              <dt>Without stomach option (5)</dt>
+              <dd class="mono"><strong>{open80FiveArmCentralExact}%</strong> <span>{open80FiveArmModExact}% stricter · prior 5-design baseline {openStagedPhi025Exact}%</span></dd>
             </div>
             <div>
               <dt>Specified core (3)</dt>
               <dd class="mono"><strong>{openCorePhi025Exact}%</strong> <span>{openCorePhi050Exact}% stricter · {openNoXPhi025Exact}% / {openNoXPhi050Exact}% without Open-C</span></dd>
             </div>
             <div>
-              <dt>Post-release cell-function sensitivity</dt>
-              <dd class="mono"><strong>{openStagedG28aPhi025Exact}%</strong> <span>Zero-drug · paired with reference {mainPostG28aExact}% sensitivity</span></dd>
-            </div>
-            <div>
-              <dt>Optional 1-day drug reset</dt>
-              <dd class="mono"><strong>{openStagedAtgPhi025Exact}%</strong> <span>{openStagedAtgAePhi025Exact}% downside ({openStagedAtgG28aPhi025Exact}% / {openStagedAtgG28aAePhi025Exact}% cell-function)</span></dd>
+              <dt>Pairwise &amp; stress bounds</dt>
+              <dd class="mono"><strong>{open80WmPwFlexExact}%</strong> <span>Flexible only · {open80SixHomePwCeExact}% 6-home · {open80NoAidLowExact}%–{open80NoAidHighExact}% no-pump</span></dd>
             </div>
           </dl>
         </div>
@@ -211,31 +214,31 @@ const hurdleChipClass = {
         </div>
 
         <p class="ot-rule">
-          Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The about {openStagedPhi025Whole}% headline uses the same central shared-biology coupling (&phi; = 0.25) as the about {mainHeadlineWhole}% reference headline; stricter coupling (&phi; = 0.50) gives {openStagedPhi050Exact}% staged and {openCorePhi050Exact}% for the three specified core designs.
+          Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The about {open80ModCentralWhole}% staged headline ({open80LockCentralExact}% six-home locked) uses the same central shared-biology coupling (&phi; = 0.25) as the about {mainHeadlineWhole}% reference headline; stricter coupling (&phi; = 0.50) gives {open80ModStrictExact}% across six staged open designs ({open80FiveArmModExact}% without the stomach-derived option), {openStagedPhi050Exact}% on the prior five-design baseline ({openStagedPhi025Exact}% central; {openStagedPhi050LockExact}% stricter locked), and {openCorePhi050Exact}% for the three specified core designs.
         </p>
 
         <div class="ot-notes">
-          <p><strong>How this compares to reference designs.</strong> At the same central setting, five staged open designs reach {openStagedPhi025Exact}% without drugs and six reference designs reach {mainHeadlineExact}%. Under stricter coupling, the five open designs reach {openStagedPhi050Exact}%. At that stricter setting, the earlier three-design model with two routes and no commercial PD-L1 gave {openNoPdl1Phi050Exact}%.</p>
+          <p><strong>How this compares to reference designs.</strong> At the same central setting, six staged open designs reach {open80ModCentralExact}% without drugs ({openStagedPhi025Exact}% on the prior five-design baseline) and six reference designs reach {mainHeadlineExact}%. Under stricter coupling, the six open designs reach {open80ModStrictExact}% ({openStagedPhi050Exact}% prior five-design). At that stricter setting, the earlier three-design model with two routes and no commercial PD-L1 gave {openNoPdl1Phi050Exact}%.</p>
           <p><strong>Zero credit for failed candidates.</strong> The open designs aim to avoid commercial cloaks, CRISPR patents and drug coatings. Four early protein candidates failed our computer stress tests and earn zero credit (GY-041), and our open CRISPR-free editor earns no bonus until lab checks pass.</p>
-          <p><strong>Optional one-day Thymoglobuline.</strong> Adding one low dose of Thymoglobuline is modelled separately as an unvalidated scenario ({openStagedAtgPhi025Exact}% nominal; {openStagedAtgAePhi025Exact}% with side-effect downside). The cited MELD-ATG trial tested native cells in recent-onset T1D—not transplants—with serum sickness in roughly one-third.</p>
-          <p><strong>What still needs testing.</strong> All estimates assume lab safety checks, bench oxygen tests on the optional gas chamber (which never replaces passive pouches, GY-039), and written patent-counsel review all pass. Full receipts, strict sweeps and provisional FTO screening summaries (<a href="/downloads/docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md" download>IIP-0073</a> / <a href="/downloads/docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md" download>IIP-0076</a>) live in the spec and downloads.</p>
+          <p><strong>Optional one-day Thymoglobuline.</strong> Adding one low dose of Thymoglobuline is modelled separately on the prior five-design baseline as an unvalidated scenario ({openStagedAtgPhi025Exact}% nominal; {openStagedAtgAePhi025Exact}% with side-effect downside). The cited MELD-ATG trial tested native cells in recent-onset T1D—not transplants—with serum sickness in roughly one-third.</p>
+          <p><strong>What still needs testing.</strong> All estimates assume lab safety checks, bench oxygen tests on the non-pumped gas chambers (which never replace passive pouches, GY-039), and written patent-counsel review all pass. Full receipts, strict sweeps and provisional FTO screening summaries (<a href="/downloads/docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md" download>IIP-0073</a> · <a href="/downloads/docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md" download>IIP-0076</a> · <a href="/downloads/docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md" download>IIP-0085</a>) live in the spec and downloads.</p>
         </div>
       </div>
 
       <div class="card ot-research" id="open80-research">
         <div class="ot-research__head">
           <div>
-            <p class="eyebrow">Conditional research scenario · IIP-0085 (active baselines unchanged)</p>
-            <h3 class="h3">Six open designs — conditional Class-0 research model</h3>
+            <p class="eyebrow">Model boundaries &amp; blind-review caveats · IIP-0085</p>
+            <h3 class="h3">What moves the six-design Open headline below the eighty-percent target</h3>
           </div>
-          <span class="chip chip--warn">+0.00 pp lab credit</span>
+          <span class="chip chip--warn">Pre-lab model · +0.00 pp lab credit</span>
         </div>
         <p class="ot-research__lead">
-          Published Open baselines stay at {openStagedPhi025Exact}% central ({openStagedPhi050Exact}% stricter; {openCorePhi050Exact}% core). Separately, a conditional six-arm, six-route research scenario adds an unproven stomach-derived option (held at zero active credit under GY-036) and updated shared-failure assumptions with no anti-rejection or graft drugs while leaving native intracellular CD59 untouched.
+          The staged {open80ModCentralExact}% central ({open80ModStrictExact}% stricter) six-design headline adds an unproven stomach-derived option (held at zero wet-lab credit under GY-036) and updated shared-failure assumptions across six drug-free routes while keeping native intracellular CD59 untouched. Prior five-design ({openStagedPhi025Exact}% central / {openStagedPhi050Exact}% stricter) and core three-design ({openCorePhi025Exact}% / {openCorePhi050Exact}%) baselines stay visible above.
         </p>
         <dl class="ot-research__stats">
           <div>
-            <dt>Six-arm research (strict)</dt>
+            <dt>Six-arm (stricter &amp; locked)</dt>
             <dd class="mono"><strong>{open80ModStrictExact}%</strong> <span>{open80ModCentralExact}% central · {open80LockIndepExact}% independent 6-home</span></dd>
           </div>
           <div>
@@ -244,7 +247,7 @@ const hurdleChipClass = {
           </div>
           <div>
             <dt>Five-arm (no stomach option)</dt>
-            <dd class="mono"><strong>{open80FiveArmModExact}%</strong> <span>{open80FiveArmLockExact}% locked · stomach-derived option stays withheld</span></dd>
+            <dd class="mono"><strong>{open80FiveArmModExact}%</strong> <span>{open80FiveArmCentralExact}% central · {open80FiveArmLockExact}% stricter locked</span></dd>
           </div>
           <div>
             <dt>No extra pump benefit &amp; floor</dt>

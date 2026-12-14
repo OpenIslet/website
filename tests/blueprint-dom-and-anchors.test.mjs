@@ -249,9 +249,11 @@ test('/blueprint visibly renders sticky .subnav, Open dot-matrix, Best for/Main 
   );
   assert.equal(openHurdleBars.length, 4, '/blueprint #open-odds must visibly render 4 active Open-S hurdle bars');
 
-  assert.ok(html.includes('69.94%'), '/blueprint must render apples-to-apples 69.94% Open staged headline');
+  assert.ok(html.includes('82.91%'), '/blueprint must render apples-to-apples 82.91% (about 83%) Open staged headline');
+  assert.ok(html.includes('81.40%'), '/blueprint must keep stricter 81.40% Open 6-arm staged figure visible');
+  assert.ok(html.includes('69.94%'), '/blueprint must keep prior 69.94% Open 5-design baseline visible');
   assert.ok(html.includes('63.71%'), '/blueprint must keep stricter 63.71% Open locked core visible');
-  assert.ok(html.includes('66.87%'), '/blueprint must keep stricter 66.87% Open staged figure visible');
+  assert.ok(html.includes('66.87%'), '/blueprint must keep stricter 66.87% Open prior 5-design baseline visible');
 });
 
 test('/blueprint/reference visibly renders sticky .subnav, all 6 design switchers, #designs dot-matrix, #odds, and #edits', (t) => {

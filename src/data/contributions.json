@@ -2395,8 +2395,8 @@
     "id": "IIP-0085",
     "date": "2026-12-14",
     "decided": "2026-12-14",
-    "title": "Open80 Class-0 six-arm conditional research model, compatibility frontier & readout guards",
-    "summary": "Maps a conditional six-arm, six-route drug-free research scenario (81.40% strict / 82.91% central; 79.51% without the unproven stomach-derived option) while keeping published Open baselines unchanged, adds a 12-stage exact verifier with pairwise counterexamples, and establishes knockout readout and compatibility guards.",
+    "title": "Open80 Class-0 six-arm staged Open headline (83% modular), compatibility proofs & readout guards",
+    "summary": "Raises the staged zero-drug Open computational headline to 82.91% (~83% central; 81.40% stricter; 79.51% stricter without the stomach-derived option) while preserving prior 5-design (69.94%), core 3-design (63.71%) and Reference (73.52%) baselines, adds a 12-stage exact verifier, and establishes knockout readout guards.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -2415,7 +2415,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Published the conditional six-arm Class-0 research scenario separately from unchanged Open baselines (+0.00 pp lab credit), added a 12-stage offline verifier covering 82,215 fixed graphs, pairwise counterexamples, and 39 stress tests, and added GATE-COMP-6x6-OPEN readout guards for DDIT3 and IAPP knockouts."
+      "note": "Updated the staged Open computational headline to 82.91% (~83% central / 81.40% stricter; +0.00 pp lab credit) with prior 69.94% and 63.71% baselines and blind-review caveats shown alongside, added a 12-stage offline verifier covering 82,215 fixed graphs and 39 stresses, and added GATE-COMP-6x6-OPEN knockout readout guards."
     }
   }
 ]

@@ -301,14 +301,20 @@ export interface PortfolioScenarios {
   track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct: number;
   /** IIP-0085 conditional Class-0 six-arm research scenario strict modular (phi = 0.50; active baselines unchanged). */
   open80Class0SixArmStrictModularPct: number;
-  /** IIP-0085 conditional Class-0 six-arm research scenario central modular (phi = 0.25). */
+  /** IIP-0085 conditional Class-0 six-arm research scenario central modular (phi = 0.25, staged Open headline). */
   open80Class0SixArmCentralModularPct: number;
+  /** IIP-0085 conditional Class-0 six-arm central six-home pairing lock (phi = 0.25). */
+  open80Class0SixArmCentralLockedPct: number;
+  /** IIP-0085 conditional Class-0 six-arm central flexible-routing pairwise lower bound (phi = 0.25). */
+  open80Class0SixArmCentralFlexWmPwPct: number;
   /** IIP-0085 conditional Class-0 six-arm independent six-home pairing lock (phi = 0.50). */
   open80Class0SixArmIndepSixHomeLockPct: number;
   /** IIP-0085 conditional Class-0 six-arm flexible-routing pairwise lower bound (WM-PW, 6x6 only). */
   open80Class0SixArmFlexWmPwPct: number;
   /** IIP-0085 feasible pairwise-constrained six-home counterexample (0 pair residue). */
   open80Class0SixArmSixHomePwCounterexamplePct: number;
+  /** IIP-0085 five-arm comparator withholding Auto-GINS-Open under GY-036(3) central modular (phi = 0.25). */
+  open80Class0FiveArmGinsWithheldCentralModularPct: number;
   /** IIP-0085 five-arm comparator withholding Auto-GINS-Open under GY-036(3) modular (phi = 0.50). */
   open80Class0FiveArmGinsWithheldModularPct: number;
   /** IIP-0085 five-arm comparator withholding Auto-GINS-Open under GY-036(3) five-home lock (phi = 0.50). */
@@ -495,9 +501,12 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct ?? 70.96, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct'),
   open80Class0SixArmStrictModularPct: percent(rawScenarios?.open80Class0SixArmStrictModularPct ?? 81.40, 'portfolioScenarios.open80Class0SixArmStrictModularPct'),
   open80Class0SixArmCentralModularPct: percent(rawScenarios?.open80Class0SixArmCentralModularPct ?? 82.91, 'portfolioScenarios.open80Class0SixArmCentralModularPct'),
+  open80Class0SixArmCentralLockedPct: percent(rawScenarios?.open80Class0SixArmCentralLockedPct ?? 81.67, 'portfolioScenarios.open80Class0SixArmCentralLockedPct'),
+  open80Class0SixArmCentralFlexWmPwPct: percent(rawScenarios?.open80Class0SixArmCentralFlexWmPwPct ?? 81.83, 'portfolioScenarios.open80Class0SixArmCentralFlexWmPwPct'),
   open80Class0SixArmIndepSixHomeLockPct: percent(rawScenarios?.open80Class0SixArmIndepSixHomeLockPct ?? 80.12, 'portfolioScenarios.open80Class0SixArmIndepSixHomeLockPct'),
   open80Class0SixArmFlexWmPwPct: percent(rawScenarios?.open80Class0SixArmFlexWmPwPct ?? 80.42, 'portfolioScenarios.open80Class0SixArmFlexWmPwPct'),
   open80Class0SixArmSixHomePwCounterexamplePct: percent(rawScenarios?.open80Class0SixArmSixHomePwCounterexamplePct ?? 79.31, 'portfolioScenarios.open80Class0SixArmSixHomePwCounterexamplePct'),
+  open80Class0FiveArmGinsWithheldCentralModularPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldCentralModularPct ?? 80.98, 'portfolioScenarios.open80Class0FiveArmGinsWithheldCentralModularPct'),
   open80Class0FiveArmGinsWithheldModularPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldModularPct ?? 79.51, 'portfolioScenarios.open80Class0FiveArmGinsWithheldModularPct'),
   open80Class0FiveArmGinsWithheldLockedPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldLockedPct ?? 77.63, 'portfolioScenarios.open80Class0FiveArmGinsWithheldLockedPct'),
   open80Class0NoAidLockLowPct: percent(rawScenarios?.open80Class0NoAidLockLowPct ?? 79.35, 'portfolioScenarios.open80Class0NoAidLockLowPct'),

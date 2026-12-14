@@ -169,7 +169,7 @@ function renderRefStagedTable(registry) {
   ].join('\n');
 }
 
-function renderDualTrackOddsTable(registry) {
+function renderDualTrackOddsTable(registry, iip0085Receipt = null) {
   const odds = registry.odds_snapshot;
   if (!odds?.track1 || !odds?.core_3design_baseline || !odds?.track2_v2_ws7_43_keys_2dp) {
     throw new Error('blueprint_spec_registry.json missing odds_snapshot sections');
@@ -177,10 +177,19 @@ function renderDualTrackOddsTable(registry) {
   const t1 = odds.track1;
   const c3 = odds.core_3design_baseline;
   const t2 = odds.track2_v2_ws7_43_keys_2dp;
+  const lead85 = iip0085Receipt?.final_three_designs?.V4_Lead_A20_CLU;
+  const reg85 = iip0085Receipt?.eligibility_aware_five_regime_comparison?.V4_Lead_A20_CLU;
+  const r485 = iip0085Receipt?.round4_audit_refinements;
+  const open85Row = lead85
+    ? [
+        `| **Open80 Class-0 Staged 6-Arm Open Headline** (\`IIP-0085\` / \`DEC-169\`, *zero-drug*) | Open (\`φ = 0.25\` central / \`0.50\` stricter) | **${pct2(lead85.phi_0p25.modular_pct)}** (central, ~83%) / **${pct2(lead85.phi_0p50.modular_pct)}** (stricter) | ${pct2(lead85.phi_0p25.six_home_lock_pct)} / ${pct2(lead85.phi_0p50.six_home_lock_pct)} (indep. 6-home) | Flexible \`WM-PW\` **${pct2(lead85.phi_0p50.wm_pw_exact_pct)}** vs fixed 6-home counterexample ${pct2(r485.pairwise_constrained_six_home_counterexamples.V4_Lead_A20_CLU.exact_pct)}; 5-arm without \`GY-036\`-held \`Auto-GINS-Open\`: 80.98% central / ${pct2(reg85.regime_1_gins_withheld_gy036_active.modular_pct)} stricter (${pct2(reg85.regime_1_gins_withheld_gy036_active.five_home_lock_pct)} locked); native \`CD59\` unedited (\`B = 0\`); \`+0.00 pp\` lab credit |`,
+      ]
+    : [];
 
   return [
     '| Portfolio / scenario | Track & coupling | Modular | Locked | Sensitivity / scope notes |',
     '| :-- | :-- | :-- | :-- | :-- |',
+    ...open85Row,
     `| **Track 1 Staged 6-Arm Headline** *(Wave-7 benchmark)* | Reference (\`φ = 0.25\`) | **${pct2(t1.staged_6arm_modular_headline_pct)}** | ${pct2(t1.staged_6arm_locked_pct)} | Block-independent cap ceiling ${pct2(t1.staged_6arm_ceiling_pct)}; \`Gate 28-A\` \`H1\` locked at \`${t1.gate28a_h1_allo_locked_pct.toFixed(1)}%\` |`,
     `| **Track 1 Drug-Free-Pouch Simplified Primary** (\`IIP-0072\`) | Reference (\`φ = 0.25\`) | **${pct2(t1.drug_free_simplified_strict_gate28a_modular_pct)}–${pct2(t1.drug_free_simplified_arch1_modular_pct)}** | ${pct2(t1.drug_free_simplified_strict_gate28a_locked_exact_pct)}–${pct2(t1.drug_free_simplified_arch1_locked_exact_pct)} | Strict Gate 28-A to Arch-1; \`<= 3.5 µm\` linear zwitterionic pouch brush, \`INS-L82I\` & pirfenidone retired, \`Design D H2 = 0.92\` held fixed; zero chronic systemic immunosuppression (staged arms B/X/Y/D/Z retain chronic targeted Islet-SHIELD biologic & pre-transplant InvVax; Design A stays strictly drug- and SHIELD-free); post-\`Gate 28-A\` \`H1 88% -> 90%\`: ${pct2(t1.regulated_gate28a_88_to_90_modular_pct)} |`,
     `| **Core 3-Design Baseline** (\`A / B / X\`) | Reference (\`φ = 0.25\`) | **${pct2(c3.modular_pct)}** | ${pct2(c3.locked_pct)} | Common-shock ceiling ${pct2(c3.ceiling_pct)}; strictly invariant across staged waves |`,
@@ -215,12 +224,12 @@ function renderRetiredComponentsTable(registry) {
   ].join('\n');
 }
 
-function renderSpecFromTemplate(template, registry) {
+function renderSpecFromTemplate(template, registry, iip0085Receipt = null) {
   const generators = {
     open_designs_table: () => renderOpenDesignsTable(registry),
     ref_core_table: () => renderRefCoreTable(registry),
     ref_staged_table: () => renderRefStagedTable(registry),
-    dual_track_odds_table: () => renderDualTrackOddsTable(registry),
+    dual_track_odds_table: () => renderDualTrackOddsTable(registry, iip0085Receipt),
     retired_components_table: () => renderRetiredComponentsTable(registry),
   };
   const rendered = template.replace(/<!--gen:(\w+)-->/g, (match, id) => {
@@ -516,7 +525,12 @@ const specPath = join(root, 'src/content/blueprint-spec.md');
 let specText = null;
 if (existsSync(specTemplatePath)) {
   const template = await readFile(specTemplatePath, 'utf8');
-  specText = renderSpecFromTemplate(template, registry);
+  let iip0085Receipt = null;
+  const iip0085Rel = 'data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json';
+  if (manifest.artifacts?.[iip0085Rel]) {
+    iip0085Receipt = JSON.parse(readPublicArtifact(publicBundleDir, manifest, iip0085Rel).toString('utf8'));
+  }
+  specText = renderSpecFromTemplate(template, registry, iip0085Receipt);
   stageWrite(specPath, specText);
   console.log(`staged src/content/blueprint-spec.md from spec-template.md (${specText.trim().split(/\s+/).length} words)`);
 } else if (existsSync(specPath)) {

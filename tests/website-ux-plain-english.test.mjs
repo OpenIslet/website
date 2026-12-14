@@ -194,8 +194,8 @@ test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain En
 
 test('Open comparisons separate the central and stricter settings and identify staged follow-ons', () => {
   const page = read('src/components/OpenTrack.astro');
-  assert.match(page, /central setting[^.]*\{openStagedPhi025Exact\}[^.]*\{mainHeadlineExact\}%\./);
-  assert.match(page, /stricter coupling[^.]*\{openStagedPhi050Exact\}%\. At that stricter setting[^.]*three-design[^.]*two routes[^.]*\{openNoPdl1Phi050Exact\}/);
+  assert.match(page, /central setting[^.]*\{open80ModCentralExact\}[^.]*\{openStagedPhi025Exact\}[^.]*\{mainHeadlineExact\}%\./);
+  assert.match(page, /stricter coupling[^.]*\{open80ModStrictExact\}[^.]*\{openStagedPhi050Exact\}[^.]*\. At that stricter setting[^.]*three-design[^.]*two routes[^.]*\{openNoPdl1Phi050Exact\}/);
   assert.match(page, /const stagedArms = .*group === 'staged'/);
   const codes = (group) => openTrackArmOdds.filter((a) => a.group === group).map((a) => a.code);
   assert.deepEqual(codes('core'), ['Open-S', 'Open-N', 'Open-C']);

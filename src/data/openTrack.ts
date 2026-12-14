@@ -63,7 +63,7 @@ export interface OpenTrackHurdle {
   number: 1 | 2 | 3 | 4;
   hurdleIndex: 0 | 1 | 2 | 3;
   title: string;
-  /** Whole-percent 5-design staged Open portfolio hurdle cap at central coupling (φ = 0.25) from ws7_open80_receipt.json. */
+  /** Whole-percent 6-design staged Open portfolio hurdle cap at central coupling (φ = 0.25) from IIP-0085 receipt. */
   portfolioPct: number;
   badge: string;
   badgeKind: 'shown' | 'partial' | 'unknown';
@@ -138,7 +138,7 @@ export const openTrackHurdles: OpenTrackHurdle[] = [
     number: 1,
     hurdleIndex: 0,
     title: 'Do lab-grown islet cells work as a treatment in people?',
-    portfolioPct: 90,
+    portfolioPct: 96,
     badge: 'Shown in people',
     badgeKind: 'shown',
     plain: 'Yes, once cells survive—under chronic anti-rejection drugs. In Vertex’s interim one-year adult trial, all 12 full-dose completers hit blood-sugar targets with zero severe lows (days 90–365), and 10 stopped insulin. Open donor designs share that post-release clinical anchor, price patient-derived performance lower, and add an open endoderm path.',
@@ -151,7 +151,7 @@ export const openTrackHurdles: OpenTrackHurdle[] = [
     number: 2,
     hurdleIndex: 1,
     title: 'Can open designs stop rejection without anti-rejection drugs?',
-    portfolioPct: 94,
+    portfolioPct: 97,
     badge: 'Untested in people',
     badgeKind: 'unknown',
     plain: 'None of the open designs has been tested in people. In a separate study, Sana’s UP421 donor islets survived for over a year in one person without anti-rejection drugs. UP421 used a proprietary CD47 shield that the open designs leave out.',
@@ -165,7 +165,7 @@ export const openTrackHurdles: OpenTrackHurdle[] = [
     number: 3,
     hurdleIndex: 2,
     title: 'Can the cells survive the autoimmune attack that caused diabetes?',
-    portfolioPct: 90,
+    portfolioPct: 94,
     badge: 'Biggest unknown',
     badgeKind: 'unknown',
     plain: 'This is the hardest step. People with type 1 diabetes carry memory immune cells that still attack new beta cells even when donor flags are hidden (GY-010). Open designs add local calming signals (IL1RN, VTCN1 and FSP1) without commercial cloaks. Four early protein candidates failed computer tests and earn zero credit.',
