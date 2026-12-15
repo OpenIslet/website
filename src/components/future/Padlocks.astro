@@ -1,6 +1,6 @@
 ---
-// The third horizon's three locks, drawn shut and of equal weight: no progress bars and no half-turned keys.
-// Each lock is paired with the lab test that would have to pass first. Every word comes from src/data/future.ts.
+// Keep the existing deep links to the three research questions.
+import RepairIllustration from './RepairIllustration.astro';
 import SciDrawer from './SciDrawer.astro';
 
 interface Lock {
@@ -17,208 +17,107 @@ interface Lock {
 interface Props {
   locks: readonly Lock[];
   labels: { stop: string; scientists: string };
-  /** The small label above a lock's title, made from its number. */
-  labelFor: (n: number) => string;
   /** The words on a study link, made from its PubMed number. */
   sourceFor: (pmid: string) => string;
   /** Builds the address of a study from its PubMed number. */
   studyHref: (pmid: string) => string;
 }
-const { locks, labels, labelFor, sourceFor, studyHref } = Astro.props;
+const { locks, labels, sourceFor, studyHref } = Astro.props;
+const questions = [
+  {
+    title: 'Can we reach the right cells?',
+    summary: 'A treatment would have to reach the pancreas safely and leave other organs alone.',
+    detail: 'How to check targeting',
+  },
+  {
+    title: 'Can we prevent another attack?',
+    summary: 'The immune system could attack new insulin-making cells just as it attacked the original ones.',
+    detail: 'How to test protection',
+  },
+  {
+    title: 'Can enough cells grow?',
+    summary: 'New cells would need a blood supply and the ability to respond quickly as blood sugar changes.',
+    detail: 'How to check cell function',
+  },
+];
 ---
 
-<ol class="locks">
-  {
-    locks.map((l) => (
-      <li class="lock" id={l.id}>
-        <div class="lock__top">
-          <svg class="lock__art" viewBox="0 0 96 112" width="72" height="84" aria-hidden="true" focusable="false">
-            <path class="lock__shackle" d="M27 52V36a21 21 0 0 1 42 0v16" fill="none" stroke-width="10" stroke-linecap="round" />
-            <path class="lock__shine" d="M33.5 50V36a14.5 14.5 0 0 1 8-13" fill="none" stroke-width="3" stroke-linecap="round" />
-            <rect class="lock__body" x="12" y="48" width="72" height="56" rx="10" />
-            <rect class="lock__band" x="12" y="60" width="72" height="6" />
-            <circle class="lock__hole" cx="48" cy="78" r="7.5" />
-            <path class="lock__hole" d="M44.5 80h7l2.5 14h-12z" />
-            <circle class="lock__rivet" cx="21" cy="96" r="2.5" />
-            <circle class="lock__rivet" cx="75" cy="96" r="2.5" />
+<ol class="problems">
+  {locks.map((l) => (
+    <li id={l.id}>
+      <div class="scene">
+        <RepairIllustration scene={l.number as 1 | 2 | 3} />
+      </div>
+      <h4>{questions[l.number - 1].title}</h4>
+      <p class="lead">{questions[l.number - 1].summary}</p>
+      <details class="test">
+        <summary>
+          {questions[l.number - 1].detail}
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m4 7 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" />
           </svg>
-          <div>
-            <p class="lock__k">{labelFor(l.number)}</p>
-            <h4 class="h3 lock__t">{l.title}</h4>
-          </div>
+        </summary>
+        <div class="answer">
+          <p><strong>{l.title.replace(/^Lock \d+ — /, '')}</strong></p>
+          <p>{l.wallSummary}</p>
+          <p><strong>{l.testbedTitle}</strong></p>
+          <p>{l.testbedSummary}</p>
+          <p class="stop"><strong>{labels.stop}</strong> {l.stopRule}</p>
+          <SciDrawer label={labels.scientists} paragraphs={l.science}>
+            {l.pmid && <p><a href={studyHref(l.pmid)} rel="noopener">{sourceFor(l.pmid)}</a></p>}
+          </SciDrawer>
         </div>
-        <p class="lock__s pretty">{l.wallSummary}</p>
-        <details class="bed">
-          <summary>
-            <span class="bed__mark" aria-hidden="true"></span>
-            <span class="bed__t">{l.testbedTitle}</span>
-          </summary>
-          <p class="bed__s pretty">{l.testbedSummary}</p>
-          <p class="lock__stop">
-            <span class="lock__stop-k">{labels.stop}</span>
-            <span class="pretty">{l.stopRule}</span>
-          </p>
-        </details>
-        <SciDrawer label={labels.scientists} paragraphs={l.science}>
-          {l.pmid && (
-            <p>
-              <a class="pmid" href={studyHref(l.pmid)} rel="noopener">
-                {sourceFor(l.pmid)}
-              </a>
-            </p>
-          )}
-        </SciDrawer>
-      </li>
-    ))
-  }
+      </details>
+    </li>
+  ))}
 </ol>
 
 <style>
-  .locks {
+  .problems {
     list-style: none;
     padding: 0;
     display: grid;
-    gap: 1rem;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    column-gap: clamp(1.5rem,4vw,4rem);
+    align-items: start;
   }
-  @media (min-width: 64em) {
-    .locks {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .lock {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-    padding: clamp(1.125rem, 2.4vw, 1.5rem);
-    padding-bottom: 0.25rem;
-    border: 1px solid var(--dark-line);
-    border-radius: 0.75rem;
-    background: var(--dark-panel);
-    color: var(--dark-text);
-    scroll-margin-top: 1rem;
-    overflow-wrap: anywhere;
-  }
-  .lock__top {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .lock__art {
-    flex: none;
-  }
-  .lock__shackle {
-    stroke: #8b9aa6;
-  }
-  .lock__shine {
-    stroke: #c5d1da;
-    opacity: 0.7;
-  }
-  .lock__body {
-    fill: var(--threat);
-  }
-  .lock__band {
-    fill: #d98f24;
-  }
-  .lock__hole {
-    fill: var(--ink);
-  }
-  .lock__rivet {
-    fill: #b97514;
-  }
-  .lock__k {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--threat);
-  }
-  .lock__t {
-    margin-top: 0.125rem;
-    color: #fff;
-    text-wrap: balance;
-  }
-  .lock__s {
-    font-size: 0.9375rem;
-    color: var(--dark-soft);
-  }
-  .bed {
-    border-radius: 0.5rem;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px dashed rgba(255, 255, 255, 0.28);
-  }
-  .bed summary {
+  li {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 0.625rem;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    scroll-margin-top: 6rem;
+  }
+  .scene { margin: 0 auto 1.5rem; width: min(100%, 22rem); }
+  .scene :global(svg) { display: block; width: 100%; }
+  h4 { font-size: clamp(1.25rem,1.5vw,1.5rem); line-height: 1.25; text-wrap: balance; }
+  .lead { margin-block: .7rem 1.2rem; color: var(--body); font-size: 1.0625rem; text-wrap: pretty; }
+  .test { border-top: 1px solid var(--line); }
+  .test > summary {
+    display: flex;
     align-items: center;
-    min-height: 2.75rem;
-    padding: 0.625rem 1rem;
-    cursor: pointer;
+    justify-content: space-between;
+    gap: .5rem;
     list-style: none;
-  }
-  .bed summary::-webkit-details-marker {
-    display: none;
-  }
-  .bed__mark {
-    position: relative;
-    width: 0.75rem;
-    height: 0.75rem;
-    color: #c9d3ff;
-  }
-  .bed__mark::before,
-  .bed__mark::after {
-    content: '';
-    position: absolute;
-    inset: 50% 0 auto 0;
-    height: 2px;
-    margin-top: -1px;
-    border-radius: 1px;
-    background: currentColor;
-  }
-  .bed__mark::after {
-    transform: rotate(90deg);
-  }
-  .bed[open] .bed__mark::after {
-    transform: rotate(0deg);
-  }
-  .bed__t {
+    padding: .85rem 0;
+    cursor: pointer;
+    color: var(--accent);
     font-weight: 600;
-    color: #c9d3ff;
   }
-  .bed__s {
-    padding: 0 1rem;
-    font-size: 0.9375rem;
-    color: var(--dark-soft);
+  .test > summary::-webkit-details-marker { display: none; }
+  .test > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .test[open] > summary svg { transform: rotate(180deg); }
+  .answer { overflow-wrap: anywhere; color: var(--body); display: grid; gap: .625rem; }
+  .answer strong { color: var(--ink); }
+  .stop { background: var(--paper); padding: 1rem; border-radius: .5rem; }
+  .stop strong { display: block; margin-bottom: .25rem; }
+  @media (width < 53rem) {
+    .problems { grid-template-columns: 1fr; row-gap: 1.5rem; }
+    li { grid-row: auto; grid-template-rows: auto; }
+    .scene { max-width: 17rem; margin-bottom: 1rem; }
   }
-  .bed .lock__stop {
-    padding: 0.75rem 1rem 1rem;
-  }
-  .lock__stop {
-    display: grid;
-    gap: 0.125rem;
-    font-size: 0.875rem;
-    color: var(--dark-soft);
-  }
-  .lock__stop-k {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--threat);
-  }
-  /* The fold sits on the dark card, so it takes the light-on-dark colours. */
-  .lock :global(.sci) {
-    margin-top: auto;
-    border-top-color: var(--dark-line);
-  }
-  .lock :global(.sci summary) {
-    color: #c9d3ff;
-  }
-  .lock :global(.sci__body) {
-    color: var(--dark-soft);
-  }
-  .lock :global(.pmid) {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: var(--dark-line);
-    color: #c9d3ff;
+  @media (38rem <= width < 53rem) {
+    li { grid-template-columns: 35% 1fr; column-gap: 1.5rem; }
+    .scene { grid-area: 1 / 1 / 4; }
+    .test { grid-column: 2; }
   }
 </style>

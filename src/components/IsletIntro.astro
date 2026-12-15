@@ -1,7 +1,7 @@
 ---
 import CellField from './CellField.astro';
 import { film } from '../data/film';
-import { heroPhoto, goal, startHref } from '../data/site';
+import { heroPhoto, startHref } from '../data/site';
 import { gates } from '../data/gates';
 
 const questions = [
@@ -40,8 +40,7 @@ const rings = [103, 130, 157, 184, 211].map((r, i) => {
         <h1 id="home-heading">Help develop an open blueprint to accelerate a cure for type&nbsp;1 diabetes</h1>
         <p class="hero__lead">
           We are designing a personalised cure that aims to work without anti-rejection drugs, and we are doing it in the open.
-          <a class="hero__goal" href="#goal">Our goal: {goal.short}.</a>
-          Anyone can help, with the AI tools they already have.
+          Anyone can help with the AI tools they already have.
         </p>
         <div class="hero__cta">
           <a class="btn btn--light" href={`${startHref}#step-1`}>Start here</a>
@@ -197,8 +196,6 @@ const rings = [103, 130, 157, 184, 211].map((r, i) => {
     max-width:34rem;font-size:clamp(1.1rem,1.46vw,1.25rem);line-height:1.54;
     color:var(--dark-soft);text-wrap:pretty;
   }
-  .hero__goal {color:white;font-weight:600;text-decoration-color:var(--accent-lt);text-underline-offset:.2em;}
-  .hero__goal:hover {text-decoration-color:white;}
   .hero__cta {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;margin-top:1.7rem;}
   .filmlink {gap:.5rem;}
   .hero__art {text-align:center;}
@@ -242,11 +239,9 @@ const rings = [103, 130, 157, 184, 211].map((r, i) => {
   }
 
   [data-hit] {cursor:pointer;}
-  .hero__goal {display:block; width:fit-content; padding:.1em 0;}
   @container home (width < 29rem) {
     .long-label {display:none;}
     .hero__lead {line-height:1.48;}
-    .hero__goal {padding:.23em 0;}
   }
   @container home (width < 22rem) {
     .filmlink {font-size:.885rem;gap:.3rem;}

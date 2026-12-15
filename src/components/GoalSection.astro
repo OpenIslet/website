@@ -7,7 +7,6 @@ import How3 from './goal/How3.astro';
 import IconOpen from './goal/IconOpen.astro';
 import IconSafe from './goal/IconSafe.astro';
 import IconLiving from './goal/IconLiving.astro';
-import { goal } from '../data/site';
 import { cadence } from '../data/versions';
 
 // How the goal gets reached. These describe the plan, not results: nothing here claims a lab result.
@@ -22,7 +21,7 @@ const how = [
     Visual: How2,
     k: 'Robotics',
     t: 'Robotic labs can run the tests',
-    d: 'Robotic labs can run tests day and night. Questions get answered sooner, and the next question can be asked sooner.',
+    d: 'Robotic labs could run tests day and night, giving researchers more time to work out what the results mean.',
   },
   {
     Visual: How3,
@@ -42,9 +41,9 @@ const pledges = [
   },
   {
     Icon: IconSafe,
-    k: 'Safety comes with the speed',
-    t: 'Faster, but never at the cost of safety',
-    d: 'Going faster must not mean cutting corners. We work to make the treatment safer and more effective at the same time, and the first treatment in a person needs a regulator’s approval.',
+    k: 'Safety',
+    t: 'Keep every safety check',
+    d: 'The team would need safety evidence and approval from a regulator before the first trial in people.',
   },
   // The wording is written once, in src/data/versions.ts, and shared with the Blueprint, Roadmap and Start pages and the connector.
   { Icon: IconLiving, k: cadence.kicker, t: cadence.title, d: cadence.short, href: '/blueprint#versions', link: 'See the version plan →' },
@@ -54,11 +53,11 @@ const pledges = [
 <section class="goal" id="goal">
   <div class="container goal__top">
     <div class="goal__copy">
-      <p class="eyebrow">Our founder’s goal</p>
-      <h2 class="goal__h">Cure the first person with type&nbsp;1 diabetes by <span>{goal.year}</span></h2>
+      <p class="eyebrow">The roadmap</p>
+      <h2 class="goal__h">From an idea to a first trial</h2>
       <p class="lead goal__lead">
-        Getting from a good idea to a <Define id="define-cure" term="cure">By “cure” we mean no insulin injections and no anti-rejection drugs, with healthy blood sugar that lasts. OpenIslet builds the open blueprint. The lab, animal and human stages need partner organisations, and none is named yet.</Define> usually takes many years. We want to do it much faster, by putting AI and robotics to work
-        alongside a coordinated, worldwide effort that combines the wisdom and intelligence of anyone who wants to help.
+        Our aim is a <Define id="define-cure" term="cure">By “cure” we mean lasting, healthy blood sugar without insulin injections or anti-rejection drugs.</Define> for type 1 diabetes.
+        Today anyone can help check the blueprint. The next step is for a lab to test whether the cells work as designed.
       </p>
       <div class="goal__links">
         <a class="textlink" href="/roadmap">See the roadmap →</a>
@@ -67,10 +66,8 @@ const pledges = [
     </div>
 
     <figure class="goal__route">
+      <figcaption>Where we are now</figcaption>
       <GoalRoute />
-      <figcaption>
-        The seven stages on the roadmap. The first person is treated at stage 5. Tailoring the treatment to everyone else comes after.
-      </figcaption>
     </figure>
   </div>
 
@@ -110,7 +107,7 @@ const pledges = [
   .goal {
     background: var(--tint);
     border-bottom: 1px solid #cfd8ff;
-    padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem);
+    padding-block: clamp(2.5rem, 4vw, 4rem);
   }
   .goal__top {
     display: flex;
@@ -119,20 +116,17 @@ const pledges = [
     gap: 2.5rem 4rem;
   }
   .goal__copy {
-    flex: 1 1 30rem;
+    flex: 1 1 24rem;
     min-width: 0;
   }
   .goal__h {
     margin-top: 0.75rem;
     max-width: 40rem;
-    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-size: clamp(1.875rem, 3.1vw, 2.625rem);
     line-height: 1.08;
     font-weight: 600;
     letter-spacing: -0.03em;
     text-wrap: balance;
-  }
-  .goal__h span {
-    color: var(--accent);
   }
   .goal__lead {
     margin-top: 1.25rem;
@@ -146,7 +140,7 @@ const pledges = [
   }
   .goal__route {
     container-type: inline-size;
-    flex: 1 1 26rem;
+    flex: 1.45 1 34rem;
     min-width: 0;
     margin: 0;
     padding: 1.25rem 1.25rem 1rem;
@@ -155,10 +149,10 @@ const pledges = [
     box-shadow: var(--shadow);
   }
   .goal__route figcaption {
-    margin-top: 0.75rem;
-    font-size: 0.9375rem;
-    color: var(--dark-muted);
-    text-wrap: pretty;
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: white;
+    margin: 0 .5rem .85rem;
   }
 
   /* Three across, then one, so the row is never uneven. The picture is the only panel; the words stand on the page. */

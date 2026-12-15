@@ -1,6 +1,6 @@
 ---
-import { count, initial, focus, pct, tube } from './geometry';
-import { checksSnapshot, studyDenominators, unresolvedLiveConcerns, whereModelsMiss } from '../../data/checks';
+import { count, focus, pct, tube } from './geometry';
+import { studyDenominators, unresolvedLiveConcerns, whereModelsMiss } from '../../data/checks';
 
 const chambers = [
   ['Idea', 'What should the cells do?', 'The aim is to replace the insulin-making cells lost in type 1 diabetes. They need to respond when blood sugar rises and ease off when it falls.', 'Explore the designs', '#design-families'],
@@ -16,7 +16,8 @@ const chambers = [
   ['Lab tests', 'What would a lab need to measure?', 'One question is how fast insulin output falls after a signal to stop. Models can agree at halfway and give very different answers later.', 'Compare the simulations', '#insulin-timing'],
 ];
 if (count !== chambers.length) throw new Error('Each chamber needs a caption');
-const {cells, paths} = tube(focus(initial));
+const {cells, paths} = tube(focus(null));
+const tissue = chambers.findIndex(([name]) => name === 'Tissue');
 // Each callout points to the enlarged illustration. Leave room for neighbours
 // even when the first or last chamber expands at the edge of the tube.
 const annotations = [
@@ -34,7 +35,7 @@ const annotations = [
 ].map((label,i)=>{
   const cell = tube(focus(i)).cells[i];
   const x = cell.x + cell.w/2;
-  const side = i<initial ? 1 : -1;
+  const side = i < Math.floor(count/2) ? 1 : -1;
   return { label, x, side };
 });
 const number = (i: number) => String(i + 1).padStart(2, '0');
@@ -45,7 +46,6 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     <h1 id="checks-title"><span class="identity">Check-0</span><span class="dash"> — </span><span class="subtitle">Pre-lab testing for biology</span></h1>
     <p class="intro">A computer can prove a theorem, but it can’t prove a biological design will work. Check-0 is our open, modular Stage‑0 framework for catching critical flaws before lab testing, starting with Islet‑1.</p>
 
-    <p class="limits" role="note">{checksSnapshot.epistemic_notice.split('. ')[0]}.</p>
     <div class="machine">
       <div class="loop top" aria-hidden="true"><span>New research updates the checks</span></div>
       <div class="pipe">
@@ -86,13 +86,13 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
             </g>
           ))}
           {annotations.map(({label,x,side},i) => (
-            <g class="annotation" data-note opacity={i===initial?1:0} transform={'translate('+x+' 0)'}>
+            <g class="annotation" data-note opacity="0" transform={'translate('+x+' 0)'}>
               <g transform={'scale('+side+' 1)'}>
                 <path d="M288 63H180C149 63 160 41 141 41H106Q92 41 92 55"/>
                 <circle cx="92" cy="55" r="4"/>
               </g>
               <text x={side*302} y="70" text-anchor={side>0?'start':'end'}>{label}</text>
-              {i===initial && <g class="centre">
+              {i===tissue && <g class="centre">
                 <path d="M293 63H194C160 63 142 136 99 136H19"/>
                 <circle cx="19" cy="136" r="5"/>
                 <text x="308" y="70">Cluster centre</text>
@@ -100,13 +100,15 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
             </g>
           ))}
         </svg>
-        <div class="stations" role="group" aria-label="Explore the checks. Use the arrow keys to move between stations." hidden>
+        <div class="stations" data-view="overview" role="group" aria-label="Explore the checks. Use the arrow keys to move between stations. Press Escape to show all stations." hidden>
           {cells.map((c,i) => (
             <button type="button" data-station aria-label={number(i) + ' ' + chambers[i][0]}
-              aria-pressed={i===initial?'true':'false'} tabindex={i===initial?0:-1}
+              aria-pressed="false" tabindex={i===0?0:-1}
               style={'left:'+pct(c.x)+';width:'+pct(c.w)}>
-              <span class="number">{number(i)}</span>
-              <span class="name">{chambers[i][0]}</span>
+              <span class="caption">
+                <span class="number">{number(i)}</span>
+                <span class="name">{chambers[i][0]}</span>
+              </span>
             </button>
           ))}
         </div>
@@ -123,8 +125,13 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
         </button>
       ))}
       <div class="reading" aria-live="polite" aria-atomic="true">
+        <div data-overview>
+          <h2>Pick a station to explore</h2>
+          <p class="answer">See what we check, why it matters and what we still need to learn.</p>
+          <button type="button" data-start hidden>Start with 01 · Idea <span aria-hidden="true">→</span></button>
+        </div>
         {chambers.map(([name,question,copy,link,href],i) => (
-          <div data-reading hidden={initial!==i}>
+          <div data-reading hidden>
             <p class="sr-only">{name}, station {i+1} of {count}</p>
             <h2>{question}</h2>
             <p class="answer">{copy}</p>
@@ -139,46 +146,61 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
         {chambers.map(([name,question,copy,link,href]) => <div><h3>{name} · {question}</h3><p>{copy}</p><a href={href}>{link}</a></div>)}
       </details>
     </noscript>
-    <div class="instructions" hidden><div>Choose a station <span class="desktop-tip">or use the arrow keys</span><span class="touch-tip">or swipe to explore</span></div> <span class="separator">·</span> <a href="#unresolved">Jump to {unresolvedLiveConcerns.claims_count} open concerns ↓</a></div>
+    <div class="instructions" hidden>
+      <div data-hint><span class="desktop-tip">Use the arrow keys to explore</span><span class="touch-tip">Swipe to explore</span></div>
+      <button type="button" data-reset hidden>Show all {count} stations</button>
+      <span class="separator">·</span>
+      <a href="#unresolved">Jump to {unresolvedLiveConcerns.claims_count} open concerns ↓</a>
+    </div>
   </div>
 </section>
 
 <script>
-  import { count, initial, focus, pct, tube } from './geometry';
+  import { count, focus, pct, tube } from './geometry';
   const root = document.querySelector<HTMLElement>('#check-0')!;
   const items = <T extends Element>(selector: string) => Array.from(root.querySelectorAll<T>(selector));
   const buttons = items<HTMLButtonElement>('[data-station]');
   const notes = items<HTMLElement>('[data-reading]');
   const labels = items<SVGGElement>('[data-note]');
+  const group = root.querySelector<HTMLElement>('.stations')!;
+  const overview = root.querySelector<HTMLElement>('[data-overview]')!;
+  const startButton = root.querySelector<HTMLButtonElement>('[data-start]')!;
+  const reset = root.querySelector<HTMLButtonElement>('[data-reset]')!;
+  const hint = root.querySelector<HTMLElement>('[data-hint]')!;
   const pipe = root.querySelector<HTMLElement>('.pipe')!;
   let renderedWidth = pipe.getBoundingClientRect().width;
   const walls = items<SVGPathElement>('[data-wall]');
   const rings = items<SVGImageElement>('[data-ring]');
   const art = items<SVGGElement>('[data-art]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let active = initial;
-  let weights = focus(initial);
+  let active: number | null = null;
+  let weights = focus(active);
   let frame = 0;
 
   function paint() {
     const {cells, paths} = tube(weights, renderedWidth);
     walls.forEach((node, i) => node.setAttribute('d', paths[i]));
     cells.forEach((c,i) => {
-      labels[i].setAttribute('opacity', String(Math.max(0, (weights[i]-.92)/.08)));
+      labels[i].setAttribute('opacity', String(i===active ? Math.max(0, (weights[i]-.92)/.08) : 0));
       art[i].setAttribute('transform', c.art);
       rings[i]?.setAttribute('transform', c.join);
       buttons[i].style.left = pct(c.x);
       buttons[i].style.width = pct(c.w);
     });
   }
-  function select(index: number, moveFocus = false) {
-    active = (index + count) % count;
+  function select(index: number | null, moveFocus = false) {
+    active = index;
+    const tabStop = active ?? 0;
+    group.dataset.view = active===null ? 'overview' : 'station';
+    overview.hidden = active!==null;
+    hint.hidden = active!==null;
+    reset.hidden = active===null;
     buttons.forEach((el,i) => {
       el.setAttribute('aria-pressed', String(i===active));
-      el.tabIndex = i===active ? 0 : -1;
+      el.tabIndex = i===tabStop ? 0 : -1;
       notes[i].hidden = i!==active;
     });
-    if (moveFocus) buttons[active].focus({preventScroll:true});
+    if (moveFocus || group.contains(document.activeElement)) buttons[tabStop].focus({preventScroll:true});
     cancelAnimationFrame(frame);
     const start = performance.now();
     const from = weights;
@@ -192,26 +214,42 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     }
     animate(start);
   }
-  buttons.forEach((el,i) => el.addEventListener('click', () => select(i)));
-  const group = root.querySelector<HTMLElement>('.stations')!;
-  group.addEventListener('keydown', event => {
-    const next: Record<string,number> = { ArrowRight: active+1, ArrowLeft: active-1, Home:0, End:count-1 };
-    if (event.key in next) {
+  function advance(step: number, moveFocus = false) {
+    const from = active ?? (step>0 ? -1 : 0);
+    select((from + step + count) % count, moveFocus);
+  }
+  startButton.hidden = false;
+  startButton.addEventListener('click', () => select(0,true));
+  reset.addEventListener('click', () => select(null,true));
+  root.addEventListener('keydown', event => {
+    if (event.key==='Escape' && active!==null) {
       event.preventDefault();
-      select(next[event.key],true);
+      select(null,true);
     }
+  });
+  buttons.forEach((el,i) => el.addEventListener('click', () => select(i)));
+  group.addEventListener('keydown', event => {
+    switch (event.key) {
+      case 'ArrowRight': advance(1,true); break;
+      case 'ArrowLeft': advance(-1,true); break;
+      case 'Home': select(0,true); break;
+      case 'End': select(count-1,true); break;
+      default: return;
+    }
+    event.preventDefault();
   });
   let start: Touch | undefined;
   group.addEventListener('touchstart', e => { start = e.touches.length===1 ? e.touches[0] : undefined; }, {passive:true});
   group.addEventListener('touchend', e => {
     if (!start) return;
     const dx = e.changedTouches[0].clientX-start.clientX;
-    if (Math.abs(dx)>40 && Math.abs(dx)>2*Math.abs(e.changedTouches[0].clientY-start.clientY)) select(active+(dx>0?-1:1));
+    if (Math.abs(dx)>40 && Math.abs(dx)>2*Math.abs(e.changedTouches[0].clientY-start.clientY)) advance(dx>0?-1:1);
     start = undefined;
   }, {passive:true});
+  group.addEventListener('touchcancel', () => { start = undefined; }, {passive:true});
   items<HTMLButtonElement>('[data-step]').forEach(b => {
     b.hidden = false;
-    b.addEventListener('click', () => select(active+Number(b.dataset.step)));
+    b.addEventListener('click', () => advance(Number(b.dataset.step)));
   });
   new ResizeObserver(([entry])=>{
     renderedWidth = entry.contentRect.width;
@@ -233,7 +271,6 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   h1 {font-size: clamp(2.25rem, 3.45vw, 3.1rem); font-weight:600; line-height:1.15; letter-spacing:-.04em; color:inherit}
   .identity {color:var(--link-on-dark); display:inline-block; font:500 .7em var(--mono); letter-spacing:-.05em; border:1px solid var(--accent-lt); background:var(--dark-panel); padding:.1em .4em .14em; border-radius:.32em; vertical-align:.09em}
   .subtitle {font-weight:600}
-  .limits {font-size:.935rem; line-height:1.45; margin:.85rem auto 0; color:var(--dark-soft); text-wrap:balance}
   .dash {color:var(--dark-muted); font-weight:400}
   .intro {font-size:clamp(1.05rem,1.3vw,1.2rem); line-height:1.5; color:var(--dark-text); max-width:54rem; margin:.875rem auto 0; text-wrap:balance}
   .machine {position:relative; margin:2.05rem auto 1.95rem; container-type:inline-size}
@@ -256,10 +293,13 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   .stations {position:absolute; inset:.6rem 0 1.6rem; touch-action:pan-y pinch-zoom}
   button {font:inherit; cursor:pointer; background:none; color:inherit; border:0; padding:0}
   .stage :is(a,button,summary):focus-visible {outline:3px solid #ffe18a; outline-offset:2px}
-  .stations button {position:absolute; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:end; border-radius:.7rem; line-height:1.15; gap:.22rem; padding-bottom:5.8cqw; transition:background .2s}
+  .stations button {position:absolute; top:0; bottom:0; display:flex; flex-direction:column; align-items:center; justify-content:end; border-radius:.7rem; line-height:1.15; padding-bottom:5.8cqw; transition:background .2s}
   .stations button:hover {background:linear-gradient(transparent 18%, #8ea0ff22, transparent 90%)}
+  .caption {display:flex; flex-direction:column; align-items:center; gap:.22rem; pointer-events:none}
   .name {font-size:clamp(.8rem,1.19cqw,1rem); font-weight:500; white-space:nowrap}
   .number {font-family:var(--mono); font-size:clamp(.72rem,1cqw,.875rem); color:var(--link-on-dark)}
+  .stations[data-view="overview"] .name {font-size:clamp(.85rem,1.35cqw,1.1rem)}
+  .stations[data-view="overview"] button:is(:hover,:focus-visible) .number {color:#ffda80}
   .stations button[aria-pressed="true"] {color:#ffda80; padding-bottom:0}
   .stations button[aria-pressed="true"] .name {font-size:clamp(1.1rem,1.82cqw,1.55rem); font-weight:600}
   .stations button[aria-pressed="true"] .number {font-size:1rem; color:inherit}
@@ -269,13 +309,23 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   .step:first-child svg {transform:rotate(180deg)}
   .step:nth-child(2) {grid-column:3}
   .step:hover {color:var(--ink); background:var(--link-on-dark)}
-  .reading {grid-column:2; grid-row:1}
+  /* Reserve enough room for the longest caption, even as text reflows.
+     Hidden panels take part in sizing only and stay out of the tab order. */
+  .reading {grid-column:2; grid-row:1; display:grid; align-items:center}
+  .reading > div {grid-area:1 / 1; min-width:0}
+  .reading > [hidden] {display:block !important; visibility:hidden}
   .reading h2 {font-size:clamp(1.6rem,2.35vw,2.25rem); line-height:1.13; font-weight:600; letter-spacing:-.029em; color:inherit; text-wrap:balance}
   .answer {color:var(--dark-text); font-size:clamp(1.03rem,1.35vw,1.2rem); margin:.65rem auto .25rem; max-width:39rem; line-height:1.48; text-wrap:balance; min-height:3em}
   .stage a {color:var(--link-on-dark); text-decoration:none; font-weight:500; display:inline-flex; gap:.4rem; align-items:center; min-height:2.75rem}
   .stage a:hover {text-decoration:underline}
+  [data-start] {display:inline-flex; align-items:center; gap:.65rem; min-height:2.75rem; padding:.4rem 1.2rem; border-radius:1.5rem; color:var(--ink); background:#ffda80; font-weight:600}
+  [data-start]:hover {background:#ffeab8}
+  [data-overview] .answer {max-width:29rem; margin-bottom:.75rem}
   .instructions {color:var(--dark-soft); font-size:.9375rem; margin:.35rem auto 0; display:flex; align-items:center; justify-content:center; gap:.8rem; border-top:1px solid var(--dark-line); width:fit-content; padding-inline:1.5rem; padding-top:.45rem}
   .instructions a {color:#fff}
+  [data-hint], [data-reset] {display:inline-flex; align-items:center; min-height:2.75rem}
+  [data-reset] {color:var(--link-on-dark); font-weight:500; text-decoration:underline; text-underline-offset:.2em}
+  [data-reset]:hover {color:#ffda80}
   .touch-tip {display:none}
   @media (pointer:coarse) {
     .desktop-tip {display:none}
@@ -293,16 +343,22 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     .annotation {display:none}
     .stage {padding-block:1.85rem 1rem}
     h1 {font-size:1.85rem}
-    .limits {font-size:.86rem}
     .subtitle {display:block; font-size:clamp(1.35rem,4.9vw,1.85rem); letter-spacing:-.024em; margin-top:.3rem}
     .dash {position:absolute; clip-path:inset(50%)}
     .intro {font-size:1rem; max-width:33rem}
     .pipe {padding-block:1.7rem 5.45rem}
+    @media (prefers-reduced-motion: no-preference) { .diagram {transition: transform .525s ease-in-out} }
+    .pipe:has([data-view="overview"]) .diagram {transform:translateY(1.3rem)}
+    .stations {overflow:clip; overflow-clip-margin:.45rem}
     .stations button {padding-bottom:.85rem}
     .stations button[aria-pressed="true"] {padding-bottom:.15rem}
-    .stations button[aria-pressed="false"] .name {display:none}
+    .stations[data-view="station"] button[aria-pressed="false"] .name {display:none}
     .stations button[aria-pressed="true"] .name {font-size:1.05rem}
     .stations button[aria-pressed="true"] .number {font-size:.875rem}
+    /* Alternate sides so the 11 names fit above and below the artwork. */
+    .stations[data-view="overview"] .caption {position:absolute; top:calc(50% + 5.6cqw); z-index:1; pointer-events:auto}
+    .stations[data-view="overview"] button:nth-child(even) .caption {top:auto; bottom:calc(50% + 5.6cqw); flex-direction:column-reverse}
+    .stations[data-view="overview"] .name {font-size:clamp(.695rem,3.7cqw,.875rem)}
     .number {font-size:clamp(.68rem,2.95vw,.875rem)}
     .loop span {padding-inline:.5rem}
     .loop::before {left:7%}
@@ -312,19 +368,28 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
   }
   @media (max-width:39em) {
     .reader {position:relative; display:block}
+    .reading {align-items:start}
     .reading h2 {min-height:2.3em; display:grid; align-content:center; font-size:clamp(1.4rem,5.9vw,1.65rem); padding-inline:2.8rem}
     .step {position:absolute; top:calc(1.15 * clamp(1.4rem,5.9vw,1.65rem) - 1.375rem)}
     .step:nth-child(2) {right:0}
     .answer {margin-top:.75rem; font-size:1rem; min-height:3em; padding-inline:.15rem}
     .instructions {display:block; width:100%; padding-top:.75rem}
+    [data-hint], [data-reset] {min-height:2.25rem}
     .instructions .separator {display:none}
     .instructions a {display:flex; justify-content:center; font-size:1rem}
     .loop span {font-size:clamp(.72rem,3.35vw,.9rem)}
     .stage {padding-top:1.35rem}
-    .limits {font-size:.85rem; margin-top:.7rem}
     .name {font-size:1rem}
     .reader {margin-inline:-.25rem}
+    .step {z-index:1}
     .machine {margin-top:1.8rem}
+  }
+  @media (max-width: 35em) {
+    /* Keep the last name clear of the return loop on small screens. */
+    .stations[data-view="overview"] .name {font-size:clamp(.685rem,3.4cqw,.875rem)}
+    .stations[data-view="overview"] button:last-child .name {transform:translateX(-3.2cqw)}
+    .stations[data-view="overview"] button:nth-last-child(3) .name {transform:translateX(-1.45cqw)}
+    .stations[data-view="overview"] button:nth-last-child(5) .name {transform:translateX(-.65cqw)}
   }
   @media(max-width:23em) {
     .stations button[aria-pressed="true"] .name {font-size:.85rem}
@@ -332,5 +397,8 @@ const number = (i: number) => String(i + 1).padStart(2, '0');
     .loop::after, .loop::before {display:none}
     .reading h2 {font-size:1.26rem}
     .step {top:calc(1.15 * 1.26rem - 1.375rem)}
+  }
+  @media (scripting:none) {
+    .reader {display:none}
   }
 </style>

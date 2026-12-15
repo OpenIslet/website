@@ -1,0 +1,82 @@
+---
+/** Conceptual drawings for the two chapters without a model. */
+interface Props { scene: 'lab' | 'storage' }
+const { scene } = Astro.props;
+const lab = scene === 'lab';
+const cluster = [[0,0],[-15,-9],[0,-18],[15,-9],[15,9],[0,18],[-15,9]];
+---
+<svg viewBox="0 0 520 282" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <g stroke="none">
+    <ellipse cx="259" cy="251" rx="225" ry="12" fill="var(--tint)" />
+    <circle cx="265" cy="139" r="128" fill="var(--tint)"/>
+    <circle cx="265" cy="139" r="111" fill="white" opacity=".58"/>
+  </g>
+  <g stroke="var(--accent)" stroke-width="2">
+    <path d="M88 67v-18m-9 9h18m293-24v15m-7.5-7.5h15M485 127v12m-6-6h12"/>
+    <circle cx="43" cy="159" r="4"/>
+    <circle cx="433" cy="69" r="3.5"/>
+    <path d="M260 29a108 108 0 0 0-95 66m194 82a106 106 0 0 1-111 66" stroke-dasharray="1 7" opacity=".56"/>
+  </g>
+  {lab ? (
+    <g>
+      {/* The screen and the arm sit on a shared bench. */}
+      <path d="M133 212h32l6 32h-44Z" fill="var(--link-on-dark)"/>
+      <rect x="100" y="240" width="96" height="10" rx="4" fill="white"/>
+      <rect x="51" y="94" width="198" height="124" rx="11" fill="white"/>
+      <rect x="60" y="103" width="180" height="97" rx="5" fill="var(--dark-panel)" stroke-width="2"/>
+      <path d="M142 209h13" stroke-width="3"/>
+      <g stroke="var(--accent-lt)" stroke-width="2">
+        <circle cx="111" cy="152" r="37" stroke-dasharray="2 6"/>
+        <path d="M163 127h59m-59 13h37m-37 37h60" opacity=".75"/>
+      </g>
+      <path d="M164 164h11l6-9 10 13 9-20 7 16h15" stroke="var(--threat)" stroke-width="2.8"/>
+      {cluster.map(([x,y],i)=><circle cx={111+x} cy={152+y} r="10" fill={i===0?'var(--threat)':i%2?'var(--accent-lt)':'var(--cell-beta)'} stroke-width="2.4"/>)}
+      <path d="M201 73C223 28 300 31 318 79" stroke="var(--accent)" stroke-dasharray="3 8" stroke-width="2.5"/>
+      <path d="m304 76 15 5 4-15" stroke="var(--accent)"/>
+      <g>
+        <rect x="381" y="233" width="91" height="17" rx="6" fill="var(--cell-beta)"/>
+        <path d="M395 233v-28a30 30 0 0 1 60 0v28Z" fill="white"/>
+        <path d="M418 208 344 99a18 18 0 1 1 30-20l69 106a16 16 0 0 1-25 23Z" fill="var(--accent-lt)"/>
+        <path d="m414 167-30-46" stroke="white" stroke-width="5"/>
+        <path d="m361 69-83 29a16 16 0 0 0 12 30l83-25Z" fill="white"/>
+        <rect x="273" y="110" width="25" height="50" rx="5" fill="var(--link-on-dark)"/>
+        <path d="M279 160h13l-4 22h-5z" fill="white"/>
+        {[[285.5,114,16],[365,86,21],[426,197,18]].map(([x,y,r])=>(
+          <g>
+            <circle cx={x} cy={y} r={r} fill="var(--cell-beta)"/>
+            <circle cx={x} cy={y} r={r*.38} fill="white" stroke-width="2.75"/>
+          </g>
+        ))}
+        <path d="M285 190q-13 17 0 17 13 0 0-17Z" fill="var(--threat)" stroke-width="2"/>
+      </g>
+      <rect x="237" y="222" width="130" height="28" rx="5" fill="var(--link-on-dark)"/>
+      <rect x="231" y="218" width="142" height="12" rx="5" fill="white"/>
+      {[0,1,2,3,4,5].map(i=><circle cx={245+i*20} cy="224" r="4" stroke-width="1.75" fill={i===2?'var(--threat)':'var(--cell-beta)'}/>)}
+    </g>
+  ) : (
+    <g>
+      {/* A dish, a pause in storage, and a return to testing. */}
+      <g stroke="var(--accent)" stroke-width="3">
+        {Array.from({length:6},(_,i)=><path transform={'rotate('+i*60+' 259 74)'} d="M259 74V27m-12 10 12 11 12-11"/>)}
+        <circle cx="259" cy="74" r="9" fill="white"/>
+        <path d="M108 158c20-70 45-81 90-81m123 0c44 0 76 22 89 71" stroke-dasharray="3 8" stroke-width="2.5"/>
+        <path d="m185 67 13 10-13 10m212 56 14 8 7-14"/>
+      </g>
+      {[123,397].map((x,i)=>(
+        <g transform={'translate('+x+' 199)'}>
+          <path d="M-79 0v21a79 28 0 0 0 158 0V0" fill="var(--accent-lt)"/>
+          <ellipse cx="0" cy="0" rx="79" ry="27" fill="white"/>
+          <ellipse cx="0" cy="4" rx="66" ry="18" fill="var(--tint)" stroke="none"/>
+          {[-42,-21,0,21,42].map((x,j)=><circle cx={x} cy={j%2?7:-4} r="9" stroke-width="2.3" fill={j===2?'var(--threat)':'var(--cell-beta)'}/>)}
+          {i===1&&<g><circle cx="57" cy="-43" r="33" fill="white" fill-opacity=".9"/><path d="m82-19 23 22" stroke-width="10"/><path d="M37-40h9l7-13 11 19 6-8h8" stroke="var(--accent)"/></g>}
+        </g>
+      ))}
+      <rect x="228" y="152" width="62" height="98" rx="14" fill="white"/>
+      <path d="M235 188q10-6 22 0t26 0v44q0 10-9 10h-30q-9 0-9-10Z" fill="var(--accent-lt)" stroke="none"/>
+      <rect x="222" y="128" width="74" height="33" rx="6" fill="var(--cell-beta)"/>
+      {[236,248,260,272,284].map(x=><path d={'M'+x+' 136v15'} stroke="white" stroke-width="2.5"/>)}
+      <path d="M228 181h12m-12 16h12m-12 16h12"/>
+    </g>
+  )}
+  <path d="M32 251h456"/>
+</svg>

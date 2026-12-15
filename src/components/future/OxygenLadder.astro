@@ -1,11 +1,8 @@
 ---
-// The interactive stack in the second horizon: a slider for the gap and a choice of what fills it. A live cross-section
-// drawing and a six-row list show an ordinal status for each layer (three words, never a pressure figure).
-// The rule that turns the slider and the choice into statuses is data (`ladderModel`), and every word comes from
-// `pageCopy.ladder`, both in src/data/future.ts. Without scripts the page shows the starting state and the full table.
+// The diagram, layer descriptions and accessible table share the same ordinal model.
+// Without scripts the initial illustration and all table entries remain available.
 import { fill } from './rich';
 
-type Band = 'comfortable' | 'tight' | 'starved';
 interface Tier {
   upTo: number | null;
   rowStatuses: readonly string[];
@@ -21,11 +18,7 @@ interface Props {
     rules: Record<string, readonly Tier[]>;
   };
   copy: {
-    verdictLabel: string;
-    mediumLegend: string;
-    sliderLabel: string;
     options: Record<string, string>;
-    ticks: readonly string[];
     gapValue: readonly (string | null)[];
     valueText: readonly (string | null)[];
     statusWords: Record<string, string>;
@@ -62,7 +55,26 @@ const rows = [
   { id: 'well', title: copy.rows.well.title, desc: copy.descriptions.well[start.descKeys.well] },
   { id: 'core', title: copy.rows.core.title, desc: copy.descriptions.core[start.descKeys.core] },
 ];
+const cells = [
+  [-29,-38,17],[5,-44,17],[32,-31,18],[46,-5,17],[38,25,17],
+  [14,42,17],[-17,43,17],[-41,23,16],[-45,-9,17],
+  [-20,-17,17],[9,-20,17],[23,9,18],[-5,25,17],[-24,10,17],
+];
+const options: Record<string, string> = {
+  pfc: 'Oxygen-carrying liquid',
+  water: 'Clean saline',
+  fouled: 'Protein-clouded fluid',
+  tangent: 'Flat gel without a cup',
+};
+const explanation: Record<string, string> = {
+  comfortable: 'The model shows enough oxygen at the centre after a meal.',
+  tight: 'The oxygen supply is close to the model’s lower limit.',
+  starved: 'Too little oxygen reaches the centre. This setting fails the model’s safety check.',
+};
+const wideGap = 'Oxygen still reaches the centre, but a loose fit could let the strip shift or trap fluid.';
 const client = {
+  wideGap,
+  explanation,
   slider,
   rules: model.rules,
   rowIds: model.rowIds,
@@ -81,85 +93,133 @@ const rangeText = (tiers: readonly Tier[], i: number) => {
 ---
 
 <div class="o2" id="o2-ladder" data-model={JSON.stringify(client)} data-option={model.selectedOptionId}>
-  <div class="o2__controls">
-    <fieldset class="o2__media">
-      <legend class="label">{copy.mediumLegend}</legend>
-      <div class="o2__opts">
-        {
-          model.optionIds.map((id) => (
-            <label class="o2__opt">
-              <input type="radio" name="o2-medium" id={`o2-${id}`} value={id} checked={id === model.selectedOptionId} />
-              <span>{copy.options[id]}</span>
-            </label>
-          ))
-        }
+  <div class="experiment">
+    <div class="cutaway">
+      <svg class="o2x" viewBox="0 0 540 346" fill="none" stroke="var(--ink)" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"
+        data-core={start.rowStatuses[5]} data-gap={start.rowStatuses[3]}>
+        <defs>
+          <pattern id="pores" width="21" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="6" cy="4" r="2.2" fill="#5869bc" stroke="none" />
+            <circle cx="16" cy="11" r="2.2" fill="#5869bc" stroke="none" />
+          </pattern>
+          <pattern id="gel" width="14" height="14" patternUnits="userSpaceOnUse">
+            <path d="m0 0 14 14M14 0 0 14" stroke="#9abac8" stroke-width="1"/>
+          </pattern>
+        </defs>
+        {/* The stationary part of the pocket */}
+        <path d="M29 24C117 1 180 40 267 22Q304 15 338 22V63C274 55 228 86 128 66Q70 55 29 65Z" fill="#ffa5a1"/>
+        <path d="M30 29Q69 19 125 26T216 33Q239 33 276 26T336 27" stroke="#ffdfd7" stroke-width="4"/>
+        {[[57,42,-18],[112,44,12],[170,50,-10],[231,51,20],[298,40,-16]].map(([x,y,r])=>(
+          <g transform={'translate('+x+' '+y+') rotate('+r+')'}>
+            <ellipse rx="19" ry="10.5" fill="#ef6367" />
+            <ellipse rx="10" ry="4.4" fill="#b63547" stroke="none" />
+            <path d="M-12-4Q-7-8 3-7" stroke="#ffd4bb" stroke-width="2"/>
+          </g>
+        ))}
+        <path d="M29 79C58 67 82 72 113 77S161 89 193 83S249 70 282 76S309 81 338 75V96H29Z" fill="#ffdfbc" />
+        <path d="M45 84q13-5 29-2m13 2 14 2m133-2q16-5 33-1m28 5 19-1" stroke="#bb7863" stroke-width="3" />
+        <rect class="o2x__gap" x="30" y="134" width="307" height={g0.toFixed(1)} stroke="none" />
+        <rect x="29" y="100" width="309" height="34" rx="6" fill="#bbcaff"/>
+        <rect x="32" y="102" width="303" height="30" rx="4" fill="url(#pores)"/>
+        <path d="M34 104h299" stroke="white" stroke-opacity=".8"/>
+        {/* Leaders run straight to their labels, with the gap marker following the moving strip. */}
+        <g class="leaders">
+          <path d="M327 42h41M324 87h19l13-7h12M322 117h46"/>
+          <circle cx="327" cy="42" r="3.6"/><circle cx="324" cy="87" r="3.6"/><circle cx="322" cy="117" r="3.6"/>
+        </g>
+        <g class="annotations">
+          <text x="378" y="48">Blood vessel</text>
+          <text x="378" y="86">Tissue</text>
+          <text x="378" y="123">Pocket wall</text>
+        </g>
+        <g class="o2x__pin--gap" transform={'translate(0 '+ (g0/2).toFixed(1)+')'}>
+          <g class="leaders">
+            <path d="M321 134h21l16 18h10" />
+            <circle cx="321" cy="134" r="3.6"/>
+          </g>
+          <text class="annotations" id="gap-label" x="378" y="158" fill="var(--threat)">Gap {gapText(slider.value)}</text>
+        </g>
+        <g class="o2x__low" transform={'translate(0 '+g0.toFixed(1)+')'}>
+          <g class="o2x__cup">
+            <path d="M29 134H108V198a76 76 0 0 0 152 0V134H338V272Q338 289 321 289H46Q29 289 29 272Z" fill="#a4b5ff"/>
+            <path d="M34 141H98V197a86 86 0 0 0 172 0V141H333" stroke="#eef1ff" stroke-width="5"/>
+            <path d="M37 158H76V199Q77 241 104 267H47Q37 267 37 257Zm293 0H292V199Q291 241 264 267H320Q330 267 330 257Z" fill="#8698ef" stroke="none"/>
+            <path d="M107 159v32M261 159v32" stroke="var(--ink)" stroke-width="13"/>
+            <path d="M107 159v32M261 159v32" stroke="white" stroke-width="7"/>
+          </g>
+          <g class="o2x__flat">
+            <rect x="29" y="134" width="309" height="155" rx="5" fill="#d3e9f4"/>
+            <rect x="30" y="135" width="307" height="153" rx="5" fill="url(#gel)" />
+          </g>
+          <g transform="translate(184 202)">
+            {cells.map(([x,y,r],i)=>(
+              <g transform={'translate('+x+' '+y+')'}>
+                <circle r={r} fill={i % 3 ? 'var(--cell-beta)' : 'var(--accent-lt)'}/>
+                <circle cx="-3" cy="-3" r="5" fill="#e2e9ff" stroke="none"/>
+              </g>
+            ))}
+            <circle r="21" fill="var(--ink)"/>
+            <circle r="17" class="core" stroke-width="2" stroke="white"/>
+            <circle cx="-5" cy="-5" r="5" fill="white" fill-opacity=".55" stroke="none"/>
+          </g>
+          <g class="leaders">
+            <path d="M184 202H368M303 252H368" stroke="var(--ink)" stroke-width="4.5"/>
+            <path d="M184 202H368M303 252H368"/>
+            <circle cx="184" cy="202" r="4"/><circle cx="303" cy="252" r="4"/>
+          </g>
+          <g class="annotations">
+            <text x="378" y="208" class="core">Islet centre</text>
+            <text x="378" y="258" class="o2x__cup">Silicone cup</text>
+            <text x="378" y="258" class="o2x__flat">Flat gel</text>
+          </g>
+        </g>
+      </svg>
+      <p>Layers enlarged for clarity</p>
+    </div>
+    <div class="settings">
+      <div class="o2__controls" hidden>
+        <fieldset>
+          <legend>Compare four designs</legend>
+          <div class="options">
+            {model.optionIds.map((id) => (
+              <label class="option" title={copy.options[id]}>
+                <input type="radio" name="o2-medium" id={'o2-' + id} value={id} checked={id === model.selectedOptionId} />
+                <span>{options[id] ?? copy.options[id]}{id !== 'tangent' && <span class="sr-only"> with a silicone cup</span>}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="slider">
+          <div class="reading">
+            <label for="gap-slider">Gap between pocket and strip</label>
+            <output id="gap-readout" for="gap-slider">{gapText(slider.value)}</output>
+          </div>
+          <input
+            type="range"
+            id="gap-slider"
+            min={slider.min}
+            max={slider.max}
+            step={slider.step}
+            value={slider.value}
+            aria-valuetext={fill(copy.valueText, [slider.value, copy.verdicts[start.verdictKey]])}
+          />
+          <div class="ticks" aria-hidden="true">
+            <span>{gapText(slider.min)} · Snug</span>
+            <span>{gapText(slider.max)} · Loose</span>
+          </div>
+        </div>
       </div>
-    </fieldset>
-    <div class="o2__slide">
-      <div class="o2__slide-top">
-        <label class="label" for="gap-slider">{copy.sliderLabel}</label>
-        <output class="o2__read" id="gap-readout" for="gap-slider">{gapText(slider.value)}</output>
+      <div class="o2__verdict" data-band={start.verdictKey} role="status" aria-atomic="true">
+        <p>Oxygen at the centre <strong id="o2-overall-badge">{copy.statusWords[start.verdictKey]}</strong></p>
+        <p id="o2-overall-text">{explanation[start.verdictKey]}</p>
       </div>
-      <input
-        type="range"
-        id="gap-slider"
-        min={slider.min}
-        max={slider.max}
-        step={slider.step}
-        value={slider.value}
-        aria-valuetext={fill(copy.valueText, [slider.value, copy.verdicts[start.verdictKey]])}
-      />
-      <ul class="o2__ticks" aria-hidden="true">
-        {copy.ticks.map((t) => <li>{t}</li>)}
-      </ul>
+      <p class="note">This simulation still needs to be checked in a lab.</p>
     </div>
   </div>
 
-  <div class="o2__view">
-    <svg class="o2x" viewBox="0 0 300 286" aria-hidden="true" focusable="false" data-core={start.rowStatuses[5]} data-gap={start.rowStatuses[3]}>
-      <defs>
-        <pattern id="o2x-pores" width="14" height="10" patternUnits="userSpaceOnUse">
-          <circle cx="4" cy="5" r="1.6" fill="#8b9aa6"></circle>
-          <circle cx="11" cy="2" r="1.2" fill="#8b9aa6"></circle>
-        </pattern>
-      </defs>
-      {/* 1: a blood vessel of the host */}
-      <rect x="44" y="14" width="244" height="30" rx="15" fill="#f3c0c0" stroke="#c7565a" stroke-width="2"></rect>
-      <g fill="#c7565a">
-        <ellipse cx="86" cy="29" rx="9" ry="5"></ellipse>
-        <ellipse cx="136" cy="27" rx="9" ry="5"></ellipse>
-        <ellipse cx="190" cy="31" rx="9" ry="5"></ellipse>
-        <ellipse cx="244" cy="28" rx="9" ry="5"></ellipse>
-      </g>
-      {/* 2: the thin tissue boundary */}
-      <path d="M44 58c20-6 40 6 61 0s40 6 61 0 40 6 61 0 41 6 61 0v12c-20 6-41-6-61 0s-41-6-61 0-41-6-61 0-41-6-61 0z" fill="#eadfce" stroke="#b79f7c" stroke-width="1.5"></path>
-      {/* 3: the sleeve wall */}
-      <rect x="44" y="82" width="244" height="28" rx="4" fill="#d6dee4" stroke="#6f808c" stroke-width="2"></rect>
-      <rect x="46" y="84" width="240" height="24" fill="url(#o2x-pores)"></rect>
-      {/* 4: the gap, whose height follows the slider */}
-      <rect class="o2x__gap" x="44" y="110" width="244" height={g0.toFixed(1)}></rect>
-      {/* 5 and 6: the well and the cluster, which move down as the gap grows */}
-      <g class="o2x__low" transform={`translate(0 ${g0.toFixed(1)})`}>
-        <g class="o2x__cup">
-          <path d="M44 110h78v42a44 44 0 0 0 88 0v-42h78v118H44z" fill="#e3e8ec" stroke="#6f808c" stroke-width="2" stroke-linejoin="round"></path>
-          <path d="M122 126v22M210 126v22" fill="none" stroke="#2a3fd6" stroke-width="6" stroke-linecap="round"></path>
-          <circle class="o2x__cluster" cx="166" cy="151" r="38"></circle>
-          <circle class="o2x__heart" cx="166" cy="151" r="15"></circle>
-        </g>
-        <g class="o2x__flat">
-          <rect x="44" y="110" width="244" height="118" fill="#dbe9f5" stroke="#7d9cc4" stroke-width="2"></rect>
-          <circle class="o2x__cluster" cx="166" cy="149" r="38"></circle>
-          <circle class="o2x__heart" cx="166" cy="149" r="15"></circle>
-        </g>
-        <g class="o2x__pin"><circle cx="20" cy="210" r="12"></circle><text x="20" y="214.500">5</text></g>
-        <g class="o2x__pin"><circle cx="20" cy="151" r="12"></circle><text x="20" y="155.500">6</text></g>
-      </g>
-      <g class="o2x__pin"><circle cx="20" cy="29" r="12"></circle><text x="20" y="33.500">1</text></g>
-      <g class="o2x__pin"><circle cx="20" cy="64" r="12"></circle><text x="20" y="68.500">2</text></g>
-      <g class="o2x__pin"><circle cx="20" cy="96" r="12"></circle><text x="20" y="100.500">3</text></g>
-      <g class="o2x__pin o2x__pin--gap" transform={`translate(0 ${(g0 / 2).toFixed(1)})`}><circle cx="20" cy="110" r="12"></circle><text x="20" y="114.500">4</text></g>
-    </svg>
-
+  <details class="layers">
+    <summary>See all six layers and their oxygen ratings</summary>
     <ol class="stack">
       {
         rows.map((r, i) => (
@@ -174,14 +234,9 @@ const rangeText = (tiers: readonly Tier[], i: number) => {
         ))
       }
     </ol>
-  </div>
+  </details>
 
-  <p class="o2__verdict" data-band={start.verdictKey} aria-live="polite">
-    <span class="o2__verdict-k">{copy.verdictLabel}</span>
-    <span class="band band--lg" id="o2-overall-badge">{copy.statusWords[start.verdictKey]}</span>
-    <span id="o2-overall-text">{copy.verdicts[start.verdictKey]}</span>
-  </p>
-
+  <noscript>These are the starting settings. Open the table to compare every setting.</noscript>
   <details class="o2__table">
     <summary>{tableLabel}</summary>
     <div class="tablewrap" data-scroll-region tabindex="0" role="region" aria-label={tableLabel}>
@@ -218,6 +273,7 @@ const rangeText = (tiers: readonly Tier[], i: number) => {
   const root = document.getElementById('o2-ladder');
   const sliderEl = document.getElementById('gap-slider') as HTMLInputElement | null;
   if (root && sliderEl) {
+    root.querySelector<HTMLElement>('.o2__controls')!.hidden = false;
     const m = JSON.parse(root.dataset.model ?? '{}');
     const fill = (parts: (string | null)[], values: (string | number)[]) => {
       let i = 0;
@@ -226,6 +282,7 @@ const rangeText = (tiers: readonly Tier[], i: number) => {
     const svg = root.querySelector<SVGSVGElement>('.o2x');
     const gapRect = root.querySelector<SVGRectElement>('.o2x__gap');
     const low = root.querySelector<SVGGElement>('.o2x__low');
+    const gapLabel = document.getElementById('gap-label');
     const gapPin = root.querySelector<SVGGElement>('.o2x__pin--gap');
     const readout = document.getElementById('gap-readout');
     const verdict = root.querySelector<HTMLElement>('.o2__verdict');
@@ -259,7 +316,10 @@ const rangeText = (tiers: readonly Tier[], i: number) => {
       if (readout) readout.textContent = gapText;
       if (verdict) verdict.dataset.band = tier.verdictKey;
       if (badge) badge.textContent = m.statusWords[tier.verdictKey];
-      if (overall) overall.textContent = m.verdicts[tier.verdictKey];
+      const looseFit = tier.rowStatuses[3] === 'tight' && tier.verdictKey === 'comfortable';
+      if (overall) overall.textContent = looseFit ? m.wideGap : m.explanation[tier.verdictKey];
+      if (gapLabel) gapLabel.textContent = 'Gap ' + gapText;
+      sliderEl.style.setProperty('--fill', ((gap - m.slider.min) / (m.slider.max - m.slider.min)) * 100 + '%');
       sliderEl.setAttribute('aria-valuetext', fill(m.valueText, [gap, m.verdicts[tier.verdictKey]]));
 
       // The drawing: the gap grows with the slider, and the cluster's colour follows its status.
@@ -283,10 +343,7 @@ const rangeText = (tiers: readonly Tier[], i: number) => {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
-    padding: clamp(1.125rem, 2.4vw, 1.75rem);
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    background: transparent;
     --ok: var(--pass);
     --ok-bg: var(--pass-bg);
     --mid: var(--warn);
@@ -295,195 +352,122 @@ const rangeText = (tiers: readonly Tier[], i: number) => {
     --bad-bg: var(--block-bg);
   }
 
-  /* ---- controls ---- */
-  .o2__controls {
+  .experiment {
     display: grid;
-    gap: 1.25rem 2rem;
-  }
-  @media (min-width: 64em) {
-    .o2__controls {
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-      align-items: start;
-    }
-  }
-  .o2__media {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    min-width: 0;
-  }
-  .o2__media legend {
-    padding: 0;
-    margin-bottom: 0.5rem;
-  }
-  .o2__opts {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-  }
-  @media (min-width: 40em) {
-    .o2__opts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  .o2__opt {
-    display: flex;
+    grid-template-columns: minmax(0,1.13fr) minmax(0,1fr);
     align-items: center;
-    gap: 0.625rem;
-    height: 100%;
-    min-height: 3rem;
-    padding: 0.5rem 0.875rem;
-    border: 1px solid var(--line-strong);
-    border-radius: 0.625rem;
-    background: #fff;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    line-height: 1.3;
-    cursor: pointer;
+    gap: clamp(1.5rem, 4.5vw, 4rem);
   }
-  .o2__opt input {
-    appearance: none;
-    -webkit-appearance: none;
-    flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
-    margin: 0;
-    border: 2px solid var(--muted);
-    border-radius: 50%;
-    background: #fff;
-    cursor: pointer;
-  }
-  .o2__opt:hover {
-    border-color: var(--accent);
-  }
-  .o2__opt:has(input:checked) {
-    border-color: var(--ink);
+  .cutaway {
     background: var(--ink);
-    color: #fff;
+    border-radius: 1rem;
+    padding: clamp(.75rem,1.6vw,1.5rem) clamp(.35rem,1vw,1rem) 1.2rem;
   }
-  .o2__opt input:checked {
-    border-color: #fff;
-    background: radial-gradient(circle, #fff 0 38%, var(--ink) 44%);
+  .cutaway p {
+    color: var(--dark-soft);
+    text-align: center;
+    font-size: .88rem;
+    padding: 0 .6rem;
+    text-wrap: balance;
   }
-  .o2__opt:has(input:checked) input:focus-visible {
-    outline-color: var(--accent-lt);
-  }
-  .o2__slide-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-  }
-  .o2__read {
-    font-family: var(--mono);
-    font-size: 1.125rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .o2__slide input {
-    display: block;
-    width: 100%;
-    height: 2.75rem;
-    margin: 0;
-    background: transparent;
-    accent-color: var(--accent);
-    cursor: pointer;
-  }
-  .o2__ticks {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.125rem 1rem;
-    font-size: 0.8125rem;
-    color: var(--muted);
-    line-height: 1.35;
-  }
-  .o2__ticks li + li::before {
-    content: '·';
-    margin-right: 1rem;
-    color: var(--line-strong);
-  }
-
-  /* ---- drawing and list ---- */
-  .o2__view {
+  .o2x { display: block; width: 100%; }
+  .leaders { stroke: white; stroke-width: 1.8; }
+  .leaders circle { fill: var(--ink); }
+  .annotations { font: 500 19px var(--sans); stroke: none; }
+  g.annotations { fill: white; }
+  .o2x__gap { fill: var(--threat); }
+  [data-option="water"] .o2x__gap { fill: #a6deff; }
+  [data-option="fouled"] .o2x__gap { fill: #d7ac8c; }
+  [data-option="tangent"] .o2x__gap { fill: #c0d5e3; }
+  .o2x__flat, [data-option="tangent"] .o2x__cup { display: none; }
+  [data-option="tangent"] .o2x__flat { display: block; }
+  .core { fill: #81e8bb; }
+  [data-core="tight"] .core { fill: #ffce73; }
+  [data-core="starved"] .core { fill: #ff9688; }
+  fieldset { min-width: 0; border: none; margin: 0; padding: 0; }
+  legend, .reading label { color: var(--ink); padding: 0; font-size: 1.125rem; line-height: 1.3; font-weight: 600; }
+  .options {
+    margin-top: .85rem;
     display: grid;
-    gap: 1.25rem 2rem;
-    align-items: start;
+    grid-template-columns: 1fr 1fr;
+    gap: .625rem;
   }
-  @media (min-width: 56em) {
-    .o2__view {
-      grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
-    }
-  }
-  .o2x {
-    display: block;
-    width: 100%;
-    max-width: 19rem;
-    height: auto;
-    margin-inline: auto;
-    border-radius: 0.625rem;
+  .option {
+    display: flex;
+    gap: .65rem;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: .975rem;
+    line-height: 1.27;
+    padding: .8rem;
+    min-height: 3.25rem;
     background: var(--paper);
+    border-radius: .6rem;
   }
-  .o2x__gap {
-    fill: #dfe6ff;
-    stroke: #8ea0ff;
-    stroke-width: 1.5;
+  .option input { accent-color: var(--accent); margin: 0; width: 1.15rem; height: 1.15rem; flex: none; cursor: pointer; }
+  .option:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .option:has(:checked) { background: var(--tint); color: var(--accent-dk); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  .slider { margin-block: clamp(1.25rem,2.4vw,2rem); }
+  .reading, .ticks, .o2__verdict p:first-child { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  output {
+    color: var(--accent);
+    font: 600 1.25rem var(--mono);
+    white-space: nowrap;
+    flex: 0 0 5.5ch;
+    text-align: right;
   }
-  .o2[data-option='water'] .o2x__gap {
-    fill: #d6ecf7;
-    stroke: #6aa7c4;
+  #gap-slider {
+    display: block;
+    margin: 0;
+    width: 100%;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    height: 2.75rem;
+    --track: linear-gradient(to right, var(--accent) 0 var(--fill), var(--line-strong) var(--fill) 100%);
   }
-  .o2[data-option='fouled'] .o2x__gap {
-    fill: #efe3c0;
-    stroke: #b79a4b;
+  #gap-slider::-webkit-slider-runnable-track { background: var(--track); height: .4rem; border-radius: 1rem; }
+  #gap-slider::-moz-range-track { background: var(--track); height: .4rem; border-radius: 1rem; }
+  #gap-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-top: -.5rem;
+    background: white;
+    border-radius: 100%;
+    border: .35rem solid var(--accent);
   }
-  .o2[data-option='tangent'] .o2x__gap {
-    fill: #d6ecf7;
-    stroke: #6aa7c4;
+  #gap-slider::-moz-range-thumb { width: .7rem; height: .7rem; background: white; border-radius: 100%; border: .35rem solid var(--accent); }
+  .ticks { font-size: .9rem; color: var(--muted); }
+  .o2__verdict { background: var(--ok-bg); color: var(--ok); border-radius: .75rem; padding: 1rem 1.15rem; }
+  .o2__verdict[data-band="tight"] { color: var(--mid); background: var(--mid-bg); }
+  .o2__verdict[data-band="starved"] { color: var(--bad); background: var(--bad-bg); }
+  .o2__verdict p:first-child { flex-wrap: wrap; font-weight: 500; margin-bottom: .4rem; }
+  .o2__verdict strong { font-size: 1.1rem; }
+  .o2__verdict p:last-child { min-height: 2.8em; line-height: 1.4; color: var(--ink); text-wrap: pretty; }
+  .note { font-size: .9rem; color: var(--muted); margin-top: .8rem; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 500; padding-block: .65rem; }
+  .o2__table { margin-top: -1.25rem; }
+  .layers[open] { padding-bottom: 1rem; }
+  @media (width < 56rem) {
+    .experiment { grid-template-columns: minmax(0,1fr); gap: 1.35rem; }
+    .cutaway { width: min(100%,33rem); margin: auto; }
   }
-  .o2x__flat,
-  .o2[data-option='tangent'] .o2x__cup {
-    display: none;
+  @media (width < 38rem) {
+    .cutaway { padding: .6rem 0 .875rem; }
+    .annotations { font-size: 22px; }
+    .option { gap: .45rem; padding: .65rem .5rem; font-size: .92rem; overflow-wrap: anywhere; }
+    .options { gap: .5rem; }
+    .option input { width: 1rem; height: 1rem; }
+    .reading label, legend { font-size: 1rem; }
+    .o2__verdict { padding: .9rem; }
   }
-  .o2[data-option='tangent'] .o2x__flat {
-    display: inline;
+  @media (forced-colors: active) {
+    #gap-slider { appearance: auto; }
+    .option { border: 1px solid CanvasText; }
+    .o2x { forced-color-adjust: none; background: var(--ink); }
   }
-  .o2x__cluster {
-    fill: #9fdcc0;
-    stroke: var(--ok);
-    stroke-width: 2.5;
-    transition: fill 0.2s ease, stroke 0.2s ease;
-  }
-  .o2x__heart {
-    fill: #6cc79e;
-    transition: fill 0.2s ease;
-  }
-  .o2x[data-core='tight'] .o2x__cluster {
-    fill: #f6d39a;
-    stroke: var(--mid);
-  }
-  .o2x[data-core='tight'] .o2x__heart {
-    fill: #e7a93f;
-  }
-  .o2x[data-core='starved'] .o2x__cluster {
-    fill: #f1b6b0;
-    stroke: var(--bad);
-  }
-  .o2x[data-core='starved'] .o2x__heart {
-    fill: #a6231b;
-  }
-  .o2x__pin circle {
-    fill: var(--ink);
-  }
-  .o2x__pin text {
-    fill: #fff;
-    font-family: var(--sans);
-    font-size: 13px;
-    font-weight: 700;
-    text-anchor: middle;
-  }
-
   .stack {
     list-style: none;
     padding: 0;
@@ -573,34 +557,6 @@ const rangeText = (tiers: readonly Tier[], i: number) => {
     color: var(--bad);
   }
 
-  .o2__verdict {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.375rem 0.75rem;
-    padding: 0.875rem 1rem;
-    border-radius: 0.625rem;
-    background: var(--paper);
-    font-weight: 600;
-  }
-  .o2__verdict-k {
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-  .band--lg {
-    min-height: 2rem;
-    font-size: 0.9375rem;
-  }
-
-  .o2__table summary {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--accent);
-    font-size: 0.9375rem;
-    font-weight: 500;
-    cursor: pointer;
-  }
   .tablewrap {
     overflow-x: auto;
     margin-top: 0.5rem;
@@ -629,10 +585,4 @@ const rangeText = (tiers: readonly Tier[], i: number) => {
     background: #fff;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .o2x__cluster,
-    .o2x__heart {
-      transition: none;
-    }
-  }
 </style>

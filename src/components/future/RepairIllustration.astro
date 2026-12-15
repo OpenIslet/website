@@ -1,0 +1,113 @@
+---
+/** Three schematic views of the questions in the pancreas repair chapter. */
+interface Props { scene: 1 | 2 | 3 }
+const { scene } = Astro.props;
+// Keep the same group of cells recognisable as the drawing moves closer.
+const cells = [
+  [-24,-33,17], [6,-39,17], [32,-23,18], [39,8,17],
+  [24,33,17], [-6,39,16], [-32,25,18], [-40,-6,17],
+  [-15,-12,17], [13,-15,17], [17,13,18], [-12,16,17],
+];
+const cluster = {
+  1: 'translate(404 220)',
+  2: 'translate(260 152) scale(1.18)',
+  3: 'translate(226 159) scale(1.19)',
+}[scene];
+const vessels = [
+  'M48 80C104 80 124 52 175 52c59 0 77 22 133 22s74-27 122-27',
+  'M48 247c51 0 86 25 140 25 59 0 84-24 126-24s74 31 135 31',
+  'M112 67C58 114 152 152 100 214Q83 236 108 255',
+  'M167 52c-2 41-37 42-37 88s32 54 24 94q-3 18 14 37',
+  'M317 74c-44 35 21 80-4 129q-10 23 10 45',
+];
+---
+<svg viewBox="0 0 520 330" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <g stroke="none">
+    <circle cx="254" cy="165" r="152" fill="var(--tint)" />
+    <circle cx="254" cy="165" r="131" fill="white" opacity=".58" />
+  </g>
+  <g stroke="var(--accent)" stroke-width="2">
+    <path d="M89 32v19m-9.5-9.5h19M458 90v15m-7.5-7.5h15M182 299v14m-7-7h14"/>
+    <circle cx="40" cy="116" r="4"/>
+    <circle cx="383" cy="315" r="3.5"/>
+    <path d="M135 108a131 131 0 0 1 100-73M353 251a132 132 0 0 1-122 43" stroke-dasharray="1 7" opacity=".55"/>
+  </g>
+
+  {scene === 1 && (
+    <g>
+      {/* The head of the pancreas sits in the curve of the duodenum. */}
+      <path d="M137 113c-44-15-98 12-101 79-4 73 40 104 90 104 55 0 69-38 114-32a17 17 0 0 0 5-34c-53-9-77 31-119 31-35 0-57-26-55-67 2-38 25-54 57-46a18 18 0 0 0 9-35Z" fill="var(--link-on-dark)" />
+      <path d="M51 188c3-38 26-59 55-61m-47 118q14 32 54 36" stroke="white" stroke-width="5"/>
+      <path d="M92 113l4 11m-32 12 11 9m-38 62 14-1m-12 18 9-1m88 73-1-14m27 5-4-12m77-46-2 12" stroke-width="2.4"/>
+      {/* Lobules and the branching duct. */}
+      <path d="M90 195q-7-19 9-29-3-16 15-22 0-17 22-19 9-15 28-9 14-14 33-8 12-12 30-8 14-13 31-9 12-14 34-14 9-10 22-10 11-13 26-11 13-11 28-8c26-12 48 2 40 26q3 17-12 26 1 18-17 23-8 20-29 18-12 17-32 14-12 15-32 11-11 12-28 10-18 16-35 8-10 8-26 9-16 2-17 16 18 10 14 25-4 17-27 13-15 12-29 3-20 4-28-12-18-2-17-20-11-13-3-23Z" fill="var(--accent-lt)"/>
+      <path d="M114 144q12-6 20 0m2-19q12 1 13 9m15-18q8 3 8 11m25-19q9 2 8 11m22-19q7 1 8 8m23-17q9 3 10 11m24-25q10 0 11 10m11-20q13-1 16 9m10-20q9 1 12 8m16-16q9 3 11 10M110 238q-1-8 6-11m22 23q8-7 4-14m25 11q-11-2-10-12m23-26q-12-3-12-13m55-12q-8-3-6-11m41 3q-10 1-11-9m39-1q-12-2-14-10m46-1q-12-3-13-11m45-3q-12-2-13-12m42-6q-10 3-13-5" stroke-width="2.35"/>
+      <path d="M73 203c24 0 36-5 55-21 36-31 94-32 145-51 44-16 86-26 118-65" stroke-width="9"/>
+      <path d="M73 203c24 0 36-5 55-21 36-31 94-32 145-51 44-16 86-26 118-65" stroke="white" stroke-width="4"/>
+      <path d="M130 175q-3-10-19-11m11 28q-6 14 5 23m21-40q7 6 7 17m6-33q-6-11-16-11m47 1-5-17m56 4q4-8 0-16m20 20q13 5 24 4m2-24 2-15m34 8 21 2m9-28 5-13" stroke-width="2.5"/>
+      {/* The two dashed lines connect the highlighted region to the enlarged cells. */}
+      <path d="M235 151 390 136M229 176l129 115" stroke="white" stroke-width="5"/>
+      <path d="M235 151 390 136M229 176l129 115" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 7"/>
+      <circle cx="214" cy="157" r="23" fill="white"/>
+      <circle cx="214" cy="157" r="12" fill="var(--threat)"/>
+      <path d="M214 126v13m0 36v13m-31-31h13m36 0h13" stroke-width="3"/>
+      <circle cx="404" cy="220" r="85" fill="white"/>
+      <circle cx="404" cy="220" r="73" fill="var(--tint)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 7"/>
+    </g>
+  )}
+
+  {scene === 2 && (
+    <g>
+      {/* A protective boundary between the cluster and immune cells. */}
+      <path d="M260 30q53 38 111 47v68q0 106-111 156-111-50-111-156V77q58-9 111-47Z" fill="var(--cell-beta)"/>
+      <path d="M260 49q47 31 95 41v55q0 94-95 138-95-44-95-138V90q48-10 95-41Z" fill="white"/>
+      <circle cx="260" cy="152" r="78" stroke="var(--accent-lt)" stroke-width="2.5" stroke-dasharray="2 7" fill="var(--tint)"/>
+      {[[90,109,-16,1], [126,238,34,.83], [436,185,135,1.15]].map(([x,y,turn,k])=>(
+        <g transform={'translate('+x+' '+y+') rotate('+turn+') scale('+k+')'}>
+          <path d="M0-28q9-7 16 3 11 0 11 12 10 7 3 15 6 10-5 16-1 11-14 9-9 10-18 3-13 5-16-7-11-3-7-15-9-10 0-17-2-11 9-14 4-12 21-5Z" fill="var(--warn-bg)" />
+          <path d="M-17-6c4-11 14-12 25-6C20-6 17 9 8 14c-5 3-12 1-10-6 3-10-18-1-15-14Z" fill="var(--threat)" stroke-width="2.5"/>
+          <path d="M2-35v-7m22 19 6-6m-53 5-6-6m56 47 7 5m-61-5-7 5M3 36v7" stroke-width="3"/>
+          <path d="M1-20h.1m-15 33h.1m36-17h.1m-30 23h.1" stroke-width="3.5"/>
+        </g>
+      ))}
+      <g stroke="var(--accent)" stroke-width="2.75">
+        <path d="M132 156q-7 19-28 27m280-50q5-19 24-28m-7 119q-21-2-33 17" stroke-dasharray="3 6"/>
+        <path d="m107 169-6 15 16 4M390 103l19 1-3 16m-41 108-1 15 16 1"/>
+      </g>
+    </g>
+  )}
+
+  {scene === 3 && (
+    <g>
+      {/* The small vessels share a continuous outline where they branch. */}
+      {['var(--ink)','var(--link-on-dark)'].map((colour,i)=>(
+        <g stroke={colour}>
+          {vessels.map((d,j)=><path d={d} stroke-width={(j<2?25:15)-i*7}/>)}
+        </g>
+      ))}
+      <g stroke="var(--accent)" stroke-width="5">
+        <path d="M56 80l13-1m19-4 12-4m43-14 11-3m49 0 13 3m43 11 14 3m63 1 13-4m52-18 12-2M56 247l15 2m38 8 16 5m70 10 14-2m77-19 13-2m64 10 12 5m29 10 15 3"/>
+      </g>
+      <g stroke-width="2.25" fill="var(--threat)">
+        {[[259,230],[239,240],[275,238],[251,266],[286,220],[295,207],[270,94],[248,64],[290,121]].map(([x,y])=><circle cx={x} cy={y} r="4.5"/>)}
+      </g>
+      {/* A schematic response curve, with no timing or measurement scale. */}
+      <rect x="344" y="116" width="143" height="107" rx="14" fill="white"/>
+      <path d="M362 139v65h107" stroke-width="2.5"/>
+      <path d="M365 160h105m-105 21h105" stroke="var(--link-on-dark)" stroke-width="2" stroke-dasharray="2 5"/>
+      <path d="M364 192c13 0 17-1 23-18s10-35 19-35c17 0 15 53 46 53h16" stroke="var(--accent)" stroke-width="4.5"/>
+      <circle cx="406" cy="139" r="6.5" fill="var(--threat)" stroke-width="2.5"/>
+    </g>
+  )}
+
+  <g transform={cluster} stroke-width="2.8">
+    {cells.map(([x,y,r],i)=>(
+      <g transform={'translate('+x+' '+y+')'}>
+        <circle r={r} fill={i%3===1?'var(--accent-lt)':'var(--cell-beta)'}/>
+        <circle cx="-2" cy="-2" r="5" stroke="none" fill="white" opacity=".85"/>
+      </g>
+    ))}
+    <circle r="14" fill="var(--threat)" />
+    <circle cx="-1" cy="-1" r="5" stroke="none" fill="var(--warn-bg)"/>
+  </g>
+</svg>

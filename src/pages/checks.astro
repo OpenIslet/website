@@ -243,7 +243,7 @@ const title = 'Check-0 — Pre-lab testing for biology';
         <details class="fold provenance" id="audit" data-context>
           <summary>Audit and sources</summary>
           <div class="inside">
-            <p>{checksSnapshot.epistemic_notice}</p>
+            <p>These records cover design specifications, project rules, computer models, failed benchmarks and reviews of past cases. None can authorise a release.</p>
             <p class="mono">{checksSnapshot.package_id} · {checksSnapshot.package_slug} · release_authorizing: {String(checksSnapshot.release_authorizing)}</p>
             <p>Change to live computational odds · +{checksSnapshot.live_odds_delta_pp.toFixed(2)} pp · {checksSnapshot.odds_isolation_receipt.odds_unchanged ? 'Unchanged against the pinned register' : 'Review required'} · GPU spend ${checksSnapshot.gpu_spend_usd.toFixed(2)}</p>
             <p>The {concerns.claims_count} open records belong to {concerns.subgroups.length} groups. The underlying register tracks {concerns.stage1_tracked_open_holds_total} individual holds separately.</p>

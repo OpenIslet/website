@@ -1,8 +1,7 @@
 // One continuous glass tube. Width and radius are conserved/interpolated separately
 // so neighbouring chambers stay connected as the focus moves.
 export const count = 11;
-export const initial = 5;
-export const focus = (selected: number) => Array.from({length: count}, (_, i) => Number(i === selected));
+export const focus = (selected: number | null) => Array.from({length: count}, (_, i) => Number(i === selected));
 export const width = 1280;
 export const pct = (x: number) => (x / width * 100).toFixed(4) + '%';
 const n = (x: number) => +x.toFixed(2);
@@ -12,18 +11,21 @@ export function tube(weights: number[], renderedWidth = width) {
   // The narrowest phones still get a distinct 24px target per station.
   const unit = Math.min(102, Math.max(86, 24.25 * width / renderedWidth));
   const available = width - 32 - count * unit;
+  // With no selection, share the spare space equally. This also conserves
+  // the tube's width if a new selection interrupts a return to the overview.
+  const overview = 1 - weights.reduce((sum, w) => sum + w, 0);
   const growth = Math.min(1, Math.max(0, (750-renderedWidth)/300));
   let cursor = 16;
   const cells = weights.map((weight,i) => {
     const x = cursor;
-    const w = unit + available * weight;
+    const w = unit + available * (weight + overview / count);
     cursor += w;
-    const left = 39 + 48 * (weight + (weights[i - 1] || 0));
-    const right = 39 + 48 * (weight + (weights[i + 1] || 0));
-    const mid = 39 + Math.min(86 + 36 * growth, (unit + available) * .42) * weight;
+    const left = 39 + 6 * overview + 48 * (weight + (weights[i - 1] || 0));
+    const right = 39 + 6 * overview + 48 * (weight + (weights[i + 1] || 0));
+    const mid = 39 + 15 * overview + Math.min(86 + 36 * growth, (unit + available) * .42) * weight;
     // The full-height helix needs more clearance than the round illustrations.
     const scale = i === 3 ? .89 : 1;
-    const size = scale * (76 + (Math.min(276 + 78 * growth,(unit + available)*.92)-76) * weight);
+    const size = scale * (76 + 24 * overview + (Math.min(276 + 78 * growth,(unit + available)*.92)-76) * weight);
     const ringHeight = right * 2 + 8;
     const ringWidth = 22 + (right - 39) * .45;
     return {

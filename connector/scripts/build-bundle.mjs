@@ -1826,8 +1826,8 @@ put('blueprint/overview.json', {
   in_one_sentence:
     'Islet-1 is an open research blueprint for stem-cell-derived islets, with gene edits intended to reduce immune attack, proposed oxygen support and a safety switch requiring qualification. Nothing in it has been tested in the lab yet.',
   goal: {
-    year: site.goal.year,
-    text: `Our goal is to cure the first person with type 1 diabetes by ${site.goal.year}, by combining AI, robotics and a co-ordinated global effort. The project is open: anyone can take the blueprint up, test it or adapt it, and we ask only that the OpenIslet community is credited. The aim is to accelerate development while requiring evidence and safety checks before each clinical step.`,
+    year: null,
+    text: `Our goal is to accelerate research into a cure for type 1 diabetes by combining AI, robotics and a co-ordinated global effort. The project is open: anyone can take the blueprint up, test it or adapt it, and we ask only that the OpenIslet community is credited. The aim is to accelerate development while requiring evidence and safety checks before each clinical step.`,
   },
   release: {
     version: release.version,

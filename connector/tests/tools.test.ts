@@ -75,7 +75,9 @@ describe('get_blueprint_overview', () => {
     expect(r.text).toContain(release.counts.findings.toLocaleString('en-GB'));
     expect(r.text).toContain('1,259 typed evidence records');
     expect(r.text).toContain((14397).toLocaleString('en-GB'));
-    expect(r.text).toContain('cure the first person with type 1 diabetes by 2030');
+    expect(r.text).toContain('accelerate research into a cure for type 1 diabetes');
+    expect(r.text).not.toMatch(/by 20\d{2}/);
+    expect(r.structuredContent?.goal?.year).toBeNull();
     expect(r.text).toContain('requiring evidence and safety checks before each clinical step');
     expect(r.text).toContain('Nothing in it has been tested in the lab');
     expect(r.structuredContent?.counts?.studies).toBe(release.counts.studies);
@@ -109,10 +111,8 @@ describe('get_blueprint_overview', () => {
     expect(r.text).toContain('Stage 4 · Clinical-grade cells and regulator checks (Later)');
     expect(r.text).toContain('Stage 5 · First human trial (Later)');
     expect(r.text).toContain('Stage 6 · Tailored treatment (Later)');
-    expect(r.text).toContain('Australian terrier');
-    // The dog project is an optional companion that runs alongside the mouse tests and never gates the human trial.
-    expect(r.text).toContain('optional companion project');
-    expect(r.text).toContain('never holds up the human trial');
+    expect(r.text).not.toMatch(/Australian terrier|Canine Islet-1|optional companion project|holds up the human trial|by 2030/i);
+    expect(r.text).toMatch(/mice/i);
     expect(r.text).toContain('partner organisations');
     expect(r.text).toContain('open blueprint');
     expect(r.text).toContain('Stage 1 lab protocol are published with the blueprint');
@@ -122,7 +122,7 @@ describe('get_blueprint_overview', () => {
     }
     expect(r.text.split('Why this stage:').length - 1).toBe(7);
     expect(r.text.split('Carried out by:').length - 1).toBe(6);
-    // The detailed dog plan and the lab protocol numbers stay off the site.
+    // Keep lab protocol numbers off the roadmap.
     for (const gone of ['Give the dog the implant', '36 runs', '36-run', 'sentinel', '120 µm']) expect(r.text, gone).not.toContain(gone);
     const stages = (r.structuredContent as any).stages; // eslint-disable-line @typescript-eslint/no-explicit-any
     expect(stages).toHaveLength(7);

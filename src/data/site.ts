@@ -85,14 +85,6 @@ export const social = {
   x: { handle: '@OpenIslet', url: 'https://x.com/OpenIslet' },
 };
 
-/** The project's headline goal, used on the home page, the roadmap and in page descriptions. */
-const goalYear = 2030;
-export const goal = {
-  year: goalYear,
-  /** Reads after "Our goal:", for example "Our goal: cure the first person by 2030." */
-  short: `cure the first person by ${goalYear}`,
-};
-
 /**
  * Whether the MCP connector is open to the public. Set PUBLIC_CONNECTOR_STATUS=live in .env when it opens.
  * The submission form talks to the Worker whenever this or `submissionsOpen` is on.
@@ -154,7 +146,7 @@ export const pageShareImages = {
   blueprint: { src: '/og/reference-designs.png', alt: 'OpenIslet reference designs. Six research designs that may include patented parts.' },
   widerAccess: { src: '/og/wider-access.png', alt: 'OpenIslet open designs. Four proposals aiming to be patent-free.' },
   'idea-graveyard': { src: '/og/idea-graveyard.jpg', alt: 'OpenIslet, Idea Graveyard. Ideas ruled out on paper, or flagged as risky: a public list, so nobody repeats a dead end.' },
-  roadmap: { src: '/og/roadmap-v2.jpg', alt: 'OpenIslet, Roadmap. The path to patients: seven stages, from computer design to a first human trial and tailored treatment.' },
+  roadmap: { src: '/og/roadmap-v3.jpg', alt: 'OpenIslet, Roadmap. The path to patients. Seven stages from computer design to a possible first trial and tailored treatment.' },
   future: { src: '/og/future.jpg', alt: 'OpenIslet, The Future. Faster paths and full safety checks: how AI, automated labs and physics checks could shorten waiting without cutting safety.' },
   contributions: { src: '/og/contributions.jpg', alt: 'OpenIslet, Contributions. Who has helped, and what they did: every Islet Improvement Proposal, what it changed, and who sent it.' },
   start: { src: '/og/start.jpg', alt: 'OpenIslet, Start here. Help in six steps: give any AI chat the blueprint, and it leads, one question at a time.' },

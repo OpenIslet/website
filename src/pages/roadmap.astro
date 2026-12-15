@@ -2,803 +2,319 @@
 import PageBanner from '../components/PageBanner.astro';
 import Layout from '../layouts/Layout.astro';
 import { cadence } from '../data/versions';
-import { stages, canine, afterBlueprint, laterStages } from '../data/roadmap';
-import { startHref, goal, contact } from '../data/site';
+import { stages, afterBlueprint, laterStages } from '../data/roadmap';
+import { startHref, contact } from '../data/site';
 import StageIcon from '../components/roadmap/StageIcon.astro';
 import StageArt0 from '../components/roadmap/StageArt0.astro';
 import StageArt1 from '../components/roadmap/StageArt1.astro';
 import StageArt2 from '../components/roadmap/StageArt2.astro';
+import StageArt3 from '../components/roadmap/StageArt3.astro';
 import StageArt4 from '../components/roadmap/StageArt4.astro';
 import StageArt5 from '../components/roadmap/StageArt5.astro';
 import StageArt6 from '../components/roadmap/StageArt6.astro';
 import WayArt from '../components/roadmap/WayArt.astro';
-import Terrier from '../components/roadmap/Terrier.astro';
 
-// The small picture on each card. Stage 3 has the big terrier picture instead.
-const art: Record<string, any> = { '0': StageArt0, '1': StageArt1, '2': StageArt2, '4': StageArt4, '5': StageArt5, '6': StageArt6 };
-const stateLabel = (s: { state: string }) => (s.state === 'Now' ? 'We are here' : 'Later');
-
-// Stage 0 is shown in full. Stages 1 to 6 are an outline only.
-const [blueprint, ...later] = stages;
+const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, StageArt5, StageArt6];
 ---
 
 <Layout
   title="Roadmap"
-  description={`The seven stages from blueprint to patients. OpenIslet works in the open on Stage 0, the blueprint. ${laterStages} are an outline, meant for partner organisations or for anyone who takes the open blueprint. Our goal: ${goal.short}.`}
+  description="OpenIslet is at Stage 0, the blueprint for a possible type 1 diabetes treatment. Explore the lab work and safety checks that would come before a first human trial."
   current="roadmap"
   share="roadmap"
 >
   <PageBanner label="Roadmap" title="The path to patients" seed={34}>
-    We’re at Stage 0, the first of seven stages. Anyone can help improve the blueprint today.
-    {laterStages} outline what partners or other teams could do next.
-    <aside slot="aside" class="goalbar">
-      <p class="goal-label">Founder’s goal</p>
-      <p class="goal-title">Cure the first person by <span>{goal.year}</span></p>
-      <p class="pretty">Safety comes first. If a test fails, we stop, learn and change the plan in the open.</p>
-    </aside>
+    We’re at Stage 0, designing a possible treatment for type 1 diabetes.
+    {laterStages} show what researchers could test next. A human trial would depend on safety checks and approval.
+    <WayArt slot="art" id="partner" />
   </PageBanner>
-  <section class="intro">
-    <div class="container">
-      <nav id="stage-map" aria-label="The seven stages">
-        <ol class="path">
-          {
-            stages.map((s) => (
-              <li class={`path__item path__item--${s.state.toLowerCase()}`}>
-                <a class="step" href={`#stage-${s.id}`} aria-current={s.state === 'Now' ? 'step' : undefined}>
-                  <span class="step__top">
-                    <span class="step__n">{s.id}</span>
-                    <span class={`step__s step__s--${s.state.toLowerCase()}`}>{stateLabel(s)}</span>
-                  </span>
-                  <span class="step__icon"><StageIcon id={s.id} /></span>
-                  <span class="step__t">{s.short}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-      </nav>
-      <div class="intro__living">
-        <p class="pretty">{cadence.roadmap}</p>
-        <a class="textlink" href="/blueprint#versions">See the version plan →</a>
-      </div>
 
+  <nav class="container" id="stage-map" aria-label="Jump to a stage">
+    <ol class="path" start="0">
+      {stages.map((s) => (
+        <li>
+          <a class="step" href={`#stage-${s.id}`} aria-current={s.state === 'Now' ? 'step' : undefined}>
+            <span class="step__number"><span class="sr-only">Stage </span>{s.id}</span>
+            {s.state === 'Now' && <span class="step__now">Here now</span>}
+            <span class="step__icon"><StageIcon id={s.id} /></span>
+            <span class="step__name">{s.short}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
 
-    </div>
-  </section>
-
-  <section class="stages" aria-label="The stages in detail">
-    <div class="container">
-      <article class="card stage stage--now" id="stage-0" aria-labelledby="stage-0-h">
-        <div class="stage__art">
-          <p class="stage__badge">Stage 0</p>
-          <StageArt0 />
-        </div>
-
-        <div class="stage__main">
-          <header class="stage__head">
-            <p class="stage__k">Stage 0 · <span class="stage__state stage__state--now">{stateLabel(blueprint)}</span></p>
-            <h2 class="stage__h" id="stage-0-h">{blueprint.name}</h2>
-            <p class="stage__sum">{blueprint.summary}</p>
-            {blueprint.timing && <p class="stage__when"><span class="label">When</span> {blueprint.timing}</p>}
-          </header>
-
-          <p class="stage__why pretty"><strong>Why this stage?</strong> {blueprint.why}</p>
-
-          <h3 class="stage__sub">What happens</h3>
-          <ol class="stage__steps">
-            {blueprint.points?.map((p) => (<li class="pretty">{p}</li>))}
-          </ol>
-
-          <div class="trio">
-            <section class="mini mini--pass">
-              <h3>
-                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"></circle><path d="M6 10.2l2.8 2.8L14 7.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                A pass looks like
-              </h3>
-              <p class="pretty">{blueprint.pass}</p>
-            </section>
-            <section class="mini mini--stop">
-              <h3>
-                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><rect x="1" y="1" width="18" height="18" rx="4" fill="currentColor"></rect><path d="M6.5 6.5l7 7M13.5 6.5l-7 7" stroke="#fff" stroke-width="2" stroke-linecap="round"></path></svg>
-                We stop or change the plan if
-              </h3>
-              <p class="pretty">{blueprint.stop}</p>
-            </section>
-            <section class="mini mini--unknown">
-              <h3>
-                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"></circle><path d="M7.6 8c0-1.5 1.2-2.4 2.5-2.4s2.4.9 2.4 2.2c0 1.8-2.4 1.8-2.4 3.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"></path><circle cx="10.1" cy="14.4" r="1.1" fill="#fff"></circle></svg>
-                Not known yet
-              </h3>
-              <p class="pretty">{blueprint.unknown}</p>
-            </section>
-          </div>
-
-          <div class="gate">
-            <p class="label">Where it stands</p>
-            <p class="pretty">{blueprint.gate}</p>
-          </div>
-
-          <details class="sci">
-            <summary>For scientists</summary>
-            <ul>
-              {blueprint.science?.map((t) => (<li class="pretty">{t}</li>))}
-            </ul>
-          </details>
-          <a class="return-map" href="#stage-map">All stages ↑</a>
-        </div>
-      </article>
-
-      <section class="after" id="after-blueprint" aria-labelledby="after-h">
-        <p class="eyebrow">After the blueprint</p>
-        <h2 class="h2 after__h" id="after-h">{afterBlueprint.heading}</h2>
-        <p class="lead after__lead">{afterBlueprint.lead}</p>
-        <div class="after__ways">
-          {
-            afterBlueprint.ways.map((w) => (
-              <article class="way">
-                <div class="way__art"><WayArt id={w.id as 'partner' | 'adopt'} /></div>
-                <h3 class="way__h">{w.title}</h3>
-                <p class="pretty">{w.text}</p>
-                {w.id === 'partner' && <a class="textlink" href={contact.href}>Get in touch →</a>}
-                {w.id === 'adopt' && <a class="textlink" href="/blueprint#data">Get the blueprint →</a>}
-              </article>
-            ))
-          }
-        </div>
-        <p class="after__note pretty">{afterBlueprint.note}</p>
-      </section>
-
-      <h2 class="outline__h">The later stages: an outline</h2>
-      {
-        later.map((s) => {
-          const Art = art[s.id];
-          const feature = s.id === '3';
-          return (
-            <article class:list={['stage', 'stage--outline', { 'stage--feature': feature }]} id={`stage-${s.id}`} aria-labelledby={`stage-${s.id}-h`}>
-              {Art && (
-                <div class="stage__art">
-                  <p class="stage__badge">Stage {s.id}</p>
-                  <Art />
+  <div class="container stages">
+    {stages.map((s) => {
+      const Art = illustrations[Number(s.id)];
+      const now = s.state === 'Now';
+      return (
+        <article class:list={['stage', { 'stage--now': now }]} id={`stage-${s.id}`} aria-labelledby={`stage-${s.id}-h`}>
+          <div class="stage__art"><Art /></div>
+          <div class="stage__main">
+            <header>
+              <p class="stage__number">Stage {s.id}{now && ' · We are here'}</p>
+              <h2 id={`stage-${s.id}-h`}><span class="sr-only">Stage {s.id}. </span>{s.name}</h2>
+            </header>
+            <p class="stage__summary">{s.summary} {s.why}</p>
+            {now && (
+              <>
+                <p class="stage__status">{s.gate}</p>
+                <dl class="decisions">
+                  <div><dt>Before lab testing</dt><dd>{s.pass}</dd></div>
+                  <div><dt>When we stop</dt><dd>{s.stop}</dd></div>
+                  <div><dt>What’s unknown</dt><dd>{s.unknown}</dd></div>
+                </dl>
+                <div class="links">
+                  <a class="textlink" href="/blueprint">Read the blueprint →</a>
+                  <a class="textlink" href="/checks">Explore the pre-lab checks →</a>
                 </div>
-              )}
+                <details>
+                  <summary>How we review the blueprint</summary>
+                  <ol>{s.points?.map((point) => <li>{point}</li>)}</ol>
+                  <p>{cadence.roadmap}</p>
+                  <p>{s.timing} <a href="/blueprint#versions">See the version plan →</a></p>
+                </details>
+                <details>
+                  <summary>For scientists</summary>
+                  <ul>{s.science?.map((note) => <li>{note}</li>)}</ul>
+                  <a class="textlink" href="/blueprint#data">See the protocols and data →</a>
+                </details>
+              </>
+            )}
+          </div>
+          <a class="back" href="#stage-map" aria-label="Back to the stage map" title="Back to the stage map">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 11l7-7 7 7M12 4v16" />
+            </svg>
+          </a>
+        </article>
+      );
+    })}
+  </div>
 
-              <div class="stage__main">
-                <header class="stage__head">
-                  <p class="stage__k">
-                    Stage {s.id} · <span class="stage__state">{stateLabel(s)}</span>
-                  </p>
-                  <h2 class="stage__h" id={`stage-${s.id}-h`}>{s.name}</h2>
-                  <p class="stage__sum">{s.summary}</p>
-                  {s.timing && <p class="stage__when"><span class="label">When</span> {s.timing}</p>}
-                </header>
-
-                <p class="stage__why pretty"><strong>Why this stage?</strong> {s.why}</p>
-
-                {
-                  feature && (
-                    <>
-                      <div class="dogviz">
-                        <figure class="dogviz__panel" data-wag>
-                          <Terrier />
-                          <figcaption>An illustration of the idea, not a result. The numbers match the list below.</figcaption>
-                        </figure>
-                        <aside class="dogviz__aim" aria-label="The optional dog project">
-                          <p class="label">Optional companion project</p>
-                          <p class="dogviz__big">{canine.aim}</p>
-                          <dl class="facts">
-                            <div><dt>Patient</dt><dd>An {canine.breed} with insulin-dependent diabetes</dd></div>
-                            <div><dt>Treatment</dt><dd>Canine Islet-1: islet cells made from dog stem cells, with a safety switch</dd></div>
-                            <div><dt>The human trial</dt><dd>Tested first in mice with a human immune system. It never waits for the dogs.</dd></div>
-                          </dl>
-                        </aside>
-                      </div>
-                      <ol class="legend" aria-label="What the numbers in the picture stand for">
-                        {canine.legend.map((l) => (
-                          <li><span class="pin" aria-hidden="true">{l.n}</span><span>{l.text}</span></li>
-                        ))}
-                      </ol>
-                    </>
-                  )
-                }
-
-                <p class="stage__who pretty"><span class="label">Carried out by</span> A partner organisation, or any organisation that takes the open blueprint.</p>
-                <a class="return-map" href="#stage-map">All stages ↑</a>
-              </div>
-            </article>
-          );
-        })
-      }
+  <section class="after section--white" id="after-blueprint" aria-labelledby="after-h">
+    <div class="container">
+      <h2 class="h2" id="after-h">{afterBlueprint.heading}</h2>
+      <p class="lead">{afterBlueprint.lead}</p>
+      <div class="ways">
+        {afterBlueprint.ways.map((way) => (
+          <div class="way">
+            <h3 class="h3">{way.title}</h3>
+            <p>{way.text}</p>
+            {way.id === 'partner'
+              ? <a class="textlink" href={contact.href}>Get in touch →</a>
+              : <a class="textlink" href="/blueprint#data">Get the blueprint →</a>}
+          </div>
+        ))}
+      </div>
+      <p class="footnote">{afterBlueprint.note}</p>
     </div>
   </section>
 
-  <section class="fit">
-    <div class="container fit__inner">
-      <div>
-        <p class="eyebrow">Where you fit in</p>
-        <h2 class="h2 fit__h">Right now, the most useful work is improving the blueprint</h2>
-        <p class="lead fit__lead">
-          Every weak spot found at Stage 0 saves time and effort later. If you have an AI assistant, you can help look for them.
-          {laterStages} are open to IIPs too: <a href={`${startHref}#ready-prompts`}>propose a missing step, or a better one</a>.
-          If you run a research institute, an AI lab or a biotech company and would like to carry the blueprint further, we would like to hear from you.
-        </p>
-      </div>
-      <div class="fit__cta">
-        <a class="btn btn--primary btn--lg" href={`${startHref}#step-1`}>Start here</a>
-        <a class="textlink" href="/contributions">See who has contributed →</a>
-        <a class="textlink" href={contact.href}>Organisations: get in touch →</a>
-      </div>
+  <section class="container fit" aria-labelledby="fit-h">
+    <div>
+      <h2 class="h2" id="fit-h">Help improve the blueprint</h2>
+      <p class="lead">
+        You can use an AI assistant to look for weak spots in the design or
+        <a href={`${startHref}#ready-prompts`}>suggest a missing step in the roadmap</a>.
+      </p>
+    </div>
+    <div class="links">
+      <a class="btn btn--primary btn--lg" href={`${startHref}#step-1`}>Start here</a>
+      <a class="textlink" href="/contributions">See who has contributed →</a>
     </div>
   </section>
 </Layout>
 
-<script>
-  // The terrier's tail wags for about two seconds when the picture first scrolls into view (and not at all if motion is reduced).
-  const panel = document.querySelector<HTMLElement>('[data-wag]');
-  if (panel && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const watcher = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        panel.classList.add('is-wagging');
-        window.setTimeout(() => panel.classList.remove('is-wagging'), 2600);
-        watcher.disconnect();
-      },
-      { threshold: 0.5 }
-    );
-    watcher.observe(panel);
-  }
-</script>
-
 <style>
-  .stages :global(details li) {overflow-wrap:anywhere}
-  .intro {container:journey / inline-size;padding-block:.35rem 2rem;}
-  .goalbar {border-left:2px solid var(--accent-lt);padding:.4rem 0 .4rem 2rem;color:var(--dark-soft);max-width:44ch;}
-  .goal-label {color:var(--accent-lt);font-weight:500;}
-  .goal-title {font-weight:600;letter-spacing:-.025em;font-size:clamp(1.35rem,1.9vw,1.65rem);line-height:1.22;color:white;margin:.45rem 0 .65rem;}
-  .goal-title span {color:var(--link-on-dark);}
-  .return-map {display:inline-flex;min-height:2.75rem;align-items:center;margin-top:.65rem;text-underline-offset:.2em;text-decoration:none;font-size:.94rem;font-weight:500;}
-  .return-map:hover {text-decoration:underline;}
-  #stage-map {scroll-margin-top:2rem;}
-  @container banner (width < 59rem) {
-    .goalbar {padding-left:1rem;max-width:62ch;}
-    .goal-title {margin:.22rem 0 .38rem;}
-  }
-  .intro__living {
-    max-width: 46.25rem;
-    margin-top: 1rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.125rem;
-  }
-  .intro__living p {
-    font-size: 1rem;
-    color: var(--body);
-  }
-  /* the route: seven links, one per stage, as plain columns under a rule (amber for the stage we are at) */
+  #stage-map, .stage, .after { scroll-margin-top: 1.25rem; }
   .path {
-    list-style: none;
-    padding: 0;
-    margin: 2rem 0 0;
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
-  }
-  .path__item {
-    position: relative;
+    margin-block: clamp(1.25rem, 3vw, 2.5rem);
+    padding: 0;
+    list-style: none;
   }
   .step {
-    width: 100%;
-    height: 100%;
-    padding-top: 0.875rem;
-    border-top: 3px solid var(--line-strong);
-    color: var(--ink);
-    text-align: left;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-  .path__item--now .step {
-    border-top-color: var(--threat);
-  }
-  .step:hover {
-    border-top-color: var(--accent);
-  }
-  .step:hover .step__t {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  .step__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-  .step__n {
+    position: relative;
     display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--neutral-bg);
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: .75rem .55rem;
+    height: 100%;
+    padding-right: 1rem;
     color: var(--ink);
-    font-size: 1.0625rem;
-    font-weight: 600;
-  }
-  .path__item--now .step__n {
-    background: var(--threat);
-    box-shadow: 0 0 0 4px rgba(242, 169, 59, 0.3);
-  }
-  .step__icon {
-    color: var(--accent);
-    line-height: 0;
-  }
-  .step__t {
-    font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.25;
+    text-decoration: none;
   }
-  .step__s {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: var(--muted);
+  .step::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 1.06rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--line-strong);
   }
-  .step__s--now {
+  .path li:last-child .step::before { display: none; }
+  .step__number {
+    display: grid;
+    place-items: center;
+    grid-column: 1 / -1;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: var(--white);
+    border: 2px solid var(--line-strong);
+    border-radius: 50%;
+    font-size: 1.0625rem;
+  }
+  [aria-current="step"] .step__number { background: var(--threat); border-color: var(--threat); }
+  .step__now {
+    position: absolute;
+    left: 2.25rem;
+    top: .5rem;
+    padding-inline: .5rem;
+    background: var(--paper);
     color: var(--warn);
+    font-size: .875rem;
   }
-  /* Seven stages cannot make even rows of two or three, so below the width where seven fit side by side they are a list:
-     one stage per row, with its number, icon and name on a line and where it stands at the end. */
-  @media (max-width: 62em) {
-    .path {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-    }
+  .step__icon { color: var(--accent); line-height: 0; }
+  .step__name { font-size: .975rem; max-width: 13ch; text-wrap: balance; }
+  .step:is(:hover, :focus-visible) .step__name {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .step:is(:hover, :focus-visible) .step__number { border-color: var(--accent); }
+
+  @media (max-width: 65em) {
+    .path { grid-template-columns: 1fr; }
     .step {
-      flex-direction: row;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 0.75rem;
-      min-height: 3.25rem;
-      padding-block: 0.5rem;
-      border-top-width: 1px;
-      border-top-color: var(--line);
+      display: flex;
+      min-height: 3rem;
+      padding: .4rem 0;
+      gap: .8rem;
     }
-    .path__item--now .step {
-      border-top-color: var(--line);
-    }
-    .step__top {
-      display: contents;
-    }
-    .step__n {
-      order: 0;
-      flex: none;
-    }
-    .step__icon {
-      order: 1;
-      flex: none;
-    }
-    .step__t {
-      order: 2;
-      flex: 1;
-      font-size: 1rem;
-    }
-    .step__s {
-      order: 3;
-      flex: none;
-    }
+    .step::before { inset: 50% auto auto .94rem; width: 2px; height: 100%; }
+    .step__number { flex: none; width: 2rem; height: 2rem; font-size: 1rem; }
+    .step__now { position: static; order: 1; margin-left: auto; padding: 0; }
+    .step__name { font-size: 1rem; max-width: none; }
+  }
+  @media (max-width: 22em) {
+    .step__icon { display: none; }
   }
 
-  /* one card per stage */
-  .stages {
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  }
   .stage {
-    margin-top: 1.5rem;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-    padding: clamp(1.25rem, 3vw, 2.25rem);
-    scroll-margin-top: 1.5rem;
-  }
-  .stage--now {
-    border-color: var(--threat);
-    box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.22);
-  }
-  /* The later stages are plain rows under a hairline; only the stage we are at has a panel. */
-  .stage--outline {
-    margin-top: 2rem;
-    padding: 2rem 0 0;
+    grid-template-columns: minmax(12rem, 24%) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(1.25rem, 4vw, 3.75rem);
     border-top: 1px solid var(--line);
+    padding-block: clamp(1.75rem, 3.25vw, 2.75rem);
   }
-  @media (min-width: 62em) {
-    .stage {
-      grid-template-columns: 17.5rem minmax(0, 1fr);
-      gap: 2rem 2.5rem;
-    }
-    .stage--feature {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    /* beside the text, the picture stays in view while the card is read */
-    .stage__art {
-      position: sticky;
-      top: 1.25rem;
-    }
-  }
+  .stage--now { border-top: 3px solid var(--threat); align-items: start; }
   .stage__art {
-    align-self: start;
-    padding: 0.875rem 1rem 0.75rem;
+    padding: .75rem;
     background: var(--ink-2);
-    border-radius: 0.875rem;
+    border-radius: .875rem;
   }
-  .stage__art :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .stage__badge {
-    margin: 0 0 0.25rem;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--accent-lt);
-  }
-  .stage__main {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    container-type: inline-size;
-  }
-  .stage__k {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--muted);
-  }
-  .stage__state--now {
-    color: var(--warn);
-  }
-  .stage__h {
-    margin-top: 0.375rem;
-    font-size: clamp(1.5rem, 2.6vw, 2rem);
+  .stage__art :global(svg) { display: block; width: 100%; height: auto; }
+  .stage__main { max-width: 48rem; }
+  .stage__number { color: var(--muted); font-size: .9375rem; font-weight: 600; }
+  .stage--now .stage__number { color: var(--warn); }
+  .stage h2 {
+    margin-top: .35rem;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
     line-height: 1.15;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -.02em;
     text-wrap: balance;
   }
-  .stage__sum {
-    margin-top: 0.75rem;
-    max-width: 46rem;
+  .stage__summary, .stage__status {
+    margin-top: .875rem;
     font-size: 1.0625rem;
     color: var(--body);
     text-wrap: pretty;
   }
-  .stage__when {
-    margin-top: 0.625rem;
-    font-size: 0.9375rem;
-    color: var(--body);
+  .stage__status { font-weight: 500; color: var(--ink); }
+  .decisions { margin-block: 1.125rem .5rem; }
+  .decisions div {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    gap: .25rem 1rem;
+    padding-block: .8rem;
+    border-top: 1px solid var(--line);
   }
-  .stage__why {
-    max-width: 46rem;
-    font-size: 1rem;
-    color: var(--body);
-  }
-  .stage__why strong {
-    color: var(--ink);
-  }
-  .stage__sub {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .stage__steps {
-    margin: -0.5rem 0 0;
-    padding-left: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-size: 1rem;
-    color: var(--body);
-  }
-  .stage__steps li::marker {
-    font-weight: 600;
+  .decisions dt { font-weight: 600; }
+  .decisions dd, .way p, details { color: var(--body); text-wrap: pretty; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: center; }
+  .stage .links { margin-bottom: .75rem; }
+  .back {
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
     color: var(--accent);
   }
-  /* pass, stop, not known: three plain columns in a row, each under a rule in its own colour */
-  .trio {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-  }
-  @container (min-width: 40rem) {
-    .trio {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .mini {
-    padding-top: 0.875rem;
-    border-top: 3px solid var(--line-strong);
-  }
-  .mini--pass {
-    border-top-color: var(--pass);
-  }
-  .mini--stop {
-    border-top-color: var(--block);
-  }
-  .mini h3 {
+  .back:hover, .back:focus-visible { background: var(--tint); }
+  details { border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  summary {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.25;
-  }
-  .mini h3 svg {
-    flex: none;
-  }
-  .mini--pass h3 {
-    color: var(--pass);
-  }
-  .mini--stop h3 {
-    color: var(--block);
-  }
-  .mini--unknown h3 {
-    color: var(--muted);
-  }
-  .mini p {
-    margin-top: 0.5rem;
-    font-size: 0.9375rem;
-    color: var(--body);
-  }
-
-  .gate {
-    padding-left: 1rem;
-    border-left: 3px solid var(--line-strong);
-  }
-  .gate .label + p {
-    margin-top: 2px;
-    font-size: 0.9375rem;
-  }
-
-  .sci {
-    border-block: 1px solid var(--line);
-  }
-  .sci summary {
-    min-height: 2.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0;
-    font-size: 0.9375rem;
+    gap: 1rem;
+    min-height: 3rem;
+    color: var(--ink);
     font-weight: 600;
     cursor: pointer;
     list-style: none;
   }
-  .sci summary::-webkit-details-marker {
-    display: none;
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; margin-left: auto; color: var(--accent); font-size: 1.3rem; }
+  details[open] summary::after { content: '−'; }
+  details p, details li { margin-bottom: .875rem; }
+  details li::marker { color: var(--accent); font-weight: 600; }
+  @media (max-width: 54em) {
+    .decisions div { grid-template-columns: 1fr; }
   }
-  .sci summary::after {
-    content: '+';
-    margin-left: auto;
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: var(--accent);
-  }
-  .sci[open] summary::after {
-    content: '–';
-  }
-  .sci ul {
-    margin: 0;
-    padding: 0 0 1rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    font-size: 0.9375rem;
-    color: var(--body);
+  @media (max-width: 42em) {
+    .stage { grid-template-columns: minmax(0, 1fr) auto; gap: 1rem .5rem; }
+    .stage__main { display: contents; }
+    .stage header { grid-area: 1 / 1; }
+    .back { grid-area: 1 / 2; }
+    .stage__art, .stage__main > :not(header) { grid-column: 1 / -1; margin: 0; }
+    .stage__art :global(svg) { max-width: 15.5rem; margin-inline: auto; }
+    .stage__main details + details { margin-top: -1rem; }
   }
 
-  /* stage 3: the terrier */
-  .dogviz {
+  .after, .fit { padding-block: clamp(2.25rem, 5vw, 4rem); }
+  .after .lead, .fit .lead { max-width: 65ch; margin-top: .85rem; }
+  .ways {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-  @media (min-width: 62em) {
-    .dogviz {
-      grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-    }
-  }
-  .dogviz__panel {
-    container: figure-dog / inline-size;
-    margin: 0;
-    padding: 0.75rem;
-    background: var(--ink-2);
-    border-radius: 0.875rem;
-  }
-  .dogviz__panel figcaption {
-    margin-top: 0.5rem;
-    padding-inline: 0.25rem;
-    font-size: 0.8125rem;
-    color: var(--dark-muted);
-  }
-  .dogviz__aim {
-    align-self: start;
-    padding-left: 1.25rem;
-    border-left: 3px solid var(--accent);
-    color: var(--ink);
-  }
-  .dogviz__aim .label {
-    color: var(--accent-dk);
-  }
-  .dogviz__big {
-    margin-top: 0.375rem;
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-  .facts {
-    margin: 1rem 0 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-  }
-  .facts div {
-    padding-top: 0.625rem;
-    border-top: 1px solid rgba(42, 63, 214, 0.2);
-  }
-  .facts dt {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--accent-dk);
-  }
-  .facts dd {
-    margin: 0.125rem 0 0;
-    font-size: 0.9375rem;
-  }
-  .legend {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    max-width: 52rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.625rem 1rem;
-  }
-  @media (min-width: 36em) {
-    .legend {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .legend li {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-size: 0.9375rem;
-    color: var(--body);
-  }
-  .stage__who {
-    font-size: 0.9375rem;
-    color: var(--body);
-  }
-  .outline__h {
-    margin: 2rem 0 0;
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--ink);
-  }
-
-  /* what comes after the blueprint: two cards, each led by a small picture */
-  .after {
-    margin-top: 2rem;
-    padding-block: clamp(1.5rem, 3vw, 2.25rem);
-    scroll-margin-top: 1.5rem;
-  }
-  .after__h {
-    margin-top: 0.75rem;
-    max-width: 44rem;
-  }
-  .after__lead {
-    margin-top: 0.875rem;
-    max-width: 42rem;
-  }
-  /* two across, then one: the rows stay even */
-  .after__ways {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
-    margin-top: 1.75rem;
-  }
-  @media (max-width: 48em) {
-    .after__ways {
-      grid-template-columns: minmax(0, 1fr);
-    }
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 1.25rem 3rem;
+    margin-block: 1.75rem 1rem;
   }
   .way {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-  }
-  .way__art {
-    padding: 0.75rem 1rem 0.5rem;
-    background: var(--ink-2);
-    border-radius: 0.875rem;
-  }
-  .way__art :global(svg) {
-    display: block;
-    width: 100%;
-    max-height: 9rem;
-    height: auto;
-  }
-  .way__h {
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .way .textlink {
-    margin-top: auto;
-  }
-  .after__note {
-    margin-top: 1.25rem;
-    max-width: 46rem;
-    font-size: 1rem;
-    color: var(--muted);
-  }
-
-  .fit {
-    padding-block: clamp(2.5rem, 5vw, 4rem);
-    background: #fff;
+    align-items: flex-start;
+    gap: .625rem;
+    padding-top: 1.125rem;
     border-top: 1px solid var(--line);
   }
-  .fit__inner {
+  .way .textlink { margin-top: auto; }
+  .fit {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1.75rem 3rem;
+    gap: 1.25rem 2rem;
   }
-  .fit__inner > div:first-child {
-    flex: 1 1 32rem;
-  }
-  .fit__h {
-    margin-top: 0.75rem;
-    max-width: 40rem;
-  }
-  .fit__lead {
-    margin-top: 0.875rem;
-    max-width: 38rem;
-  }
-  .fit__cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.5rem;
-  }
-  .intro__living {flex-direction:row;flex-wrap:wrap;gap:.2rem 1rem;align-items:center;margin-top:1.7rem;max-width:none;padding-top:1.15rem;border-top:1px solid var(--line);}
-  .intro__living p {flex:1 1 32rem;max-width:80ch;}
-  .intro__living a {display:flex;align-items:center;min-height:2.75rem;}
-
-  .stage--now {box-shadow:none;border:1px solid var(--line);border-top:3px solid var(--threat);}
-  .stage__sum,.stage__why,.stage__when {max-width:72ch;}
-  .intro__living {border-top:none;margin-top:.9rem;}
-  .path__item--later .step__s {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;}
-  .step__top {justify-content:flex-start;}
-  .step {border-top-color:var(--line-strong);}
-  @media(min-width:62.01em){
-    .step {display:grid;grid-template-rows:auto 1fr;grid-template-columns:auto 1fr;gap:.75rem .6rem;align-items:center;}
-    .step__top {grid-column:1/-1;}
-    .step__t {text-wrap:balance;}
-    .step__s {font-size:.72rem;}
-  }
-  @media(max-width:62em) {
-    .path {margin-top:1.25rem;}
-    .step {border-color:var(--line);}
-    .step::after {content:'↓';color:var(--accent);order:4;}
-    .step__s--now {font-size:.71rem;}
-  }
-  @media(max-width:23rem) {.step__icon {display:none;}}
+  .fit > div:first-child { flex: 1 1 31rem; }
+  .fit .links { row-gap: .75rem; }
 </style>

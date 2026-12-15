@@ -31,7 +31,9 @@ test('Pre-lab limits, adverse-first order and evidence denominators stay visible
   const page = read(built);
   const main = page.split('<main id="main">')[1].split('</main>')[0];
   const intro = main.split('class="machine"')[0].replaceAll('&#39;',"'");
-  assert.ok(intro.includes(snapshot.epistemic_notice.split('. ')[0]));
+  assert.match(strip(intro), /Pre-lab testing for biology/);
+  assert.match(strip(intro), /can’t prove a biological design will work/);
+  assert.doesNotMatch(strip(page), /None of OpenIslet(?:['’]|&#39;)s candidate designs has been tested in a wet lab or clinical trial yet/i);
   const [overview, ledger] = main.split('class="container ledger"');
   assert.ok(ledger && overview.includes('How we use Check-0'));
   assert.doesNotMatch(strip(overview), /No release authority|\+0\.00 pp|cannot authorise a release/i);
@@ -72,14 +74,45 @@ test('Every claim has an editorial summary and a separate, exact, addressable te
   for (const m of page.matchAll(/href="#([^"]+)"/g)) assert.ok(page.includes('id="'+m[1]+'"'),m[1]);
 });
 
-test('Tube stays continuous at every station, mid-transition and on small phones',async()=>{
+test('The tunnel opens on all eleven stations and reserves the cluster callout for Tissue',verify,()=>{
+  const tunnel = read(built).split('id="check-0"')[1].split('</section>')[0];
+  assert.match(tunnel,/data-view="overview"/);
+  assert.match(tunnel,/<div\b[^>]* data-overview\b[^>]*>\s*<h2[^>]*>Pick a station to explore<\/h2>/);
+  assert.match(tunnel,/<button\b[^>]* data-start\b[^>]*>Start with 01/);
+  assert.match(tunnel,/<button\b[^>]* data-reset\b[^>]*>Show all 11 stations/);
+  const buttons = tunnel.match(/<button\b[^>]* data-station\b[^>]*>/g);
+  assert.equal(buttons.length,11);
+  buttons.forEach((button,i)=>{
+    assert.ok(button.includes('aria-label="'+String(i+1).padStart(2,'0')+' '));
+    assert.ok(button.includes('aria-pressed="false"'));
+    assert.ok(button.includes('tabindex="'+(i===0 ? 0 : -1)+'"'));
+  });
+  const readings = tunnel.match(/<div\b[^>]* data-reading\b[^>]*>/g);
+  assert.equal(readings.length,11);
+  assert.ok(readings.every(panel=>panel.includes(' hidden')));
+  const notes = tunnel.split('</svg>')[0].split(/<g\b[^>]* data-note\b/).slice(1);
+  assert.equal(notes.length,11);
+  assert.ok(notes.every(note=>note.split('>')[0].includes('opacity="0"')));
+  assert.deepEqual(notes.map((note,i)=>note.includes('Cluster centre') ? i+1 : null).filter(Boolean),[6]);
+  assert.ok(buttons[5].includes('aria-label="06 Tissue"'));
+  const guide = tunnel.split('<noscript')[1].split('</noscript>')[0];
+  assert.equal((guide.match(/<h3\b/g) || []).length,11);
+  assert.equal((guide.match(/<a\b/g) || []).length,11);
+});
+
+test('Tube stays continuous in overview, at every station, mid-transition and on small phones',async()=>{
   const result = await build({entryPoints:[fileURLToPath(file('src/components/checks/geometry.ts'))],write:false,bundle:true,format:'esm'});
   const {tube,focus,width,count} = await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].text).toString('base64'));
+  const overview = focus(null);
+  assert.equal(count,11);
+  assert.deepEqual(overview,Array(count).fill(0));
   for (let i=0; i<count; i++) {
     assert.ok(existsSync(file('public/checks/'+String(i+1).padStart(2,'0')+'.webp')));
     for (const display of [304,344,374,600,1080,1280]) {
-      for (const phase of [0,.25,.5,.75,1]) {
-        const next = focus((i+1)%count);
+      const overviewCells = tube(overview,display).cells;
+      assert.ok(overviewCells.every(c=>Math.abs(c.w-(width-32)/count)<1e-6));
+      assert.ok(tube(focus(i),display).cells[i].w>overviewCells[i].w);
+      for (const next of [focus((i+1)%count),overview]) for (const phase of [0,.25,.5,.75,1]) {
         const {cells,paths} = tube(focus(i).map((v,j)=>v*(1-phase)+next[j]*phase),display);
         assert.ok(Math.abs(cells.at(-1).x+cells.at(-1).w-(width-16)) < 1e-5);
         assert.ok(cells.every(c=>c.w*display/width >= 24));
