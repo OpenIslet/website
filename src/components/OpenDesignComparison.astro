@@ -1,0 +1,190 @@
+---
+import { openTrackDesignDetails, openTrackDesigns, openTrackStagedFollowOns, openTrackSwaps } from '../data/openTrack';
+
+// Reuse the cell-source drawings already included by WiderAccessFigure.
+const illustrations = { 'open-s': '#self-art', 'open-n': '#future-art', 'open-c': '#selected-art', 'open-m': '#matched-art' };
+const core = openTrackDesigns.filter(d => d.id !== 'open-m');
+const other = [...openTrackDesigns.filter(d => d.id === 'open-m'), ...openTrackStagedFollowOns];
+---
+
+<div class="overview">
+  <div class="intro">
+    <div>
+      <h2 class="h2" id="ot-designs-h">Compare the open designs</h2>
+      <p class="lead">The three main designs differ in where the cells come from and where they would go. All three still need lab tests and a patent review.</p>
+    </div>
+    <a class="textlink" href="/blueprint/reference#reference-comparison">Compare reference designs A, B and X →</a>
+  </div>
+
+  <div class="options">
+    {core.map(d => (
+      <article>
+        <svg viewBox="0 18 306 136" aria-hidden="true"><use href={illustrations[d.id]} /></svg>
+        <h3>{d.name}</h3>
+        <p>{d.summary}</p>
+        <a class="textlink" data-view-design={d.id} href={`?design=${d.id}#open-table`}>View {d.code} table ↓</a>
+      </article>
+    ))}
+  </div>
+
+  <p class="licence">Open-C requires a Kyoto/CiRA academic licence. The plans are available under CC BY 4.0 and the code under Apache 2.0.</p>
+  <details>
+    <summary>Other options · Open-M, O-miR and Open-Z</summary>
+    <div class="options">
+      {other.map(d => (
+        <article>
+          <p class="eyebrow">{d.role}</p>
+          <h3>{d.name}</h3>
+          <p>{d.summary}</p>
+          <p class="footnote">{d.status}</p>
+          <a class="textlink" data-view-design={d.id} href={`?design=${d.id}#open-table`}>View {openTrackDesignDetails.find(item => item.id === d.id)?.shortLabel ?? d.code} table ↓</a>
+        </article>
+      ))}
+    </div>
+  </details>
+  <details>
+    <summary>Patent and licence notes for the three main designs</summary>
+    <dl>
+      {core.map(d => (
+        <div><dt>{d.code}</dt><dd>{d.status}</dd></div>
+      ))}
+    </dl>
+  </details>
+  <details id="ot-swaps-h">
+    <summary>How open designs differ from reference designs</summary>
+    <p>These designs replace patented cloaks, commercial gene editors and drug coatings with open-access alternatives. Every part still awaits lab and patent-counsel checks.</p>
+    <dl>
+      {openTrackSwaps.map(s => (
+        <div>
+          <dt>{s.area}</dt>
+          <dd><strong>Avoids</strong> {s.replaced}</dd>
+          <dd><strong>Uses instead</strong> {s.openChoice}</dd>
+        </div>
+      ))}
+    </dl>
+  </details>
+</div>
+
+<style>
+  .overview {
+    margin-bottom: clamp(2rem, 4vw, 3.5rem);
+    color: var(--body);
+  }
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+  .intro > div {
+    max-width: 45rem;
+  }
+  h2, h3, dt {
+    color: var(--ink);
+  }
+  #ot-designs-h, #ot-swaps-h {
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
+  }
+  .lead {
+    margin-top: 0.625rem;
+  }
+  .options, dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+    margin: 1.5rem 0 1rem;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  svg {
+    height: clamp(7rem, 10vw, 9rem);
+    width: 100%;
+    border-radius: 0.6rem;
+    background: var(--dark-panel);
+    color: var(--dark-text);
+    margin-bottom: 0.375rem;
+  }
+  h3 {
+    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    line-height: 1.25;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  article a {
+    margin-top: auto;
+    align-self: start;
+  }
+  .licence {
+    font-size: 0.9375rem;
+    margin-bottom: 1.25rem;
+  }
+  details {
+    border-top: 1px solid var(--line);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding-block: 0.75rem;
+    color: var(--accent);
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-size: 1.375rem;
+    line-height: 1;
+  }
+  details[open] > summary::after {
+    content: '−';
+  }
+  details > p {
+    max-width: 70ch;
+  }
+  dl {
+    margin-block: 0.875rem 1.5rem;
+  }
+  dt {
+    margin-bottom: 0.375rem;
+    font-weight: 600;
+  }
+  dd + dd {
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 50em) {
+    .options, dl {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .options article:has(svg) {
+      display: grid;
+      grid-template-columns: 30% 1fr;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+    svg {
+      margin: 0;
+      height: auto;
+      min-height: 3.5rem;
+    }
+    article p, article a {
+      grid-column: 1 / -1;
+    }
+    article + article {
+      border-top: 1px solid var(--line);
+      padding-top: 1rem;
+    }
+  }
+</style>

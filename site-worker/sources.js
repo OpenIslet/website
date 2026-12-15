@@ -144,10 +144,11 @@ export async function serveSource(request, env, extra = {}) {
 
   // 1b. /source/queue — phone-width recovery page for currently open/waiting IIPs in the public queue
   if (trimmed === 'queue') {
-    const snap = await fetchOpenQueue(env, { limit: 100 });
-    const plainList = formatOpenQueueTxt(snap, origin);
-    const jsonUrl = `${origin}/files/queue/open.json`;
-    const downloadTxtUrl = '/files/queue/open.json?download=txt';
+    const limit = 100;
+    const snap = await fetchOpenQueue(env, { limit });
+    const queueUrl = new URL(`/files/queue/open.json?limit=${limit}`, origin);
+    const plainList = formatOpenQueueTxt(snap, origin, queueUrl.search);
+    const downloadTxtUrl = queueUrl.pathname + queueUrl.search + '&download=txt';
     const itemsHtml = snap.items
       .map((item) => {
         const labels = (item.labels || []).filter((l) => l !== 'submission');
@@ -171,7 +172,7 @@ export async function serveSource(request, env, extra = {}) {
         <div class="acts">
           <button type="button" class="btn btn--primary" data-copy-target="queue-plain" data-done-label="Copied open queue">Copy open queue list</button>
           <a class="btn" href="${esc(downloadTxtUrl)}">Download as text (.txt)</a>
-          <button type="button" class="btn" data-copy-value="${esc(jsonUrl)}" data-done-label="Copied JSON URL">Copy JSON URL</button>
+          <button type="button" class="btn" data-copy-value="${esc(queueUrl.href)}" data-done-label="Copied JSON URL">Copy JSON URL</button>
         </div>
         <p class="status" role="status" aria-live="polite" data-copy-status></p>
         <p class="note">${esc(snap.safety_note)}</p>

@@ -1,6 +1,4 @@
 ---
-// Visual 3-molecule showcase card beneath the /therapeutics introduction.
-// Clicking any tile scrolls smoothly to #viewer and opens that exact clean-room .cif structure.
 const tiles = [
   {
     id: 'qf09_pi2_dq25',
@@ -38,197 +36,103 @@ const tiles = [
 ] as const;
 ---
 
-<figure class="hero-mol on-dark" aria-label="Visual preview of the three OpenIslet protein complexes">
-  <div class="hero-mol__bar">
-    <span class="hero-mol__title">Three protein models</span>
-    <span class="hero-mol__cta mono">Open in the 3D explorer ↓</span>
-  </div>
-
-  <div class="hero-mol__grid">
-    {
-      tiles.map((t) => (
-        <a
-          class:list={['hero-mol__tile', t.featured && 'hero-mol__tile--wide']}
-          href="#viewer"
-          data-open-tab={t.id}
-        >
-          <img
-            src={t.img}
-            alt={t.alt}
-            width={t.width}
-            height={t.height}
-            loading="eager"
-            decoding="async"
-            fetchpriority={t.featured ? 'high' : 'auto'}
-          />
-          <span class="hero-mol__overlay">
-            <span class="hero-mol__name">
-              <span class="hero-mol__dot" style={`background:${t.dot}`} aria-hidden="true"></span>
-              {t.name}
-            </span>
-            <span class="hero-mol__sub">{t.sub}</span>
-          </span>
+<figure>
+  <fieldset>
+    <legend class="sr-only">Choose a protein illustration</legend>
+    {tiles.map((t) => (
+      <div class="model">
+        <label style={`--dot: ${t.dot}`}>
+          <input type="radio" name="illustration" value={t.id} checked={t.featured} />
+          {t.name}
+        </label>
+        <a href="#viewer" data-open-tab={t.id}>
+          <img src={t.img} alt={t.alt} width={t.width} height={t.height}
+               decoding="async" fetchpriority={t.featured ? 'high' : 'auto'} />
+          <span>{t.sub} <strong>View in 3D ↓</strong></span>
         </a>
-      ))
-    }
-  </div>
-
-  <figcaption class="hero-mol__cap">
-    Illustrations only. Select a model to inspect its predicted structure.
-  </figcaption>
+      </div>
+    ))}
+  </fieldset>
+  <figcaption>Illustrations only. Select a model to inspect its predicted structure.</figcaption>
 </figure>
 
 <style>
-  .hero-mol {
-    width: 100%;
-    max-width: 32.5rem;
-    margin-inline: auto;
-    border-radius: 0.875rem;
-    background: var(--ink);
-    border: 1px solid rgba(11, 27, 38, 0.16);
-    box-shadow: none;
-    overflow: hidden;
-    color: var(--dark-text);
-  }
-
-  .hero-mol__bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.25rem 0.75rem;
-    padding: 0.5625rem 0.875rem;
-    border-bottom: 1px solid var(--dark-line);
-    background: var(--dark-panel);
-  }
-  .hero-mol__title {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: #fff;
-  }
-  .hero-mol__cta {
-    font-size: 0.75rem;
-    color: var(--link-on-dark);
-  }
-
-  .hero-mol__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--dark-line);
-  }
-
-  .hero-mol__tile {
-    position: relative;
-    display: block;
-    background: #061825;
-    aspect-ratio: 1.48 / 1;
-    overflow: hidden;
-    text-decoration: none;
-    color: #fff;
-  }
-  .hero-mol__tile--wide {
-    grid-column: 1 / -1;
-    background: #01080f;
-    aspect-ratio: 2.55 / 1;
-  }
-
-  .hero-mol__tile img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 0.2rem 0.5rem 2.25rem;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
-  }
-  .hero-mol__tile--wide img {
-    padding: 0.2rem 0.75rem 2.05rem;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-mol__tile img {
-      transition: transform 0.25s ease;
-    }
-  }
-  @media (hover: hover) {
-    .hero-mol__tile:hover img {
-      transform: scale(1.04);
-    }
-    .hero-mol__tile:hover .hero-mol__name {
-      color: #fff;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-  }
-  .hero-mol__tile:focus-visible {
-    outline: 2px solid var(--accent-lt);
-    outline-offset: -3px;
-    z-index: 2;
-  }
-
-  .hero-mol__overlay {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-end: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.05rem;
-    padding: 0.9rem 0.75rem 0.5rem;
-    background: linear-gradient(to top, rgba(6, 20, 31, 0.95) 35%, rgba(6, 20, 31, 0.5) 75%, transparent);
-  }
-  .hero-mol__name {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.84375rem;
-    font-weight: 600;
-    line-height: 1.2;
-    color: #fff;
-  }
-  .hero-mol__dot {
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    flex: none;
-  }
-  .hero-mol__sub {
-    font-size: 0.71875rem;
-    line-height: 1.25;
+  figure {
+    margin: 0;
+    min-width: 0;
+    text-align: center;
     color: var(--dark-soft);
   }
-
-  .hero-mol__cap {
-    padding: 0.5rem 0.875rem;
-    border-top: 1px solid var(--dark-line);
-    background: var(--dark-panel);
-    font-size: 0.71875rem;
-    line-height: 1.35;
-    color: var(--dark-muted);
+  fieldset {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
   }
-
-  @media (min-width: 48em) {
-    .hero-mol {max-width:none;}
-    .hero-mol__grid {grid-template-columns:repeat(3,minmax(0,1fr));}
-    .hero-mol__tile {grid-column:auto;aspect-ratio:1.58 / 1;background:var(--ink);}
-    .hero-mol__tile img {padding:.25rem .65rem 2.6rem;}
-    .hero-mol__name {font-size:.955rem;}
-    .hero-mol__sub, .hero-mol__cap {font-size:.83rem;}
+  .model { display: contents; }
+  label {
+    grid-row: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5em;
+    min-height: 3.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 1px solid #415160;
+    font-size: clamp(.875rem, 1.2vw, 1.05rem);
+    position: relative;
   }
-  @media (max-width: 40em) {
-    .hero-mol__tile {
-      aspect-ratio: 1.05 / 1;
-    }
-    .hero-mol__tile--wide {
-      aspect-ratio: 1.85 / 1;
-    }
-    .hero-mol__overlay {
-      padding: 0.85rem 0.625rem 0.45rem;
-    }
-    .hero-mol__name {
-      font-size: 0.8125rem;
-    }
-    .hero-mol__sub {
-      font-size: 0.6875rem;
-    }
+  input {
+    appearance: none;
+    cursor: pointer;
+    margin: 0;
+    font: inherit;
+    border-radius: 50%;
+    border: 2px solid var(--dot);
+    width: .7em;
+    height: .7em;
+  }
+  input:checked { background-color: var(--dot); }
+  @media (forced-colors: active) {
+    input { appearance: auto; }
+  }
+  label:hover, label:has(:checked) { color: white; }
+  label:has(:checked) {
+    border-color: var(--dot);
+    box-shadow: inset 0 -2px var(--dot);
+  }
+  label:has(:focus-visible) { outline: 2px solid white; outline-offset: 2px; }
+  a {
+    display: none;
+    grid-area: 1 / 1 / 2 / -1;
+    text-decoration: none;
+    font-size: .875rem;
+  }
+  .model:has(:checked) a { display: block; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    mask-image: radial-gradient(ellipse 66% 66%, black 50%, transparent 96%);
+  }
+  span {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .25rem 1rem;
+    padding: .5rem 0;
+    color: var(--dark-soft);
+  }
+  strong { color: var(--link-on-dark); font-weight: 500; }
+  a:hover strong { text-decoration: underline; }
+  figcaption { font-size: .8125rem; margin-top: .85rem; }
+  @media (max-width: 32em) {
+    label { font-size: clamp(.765rem, 3.45vw, .925rem); gap: .3em; }
+    span { font-size: .8125rem; }
   }
 </style>

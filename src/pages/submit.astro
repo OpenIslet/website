@@ -54,7 +54,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
         <h2 id="h-draft">1. Your draft</h2>
         <p class="hint" id="draft-hint">What your AI wrote in step 3. Paste it here (the whole reply is fine: we keep just the draft), or upload the file openislet-iip-….md.</p>
         <label class="field" for="draft"><span class="sr-only">Your draft</span></label>
-        <textarea id="draft" name="draft" rows="10" spellcheck="false" aria-describedby="draft-hint draft-count" autocomplete="off"></textarea>
+        <textarea id="draft" name="draft" rows="6" spellcheck="false" aria-describedby="draft-hint draft-count" autocomplete="off"></textarea>
         <div class="row2">
           <label class="file" for="draft-file">Or upload the file <input id="draft-file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" /></label>
           <span class="count" id="draft-count" aria-live="polite"></span>
@@ -66,7 +66,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
         <h2 id="h-review">2. Your blind review</h2>
         <p class="hint" id="review-hint">The answer from your fresh chat in step 4. Paste it here, or upload the file openislet-review-….md. Only a review that says Supported or Partly supported can be sent.</p>
         <label class="field" for="review"><span class="sr-only">Your blind review</span></label>
-        <textarea id="review" name="review" rows="10" spellcheck="false" aria-describedby="review-hint review-count" autocomplete="off"></textarea>
+        <textarea id="review" name="review" rows="6" spellcheck="false" aria-describedby="review-hint review-count" autocomplete="off"></textarea>
         <div class="row2">
           <label class="file" for="review-file">Or upload the file <input id="review-file" type="file" accept=".md,.markdown,.txt,text/markdown,text/plain" /></label>
           <span class="count" id="review-count" aria-live="polite"></span>
@@ -202,6 +202,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
   const edits = new Map<HTMLElement, number>();
   for (const box of [draft, review, nameInput, orcid, xhandle, aiDraft, aiReview]) {
     box.addEventListener('input', () => {
+      formChanged();
       touched.add(box);
       edits.set(box, (edits.get(box) ?? 0) + 1);
       tidied.delete(box);
@@ -264,6 +265,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
   }
 
   function showProblems(problems: Problem[], lead = 'A few things to fix first:') {
+    if (status.textContent) say('');
     Object.values(fields).forEach((f) => f.removeAttribute('aria-invalid'));
     problemsBox.replaceChildren();
     adviceBox.replaceChildren();
@@ -290,6 +292,14 @@ const live = connectorStatus === 'live' || submissionsOpen;
   // What the server's checks noticed that does not stop a submission (a quote it could not check, an Idea Graveyard rule nearby).
   // The person who decides sees the same notes on the public issue.
   const adviceBox = el<HTMLElement>('advice');
+  // Feedback applies only to the version that was checked. File loads and restored
+  // forms also change the values without firing input events.
+  let revision = 0;
+  function formChanged() {
+    revision++;
+    if (status.textContent || !problemsBox.hidden || !adviceBox.hidden) showProblems([]);
+  }
+
   function showAdvice(data: Record<string, unknown>) {
     const notes = (Array.isArray(data.checks) ? (data.checks as { status?: string; name?: string; detail?: string }[]) : [])
       .filter((c) => c.status === 'amber' || c.status === 'red')
@@ -336,6 +346,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
         return;
       }
       box.value = text;
+      formChanged();
       touched.add(box);
       arrange(box);
       count(draft, 'draft-count');
@@ -412,7 +423,11 @@ const live = connectorStatus === 'live' || submissionsOpen;
     later = window.setTimeout(refresh, 250);
   };
   for (const box of [draft, review, nameInput, orcid, xhandle]) box.addEventListener('input', soon);
-  consent.addEventListener('change', refresh);
+  consent.addEventListener('change', () => {
+    // A file check is independent of consent. A pending sign-in is not.
+    if (goBtn.disabled || consent.hasAttribute('aria-invalid')) formChanged();
+    refresh();
+  });
 
   // What was typed here comes back after a reload, or after a phone puts this tab to sleep, unless a link from the connector brings
   // files of its own. It counts as the person's own words. The tick never comes back: it is agreement to publish the files as they are.
@@ -511,7 +526,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
       const next = result.ok && orcidAuthorizeOk(result.data.authorize_url, api) ? result.data.authorize_url : null;
       const state = next ? stateOf(next) : null;
       if (!next || !state) {
-        showProblems([{ field: 'orcid', text: result.ok ? 'The ORCID address was not what we expected, so we stopped. Please try again, and tell us if it keeps happening.' : explain(result) }], 'We could not check your ORCID iD:');
+        showProblems([{ field: 'none', text: result.ok ? 'The ORCID address was not what we expected, so we stopped. Please try again, and tell us if it keeps happening.' : explain(result) }], 'We could not check your ORCID iD:');
         return;
       }
       clearOrcidBindings();
@@ -568,19 +583,19 @@ const live = connectorStatus === 'live' || submissionsOpen;
     // This button stays enabled so keyboard focus is not lost; `working` makes a second press do nothing.
     working = true;
     checkBtn.setAttribute('aria-busy', 'true');
+    const checked = revision;
     const result = await callApi(api, '/api/check', { draft: draft.value, review: review.value, ai_tools: aiTools(), consent: true });
     checkBtn.removeAttribute('aria-busy');
     working = false;
+    if (checked !== revision) return;
     if (!result.ok) {
-      say('');
-      return showProblems([{ field: 'draft', text: explain(result) }], 'The check could not finish:');
+      return showProblems([{ field: 'none', text: explain(result) }], 'The check could not finish:');
     }
     if (result.data.ready) {
       say(typeof result.data.summary === 'string' && result.data.summary ? result.data.summary : 'Your files meet the basic rules.');
       showAdvice(result.data);
       return;
     }
-    say('');
     showProblems(fromServer(result.data), 'A few things to fix first:');
     showAdvice(result.data);
   });
@@ -614,9 +629,13 @@ const live = connectorStatus === 'live' || submissionsOpen;
 
     say('Checking your files and getting ready to sign in…');
     setBusy(true);
+    const agreed = revision;
+    const changed = () => agreed !== revision || !consent.checked;
     let leaving = false;
     try {
       const secret = newSecret();
+      const bindingHash = await sha256Hex(secret);
+      if (changed()) return;
       const result = await callApi(api, '/api/begin', {
         staged_id: stagedId ?? undefined,
         draft: draft.value,
@@ -624,9 +643,10 @@ const live = connectorStatus === 'live' || submissionsOpen;
         ai_tools: aiTools(),
         consent: true,
         contributor: contributor(),
-        binding_hash: await sha256Hex(secret),
+        binding_hash: bindingHash,
         ...(orcidProof ? { orcid_proof: orcidProof.proof } : {}),
       });
+      if (changed()) return;
 
       const next = result.ok ? safeAuthorize(result.data.authorize_url) : null;
       const state = next ? stateOf(next) : null;
@@ -662,7 +682,10 @@ const live = connectorStatus === 'live' || submissionsOpen;
       leaving = true; // the button stays switched off while the browser leaves this page
       location.assign(next);
     } finally {
-      if (!leaving) setBusy(false);
+      if (!leaving) {
+        setBusy(false);
+        if (changed()) say('The form changed before sign-in. Review your files and consent, then try again.');
+      }
     }
   });
 
@@ -675,7 +698,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
       consent.checked = false;
       setBusy(false);
       orcidButton?.removeAttribute('aria-busy');
-      say('');
+      formChanged();
       refresh();
       paintOrcid();
     }
@@ -737,12 +760,13 @@ const live = connectorStatus === 'live' || submissionsOpen;
     count(review, 'review-count');
     // The tick is agreement to publish these files, so it is asked for again whenever files arrive.
     consent.checked = false;
-    refresh();
     fill(aiDraft, d.ai_tools?.draft ?? '');
     fill(aiReview, d.ai_tools?.review ?? '');
     fill(nameInput, d.contributor?.name ?? '');
     fill(orcid, d.contributor?.orcid ?? '');
     fill(xhandle, d.contributor?.x ? `@${d.contributor.x}` : '');
+    formChanged();
+    refresh();
     stagedId = wanted;
     store.set(FORM_STAGED_KEY, wanted);
     keepSoon();
@@ -904,7 +928,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
     font-size: 1rem;
   }
   textarea {
-    min-height: 11rem;
+    min-height: 8rem;
     resize: vertical;
     font-family: var(--mono);
     font-size: 0.8125rem;

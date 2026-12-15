@@ -281,3 +281,40 @@ test('/blueprint/reference visibly renders sticky .subnav, all 6 design switcher
   assertVisibleContainer(dom, '/blueprint/reference #odds', dom.byId.get('odds'));
   assertVisibleContainer(dom, '/blueprint/reference #edits', dom.byId.get('edits'));
 });
+
+test('Blueprint offers all six open designs before the table and keeps chapter navigation outside each track', (t) => {
+  if (!process.env.CI_REQUIRE_DIST && (!existsSync(openHtmlPath) || !existsSync(refHtmlPath))) {
+    return t.skip('Build the site first');
+  }
+  const open = parseHtmlDom(readFileSync(openHtmlPath, 'utf8'));
+  const reference = parseHtmlDom(readFileSync(refHtmlPath, 'utf8'));
+  for (const dom of [open, reference]) {
+    const nav = dom.elements.find((e) => e.classes.has('subnav'));
+    assert.ok(nav && !nav.ancestorIds.has('panel-track-main') && !nav.ancestorIds.has('panel-track-open'));
+    assert.ok(dom.elements.some((e) => e.tag === 'a' && e.attrs.get('href') === '/therapeutics' && e.ancestorIds.has('main')));
+  }
+
+  const comparison = open.elements.filter((e) => e.tag === 'a' && e.ancestorIds.has('open-designs'));
+  const table = open.elements.indexOf(open.byId.get('open-table'));
+  const choices = comparison.filter((e) => e.attrs.has('data-view-design'));
+  assert.equal(choices.length, 6);
+  for (const id of ['open-s', 'open-n', 'open-c', 'open-m', 'open-mir', 'open-z']) {
+    const link = choices.find((e) => e.attrs.get('data-view-design') === id);
+    assert.ok(link && open.elements.indexOf(link) < table, id);
+    assert.equal(link.attrs.get('href'), `?design=${id}#open-table`);
+  }
+  assert.ok(comparison.some((e) => e.attrs.get('href') === '/blueprint/reference#reference-comparison'));
+  assert.ok(reference.byId.has('reference-comparison'));
+});
+
+test('Blueprint changelog links display contributor handles with an @ prefix', (t) => {
+  if (!process.env.CI_REQUIRE_DIST && (!existsSync(openHtmlPath) || !existsSync(refHtmlPath))) {
+    return t.skip('Build the site first');
+  }
+  for (const page of [openHtmlPath, refHtmlPath]) {
+    const html = readFileSync(page, 'utf8');
+    const credits = [...html.matchAll(/class="cl__credit"[^>]*>[^<]*<a [^>]*>([^<]+)<\/a>/g)];
+    assert.ok(credits.length > 0);
+    for (const [, handle] of credits) assert.match(handle, /^@\S+$/);
+  }
+});

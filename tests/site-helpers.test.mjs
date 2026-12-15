@@ -237,7 +237,7 @@ test('the contributions board filters by outcome, lists newest first and never r
   const order=[];
   const listeners=[];
   const control=(value)=>({value,form:null,blur(){},addEventListener:(type,f)=>{if(type==='input')listeners.push(f);}});
-  const els={q:control(''),kind:control('all'),outcome:control('all'),sort:control('recent'),count:{textContent:''},empty:{hidden:true},rows:{appendChild:(r)=>order.push(r.dataset.name)}};
+  const els={q:control(''),kind:control('all'),outcome:control('all'),sort:control('recent'),count:{textContent:''},empty:{hidden:true},rows:{addEventListener(){},appendChild:(r)=>order.push(r.dataset.name)}};
   const document={querySelectorAll:()=>[a,b],getElementById:(id)=>els[id]};
   vm.runInNewContext((await transform(script,{loader:'ts',format:'iife'})).code,{document,window:{addEventListener(){}},location:{hash:''}});
   assert.deepEqual(order,['beta','alpha']);
@@ -265,10 +265,14 @@ async function boardWithHash(hash, {outcomeAtLoad='all'}={}) {
   const row={dataset:{name:'alpha',last:'2026-11-02',kind:'person',outcomes:'changed_blueprint',search:'alpha'},hidden:false,querySelectorAll:()=>[target]};
   target.closest=(selector)=>selector==='#rows > li'?row:selector==='details'?details:null;
   const control=(value)=>({value,form:null,blur(){},addEventListener(){}});
-  const els={q:control(''),kind:control('all'),outcome:control(outcomeAtLoad),sort:control('recent'),count:{textContent:''},empty:{hidden:true},rows:{appendChild(){}},'iip-0002':target,credit:{classList:{contains:()=>false},closest:()=>null}};
+  const els={q:control(''),kind:control('all'),outcome:control(outcomeAtLoad),sort:control('recent'),count:{textContent:''},empty:{hidden:true},rows:{appendChild(){},addEventListener:(type,f)=>{log.listeners[type]=f;}},'iip-0002':target,credit:{classList:{contains:()=>false},closest:()=>null}};
   const document={querySelectorAll:()=>[row],getElementById:(id)=>els[id]};
   const window={addEventListener:(type,f)=>{log.listeners[type]=f;}};
-  vm.runInNewContext((await transform(script,{loader:'ts',format:'iife'})).code,{document,window,location:{hash}});
+  class Element {}
+  const link = new Element();
+  link.closest = () => ({ hash });
+  log.follow = (options = {}) => log.listeners.click({ target: link, ...options });
+  vm.runInNewContext((await transform(script,{loader:'ts',format:'iife'})).code,{document,window,location:{hash},Element});
   return {log,els,row,target};
 }
 test('each contribution has an id, and a link to it opens its row and scrolls to it', async()=>{
@@ -286,6 +290,17 @@ test('a link to a contribution clears a filter that would hide it', async()=>{
   assert.equal(row.hidden,false);
   assert.equal(log.opened,1);
   assert.equal(log.scrolled,1);
+});
+test('revisiting the same contribution after a search reveals it without a hash change', async () => {
+  const { log, els, target } = await boardWithHash('#iip-0002');
+  els.q.value = 'another proposal';
+  target.hidden = true;
+  log.follow({ metaKey: true });
+  assert.equal(target.hidden, true);
+  log.follow();
+  assert.equal(els.q.value, '');
+  assert.equal(target.hidden, false);
+  assert.equal(log.scrolled, 2);
 });
 test('an ordinary or broken address fragment does nothing, and does not throw', async()=>{
   for (const hash of ['','#credit','#nothing-here','#%E0%A4%A','#iip-0002%']) {

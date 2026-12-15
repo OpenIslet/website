@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { readFileSync } from 'node:fs';
 
-// Only the hosted frame gets site navigation and responsive styling. The downloadable
+// Only the hosted frame gets site navigation, deep links and responsive styling. The downloadable
 // Foundry viewer, its scripts, seven complexes and release manifest stay byte-for-byte original.
 const frame = `
   <style>
@@ -29,7 +29,15 @@ const frame = `
     .viewer-return {display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600;color:var(--accent);text-underline-offset:.22em;}
     .status-line {font-size:.84rem;line-height:1.4;overflow-wrap:anywhere;}
     .tablist button {min-height:2.85rem;}
-    [role=toolbar] button {min-height:2.5rem;font-size:.84rem;}
+    .stage-col {min-width:0;container-type:inline-size;}
+    #viewer-toolbar {display:grid;grid-template-columns:3fr 2fr 3fr;gap:.75rem;padding:.625rem;}
+    #viewer-toolbar [role=separator] {display:none;}
+    #viewer-toolbar [role=group] {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.24rem;}
+    #viewer-toolbar button {min-height:2.75rem;padding:.3rem .12rem;font-size:.84rem;}
+    @container (max-width:40rem) {
+      #viewer-toolbar {grid-template-columns:2fr 3fr;gap:.4rem .75rem;}
+      #viewer-toolbar [role=group]:first-child {grid-column:1/-1;}
+    }
     [role=toolbar] button[aria-pressed=true] {color:var(--bg);}
     .metric {font-size:.825rem;line-height:1.38;gap:.45rem;}
     .metric .k {flex-shrink:1;}
@@ -44,10 +52,6 @@ const frame = `
       main .stage-col {grid-template-rows:auto minmax(20rem,52svh);}
       aside {overflow:visible;min-width:0;}
       .tablist {padding-inline:.45rem;}
-      [role=toolbar] {padding:.6rem;gap:.35rem;}
-      [role=toolbar] [role=group] {flex-wrap:wrap;max-width:100%;}
-      [role=toolbar] [role=separator] {display:none;}
-      [role=toolbar] button {min-height:2.75rem;}
       .metric {align-items:flex-start;}
     }
     @media (max-width:31rem) {
@@ -60,8 +64,30 @@ const frame = `
 export const GET: APIRoute = () => {
   const original = readFileSync('public/therapeutics/v1.3/viewer/openislet_foundry_3d_viewer.html', 'utf8');
   const label = 'Unvalidated Computational Hypotheses · See Gate Audit';
-  if (!original.includes(label)) throw new Error('The standalone viewer label has changed');
+  for (const marker of [label, 'v.addLabel(lb.text, {', '    selectTab(0);']) {
+    if (!original.includes(marker)) throw new Error(`Missing standalone viewer marker: ${marker}`);
+  }
   const page = original.replace('<head>', '<head><base href="/therapeutics/v1.3/viewer/">')
+    .replace('>Cartoon</button>', '>Ribbon</button>')
+    .replace('>Cartoon + Surface</button>', ' aria-label="Surface over ribbon">Surface</button>')
+    .replace('>All Sticks</button>', '>Sticks</button>')
+    .replace('>Key Labels</button>', ' aria-label="Labels for key features">Labels</button>')
+    .replace('>Auto-Spin</button>', ' aria-label="Spin automatically">Spin</button>')
+    .replace('>Zoom Interface</button>', ' aria-label="Zoom to interface">Zoom</button>')
+    .replace('>Reset View</button>', ' aria-label="Reset view">Reset</button>')
+    .replace('>Copy Sequence</button>', ' aria-label="Copy sequence">Copy</button>')
+    .replace('v.addLabel(lb.text, {', 'v.addLabel(lb.text, { alignment: document.getElementById("viewer-canvas").clientWidth < 480 ? "topCenter" : "topLeft",')
+    .replace('    selectTab(0);', `
+      // The hosted link uses a stable tab ID, independent of display order.
+      function openLinkedModel() {
+        const idx = tabs.findIndex(tab => '#' + tab.id === location.hash);
+        if (idx < 0) return false;
+        selectTab(idx);
+        tabs[idx].scrollIntoView({block: 'nearest', inline: 'nearest'});
+        return true;
+      }
+      if (!openLinkedModel()) selectTab(0);
+      window.addEventListener('hashchange', openLinkedModel);`)
     .replace('</head>', frame + '</head>')
     .replace('<body>', '<body><a class="viewer-skip" href="/therapeutics/viewer.html#viewer-canvas">Skip to the 3D model</a>')
     .replace(/<div id="lead-tablist"[^>]*><\/div>/, '<nav aria-label="Choose a structure">$&</nav>')

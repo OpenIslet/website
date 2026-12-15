@@ -1235,8 +1235,8 @@ export const downloadGroups: DownloadGroup[] = [
         format: 'mmCIF',
       },
       {
-        name: 'Standalone 7-Tab Offline 3D Viewer HTML (Tier-1 Open-Weights Atlas)',
-        what: 'Self-contained single-file 3Dmol.js v3.0.0 viewer embedding all 7 Tier-1 CC-BY-4.0 complexes (loads zero external hosts).',
+        name: 'Offline 3D viewer · seven Tier-1 models',
+        what: 'Save the HTML file and 3Dmol-min.js in the same folder, then open the HTML file. It contains all seven CC BY 4.0 models and runs locally with 3Dmol.js v3.0.0.',
         path: 'viewer/openislet_foundry_3d_viewer.html',
         href: `${BUNDLE_BASE}/viewer/openislet_foundry_3d_viewer.html`,
         sizeLabel: fileSizeOf('viewer/openislet_foundry_3d_viewer.html'),

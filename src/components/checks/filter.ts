@@ -61,12 +61,16 @@ function reveal(hash: string) {
   const detail = target.matches('[data-claim]') ? target.querySelector('details') : target.closest('details');
   if (detail) detail.open = true;
   target.scrollIntoView({block:'start'});
+  if (target === bar) text.focus({preventScroll:true});
 }
 document.addEventListener('click', e=>{
   const a = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
-  if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   if (a.hasAttribute('data-return-search')) {
-    text.focus({preventScroll:true});
+    // Native fragment navigation clears focus. Let hashchange focus search
+    // after navigation, or handle a repeat visit here when the hash is unchanged.
+    if (location.hash !== a.hash) return;
+    e.preventDefault();
   } else if (a.closest('.sections') && !result.hidden) reset();
   reveal(a.hash);
 });

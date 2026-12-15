@@ -13,16 +13,32 @@ const requireDist = process.env.CI_REQUIRE_DIST === '1';
 const read = (rel) => readFileSync(join(root, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
 
-test('Blueprint #odds, #designs, #spec and Home Designs carry no cross-section contradictions on Designs A, B and X', () => {
+test('Home points to the open designs and Blueprint keeps the reference comparison', (t) => {
+  if (!requireDist && !existsSync(join(root, 'dist/index.html'))) return t.skip('Build the site first');
+  const home = read('dist/index.html');
+  const open = read('dist/blueprint/index.html');
+  const reference = read('dist/blueprint/reference/index.html');
+  assert.match(home, /id="designs"[^>]*>[\s\S]*?Open-S[\s\S]*?Open-N[\s\S]*?Open-C[\s\S]*?href="\/blueprint#open-designs"/);
+  assert.match(open, /id="open-designs"/);
+  for (const page of [home, open]) {
+    assert.doesNotMatch(page, /id="reference-comparison"|How the computer model ranks the/);
+  }
+  assert.equal(reference.match(/id="designs"/g)?.length, 1);
+  assert.match(reference, /id="reference-comparison"/);
+  assert.match(reference, /How the computer model ranks the/);
+  for (const name of ['A', 'B', 'X']) assert.ok(reference.includes('Gene edits in Design ' + name));
+});
+
+test('Blueprint #odds, #designs, #spec and reference illustrations carry no cross-section contradictions on Designs A, B and X', () => {
   const odds = readJson('src/data/success-probability.json');
   const blueprintTs = read('src/data/blueprint.ts');
   const specMd = read('src/content/blueprint-spec.md');
-  const homeDesigns = read('src/components/Designs.astro');
+  const referenceDesigns = read('src/components/Designs.astro');
 
   for (const [name, text] of [
     ['src/data/blueprint.ts', blueprintTs],
     ['src/content/blueprint-spec.md', specMd],
-    ['src/components/Designs.astro', homeDesigns],
+    ['src/components/Designs.astro', referenceDesigns],
   ]) {
     assert.ok(!/HLA-E (?:itself )?stays unchanged/i.test(text), `${name} still claims HLA-E stays unchanged`);
   }
@@ -47,7 +63,7 @@ test('Blueprint #odds, #designs, #spec and Home Designs carry no cross-section c
   if (/140 µm bead-free/i.test(oxygenPlain)) {
     assert.match(blueprintTs, /140 µm bead-free/i, 'src/data/blueprint.ts should link Design B to the 140 µm bead-free sheet comparator');
     assert.match(specMd, /140 µm`? bead-free/i, 'src/content/blueprint-spec.md should link Design B to the 140 µm bead-free sheet comparator');
-    assert.match(homeDesigns, /140 µm bead-free/i, 'src/components/Designs.astro should note the 140 µm bead-free sheet comparator');
+    assert.match(referenceDesigns, /140 µm bead-free/i, 'src/components/Designs.astro should note the 140 µm bead-free sheet comparator');
   }
 });
 
@@ -109,6 +125,9 @@ test('built starter pack word count and blueprint changelog credits stay in sync
       `src/pages/start.astro states ~${statedWords} words, but dist/openislet-starter-pack.md has ${actualWords} words`,
     );
     assert.match(pack, /Four-hurdle computational odds/, 'starter pack should include the four-hurdle computational odds section');
+    for (const target of ['/blueprint#open-odds', '/blueprint/reference#odds']) {
+      assert.ok(pack.includes('https://openislet.org' + target), 'starter pack links directly to ' + target);
+    }
     assert.match(pack, /\*\*Table 3A\.\*\*/, 'starter pack should include Table 3A controlled stepping stones');
     assert.match(pack, /\*\*Table 3B\.\*\*/, 'starter pack should include Table 3B edit-count Pareto frontier');
     assert.match(pack, /0\.0531/, 'starter pack should surface the #45 (0.0531) niche+switch-matched minimal HIP stepping stone');

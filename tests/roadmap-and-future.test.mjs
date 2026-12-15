@@ -30,8 +30,10 @@ test('All seven stages are reachable from Home and the published roadmap', { ski
   assert.match(transcript, /id="scene-164"[\s\S]*?first person by 2030/);
 });
 
-test('The Future keeps its chapters, model controls and deep links in the static HTML', { skip }, () => {
+test('The future keeps its chapters, model controls and deep links in the static HTML', { skip }, () => {
   const html = read('dist/future/index.html');
+  assert.match(html, /<title>The future · OpenIslet<\/title>/);
+  assert.doesNotMatch(html, /The Future/);
   assert.equal((html.match(/\bdata-chapter\b(?=[ >])/g) ?? []).length, 5);
   for (const id of ['ai-and-labs', 'time-explorer', 'automated-nursery', 'strip-implant', 'pancreas-repair']) {
     assert.ok(html.includes('href="#' + id + '"'), id);

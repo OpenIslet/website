@@ -177,8 +177,10 @@ const firstSentence = (s: string) => {
     const text = q.value.trim().toLowerCase()
       .replace(/^gy[ -]?(\d{1,3})$/, (_, n: string) => 'gy-' + n.padStart(3, '0'))
       .replace(/^pmid[: ]+([0-9]+)$/, '$1');
+    // Record IDs in other entries are cross-references, not additional matches.
+    const exactId = /^gy-\d{3}$/.test(text);
     const shown = items.filter((li) => {
-      const okText = !text || (li.dataset.search ?? '').includes(text);
+      const okText = exactId ? li.dataset.id?.toLowerCase() === text : !text || (li.dataset.search ?? '').includes(text);
       const okLevel = level.value === 'all' || li.dataset.level === level.value;
       const okTest = test.value === 'all' || (li.dataset.tests ?? '').split(' ').includes(test.value);
       return okText && okLevel && okTest;
@@ -203,9 +205,9 @@ const firstSentence = (s: string) => {
 
   // Links such as /idea-graveyard#gy-004 open that entry (and the old /graveyard#gy-004, which forwards here).
   function openHash() {
-    const id = location.hash.slice(1);
+    const id = location.hash.slice(1).toLowerCase();
     const el = id ? (document.getElementById(id) as HTMLDetailsElement | null) : null;
-    if (!el || !el.closest('#list')) return;
+    if (!(el instanceof HTMLDetailsElement) || !el.closest('#list')) return;
     const li = el.closest('li') as HTMLElement;
     if (li.hidden) {
       q.value = '';
@@ -382,7 +384,7 @@ const firstSentence = (s: string) => {
   }
   .entry__chev {
     grid-column: 2;
-    grid-row: 1 / span 4;
+    grid-row: 1;
     align-self: center;
     color: var(--muted);
     transition: transform 0.15s;

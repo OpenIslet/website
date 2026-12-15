@@ -2,6 +2,7 @@
 import PageBanner from '../components/PageBanner.astro';
 import BlueprintArt from '../components/art/Blueprint.astro';
 import FileFinder from '../components/FileFinder.astro';
+import ReferenceComparison from '../components/Designs.astro';
 import DesignPicker from '../components/DesignPicker.astro';
 import ChapterMenu from '../components/ChapterMenu.astro';
 import Layout from '../layouts/Layout.astro';
@@ -12,8 +13,10 @@ import VersionsPlan from '../components/VersionsPlan.astro';
 import ProposalArt from '../components/designs/ProposalArt.astro';
 import ChangelogArt from '../components/ChangelogArt.astro';
 import Odds from '../components/Odds.astro';
+import OpenDesignComparison from '../components/OpenDesignComparison.astro';
 import OpenTrack from '../components/OpenTrack.astro';
-import { allBlueprintDesigns, gateColumns, niche, assets, reproduce } from '../data/blueprint';
+import DesignMatrix from '../components/DesignMatrix.astro';
+import { allBlueprintDesigns, niche, assets, reproduce } from '../data/blueprint';
 import { openTrackDesignDetails, openTrackNiche, openTrackDesigns, openTrackStagedFollowOns } from '../data/openTrack';
 import { pubmed, longDate } from '../data/site';
 import { draft as openDraft } from '../data/versions';
@@ -55,11 +58,10 @@ const sizeOf = (path: string): string => {
 const groups = [
   { id: 'read', title: 'Read the blueprint', text: 'Text you can read on any device.', visible: 2, moreLabel: 'Stage-0 gate protocols and technical dossiers' },
   { id: 'check', title: 'Check the evidence', text: 'The data behind the claims, if you want to check them yourself.', visible: 5, moreLabel: 'model crosswalks, DNA/protein sequences and verification receipts' },
-  { id: 'trust', title: 'Check nothing has changed', text: 'For people who build on the data or want to verify a download.', visible: 10, moreLabel: 'files' },
+  { id: 'trust', title: 'Check nothing has changed', text: 'For people who build on the data or want to verify a download.', visible: 4, moreLabel: 'files' },
 ];
 
 const reference = Astro.props.reference === true;
-const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' } as const;
 ---
 
 <Layout
@@ -86,32 +88,39 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
     </div>
   </PageBanner>
 
-  {reference ? (
-  <div id="panel-track-main" role="group" aria-labelledby="tab-track-main" data-track-panel="main">
-
-  <div class="subnav chapter-container">
+  <nav class="subnav chapter-container" aria-label="Blueprint sections">
     <div class="container subnav__inner">
       <ChapterMenu />
       <ul class="subnav__links" id="page-chapters" data-sidescroll>
-        <li><a href="#drawing">Drawing</a></li>
+        <li><a href="#drawing">Drawings</a></li>
         <li><a href="#spec">Specification</a></li>
-        <li><a href="#designs">Six designs</a></li>
-        <li><a href="#odds">Odds</a></li>
-        <li><a href="#edits">Edit by edit</a></li>
+        <li><a href={reference ? '#designs' : '#open-designs'}>Compare</a></li>
+        <li><a href={reference ? '#odds' : '#open-odds'}>Odds</a></li>
+        <li><a href={reference ? '#edits' : '#open-edits'}>Edit by edit</a></li>
         <li><a href="#changelog">Changelog</a></li>
-        <li><a href="#data">Get the data</a></li>
+        <li><a href="#data">Downloads</a></li>
       </ul>
-      <DesignPicker reference>
-        <button type="button" data-scen="A" data-purpose="Four gene edits and a protective setting" aria-pressed="true">Design A</button>
-        <button type="button" data-scen="B" data-purpose="Matched HLA-C" aria-pressed="false">Design B</button>
-        <button type="button" data-scen="X" data-purpose="Design A with an insulin gene edit" aria-pressed="false">Design X</button>
-        <button type="button" data-scen="Y" data-purpose="Removable drug-free pouch" aria-pressed="false">Design Y</button>
-        <button type="button" data-scen="D1" data-purpose="Patient-derived cells" aria-pressed="false">Design D</button>
-        <button type="button" data-scen="Z" data-purpose="Endoderm stem cells" aria-pressed="false">Design Z</button>
-      </DesignPicker>
+      {reference ? (
+        <DesignPicker reference>
+          <button type="button" data-scen="A" data-purpose="Four gene edits and a protective setting" aria-pressed="true">Design A</button>
+          <button type="button" data-scen="B" data-purpose="Matched HLA-C" aria-pressed="false">Design B</button>
+          <button type="button" data-scen="X" data-purpose="Design A with an insulin gene edit" aria-pressed="false">Design X</button>
+          <button type="button" data-scen="Y" data-purpose="Removable drug-free pouch" aria-pressed="false">Design Y</button>
+          <button type="button" data-scen="D1" data-purpose="Patient-derived cells" aria-pressed="false">Design D</button>
+          <button type="button" data-scen="Z" data-purpose="Endoderm stem cells" aria-pressed="false">Design Z</button>
+        </DesignPicker>
+      ) : (
+        <DesignPicker>
+          {openTrackDesignDetails.map((d, i) => (
+            <button type="button" data-open-scen={d.id} data-purpose={purposeById.get(d.id)} aria-pressed={String(i === 0)}>{d.shortLabel}</button>
+          ))}
+        </DesignPicker>
+      )}
     </div>
-  </div>
+  </nav>
 
+  {reference ? (
+  <div id="panel-track-main" role="group" aria-labelledby="tab-track-main" data-track-panel="main">
   <!-- Drawing -->
   <section class="drawing" id="drawing">
     <div class="container">
@@ -134,12 +143,13 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
   <!-- Unified Blueprint Specification Drawer (visible natively on /blueprint/reference) -->
   <BlueprintSpecDrawer activeTrack="reference" />
 
-  <!-- Six designs side by side -->
+  <!-- Reference design table and comparison -->
   <section class="designs" id="designs">
     <div class="container">
       <p class="eyebrow">Compare</p>
-      <h2 class="h2">The six designs, side by side</h2>
-      <p class="lead designs__lead">Three core blueprints (Designs A, B and X) plus three staged research concepts (Design Y, Design D and Design Z / Arm Z-EnSC). Each row is one edit or delivery setting, and each column is one of the five tests (with test 2 split in two). The dots show intended roles, not measured results.</p>
+      <h2 class="h2">Compare the reference designs</h2>
+      <p class="lead designs__lead">Choose a design in the menu to see its table. A, B and X are the three original designs. Y, D and Z (Arm Z-EnSC) are research concepts. The dots show the intended role of each edit or setting across five tests. Test 2 has two parts. Lab results are still needed.</p>
+      <a href="#reference-comparison" class="textlink">Compare the illustrations and scores for A, B and X ↓</a>
 
       {
         allBlueprintDesigns.map((s) => (
@@ -173,36 +183,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
               )
             }
 
-            <div class="card matrix">
-              <div class="matrix__scroll" data-label={`${s.name}: which edit helps which test`}>
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Edit</th>
-                      {gateColumns.map((g) => (<th scope="col"><span class="colcode">Test {g.code}</span>{g.name}</th>))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {s.rows.map((r) => (
-                      <tr>
-                        <th scope="row"><strong>{r.name}</strong><span>{r.sub}</span></th>
-                        {r.marks.split('').map((m) => (
-                          <td>
-                            <span class={`dot dot--${m}`}></span>
-                            <span class="sr-only">{markName[m as keyof typeof markName]}</span>
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div class="legend">
-                <span><i class="dot dot--p"></i> Main job</span>
-                <span><i class="dot dot--s"></i> Helps</span>
-                <span><i class="dot dot--x"></i> Trade-off</span>
-              </div>
-            </div>
+            <DesignMatrix name={s.name} rows={s.rows} />
 
             <div class="grid" style="--min: 18.75rem; --gap: 1.5rem; margin-top: 1.75rem">
               <div class="fact">
@@ -237,6 +218,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
           </div>
         ))
       }
+      <ReferenceComparison />
     </div>
   </section>
 
@@ -277,6 +259,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
                     ))}
                   </div>
                 </div>
+                <p class="strip-hint">Scroll sideways to see the full diagram.</p>
                 <div class="key">
                   {keyFor(l.elems).map((k) => (<span><i class={`sw sw--${k.sw}`}></i> {k.label}</span>))}
                 </div>
@@ -310,6 +293,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
         <dl class="kv">
           {niche.map((row) => (<div><dt>{row.k}</dt><dd>{row.v}</dd></div>))}
         </dl>
+        <p class="niche__link"><a href="/therapeutics">Explore the proposed protein tools →</a></p>
       </div>
     </div>
   </section>
@@ -317,31 +301,11 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
   ) : (
   <div id="panel-track-open" role="group" aria-labelledby="tab-track-open" data-track-panel="open">
 
-  <div class="subnav chapter-container">
-    <div class="container subnav__inner">
-      <ChapterMenu />
-      <ul class="subnav__links" id="page-chapters" data-sidescroll>
-        <li><a href="#drawing">Drawing</a></li>
-        <li><a href="#spec">Specification</a></li>
-        <li><a href="#open-designs">Open designs</a></li>
-        <li><a href="#open-odds">Odds</a></li>
-        <li><a href="#open-edits">Edit by edit</a></li>
-        <li><a href="#changelog">Changelog</a></li>
-        <li><a href="#data">Get the data</a></li>
-      </ul>
-      <DesignPicker>
-        {openTrackDesignDetails.map((d, i) => (
-          <button type="button" data-open-scen={d.id} data-purpose={purposeById.get(d.id)} aria-pressed={String(i === 0)}>{d.shortLabel}</button>
-        ))}
-      </DesignPicker>
-    </div>
-  </div>
-
   <!-- Drawing -->
   <section class="drawing" id="drawing">
     <div class="container">
       <h2 class="h2">Open design drawings</h2>
-      <p class="drawing__lead">Choose a drawing, then select a number to read the matching specification.</p>
+      <p class="drawing__lead">Choose one of four drawings. Select a numbered part to read its specification.</p>
       <div class="drawing__fig"><WiderAccessFigure /></div>
       <div class="explain">
         <div class="explain__item">
@@ -350,7 +314,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
         </div>
         <div class="explain__item">
           <h3>Main designs and follow-ons</h3>
-          <p>Open-S, Open-N and Open-C are the three main open designs, Open-M is a regional donor-bank option, and O-miR and Open-Z are follow-on designs. Switching designs updates the table, hurdle bars and edit diagrams below.</p>
+          <p>Open-S, Open-N and Open-C are the main designs. Open-M is a regional option. The design menu also includes two follow-ons, O-miR and Open-Z, which use the Open-N drawing. Your choice updates the table, odds and edit diagrams.</p>
         </div>
       </div>
     </div>
@@ -359,12 +323,12 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
   <!-- Unified Blueprint Specification Drawer (visible natively on /blueprint) -->
   <BlueprintSpecDrawer activeTrack="open" />
 
-  <!-- Open designs side by side (Dot-Matrix + Best for / Main risk) -->
+  <!-- The homepage comparison link lands here, before any individual table. -->
   <section class="designs" id="open-designs">
     <div class="container">
-      <p class="eyebrow">Compare</p>
-      <h2 class="h2">The open designs, side by side</h2>
-      <p class="lead designs__lead">Three main open designs (Open-S, Open-N and Open-C), one regional donor-bank option (Open-M), and two follow-on designs (O-miR and Open-Z). Each row is one edit or delivery setting, and each column is one of the five tests. The dots show intended roles, not lab results.</p>
+      <OpenDesignComparison />
+      <h2 class="h2" id="open-table" tabindex="-1">How to read the design table</h2>
+      <p class="lead designs__lead">Each row shows one edit or delivery setting. The dots show its intended role in the five tests. Test 2 has two parts. Lab results are still needed.</p>
 
       {
         openTrackDesignDetails.map((s) => (
@@ -380,36 +344,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
               )
             }
 
-            <div class="card matrix">
-              <div class="matrix__scroll" data-label={`${s.name}: which edit helps which test`}>
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Edit</th>
-                      {gateColumns.map((g) => (<th scope="col"><span class="colcode">Test {g.code}</span>{g.name}</th>))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {s.rows.map((r) => (
-                      <tr>
-                        <th scope="row"><strong>{r.name}</strong><span>{r.sub}</span></th>
-                        {r.marks.split('').map((m) => (
-                          <td>
-                            <span class={`dot dot--${m}`}></span>
-                            <span class="sr-only">{markName[m as keyof typeof markName]}</span>
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div class="legend">
-                <span><i class="dot dot--p"></i> Main job</span>
-                <span><i class="dot dot--s"></i> Helps</span>
-                <span><i class="dot dot--x"></i> Trade-off</span>
-              </div>
-            </div>
+            <DesignMatrix name={s.name} rows={s.rows} />
 
             <div class="grid" style="--min: 18.75rem; --gap: 1.5rem; margin-top: 1.75rem">
               <div class="fact">
@@ -429,7 +364,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
     </div>
   </section>
 
-  <!-- Open Track overview, swaps and Track 2 v2 modelled odds -->
+  <!-- Open design estimates -->
   <OpenTrack />
 
   <!-- Open Edit by edit -->
@@ -466,6 +401,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
                     ))}
                   </div>
                 </div>
+                <p class="strip-hint">Scroll sideways to see the full diagram.</p>
                 <div class="key">
                   {keyFor(l.elems).map((k) => (<span><i class={`sw sw--${k.sw}`}></i> {k.label}</span>))}
                 </div>
@@ -499,6 +435,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
         <dl class="kv">
           {openTrackNiche.map((row) => (<div><dt>{row.k}</dt><dd>{row.v}</dd></div>))}
         </dl>
+        <p class="niche__link"><a href="/therapeutics">Explore the proposed protein tools →</a></p>
       </div>
     </div>
   </section>
@@ -510,7 +447,7 @@ const markName = { p: 'Main job', s: 'Helps', x: 'Trade-off', n: 'Not involved' 
     <div class="container">
       <p class="eyebrow">Changelog</p>
       <h2 class="h2">Changes across both design families</h2>
-      <p class="lead designs__lead">Every change to the blueprint after the open draft opens is listed here, newest first, with what changed and who is credited.</p>
+      <p class="lead designs__lead">Browse changes to the open draft, newest first. Each entry explains what changed and who contributed.</p>
 
       <VersionsPlan />
 
@@ -709,46 +646,17 @@ npm run build</pre>
 
   // Open designs switcher (/blueprint) synced bidirectionally with WiderAccessFigure plates
   if (document.querySelector('button[data-open-scen]')) {
-    let syncingFromPlates = false;
+    // The drawing owns URL aliases and history. Its event updates every other view.
     const selectOpen = wireGroup({
       key: 'openScen',
       buttons: 'button[data-open-scen]',
       panels: 'div[data-open-scen]',
-      onChange: (id) => {
-        if (!syncingFromPlates) {
-          window.dispatchEvent(new CustomEvent('openislet:open-design-select', { detail: { id, source: 'subnav' } }));
-        }
-      },
     });
+    const plates = document.querySelector<HTMLElement>('[data-access-plates]');
+    if (plates?.dataset.selected) selectOpen(plates.dataset.selected);
     window.addEventListener('openislet:open-design-select', (ev) => {
-      const detail = (ev as CustomEvent<{ id: string; source?: string }>).detail;
-      if (!detail || detail.source === 'subnav') return;
-      syncingFromPlates = true;
-      selectOpen(detail.id);
-      syncingFromPlates = false;
+      selectOpen((ev as CustomEvent<{ id: string }>).detail.id);
     });
-    // Sync initial active open design from hash/query or active plate
-    const OPEN_ALIASES: Record<string, string> = {
-      'd-open': 'open-s', 'd-open-v2': 'open-s', 'open-self': 'open-s', 'open-s': 'open-s',
-      'o-null': 'open-n', 'o-null-v2': 'open-n', 'open-null': 'open-n', 'open-n': 'open-n',
-      'x-open': 'open-c', 'x-open-v2': 'open-c', 'open-hla-c': 'open-c', 'open-c': 'open-c',
-      'o-haplo': 'open-m', 'open-match': 'open-m', 'open-m': 'open-m',
-      'o-mir-open': 'open-mir', 'open-mir': 'open-mir',
-      'arm-z-open-ep': 'open-z', 'open-z': 'open-z',
-    };
-    const syncOpenFromUrl = () => {
-      const q = new URLSearchParams(location.search).get('design') ?? '';
-      const raw = (location.hash.slice(1) || q).trim().toLowerCase();
-      const mapped = OPEN_ALIASES[raw] ?? OPEN_ALIASES[raw.split('-concept')[0].split('-note-')[0]];
-      if (mapped) {
-        syncingFromPlates = true;
-        selectOpen(mapped);
-        syncingFromPlates = false;
-        window.dispatchEvent(new CustomEvent('openislet:open-design-select', { detail: { id: mapped, source: 'subnav' } }));
-      }
-    };
-    syncOpenFromUrl();
-    window.addEventListener('hashchange', syncOpenFromUrl);
   }
 
   document.querySelectorAll<HTMLElement>('.locwrap').forEach((root) => {
@@ -813,7 +721,7 @@ npm run build</pre>
       e.preventDefault();
       const id = el.dataset.spec ?? '';
       if (!id) return;
-      history.replaceState(null, '', `#${id}`);
+      if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
       openTo(id);
     });
   });
@@ -827,8 +735,12 @@ npm run build</pre>
     });
   });
   function fromHash() {
-    if (!spec) return;
     const id = location.hash.slice(1);
+    if (['reference-comparison', 'ot-swaps-h', 'open80-research'].includes(id)) {
+      const comparison = document.getElementById(id);
+      if (comparison instanceof HTMLDetailsElement) comparison.open = true;
+    }
+    if (!spec) return;
     if (id && document.getElementById(id)?.closest('#spec')) openTo(id);
     else if (id === 'spec') spec.open = true;
   }
@@ -837,12 +749,20 @@ npm run build</pre>
 
   // Print or save as PDF: open the paper first.
   document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  let openedForPrint = false;
   window.addEventListener('beforeprint', () => {
-    if (spec) spec.open = true;
+    if (spec && !spec.open) {
+      openedForPrint = true;
+      spec.open = true;
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    if (spec && openedForPrint) spec.open = false;
+    openedForPrint = false;
   });
 
   // Route legacy ?track=... links and track-exclusive bare hashes cleanly without ever hijacking shared #spec* anchors.
-  const REF_ONLY_HASHES = new Set(['designs', 'odds', 'edits']);
+  const REF_ONLY_HASHES = new Set(['designs', 'odds', 'edits', 'reference-comparison']);
   const OPEN_ONLY_HASHES = new Set([
     'open-s', 'open-n', 'open-c', 'open-m', 'open-mir', 'open-z',
     'd-open', 'd-open-v2', 'open-self',
@@ -850,13 +770,16 @@ npm run build</pre>
     'x-open', 'x-open-v2', 'open-hla-c',
     'o-haplo', 'open-match',
     'o-mir-open', 'arm-z-open-ep',
-    'open-designs', 'ot-designs-h', 'ot-swaps-h', 'ot-odds-h', 'open-odds', 'open-edits',
+    'open-designs', 'open-table', 'open80-research', 'ot-designs-h', 'ot-swaps-h', 'ot-odds-h', 'open-odds', 'open-edits',
   ]);
   function restoreFamilyLink() {
     const url = new URL(location.href);
     const track = url.searchParams.get('track');
     const onReference = url.pathname.replace(/\/$/, '') === '/blueprint/reference';
-    if (track === 'open' && url.hash === '#odds') url.hash = 'open-odds';
+    const chapter = url.hash.slice(1).toLowerCase();
+    if (track === 'open' && ['designs', 'odds', 'edits'].includes(chapter)) {
+      url.hash = `open-${chapter}`;
+    }
     const rawHash = url.hash.slice(1).toLowerCase();
     // Shared specification & common anchors always resolve natively on the current page.
     const isSharedSpec = rawHash === 'spec' || rawHash.startsWith('spec-') || Boolean(rawHash && document.getElementById(rawHash)?.closest('#spec'));
@@ -1051,109 +974,8 @@ npm run build</pre>
     font-size: 0.9375rem;
     color: var(--body);
   }
-  .matrix {
-    margin-top: 1rem;
-    background: var(--paper);
-  }
-  .matrix__scroll {
-    position: relative;
-    overflow-x: auto;
-  }
-  .matrix table {
-    width: 100%;
-    min-width: 45rem;
-    border-collapse: collapse;
-  }
-  .matrix thead th {
-    padding: 0 0.5rem 0.625rem;
-    border-bottom: 1px solid var(--line);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    text-align: center;
-  }
-  .matrix thead th:first-child {
-    text-align: left;
-    font-size: 0.875rem;
-    color: var(--muted);
-    padding-left: 0;
-  }
-  .matrix tbody th {
-    width: 34%;
-    padding: 0.875rem 0.75rem 0.875rem 0;
-    text-align: left;
-    font-weight: 400;
-    border-bottom: 1px solid var(--line-soft);
-  }
-  /* When the matrix scrolls sideways (on a phone), the edit names stay put and the test columns slide under them. */
-  .matrix thead th:first-child,
-  .matrix tbody th {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    background: var(--paper);
-  }
-  @media (max-width: 40em) {
-    .matrix table {
-      min-width: 34rem;
-    }
-    .matrix tbody th {
-      width: 8.5rem;
-    }
-  }
-  .matrix tbody th strong {
-    display: block;
-    font-size: 1rem;
-    font-weight: 600;
-  }
-  .matrix tbody th span {
-    display: block;
-    font-size: 0.875rem;
-    color: var(--muted);
-  }
-  .matrix tbody td {
-    text-align: center;
-    border-bottom: 1px solid var(--line-soft);
-  }
-  .dot {
-    display: inline-block;
-    width: 1rem;
-    height: 1rem;
-    border-radius: 50%;
-    vertical-align: middle;
-  }
-  .dot--p {
-    background: var(--accent);
-  }
-  .dot--s {
-    border: 2px solid var(--accent);
-    background: #fff;
-  }
-  .dot--x {
-    border: 2px solid var(--warn);
-    background: var(--warn-bg);
-  }
-  .dot--n {
-    background: var(--line);
-    transform: scale(0.4);
-  }
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin-top: 1rem;
-    font-size: 0.875rem;
-    color: var(--body);
-  }
-  .legend span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .colcode {
-    display: block;
-    font-size: 0.75rem;
-    font-weight: 400;
-    color: var(--muted);
+  #open-table {
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 1.5rem);
   }
   .kicker {
     font-size: 0.9375rem;
@@ -1198,6 +1020,8 @@ npm run build</pre>
     font-size: 1rem;
     color: var(--body);
   }
+  .strip-hint { display: none; margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+  .strip__scroll:is(.has-more-left, .has-more-right) + .strip-hint { display: block; }
   .strip__scroll {
     margin-top: 1.75rem;
     overflow-x: auto;
@@ -1310,6 +1134,11 @@ npm run build</pre>
     flex-direction: column;
     gap: 0.5rem;
     font-size: 1rem;
+  }
+  .niche__link a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .niche__link {
+    margin: 1rem 0 0;
+    font-weight: 600;
   }
   .niche {
     margin-top: clamp(2.5rem, 5vw, 3.5rem);

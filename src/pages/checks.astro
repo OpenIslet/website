@@ -85,7 +85,7 @@ const title = 'Check-0 — Pre-lab testing for biology';
       <nav class="sections" aria-label="Checks on this page">
         <p class="kicker">On this page</p>
         {sections.map(([id,name],i)=><a data-section href={'#'+id}><span>0{i+1}</span>{name}</a>)}
-        <a href="#audit">Audit and sources</a>
+        <a data-section href="#audit">Audit and sources</a>
         <a href="#find" data-return-search hidden>Search the records</a>
         <a href="#check-0">↑ Back to the tunnel</a>
       </nav>

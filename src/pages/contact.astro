@@ -1,8 +1,9 @@
 ---
 import PageBanner from '../components/PageBanner.astro';
 import Layout from '../layouts/Layout.astro';
-import { contact, social, issuesUrl, orcidVerify } from '../data/site';
+import { contact, social, issuesUrl, orcidVerify, connectorStatus, submissionsOpen } from '../data/site';
 
+const live = connectorStatus === 'live' || submissionsOpen;
 const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
 
 // Three ways to reach us, in the order we would like people to use them.
@@ -19,14 +20,14 @@ const routes = [
     name: 'On X',
     handle: social.x.handle,
     href: social.x.url,
-    text: 'For news, and for questions that anyone can see the answer to. Please do not send private details here.',
+    text: 'Follow project news or ask a public question. Please keep private details off X.',
   },
   {
     id: 'github',
     name: 'On GitHub',
-    handle: 'Open an issue',
+    handle: 'View issues',
     href: issuesUrl,
-    text: 'For mistakes, questions and ideas that anyone can read and reply to. Please do not post private details.',
+    text: 'Report a mistake, ask a question or suggest an idea. Anyone can read and reply, so please leave out private details.',
   },
 ];
 
@@ -46,7 +47,7 @@ const topics = [
   },
   {
     title: 'Please remove something',
-    text: 'Private information, content that is illegal or harmful, or a publisher or author who wants an excerpt changed or taken down. We log every removal publicly, with the reason.',
+    text: 'Flag private information or harmful or illegal content. Authors and publishers can also ask us to change or remove an excerpt. We log every removal publicly, with the reason.',
     subject: 'Please remove something from OpenIslet',
     cta: 'Tell us what and where',
   },
@@ -110,6 +111,7 @@ const topics = [
                 <span class="route__name">{r.name}</span>
                 <span class="route__handle mono">{r.handle}</span>
                 <span class="route__text">{r.text}</span>
+                {r.id !== 'email' && <span class="sr-only"> (opens in a new tab)</span>}
               </a>
               {r.id === 'email' && <button type="button" hidden class="copy-address" data-address={r.handle}><span data-copy-text aria-live="polite">Copy email address</span></button>}
             </li>
@@ -117,12 +119,12 @@ const topics = [
         }
       </ul>
 
-      <div class="contact-help">
-        <a href="#privacy">Your privacy</a>
+      <nav class="contact-help" aria-label="Contact page">
         <a href="#scope">What we can’t do</a>
+        <a href="#privacy">Your privacy</a>
         <a href="/start">Help improve the blueprint →</a>
-      </div>
-      <h2 class="h2 ct__sub" id="topics">What to write to us about</h2>
+      </nav>
+      <h2 class="h2 ct__sub" id="topics">What to write about</h2>
       <ul class="topics">
         {
           topics.map((t) => (
@@ -147,9 +149,12 @@ const topics = [
         <section class="note" id="privacy">
           <h2>Your privacy</h2>
           <ul>
-            <li>The Start here guide remembers which steps you have finished, in your own browser only. If you choose to submit an IIP, the form sends it to the OpenIslet connector (mcp.openislet.org) and then takes you to GitHub to sign in.</li>
-            <li>If you write to us, we use your email address only to reply. We don’t share it, and we don’t publish your message or your name without asking you first.</li>
-            <li>When IIPs can be submitted, signing in with GitHub shows us only your public profile: we ask for no email address and no access to your repositories. A name, ORCID iD or X handle is added only if you type one in, and we show it as you typed it, without checking it{orcidVerify ? ', unless you choose to verify your ORCID iD with ORCID' : ''}. Everything you submit is published openly, with your consent, under CC BY 4.0. While you sign in, your draft is held on our server for up to 24 hours so the sign-in can finish. If you do not finish, it is deleted. The optional “Check my files” button also sends your two files to our server to be checked; it posts nothing.</li>
+            <li>We use your <strong>email address</strong> only to reply. We don’t share it, and we don’t publish your message or your name without asking you first.</li>
+            <li>The <strong>Start here guide</strong> saves your progress only in your browser.</li>
+            {live && <li>The optional <strong>“Check my files”</strong> button sends both files to our server to be checked. It posts nothing.</li>}
+            <li>If you <strong>submit an Islet Improvement Proposal (IIP)</strong>, the form sends it to the OpenIslet connector (mcp.openislet.org) and takes you to GitHub to sign in. Our server holds your draft for up to 24 hours while you sign in. If you don’t finish, we delete it.</li>
+            <li>When you <strong>sign in with GitHub</strong>, we see only your public profile. We ask for no email address and no access to your repositories.</li>
+            <li>With your consent, <strong>everything you submit is public</strong> under CC BY 4.0, credited to your GitHub name. A name, ORCID iD or X handle is added only if you type one in, and we show it as you typed it, without checking it{orcidVerify ? ', unless you choose to verify your ORCID iD with ORCID' : ''}.</li>
           </ul>
         </section>
       </div>
@@ -168,7 +173,7 @@ const topics = [
 
 <style>
   .ct {
-    padding-block: clamp(3rem, 7vw, 5.5rem);
+    padding-block: clamp(2rem, 4vw, 3.5rem) clamp(3rem, 7vw, 5.5rem);
   }
   .ct__sub {
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
@@ -220,7 +225,7 @@ const topics = [
   }
   .route__handle {
     color: var(--accent-dk);
-    font-size: 0.9375rem;
+    font-size: 1.04rem;
     font-weight: 500;
     overflow-wrap: anywhere;
   }
@@ -258,7 +263,7 @@ const topics = [
 
   .ct__two {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: 2rem 3rem;
     margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
@@ -299,11 +304,9 @@ const topics = [
       grid-template-columns: minmax(0, 1fr);
     }
   }
-  .ct {padding-top:clamp(2rem,4vw,3.5rem);}
   .copy-address {background:none;font:500 .955rem var(--sans);color:var(--accent);padding:0;border:0;
     min-height:2.75rem;text-decoration:underline;text-underline-offset:.2em;cursor:pointer;}
   .copy-address:hover {color:var(--accent-dk);}
-  .route__handle {font-size:1.04rem;}
   .contact-help {display:flex;gap:.25rem 1.6rem;align-items:center;flex-wrap:wrap;margin-top:1rem;}
   .contact-help a {display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;font-weight:500;}
   .contact-help a:hover {text-decoration:underline;}

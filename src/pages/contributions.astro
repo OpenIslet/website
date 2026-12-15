@@ -6,7 +6,7 @@ import Community from '../components/goal/How3.astro';
 import Named from '../components/credit/Named.astro';
 import Grows from '../components/credit/Grows.astro';
 import { contributors, outcomes, outcomeKinds, quietOutcomes, showExamples, standingOf, standingsShown, type Standing } from '../data/contributions';
-import { BADGE_TIER_ORDER, TIERS, badge, type BadgeTier } from '../data/badgeArt';
+import { BADGE_TIER_ORDER, TIERS, badge } from '../data/badgeArt';
 import {
   badgeForOutcome,
   contributorCrestEmbedMarkdown,
@@ -33,24 +33,6 @@ const quiet = new Set<Standing['key']>(quietOutcomes);
 const shownWithReason = outcomeKinds.filter((k) => !outcomes[k].credited);
 const versionName = (id: string) => id.replace(/^islet-/, 'Islet-');
 const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x'}-`;
-const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
-  contributor: {
-    cells: '0 cells painted',
-    desc: 'Shared Stage 0 membership crest earned automatically by every credited community contributor (founders are excluded).',
-  },
-  signal: {
-    cells: '1 cell painted',
-    desc: 'Verified primary evidence added to the graph, a lab-testable open question, a genuine Idea Graveyard dead end, or a minor wording/citation fix.',
-  },
-  shield: {
-    cells: '2 cells painted',
-    desc: 'Substantive protocol, parameter, or safety-gate change, an active-flaw red-team catch, or a verified odds shift of under 3 percentage points in either direction.',
-  },
-  catalyst: {
-    cells: '3 cells painted',
-    desc: 'Independently verified shift of ≥ 3 percentage points in the audited computational odds in either direction (up or down), or a Key change adding/retiring a design arm, mandatory kill-gate, or major Open Question.',
-  },
-};
 ---
 
 <Layout
@@ -95,23 +77,23 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
         showBadges && (
           <details class="badge-legend">
             <summary>How credit and badges work</summary>
-            <p class="badge-legend__note">Each contribution is credited to the version it lands in — the open draft (from {longDate(draft.opens)}), then the Islet-1.0 release planned for {longDate(planned[0].lock)}. <a href="#credit">Read the credit policy →</a></p>
-            <p class="badge-legend__note">
-              <strong>Stage 0 community contributor badges</strong> — every credited community contributor earns the shared green <strong>Islet-1 Contributor</strong> crest plus a single peak tier for their strongest verified contribution, never promoted by submission volume (founders do not receive badges; <a href="#badge-criteria">full criteria below</a>).
+            <p>
+              Each contribution is credited to the version it joins. The open draft began on {longDate(draft.opens)}.
+              The Islet-1.0 release is planned for {longDate(planned[0].lock)}.
+              <a href="#credit">Read the credit policy</a>
             </p>
-            <ul class="badge-legend__list" role="list">
+            <p>
+              Every credited community contributor earns the green Islet-1 Contributor crest. Project founders are excluded.
+              The badge beside each name reflects that person’s strongest verified contribution.
+              <a href="#badge-criteria">See the criteria for each badge</a>
+            </p>
+            <ul class="badge-key" role="list">
               {BADGE_TIER_ORDER.map((tier) => (
-                <li class={`badge-legend__item badge-legend__item--${tier}`}>
-                  <span class="badge-legend__art">
+                <li>
+                  <span aria-hidden="true">
                     <Fragment set:html={badge({ tier, size: 88, lod: 'hi', uid: `legend-${tier}-` })} />
                   </span>
-                  <span class="badge-legend__copy">
-                    <span class="badge-legend__head">
-                      <strong class="badge-legend__name">{TIERS[tier].name}</strong>
-                      <span class="badge-legend__cells">{tierLegend[tier].cells}</span>
-                    </span>
-                    <span class="badge-legend__desc">{tierLegend[tier].desc}</span>
-                  </span>
+                  {TIERS[tier].name}
                 </li>
               ))}
             </ul>
@@ -198,7 +180,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                         </span>
                       ))}
                     </span>
-                    <span class="crow__n"><b>{c.contributions.length}</b> {c.contributions.length === 1 ? 'contribution' : 'contributions'}</span>
+                    <span class="crow__n"><span data-matched></span><b>{c.contributions.length}</b> {c.contributions.length === 1 ? 'contribution' : 'contributions'}</span>
                     <span class="crow__date">{shortDate(c.last)}</span>
                     {
                       showBadges && (
@@ -226,7 +208,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                       showBadges && profile && (
                         <div class="crow__stage0" role="group" aria-label="Stage 0 badges">
                           <div class="stage0-card stage0-card--contributor">
-                            <span class="stage0-card__art">
+                            <span class="stage0-card__art" aria-hidden="true">
                               <Fragment set:html={badge({ tier: 'contributor', size: 84, lod: 'hi', uid: `drawer-crest-${safeUid(c.handle)}` })} />
                             </span>
                             <span class="stage0-card__copy">
@@ -240,7 +222,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                           </div>
                           {profile.tier !== 'contributor' && (
                             <div class={`stage0-card stage0-card--${profile.tier}`}>
-                              <span class="stage0-card__art">
+                              <span class="stage0-card__art" aria-hidden="true">
                                 <Fragment set:html={badge({ tier: profile.tier, size: 84, lod: 'hi', uid: `drawer-peak-${safeUid(c.handle)}` })} />
                               </span>
                               <span class="stage0-card__copy">
@@ -411,7 +393,10 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
                         </div>
                       )
                     }
-                    {!c.example && c.handle && <a class="textlink" href={`https://github.com/${c.handle}`} rel="noopener">@{c.handle} on GitHub →</a>}
+                    <div class="crow__links">
+                      {!c.example && c.handle && <a class="textlink" href={`https://github.com/${c.handle}`} rel="noopener">@{c.handle} on GitHub →</a>}
+                      {c.contributions.length > 3 && <a class="textlink" href="#q">Back to search ↑</a>}
+                    </div>
                   </div>
                 </details>
               </li>
@@ -458,7 +443,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
       <p class="eyebrow">Credit</p>
       <h2 class="h2 credit__h">How credit works</h2>
       <p class="lead credit__lead">
-        No points and no leaderboards. Your credit is what your IIP changed, in words, with your name on it — paired with a non-grindable Stage 0 badge for community contributors.
+        Your name appears alongside the changes your proposal made. There are no points or leaderboards.
       </p>
 
       <div class="hows">
@@ -516,7 +501,7 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
           <div class="criteria" id="badge-criteria">
             <h3>How Stage 0 badges are awarded</h3>
             <p class="criteria__lead">
-              Badges recognize verified scientific impact from community contributors (founders do not receive badges). You cannot grind up by volume: ten <strong>Signal</strong> contributions stay <strong>Signal</strong> until a single verified IIP meets the bar for <strong>Shield</strong> or <strong>Catalyst</strong>. Uncredited outcomes (<em>Kept for later</em>, <em>Not taken up</em>, <em>Already covered</em>, <em>Needs work</em>) never earn a badge.
+              Community contributors earn a badge for their strongest verified contribution. Founders are excluded. Ten <strong>Signal</strong> contributions still earn <strong>Signal</strong>. A single proposal must meet the criteria for <strong>Shield</strong> or <strong>Catalyst</strong>. Uncredited outcomes (<em>Kept for later</em>, <em>Not taken up</em>, <em>Already covered</em>, <em>Needs work</em>) never earn a badge.
             </p>
             <div class="criteria__list">
               <div class="criteria__card criteria__card--contributor">
@@ -613,7 +598,8 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
       let visibleItems = 0;
 
       // Apply both the outcome and title search to the same contribution unless the search matched the contributor's own name/handle.
-      r.querySelectorAll<HTMLElement>('.citem').forEach((c) => {
+      const items = r.querySelectorAll<HTMLElement>('.citem');
+      items.forEach((c) => {
         const okItemOutcome = outcome.value === 'all' || c.dataset.outcome === outcome.value;
         const okItemText = !text || matchesWho || (c.dataset.itemSearch ?? '').includes(text);
         const keep = okKind && okItemOutcome && okItemText;
@@ -626,6 +612,9 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
       if (showRow) shown.push(r);
       total += visibleItems;
       if (itemCount) {
+        // The profile and its badges cover the full record. Show how many proposals match.
+        const matched = r.querySelector<HTMLElement>('[data-matched]');
+        if (matched) matched.textContent = visibleItems < items.length ? visibleItems + ' of ' : '';
         const group = r.querySelector<HTMLDetailsElement>('.crow__details');
         if (group) {
           // Expand a focused search without losing any rows the visitor had open.
@@ -686,6 +675,12 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     target.scrollIntoView({ block: 'start' });
   }
   window.addEventListener('hashchange', openFromHash);
+  // Filters can hide the last target. Visiting the same fragment again fires no hashchange.
+  list.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+    if (link && link.hash === location.hash) openFromHash();
+  });
   apply();
   openFromHash();
 </script>
@@ -828,89 +823,44 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
     font-size: 0.9375rem;
     color: var(--body);
   }
-  .badge-legend {
-    margin-top: 1.5rem;
-    padding: 1.25rem 0 1.5rem;
-    border-block: 1px solid var(--line);
-  }
-  .badge-legend__note {
+  .badge-legend p {
+    max-width: 74ch;
+    margin-top: 0.65rem;
     font-size: 0.9375rem;
     color: var(--body);
     text-wrap: pretty;
   }
-  .badge-legend__note strong {
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .badge-legend__list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
+  .badge-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
     margin: 1rem 0 0;
     padding: 0;
     list-style: none;
   }
-  .badge-legend__item {
+  .badge-key li {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-    padding: 0.875rem;
-    border: 1px solid var(--line);
-    border-radius: 0.625rem;
-    background: #fff;
-    min-width: 0;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 500;
   }
-  .badge-legend__art {
-    display: inline-flex;
-    flex: none;
-    border-radius: 0.5rem;
-    overflow: hidden;
-    border: 1px solid rgba(20, 20, 20, 0.14);
-    box-shadow: 0 2px 6px rgba(11, 27, 38, 0.08);
-  }
-  .badge-legend__art :global(svg) {
+  .badge-key :global(svg) {
     display: block;
-    width: 88px;
-    height: 88px;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.375rem;
   }
-  .badge-legend__copy {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    min-width: 0;
-  }
-  .badge-legend__head {
+  .crow__links {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.125rem 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
   }
-  .badge-legend__name {
-    font-size: 0.96875rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .badge-legend__cells {
-    font-family: var(--mono);
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-  .badge-legend__desc {
-    font-size: 0.84375rem;
-    line-height: 1.45;
-    color: var(--body);
-    text-wrap: pretty;
-  }
-  @media (max-width: 64em) {
-    .badge-legend__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 36em) {
-    .badge-legend__list {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .crow__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
   /* Gallery-style rectangular badge tiles matching the Orphic x Cut-out share cards */
@@ -1704,11 +1654,10 @@ const tierLegend: Record<BadgeTier, { cells: string; desc: string }> = {
 
   .boardsec__h {margin-top:0;font-size:clamp(1.6rem,3vw,2rem);}
   .boardsec__lead {font-size:1.04rem;margin-top:.45rem;}
-  .badge-legend {padding:0;margin: .5rem 0 0;border:0;}
+  .badge-legend {margin-top:.5rem;}
   .badge-legend summary {width:fit-content;cursor:pointer;color:var(--accent);font-weight:500;padding:.65rem 0;}
   .badge-legend summary:hover {text-decoration:underline;text-underline-offset:.22em;}
   .badge-legend[open] {border-bottom:1px solid var(--line);padding-bottom:1rem;}
-  .badge-legend__note {margin-top:.65rem;max-width:83ch;}
   .filters {margin-top:1rem;}
   .matches {color:var(--muted);font-size:.935rem;}
   .matches .count {font-size:inherit;}

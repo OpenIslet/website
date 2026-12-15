@@ -78,7 +78,10 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
                 <details>
                   <summary>For scientists</summary>
                   <ul>{s.science?.map((note) => <li>{note}</li>)}</ul>
-                  <a class="textlink" href="/blueprint#data">See the protocols and data →</a>
+                  <div class="links">
+                    <a class="textlink" href="/blueprint#data">See the protocols and data →</a>
+                    <a class="textlink" href="#stage-0">↑ Back to Stage 0</a>
+                  </div>
                 </details>
               </>
             )}
@@ -140,6 +143,7 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
     position: relative;
     display: grid;
     grid-template-columns: auto 1fr;
+    grid-template-rows: 2.25rem 1fr;
     align-items: center;
     gap: .75rem .55rem;
     height: 100%;
@@ -153,7 +157,7 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
     content: '';
     position: absolute;
     z-index: -1;
-    top: 1.06rem;
+    top: calc(1.125rem - 1px);
     left: 0;
     right: 0;
     height: 2px;

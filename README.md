@@ -60,7 +60,7 @@ CI_REQUIRE_DIST=1 npm test
 | [The problem](https://openislet.org/problem) | [Page](src/pages/problem.astro) and [illustrated comparisons shared with the homepage](src/components/ProblemSection.astro) |
 | [Blueprint](https://openislet.org/blueprint) | [Designs, drawings and specification](src/pages/blueprint.astro) |
 | [Check-0](https://openislet.org/checks) | [Pre-lab checks](src/pages/checks.astro), [interactive guide](src/components/checks/Tunnel.astro) and [data validation](src/data/checks.ts) |
-| [The Future](https://openislet.org/future) | [Interactive chapters](src/pages/future.astro) and [model assumptions](src/data/future.ts) |
+| [The future](https://openislet.org/future) | [Interactive chapters](src/pages/future.astro) and [model assumptions](src/data/future.ts) |
 
 The connector has its own steps, because it also needs the blueprint repository: see [connector/README.md](connector/README.md). To run your own copy of it, see [connector/DEPLOY.md](connector/DEPLOY.md).
 

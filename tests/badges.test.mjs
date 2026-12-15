@@ -522,7 +522,7 @@ test('contributions.astro wires Option A badges and anchor #<handle> opens row w
     sort: control('recent'),
     count: { textContent: '' },
     empty: { hidden: true },
-    rows: { appendChild() {} },
+    rows: { appendChild() {}, addEventListener() {} },
     MarissaFamularo: details,
   };
   const document = { querySelectorAll: () => [row], getElementById: (id) => els[id] };

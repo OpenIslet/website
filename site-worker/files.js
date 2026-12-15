@@ -157,20 +157,20 @@ export async function fetchOpenQueue(env, { query = '', limit = 50 } = {}) {
   return { ...base, items: items.slice(0, maxItems) };
 }
 
-export function formatOpenQueueTxt(snap, origin = 'https://openislet.org') {
+export function formatOpenQueueTxt(snap, origin = 'https://openislet.org', search = '') {
   const lines = [
     'OpenIslet Open Submission Queue (currently submitted and waiting for review)',
     `Checked: ${snap.fetched_at}`,
-    `Source JSON: ${origin}/files/queue/open.json`,
+    `Source JSON: ${origin}/files/queue/open.json${search}`,
     `GitHub queue: ${snap.queue_url}`,
     `Safety note: ${snap.safety_note}`,
-    `Open submissions (${snap.items.length} shown of ${snap.total_open} open):`,
+    snap.available ? `Open submissions (${snap.items.length} shown of ${snap.total_open} open):` : 'Open submission count unavailable.',
     '---',
   ];
   if (!snap.available) {
     lines.push(snap.note || 'Live queue temporarily unavailable — check the GitHub queue link above.');
   } else if (!snap.items.length) {
-    lines.push('No open IIPs are currently waiting in the queue.');
+    lines.push(snap.total_open ? 'No open IIPs matched this search.' : 'No open IIPs are currently waiting in the queue.');
   } else {
     for (const item of snap.items) {
       const tagStr = (item.labels || []).filter((l) => l !== 'submission').join(', ');
@@ -285,7 +285,11 @@ export async function serveFiles(request, env, extra = {}) {
     const snap = await fetchOpenQueue(env, { query: q, limit: Number.isFinite(limitParam) ? limitParam : 50 });
     const headers = makeHeaders(extra, null, null, snap.available ? 'public, max-age=60' : 'no-store', null);
     if (downloadTxt) {
-      const txt = formatOpenQueueTxt(snap, origin);
+      const jsonUrl = new URL(url.pathname, origin);
+      for (const key of ['q', 'limit']) {
+        if (url.searchParams.has(key)) jsonUrl.searchParams.set(key, url.searchParams.get(key));
+      }
+      const txt = formatOpenQueueTxt(snap, origin, jsonUrl.search);
       headers.set('content-type', 'text/plain; charset=utf-8');
       headers.set('content-disposition', 'attachment; filename="openislet-open-queue.txt"');
       return new Response(request.method === 'HEAD' ? null : txt, { status: 200, headers });

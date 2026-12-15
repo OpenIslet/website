@@ -38,6 +38,7 @@ const dated = new Date(`${draft.opens}T00:00:00Z`).toLocaleDateString('en-GB', {
           </span>
           <span class="film-label">Watch the launch film <span>{film.minutes} min</span></span>
         </a>
+        <a class="transcript-link" href="/launch-film-transcript">Read the film transcript →</a>
         <Fragment set:html={letter.slice(split)} />
         <p class="ab__sign">Kev</p>
       </div>
@@ -81,7 +82,11 @@ const dated = new Date(`${draft.opens}T00:00:00Z`).toLocaleDateString('en-GB', {
   .watch {
     display:block; position:relative; overflow:hidden; text-decoration:none;
     background:#10283f; color:white; border-radius:.9rem;
-    margin:1.65rem 0 2rem; box-shadow:0 .4rem 1.25rem #142f4b14;
+    margin:1.65rem 0 .35rem; box-shadow:0 .4rem 1.25rem #142f4b14;
+  }
+  .transcript-link {
+    display:inline-flex; align-items:center; min-height:2.75rem; margin-bottom:1.25rem;
+    font-size:.95rem; font-weight:500; text-underline-offset:.2em;
   }
   .poster { display:block; position:relative; }
   .watch img { display:block; width:100%; height:auto; }
@@ -120,7 +125,7 @@ const dated = new Date(`${draft.opens}T00:00:00Z`).toLocaleDateString('en-GB', {
     .measure { padding-inline:clamp(1.16rem,5.65vw,2rem); padding-top:1.65rem; }
     .ab__body { font-size:1.055rem; line-height:1.65; }
     .ab__body :global(p:first-child) { font-size:1.29rem; }
-    .watch { margin:1.25rem 0 1.65rem; border-radius:.65rem; }
+    .watch { margin:1.25rem 0 .35rem; border-radius:.65rem; }
     .film-label { font-size:.86rem; padding-block:.62rem; }
   }
   @container letter (max-width:21rem) {

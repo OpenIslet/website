@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { serveFiles, isFilesPath, clearOpenQueueCacheForTests } from '../site-worker/files.js';
+import { runInNewContext } from 'node:vm';
+import { serveFiles, isFilesPath, clearOpenQueueCacheForTests, formatOpenQueueTxt } from '../site-worker/files.js';
 import { serveSource, isSourcePath } from '../site-worker/sources.js';
 import siteWorker from '../site-worker/site.js';
 
@@ -281,6 +282,28 @@ test('serves phone-width /source directory and /source/<gen>/<slug>?chunk=1 with
   assert.equal((await serveSource(req(`/source/${GEN}/study-12345678`), env)).status, 404);
 });
 
+test('section picker keeps the displayed generation and other search parameters when opened through an alias', async () => {
+  const script = readFileSync(join(root, 'public', 'scripts', 'source-recovery.js'), 'utf8');
+  const env = makeMockEnv();
+  for (const prefix of ['/source', '/source/latest', '/source/' + GEN]) {
+    const request = req(prefix + '/iip0042-crosswalk?ref=example&chunk=0');
+    const html = await (await serveSource(request, env)).text();
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+    let destination;
+    const picker = new EventTarget();
+    const document = {
+      getElementById: (id) => id === 'chunk-picker' ? picker : null,
+      querySelectorAll: () => [],
+      querySelector: (selector) => selector === 'link[rel="canonical"]' ? { href: canonical } : null,
+    };
+    const window = { location: { href: request.url, assign: (value) => { destination = value; } } };
+    runInNewContext(script, { document, window, URL, HTMLSelectElement: EventTarget, HTMLInputElement: EventTarget });
+    picker.value = '1';
+    picker.dispatchEvent(new Event('change'));
+    assert.equal(destination, '/source/' + GEN + '/iip0042-crosswalk?ref=example&chunk=1');
+  }
+});
+
 test('public/scripts/source-recovery.js exists and uses zero eval or innerHTML', () => {
   const js = readFileSync(join(root, 'public', 'scripts', 'source-recovery.js'), 'utf8');
   assert.match(js, /navigator\.clipboard/);
@@ -342,6 +365,45 @@ test('serves live open IIP queue on /files/queue/open.json (?download=txt) and p
   assert.match(html, /&lt;script&gt;bad&lt;\/script&gt;/, 'must HTML-escape contributor titles');
   assert.doesNotMatch(html, /<script>bad<\/script>/);
   assert.doesNotMatch(html, /\son[a-z]+\s*=/i);
+});
+
+test('queue page, text download and JSON link cover the same submissions beyond the API default', async (t) => {
+  clearOpenQueueCacheForTests();
+  t.after(clearOpenQueueCacheForTests);
+  const items = Array.from({ length: 65 }, (_, i) => ({
+    number: i + 1, record_id: 'IIP-' + (i + 1), title: 'Proposal ' + (i + 1),
+    labels: ['submission'], url: 'https://example.org/issues/' + (i + 1),
+  }));
+  const queue = {
+    available: true, total_open: items.length, items, fetched_at: '2026-12-01T10:20:00Z',
+    queue_url: 'https://example.org/issues', safety_note: 'Unreviewed submissions.',
+  };
+  const env = { CONNECTOR: { fetch: async () => Response.json(queue) } };
+  const get = (path) => siteWorker.fetch(req(path), env);
+  const html = await (await get('/source/queue')).text();
+  const jsonUrl = new URL(html.match(/data-copy-value="([^"]+)"/)[1]);
+  const download = html.match(/href="([^"]+)">Download as text/)[1].replaceAll('&amp;', '&');
+  const text = await (await get(download)).text();
+  assert.equal((await (await get('/files/queue/open.json')).json()).items.length, 50);
+  assert.deepEqual((await (await get(jsonUrl.pathname + jsonUrl.search)).json()).items, items);
+  assert.equal(text, html.match(/<pre id="queue-plain">([\s\S]*?)<\/pre>/)[1]);
+  assert.ok(text.includes('Source JSON: ' + jsonUrl.href));
+  assert.match(text, /65 shown of 65 open/);
+  assert.match(text, /#65 \(IIP-65\)/);
+
+  const filtered = await (await get('/files/queue/open.json?q=no+matches&limit=12&download=txt')).text();
+  assert.match(filtered, /Source JSON: https:\/\/openislet.org\/files\/queue\/open.json\?q=no\+matches&limit=12\n/);
+  assert.match(filtered, /0 shown of 65 open/);
+  assert.match(filtered, /No open IIPs matched this search/);
+  assert.doesNotMatch(filtered, /No open IIPs are currently waiting/);
+});
+
+test('queue text distinguishes a known empty queue from an unavailable count', () => {
+  const empty = { items: [], total_open: 0, available: true };
+  assert.match(formatOpenQueueTxt(empty), /No open IIPs are currently waiting/);
+  const unavailable = formatOpenQueueTxt({ ...empty, available: false });
+  assert.match(unavailable, /temporarily unavailable/);
+  assert.doesNotMatch(unavailable, /0 shown of 0 open|No open IIPs/);
 });
 
 test('ASTRA-12: catalog.json reports projection counts and supports ?include=all for full inventory', async () => {

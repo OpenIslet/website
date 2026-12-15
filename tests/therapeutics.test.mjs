@@ -122,3 +122,36 @@ test('therapeutics sources and built HTML obey clean-room publication hygiene', 
     assert.ok(html.includes('What this means for Islet-1'), 'dist/therapeutics/index.html must include combined Islet-1 takeaway panels');
   }
 });
+
+test('the protein guide keeps its deep links, seven model panels and downloadable files in static HTML', async (t) => {
+  const path = join(root, 'dist/therapeutics/index.html');
+  if (!process.env.CI_REQUIRE_DIST && !existsSync(path)) return t.skip('Build the site first');
+  const html = readFileSync(path, 'utf8');
+  const { programs, viewerStructures, downloadGroups, manifestDownloadFiles } = await loadTs('src/data/therapeutics.ts');
+  for (const program of programs) {
+    assert.ok(html.includes(`id="program-${program.id}"`), program.name);
+    assert.ok(html.includes(`data-open-tab="${program.tabId}"`), program.name);
+  }
+  const fullScreen = readFileSync(join(root, 'dist/therapeutics/viewer.html'), 'utf8');
+  assert.match(html, /href="\/therapeutics\/v1\.3\/viewer\/3Dmol-min\.js" download/);
+  assert.match(html, /HTML file and 3Dmol-min\.js in the same folder/);
+  assert.match(fullScreen, /openLinkedModel\(\)/);
+  for (const viewer of [html, fullScreen]) {
+    assert.match(viewer, /data-style="cartoon"[^>]*>Ribbon<\/button>/);
+    assert.doesNotMatch(viewer, />Cartoon|over cartoon/i);
+  }
+  for (const style of ['cartoon', 'surface', 'sticks']) {
+    assert.ok(html.includes(`data-style="${style}"`), style);
+  }
+  const panels = html.split('data-sv-panel="').slice(1);
+  assert.equal(panels.length, viewerStructures.length);
+  for (const model of viewerStructures) {
+    assert.ok(html.includes(`data-sv-tab="${model.id}"`), model.id);
+    const panel = panels.find((part) => part.startsWith(`${model.id}"`));
+    assert.ok(panel, model.id);
+    assert.ok(panel.includes('data-action="copy"'), `${model.id} copy control`);
+    assert.ok(panel.includes(`href="${model.cifUrl}"`), `${model.id} coordinate download`);
+  }
+  const downloads = [...downloadGroups.flatMap((group) => group.items), ...manifestDownloadFiles];
+  for (const item of downloads) assert.ok(html.includes(`href="${item.href}"`), item.href);
+});

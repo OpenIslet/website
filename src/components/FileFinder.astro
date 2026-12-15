@@ -69,10 +69,23 @@ const { example } = Astro.props;
     search.addEventListener('input',filter);
     reset.addEventListener('click',()=>{ search.value=''; filter(); search.focus(); });
     window.addEventListener('pageshow', filter);
-    window.addEventListener('hashchange',()=>{
-      if (!search.value) return;
-      const group = groups.find(g=>g.id && '#'+g.id===location.hash);
-      if (group) { search.value=''; filter(); group.scrollIntoView(); }
+    // A direct link to a file or group takes priority over a previous search.
+    function revealDownload() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target || !groups.some(group => group.contains(target))) return;
+      if (search.value) {
+        search.value = '';
+        filter();
+      }
+      const details = target.closest('details');
+      if (details) details.open = true;
+      target.scrollIntoView();
+    }
+    window.addEventListener('hashchange', revealDownload);
+    document.addEventListener('click', event => {
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+      if (link && link.hash === location.hash && search.value && !event.defaultPrevented &&
+          !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) revealDownload();
     });
     filter();
     finder.hidden=false;

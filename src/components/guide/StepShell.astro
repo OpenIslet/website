@@ -15,7 +15,6 @@ const titles = ['Give your AI the starter pack', 'Explore the blueprint', 'Save 
 
 <section class="gstep" id={`step-${n}`} data-step={n} aria-labelledby={`step-${n}-title`}>
   <header class="gstep__head">
-    <span class="gstep__n" aria-hidden="true">{n}</span>
     <div>
       <p class="gstep__of">Step {n} of 6 {badge && <span class="chip chip--ink">{badge}</span>}</p>
       <h2 class="gstep__title" id={`step-${n}-title`}>
@@ -57,23 +56,6 @@ const titles = ['Give your AI the starter pack', 'Explore the blueprint', 'Save 
     padding-top: 2.5rem;
     border-top: 1px solid var(--line);
   }
-  .gstep__head {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .gstep__n {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
   .gstep__of {
     display: flex;
     flex-wrap: wrap;
@@ -81,10 +63,10 @@ const titles = ['Give your AI the starter pack', 'Explore the blueprint', 'Save 
     gap: 0.5rem;
     font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--muted);
+    color: var(--accent);
   }
   .gstep__title {
-    margin-top: 0.125rem;
+    margin-top: 0.375rem;
     font-size: clamp(1.5rem, 2.8vw, 2rem);
     line-height: 1.15;
     font-weight: 600;
@@ -114,6 +96,16 @@ const titles = ['Give your AI the starter pack', 'Explore the blueprint', 'Save 
   }
   .gstep__nav {
     margin-right: auto;
+  }
+  @media (max-width: 40em) {
+    .gstep__lead {
+      margin-top: 0.75rem;
+      font-size: 1.0625rem;
+    }
+    .gstep__body {
+      gap: 1rem;
+      margin-top: 1rem;
+    }
   }
   /* on narrower screens the list of steps is a bar stuck to the top, so a step must stop below it */
   @media (max-width: 64em) {

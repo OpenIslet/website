@@ -1,5 +1,4 @@
 ---
-import PageBanner from '../components/PageBanner.astro';
 import FileFinder from '../components/FileFinder.astro';
 import ChapterMenu from '../components/ChapterMenu.astro';
 import Layout from '../layouts/Layout.astro';
@@ -20,6 +19,26 @@ import {
   downloadGroups,
   manifestDownloadFiles,
 } from '../data/therapeutics';
+
+// Keep the comparison and lab questions in the same order, without reordering the release data.
+const guide = {
+  sort: {
+    order: 1, when: 'Before transplant',
+    purpose: 'Separate beta cells from other cells in a lab-grown batch.',
+    caveat: 'We haven’t measured how well it sorts cells yet.',
+  },
+  guard: {
+    order: 2, when: 'Day one',
+    purpose: 'Limit blood clots around newly transplanted cells.',
+    caveat: 'The model shows the shape of the protein. Its activity still needs testing.',
+  },
+  shield: {
+    order: 3, when: 'Longer term',
+    purpose: 'Mask two signals that could trigger an immune attack.',
+    caveat: 'Both parts of this design failed some computer checks.',
+  },
+};
+const byStage = [...programs].sort((a, b) => guide[a.id].order - guide[b.id].order);
 ---
 
 <Layout
@@ -27,25 +46,221 @@ import {
   description="Three open computational protein candidates — Islet-SHIELD, Islet-SORT, and Islet-GUARD — designed in OpenIslet Foundry (Tier-1 CC-BY-4.0/MIT; 5 inherited Tier-2 Boltz-2.1 files under Boltz PBC ToS §4.3)."
   current="therapeutics"
 >
-  <PageBanner label="OpenIslet Foundry" title="Three protein tools for beta cells" seed={40}>
-    The <a href="/blueprint">Islet-1 blueprint</a> focuses on changes inside cells. These designs would work outside them, from sorting cells before transplant to protecting them from immune attack.
-    <svg slot="art" viewBox="0 0 360 185" fill="none" stroke="var(--ink)" stroke-width="3">
-      <ellipse cx="180" cy="92" rx="151" ry="69" stroke="var(--accent-lt)" stroke-width="1.5" stroke-dasharray="3 7" transform="rotate(-12 180 92)"/>
-      <path d="M43 90Q71 26 120 66T188 88C236 9 122 11 161 107S259 129 256 93 306 61 318 90" stroke="var(--accent-lt)" stroke-width="6" />
-      {[[43,90],[58,65],[81,51],[107,57],[129,73],[153,89],[180,96],[198,74],[203,49],[184,31],[159,36],[151,62],[156,92],[168,119],[189,141],[217,149],[243,136],[255,109],[258,82],[276,65],[303,71],[318,90]].map(([cx,cy],i) => (
-        <circle cx={cx} cy={cy} r={i%5===0 ? 17 : 12} fill={i%5===0 ? 'var(--dark-text)' : (i%3===0 ? 'var(--accent-lt)' : 'var(--cell-beta)')}/>
-      ))}
-    </svg>
-    <Fragment slot="actions">
-      <a class="btn btn--light" href="#programs">Read the guide ↓</a>
-      <a href="#viewer">Explore in 3D</a>
-    </Fragment>
-  </PageBanner>
-  <section class="intro">
-    <div class="container">
-      <p class="limit"><strong>Computer designs only.</strong> No wet-lab binding, sorting, cofactor activity, or clinical efficacy has been measured yet.</p>
+  <section class="hero on-dark">
+    <div class="container hero__grid">
+      <div>
+        <p class="eyebrow">Therapeutics</p>
+        <h1 class="h1">Three protein tools for beta cells</h1>
+        <p class="hero__intro">
+          The <a href="/blueprint">Islet-1 blueprint</a> focuses on changes inside cells. These designs would work outside them, from sorting cells before transplant to protecting them from immune attack.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#programs">Compare proteins ↓</a>
+          <a href="#viewer">Explore in 3D</a>
+        </div>
+        <p class="limit"><strong>Computer designs only.</strong> No wet-lab binding, sorting, cofactor activity, or clinical efficacy has been measured yet.</p>
+      </div>
       <HeroMolecules />
-      {/* Why build proteins alongside the Blueprint + how to read PASS/PARTIAL/FAIL */}
+    </div>
+  </section>
+
+  {/* ---- Sticky section navigation (matching /blueprint) ---- */}
+  <nav class="subnav chapter-container" aria-label="On this page">
+    <div class="container">
+      <ChapterMenu />
+      <div class="subnav__row" id="page-chapters" data-sidescroll>
+        <a href="#programs">The proteins</a>
+        <a href="#viewer">3D explorer</a>
+        <a href="#gates">Test results</a>
+        <a href="#foundry">OpenIslet Foundry</a>
+        <a href="#wetlab">Lab questions</a>
+        <a href="#data">Downloads</a>
+      </div>
+    </div>
+  </nav>
+
+  {/* ---- The proteins ---- */}
+  <section class="section section--white th-section" id="programs">
+    <div class="container">
+      <h2 class="h2">Where each protein could help</h2>
+      <p class="lead th-lead">Open a row to see the evidence, limitations and sequences for each protein.</p>
+      <div class="comparison">
+        {byStage.map((p) => (
+          <details class="prog" id={`program-${p.id}`}>
+            <summary>
+              <span class="stage">{guide[p.id].when}</span>
+              <strong>{p.name}</strong>
+              <span class="purpose">{guide[p.id].purpose}
+                <span class="caveat">{guide[p.id].caveat}</span>
+              </span>
+            </summary>
+            <div class="dossier">
+              <div class="intro-line">
+                <h3 class="h3">{p.nickname}</h3>
+                <a href="#viewer" data-open-tab={p.tabId}>View {p.name} in 3D ↓</a>
+              </div>
+              <p class="pretty">{p.plainSummary}</p>
+              <dl class="facts">
+                <div><dt>Design</dt><dd class="mono">{p.leadCode}</dd></div>
+                <div><dt>Role</dt><dd>{p.stageBadge} · {p.blueprintHurdle}</dd></div>
+                <div><dt>Computer tests</dt><dd>{p.statusLabel}</dd></div>
+                <div><dt>Lab outlook</dt><dd>{p.labOutlookLabel.replace(/^Lab outlook: /, '')}</dd></div>
+              </dl>
+              <details>
+                <summary>How it works and what to expect in the lab</summary>
+                <div class="prog__prose">
+                  <div>
+                    <h4 class="prog__subh">How it works</h4>
+                    <p class="pretty">{p.whatItDoes}</p>
+                  </div>
+                  <div>
+                    <h4 class="prog__subh">What to expect in the lab</h4>
+                    <p class="pretty">{p.labChances}</p>
+                  </div>
+                </div>
+              </details>
+              <details>
+                <summary>Computer results and limitations</summary>
+                <div class="prog__proscons">
+                  <div class="fact fact--pass">
+                    <h4 class="prog__subh prog__subh--pass">What went well in computer tests</h4>
+                    <ul class="prog__bullets">
+                      {p.positives.map((item) => (
+                        <li class="pretty">{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="fact fact--warn">
+                    <h4 class="prog__subh prog__subh--warn">What fell short or failed</h4>
+                    <ul class="prog__bullets">
+                      {p.negatives.map((item) => (
+                        <li class="pretty">{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </details>
+              <details>
+                <summary>What this means for Islet-1</summary>
+                <div class="islet1-box__grid">
+                  <div>
+                    <p class="islet1-box__k islet1-box__k--accent">Blueprint impact (if it works)</p>
+                    <p class="pretty">{p.whatThisMeansForIslet1.ifItWorks}</p>
+                  </div>
+                  <div>
+                    <p class="islet1-box__k islet1-box__k--warn">Key open gap</p>
+                    <p class="pretty">{p.whatThisMeansForIslet1.gapsToAddress}</p>
+                  </div>
+                  <div>
+                    <p class="islet1-box__k">Wet-lab confirmation next</p>
+                    <p class="pretty">{p.whatThisMeansForIslet1.wetLabNext}</p>
+                  </div>
+                </div>
+              </details>
+              <details>
+                <summary>Properties, sequences and references</summary>
+                <div class="prog__dev">
+                  <div class="prog__dev-grid">
+                    {p.developability.map((d) => (
+                      <div class="prog__dev-item">
+                        <span class="label">{d.label}</span>
+                        <span class="mono prog__dev-val">{d.value}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {p.cocktailComponents && p.cocktailComponents.length > 0 ? (
+                    <div class="cocktail-grid" role="group" aria-label={`${p.name} co-formulated components`}>
+                      {p.cocktailComponents.map((comp) => (
+                        <div class="cocktail-card">
+                          <div class="cocktail-card__head">
+                            <div>
+                              <p class="label">{comp.label}</p>
+                              <p class="mono cocktail-card__code">{comp.leadCode}</p>
+                            </div>
+                            <span class="chip chip--quiet">{comp.gateSummary}</span>
+                          </div>
+                          <p class="pretty cocktail-card__target">{comp.target}</p>
+                          <div class="cocktail-card__dev">
+                            {comp.developability.map((cd) => (
+                              <div class="prog__dev-item">
+                                <span class="label">{cd.label}</span>
+                                <span class="mono prog__dev-val">{cd.value}</span>
+                              </div>
+                            ))}
+                          </div>
+                          <div class="prog__seq-wrap">
+                            <div class="prog__seq-bar">
+                              <span class="label">Clean-room sequence ({comp.sequence.length} aa)</span>
+                              <div class="row prog__seq-actions">
+                                <button
+                                  type="button"
+                                  class="btn btn--quiet prog__btn"
+                                  data-copy-seq={comp.sequence}
+                                >
+                                  <span data-copy-text>Copy sequence</span>
+                                  <span class="sr-only"> for {comp.leadCode}</span>
+                                </button>
+                                <a
+                                  class="btn btn--quiet prog__btn"
+                                  href="#viewer"
+                                  data-open-tab={comp.tabId}
+                                >
+                                  View in 3D
+                                </a>
+                              </div>
+                            </div>
+                            <pre class="prog__seq mono" tabindex="0"><code>{comp.sequence}</code></pre>
+                          </div>
+                          <p class="footnote">{comp.note}</p>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div class="prog__seq-wrap">
+                      <div class="prog__seq-bar">
+                        <span class="label">Clean-room amino-acid sequence</span>
+                        <div class="row prog__seq-actions">
+                          <button
+                            type="button"
+                            class="btn btn--quiet prog__btn"
+                            data-copy-seq={p.sequence}
+                          >
+                            <span data-copy-text>Copy sequence</span>
+                            <span class="sr-only"> for {p.name}</span>
+                          </button>
+                          <a
+                            class="btn btn--quiet prog__btn"
+                            href="#viewer"
+                            data-open-tab={p.tabId}
+                          >
+                            View in 3D
+                          </a>
+                        </div>
+                      </div>
+                      <pre class="prog__seq mono" tabindex="0"><code>{p.sequence}</code></pre>
+                    </div>
+                  )}
+                </div>
+
+                {p.citations.length > 0 && (
+                  <div class="prog__refs">
+                    <span class="label">Primary literature</span>
+                    <div class="row">
+                      {p.citations.map((c) => (
+                        <a class="pmid" href={pubmed(c.pmid)} target="_blank" rel="noopener">
+                          {c.label} · PMID {c.pmid}
+                          <span class="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </details>
+            </div>
+          </details>
+        ))}
+      </div>
       <div class="plain-brief">
         <details>
           <summary>Why build proteins alongside the blueprint?</summary>
@@ -61,6 +276,54 @@ import {
               Everything on this page is a <strong>computational hypothesis</strong> — Tier-1 designs, metrics, and docs are published under <span class="mono nobr">CC-BY-4.0</span> and OpenIslet wrapper scripts under <span class="mono">MIT</span>, with 5 inherited Tier-2 <span class="mono">boltz-2.1</span> verification files carved out under <span class="mono">Boltz PBC ToS §4.3</span> and vendored <span class="mono">3Dmol.js</span> under <span class="mono">BSD-3-Clause</span> (see <a href={releaseMeta.licenseHref}>LICENSE.txt</a>). No wet-lab binding, sorting, cofactor activity, or clinical efficacy has been measured yet. Core A, B and X single-design hurdles and the pre-biologic baselines stay completely unchanged (+0.00 pp live wet-lab credit), while the <a href="/blueprint/reference#odds">Blueprint’s staged computational portfolio scenarios</a> transparently model Wave-5 Foundry v1.3, Wave-6 Foundry v2.0, and Wave-7 Stage-0 non-Design-A local coating / Channel-c feasibility screens conditional on Stage-0 lab pass gates.
             </p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  {/* ---- Interactive 3D Explorer ---- */}
+  <section class="section th-section" id="viewer">
+    <div class="container">
+      <p class="eyebrow">Seven predicted structures · {releaseMeta.version}</p>
+      <h2 class="h2 th-h2">Explore the structures in 3D</h2>
+      <div class="plain-brief">
+        <details>
+          <summary>About the seven models and offline viewer</summary>
+          <p>The interactive atlas runs in your browser using WebGL. For offline use, <a href="#offline-viewer">save both viewer files</a> in the same folder.</p>
+          <p class="pretty">
+            Rotate the predicted binding interfaces across both <span class="nobr">Islet-SHIELD</span> cocktail components (<span class="mono">QF09_pI2</span> on <span class="mono">DQ2.5 + HIP11</span> and <span class="mono">IsletSHIELD_Comp2_T006</span> on <span class="mono">DQ8 + native InsB:9–23</span>), inspect covalent 5-sugar glycans on CD49a, and compare primary leads directly against falsified parents (<span class="mono">QF07</span>, <span class="mono">QF09</span>, and <span class="mono">t003_seq3</span>). Every status badge is derived programmatically from locked Tier-1 audit JSONs.
+          </p>
+        </details>
+      </div>
+      <div class="viewer-wrap">
+        <StructureViewer structures={viewerStructures} />
+      </div>
+    </div>
+  </section>
+
+  {/* ---- Gate Audit & Deep Verification Drawers ---- */}
+  <section class="section section--white th-section" id="gates">
+    <div class="container">
+      <p class="eyebrow">Islet-SHIELD</p>
+      <h2 class="h2 th-h2">What the computer tests found</h2>
+      <p class="lead th-lead">Both components missed some of the targets set before testing. Only lab work can tell us whether either one binds as intended.</p>
+      <div class="scores">
+        {[gateCounts, comp2GateCounts].map((counts, i) => (
+          <div class="score">
+            <h3>Component {i + 1}</h3>
+            <div class="strip" aria-hidden="true">
+              <span class="passed" style={`flex: ${counts.pass}`}></span>
+              <span class="partial" style={`flex: ${counts.partial}`}></span>
+              <span class="failed" style={`flex: ${counts.fail}`}></span>
+            </div>
+            <div class="counts">
+              <span class="passed">{counts.pass} pass</span>
+              <span class="partial">{counts.partial} partial</span>
+              <span class="failed">{counts.fail} fail</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="plain-brief">
         <details class="tag-guide">
           <summary>What do PASS, PARTIAL and FAIL mean?</summary>
             <p class="pretty">
@@ -81,298 +344,20 @@ import {
               </div>
             </dl>
         </details>
+        <details>
+          <summary>How we set and interpreted the thresholds</summary>
+          <p class="pretty">
+            Before running validation, we locked strict quantitative thresholds in <span class="mono-chip">configs/t1d_cleanroom_targets.json</span>. Below is the complete programmatic scorecard for <span class="nobr">Islet-SHIELD</span> Component 1 (<span class="mono">QF09_pI2</span>: <strong>{gateCounts.pass} PASS</strong>, <strong>{gateCounts.partial} PARTIAL</strong>, <strong>{gateCounts.fail} FAIL</strong> of {gateCounts.total}) — followed immediately by Component 2 (<span class="mono">IsletSHIELD_Comp2_T006</span>: <strong>{comp2GateCounts.pass} PASS</strong>, <strong>{comp2GateCounts.partial} PARTIAL</strong>, <strong>{comp2GateCounts.fail} FAIL</strong> of {comp2GateCounts.total}), all 7 MD trajectories, and inherited <span class="mono">v1.2</span> cross-checks.
+          </p>
+
+          <p class="insight gates__summary" role="note">
+            <span class="insight__k">Reading PASS, PARTIAL, and FAIL across both cocktail components</span>
+            <span>
+              Failing strict computer perfection cutoffs does <strong>not</strong> mean a miniprotein cannot bind at the bench: passes confirm clean folding, strong <span class="mono">Protenix-v1</span> docking, and broad decoy rejection, while fails pinpoint the exact look-alike peptides, secondary-engine disagreements, and monomer/MD questions a single early SPR/BLI + SEC-MALS panel must settle.
+            </span>
+          </p>
+        </details>
       </div>
-    </div>
-  </section>
-
-  {/* ---- Sticky section navigation (matching /blueprint) ---- */}
-  <nav class="subnav chapter-container" aria-label="On this page">
-    <div class="container">
-      <ChapterMenu />
-      <div class="subnav__row" id="page-chapters" data-sidescroll>
-      <a href="#programs">Three programs</a>
-      <a href="#viewer">3D explorer</a>
-      <a href="#gates">Gate audit &amp; MD</a>
-      <a href="#foundry">OpenIslet Foundry</a>
-      <a href="#wetlab">Wet-lab next</a>
-      <a href="#data">Get the data</a>
-      </div>
-    </div>
-  </nav>
-
-  {/* ---- Three programs ---- */}
-  <section class="section section--white th-section" id="programs">
-    <div class="container">
-      <p class="eyebrow">Three standalone programs</p>
-      <h2 class="h2 th-h2">What each protein is designed to do</h2>
-      <p class="lead th-lead">
-        Pick a candidate below to see its realistic wet-lab outlook, computational positives and negatives, and exact role alongside Islet-1.
-      </p>
-
-      {/* Quick 3-up jump cards */}
-      <div class="overview-grid">
-        {
-          programs.map((p) => (
-            <a class="card overview-card" href={`#program-${p.id}`}>
-              <div class="overview-card__top">
-                <span class="chip chip--ink">{p.name}</span>
-                <span class="overview-card__nick">{p.nickname}</span>
-              </div>
-              <p class="overview-card__stage">{p.stageBadge} · {p.blueprintHurdle}</p>
-              <p class="pretty overview-card__text">{p.plainSummary}</p>
-              <span class="chip overview-card__outlook">{p.labOutlookLabel}</span>
-              <span class="overview-card__code mono">{p.leadCode}</span>
-            </a>
-          ))
-        }
-      </div>
-
-      {/* Full transparent program dossiers */}
-      <div class="prog-stack">
-        {
-          programs.map((p) => (
-            <article class="card prog" id={`program-${p.id}`}>
-              <div class="prog__head">
-                <div>
-                  <div class="prog__title-row">
-                    <h3 class="prog__name">{p.name}</h3>
-                    <span class="mono-chip">{p.leadCode}</span>
-                    <span class="chip chip--quiet">{p.blueprintHurdle}</span>
-                  </div>
-                  <p class="prog__nick">{p.nickname} · {p.stageBadge}</p>
-                </div>
-                <div class="prog__badges">
-                  <span class="chip">{p.labOutlookLabel}</span>
-                  <span class={`chip chip--${p.statusTone === 'pass' ? 'pass' : p.statusTone === 'block' ? 'block' : 'warn'}`}>
-                    {p.statusLabel}
-                  </span>
-                </div>
-              </div>
-
-              {/* Two distinct intro columns: biology + realistic wet-lab chances (zero metric duplication) */}
-              <div class="prog__prose">
-                <div>
-                  <h4 class="prog__subh">How it works</h4>
-                  <p class="pretty">{p.whatItDoes}</p>
-                </div>
-                <div class="prog__verdict-box">
-                  <h4 class="prog__subh">Realistic chance of working in the wet lab</h4>
-                  <p class="pretty">{p.labChances}</p>
-                </div>
-              </div>
-
-              {/* Single home for all computational positives vs negatives */}
-              <div class="prog__proscons">
-                <div class="fact fact--pass prog__pc">
-                  <h4 class="prog__subh prog__subh--pass">What went well in computer tests (Positives)</h4>
-                  <ul class="prog__bullets">
-                    {p.positives.map((item) => (
-                      <li class="pretty">{item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div class="fact fact--warn prog__pc">
-                  <h4 class="prog__subh prog__subh--warn">What fell short or failed (Negatives)</h4>
-                  <ul class="prog__bullets">
-                    {p.negatives.map((item) => (
-                      <li class="pretty">{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              {/* Combined synthesis: what this means for Islet-1 */}
-              <div class="islet1-box">
-                <h4 class="islet1-box__title">What this means for Islet-1</h4>
-                <div class="islet1-box__grid">
-                  <div>
-                    <p class="islet1-box__k islet1-box__k--accent">Blueprint impact (if it works)</p>
-                    <p class="pretty">{p.whatThisMeansForIslet1.ifItWorks}</p>
-                  </div>
-                  <div>
-                    <p class="islet1-box__k islet1-box__k--warn">Key open gap</p>
-                    <p class="pretty">{p.whatThisMeansForIslet1.gapsToAddress}</p>
-                  </div>
-                  <div>
-                    <p class="islet1-box__k">Wet-lab confirmation next</p>
-                    <p class="pretty">{p.whatThisMeansForIslet1.wetLabNext}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="prog__dev">
-                <div class="prog__dev-grid">
-                  {p.developability.map((d) => (
-                    <div class="prog__dev-item">
-                      <span class="label">{d.label}</span>
-                      <span class="mono prog__dev-val">{d.value}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {p.cocktailComponents && p.cocktailComponents.length > 0 ? (
-                  <div class="cocktail-grid" role="group" aria-label={`${p.name} co-formulated components`}>
-                    {p.cocktailComponents.map((comp) => (
-                      <div class="cocktail-card">
-                        <div class="cocktail-card__head">
-                          <div>
-                            <p class="label">{comp.label}</p>
-                            <p class="mono cocktail-card__code">{comp.leadCode}</p>
-                          </div>
-                          <span class="chip chip--quiet">{comp.gateSummary}</span>
-                        </div>
-                        <p class="pretty cocktail-card__target">{comp.target}</p>
-                        <div class="cocktail-card__dev">
-                          {comp.developability.map((cd) => (
-                            <div class="prog__dev-item">
-                              <span class="label">{cd.label}</span>
-                              <span class="mono prog__dev-val">{cd.value}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <div class="prog__seq-wrap">
-                          <div class="prog__seq-bar">
-                            <span class="label">Clean-room sequence ({comp.sequence.length} aa)</span>
-                            <div class="row prog__seq-actions">
-                              <button
-                                type="button"
-                                class="btn btn--quiet prog__btn"
-                                data-copy-seq={comp.sequence}
-                              >
-                                <span data-copy-text>Copy sequence</span>
-                                <span class="sr-only"> for {comp.leadCode}</span>
-                              </button>
-                              <a
-                                class="btn btn--quiet prog__btn"
-                                href="#viewer"
-                                data-open-tab={comp.tabId}
-                              >
-                                View in 3D
-                              </a>
-                            </div>
-                          </div>
-                          <pre class="prog__seq mono" tabindex="0"><code>{comp.sequence}</code></pre>
-                        </div>
-                        <p class="footnote">{comp.note}</p>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div class="prog__seq-wrap">
-                    <div class="prog__seq-bar">
-                      <span class="label">Clean-room amino-acid sequence</span>
-                      <div class="row prog__seq-actions">
-                        <button
-                          type="button"
-                          class="btn btn--quiet prog__btn"
-                          data-copy-seq={p.sequence}
-                        >
-                          <span data-copy-text>Copy sequence</span>
-                          <span class="sr-only"> for {p.name}</span>
-                        </button>
-                        <a
-                          class="btn btn--quiet prog__btn"
-                          href="#viewer"
-                          data-open-tab={p.tabId}
-                        >
-                          View in 3D
-                        </a>
-                      </div>
-                    </div>
-                    <pre class="prog__seq mono" tabindex="0"><code>{p.sequence}</code></pre>
-                  </div>
-                )}
-              </div>
-
-              {p.citations.length > 0 && (
-                <div class="prog__refs">
-                  <span class="label">Primary literature</span>
-                  <div class="row">
-                    {p.citations.map((c) => (
-                      <a class="pmid" href={pubmed(c.pmid)} target="_blank" rel="noopener">
-                        {c.label} · PMID {c.pmid}
-                        <span class="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  {/* ---- Interactive 3D Explorer ---- */}
-  <section class="section th-section" id="viewer">
-    <div class="container">
-      <p class="eyebrow">Seven verified complexes · Offline WebGL</p>
-      <h2 class="h2 th-h2">3D structure explorer</h2>
-      <p class="lead th-lead">
-        Rotate the predicted binding interfaces across both <span class="nobr">Islet-SHIELD</span> cocktail components (<span class="mono">QF09_pI2</span> on <span class="mono">DQ2.5 + HIP11</span> and <span class="mono">IsletSHIELD_Comp2_T006</span> on <span class="mono">DQ8 + native InsB:9–23</span>), inspect covalent 5-sugar glycans on CD49a, and compare primary leads directly against falsified parents (<span class="mono">QF07</span>, <span class="mono">QF09</span>, and <span class="mono">t003_seq3</span>). Every status badge is derived programmatically from locked Tier-1 audit JSONs.
-      </p>
-      <div class="viewer-wrap">
-        <StructureViewer structures={viewerStructures} />
-      </div>
-    </div>
-  </section>
-
-  {/* ---- Gate Audit & Deep Verification Drawers ---- */}
-  <section class="section section--white th-section" id="gates">
-    <div class="container">
-      <p class="eyebrow">Pre-registered numerical pass/fail checks</p>
-      <h2 class="h2 th-h2">Gate audit &amp; stress tests</h2>
-      <p class="lead th-lead">
-        Before running validation, we locked strict quantitative thresholds in <span class="mono-chip">configs/t1d_cleanroom_targets.json</span>. Below is the complete programmatic scorecard for <span class="nobr">Islet-SHIELD</span> Component 1 (<span class="mono">QF09_pI2</span>: <strong>{gateCounts.pass} PASS</strong>, <strong>{gateCounts.partial} PARTIAL</strong>, <strong>{gateCounts.fail} FAIL</strong> of {gateCounts.total}) — followed immediately by Component 2 (<span class="mono">IsletSHIELD_Comp2_T006</span>: <strong>{comp2GateCounts.pass} PASS</strong>, <strong>{comp2GateCounts.partial} PARTIAL</strong>, <strong>{comp2GateCounts.fail} FAIL</strong> of {comp2GateCounts.total}), all 7 MD trajectories, and inherited <span class="mono">v1.2</span> cross-checks.
-      </p>
-
-      <p class="insight gates__summary" role="note">
-        <span class="insight__k">Reading PASS, PARTIAL, and FAIL across both cocktail components</span>
-        <span>
-          Failing strict computer perfection cutoffs does <strong>not</strong> mean a miniprotein cannot bind at the bench: passes confirm clean folding, strong <span class="mono">Protenix-v1</span> docking, and broad decoy rejection, while fails pinpoint the exact look-alike peptides, secondary-engine disagreements, and monomer/MD questions a single early SPR/BLI + SEC-MALS panel must settle.
-        </span>
-      </p>
-
-      {/* Responsive table following modern-web-guidance responsive-table pattern */}
-      <div
-        tabindex="0"
-        role="region"
-        aria-labelledby="gates-table-caption"
-        class="rtable-wrap"
-      >
-        <table class="rtable rtable--gates">
-          <caption id="gates-table-caption" class="sr-only">
-            Pre-registered ten-gate computational audit for Islet-SHIELD QF09_pI2
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col">Registered gate</th>
-              <th scope="col">Threshold</th>
-              <th scope="col">Observed (QF09_pI2)</th>
-              <th scope="col">Verdict</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              registeredGates.map((g) => (
-                <tr>
-                  <th scope="row">
-                    <strong>{g.gate}</strong>
-                    <span class="rtable__sub">{g.plainLabel}</span>
-                  </th>
-                  <td class="mono rtable__thresh">{g.threshold}</td>
-                  <td>{g.observed}</td>
-                  <td>
-                    <span class={`sev sev--${g.tone}`}>{g.result}</span>
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-
       {/* Non-exclusive accessible details accordion (modern-web-guidance accordion pattern) */}
       <section class="th-accordion" id="deep-audit-accordion" aria-labelledby="deep-audit-h">
         <div class="th-accordion__head">
@@ -393,9 +378,53 @@ import {
           </button>
         </div>
 
-        <details open>
-          <summary>v1.3 Islet-SHIELD Component 2 (HLA-DQ8 + native InsB:9–23) — 11 pre-registered gates ({comp2GateCounts.pass} PASS · {comp2GateCounts.partial} PARTIAL · {comp2GateCounts.fail} FAIL)</summary>
+        <details>
+          <summary>Islet-SHIELD · Component 1 · {gateCounts.total} checks</summary>
           <div class="acc-body">
+            {/* Responsive table following modern-web-guidance responsive-table pattern */}
+            <div
+              tabindex="0"
+              role="region"
+              aria-labelledby="gates-table-caption"
+              class="rtable-wrap"
+            >
+              <table class="rtable rtable--gates">
+                <caption id="gates-table-caption" class="sr-only">
+                  Pre-registered ten-gate computational audit for Islet-SHIELD QF09_pI2
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Registered gate</th>
+                    <th scope="col">Threshold</th>
+                    <th scope="col">Observed (QF09_pI2)</th>
+                    <th scope="col">Verdict</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {
+                    registeredGates.map((g) => (
+                      <tr>
+                        <th scope="row">
+                          <strong>{g.gate}</strong>
+                          <span class="rtable__sub">{g.plainLabel}</span>
+                        </th>
+                        <td class="mono rtable__thresh">{g.threshold}</td>
+                        <td>{g.observed}</td>
+                        <td>
+                          <span class={`sev sev--${g.tone}`}>{g.result}</span>
+                        </td>
+                      </tr>
+                    ))
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>Islet-SHIELD · Component 2 · {comp2GateCounts.total} checks</summary>
+          <div class="acc-body">
+            <p class="audit-title">v1.3 Islet-SHIELD Component 2 (HLA-DQ8 + native InsB:9–23) — 11 pre-registered gates ({comp2GateCounts.pass} PASS · {comp2GateCounts.partial} PARTIAL · {comp2GateCounts.fail} FAIL)</p>
             <p class="pretty">
               Built 100% on Tier-1 open-weights engines (<span class="mono">BindCraft-V2</span>, <span class="mono">SolubleMPNN</span>, <span class="mono">Protenix-v1 Apache-2.0</span>, local <span class="mono">Boltz-2 v2.2.1 MIT</span>, <span class="mono">OpenFold3 0.5.1 Apache-2.0</span>, and <span class="mono">OpenMM 8.6.1</span>). Every pass, partial, and failure — including the <span class="mono">OpenFold3</span> <span class="mono">CLIP1</span>/<span class="mono">glia-γ1a</span> inversion, <span class="mono">Protenix</span> homodimer signal (<span class="mono">0.6691</span>), <span class="mono">3/12</span> clash caveat, and <span class="mono">10 ns</span> <span class="mono">CLIP1</span> MD trapping — is reported verbatim from <span class="mono-chip">metrics/islet_shield_comp2_v1_3_audit.json</span>.
             </p>
@@ -443,8 +472,9 @@ import {
         </details>
 
         <details>
-          <summary>Inherited v1.2 Tier-2 Boltz-2.1 cross-engine verification — {releaseMeta.boltz21ComplexCount} complexes / {releaseMeta.boltz21ModelCount} models (with minus-Ca²⁺ ablation)</summary>
+          <summary>Cross-checks with Boltz-2.1</summary>
           <div class="acc-body">
+            <p class="audit-title">Inherited v1.2 Tier-2 Boltz-2.1 cross-engine verification — {releaseMeta.boltz21ComplexCount} complexes / {releaseMeta.boltz21ModelCount} models (with minus-Ca²⁺ ablation)</p>
             <p class="pretty">
               Release <span class="mono">v1.2</span> preserves all {gateCounts.total} pre-registered Tier-1 <span class="mono">v1.1</span> gate verdicts unchanged ({gateCounts.pass} PASS, {gateCounts.partial} PARTIAL, {gateCounts.fail} FAIL) and adds a separate <strong>Tier-2 hosted cross-engine check</strong> across {releaseMeta.boltz21ComplexCount} matched complexes ({releaseMeta.boltz21ModelCount} models) on <span class="mono">Boltz API (boltz-2.1)</span> (<a href={releaseMeta.licenseHref}>LICENSE.txt §3</a>, Boltz PBC ToS §4.3 — carved out from <span class="mono">CC-BY-4.0</span>). Independent red-team review verified all 48 models and exposed critical peptide register shifts and calibration caveats that are reported verbatim below.
             </p>
@@ -487,9 +517,10 @@ import {
           </div>
         </details>
 
-        <details open>
-          <summary>Explicit-solvent 10.0 ns OpenMM molecular dynamics — all {mdRuns.length} runs (5 v1.1 + 2 v1.3 Comp. 2)</summary>
+        <details>
+          <summary>Molecular dynamics · {mdRuns.length} simulations</summary>
           <div class="acc-body">
+            <p class="audit-title">Explicit-solvent 10.0 ns OpenMM molecular dynamics — all {mdRuns.length} runs (5 v1.1 + 2 v1.3 Comp. 2)</p>
             <p class="pretty">
               Every 10.0 ns explicit-solvent trajectory is archived as a 100-frame JSON trace under <span class="mono-chip">metrics/md_traces/</span>. All three Round-1 runs failed (<span class="mono">pass_md_gate: false</span>). In Round 2 (<span class="mono">OpenMM 8.6.1</span>, pH 7.4, zero stripped heterogens), Component 1 (<span class="mono">QF09_pI2</span>) passed on <span class="mono">DQ2.5 + HIP11</span> and drifted off matched <span class="mono">CLIP1</span>. In <span class="mono">v1.3</span>, Component 2 (<span class="mono">T006</span>) passed backbone drift on <span class="mono">DQ8 + WT InsB:9–23</span> (2.748 Å post-eq; 2.592 Å vs input) but missed 70% contact retention by 2.8% (67.2%), while matched <span class="mono">CLIP1</span> remained kinetically trapped (<span class="mono">pass_md_gate: true</span>, 72.6%) — underscoring why short 10 ns MD cannot substitute for SPR/BLI off-rate kinetics.
             </p>
@@ -546,8 +577,9 @@ import {
         </details>
 
         <details>
-          <summary>Islet-SHIELD 186-model specificity sweep, static 6DFX TCR overlap, and falsified parents (QF07 &amp; QF09)</summary>
+          <summary>Islet-SHIELD · Specificity and earlier designs</summary>
           <div class="acc-body">
+            <p class="audit-title">Islet-SHIELD 186-model specificity sweep, static 6DFX TCR overlap, and falsified parents (QF07 &amp; QF09)</p>
             <ul class="acc-list">
               <li>
                 <strong>Full 29-condition panel (31 six-model jobs, 186 Protenix-v1 models):</strong> <span class="mono">QF09_pI2</span> stays cleanly below the 0.25 ceiling (0/6 each) on <span class="mono">Cpep_Nterm_EAED</span> on <span class="mono">DQ2.5</span> (mean 0.162, max 0.209), <span class="mono">PI_49-64</span> (0.141 / 0.133), <span class="mono">Self_CD43_EEE</span> (0.169), <span class="mono">Self_IGKV3_EPED</span> (0.154), <span class="mono">Self_LGMN_EAEVE</span> (0.157), <span class="mono">Self_CTRL_RPLP2</span> (0.135), all 3 viral (<span class="mono">EBV_EBNA1</span>, <span class="mono">Flu_HA_306</span>, <span class="mono">CMV_pp65</span>) and 2 human self (<span class="mono">CLIP1</span>, <span class="mono">GAD65_274</span>) controls (0.128–0.166), and 5/6 celiac peptides (max 0.237).
@@ -569,8 +601,9 @@ import {
         </details>
 
         <details>
-          <summary>Islet-SORT 5-sugar glycan clearance, N317Q control, ITGA2 vs NULL, and 2M32 collagen overlay</summary>
+          <summary>Islet-SORT · Selectivity and binding</summary>
           <div class="acc-body">
+            <p class="audit-title">Islet-SORT 5-sugar glycan clearance, N317Q control, ITGA2 vs NULL, and 2M32 collagen overlay</p>
             <ul class="acc-list">
               <li>
                 <strong>2-seed pose spread on t003_seq10:</strong> All 6/6 models on <span class="mono">WT ITGA1 + 3×Man3GlcNAc2 + Mg²⁺</span> clear 0.60 iPTM (mean 0.739) with 0/6 glycan clashes and 1/6 protein clashes, but seed 202 shifts 5.2–5.6 Å (2/6) and 16.9 Å (1/6, Cα RMSD 19.8 Å) by centroid from seed 101. Multi-seed convergence (&lt;=2.5 Å) is not demonstrated.
@@ -592,8 +625,9 @@ import {
         </details>
 
         <details>
-          <summary>Islet-GUARD matched-MSA 4-seed bimodal audit (7,448 rows) and 1DX5 crystal domain windows</summary>
+          <summary>Islet-GUARD · Structural comparisons</summary>
           <div class="acc-body">
+            <p class="audit-title">Islet-GUARD matched-MSA 4-seed bimodal audit (7,448 rows) and 1DX5 crystal domain windows</p>
             <ul class="acc-list">
               <li>
                 <strong>Matched-MSA control (effective n=4 independent seeds):</strong> Using 7,447 identical non-query homologs + 1 query sequence (7,448 rows) removes MSA-depth confounding across variants and reveals bimodal Protenix docking between native Exosite-I (EGF5 &lt;3.0 Å, iPTM ~0.88–0.89) and an off-site face (~21–22 Å, iPTM ~0.70–0.75): <strong>WT 2/4 seeds (6/12)</strong>, <strong>M406L 1/4 (3/12)</strong>, and <strong>M406I 0/4 (0/12)</strong>. Both native (<span class="mono">s202</span>) and off-site (<span class="mono">s101</span>) <span class="mono">M406L</span> structures are shipped.
@@ -614,88 +648,88 @@ import {
   {/* ---- OpenIslet Foundry (Dark section explaining the workshop) ---- */}
   <section class="section section--dark on-dark th-section" id="foundry">
     <div class="container">
-      <p class="eyebrow">How these proteins were designed &amp; stress-tested</p>
-      <h2 class="h2 th-h2">What is OpenIslet Foundry?</h2>
-      <p class="lead th-lead">
-        Think of OpenIslet Foundry as a <strong>digital protein workshop</strong>. Before anyone spends months and scarce lab budget making proteins at the bench, Foundry designs candidate amino-acid sequences from scratch, folds them across independent AI structure engines, shakes them in simulated water, and tries to break them with off-target decoys — publishing every pass and every failure in the open.
-      </p>
-
-      <div class="foundry-pillars">
-        <div class="card card--dark">
-          <h3 class="h3">Two-tier clean-room IP provenance</h3>
-          <p class="pretty foundry-p">
-            Every target sequence (6 HLA-DQ chains across 1 Swiss-Prot + 5 TrEMBL entries, human ITGA1/ITGA2 I-domains, proinsulin C-peptide, and wild-type THBD) is verified verbatim against <span class="mono">UniProtKB (CC-BY-4.0)</span>, with templates from <span class="mono">wwPDB (CC0 1.0)</span>. All Tier-1 designs and pre-registered audits use open-weights engines (<span class="mono">Apache-2.0</span> / <span class="mono">MIT</span>), while Tier-2 hosted <span class="mono">boltz-2.1</span> verification files are explicitly carved out under <span class="mono">Boltz PBC ToS §4.3</span> — zero non-commercial-only model weights are used, keeping software and data licensing clean for future non-profit or at-cost GMP development (separate from independent patent freedom-to-operate review).
+      <div class="foundry-layout">
+        <div>
+          <h2 class="h2 th-h2">What is OpenIslet Foundry?</h2>
+          <p class="lead th-lead">
+            Think of OpenIslet Foundry as a <strong>digital protein workshop</strong>. Before anyone spends months and scarce lab budget making proteins at the bench, Foundry designs candidate amino-acid sequences from scratch, folds them across independent AI structure engines, shakes them in simulated water, and tries to break them with off-target decoys — publishing every pass and every failure in the open.
           </p>
         </div>
-        <div class="card card--dark">
-          <h3 class="h3">Independent red-team audit</h3>
-          <p class="pretty foundry-p">
-            Before locking release {releaseMeta.version}, the entire {releaseMeta.fileCount}-file bundle underwent multi-round adversarial computational review — independently recomputing Component 2 <span class="mono">Protenix-v1</span>, <span class="mono">Boltz-2</span>, <span class="mono">OpenFold3</span>, <span class="mono">SolubleMPNN</span>, and <span class="mono">OpenMM</span> MD runs, all 48 inherited <span class="mono">v1.2</span> <span class="mono">boltz-2.1</span> models, frozen <span class="mono">v1.1</span>/<span class="mono">v1.2</span> baselines, and all {releaseMeta.fileCount} SHA-256 hashes directly from raw coordinates, surfacing every caveat with a Round-2 <span class="mono">VERDICT: GO</span>. Read the closure record in{' '}
-            <a class="textlink--dark" href={releaseMeta.redteamLogHref}>REDTEAM_RESPONSE_LOG_V1_3.md</a>.
-          </p>
-        </div>
-      </div>
-
-      <h3 class="foundry-subh">Seven engines across the two-tier pipeline</h3>
-      <div class="engine-grid">
-        {
-          foundryEngines.map((eng) => (
-            <div class="card card--dark engine-card">
-              <div class="engine-card__top">
-                <strong class="engine-card__name">{eng.name}</strong>
-                <span class="mono engine-card__lic">{eng.license}</span>
-              </div>
-              <p class="engine-card__role">{eng.role}</p>
-              <p class="pretty engine-card__plain">{eng.plain}</p>
+        <div>
+          <details>
+            <summary>Where the designs and licences come from</summary>
+            <p class="pretty foundry-p">
+              Every target sequence (6 HLA-DQ chains across 1 Swiss-Prot + 5 TrEMBL entries, human ITGA1/ITGA2 I-domains, proinsulin C-peptide, and wild-type THBD) is verified verbatim against <span class="mono">UniProtKB (CC-BY-4.0)</span>, with templates from <span class="mono">wwPDB (CC0 1.0)</span>. All Tier-1 designs and pre-registered audits use open-weights engines (<span class="mono">Apache-2.0</span> / <span class="mono">MIT</span>), while Tier-2 hosted <span class="mono">boltz-2.1</span> verification files are explicitly carved out under <span class="mono">Boltz PBC ToS §4.3</span> — zero non-commercial-only model weights are used, keeping software and data licensing clean for future non-profit or at-cost GMP development (separate from independent patent freedom-to-operate review).
+            </p>
+          </details>
+          <details>
+            <summary>Independent red-team audit</summary>
+            <p class="pretty foundry-p">
+              Before locking release {releaseMeta.version}, the entire {releaseMeta.fileCount}-file bundle underwent multi-round adversarial computational review — independently recomputing Component 2 <span class="mono">Protenix-v1</span>, <span class="mono">Boltz-2</span>, <span class="mono">OpenFold3</span>, <span class="mono">SolubleMPNN</span>, and <span class="mono">OpenMM</span> MD runs, all 48 inherited <span class="mono">v1.2</span> <span class="mono">boltz-2.1</span> models, frozen <span class="mono">v1.1</span>/<span class="mono">v1.2</span> baselines, and all {releaseMeta.fileCount} SHA-256 hashes directly from raw coordinates, surfacing every caveat with a Round-2 <span class="mono">VERDICT: GO</span>. Read the closure record in{' '}
+              <a class="textlink--dark" href={releaseMeta.redteamLogHref}>REDTEAM_RESPONSE_LOG_V1_3.md</a>.
+            </p>
+          </details>
+          <details>
+            <summary>The seven tools behind the models</summary>
+            <div class="engine-grid">
+              {
+                foundryEngines.map((eng) => (
+                  <div class="engine-card">
+                    <div class="engine-card__top">
+                      <strong class="engine-card__name">{eng.name}</strong>
+                      <span class="mono engine-card__lic">{eng.license}</span>
+                    </div>
+                    <p class="engine-card__role">{eng.role}</p>
+                    <p class="pretty engine-card__plain">{eng.plain}</p>
+                  </div>
+                ))
+              }
             </div>
-          ))
-        }
-      </div>
 
-      <p class="foundry-lineage mono">
-        Runtime lineage: Protenix-v1 checkpoint {releaseMeta.protenixCheckpointSha256.slice(0, 16)}… · open Boltz-2 {releaseMeta.boltzVersion} (use_msa_server) · OpenFold3 {releaseMeta.openfold3Version} (Apache-2.0) · OpenMM {releaseMeta.openmmVersion} · inherited v1.2 Tier-2 Boltz API boltz-2.1 ({releaseMeta.boltz21ComplexCount} prediction IDs archived in PROVENANCE.json).
-      </p>
+            <p class="foundry-lineage mono">
+              Runtime lineage: Protenix-v1 checkpoint {releaseMeta.protenixCheckpointSha256.slice(0, 16)}… · open Boltz-2 {releaseMeta.boltzVersion} (use_msa_server) · OpenFold3 {releaseMeta.openfold3Version} (Apache-2.0) · OpenMM {releaseMeta.openmmVersion} · inherited v1.2 Tier-2 Boltz API boltz-2.1 ({releaseMeta.boltz21ComplexCount} prediction IDs archived in PROVENANCE.json).
+            </p>
+          </details>
+        </div>
+      </div>
     </div>
   </section>
 
   {/* ---- Wet-Lab Next ---- */}
   <section class="section th-section" id="wetlab">
     <div class="container">
-      <p class="eyebrow">From pixels to the bench</p>
-      <h2 class="h2 th-h2">Decisive first wet-lab experiments</h2>
+      <h2 class="h2">What would a lab need to check?</h2>
       <p class="lead th-lead">
         Computational models can rule out obvious traps, but only bench assays prove whether a protein folds, binds its target, and spares healthy tissue. Each program ships with a minimal go/no-go falsification protocol any immunology or protein-engineering lab can run.
       </p>
 
-      <div class="wetlab-grid">
-        {
-          programs.map((p) => (
-            <article class="card wetlab-card">
-              <div class="wetlab-card__head">
-                <span class="chip chip--ink">{p.name}</span>
-                <span class="mono wetlab-card__code">{p.leadCode}</span>
+      <div class="questions">
+        {byStage.map((p) => (
+          <details>
+            <summary><strong>{p.name}</strong><span>{p.wetLabProtocol.goal}</span></summary>
+            <div class="intro-line">
+              <span class="mono">{p.leadCode}</span>
+              <a href={`#program-${p.id}`}>Back to {p.name} ↑</a>
+            </div>
+            <dl class="wetlab-dl">
+              <div>
+                <dt>First assay</dt>
+                <dd class="pretty">{p.wetLabProtocol.firstAssay}</dd>
               </div>
-              <p class="pretty wetlab-card__goal">{p.wetLabProtocol.goal}</p>
-              <dl class="wetlab-dl">
-                <div>
-                  <dt>First assay</dt>
-                  <dd class="pretty">{p.wetLabProtocol.firstAssay}</dd>
-                </div>
-                <div>
-                  <dt>Decisive controls</dt>
-                  <dd class="pretty">{p.wetLabProtocol.decisiveControls}</dd>
-                </div>
-                <div>
-                  <dt>Go / no-go bar</dt>
-                  <dd class="pretty">{p.wetLabProtocol.goNoGo}</dd>
-                </div>
-              </dl>
-            </article>
-          ))
-        }
+              <div>
+                <dt>Decisive controls</dt>
+                <dd class="pretty">{p.wetLabProtocol.decisiveControls}</dd>
+              </div>
+              <div>
+                <dt>Go / no-go bar</dt>
+                <dd class="pretty">{p.wetLabProtocol.goNoGo}</dd>
+              </div>
+            </dl>
+          </details>
+        ))}
       </div>
 
-      <div class="wetlab-cta card card--paper">
+      <div class="wetlab-cta">
         <div>
           <h3 class="h3">Want to test, falsify, or improve one of these proteins?</h3>
           <p class="pretty">
@@ -713,16 +747,22 @@ import {
   {/* ---- Get the Data (matching /blueprint#data) ---- */}
   <section class="section section--white th-section" id="data">
     <div class="container">
-      <p class="eyebrow">Open data · {releaseMeta.fileCount} checksummed files</p>
-      <h2 class="h2 th-h2">Get the clean-room {releaseMeta.version} bundle</h2>
+      <p class="eyebrow">Open data · {releaseMeta.version}</p>
+      <h2 class="h2 th-h2">Download the files</h2>
       <p class="lead th-lead">
-        Highlighted reports, sequences, audit JSONs, and 3D structures are grouped below, followed by the complete {manifestDownloadFiles.length}-file manifest index — every payload file behind this page is directly downloadable and matches the locked <span class="mono">SHA256SUMS.txt</span> manifest byte-for-byte.
+        Search the {releaseMeta.fileCount} files in the release, the checksum manifest and a separate citation correction. Browse the highlights below or open the full manifest for every file it covers.
       </p>
+      <details class="verification">
+        <summary>Release checksums and file list</summary>
 
-      <div class="row data__meta">
-        <span class="chip chip--pass">Manifest verified · {releaseMeta.fileCount}/{releaseMeta.fileCount} files</span>
-        <span class="mono-chip">SHA-256: {releaseMeta.manifestSha256}</span>
-      </div>
+        <div class="row data__meta">
+          <span class="chip chip--pass">Manifest verified · {releaseMeta.fileCount}/{releaseMeta.fileCount} files</span>
+          <span class="mono-chip">SHA-256: {releaseMeta.manifestSha256}</span>
+        </div>
+        <p class="pretty">
+          Highlighted reports, sequences, audit JSONs, and 3D structures are grouped below, followed by the complete {manifestDownloadFiles.length}-file manifest index — every payload file behind this page is directly downloadable and matches the locked <span class="mono">SHA256SUMS.txt</span> manifest byte-for-byte.
+        </p>
+      </details>
 
       <FileFinder example="Search by name, topic or file type" />
       {
@@ -730,35 +770,41 @@ import {
           <div class="dlgroup" id={`data-${group.id}`}>
             <h3>{group.title}</h3>
             <p class="dlgroup__t pretty">{group.lead}</p>
-            <ul class="assets">
-              {group.items.map((item) => (
-                <li class="assets__row">
-                  <div class="assets__name">
-                    <strong>{item.name}</strong>
-                    <span class="assets__what">{item.what}</span>
-                    <span class="assets__meta mono">
-                      {item.path} · {item.format} · {item.sizeLabel}
-                    </span>
-                  </div>
-                  <div class="assets__btns">
-                    {item.externalView ? (
-                      <>
-                        <a class="btn btn--quiet" href={releaseMeta.standaloneViewerHref} target="_blank" rel="noopener">
-                          Open viewer<span class="sr-only"> (opens web-hosted convenience wrapper in a new tab)</span>
+            <details>
+              <summary>Browse {group.items.length} {group.items.length === 1 ? 'file' : 'files'}</summary>
+              <ul class="assets">
+                {group.items.map((item) => (
+                  <li class="assets__row" id={item.externalView ? 'offline-viewer' : undefined}>
+                    <div class="assets__name">
+                      <strong>{item.name}</strong>
+                      <span class="assets__what">{item.what}</span>
+                      <span class="assets__meta mono">
+                        {item.path} · {item.format} · {item.sizeLabel}
+                      </span>
+                    </div>
+                    <div class="assets__btns">
+                      {item.externalView ? (
+                        <>
+                          <a class="btn btn--quiet" href={releaseMeta.standaloneViewerHref} target="_blank" rel="noopener">
+                            Open viewer<span class="sr-only"> (opens web-hosted convenience wrapper in a new tab)</span>
+                          </a>
+                          <a class="btn btn--quiet" href={item.href} download aria-label={`Save HTML · Unmodified ${item.name} (${item.format}) matching SHA256SUMS.txt`}>
+                            Save HTML
+                          </a>
+                          <a class="btn btn--quiet" href={`${releaseMeta.bundleBase}/viewer/3Dmol-min.js`} download>
+                            Save 3Dmol-min.js
+                          </a>
+                        </>
+                      ) : (
+                        <a class="btn btn--quiet" href={item.href} download aria-label={`Download ${item.name} (${item.format})`}>
+                          Download
                         </a>
-                        <a class="btn btn--quiet" href={item.href} download aria-label={`Download raw · Unmodified ${item.name} (${item.format}) matching SHA256SUMS.txt`}>
-                          Download raw
-                        </a>
-                      </>
-                    ) : (
-                      <a class="btn btn--quiet" href={item.href} download aria-label={`Download ${item.name} (${item.format})`}>
-                        Download
-                      </a>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </details>
           </div>
         ))
       }
@@ -836,30 +882,47 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
       .map((a) => document.querySelector<HTMLElement>(a.getAttribute('href')!))
       .filter((el): el is HTMLElement => Boolean(el));
 
-    if ('IntersectionObserver' in window && sections.length) {
-      const visible = new Set<string>();
-      const setCurrent = (id: string) => {
-        links.forEach((a) => {
-          if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'true');
-          else a.removeAttribute('aria-current');
-        });
-      };
-      const obs = new IntersectionObserver(
-        (entries) => {
-          for (const e of entries) {
-            if (e.isIntersecting) visible.add(e.target.id);
-            else visible.delete(e.target.id);
-          }
-          const active = [...sections].reverse().find((s) => visible.has(s.id));
-          if (active) setCurrent(active.id);
-        },
-        { rootMargin: '-15% 0px -65% 0px' },
-      );
-      sections.forEach((s) => obs.observe(s));
-    }
+    let current = '';
+    const updateChapter = () => {
+      const edge = subnav.offsetHeight + window.innerHeight * 0.2;
+      const section = sections.findLast((s) => s.getBoundingClientRect().top <= edge) ?? sections[0];
+      if (!section || section.id === current) return;
+      current = section.id;
+      for (const link of links) {
+        if (link.hash === `#${current}`) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    updateChapter();
+    window.addEventListener('scroll', updateChapter, { passive: true });
+    window.addEventListener('resize', updateChapter);
+    document.addEventListener('toggle', updateChapter, true);
   }
 
-  // Copy FASTA sequence buttons on program cards
+  // Existing links may point directly to a protein or a group of files.
+  const reveal = (hash: string) => {
+    const target = document.getElementById(hash.slice(1));
+    const drawer = target?.matches('.dlgroup') ? target.querySelector('details') : target;
+    if (drawer instanceof HTMLDetailsElement) drawer.open = true;
+  };
+  reveal(location.hash);
+  window.addEventListener('hashchange', () => reveal(location.hash));
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', () => reveal(link.hash));
+  });
+
+  // Keep the complete guide available in print and restore the reader’s choices afterwards.
+  let printOnly: HTMLDetailsElement[] = [];
+  window.addEventListener('beforeprint', () => {
+    printOnly = [...document.querySelectorAll<HTMLDetailsElement>('.th-section details:not([open])')];
+    for (const item of printOnly) item.open = true;
+  });
+  window.addEventListener('afterprint', () => {
+    for (const item of printOnly) item.open = false;
+    printOnly = [];
+  });
+
+  // Copy sequence buttons in the protein guide
   document.querySelectorAll<HTMLButtonElement>('[data-copy-seq]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const seq = btn.dataset.copySeq ?? '';
@@ -927,13 +990,197 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
 </script>
 
 <style>
-  .intro {padding-block:1.65rem 1rem;}
-  .limit {color:var(--body);max-width:75ch;text-wrap:pretty;line-height:1.58;margin-bottom:1.35rem;}
-  .plain-brief {margin-top:1.45rem;}
-  .plain-brief details {border-top:1px solid var(--line);}
-  .plain-brief summary {cursor:pointer;color:var(--accent);font-weight:500;padding:.9rem .25rem;}
-  .plain-brief summary:hover {text-decoration:underline;text-underline-offset:.2em;}
-  .plain-brief details[open] {padding-bottom:1.65rem;}
+  .hero {
+    background: var(--ink);
+    color: white;
+    padding-block: clamp(2.4rem, 4.25vw, 4rem);
+  }
+  .hero__grid, .foundry-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem 6%;
+  }
+  .hero .eyebrow { color: var(--accent-lt); margin-bottom: 1.1rem; }
+  .hero h1 { max-width: 17ch; }
+  .hero__intro {
+    margin-top: 1.25rem;
+    font-size: clamp(1.075rem, 1.45vw, 1.225rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+    color: var(--dark-text);
+  }
+  .hero a:not(.btn) { color: var(--link-on-dark); }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.625rem;
+    align-items: center;
+    margin-block: 1.5rem;
+    font-weight: 500;
+  }
+  .hero__actions a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .limit {
+    font-size: .9375rem;
+    line-height: 1.55;
+    color: var(--dark-soft);
+    max-width: 56ch;
+    text-wrap: pretty;
+  }
+  .limit strong { color: white; }
+  .th-section { overflow-wrap: anywhere; }
+  .th-section :is(summary, button, a), #data :global(input) {
+    scroll-margin-top: calc(var(--bar, 3.75rem) + .75rem);
+  }
+  .th-section details, .dlgroup, #offline-viewer {
+    scroll-margin-top: calc(var(--bar, 3.75rem) + 1rem);
+  }
+  .th-section summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding-block: .875rem;
+    font-weight: 500;
+    color: var(--accent);
+    cursor: pointer;
+    list-style: none;
+    line-height: 1.45;
+  }
+  .th-section summary::-webkit-details-marker { display: none; }
+  .th-section summary::after {
+    content: '';
+    flex: none;
+    margin-left: auto;
+    width: 1.125rem;
+    height: 1.125rem;
+    background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+                linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  }
+  .th-section details[open] > summary::after { background-size: 100% 2px, 0 0; }
+  .th-section summary:hover { text-decoration: underline; text-underline-offset: .22em; }
+  .th-section details[open] { padding-bottom: 1.375rem; }
+  .th-section details:not(.devbox) { border-top: 1px solid var(--line); }
+  .comparison, .questions, .scores { margin-top: 2rem; }
+  .prog > summary, .questions summary {
+    display: grid;
+    grid-template-columns: 18% 18% 1fr auto;
+    padding-block: 1.625rem;
+    gap: 1.5rem;
+  }
+  .prog > summary:hover, .questions summary:hover { text-decoration: none; }
+  .prog > summary strong, .questions summary strong {
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -.02em;
+  }
+  .prog[open] > summary strong, summary:hover strong { color: var(--accent); }
+  .stage { display: flex; align-items: center; gap: .8rem; }
+  .stage::before {
+    content: '';
+    display: block;
+    width: .625rem;
+    height: .625rem;
+    flex: none;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 .3125rem var(--tint);
+    margin-inline-start: .35rem;
+  }
+  .purpose { font-size: 1.125rem; color: var(--ink); text-wrap: pretty; }
+  .caveat { display: block; color: var(--muted); font-size: 1rem; margin-top: .25rem; font-weight: 400; }
+  .dossier {
+    padding: clamp(1rem, 2.5vw, 2.25rem);
+    background: var(--paper);
+    border-radius: .75rem;
+    color: var(--body);
+  }
+  .intro-line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: .75rem;
+    color: var(--ink);
+  }
+  .intro-line a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; }
+  .dossier > p { max-width: 78ch; }
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1.35fr 1.35fr;
+    gap: 1.25rem;
+    margin-block: 1.75rem;
+    font-size: .9375rem;
+  }
+  .facts dt { color: var(--ink); font-weight: 600; margin-bottom: .25rem; }
+  .dossier details:last-child:not([open]) > summary { padding-bottom: 0; }
+  .plain-brief, .th-accordion, .questions { border-bottom: 1px solid var(--line); }
+  #viewer .plain-brief { margin-top: 1.5rem; }
+  .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 6%; margin-bottom: 2rem; }
+  .score h3 { font-size: 1.25rem; font-weight: 600; }
+  .passed { --tone: var(--pass); }
+  .partial { --tone: #cb8619; }
+  .failed { --tone: var(--block); }
+  .strip { display: flex; gap: 3px; height: .8125rem; margin: .875rem 0; }
+  .strip span, .counts span::before { background: var(--tone); border-radius: 2px; }
+  .counts { display: flex; flex-wrap: wrap; gap: .5rem 1.375rem; }
+  .counts span { display: inline-flex; align-items: center; gap: .45rem; font-weight: 500; }
+  .counts span::before { content: ''; width: .7rem; height: .7rem; }
+  .audit-title { font-weight: 600; margin-bottom: 1rem; color: var(--ink); }
+  .foundry-layout { align-items: start; }
+  .foundry-layout > div { min-width: 0; }
+  .foundry-layout h2 { color: white; margin-top: 0; }
+  .foundry-layout > div + div { border-bottom: 1px solid var(--dark-line); }
+  .foundry-layout details:not(.devbox) { border-color: var(--dark-line); }
+  .foundry-layout summary { color: var(--link-on-dark); padding-block: 1.25rem; font-size: 1.125rem; }
+  .engine-grid { display: grid; gap: 1.25rem; }
+  .questions summary { grid-template-columns: 18% 1fr auto; }
+  .questions summary span { max-width: 80ch; color: var(--body); font-weight: 400; }
+  .questions .intro-line, .questions dl { max-width: 78ch; }
+  .dlgroup {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .dlgroup__t { grid-column: 1; max-width: 78ch; }
+  .dlgroup details { display: contents; }
+  .dlgroup summary { grid-area: 1 / 2 / 3; }
+  .dlgroup details::details-content { grid-column: 1 / -1; }
+  .dlgroup ul { grid-column: 1 / -1; }
+  @media (max-width: 62em) {
+    .hero__grid, .foundry-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+    .hero__grid { max-width: 40rem; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .prog > summary { grid-template-columns: 26% 1fr auto; gap: .4rem 1.25rem; }
+    .stage { align-self: end; }
+    .prog > summary strong { grid-column: 1; align-self: start; }
+    .purpose { grid-area: 1 / 2 / 3; }
+    .prog > summary::after { grid-area: 1 / 3 / 3; }
+    .questions summary { grid-template-columns: 26% 1fr auto; }
+  }
+  @media (max-width: 46em) {
+    .hero__actions { gap: .5rem 1rem; }
+    .hero__actions .btn { padding-inline: .8rem; }
+    .scores, .facts, .dlgroup { grid-template-columns: minmax(0, 1fr); }
+    .dlgroup details { display: block; }
+    .dlgroup details:not(.devbox) { border-top: 0; }
+    .prog > summary, .questions summary { grid-template-columns: 1fr auto; gap: .375rem .875rem; padding-block: 1.25rem; }
+    .prog > summary::after, .questions summary::after { grid-area: 1 / 2 / 3; }
+    .stage { font-size: .9375rem; }
+    .purpose, .questions summary span { grid-area: auto / 1 / auto / -1; }
+    .questions summary::after { grid-row: 1; }
+    .counts { font-size: .9375rem; gap: 1rem; }
+    .th-accordion .acc-body { padding-inline: 0; }
+  }
+
+  .verification { margin-block: 1.25rem; border-bottom: 1px solid var(--line); }
+  .verification p { margin-top: 1rem; max-width: 78ch; color: var(--body); }
+  .verification .data__meta { margin-top: 0; }
   .plain-brief p,.tag-guide__list {max-width:75ch;line-height:1.62;color:var(--body);}
   .plain-brief .version {font-size:.92rem;color:var(--muted);}
   .plain-brief p+p {margin-top:.9rem;}
@@ -953,21 +1200,6 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
   .tag-guide__list dd {
     color: var(--body);
   }
-  .intro__note {
-    margin-top: 1.5rem;
-    max-width: 62rem;
-    border-left-color: var(--warn);
-  }
-  .intro__note .insight__k {
-    color: var(--warn);
-  }
-  @media (max-width: 48em) {
-    .intro__note {
-      flex-direction: column;
-      gap: 0.375rem;
-    }
-  }
-
   /* ---- Sticky subnav ---- */
   .subnav {
     position: sticky;
@@ -979,7 +1211,7 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
   }
   .subnav__row {
     display: flex;
-    flex-wrap: nowrap;
+    justify-content: space-between;
     gap: 0.25rem 0.5rem;
     overflow-x: auto;
     scrollbar-width: none;
@@ -991,7 +1223,7 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     flex: none;
     display: inline-flex;
     align-items: center;
-    min-height: 3.125rem;
+    min-height: 3.75rem;
     padding: 0 0.75rem;
     color: var(--body);
     font-size: 0.9375rem;
@@ -1023,136 +1255,19 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     max-width: 56rem;
   }
 
-  /* ---- Program overview strip & detailed cards ---- */
-  .overview-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.125rem;
-    margin-top: 2rem;
-  }
-  @media (max-width: 60em) {
-    .overview-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .overview-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    background: var(--paper);
-  }
-  .overview-card__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.75rem;
-  }
-  .overview-card__nick {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .overview-card__stage {
-    font-size: 0.8125rem;
-    font-weight: 600;
-    color: var(--accent-dk);
-  }
-  .overview-card__text {
-    font-size: 0.96875rem;
-    color: var(--body);
-  }
-  .overview-card__outlook {
-    align-self: flex-start;
-  }
-  .overview-card__verdict {
-    font-size: 0.875rem;
-    color: var(--muted);
-    padding-top: 0.5rem;
-    border-top: 1px solid var(--line-soft);
-  }
-  .overview-card__code {
-    margin-top: auto;
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-
-  .prog-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1.75rem;
-    margin-top: 2.25rem;
-  }
-  .prog {
-    scroll-margin-top: calc(var(--bar, 3.25rem) + 1rem);
-    display: flex;
-    flex-direction: column;
-    gap: 1.375rem;
-  }
-  .prog__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.75rem 1.5rem;
-    padding-bottom: 1.125rem;
-    border-bottom: 1px solid var(--line);
-  }
-  .prog__badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-  }
-  .prog__title-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.75rem;
-  }
-  .prog__name {
-    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-  .prog__nick {
-    margin-top: 0.25rem;
-    font-size: 1rem;
-    color: var(--muted);
-  }
-  .prog__verdict-box {
-    padding: 0.875rem 1.125rem;
-    border-left: 3px solid var(--accent);
-    background: var(--paper);
-    border-radius: 0 0.5rem 0.5rem 0;
-  }
-  .prog__verdict-box p {
-    margin-top: 0.25rem;
-    font-size: 1rem;
-    color: var(--ink);
-  }
-  .prog__prose {
+  .prog__prose, .prog__proscons {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem 2.25rem;
   }
   @media (max-width: 56em) {
-    .prog__prose {
+    .prog__prose, .prog__proscons {
       grid-template-columns: minmax(0, 1fr);
     }
   }
   .prog__prose p {
     margin-top: 0.375rem;
     color: var(--body);
-  }
-  .prog__proscons {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 2.25rem;
-  }
-  @media (max-width: 56em) {
-    .prog__proscons {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
   .fact--pass {
     border-top-color: var(--pass);
@@ -1175,18 +1290,6 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     gap: 0.5rem;
     font-size: 0.9375rem;
     color: var(--body);
-  }
-  .islet1-box {
-    padding: clamp(1rem, 2.2vw, 1.375rem);
-    border: 1px solid var(--line);
-    border-top: 3px solid var(--accent);
-    border-radius: 0.625rem;
-    background: var(--paper);
-  }
-  .islet1-box__title {
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--ink);
   }
   .islet1-box__grid {
     margin-top: 0.875rem;
@@ -1222,14 +1325,6 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     font-size: 0.9375rem;
     color: var(--body);
   }
-  .prog__kv {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  @media (max-width: 48em) {
-    .prog__kv {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
   .gates__summary {
     margin-top: 1.25rem;
     max-width: 64rem;
@@ -1243,10 +1338,14 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     padding-top: 1.125rem;
     border-top: 1px solid var(--line-soft);
   }
+  .prog__dev { container-type: inline-size; }
   .prog__dev-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
     gap: 0.75rem 1.5rem;
+  }
+  @container (36rem < width < 54rem) {
+    .prog__dev-grid:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .prog__dev-item {
     display: flex;
@@ -1485,6 +1584,9 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
       padding: 0.625rem 0.875rem;
       white-space: normal;
     }
+    /* Keep the verdict and its trace in the value column on narrow screens. */
+    .rtable tbody td > * { grid-column: 2; min-width: 0; }
+    .rtable tbody td > .sev { white-space: normal; }
     .rtable tbody td::before {
       font-family: var(--sans);
       font-size: 0.8125rem;
@@ -1529,45 +1631,6 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     display: none;
   }
 
-  .th-accordion > details {
-    border: 1px solid var(--line);
-    border-radius: 0.625rem;
-    background: var(--white);
-    margin-top: 0.75rem;
-  }
-  .th-accordion > details > summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    min-height: 3.25rem;
-    padding: 0.875rem 1.125rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-  }
-  .th-accordion > details > summary::-webkit-details-marker {
-    display: none;
-  }
-  .th-accordion > details > summary::before {
-    content: '';
-    inline-size: 1rem;
-    block-size: 1rem;
-    flex-shrink: 0;
-    background-color: var(--accent);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 6 8 10.5 12.5 6'/%3E%3C/svg%3E")
-      no-repeat center / contain;
-    rotate: -90deg;
-  }
-  .th-accordion > details[open] > summary::before {
-    rotate: 0deg;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .th-accordion > details > summary::before {
-      transition: rotate 0.2s ease;
-    }
-  }
   .acc-body {
     padding: 0 1.25rem 1.25rem;
     border-top: 1px solid var(--line-soft);
@@ -1582,43 +1645,10 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     line-height: 1.55;
   }
 
-  /* ---- OpenIslet Foundry (Dark section) ---- */
-  .foundry-pillars {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-top: 2rem;
-  }
-  @media (max-width: 56em) {
-    .foundry-pillars {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
   .foundry-p {
     margin-top: 0.625rem;
     color: var(--dark-soft);
     font-size: 0.96875rem;
-  }
-  .foundry-subh {
-    margin-top: 2.5rem;
-    font-size: 1.1875rem;
-    font-weight: 600;
-    color: #fff;
-  }
-  .engine-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  @media (min-width: 58em) {
-    /* Seven engines (6 Tier-1 open-weights + 1 inherited v1.2 Tier-2 hosted verifier): clean 3-col grid with full-width Tier-2 card on bottom row. */
-    .engine-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .engine-grid > .engine-card:last-child {
-      grid-column: 1 / -1;
-    }
   }
   .engine-card {
     display: flex;
@@ -1658,38 +1688,6 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     overflow-wrap: anywhere;
   }
 
-  /* ---- Wet-Lab Next ---- */
-  .wetlab-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-top: 2rem;
-  }
-  @media (max-width: 64em) {
-    .wetlab-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .wetlab-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-  }
-  .wetlab-card__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-  }
-  .wetlab-card__code {
-    font-size: 0.8125rem;
-    color: var(--muted);
-  }
-  .wetlab-card__goal {
-    font-weight: 500;
-    color: var(--ink);
-  }
   .wetlab-dl {
     display: flex;
     flex-direction: column;
@@ -1729,9 +1727,6 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
   .mono-chip {
     max-width: 100%;
     overflow-wrap: anywhere;
-  }
-  .dlgroup {
-    margin-top: 2.25rem;
   }
   .dlgroup h3 {
     font-size: 1.375rem;
@@ -1788,6 +1783,11 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     align-items: center;
     gap: 0.625rem;
   }
+  @media (max-width: 36rem) {
+    #offline-viewer .assets__btns { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    #offline-viewer .btn { min-width: 0; padding-inline: .25rem; }
+    #offline-viewer .btn:first-child { grid-column: 1/-1; }
+  }
   .devbox {
     margin-top: 1.75rem;
   }
@@ -1831,6 +1831,13 @@ shasum -a 256 -c SHA256SUMS.txt`}</code></pre>
     font-size: 0.96875rem;
     color: var(--body);
     text-wrap: pretty;
+  }
+  @media print {
+    .subnav, .th-accordion__toggle { display: none; }
+    .th-section summary::after { content: none; }
+    .foundry-layout { display: block; }
+    .foundry-layout, .foundry-layout * { color: var(--ink); }
+    .section--dark { background: white; }
   }
   .th-section .btn {min-height:2.75rem;}
   .acc-body {background:white;color:var(--body);}

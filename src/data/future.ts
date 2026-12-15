@@ -1,4 +1,4 @@
-// Isolated forward-planning dataset for /future ("The Future").
+// Isolated forward-planning dataset for /future ("The future").
 // Strict architectural boundary: this module imports nothing from the starter pack,
 // blueprint release data, versions.ts, roadmap.ts, or connector/ — and nothing in
 // those modules may import from future.ts.
@@ -431,7 +431,7 @@ export const horizon3Padlocks: readonly HorizonPadlock[] = [
     title: 'Lock 2 — Teaching autoimmunity to stand down',
     wallSummary:
       'Newly regrown native beta cells carry the person’s own tissue flags, so type 1 diabetes memory T cells will recognise and destroy them again unless paired with proven antigen-specific immune retraining.',
-    testbedTitle: 'Lab test outside the body: "Lock 2 in a dish" matched T-cell challenge',
+    testbedTitle: 'Lab test outside the body: matched T-cell challenge',
     testbedSummary:
       'Expose newly converted human pancreas cells carrying their natural tissue flags directly to matched islet-reactive T cells in a dish (alongside optional parallel tolerance work on tolerogenic nanoparticles or regulatory T cells that never holds Version 1 hostage).',
     stopRule: 'Bar any in-body native regeneration step if matched T-cell attack exceeds pre-registered bounds.',
@@ -449,7 +449,7 @@ export const horizon3Padlocks: readonly HorizonPadlock[] = [
     testbedTitle: 'Lab test outside the body: removable donor-tissue cartridges & scan calibration',
     testbedSummary:
       'Place leftover non-islet human donor tissue inside removable test cartridges to measure real conversion rates alongside beta-cell PET tracer scans — testing whether future imaging could track recovery without risky pancreatic biopsies.',
-    stopRule: 'Hold Lock 3 unless human tissue reaches >=5% mature working beta-like cells with zero cells left behind on removal.',
+    stopRule: 'Hold unless human tissue reaches >=5% mature working beta-like cells with zero cells left behind on removal.',
     pmid: '40650727',
     science: [
       'Quantitative substrate deficit & imaging calibration (artifacts-sonnet/receipts/s9_horizon3_arithmetic.json, gate G-14 + Missima et al. PMID 40650727: 53.2 vs 87.4 mL [~39% smaller] in 135 established T1D vs 61 controls, plus 15 pre-diagnosis = 150 T1D scans; mouse exocrine conversion Zhou et al. PMID 18754011; progenitor/alpha conversion Matsuoka et al. PMID 28223284; human donor alpha conversion Furuyama et al. PMID 30760930; exendin PET validation Jansen et al. PMID 39405026 & Sakaki et al. PMID 41814494): restoring 4.8e8 beta cells in a 50 g T1D pancreas requires converting 2.4–9.6% (central 4.8% at 2e8 cells/g) of exocrine cells — or 0.94–16.0% across the 3.0e8–8.0e8 x 50–80 g grid — vs ~0.183% naive midpoint (~26.2x short).',
@@ -674,13 +674,13 @@ export const clinicalContextSidebar: readonly string[] = [
 
 export const pageCopy = {
   meta: {
-    title: 'The Future',
+    title: 'The future',
     description:
       'A plain-English story of how compounding AI, robotic wet-labs, and parallel engineering could compress the wait toward a type 1 diabetes cure — without cutting a single safety check.',
   },
 
   hero: {
-    eyebrow: 'The Future',
+    eyebrow: 'The future',
     heading: 'How do we go faster, without cutting a single safety check?',
     lead:
       'Trying to cure type 1 diabetes without anti-rejection drugs looks, at first glance, nearly impossible. This is the plain-English story of why we are pushing anyway — how **compounding AI and self-driving wet-labs can compress the wait as we hit each stage**, how we **prepare today for capabilities before they arrive**, and how we **work on next-generation therapies in parallel** while every safety check keeps its full length.',
@@ -747,7 +747,7 @@ export const pageCopy = {
   ],
 
   jump: {
-    ariaLabel: 'Chapters on The Future',
+    ariaLabel: 'Future page chapters',
     links: [
       { label: 'Why push', href: '#why-push' },
       { label: '1 · AI & robot labs', href: '#ai-and-labs' },

@@ -3,9 +3,6 @@
 // Mirrors the Reference Blueprint's 4-hurdle illustrated cards and modular odds layout.
 // All percentages come from successProbability.ts & openTrack.ts (zero hardcoded percentages in markup).
 import {
-  openTrackDesigns,
-  openTrackStagedFollowOns,
-  openTrackSwaps,
   openTrackArmOdds,
   openTrackHurdles,
   openTrackDesignDetails,
@@ -72,12 +69,6 @@ const hurdleScens = openTrackDesignDetails.map((d) => ({
   hurdles: armById.get(d.id)?.hurdles ?? null,
 }));
 
-const chipClass = {
-  pass: 'chip chip--pass',
-  neutral: 'chip',
-  warn: 'chip chip--warn',
-} as const;
-
 const hurdleChipClass = {
   shown: 'chip chip--pass',
   partial: 'chip',
@@ -91,7 +82,7 @@ const hurdleChipClass = {
       <p class="eyebrow">Odds</p>
       <h2 class="h2" id="ot-odds-h">Chance of clearing four hurdles: our rough estimate</h2>
       <p class="lead ot-lead">
-        Nobody can know yet, so we show our working instead of one confident number. We split the question into four hurdles, give our best computer estimate for each open design (use the buttons above to switch the hurdle bars), and multiply them together.
+        Choose a design in the menu to see its estimates for four hurdles. The model multiplies these estimates together. The figures describe a computer model and cannot tell us whether a treatment will work.
       </p>
 
       <div class="ot-hurdles">
@@ -225,7 +216,8 @@ const hurdleChipClass = {
         </div>
       </div>
 
-      <div class="card ot-research" id="open80-research">
+      <details class="card ot-research" id="open80-research">
+        <summary>What could change the estimates?</summary>
         <div class="ot-research__head">
           <div>
             <p class="eyebrow">Model boundaries &amp; blind-review caveats · IIP-0085</p>
@@ -257,62 +249,12 @@ const hurdleChipClass = {
         <p class="ot-research__note">
           <strong>Key caveats from blind review.</strong> The central scenario still assumes background insulin with an uncalibrated 90-day pump taper and transfers {open80UpliftShareExact}% of D-Open’s assumed autoimmune uplift via a 0.90 log-risk exponent (literal ninety-percent uplift gives {open80Lit90LockExact}% locked). Holding Open-N and Arm-Z innate scores at their live baseline drops Lead’s six-home lock to {open80Gy043LockExact}%, a five-percent outage on the second active oxygen route drops every six-home lock below target, and only two of 39 combined stresses clear all three benchmarks. Every edit, knockout readout replacement, deferred donor, device, cross-route pairing, licence, and patent check remains open (<a href="/downloads/docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md" download>IIP-0085 dossier</a> · <a href="/downloads/docs/OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md" download>readout &amp; compatibility guards</a> · <a href="/downloads/data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json" download>receipt</a>).
         </p>
-      </div>
+      </details>
 
       <div class="ot-actions">
         <a class="btn btn--primary" href="/downloads/docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md" download>Download open-track dossier</a>
         <a class="btn btn--quiet" href="/downloads/data/extracted/ws7_open80_receipt.json" download>Download model receipt (JSON)</a>
-        <a class="btn btn--quiet" href="/blueprint/reference">Compare reference designs</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="ot-section" aria-labelledby="ot-designs-h">
-    <div class="container">
-      <p class="eyebrow">At a glance</p>
-      <h2 class="h2" id="ot-designs-h">Where each open design stands</h2>
-      <p class="lead ot-lead">
-        Three fully specified core designs (pending lab and Gate 46 patent-counsel checks), one regional donor-bank option, and two staged follow-ons. The plans (CC BY 4.0) and code (Apache 2.0) are open; Open-C requires a Kyoto/CiRA academic licence.
-      </p>
-
-      <div class="ot-grid ot-grid--compact">
-        {
-          [...openTrackDesigns, ...openTrackStagedFollowOns].map((d) => {
-            const isStaged = d.id === 'open-mir' || d.id === 'open-z';
-            return (
-              <article class={`card ot-card ${isStaged ? 'ot-card--staged' : ''}`}>
-                <div class="ot-card__head">
-                  <h3>{d.name}</h3>
-                  <span class={chipClass[d.badgeKind]}>{d.role}</span>
-                </div>
-                <p class="ot-card__sum pretty">{d.summary}</p>
-                <p class="ot-card__status footnote">{d.status}</p>
-              </article>
-            );
-          })
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="ot-section ot-section--tinted" aria-labelledby="ot-swaps-h">
-    <div class="container">
-      <p class="eyebrow">What changed</p>
-      <h2 class="h2" id="ot-swaps-h">How open designs differ from reference designs</h2>
-      <p class="lead ot-lead">
-        These designs replace patented cloaks, commercial gene editors and drug coatings with open-access alternatives. Every part still awaits lab and patent-counsel checks.
-      </p>
-
-      <div class="ot-swaps">
-        {
-          openTrackSwaps.map((s) => (
-            <div class="ot-swap">
-              <h3>{s.area}</h3>
-              <p class="ot-swap__row"><span class="ot-swap__lab">Avoids</span> {s.replaced}</p>
-              <p class="ot-swap__row"><span class="ot-swap__lab ot-swap__lab--open">Uses instead</span> {s.openChoice}</p>
-            </div>
-          ))
-        }
+        <a class="btn btn--quiet" href="/blueprint/reference#reference-comparison">Compare reference designs</a>
       </div>
     </div>
   </section>
@@ -324,7 +266,7 @@ const hurdleChipClass = {
     border-top: 1px solid var(--line);
     scroll-margin-top: calc(var(--bar, 3.5rem) + 0.75rem);
   }
-  #ot-odds-h, #ot-designs-h, #ot-swaps-h {
+  #ot-odds-h {
     scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);
   }
   .ot-section--tinted {
@@ -452,97 +394,6 @@ const hurdleChipClass = {
     margin-top: 0.375rem;
     color: var(--body);
     font-weight: 600;
-  }
-
-  /* Compact 3-column overview cards */
-  .ot-grid {
-    margin-top: 1.75rem;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.125rem;
-  }
-  @media (max-width: 64em) {
-    .ot-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (max-width: 42em) {
-    .ot-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .ot-card {
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-  }
-  .ot-card--staged {
-    background: var(--tint);
-  }
-  .ot-card__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.4rem;
-  }
-  .ot-card__head h3 {
-    font-size: 1.0625rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .ot-card__sum {
-    font-size: 0.95rem;
-    color: var(--ink);
-  }
-  .ot-card__status {
-    margin-top: auto;
-    padding-top: 0.625rem;
-    border-top: 1px solid var(--line);
-  }
-
-  .ot-swaps {
-    margin-top: 1.75rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 2rem;
-  }
-  @media (max-width: 52em) {
-    .ot-swaps {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .ot-swap {
-    padding-top: 0.875rem;
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  .ot-swap h3 {
-    font-size: 1.0625rem;
-    font-weight: 600;
-  }
-  .ot-swap__row {
-    font-size: 0.95rem;
-    color: var(--body);
-  }
-  .ot-swap__lab {
-    display: inline-block;
-    margin-right: 0.375rem;
-    padding: 0.0625rem 0.4375rem;
-    border-radius: 0.3125rem;
-    background: var(--neutral-bg);
-    color: var(--ink);
-    font-size: 0.72rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-  .ot-swap__lab--open {
-    background: var(--pass-bg);
-    color: var(--pass);
   }
 
   /* Modular odds summary mirroring Odds.astro */
@@ -757,7 +608,18 @@ const hurdleChipClass = {
     }
   }
 
+  .ot-research summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: 600;
+    padding-block: 0.625rem;
+    min-height: 2.75rem;
+  }
+  .ot-research[open] summary {
+    margin-bottom: 1rem;
+  }
   .ot-research {
+    scroll-margin-top: calc(var(--bar, 3.5rem) + 0.75rem);
     margin-top: 1.5rem;
     padding: clamp(1.25rem, 2.5vw, 1.75rem);
     border-left: 3px solid var(--accent);

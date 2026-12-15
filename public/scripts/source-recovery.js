@@ -55,6 +55,9 @@
   if (picker instanceof HTMLSelectElement) {
     picker.addEventListener('change', () => {
       const url = new URL(window.location.href);
+      // A latest-release alias may have moved since this section loaded.
+      const canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) url.pathname = new URL(canonical.href).pathname;
       url.searchParams.set('chunk', picker.value);
       window.location.assign(url.pathname + url.search);
     });

@@ -178,7 +178,7 @@ const flags: { deg: number; text: string; kept?: boolean; on: D[] }[] = [
   { deg: 176, text: 'DP', kept: true, on: ['D1'] },
   { deg: 192, text: 'DQ', on: ['A', 'B', 'X', 'Y', 'Z'] },
   { deg: 192, text: 'DQ', kept: true, on: ['D1'] },
-].map((f) => ({ ...f, ...tag(f.deg, f.text.length > 1 ? 26 : 20, 16) }));
+].map((f) => ({ ...f, ...tag(f.deg, f.text.length > 1 ? 30 : 22, 20) }));
 
 // HLA-E and CD47 lollipops (Designs A, X, Y, and Z).
 const balls = [
@@ -445,7 +445,7 @@ const r3pWallVessels = [790, 845, 900, 955, 1010, 1065, 1105];
               stroke-width="2"
               stroke-dasharray={f.kept ? undefined : '3 3'}
             ></rect>
-            <text x={f.at[0]} y={num(f.at[1] + 4)} fill={f.kept ? '#0f1a5c' : '#c9d3ff'} stroke="none">{f.text}</text>
+            <text x={f.at[0]} y={num(f.at[1] + 4)} fill={f.kept ? '#0f1a5c' : '#fff'} stroke="none">{f.text}</text>
           </g>
         ))
       }

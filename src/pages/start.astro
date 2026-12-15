@@ -67,7 +67,7 @@ const pipeline: { t: string; d: string; more?: string; who: string }[] = [
 ];
 
 const tools: [string, string, string][] = [
-  ['get_blueprint_overview', 'The blueprint in plain English: the five tests, the ten designs (four open and six reference), the roadmap, the versions and how to help.', 'No'],
+  ['get_blueprint_overview', 'The blueprint in plain English: the five tests, the ten published designs (four open and six reference), the roadmap, the versions and how to help.', 'No'],
   ['list_versions', 'The open draft, the locked versions and the planned dates.', 'No'],
   ['search_studies', `Search the ${count(release.counts.cegStudies)} Context–Evidence Graph records and ${count(release.counts.cegOutcomes)} structured outcomes by keyword, gene, test, fidelity tier or year.`, 'No'],
   ['get_study', 'One study’s structured Context–Evidence Graph record (arms, outcomes, paper location pins, source link and SHA-256 quote fingerprints; zero third-party verbatim quotes are republished).', 'No'],
@@ -132,7 +132,15 @@ const tools: [string, string, string][] = [
         <style is:inline>
           body .guide[data-route][data-route] [data-route-only][data-route-only] { display: revert !important; }
           body .guide span[data-route-only="paste"][data-route-only]::before { content: " / "; }
-          .pickers { display: none !important; }
+          .pickers, .guide .ctabs, .guide button { display: none !important; }
+          .guide .cpanel[hidden], .guide[data-path] [data-only="lab"] { display: block !important; }
+          @media (max-width: 64em) {
+            .guide .rail { position: static; padding-block: 1rem; }
+            .guide .rail ol { flex-direction: column !important; }
+            .guide .rail li { flex: none !important; }
+            .guide .rail .rail__short { display: none; }
+            .guide .rail .rail__t { position: static; width: auto; height: auto; clip-path: none; }
+          }
         </style>
       </noscript>
       <details class="connection">
@@ -150,7 +158,7 @@ const tools: [string, string, string][] = [
 
   <div class="container guide" data-path="ai" data-route="paste">
     <nav class="rail" aria-label="The six steps">
-      <ol data-sidescroll>
+      <ol>
         {
           [
             'Connect with MCP',
@@ -163,6 +171,7 @@ const tools: [string, string, string][] = [
             <li>
               <a href={`#step-${i + 1}`} data-rail={i + 1}>
                 <span class="rail__n">{i + 1}</span>
+                <span class="rail__short" aria-hidden="true">{stepNames[i]}</span>
                 <span class="rail__t">
                   {i === 0 ? (<><span data-route-only="mcp">{t}</span><span data-route-only="paste">Give your AI the starter pack</span></>) : t}
                 </span>
@@ -187,12 +196,14 @@ const tools: [string, string, string][] = [
         leadPaste="The starter pack is one file with the whole blueprint. Your AI reads it, then leads you through helping, so you don’t need any science."
       >
         <div class="routeblock" data-route-only="mcp">
-        <aside class="whatsmcp" id="what-is-mcp" aria-labelledby="what-is-mcp-h">
+        <details class="help-details" id="what-is-mcp">
+          <summary id="what-is-mcp-h">What is MCP?</summary>
+          <div class="whatsmcp">
           <a class="whatsmcp__logo" href={mcpSite} rel="noopener"><img src="/mcp-logo.svg" alt="Model Context Protocol" width="220" height="32" loading="lazy" /></a>
-          <h3 class="sub" id="what-is-mcp-h">What is MCP?</h3>
           <p>MCP, the Model Context Protocol, is an open standard that lets an AI assistant connect to outside sources of information. Think of it as a universal plug for AI: you add OpenIslet to your assistant once, and from then on it can read the blueprint and the studies behind it whenever it needs them, instead of you pasting them in.</p>
           <p><a class="textlink" href={mcpSite} rel="noopener">Learn more at modelcontextprotocol.io →</a></p>
-        </aside>
+          </div>
+        </details>
         <p class="labnote" data-only="lab"><strong>AI labs:</strong> use the same address from your own agent or test setup. Any MCP client that speaks Streamable HTTP and OAuth 2.1 works. You never share keys or access to your model.</p>
         <div class="do">
           <p class="do__tag">Do this</p>
@@ -211,13 +222,14 @@ const tools: [string, string, string][] = [
                 <p class="do__t">Add it to your AI assistant</p>
                 <p class="do__fine">Pick yours below. Some assistants call this a connector. Steps last checked <time datetime={checkedOn}>{longDate(checkedOn)}</time>. Product names and logos belong to their owners.</p>
         <div>
-          <div class="row ctabs" role="group" aria-label="Choose your AI assistant" style="--gap: 0.5rem; margin-top: 0.75rem">
+          <div class="ctabs" role="group" aria-label="Choose your AI assistant">
             {clients.map((c, i) => <button type="button" class="ctab" data-client={c.id} aria-pressed={String(i === 0)}><AssistantMark id={c.id} uid={`pick-${c.id}`} />{c.label}</button>)}
           </div>
 
           {
             clients.map((c, i) => (
               <div class="cpanel" data-client={c.id} hidden={i !== 0}>
+                <noscript><h3>{c.label}</h3></noscript>
                 <p class="cpanel__blurb">{c.blurb}</p>
                 {c.caution && <p class="warn cpanel__caution">{c.caution}</p>}
                 <div class="cpanel__cols">
@@ -280,96 +292,105 @@ const tools: [string, string, string][] = [
                   </div>
 
                   {c.id === 'claude-code' && (
-                    <figure class="cpanel__art">
-                      <Mock title="Claude · Settings › Connectors">
-                        <div class="m-split">
-                          <ul class="m-side">
-                            <li class="m-group">Customize</li>
-                            <li>Skills</li>
-                            <li class="on">Connectors <span class="pin">1</span></li>
-                            <li>Plugins</li>
-                          </ul>
-                          <div>
-                            <div class="m-top"><span class="m-h">Connectors</span> <span class="m-btn m-btn--dark">+ Add <span class="pin">2</span></span></div>
-                            <div class="m-menu"><span>Add custom connector</span> <span class="pin">2</span></div>
+                    <details class="cpanel__screens" open>
+                      <summary>View {c.label} screens</summary>
+                      <figure class="cpanel__art">
+                        <Mock title="Claude · Settings › Connectors">
+                          <div class="m-split">
+                            <ul class="m-side">
+                              <li class="m-group">Customize</li>
+                              <li>Skills</li>
+                              <li class="on">Connectors <span class="pin">1</span></li>
+                              <li>Plugins</li>
+                            </ul>
+                            <div>
+                              <div class="m-top"><span class="m-h">Connectors</span> <span class="m-btn m-btn--dark">+ Add <span class="pin">2</span></span></div>
+                              <div class="m-menu"><span>Add custom connector</span> <span class="pin">2</span></div>
+                            </div>
                           </div>
-                        </div>
-                      </Mock>
-                      <Mock title="Add custom connector">
-                        <p class="m-label">Name</p>
-                        <div class="m-input"><span>OpenIslet</span> <span class="pin">3</span></div>
-                        <p class="m-label">MCP server URL</p>
-                        <div class="m-input"><span>{mcpEndpoint}</span> <span class="pin">3</span></div>
-                        <div class="m-actions"><span class="m-btn">Cancel</span><span class="m-btn m-btn--solid">Continue <span class="pin">3</span></span></div>
-                      </Mock>
-                      <Mock title="Add custom connector">
-                        <p class="m-label">How to sign in</p>
-                        <p class="m-opt">Sign in now</p>
-                        <p class="m-opt on">Sign in when needed <span class="pin">4</span></p>
-                        <p class="m-opt">No sign-in</p>
-                        <p class="m-label">OAuth client</p>
-                        <p class="m-opt on">Use Claude’s published identity <span class="pin">4</span></p>
-                        <p class="m-opt">Register automatically</p>
-                        <p class="m-opt">Use your own OAuth client</p>
-                      </Mock>
-                      <figcaption>A simplified picture of the Claude app. Your screen may look slightly different.</figcaption>
-                    </figure>
+                        </Mock>
+                        <Mock title="Add custom connector">
+                          <p class="m-label">Name</p>
+                          <div class="m-input"><span>OpenIslet</span> <span class="pin">3</span></div>
+                          <p class="m-label">MCP server URL</p>
+                          <div class="m-input"><span>{mcpEndpoint}</span> <span class="pin">3</span></div>
+                          <div class="m-actions"><span class="m-btn">Cancel</span><span class="m-btn m-btn--solid">Continue <span class="pin">3</span></span></div>
+                        </Mock>
+                        <Mock title="Add custom connector">
+                          <p class="m-label">How to sign in</p>
+                          <p class="m-opt">Sign in now</p>
+                          <p class="m-opt on">Sign in when needed <span class="pin">4</span></p>
+                          <p class="m-opt">No sign-in</p>
+                          <p class="m-label">OAuth client</p>
+                          <p class="m-opt on">Use Claude’s published identity <span class="pin">4</span></p>
+                          <p class="m-opt">Register automatically</p>
+                          <p class="m-opt">Use your own OAuth client</p>
+                        </Mock>
+                        <figcaption>A simplified picture of the Claude app. Your screen may look slightly different.</figcaption>
+                      </figure>
+                    </details>
                   )}
                   {c.id === 'chatgpt' && (
-                    <figure class="cpanel__art">
-                      <Mock title="ChatGPT · Settings › Plugins">
-                        <div class="m-split">
-                          <ul class="m-side">
-                            <li class="m-group">Integrations</li>
-                            <li class="on">Plugins <span class="pin">1</span></li>
-                            <li>Passwords</li>
-                            <li>Computer use</li>
-                          </ul>
-                          <div>
-                            <div class="m-top"><span class="m-h">Plugins</span> <span class="m-btn m-btn--dark">Add ▾ <span class="pin">2</span></span></div>
-                            <div class="m-tabs"><span>Plugins</span><span>Apps</span><span class="on">MCPs <span class="pin">2</span></span></div>
-                            <div class="m-menu"><span>Add MCP server</span> <span class="pin">2</span></div>
+                    <details class="cpanel__screens" open>
+                      <summary>View {c.label} screens</summary>
+                      <figure class="cpanel__art">
+                        <Mock title="ChatGPT · Settings › Plugins">
+                          <div class="m-split">
+                            <ul class="m-side">
+                              <li class="m-group">Integrations</li>
+                              <li class="on">Plugins <span class="pin">1</span></li>
+                              <li>Passwords</li>
+                              <li>Computer use</li>
+                            </ul>
+                            <div>
+                              <div class="m-top"><span class="m-h">Plugins</span> <span class="m-btn m-btn--dark">Add ▾ <span class="pin">2</span></span></div>
+                              <div class="m-tabs"><span>Plugins</span><span>Apps</span><span class="on">MCPs <span class="pin">2</span></span></div>
+                              <div class="m-menu"><span>Add MCP server</span> <span class="pin">2</span></div>
+                            </div>
                           </div>
-                        </div>
-                      </Mock>
-                      <Mock title="Connect to a custom MCP">
-                        <p class="m-label">Name</p>
-                        <div class="m-input"><span>OpenIslet</span> <span class="pin">3</span></div>
-                        <p class="m-label">Type</p>
-                        <p class="m-opt">STDIO</p>
-                        <p class="m-opt on">Streamable HTTP <span class="pin">3</span></p>
-                        <p class="m-label">URL</p>
-                        <div class="m-input"><span>{mcpEndpoint}</span> <span class="pin">4</span></div>
-                        <div class="m-actions"><span class="m-btn m-btn--solid">Save <span class="pin">4</span></span></div>
-                      </Mock>
-                      <figcaption>A simplified picture of the ChatGPT desktop app. Your screen may look slightly different.</figcaption>
-                    </figure>
+                        </Mock>
+                        <Mock title="Connect to a custom MCP">
+                          <p class="m-label">Name</p>
+                          <div class="m-input"><span>OpenIslet</span> <span class="pin">3</span></div>
+                          <p class="m-label">Type</p>
+                          <p class="m-opt">STDIO</p>
+                          <p class="m-opt on">Streamable HTTP <span class="pin">3</span></p>
+                          <p class="m-label">URL</p>
+                          <div class="m-input"><span>{mcpEndpoint}</span> <span class="pin">4</span></div>
+                          <div class="m-actions"><span class="m-btn m-btn--solid">Save <span class="pin">4</span></span></div>
+                        </Mock>
+                        <figcaption>A simplified picture of the ChatGPT desktop app. Your screen may look slightly different.</figcaption>
+                      </figure>
+                    </details>
                   )}
                   {c.id === 'antigravity' && (
-                    <figure class="cpanel__art">
-                      <Mock title=".gemini/config/mcp_config.json">
-                        <div class="m-code"><span>{`{
+                    <details class="cpanel__screens" open>
+                      <summary>View {c.label} screens</summary>
+                      <figure class="cpanel__art">
+                        <Mock title=".gemini/config/mcp_config.json">
+                          <div class="m-code"><span>{`{
   "mcpServers": {
     "openislet": {
       "serverUrl": "${mcpEndpoint}"
     }
   }
 }`}</span> <span class="pin">2</span></div>
-                      </Mock>
-                      <Mock title="Antigravity · Customizations">
-                        <div class="m-split m-split--wide">
-                          <ul class="m-side">
-                            <li>Automations</li>
-                            <li class="on">Customizations <span class="pin">4</span></li>
-                          </ul>
-                          <div>
-                            <div class="m-top"><span class="m-h">Installed MCP Servers</span> <span class="m-btn">Refresh <span class="pin">4</span></span></div>
-                            <div class="m-toggle m-server"><span>openislet</span> <span class="m-switch"></span></div>
+                        </Mock>
+                        <Mock title="Antigravity · Customizations">
+                          <div class="m-split m-split--wide">
+                            <ul class="m-side">
+                              <li>Automations</li>
+                              <li class="on">Customizations <span class="pin">4</span></li>
+                            </ul>
+                            <div>
+                              <div class="m-top"><span class="m-h">Installed MCP Servers</span> <span class="m-btn">Refresh <span class="pin">4</span></span></div>
+                              <div class="m-toggle m-server"><span>openislet</span> <span class="m-switch"></span></div>
+                            </div>
                           </div>
-                        </div>
-                      </Mock>
-                      <figcaption>A simplified picture of the settings file and the Antigravity app. Your screen may look slightly different.</figcaption>
-                    </figure>
+                        </Mock>
+                        <figcaption>A simplified picture of the settings file and the Antigravity app. Your screen may look slightly different.</figcaption>
+                      </figure>
+                    </details>
                   )}
                 </div>
               </div>
@@ -421,7 +442,7 @@ const tools: [string, string, string][] = [
                     <li class="way">
                       <p class="way__t">The whole pack <span class="way__d">works in any chat</span></p>
                       <div class="do__acts">
-                        <button type="button" class="btn btn--quiet" data-copy-pack data-href={packHref}>Copy the starter pack</button>
+                        <button type="button" class="btn btn--primary" data-copy-pack data-href={packHref}>Copy the starter pack</button>
                       </div>
                     </li>
                     <li class="way">
@@ -432,8 +453,11 @@ const tools: [string, string, string][] = [
                     </li>
                   </ul>
                   <p class="pack__status" role="status" aria-live="polite" data-pack-status></p>
-                  <p class="do__fine">About 48,000 words: the blueprint, the four-hurdle odds, the intermediate stepping stones, the Idea Graveyard, the open questions and the roadmap. Every underlying protocol, JSON crosswalk, construct file and script in this release also has a release-pinned page in <a href="/source">All sources</a> (with “Copy this section” and “Download as text”) and a machine-readable catalog at <a href="/files/latest/catalog.json">/files/latest/catalog.json</a>.</p>
-                  <p class="do__fine">The open repository mirror is also on GitHub: <a href={repo.url} rel="noopener">the repository</a> and <a href={fullBlueprintUrl} rel="noopener">the full blueprint</a>.</p>
+                  <details class="help-details">
+                    <summary>What’s in the starter pack?</summary>
+                    <p class="do__fine">About 48,000 words: the blueprint, the four-hurdle odds, the intermediate stepping stones, the Idea Graveyard, the open questions and the roadmap. Every underlying protocol, JSON crosswalk, construct file and script in this release also has a release-pinned page in <a href="/source">All sources</a> (with “Copy this section” and “Download as text”) and a machine-readable catalog at <a href="/files/latest/catalog.json">/files/latest/catalog.json</a>.</p>
+                    <p class="do__fine">The open repository mirror is also on GitHub: <a href={repo.url} rel="noopener">the repository</a> and <a href={fullBlueprintUrl} rel="noopener">the full blueprint</a>.</p>
+                  </details>
                 </div>
               </li>
               <li>
@@ -840,7 +864,6 @@ const tools: [string, string, string][] = [
 
 <script>
   import { wireGroup, copyWithFlash } from '../scripts/group';
-  import { revealInRow } from '../scripts/sidescroll';
   import { freshChatMessage } from '../scripts/fresh-chat';
   import { draftProblems, forgetIfPosted, remember, remembered, whatIsThis } from '../scripts/submit';
 
@@ -848,17 +871,30 @@ const tools: [string, string, string][] = [
 
   const guide = document.querySelector<HTMLElement>('.guide');
 
+  // On phones the pictures follow the written steps, so make them optional.
+  if (matchMedia('(max-width: 48em)').matches) {
+    document.querySelectorAll<HTMLDetailsElement>('.cpanel__screens').forEach((panel) => (panel.open = false));
+  }
+
+  // Keep only the two public choices when a reader changes their guide.
+  function saveChoices() {
+    const choices = new URLSearchParams();
+    if (guide?.dataset.route === 'mcp') choices.set('route', 'mcp');
+    if (guide?.dataset.path === 'lab') choices.set('path', 'lab');
+    const query = choices.toString();
+    history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
+  }
+
   // "I'm using an AI assistant" or "I work at an AI lab". /start?path=lab opens the lab version.
   const pathButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-guidepath]'));
   function setPath(id: string) {
+    if (id !== 'ai' && id !== 'lab') return;
     if (guide) guide.dataset.path = id;
     pathButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.guidepath === id)));
   }
   pathButtons.forEach((b) => b.addEventListener('click', () => setPath(b.dataset.guidepath ?? 'ai')));
-  const wanted = new URLSearchParams(location.search).get('path');
-  if (wanted === 'lab' || wanted === 'ai') setPath(wanted);
 
-  // "Copy and paste" (the default) or "Connect with MCP". /start?route=mcp opens the MCP route. The page always opens on copy and paste.
+  // "Copy and paste" (the default) or "Connect with MCP". /start?route=mcp opens the MCP route.
   const routeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('button[data-guideroute]'));
   function setRoute(id: string) {
     if (id !== 'mcp' && id !== 'paste') return;
@@ -866,8 +902,13 @@ const tools: [string, string, string][] = [
     routeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.guideroute === id)));
   }
   routeButtons.forEach((b) => b.addEventListener('click', () => setRoute(b.dataset.guideroute ?? 'paste')));
-  const wantedRoute = new URLSearchParams(location.search).get('route');
-  if (wantedRoute === 'paste' || wantedRoute === 'mcp') setRoute(wantedRoute);
+  [...routeButtons, ...pathButtons].forEach((button) => button.addEventListener('click', saveChoices));
+  function readChoices() {
+    const choices = new URLSearchParams(location.search);
+    setRoute(choices.get('route') === 'mcp' ? 'mcp' : 'paste');
+    setPath(choices.get('path') === 'lab' ? 'lab' : 'ai');
+  }
+  readChoices();
 
   // The Copy button for the starter pack fetches the file, so the page itself stays small. The file is fetched ahead of the click
   // (when the copy-and-paste route is showing, or the button is approached), so the copy happens inside the click itself.
@@ -1052,9 +1093,17 @@ const tools: [string, string, string][] = [
     });
   });
 
-  // Highlight the current step in the list. On a phone the list is a bar that scrolls sideways, so it follows along.
+  // A step link may lead back to a different choice in this page’s history.
+  window.addEventListener('popstate', () => {
+    readChoices();
+    paint();
+    if (guide?.dataset.route === 'paste') void loadPack();
+  });
+
+  // Highlight the current step in both the sidebar and the compact bar.
   const rail = Array.from(document.querySelectorAll<HTMLElement>('[data-rail]'));
-  const railBox = document.querySelector<HTMLElement>('.rail ol');
+  rail[0]?.classList.add('is-current');
+  rail[0]?.setAttribute('aria-current', 'step');
   const seen = new IntersectionObserver(
     (entries) => {
       entries.forEach((e) => {
@@ -1065,7 +1114,6 @@ const tools: [string, string, string][] = [
           a.classList.toggle('is-current', here);
           if (here) a.setAttribute('aria-current', 'step');
           else a.removeAttribute('aria-current');
-          if (here && railBox) revealInRow(railBox, a);
         });
       });
     },
@@ -1075,6 +1123,12 @@ const tools: [string, string, string][] = [
 
   // Open the reference, or the ready-made prompts, when a link points at them.
   function openReference() {
+    if (location.hash === '#what-is-mcp' || location.hash === '#what-is-mcp-h') {
+      setRoute('mcp');
+      const explanation = document.querySelector<HTMLDetailsElement>('#what-is-mcp')!;
+      explanation.open = true;
+      explanation.scrollIntoView();
+    }
     if (location.hash === '#reference') document.querySelector('#reference details')?.setAttribute('open', '');
     if (location.hash === '#ready-prompts') document.querySelector('#ready-prompts')?.setAttribute('open', '');
   }
@@ -1292,32 +1346,73 @@ const tools: [string, string, string][] = [
       gap: 1.25rem;
       padding-top: 0;
     }
-    /* The bar stays put with its background; the list inside it scrolls sideways and fades at its edges. */
+    /* All six links stay in reach. The full name remains available to screen readers. */
     .rail {
       top: 0;
       z-index: 5;
       margin-inline: calc(var(--gutter) * -1);
-      padding-block: 0.5rem;
+      padding: 0.5rem var(--gutter);
       background: var(--paper);
       border-bottom: 1px solid var(--line);
     }
     .rail ol {
       flex-direction: row;
-      gap: 0.25rem;
-      padding-inline: var(--gutter);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .rail ol::-webkit-scrollbar {
-      display: none;
+      justify-content: space-between;
+      gap: 0;
     }
     .rail a {
-      padding: 0.25rem 0.75rem 0.25rem 0.375rem;
-      white-space: nowrap;
+      justify-content: center;
+      min-width: 2.75rem;
+      gap: 0.4rem;
+      padding: 0.25rem;
     }
     .rail__tick,
     .rail__ref {
       display: none !important;
+    }
+    .rail__t {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  .rail__short {
+    display: none;
+  }
+  @media (min-width: 44em) and (max-width: 64em) {
+    .rail__short {
+      display: inline;
+    }
+  }
+  @media (width < 44em) {
+    .rail {
+      padding-block: 0 1.5rem;
+    }
+    .rail li {
+      flex: 1;
+      min-width: 0;
+    }
+    .rail a {
+      min-width: 0;
+    }
+    .rail a.is-current {
+      background: none;
+      box-shadow: none;
+    }
+    .rail a.is-current .rail__n {
+      box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+    }
+    .rail a.is-current .rail__t {
+      inset: auto var(--gutter) 0.35rem;
+      width: auto;
+      height: auto;
+      clip-path: none;
+      text-align: center;
+      font-size: 0.875rem;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
   }
 
@@ -1401,25 +1496,17 @@ const tools: [string, string, string][] = [
   .whatsmcp p {
     margin: 0;
   }
-  /* The "do this" panel: the actions to take in a step, big and numbered, so the way through is obvious. */
   .do {
-    padding: 1.25rem 1.375rem 1.5rem;
-    border: 2px solid var(--accent);
+    padding: 1.375rem;
+    border: 1px solid var(--line);
     border-radius: 0.875rem;
     background: #fff;
-    box-shadow: 0 0 0 0.25rem rgba(42, 63, 214, 0.08);
   }
   .do__tag {
-    display: inline-block;
     margin-bottom: 1rem;
-    padding: 0.1875rem 0.75rem;
-    border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 600;
   }
   .do__list {
     list-style: none;
@@ -1441,8 +1528,8 @@ const tools: [string, string, string][] = [
     width: 2rem;
     height: 2rem;
     border-radius: 50%;
-    background: var(--ink);
-    color: #fff;
+    background: var(--tint);
+    color: var(--accent-dk);
     font-size: 1rem;
     font-weight: 600;
   }
@@ -1572,6 +1659,18 @@ const tools: [string, string, string][] = [
     padding-top: 0;
     border-top: 0;
   }
+  @container actions (min-width: 34rem) {
+    .way {
+      grid-template-columns: minmax(0, 1fr) 13rem;
+      align-items: center;
+    }
+    .way .btn {
+      width: 100%;
+    }
+    .way__line {
+      grid-column: 1 / -1;
+    }
+  }
   .way__t {
     font-weight: 600;
     color: var(--ink);
@@ -1653,20 +1752,76 @@ const tools: [string, string, string][] = [
   .chatlink {
     gap: 0.5rem;
   }
-  /* On a phone the chat apps and the assistants are one tidy list each, rather than ragged rows of one and two. */
-  @media (max-width: 30em) {
-    .ctabs {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.375rem;
+  /* Split long rows evenly and keep two choices side by side on phones. */
+  .do__body {
+    container: actions / inline-size;
+  }
+  .ctabs,
+  .do__acts--chats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .ctabs {
+    margin-top: 0.75rem;
+  }
+  .ctabs .ctab,
+  .do__acts--chats .chatlink {
+    flex: 1 1 8.5rem;
+    padding-inline: 0.5rem;
+    justify-content: center;
+  }
+  @container actions (width < 64rem) {
+    .ctabs .ctab {
+      flex-basis: calc(25% - 0.5rem);
     }
-    .do__acts--chats {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.5rem;
-    }
+  }
+  @container actions (width < 45rem) {
     .do__acts--chats .chatlink {
-      justify-content: flex-start;
+      flex-basis: calc(33.333% - 0.5rem);
+    }
+  }
+  @container actions (width < 36rem) {
+    .ctabs .ctab,
+    .do__acts--chats .chatlink {
+      flex-basis: calc(50% - 0.25rem);
+    }
+  }
+  @container actions (width < 42rem) {
+    .do__body :global(.copybox__head) {
+      flex: 1 1 8rem;
+    }
+    .do__body :global(.copybox__btn) {
+      min-width: 5rem;
+      padding-inline: 0.5rem;
+    }
+    .do__body :global(.copybox__text) {
+      padding: 0.75rem;
+    }
+  }
+  @media (max-width: 40em) {
+    .do {
+      border: none;
+      border-top: 1px solid var(--line);
+      border-radius: 0;
+      padding: 1rem 0 0;
+      background: none;
+    }
+    .do__list > li {
+      display: block;
+      position: relative;
+    }
+    .do__n {
+      position: absolute;
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+    .do__t {
+      padding-left: 2.375rem;
+      min-height: 1.75rem;
+    }
+    .do__body :global(.copybox__bar) {
+      padding-left: 0.75rem;
     }
   }
   .ctab {
@@ -1717,6 +1872,16 @@ const tools: [string, string, string][] = [
     display: flex;
     flex-direction: column;
     gap: 1rem;
+  }
+  .cpanel__screens {
+    min-width: 0;
+  }
+  .cpanel__screens summary {
+    cursor: pointer;
+    min-height: 2.75rem;
+    padding-block: 0.625rem;
+    color: var(--accent);
+    font-weight: 600;
   }
   .cpanel__art {
     margin: 0;
@@ -2247,6 +2412,8 @@ const tools: [string, string, string][] = [
     }
   }
 
+  #what-is-mcp, #what-is-mcp-h { scroll-margin-top: 6rem; }
+
   /* reference */
   /* The developer reference is a folded row like the other help rows, with a plus at the end. */
   .ref details {
@@ -2365,6 +2532,13 @@ const tools: [string, string, string][] = [
     .pathpick button {justify-content:center;padding:.35rem .7rem;}
     .pathpick--quiet {gap:1rem;}
     .pathpick--quiet button {padding:.28rem 0;}
+  }
+  @container choices (width < 32rem) {
+    .top__inner {gap:1rem;padding-block:1.5rem;}
+    .pathpick {width:100%;}
+    .first-step {margin-top:.5rem;}
+    .picker-label,.needs li {font-size:.9375rem;}
+    .connection {margin-top:.3rem;}
   }
   @container choices (width < 24rem) {
     .pathpick button {font-size:.915rem;padding-inline:.36rem;}

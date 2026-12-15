@@ -73,7 +73,7 @@ export const menuSections = [
   ] },
   { title: 'Next steps', icon: 'route', links: [
     { href: '/roadmap', label: 'Roadmap', hint: 'Steps towards a first human trial' },
-    { href: '/future', label: 'The Future', hint: 'Where we could save time' },
+    { href: '/future', label: 'The future', hint: 'Where we could save time' },
     { href: startHref, label: 'Start here', hint: 'Help improve a design' },
   ] },
 ];
@@ -147,7 +147,7 @@ export const pageShareImages = {
   widerAccess: { src: '/og/wider-access.png', alt: 'OpenIslet open designs. Four proposals aiming to be patent-free.' },
   'idea-graveyard': { src: '/og/idea-graveyard.jpg', alt: 'OpenIslet, Idea Graveyard. Ideas ruled out on paper, or flagged as risky: a public list, so nobody repeats a dead end.' },
   roadmap: { src: '/og/roadmap-v3.jpg', alt: 'OpenIslet, Roadmap. The path to patients. Seven stages from computer design to a possible first trial and tailored treatment.' },
-  future: { src: '/og/future.jpg', alt: 'OpenIslet, The Future. Faster paths and full safety checks: how AI, automated labs and physics checks could shorten waiting without cutting safety.' },
+  future: { src: '/og/future.jpg', alt: 'OpenIslet, The future. Faster paths and full safety checks: how AI, automated labs and physics checks could shorten waiting without cutting safety.' },
   contributions: { src: '/og/contributions.jpg', alt: 'OpenIslet, Contributions. Who has helped, and what they did: every Islet Improvement Proposal, what it changed, and who sent it.' },
   start: { src: '/og/start.jpg', alt: 'OpenIslet, Start here. Help in six steps: give any AI chat the blueprint, and it leads, one question at a time.' },
 } as const;

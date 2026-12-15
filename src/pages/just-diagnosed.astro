@@ -5,7 +5,6 @@ import PageGuide from '../components/PageGuide.astro';
 import { Content, getHeadings } from '../content/just-diagnosed.md';
 
 // For families in the first days after a diagnosis: Kev's own words (src/content/just-diagnosed.md), signed as on /about.
-// First in the menu (Kev, 3 Dec 2026), so also in the sitemap.
 ---
 
 <Layout
@@ -49,6 +48,8 @@ import { Content, getHeadings } from '../content/just-diagnosed.md';
     .jd__row {grid-template-columns:1fr;gap:0;max-width:40rem;}
     .jd__row>div:first-child {padding-block:1.9rem .65rem;}
     .jd__art {max-width:23rem;margin-inline:auto;width:100%;}
+  }
+  @media (width < 54rem) {
     .jd__inner {padding-top:1.25rem;}
   }
   .jd__body {
