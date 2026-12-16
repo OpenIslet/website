@@ -32,8 +32,14 @@ html = html
     /<p>The corpus contains [\s\S]*?<\/p>/,
     (block) => '<details class="spec-evidence"><summary>Read the evidence behind the blueprint</summary>' + block + '</details>',
   )
-  .replace(/<table>/g, '<div class="tablewrap"><table>')
-  .replace(/<\/table>/g, '</table></div>');
+  .replace(/<table>[\s\S]*?<\/table>/g, (table) => {
+    // Allow long IDs to wrap between segments without adding spaces to copied text.
+    // Skip tags so attributes and links stay intact.
+    const content = table.replace(/<[^>]+>|\b[A-Z0-9]+(?:_[A-Z0-9]+){2,}\b/g, (part) =>
+      part.startsWith('<') ? part : part.replaceAll('_', '_<wbr>'),
+    );
+    return '<div class="tablewrap">' + content + '</div>';
+  });
 const parts = html.split(/<!--figure:(\w+)-->/);
 
 const toc = spec.getHeadings().filter((h) => h.depth === 2);
@@ -265,7 +271,6 @@ const familyJumps =
 
 <style>
   .paper, .specdoc { overflow-wrap: anywhere; }
-  .paper { min-width: 0; }
   :global(.spec-evidence > summary) { cursor: pointer; font-weight: 600; padding-block: 0.65rem; }
 
   .specsec {
@@ -416,7 +421,6 @@ const familyJumps =
 
   .paper {
     min-width: 0;
-    max-width: 50rem;
     font-size: 1.0625rem;
     line-height: 1.65;
     color: var(--ink);
@@ -489,35 +493,82 @@ const familyJumps =
   }
   .paper :global(.tablewrap) {
     margin-top: 1rem;
-    overflow-x: auto;
     border: 1px solid var(--line);
     border-radius: 0.5rem;
   }
   .paper :global(table) {
     width: 100%;
-    min-width: 36rem;
     border-collapse: collapse;
-    font-size: 0.9375rem;
-    line-height: 1.5;
+    /* Keep whole words in the browser's column width calculations. */
+    overflow-wrap: break-word;
+    line-height: 1.45;
+  }
+  .paper :global(table code) {
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
   }
   .paper :global(th),
   .paper :global(td) {
-    padding: 0.625rem 0.875rem;
     border-bottom: 1px solid var(--line-soft);
     text-align: left;
     vertical-align: top;
   }
-  .paper :global(.tablewrap tr > :first-child) {
-    position: sticky;
-    left: 0;
-    z-index: 1;
-    background: #fff;
-  }
-  .paper :global(thead th),
-  .paper :global(.tablewrap thead tr > :first-child) {
+  .paper :global(tbody tr > :first-child) {
     background: var(--paper);
-    font-size: 0.8125rem;
+    border-right: 1px solid var(--line-soft);
+    font-weight: 500;
+  }
+  .paper :global(thead th) {
+    background: var(--paper);
+    font-size: 0.875em;
     color: var(--muted);
+  }
+  /* Balance the three design columns following the visually hidden "Aspect"
+     heading. Auto layout can still accommodate an unusually long identifier. */
+  .paper :global(thead th:has(.sr-only) ~ th) { width: 28%; }
+  .paper > :global(.tablewrap td:first-child:nth-last-child(6) strong) { display: block; }
+
+  @media screen {
+    /* Use the whole grid column for tables, keeping the original prose measure. */
+    .paper > :global(:not(.tablewrap, .papertable)) { max-width: 50rem; }
+    .paper :global(.tablewrap) {
+      overflow-x: auto;
+      container-type: inline-size;
+    }
+    .paper :global(table) {
+      min-width: 36rem;
+      font-size: 0.9375rem;
+    }
+    .paper :global(th),
+    .paper :global(td) { padding: 0.6875rem 0.625rem; }
+
+    /* Prose tables need more space than the nested numeric tables. */
+    .paper > :global(.tablewrap table) { min-width: 46rem; }
+    .paper > :global(.tablewrap th:first-child) { min-width: 8.5rem; }
+    .paper > :global(.tablewrap th:nth-child(2)) { min-width: 6.25rem; }
+    /* Keep the short design name and the delivery routes legible in the six-column overview. */
+    .paper > :global(.tablewrap th:first-child:nth-last-child(6)) { min-width: 6.5rem; }
+    .paper > :global(.tablewrap th:nth-child(5):nth-last-child(2)) { min-width: 7.5rem; }
+    .paper > :global(.tablewrap th:nth-child(6)) { min-width: 10.75rem; }
+
+    /* On phones a whole cell should be readable without panning back and forth. */
+    @container (max-width: 26rem) {
+      .paper :global(th),
+      .paper :global(td) { max-width: 100cqi; }
+    }
+    /* Pin row labels only when there is room to read the adjacent columns. */
+    @container (min-width: 36rem) {
+      .paper :global(.tablewrap tr > :first-child) {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+      }
+    }
+    .paper :global(.tablewrap--responsive thead) {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
   }
   .paper :global(tbody tr:last-child td),
   .paper :global(tbody tr:last-child th) { border-bottom: none; }
@@ -543,21 +594,6 @@ const familyJumps =
     font-size: 0.8125rem;
     font-weight: 400;
     color: var(--muted);
-  }
-  .paper :global(.tablewrap--responsive) {
-    max-inline-size: 100%;
-    container-type: inline-size;
-  }
-  .paper :global(.tablewrap--responsive thead) {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 2;
-  }
-  .paper :global(.tablewrap--responsive tbody th) {
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 1;
-    background: #fff;
   }
   .stepstones {
     margin-top: 0.875rem;
@@ -656,6 +692,7 @@ const familyJumps =
   }
 
   @media print {
+    .specsec > .container { padding-inline: 0; }
     .toc,
     .specwrap__sum { display: none !important; }
     .specwrap,
@@ -668,10 +705,20 @@ const familyJumps =
       padding: 0;
       background: #fff;
     }
-    .paper {
-      max-width: none;
-      padding: 0;
+    .paper :global(.tablewrap) {
+      -webkit-mask-image: none;
+      mask-image: none;
     }
+    .paper :global(table) { font-size: 9pt; }
+    .paper > :global(.tablewrap th:first-child) { min-width: 7.5em; }
+    .papertable .mono,
+    .papertable .refnote { font-size: 0.95em; }
+    .paper :global(th),
+    .paper :global(td) {
+      padding: 0.3em 0.4em;
+      box-shadow: none;
+    }
+    .paper :global(tr) { break-inside: avoid; }
     .paperfig {
       break-inside: avoid;
       -webkit-print-color-adjust: exact;
