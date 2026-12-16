@@ -73,8 +73,8 @@ describe('get_blueprint_overview', () => {
     expect(r.text).toContain('Islet-1');
     expect(r.text).toContain(`${release.counts.studies.toLocaleString('en-GB')} study records`);
     expect(r.text).toContain(release.counts.findings.toLocaleString('en-GB'));
-    expect(r.text).toContain('1,259 typed evidence records');
-    expect(r.text).toContain((14397).toLocaleString('en-GB'));
+    expect(r.text).toContain('1,289 typed evidence records');
+    expect(r.text).toContain((14458).toLocaleString('en-GB'));
     expect(r.text).toContain('accelerate research into a cure for type 1 diabetes');
     expect(r.text).not.toMatch(/by 20\d{2}/);
     expect(r.structuredContent?.goal?.year).toBeNull();
@@ -82,8 +82,8 @@ describe('get_blueprint_overview', () => {
     expect(r.text).toContain('Nothing in it has been tested in the lab');
     expect(r.structuredContent?.counts?.studies).toBe(release.counts.studies);
     expect(r.structuredContent?.counts?.findings).toBe(release.counts.findings);
-    expect(r.structuredContent?.counts?.cegStudies).toBe(1259);
-    expect(r.structuredContent?.counts?.cegOutcomes).toBe(14397);
+    expect(r.structuredContent?.counts?.cegStudies).toBe(1289);
+    expect(r.structuredContent?.counts?.cegOutcomes).toBe(14458);
     expect(r.structuredContent?.counts?.designs).toBe(release.counts.designs);
   });
 
@@ -365,7 +365,7 @@ describe('open questions, layers and contributions', () => {
     for (const layer of ['evidence', 'dna', 'proteins', 'tissue', 'patient']) {
       const r = await s.call('get_layer_atlas', { layer });
       if (layer === 'evidence') {
-        expect(r.text).toContain('1,259');
+        expect(r.text).toContain('1,289');
       }
       if (layer === 'dna') {
         expect(release.counts.dnaChanges).toBeNull();

@@ -1,8 +1,8 @@
 {
-  "source_manifest_sha256": "6dc1757b584f91903c49b45305b4500c1f8f8818d2d9787ad20e9fc97693458b",
+  "source_manifest_sha256": "ed5166e55088728585938a87629c0d6a4e87ac4bf86c1ad4340caef2208faa6f",
   "source_ranking_sha256": "c3e902390087c1796241224669e3ac5edd5ac48ee7489351e3e5911078907129",
-  "source_ceg_sha256": "3a94dfe0fa3a69556628800001adf6868f2a10172076a1413549b69aa95db697",
-  "source_registry_sha256": "2ef08257efff6a6a9af9243cf647ee96d80984432de60bb86d1c794a0878fc79",
+  "source_ceg_sha256": "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3",
+  "source_registry_sha256": "ff42c4d3f68cf72b9fb611d8f1de92f2354d10869c041c49857abfd6717b3567",
   "champion_challenger_portfolio": {
     "slots": {
       "A": {
@@ -215,12 +215,12 @@
     "arms": 783,
     "findings": 3220,
     "cegScreened": 4015,
-    "cegStudies": 1259,
-    "cegEmpiricalStudies": 1230,
+    "cegStudies": 1289,
+    "cegEmpiricalStudies": 1260,
     "cegNonEmpiricalStudies": 29,
-    "cegArms": 7975,
-    "cegOutcomes": 14397,
-    "cegLinks": 2602,
+    "cegArms": 8023,
+    "cegOutcomes": 14458,
+    "cegLinks": 2632,
     "designs": 2160,
     "feasible": 480,
     "blocked": 1680,

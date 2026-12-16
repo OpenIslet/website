@@ -62,3 +62,10 @@ export function limitLength(text: string, max: number): { text: string; cut: boo
 export function tidy(code: string): string {
   return code.replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
 }
+
+// A request can still point at the earlier generation during a rollout or rollback.
+export function descriptiveSupplement(graphHash: unknown): string {
+  return graphHash === 'c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3'
+    ? ', including 30 descriptive studies outside the scoring set'
+    : '';
+}

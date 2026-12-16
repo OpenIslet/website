@@ -1,6 +1,7 @@
 // Small pieces of wording shared by the tools, so a finding reads the same wherever it appears.
 import type { Direction } from './types';
 import { clip } from './text';
+import { FIGURE_WARNING } from './outcome-view.mjs';
 
 export const resultWords: Record<Direction, string> = {
   protective: 'improved the outcome',
@@ -13,12 +14,18 @@ export const resultWords: Record<Direction, string> = {
 };
 
 export interface Renderable {
+  evidence_use?: 'descriptive_only';
+  ranking?: false;
+  pooling?: false;
   what_was_changed: string;
   direction: Direction;
   tests: string[];
   area: string;
   quote: string | null;
   quote_withheld?: boolean;
+  requires_figure_digitization?: boolean;
+  outcome_truncated?: boolean;
+  summary_fallback?: boolean;
 }
 
 export interface StudyIdLike {
@@ -66,6 +73,9 @@ export function formatStudyId(s: StudyIdLike): { scheme: string; label: string; 
 
 /** One finding as one line: what was changed, what happened, which test, and the exact sentence where it may be shown. */
 export function findingLine(f: Renderable, sourceLabel?: string): string {
+  const warning = f.requires_figure_digitization ? ' ' + FIGURE_WARNING : '';
+  const caveat = f.outcome_truncated ? ' Outcome truncated. Check the full study.' : '';
+  const result = f.evidence_use === 'descriptive_only' ? 'descriptive only, excluded from scoring' : f.summary_fallback ? 'summary only, verify at source' : resultWords[f.direction];
   const tests = f.tests.length ? ` · Test ${f.tests.join(', ')}` : '';
   const where = sourceLabel ? ` on ${sourceLabel}` : ' at the primary source';
   const tail = f.quote
@@ -73,5 +83,5 @@ export function findingLine(f: Renderable, sourceLabel?: string): string {
     : f.quote_withheld === false
       ? ` (Citation only — no abstract indexed${sourceLabel ? ` in ${sourceLabel}` : ''}.)`
       : ` (The paper's wording is withheld: see the record${where}.)`;
-  return `*${clip(f.what_was_changed, 150)}* → **${resultWords[f.direction]}**${tests} · ${f.area}.${tail}`;
+  return `*${clip(f.what_was_changed, 150)}* → **${result}**${tests} · ${f.area}.${warning}${caveat}${tail}`;
 }

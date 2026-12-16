@@ -2,7 +2,7 @@
 import { type Answer, type Config, md, problem } from './answer';
 import type { Bundle } from './bundle';
 import { listVersions } from './versions';
-import { longDate } from './text';
+import { descriptiveSupplement, longDate } from './text';
 
 export const SECTIONS = ['summary', 'tests', 'designs', 'edits', 'environment', 'odds', 'roadmap', 'versions', 'help'] as const;
 export type Section = (typeof SECTIONS)[number];
@@ -474,7 +474,7 @@ export async function blueprintOverview(
         md.h(2, 'What the evidence is') +
         md.bullets([
           `${c.studies.toLocaleString('en-GB')} study records (${(c.arms ?? 783).toLocaleString('en-GB')} arms) and ${c.findings.toLocaleString('en-GB')} extracted findings in the Layer-1 scoring set, each tied to the place in the paper it comes from.`,
-          `${typeof c.cegStudies === 'number' ? c.cegStudies.toLocaleString('en-GB') : 'unavailable'} typed evidence records (${typeof c.cegEmpiricalStudies === 'number' ? `${c.cegEmpiricalStudies.toLocaleString('en-GB')} primary empirical studies plus ${(c.cegNonEmpiricalStudies ?? 0).toLocaleString('en-GB')} non-empirical or duplicate records across six classes; ` : ''}${typeof c.cegArms === 'number' ? c.cegArms.toLocaleString('en-GB') : 'unavailable'} experimental and control groups, ${typeof c.cegOutcomes === 'number' ? c.cegOutcomes.toLocaleString('en-GB') : 'unavailable'} structured outcomes and ${typeof c.cegLinks === 'number' ? c.cegLinks.toLocaleString('en-GB') : 'unavailable'} blueprint links in the Type 1 Diabetes Context–Evidence Graph, screened from ${typeof c.cegScreened === 'number' ? c.cegScreened.toLocaleString('en-GB') : 'unavailable'} candidate records).`,
+          `${typeof c.cegStudies === 'number' ? c.cegStudies.toLocaleString('en-GB') : 'unavailable'} typed evidence records (${typeof c.cegEmpiricalStudies === 'number' ? `${c.cegEmpiricalStudies.toLocaleString('en-GB')} primary empirical studies plus ${(c.cegNonEmpiricalStudies ?? 0).toLocaleString('en-GB')} non-empirical or duplicate records across six classes; ` : ''}${typeof c.cegArms === 'number' ? c.cegArms.toLocaleString('en-GB') : 'unavailable'} experimental and control groups, ${typeof c.cegOutcomes === 'number' ? c.cegOutcomes.toLocaleString('en-GB') : 'unavailable'} structured outcomes and ${typeof c.cegLinks === 'number' ? c.cegLinks.toLocaleString('en-GB') : 'unavailable'} blueprint links in the Type 1 Diabetes Context–Evidence Graph${descriptiveSupplement(meta.source?.ceg_sha256)}).`,
           `${c.graveyardRules} Idea Graveyard entries (${c.graveyardGridRules ?? 10} grid rules plus ${c.graveyardOffGridRules ?? 0} Stage-0 molecular and oxygen guardrails): ideas the evidence argues against, or that carry a risk.`,
           `${c.designs.toLocaleString('en-GB')} designs checked against the ${c.graveyardGridRules ?? c.graveyardRules} grid rules: ${c.blocked.toLocaleString('en-GB')} were ruled out and ${c.feasible} remained.`,
           'Checks at five layers: the studies, the DNA, the proteins, the graft and body, and patient matching.',

@@ -1,6 +1,7 @@
 // Checks that new wet-lab metadata keys, newly triaged genes, unified 10-design spec parity,
 // 43 graveyard rules, and dual-track four-hurdle computational odds propagate cleanly into the MCP bundle and tools.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { descriptiveSupplement } from '../src/core/text';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -91,6 +92,7 @@ describe('cross-surface propagation in the connector', () => {
     expect(res.text).toContain('50.78%');
     expect(res.text).toContain('54.12%');
     expect(res.text).toContain('typed evidence records');
+    expect(res.text).toContain('including 30 descriptive studies outside the scoring set');
     expect(res.text).not.toContain('1,151');
     const ver = (res.structuredContent as any).version; // eslint-disable-line @typescript-eslint/no-explicit-any
     expect(ver?.draft_revision).toBeTruthy();
@@ -98,6 +100,7 @@ describe('cross-surface propagation in the connector', () => {
 
     const evidenceLayer = await s.call('get_layer_atlas', { layer: 'evidence' });
     expect(evidenceLayer.text).toContain('typed evidence records');
+    expect(evidenceLayer.text).toContain('including 30 descriptive studies outside the scoring set');
     expect(evidenceLayer.text).not.toContain('1,151');
 
     const x = await s.call('get_blueprint_overview', { design: 'X' });
@@ -264,4 +267,9 @@ describe('cross-surface propagation in the connector', () => {
       expect(r.text, `design=${id} detail=full truncated!`).not.toContain('[Cut here');
     }
   });
+});
+
+it('leaves the descriptive supplement out of older and unknown graph summaries', () => {
+  expect(descriptiveSupplement('3a94dfe0fa3a69556628800001adf6868f2a10172076a1413549b69aa95db697')).toBe('');
+  expect(descriptiveSupplement(undefined)).toBe('');
 });

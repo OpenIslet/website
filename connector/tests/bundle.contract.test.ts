@@ -25,11 +25,11 @@ const findings = fs
 
 describe('the bundle agrees with the website', () => {
   it('has the counts the site prints', () => {
-    // CEG v1 + Wave-6 delta: Live MCP bundle serves CEG v1 (1,259 studies / 7,975 arms / 14,397 outcomes)
+    // CEG v1 + Wave-6 delta: Live MCP bundle serves CEG v1 (1,289 studies / 8,023 arms / 14,458 outcomes)
     // while release.json retains the frozen 642-study Layer-1 odds baseline counts.
-    expect(meta.counts.studies).toBe(1259);
-    expect(meta.counts.arms).toBe(7975);
-    expect(meta.counts.findings).toBe(14397);
+    expect(meta.counts.studies).toBe(1289);
+    expect(meta.counts.arms).toBe(8023);
+    expect(meta.counts.findings).toBe(14458);
     expect(meta.counts.designs).toBe(release.counts.designs);
     expect(meta.counts.feasible).toBe(release.counts.feasible);
     expect(meta.counts.blocked).toBe(release.counts.blocked);

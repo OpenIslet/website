@@ -267,15 +267,18 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
           ]);
         }
         const idFmt = formatStudyId(s);
+        const descriptive = s.findings.some((f) => f.evidence_use === 'descriptive_only');
         const doiSuffix = s.doi && idFmt.scheme !== 'DOI' ? ` · DOI ${s.doi}` : '';
         const body =
           md.h(1, s.title) +
           `\n${s.authors.first} et al., ${s.journal}, ${s.year}. ${idFmt.label}${doiSuffix} · [${idFmt.linkLabel}](${s.url})\n\n*Evidence level:* ${s.evidence_level}. *Read:* ${s.source_text}.\n\n` +
-          md.h(2, 'Groups compared') +
+          md.h(2, descriptive ? 'Reported groups' : 'Groups compared') +
           md.bullets(
             s.arms.map(
               (a) =>
-                `**${clip(a.label, 120)}**${a.is_control ? ' (control)' : ''}: ${a.cells}, ${a.stage}${a.sample_size ? `, n = ${a.sample_size}` : ''}${a.edits.length ? `. Edits: ${a.edits.map((e) => `${e.gene} (${e.change})`).join(', ')}` : ''}${a.interventions.length ? `. Interventions: ${a.interventions.join('; ')}` : ''}`,
+                descriptive
+                  ? `**${a.label}**${a.sample_size ? ` · Reported group size ${a.sample_size}` : ''}`
+                  : `**${clip(a.label, 120)}**${a.is_control ? ' (control)' : ''}: ${a.cells}, ${a.stage}${a.sample_size ? `, n = ${a.sample_size}` : ''}${a.edits.length ? `. Edits: ${a.edits.map((e) => `${e.gene} (${e.change})`).join(', ')}` : ''}${a.interventions.length ? `. Interventions: ${a.interventions.join('; ')}` : ''}`,
             ),
           ) +
           '\n' +
@@ -283,10 +286,12 @@ export function createConnectorServer(deps: ServerDeps): McpServer {
           s.findings
             .map(
               (f) =>
-                `- **${f.what_was_changed}** compared with ${f.compared_with.toLowerCase()} → **${f.result}**${f.tests.length ? ` · Test ${f.tests.join(', ')}` : ''} · ${f.area} (${f.evidence_level}${f.outcome_provenance !== 'empirical' ? `; ${f.outcome_provenance}` : ''}).\n  ${f.outcome}\n  ${f.quote ? `Quote: “${f.quote}” (${f.location_in_paper})` : f.quote_withheld ? (f.quote_sha256 ? `The paper's wording is withheld (location ${f.location_in_paper}; fingerprint \`${f.quote_sha256.slice(0, 16)}…\`).` : `The paper's wording is withheld (location ${f.location_in_paper}; primary quote digest unavailable).`) : `No abstract or verbatim quote stored (${f.location_in_paper}).`}${Object.keys(f.statistics).length ? `\n  Numbers: ${Object.entries(f.statistics).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(', ')}` : ''}`,
+                f.evidence_use === 'descriptive_only'
+                  ? `- ${f.outcome}\n  Source location: ${f.location_in_paper}`
+                  : `- **${f.what_was_changed}** compared with ${f.compared_with.toLowerCase()} → **${f.result}**${f.tests.length ? ` · Test ${f.tests.join(', ')}` : ''} · ${f.area} (${f.evidence_level}${f.outcome_provenance !== 'empirical' ? `; ${f.outcome_provenance}` : ''}).\n  ${f.outcome}\n  ${f.quote ? `Quote: “${f.quote}” (${f.location_in_paper})` : f.quote_withheld ? (f.quote_sha256 ? `The paper's wording is withheld (location ${f.location_in_paper}; fingerprint \`${f.quote_sha256.slice(0, 16)}…\`).` : `The paper's wording is withheld (location ${f.location_in_paper}; primary quote digest unavailable).`) : `No abstract or verbatim quote stored (${f.location_in_paper}).`}${Object.keys(f.statistics).length ? `\n  Numbers: ${Object.entries(f.statistics).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(', ')}` : ''}`,
             )
             .join('\n') +
-          (s.mechanism.length ? `\n\n${md.h(2, 'Mechanism links the project recorded')}${md.bullets(s.mechanism.map((m) => `${m.from} → ${m.relation} → ${m.to}`))}` : '');
+          (s.mechanism.length ? `\n\n${md.h(2, descriptive ? 'Context links only' : 'Mechanism links the project recorded')}${md.bullets(s.mechanism.map((m) => `${m.from} → ${m.relation} → ${m.to}`))}` : '');
         return {
           summary: `${s.cite}: ${clip(s.title, 140)} It contributes ${s.findings.length} ${s.findings.length === 1 ? 'finding' : 'findings'} (${s.evidence_level.toLowerCase()}).`,
           body,

@@ -1,7 +1,8 @@
 // Searching the studies and findings: by words, by gene, by test, by what happened, and by year.
 import type { Bundle } from './bundle';
 import { searchOptions } from './bundle';
-import { clip, tidy } from './text';
+import { tidy } from './text';
+import { outcomeView } from './outcome-view.mjs';
 import type { Direction, Finding, StudyIndexRecord, TargetGenes } from './types';
 
 export type SourceScope = 'empirical' | 'contextual' | 'protocols' | 'regulatory' | 'models' | 'reviews' | 'all';
@@ -20,11 +21,19 @@ export interface SearchParams {
 }
 
 export interface BriefFinding {
+  evidence_use?: 'descriptive_only';
+  source_arm_ids?: string[];
+  comparison_role?: string;
+  ranking?: false;
+  pooling?: false;
   id: string;
   tests: string[];
   area: string;
   what_was_changed: string;
   outcome: string;
+  outcome_truncated: boolean;
+  requires_figure_digitization: boolean;
+  summary_fallback: boolean;
   direction: Direction;
   evidence_level: string;
   outcome_tier: string;
@@ -124,7 +133,8 @@ export function briefFinding(f: Finding): BriefFinding {
     tests: f.tests,
     area: tidy(f.domain),
     what_was_changed: f.factor,
-    outcome: clip(f.outcome, 200),
+    ...outcomeView(f, 200),
+    ...(f.evidence_use ? { source_arm_ids: f.source_arm_ids, comparison_role: f.comparison_role } : {}),
     direction: f.direction,
     evidence_level: tierPlain(effTier),
     outcome_tier: effTier,

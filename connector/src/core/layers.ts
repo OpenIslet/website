@@ -1,16 +1,16 @@
 // The five layers: the Context–Evidence Graph plus DNA, proteins, tissue and patient. Each is an atlas of results.
 import { type Answer, type Config, md, problem } from './answer';
 import type { Bundle } from './bundle';
-import { clip, tidy } from './text';
+import { clip, descriptiveSupplement, tidy } from './text';
 
 export const LAYERS = ['evidence', 'dna', 'proteins', 'tissue', 'patient'] as const;
 export type Layer = (typeof LAYERS)[number];
 
-const INTRO: Record<Layer, { name: string; plain: (c: Record<string, number | null>) => string }> = {
+const INTRO: Record<Layer, { name: string; plain: (c: Record<string, number | null>, graphHash?: string) => string }> = {
   evidence: {
     name: 'The evidence layer (layer 1 of 5)',
-    plain: (c) =>
-      `Maps ${typeof c.cegStudies === 'number' ? c.cegStudies.toLocaleString('en-GB') : 'unavailable'} typed evidence records (${typeof c.cegEmpiricalStudies === 'number' ? `${c.cegEmpiricalStudies.toLocaleString('en-GB')} primary empirical studies plus ${(c.cegNonEmpiricalStudies ?? 0).toLocaleString('en-GB')} non-empirical or duplicate records across six classes; ` : ''}${typeof c.cegArms === 'number' ? c.cegArms.toLocaleString('en-GB') : 'unavailable'} experimental and control groups, ${typeof c.cegOutcomes === 'number' ? c.cegOutcomes.toLocaleString('en-GB') : 'unavailable'} structured outcomes and ${typeof c.cegLinks === 'number' ? c.cegLinks.toLocaleString('en-GB') : 'unavailable'} blueprint links in the Type 1 Diabetes Context–Evidence Graph, screened from ${typeof c.cegScreened === 'number' ? c.cegScreened.toLocaleString('en-GB') : 'unavailable'} candidate records) as the sole live evidence database for all OpenIslet MCP tools, while the legacy ${typeof c.studies === 'number' ? c.studies.toLocaleString('en-GB') : 'unavailable'}-study baseline remains frozen internally for v0.8.0 odds reproducibility.`,
+    plain: (c, graphHash) =>
+      `Maps ${typeof c.cegStudies === 'number' ? c.cegStudies.toLocaleString('en-GB') : 'unavailable'} typed evidence records (${typeof c.cegEmpiricalStudies === 'number' ? `${c.cegEmpiricalStudies.toLocaleString('en-GB')} primary empirical studies plus ${(c.cegNonEmpiricalStudies ?? 0).toLocaleString('en-GB')} non-empirical or duplicate records across six classes; ` : ''}${typeof c.cegArms === 'number' ? c.cegArms.toLocaleString('en-GB') : 'unavailable'} experimental and control groups, ${typeof c.cegOutcomes === 'number' ? c.cegOutcomes.toLocaleString('en-GB') : 'unavailable'} structured outcomes and ${typeof c.cegLinks === 'number' ? c.cegLinks.toLocaleString('en-GB') : 'unavailable'} blueprint links in the Type 1 Diabetes Context–Evidence Graph${descriptiveSupplement(graphHash)}) as the sole live evidence database for all OpenIslet MCP tools, while the legacy ${typeof c.studies === 'number' ? c.studies.toLocaleString('en-GB') : 'unavailable'}-study baseline remains frozen internally for v0.8.0 odds reproducibility.`,
   },
   dna: {
     name: 'The DNA layer (layer 2 of 5)',
@@ -85,7 +85,7 @@ function outline(value: any): string {
 
 export async function layerAtlas(bundle: Bundle, cfg: Config, opts: { layer: Layer; item?: string }): Promise<Answer> {
   const layer = opts.layer;
-  const [atlas, release] = await Promise.all([bundle.json<Record<string, any>>(`layers/${layer}.json`), bundle.json<{ counts: Record<string, number | null> }>('release.json')]); // eslint-disable-line @typescript-eslint/no-explicit-any
+  const [atlas, release] = await Promise.all([bundle.json<Record<string, any>>(`layers/${layer}.json`), bundle.json<{ counts: Record<string, number | null>; source_ceg_sha256?: string }>('release.json')]); // eslint-disable-line @typescript-eslint/no-explicit-any
   const notes: string[] = [];
   let shown = atlas;
   const survival = { n: 0 };
@@ -100,7 +100,7 @@ export async function layerAtlas(bundle: Bundle, cfg: Config, opts: { layer: Lay
 
   const head =
     md.h(1, intro.name) +
-    `\n${intro.plain(release.counts)}\n\n` +
+    `\n${intro.plain(release.counts, release.source_ceg_sha256)}\n\n` +
     (scope ? `> **Read this first.** ${scope}\n>\n> In plain English: the figures in this layer describe how the model behaves under its own assumptions. They are not the chance of success for any person, and nothing here has been tested in the lab.\n\n` : '') +
     (evidenceClass ? `*Kind of evidence:* ${tidy(evidenceClass)}.\n\n` : '');
 
@@ -114,7 +114,7 @@ export async function layerAtlas(bundle: Bundle, cfg: Config, opts: { layer: Lay
       keys.join('\n') +
       '\n\nAsk again with `item` set to one of the names above (use a dot to go deeper, for example `' + (Object.keys(shown).find((k) => k.startsWith('part_a') || k.startsWith('summary')) ?? 'summary') + '`).';
     return {
-      summary: `${intro.name}. ${intro.plain(release.counts)}`,
+      summary: `${intro.name}. ${intro.plain(release.counts, release.source_ceg_sha256)}`,
       body,
       data: { layer, status: atlas.status, evidence_class: evidenceClass ?? null, scope_note: scope ?? null, items: Object.keys(shown), layer_summary: shown.summary ?? null },
       notes: [...notes, 'These are computer analyses. None has been tested in the lab.'],
@@ -140,7 +140,7 @@ export async function layerAtlas(bundle: Bundle, cfg: Config, opts: { layer: Lay
     }
   }
   return {
-    summary: `${intro.name}: ${found.at || 'the whole layer'}. ${intro.plain(release.counts)}`,
+    summary: `${intro.name}: ${found.at || 'the whole layer'}. ${intro.plain(release.counts, release.source_ceg_sha256)}`,
     body: head + md.h(2, found.at || opts.item) + '```json\n' + text + '\n```\n',
     data: { layer, item: found.at, value: cut ? undefined : found.value, cut, scope_note: scope ?? null },
     notes: [...notes, 'These are computer analyses. None has been tested in the lab.'],

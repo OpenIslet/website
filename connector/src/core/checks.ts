@@ -1241,7 +1241,7 @@ function standardNotes(snap: ChecksSnapshotData): string[] {
       : '';
   return [
     `Odds isolation: +${snap.live_odds_delta_pp.toFixed(2)} pp live computational odds delta; release_authorizing = ${String(snap.release_authorizing)}; none of the candidate designs has been tested in a wet lab yet.`,
-    `Separated denominators: Ring-1 corpus (${sd.ring1_raw_studies} raw / ${sd.ring1_active_deduplicated} active deduplicated / source-reported ${sd.ring1_active_empirical} active empirical & ${sd.ring1_strict_peer_reviewed_empirical} strict peer-reviewed${nonEmpClause}) is strictly separate from CEG (${sd.ceg_studies} total / ${sd.ceg_empirical_primary_studies} empirical primary).`,
+    `Separated denominators: Ring-1 corpus (${sd.ring1_raw_studies} raw / ${sd.ring1_active_deduplicated} active deduplicated / source-reported ${sd.ring1_active_empirical} active empirical & ${sd.ring1_strict_peer_reviewed_empirical} strict peer-reviewed${nonEmpClause}) is strictly separate from the historical Checks v1 snapshot of the CEG (${sd.ceg_studies} total / ${sd.ceg_empirical_primary_studies} empirical primary).`,
     `Pinned digests: snapshot ${snap.portable_payload_sha256.slice(0, 16)}, projection ${snap.projection.projection_sha256.slice(0, 16)}, registry ${snap.registry_sha256.slice(0, 16)}.`,
   ];
 }

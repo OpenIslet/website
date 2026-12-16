@@ -38,7 +38,8 @@ describe('ASTRA evidence-connector audit regressions', () => {
     expect(nullFindings.length).toBe(1847);
     expect(mixedFindings.length).toBe(3275);
     expect(unknownFindings.length).toBe(540);
-    expect(descriptiveFindings.length).toBe(68);
+    expect(descriptiveFindings.filter((f) => !f.evidence_use)).toHaveLength(68);
+    expect(descriptiveFindings.filter((f) => f.evidence_use === 'descriptive_only')).toHaveLength(61);
     expect(all.filter((f) => f.direction === 'neutral').length).toBe(0);
 
     const chung = await getStudy(bundle, '33569400');

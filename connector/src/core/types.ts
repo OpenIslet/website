@@ -186,6 +186,11 @@ export interface EdgeAttribution {
 }
 
 export interface Finding {
+  evidence_use?: 'descriptive_only';
+  source_arm_ids?: string[];
+  comparison_role?: string;
+  ranking?: false;
+  pooling?: false;
   id: string;
   pmid: string;
   queue_id?: string;
@@ -231,6 +236,8 @@ export interface Finding {
   outcome_tier?: string;
   outcome_provenance?: string;
   requires_figure_digitization?: boolean;
+  outcome_truncated?: boolean;
+  summary_fallback?: boolean;
   blueprint_polarity?: 'supports' | 'contradicts' | 'scoping_qualification' | 'novel_upgrade_hypothesis' | 'noninformative' | null;
   edge_ids?: string[];
   edge_genes?: string[];

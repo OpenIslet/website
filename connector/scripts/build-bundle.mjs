@@ -15,6 +15,7 @@ import { build } from 'esbuild';
 import { acquireSyncLock } from '../../scripts/sync-io.mjs';
 import { readRegularFile } from './regular-files.mjs';
 import MiniSearch from 'minisearch';
+import { FIGURE_WARNING, outcomeView } from '../src/core/outcome-view.mjs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -316,7 +317,7 @@ function verifyWave6SemanticClaimIntegrity(cegObj) {
     throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH / WAVE6_CERTIFICATION_APPROVAL_MISMATCH: approval receipt ${recId} unpinned or tampered`);
   }
   // Exact full-graph cardinality + exact Wave-6 cardinality (25 studies, 61 arms, 46 outcomes, 32 edges)!
-  if (seenAllStudyIds.size !== 1259 || seenAllArmIds.size !== 7975 || seenAllOutcomeIds.size !== 14397 || edgeArr.length !== 2602) {
+  if (seenAllStudyIds.size !== 1289 || seenAllArmIds.size !== 8023 || seenAllOutcomeIds.size !== 14458 || edgeArr.length !== 2632) {
     throw new Error(`WAVE6_SEMANTIC_CLAIM_INTEGRITY_MISMATCH: unexpected Wave-6 merged CEG cardinality studies=${seenAllStudyIds.size} arms=${seenAllArmIds.size} outcomes=${seenAllOutcomeIds.size} edges=${edgeArr.length}`);
   }
   const seenStudies = new Set();
@@ -424,6 +425,27 @@ function verifyWave6SemanticClaimIntegrity(cegObj) {
   };
 }
 const wave6ApprovalState = verifyWave6SemanticClaimIntegrity(ceg);
+// The supplement conveys observations only. All four source layers must agree.
+const descriptive = (r) => r.evidence_use === 'descriptive_only';
+const supplement = new Set(Object.values(ceg.studies).filter(descriptive).map((s) => s.queue_id));
+for (const map of [ceg.studies, ceg.arms, ceg.outcomes, ceg.edges]) {
+  for (const r of Object.values(map).filter(descriptive)) {
+    if (r.ranking_eligible !== false || r.pooling_eligible !== false || r.primary_certification_eligible !== false) {
+      throw new Error('Incomplete exclusion flags for a descriptive record');
+    }
+  }
+}
+if (supplement.size !== 30) throw new Error('Unexpected descriptive study count');
+for (const [rows, expected] of [[Object.values(ceg.arms), 48], [Object.values(ceg.outcomes), 61], [ceg.edges, 30]]) {
+  if (rows.filter(descriptive).length !== expected || rows.some((r) => supplement.has(r.queue_id) !== descriptive(r))) {
+    throw new Error('Inconsistent descriptive scope across CEG layers');
+  }
+}
+for (const e of ceg.edges.filter(descriptive)) {
+  if (e.primary_certification_eligible !== false || e.cert_eligible !== false || e.relation !== 'scoping_qualification') {
+    throw new Error('Descriptive observations cannot support a decision');
+  }
+}
 function isWave6EdgeApprovalAuthorized(studyObj, edgeObj) {
   const sqid = String(studyObj?.queue_id ?? '');
   if (!WAVE6_PINNED_QIDS.has(sqid)) return true;
@@ -728,6 +750,19 @@ function parseNumber(val) {
 
 // Render human-readable, copyright-safe outcome wording with ZERO exposed [Structured ...] stubs
 function renderOutcomeText(o, pinSpan, gates) {
+  if (descriptive(o)) {
+    // Keep units, n, p and caveats together. Do not parse a free-text statistic.
+    const fields = [o.endpoint_name, o.timepoint, o.quantitative_summary];
+    if (!o.quantitative_summary || !o.endpoint_name || fields.some((v) => v != null && (typeof v !== 'string' || isRedacted(v)))) {
+      throw new Error('Descriptive outcome missing public wording');
+    }
+    if (o.direction !== 'descriptive_or_neutral' || !o.comparison_role || !Array.isArray(o.source_arm_ids)
+        || !o.source_arm_ids.length || o.source_arm_ids.some((id) => ceg.arms[id]?.queue_id !== o.queue_id)) {
+      throw new Error('Missing or invalid descriptive arm context');
+    }
+    const text = ['Descriptive only', ...fields.filter(Boolean)].join(' — ');
+    return { renderedOutcome: text + (o.requires_figure_digitization ? ' ' + FIGURE_WARNING : ''), summaryFallback: false };
+  }
   const epRaw = String(o.endpoint_name ?? '').trim();
   const qsRaw = String(o.quantitative_summary ?? '').trim();
   const compRaw = String(o.comparison_arms ?? '').trim();
@@ -754,12 +789,13 @@ function renderOutcomeText(o, pinSpan, gates) {
   if (o.comparator_value && !isStructuredStub(o.comparator_value)) numBits.push(`comparator: ${o.comparator_value}`);
   if (o.p_value_or_ci && !isStructuredStub(o.p_value_or_ci)) numBits.push(`stat: ${o.p_value_or_ci}`);
   if (o.n_summary && !isStructuredStub(o.n_summary)) numBits.push(`n: ${o.n_summary}`);
+  const summaryFallback = !numBits.length && Boolean(qsClean && qsClean !== epClean);
   if (numBits.length) bits.push(`[${numBits.join('; ')}]`);
-  else if (qsClean && qsClean !== epClean) bits.push(qsClean);
+  else if (summaryFallback) bits.push(qsClean);
   else if (compClean && !epClean) bits.push(`arms: ${compClean}`);
 
-  if (o.requires_figure_digitization) bits.push('(figure-only readout; requires digitization)');
-  return tidy(bits.join(' — '));
+  if (o.requires_figure_digitization) bits.push(FIGURE_WARNING);
+  return { renderedOutcome: tidy(bits.join(' — ')), summaryFallback };
 }
 
 function resolveArmContextText(qid, o) {
@@ -794,6 +830,7 @@ function resolveArmContextText(qid, o) {
 // ---------------------------------------------------------------------------------------------------------------
 const guardStats = { outcome_wording: 0, modifier_conditions: 0, variant_descriptions: 0, residual_wording: 0 };
 const findings = [];
+const indexOutcomes = new Map();
 const studyIndex = [];
 const studyRecordsByKey = new Map();
 const usedShardKeys = new Set();
@@ -822,6 +859,7 @@ function evaluateEdgeCertEligibility(studyObj, edgeObj, recClass) {
   const stagedHold = studyObj.dec124_certification_status === 'STAGED_TYPED_DELTA_PENDING_FULL_GRAPH_REBUILD';
   const wave6Authorized = isWave6EdgeApprovalAuthorized(studyObj, edgeObj);
   const reasons = [];
+  if (descriptive(studyObj) || descriptive(edgeObj)) reasons.push('descriptive_only');
   if (recClass !== 'empirical_primary_study') reasons.push(`non_empirical_record_class:${recClass}`);
   if (!sourceCegEligible) reasons.push('source_ceg_ineligible');
   if (edgeObj.cert_eligible === false) reasons.push('edge_cert_eligible_false');
@@ -863,6 +901,8 @@ for (const s of sortedStudies) {
   const studyTier = s.fidelity_tier ?? 'T5U_Unresolved_Species_or_Model';
   const url = studyUrl(s, canonKey);
 
+  const scopeOnly = descriptive(s);
+  const scopeFields = scopeOnly ? { evidence_use: 'descriptive_only', ranking: false, pooling: false } : {};
   const qArms = armsByQ.get(qid) ?? [];
   const qOuts = outcomesByQ.get(qid) ?? [];
   const qEdges = edgesByQ.get(qid) ?? [];
@@ -891,7 +931,7 @@ for (const s of sortedStudies) {
     const tgtGenes = curated ? new Set(curated.genes) : genesIn(rawTgt);
     edgeTargetGeneMap.set(e.edge_id, tgtGenes);
 
-    if (recordClass === 'empirical_primary_study') {
+    if (!scopeOnly && recordClass === 'empirical_primary_study') {
       // Do NOT synthesize causal "synergy" or "trade-off" claims from co-occurring blueprint tags.
       // Record multi-gate references honestly as non-causal topic coverage cross-references instead.
       const eGates = parseGatesToTests(e.target_gate_or_module ?? '');
@@ -918,7 +958,7 @@ for (const s of sortedStudies) {
 
   const ownFindings = [];
   const studyGenes = new Set(curated?.genes ?? []);
-  genesIn(title).forEach((g) => studyGenes.add(g));
+  if (!scopeOnly) genesIn(title).forEach((g) => studyGenes.add(g));
   const studyTests = new Set();
   const studyAreas = new Set();
 
@@ -958,7 +998,7 @@ for (const s of sortedStudies) {
     const provenanceVal = inferOutcomeProvenance(o, recordClass, outcomeTier, epClean, compClean);
     const isNonEmpiricalOutcome = provenanceVal !== 'empirical';
     // Strictly THIS outcome's own tested/measured genes (NEVER unioned from sibling outcomes!).
-    const outGenes = new Set([...(curated?.genes ?? []), ...genesIn(epClean, compClean, qsClean, armCtx)]);
+    const outGenes = scopeOnly ? new Set() : new Set([...(curated?.genes ?? []), ...genesIn(epClean, compClean, qsClean, armCtx)]);
     outGenes.forEach((g) => studyGenes.add(g));
 
     // Per-(outcome, edge) gene-specific polarity tuples (prevents cross-edge polarity bleed and sibling-outcome gene bleed!).
@@ -1002,7 +1042,7 @@ for (const s of sortedStudies) {
         assay_model_class: assayModelClass,
         evidence_scope_class: edgeEvidenceScopeClass,
       });
-      if (!isNonEmpiricalOutcome) {
+      if (!scopeOnly && !isNonEmpiricalOutcome) {
         const tgtGenes = edgeTargetGeneMap.get(e.edge_id) ?? new Set();
         let pairGenes;
         let pairScope;
@@ -1065,21 +1105,28 @@ for (const s of sortedStudies) {
     if (qHash) distinctQuoteDigests.add(qHash);
     else missingPrimaryDigestCount++;
 
-    const factorText = compClean ? compClean.split(/\s+vs\.?\s+|\s+versus\s+/i)[0].trim() : (o.focal_arm_id ?? tidy(o.outcome_id));
-    const comparatorText = compClean && /\s+vs\.?\s+|\s+versus\s+/i.test(compClean)
+    const factorText = scopeOnly ? epClean : compClean ? compClean.split(/\s+vs\.?\s+|\s+versus\s+/i)[0].trim() : (o.focal_arm_id ?? tidy(o.outcome_id));
+    const comparatorText = !scopeOnly && compClean && /\s+vs\.?\s+|\s+versus\s+/i.test(compClean)
       ? compClean.split(/\s+vs\.?\s+|\s+versus\s+/i).slice(1).join(' vs ').trim()
       : 'see study arms';
     const domain = (o.candidate_effector_topics?.[0] ?? (tests[0] ? `Test_${tests[0]}_Evidence` : 'General_Evidence')).replace(/^EFF:/, '');
     studyAreas.add(tidy(domain));
 
-    const renderedOutcome = renderOutcomeText(o, span, tests);
+    const { renderedOutcome, summaryFallback } = renderOutcomeText(o, span, tests);
+    const compact = outcomeView({
+      ...scopeFields, outcome: renderedOutcome, requires_figure_digitization: Boolean(o.requires_figure_digitization),
+      summary_fallback: summaryFallback, outcome_truncated: false,
+    }, 260);
+    if (scopeOnly && [o.n_summary, o.p_value_or_ci, o.intervention_value, o.comparator_value].some((v) => v != null && v !== '')) {
+      throw new Error('Detached statistic in a descriptive observation');
+    }
     const pv = parsePValue(o.p_value_or_ci);
     const statType = o.stat_type ?? 'unspecified';
     const compactStat = { type: statType, p: pv.p };
     const isMeanStat = MEAN_STAT_TYPES.has(statType);
     const tmVal = parseNumber(o.intervention_value);
     const cmVal = parseNumber(o.comparator_value);
-    const tnVal = parseNumber(o.n_summary);
+    // n_summary alone does not identify a treatment arm. Keep it in the display only.
     if (pv.p_relation && pv.p_relation !== '=' && pv.p_bound !== null) {
       compactStat.p_relation = pv.p_relation;
       compactStat.p_bound = pv.p_bound;
@@ -1094,7 +1141,6 @@ for (const s of sortedStudies) {
     const rawCv = o.comparator_value != null && !isRedacted(String(o.comparator_value)) ? String(o.comparator_value).trim() : '';
     if (rawIv && (!isMeanStat || tmVal === null)) compactStat.intervention_value = rawIv.slice(0, 120);
     if (rawCv && (!isMeanStat || cmVal === null)) compactStat.comparator_value = rawCv.slice(0, 120);
-    if (tnVal !== null) compactStat.treatment_n = tnVal;
     const comparatorVal = plainTests(tidy(comparatorText)).slice(0, 120);
     const sortedEdgeGenes = [...edgeGenes].sort();
     // Compact findings.jsonl entry (omits null/false/empty/default keys to minimize Worker V8 heap!)
@@ -1105,16 +1151,20 @@ for (const s of sortedStudies) {
       cite,
       factor: plainTests(tidy(factorText)).slice(0, 140) || oid,
       ...(comparatorVal && comparatorVal !== 'see study arms' ? { comparator: comparatorVal } : {}),
-      outcome: renderedOutcome.length > 260 ? renderedOutcome.slice(0, 257).trimEnd() + '…' : renderedOutcome,
+      ...scopeFields,
+      ...(scopeOnly ? { source_arm_ids: o.source_arm_ids, comparison_role: o.comparison_role } : {}),
+      outcome: compact.outcome,
+      ...(compact.outcome_truncated ? { outcome_truncated: true } : {}),
+      ...(summaryFallback ? { summary_fallback: true } : {}),
       domain,
       tests,
-      direction: DIRECTION_MAP[o.direction] ?? 'unknown',
+      direction: scopeOnly ? 'descriptive' : DIRECTION_MAP[o.direction] ?? 'unknown',
       ...(o.direction === 'unfavorable_or_toxic' ? { penalty: true } : {}),
       quote: null,
       quote_sha256: qHash,
       span,
       ...(table ? { table } : {}),
-      stat: compactStat,
+      stat: scopeOnly ? { type: 'descriptive', p: null } : compactStat,
       tier: studyTier,
       manuscript_tier: manuscriptTier,
       ...(assayModelClass ? { assay_model_class: assayModelClass } : {}),
@@ -1126,7 +1176,7 @@ for (const s of sortedStudies) {
       cert_eligible: primaryCertEligible,
       ...(outcomeTier !== studyTier ? { outcome_tier: outcomeTier } : {}),
       ...(provenanceVal !== 'empirical' ? { outcome_provenance: provenanceVal } : {}),
-      ...(o.requires_figure_digitization ? { requires_figure_digitization: true } : {}),
+      ...(compact.requires_figure_digitization ? { requires_figure_digitization: true } : {}),
       ...(primaryPolarity ? { blueprint_polarity: primaryPolarity } : {}),
       ...(edgeIds.length ? { edge_ids: edgeIds } : {}),
       ...(edgeQualifications.length ? { edge_qualifications: edgeQualifications } : {}),
@@ -1137,6 +1187,8 @@ for (const s of sortedStudies) {
       genes: [...outGenes].sort(),
     };
     findings.push(fObj);
+    // Preserve the previous indexing input. Display-only changes must not re-rank retrieval.
+    indexOutcomes.set(fObj.id, renderedOutcome.length > 260 ? renderedOutcome.slice(0, 257).trimEnd() + '…' : renderedOutcome);
     // Keep full self-describing shape inside per-study shard files (loaded one study at a time)
     ownFindings.push({
       ...fObj,
@@ -1154,7 +1206,8 @@ for (const s of sortedStudies) {
       cert_eligible: primaryCertEligible,
       edge_qualifications: edgeQualifications,
       outcome_provenance: provenanceVal,
-      requires_figure_digitization: Boolean(o.requires_figure_digitization),
+      requires_figure_digitization: compact.requires_figure_digitization,
+      outcome_truncated: false,
       outcome: renderedOutcome,
     });
   }
@@ -1197,14 +1250,16 @@ for (const s of sortedStudies) {
       ? a.edits_or_interventions.filter((x) => x && !isRedacted(String(x))).map((x) => String(x))
       : [];
     return {
+      ...(scopeOnly ? { variable_id: a.variable_id } : {}),
       arm_id: a.arm_id ?? String(a.variable_id ?? '').split(':').pop() ?? '',
       arm_label: rawLabel,
       label: rawLabel,
       arm_role: a.arm_role ?? null,
       causal_isolation: a.causal_isolation ?? null,
-      is_reference_control: classifyControlArm(a, qArms.length, rawLabel),
+      ...scopeFields,
+      is_reference_control: scopeOnly ? a.is_reference_control === true : classifyControlArm(a, qArms.length, rawLabel),
       sample_size_n: a.sample_size_n ?? null,
-      n_donors_or_animals: !isRedacted(a.n_donors_or_animals) && a.n_donors_or_animals ? String(a.n_donors_or_animals) : null,
+      n_donors_or_animals: !(scopeOnly && a.n_donors_or_animals === 'not reported') && !isRedacted(a.n_donors_or_animals) && a.n_donors_or_animals ? String(a.n_donors_or_animals) : null,
       cell_system: !isRedacted(s.species_and_model) && s.species_and_model
         ? String(s.species_and_model)
         : (!isRedacted(s.biological_model) && s.biological_model ? String(s.biological_model) : (TIERS[studyTier] ?? tidy(studyTier))),
@@ -1223,6 +1278,7 @@ for (const s of sortedStudies) {
     const mechTier = firstCited?.manuscript_tier ?? studyTier;
     const mechAssayClass = firstCited?.assay_model_class ?? firstCited?.outcome_context_override?.assay_model_class ?? s.assay_model_class ?? null;
     return {
+      ...scopeFields,
       from: e.edge_id,
       relation: e.relation,
       to: cleanTgt,
@@ -1251,6 +1307,7 @@ for (const s of sortedStudies) {
   const studyRecord = {
     schema: 'openislet-ceg-study/1',
     study_metadata: {
+      ...scopeFields,
       pmid: canonKey,
       queue_id: qid,
       id_type: normalizedIdType,
@@ -1276,6 +1333,8 @@ for (const s of sortedStudies) {
     arms: sanitizedArms,
     outcomes: ownFindings.map((f) => ({
       id: f.id,
+      ...scopeFields,
+      ...(scopeOnly ? { source_arm_ids: f.source_arm_ids, comparison_role: f.comparison_role } : {}),
       outcome: f.outcome,
       factor: f.factor,
       comparator: f.comparator,
@@ -1293,6 +1352,7 @@ for (const s of sortedStudies) {
       edge_qualifications: f.edge_qualifications ?? [],
       outcome_provenance: f.outcome_provenance,
       requires_figure_digitization: f.requires_figure_digitization,
+      ...(f.summary_fallback ? { summary_fallback: true } : {}),
       blueprint_polarity: f.blueprint_polarity,
       edge_ids: f.edge_ids,
       ...(f.edge_attributions ? { edge_attributions: f.edge_attributions } : {}),
@@ -1326,6 +1386,7 @@ for (const s of sortedStudies) {
     id_type: normalizedIdType,
     id_value: String(s.id_value ?? canonKey),
     shard_key: shard,
+    ...scopeFields,
     record_class: recordClass,
     has_human_outcomes: hasHumanOutcomes,
     title,
@@ -1391,7 +1452,7 @@ mini.addAll([
     id: `F:${f.id}`,
     factor: cleanForSearch(f.factor, 100),
     comparator: cleanForSearch(f.comparator, 80),
-    outcome: cleanForSearch(f.outcome, 160),
+    outcome: cleanForSearch(indexOutcomes.get(f.id), 160),
     quote: '',
     genes: f.genes.join(' '),
     tests: f.tests.join(' '),

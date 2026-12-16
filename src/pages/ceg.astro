@@ -21,34 +21,30 @@ const benefits = [
     Visual: Keep,
     k: '1 · Keeps the details',
     t: 'Groups, doses and units stay attached',
-    d: 'See which groups were compared, how many took part and where to find the result in the paper, whenever the authors report those details.',
+    d: 'Look up the groups, sample sizes and source locations that the record includes. Check the paper for missing details.',
   },
   {
     Visual: Lanes,
     k: '2 · Shows why studies differ',
     t: 'Different settings stay separate',
-    d: 'Cells in a dish, a mouse graft, donated human tissue and a clinical trial are never collapsed onto one scale. Disagreement across settings stays visible as biology, not noise.',
+    d: 'Results from cells, animals and clinical studies stay separate. You can see where the evidence comes from before deciding whether it applies.',
   },
   {
     Visual: Gate,
     k: '3 · Explore freely, check at save',
-    t: 'Free thinking, strict checking',
-    d: 'An AI assistant can brainstorm, compare mechanisms and propose ideas freely in chat. Only records saved to the shared graph must pass deterministic software checks.',
+    t: 'Check the record and its source',
+    d: 'The verifier checks the structure of a record. A reviewer still needs to check the original paper, including what each number means.',
   },
 ];
 
-const quickstart = `# clone the open repository (needs Python 3.9 or newer, zero external packages)
+const quickstart = `# Run the v3.9 demonstration with Python 3.12
 git clone https://github.com/openislet/ceg.git
 cd ceg
 
-# verify a standalone JSON package directly with the reference verifier CLI
-python3 -B ceg_reference.py verify examples/minimal_valid_package.json
+# Check a synthetic example and inspect the diagnostics
+python3 -B ceg_reference.py verify examples/pinned_example.json
 
-# run worked examples across antifibrotic drugs, exercise physiology and type 1 diabetes
-python3 -B domain_vignettes.py --domain both
-python3 -B domain_vignettes.py --domain t1d_islet_replacement
-
-# run the 1,931-case synthetic benchmark and the 12-study PubMed evaluation
+# Run the synthetic benchmark and the PubMed evaluation
 python3 -B ceg_synthetic_benchmark.py
 python3 -B ceg_real_text_evaluation.py`;
 ---
@@ -62,7 +58,7 @@ python3 -B ceg_real_text_evaluation.py`;
     Two studies can reach opposite results and both be right. The graph keeps the dose, setting and measurements with each finding so people and AI can see why.
     <Fragment slot="actions">
       <a class="btn btn--light" href="#compare">Compare two studies ↓</a>
-      <a href="/ceg/context-evidence-graph.pdf" download>Download the paper (PDF)</a>
+      <a href="/ceg/context-evidence-graph.pdf" download>Download the v3.9 paper (PDF)</a>
       <a href={cegRepo} rel="noopener">Code on GitHub →</a>
     </Fragment>
     <aside class="graph-total" slot="aside" aria-labelledby="corpus">
@@ -112,7 +108,7 @@ python3 -B ceg_real_text_evaluation.py`;
       <p class="eyebrow">How to use it</p>
       <h2 class="h2 sec__h">Build or query a Context–Evidence Graph in any field</h2>
       <p class="lead sec__lead">
-        Nothing in the method is specific to diabetes or biology. The same five-part graph and six commit checks work for oncology, cardiology, ecology, materials science, clinical trials or machine-learning benchmarks.
+        The examples below show how to keep a finding tied to the people or materials studied, the comparison and the setting.
       </p>
 
       <div class="steps">
@@ -128,15 +124,15 @@ python3 -B ceg_real_text_evaluation.py`;
         </div>
         <div class="card step">
           <span class="chip chip--ink">Step 3</span>
-          <h3>Check every saved record with the verifier</h3>
-          <p class="pretty">Explore freely in an AI chat window, then pass candidate commits through <span class="mono">ceg_reference.py</span>. The verifier rejects incompatible units, orphaned arms, inadmissible context leaps, altered edit logs or missing source pins before anything enters the shared graph.</p>
+          <h3>Check the saved record</h3>
+          <p class="pretty">Run the verifier on the structured record. It can flag inconsistent units or a missing study group. Then check the source to see whether the result answers your question.</p>
         </div>
       </div>
 
       <div class="quickstart" id="verifier">
         <h3 class="h3">Try the standalone Python package</h3>
         <p class="quickstart__p pretty">
-          The reference verifier (<span class="mono">ceg_reference.py</span>) uses only the Python 3 standard library. Clone the repository to run three worked examples, the 1,931-case synthetic benchmark and the 12-study PubMed evaluation, or adapt the schema and prompt templates in <span class="mono">HOW-TO-USE-CEG.md</span> to a new corpus.
+          Version 3.9 separates recorded evidence from commentary. The example uses only the Python standard library. The repository explains how to export the structured view and check the file against a trusted copy.
         </p>
         <CopyBox text={quickstart} label="Run the verifier" buttonLabel="Copy commands" />
       </div>
@@ -150,14 +146,14 @@ python3 -B ceg_real_text_evaluation.py`;
       <h2 class="h2 sec__h">Paper, open code and a {n(c.cegStudies)}-record working example</h2>
       <div class="pair">
         <div class="card pair__card">
-          <p class="kicker">Method paper &amp; reference code</p>
+          <p class="kicker">Method paper v3.9 &amp; reference code</p>
           <h3 class="h3">Context–Evidence Graph (CEG): In-Context Multi-Study Scientific Synthesis with Large Language Models</h3>
           <p class="pretty">
-            Defines the typed evidence hypergraph, product partial-order context transfer, unit and Unicode checks, reversible JSONPatch curation ledgers, synthetic and PubMed benchmarks, and an explore-freely / verify-at-commit workflow for long-context language models.
+            The paper explains what the software checks and where it can miss misleading wording. Its historical example covers a smaller set of records than the current graph. The example verifier and the search tool use different formats.
           </p>
-          <p class="pair__meta">Manuscript &amp; data: CC BY 4.0 · Reference verifier &amp; scripts: Apache 2.0</p>
+          <p class="pair__meta">Paper and OpenIslet records · CC BY 4.0 · Code · Apache 2.0. Third-party material keeps its own terms.</p>
           <div class="pair__links">
-            <a class="btn btn--primary" href="/ceg/context-evidence-graph.pdf" download>Download PDF</a>
+            <a class="btn btn--primary" href="/ceg/context-evidence-graph.pdf" download>Download v3.9 PDF</a>
             <a class="textlink" href={cegRepo} rel="noopener">View code on GitHub →</a>
           </div>
         </div>
@@ -166,9 +162,9 @@ python3 -B ceg_real_text_evaluation.py`;
           <p class="kicker">Live corpus in type 1 diabetes</p>
           <h3 class="h3">{n(c.cegStudies)} typed evidence records mapped for the Islet-1 blueprint</h3>
           <p class="pretty">
-            OpenIslet’s Type 1 Diabetes Context–Evidence Graph maps {n(c.cegStudies)} typed evidence records ({n(c.cegEmpiricalStudies)} primary empirical studies plus {n(c.cegNonEmpiricalStudies)} non-empirical or duplicate records across six classes), {n(c.cegArms)} experimental and control groups, {n(c.cegOutcomes)} structured outcomes and {n(c.cegLinks)} links to blueprint checkpoints, screened from {n(c.cegScreened)} candidate records. Abstract-only or older source packets may carry coarse section/abstract pins or omit unreported sample sizes. Anyone can query it through an AI assistant or download the full JSON file.
+            The graph includes {n(c.cegEmpiricalStudies)} primary studies and {n(c.cegNonEmpiricalStudies)} other records. It covers {n(c.cegArms)} groups, {n(c.cegOutcomes)} outcomes and {n(c.cegLinks)} links to blueprint checks. The added clinical observations provide context only. They do not change the design scores or the model’s estimates.
           </p>
-          <p class="pair__meta">JSON · {graphSize} MB · CC BY 4.0 · Blueprint {release.version}</p>
+          <p class="pair__meta">JSON · {graphSize} MB · OpenIslet records under CC BY 4.0 · Blueprint {release.version}</p>
           <div class="pair__links">
             <a class="btn btn--quiet" href={`/downloads/${graphPath}`} download>Download the T1D graph</a>
             <a class="textlink" href="/blueprint#data">All blueprint files →</a>

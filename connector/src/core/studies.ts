@@ -1,6 +1,7 @@
 // One study's record, and the findings for and against a gene.
 import type { Bundle } from './bundle';
 import { formatStudyId } from './render';
+import { outcomeView } from './outcome-view.mjs';
 import { type BriefFinding, briefFinding, isHumanTier, normalisePmid, resolveGene, searchStudies, tierPlain, tierRank } from './search';
 import { clip, tidy } from './text';
 import type { CrossTestCoverage, Direction, EdgeAttribution, EdgeQualification, Finding, Tradeoff } from './types';
@@ -16,6 +17,11 @@ export const directionWords: Record<Direction, string> = {
 };
 
 export interface FullFinding {
+  evidence_use?: 'descriptive_only';
+  source_arm_ids?: string[];
+  comparison_role?: string;
+  ranking?: false;
+  pooling?: false;
   id: string;
   tests: string[];
   what_was_changed: string;
@@ -37,6 +43,8 @@ export interface FullFinding {
   edge_qualifications?: EdgeQualification[];
   outcome_provenance: string;
   requires_figure_digitization: boolean;
+  outcome_truncated: boolean;
+  summary_fallback: boolean;
   quote: string | null;
   quote_withheld: boolean;
   quote_sha256: string | null;
@@ -47,7 +55,14 @@ export interface FullFinding {
 
 const MEAN_STAT_TYPES = new Set(['mean_sem', 'mean_sd', 'mean_unspecified_spread']);
 
-function fullFinding(f: Finding, fullOutcomeText?: string): FullFinding {
+function fullFinding(f: Finding, shard?: Record<string, unknown>): FullFinding {
+  const view = outcomeView({
+    evidence_use: f.evidence_use,
+    outcome: typeof shard?.outcome === 'string' && shard.outcome.trim() ? shard.outcome : f.outcome,
+    outcome_truncated: typeof shard?.outcome === 'string' && shard.outcome.trim() ? shard.outcome_truncated === true : f.outcome_truncated,
+    requires_figure_digitization: f.requires_figure_digitization || shard?.requires_figure_digitization === true,
+    summary_fallback: f.summary_fallback || shard?.summary_fallback === true,
+  }, Infinity);
   const stats: Record<string, string | number> = {};
   const s = f.stat;
   if (s.type && s.type !== 'unspecified' && s.type !== 'qualitative_statement') stats.statistic_type = tidy(s.type);
@@ -73,10 +88,11 @@ function fullFinding(f: Finding, fullOutcomeText?: string): FullFinding {
     id: f.id,
     tests: f.tests,
     what_was_changed: f.factor,
-    compared_with: f.comparator ?? 'see study arms',
-    outcome: fullOutcomeText ?? f.outcome,
+    compared_with: f.evidence_use === 'descriptive_only' ? 'see the observation in context' : f.comparator ?? 'see study arms',
+    ...view,
+    ...(f.evidence_use ? { source_arm_ids: f.source_arm_ids, comparison_role: f.comparison_role } : {}),
     area: tidy(f.domain),
-    result: directionWords[f.direction] ?? directionWords.unknown,
+    result: f.evidence_use === 'descriptive_only' ? 'descriptive only' : view.summary_fallback ? 'summary only, verify at source' : directionWords[f.direction] ?? directionWords.unknown,
     direction: f.direction,
     evidence_level: tierPlain(effTier),
     outcome_tier: effTier,
@@ -90,7 +106,6 @@ function fullFinding(f: Finding, fullOutcomeText?: string): FullFinding {
     cert_eligible: Boolean(f.cert_eligible),
     edge_qualifications: f.edge_qualifications ?? [],
     outcome_provenance: f.outcome_provenance ?? 'empirical',
-    requires_figure_digitization: Boolean(f.requires_figure_digitization),
     quote: f.quote,
     quote_withheld: f.quote === null,
     quote_sha256: f.quote_sha256,
@@ -186,10 +201,10 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
   }
   const own = (await bundle.findingsByPmid()).get(pmid) ?? [];
   // Overlay full untruncated outcome wording already stored in studies/<shard>.json (avoids 260-char snippet truncation in detailed get_study responses).
-  const fullOutcomeById = new Map<string, string>();
+  const fullOutcomeById = new Map<string, Record<string, unknown>>();
   for (const so of (file.outcomes ?? []) as Record<string, unknown>[]) {
-    if (typeof so?.id === 'string' && typeof so?.outcome === 'string' && so.outcome.trim()) {
-      fullOutcomeById.set(so.id, so.outcome);
+    if (typeof so?.id === 'string') {
+      fullOutcomeById.set(so.id, so);
     }
   }
   const findings = applyQuoteCeiling(
@@ -225,7 +240,7 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
       }
     }
     return {
-      id: a.arm_id,
+      id: a.variable_id ?? a.arm_id,
       label: a.arm_label ?? a.label ?? a.arm_id,
       arm_role: a.arm_role ?? null,
       is_control: Boolean(a.is_reference_control),
@@ -253,6 +268,7 @@ export async function getStudy(bundle: Bundle, input: string): Promise<StudyAnsw
     to: tidy(e.downstream_node ?? e.to ?? ''),
   }));
   const notes: string[] = [];
+  if (findings.some((f) => f.evidence_use === 'descriptive_only')) notes.push('These observations provide context only. They are excluded from scoring, pooling and certification.');
   if (entry.kind === 'citation_only') {
     const subPmid = file.study_metadata?.subordinate_followup_to_pmid;
     const subClause = subPmid
@@ -439,6 +455,7 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
   };
   const named = findings.filter((f) => {
     const st = byPmid.get(f.pmid);
+    if (f.evidence_use === 'descriptive_only') return false;
     if (!st || st.kind !== 'study' || st.source_text_type === 'Metadata_Only') return false;
     if (st.record_class && st.record_class !== 'empirical_primary_study') return false;
     if (f.outcome_provenance && NON_EMPIRICAL_PROVENANCE.has(f.outcome_provenance)) return false;

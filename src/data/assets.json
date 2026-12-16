@@ -428,7 +428,7 @@
     "path": "data/extracted/context_evidence_graph_v1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "{{cegStudies}} typed evidence records ({{cegEmpiricalStudies}} primary empirical studies plus {{cegNonEmpiricalStudies}} non-empirical or duplicate records across six classes and the canonical 8-tier fidelity taxonomy), {{cegArms}} experimental and control groups, {{cegOutcomes}} structured outcomes and {{cegLinks}} links to blueprint checkpoints, screened from {{cegScreened}} candidate records. Sole live evidence database for OpenIslet MCP tools.",
+    "what": "{{cegStudies}} evidence records including {{cegEmpiricalStudies}} primary studies, {{cegArms}} groups, {{cegOutcomes}} outcomes and {{cegLinks}} links to blueprint checks. New descriptive records add context only and do not change the scoring set.",
     "for": "Scientists and developers"
   },
   {
