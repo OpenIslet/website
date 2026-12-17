@@ -106,7 +106,7 @@
   "scripts/verify_stage0_master_gate_topology.py": 260859,
   "scripts/build_blueprint_spec_registry.py": 62135,
   "schemas/extraction_schema_v0.2.json": 47926,
-  "manifest.json": 404723,
+  "manifest.json": 404722,
   "data/constructs/islet1_scenario_a_constructs_v0.7.0.fasta": 17196,
   "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta": 25802,
   "data/constructs/islet1_design_y_wildcard_comparators_v0.8.0.fasta": 36355,
