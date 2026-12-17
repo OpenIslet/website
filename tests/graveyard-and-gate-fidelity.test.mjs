@@ -152,3 +152,19 @@ test('exact 44-rule Idea Graveyard count parity across idea_graveyard_v0.5.json,
     }
   }
 });
+
+test('Graveyard safety coverage and historical comparator scope', () => {
+  const cards = readJson('src/data/graveyard.json');
+  const safety = cards.find((row) => row.id === 'GY-002');
+  const compatibility = cards.find((row) => row.id === 'GY-026');
+  for (const text of [safety.why, read('connector/src/core/graveyard.ts')]) {
+    assert.match(text, /Complete coverage across relevant cell states has not been demonstrated/);
+    assert.doesNotMatch(text, /100% resistant|stay silent in immature/i);
+  }
+  assert.doesNotMatch(safety.idea, /mature-beta-only/);
+  assert.doesNotMatch(compatibility.instead, /exclusively with OpenIslet/);
+  assert.match(compatibility.instead, /IIP-0032.*AAVS1-iCasp9.*historical comparator/);
+  assert.match(compatibility.instead, /Arms B and X use TBP::iCasp9/);
+  assert.match(compatibility.instead, /compatibility hold.*remains in place/);
+  assert.match(compatibility.why, /DEC-136/);
+});

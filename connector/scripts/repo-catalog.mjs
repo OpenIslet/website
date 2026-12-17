@@ -327,7 +327,7 @@ function chunkJson(text, fileName) {
       const entries = Object.entries(value);
       if (entries.length > 1) {
         // Pack small sibling scalar/object keys together; emit strictly resolvable RFC 6901 pointer (child or parent container)
-        let smallObj = {};
+        let smallObj = Object.create(null);
         let smallKeys = [];
         let smallBytes = 64;
         const flushSmall = () => {
@@ -338,7 +338,7 @@ function chunkJson(text, fileName) {
             ? `${pointer}/${escapeJsonPointer(smallKeys[0])}`
             : `${displayPtr} (${smallKeys[0]}..${smallKeys[smallKeys.length - 1]})`;
           const sliceKeys = single ? undefined : [...smallKeys];
-          const body = `// RFC 6901 JSON Pointer: ${rfcPtr === '' ? '"" (root)' : rfcPtr}${sliceKeys ? ` · keys ${smallKeys[0]}..${smallKeys[smallKeys.length - 1]}` : ''}\n` + JSON.stringify(smallObj, null, 2);
+          const body = `// RFC 6901 JSON Pointer: ${rfcPtr === '' ? '"" (root)' : rfcPtr}${sliceKeys ? ` · keys ${smallKeys[0]}..${smallKeys[smallKeys.length - 1]}` : ''}\n` + JSON.stringify(single ? smallObj[smallKeys[0]] : smallObj, null, 2);
           if (utf8Bytes(body) <= MAX_CHUNK_BYTES) {
             chunks.push({
               locator: rfcPtr,
@@ -352,7 +352,7 @@ function chunkJson(text, fileName) {
           } else {
             chunks.push(...splitByBytes(body, rfcPtr, label, 1, { preserveLocator: true, locator_label: label, ...(sliceKeys ? { slice_keys: sliceKeys } : {}) }));
           }
-          smallObj = {};
+          smallObj = Object.create(null);
           smallKeys = [];
           smallBytes = 64;
         };

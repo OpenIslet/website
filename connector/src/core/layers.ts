@@ -20,7 +20,7 @@ const INTRO: Record<Layer, { name: string; plain: (c: Record<string, number | nu
   proteins: {
     name: 'The protein layer (layer 3 of 5)',
     plain: (c) =>
-      `Replays reference-coordinate geometry from ${c.experimentalStructures ?? 'unavailable'} pinned experimental structures and ${c.predictedStructures ?? 'unavailable'} AlphaFold models across ${c.proteinPairs ?? 'unavailable'} core protein pairs, supplemented by a 13-structure peptide-bound HLA-E crystal survey, four cytokine/death-receptor crystal checks, four PVR/HLA-G1 crystal coordinate audits, soluble complement CFH–C3b–Factor I crystal audits (2WII and 5O32, strictly structural plausibility checks rather than membrane-fusion efficacy), biomaterial catalase/cuff structural and bioconjugation audits, product-scoped 5/5 vs 6/6 functional requirement resolution, 1NW9/1JXQ insertion-code clash reconciliation, soluble receptor-affinity reconciliations and non-gating CC-BY-4.0 AlphaMissense v3 variant provenance. Reference compatibility does not establish engineered-product folding, receptor selectivity, immune protection, clonal safety or pan-allelic function.`,
+      `The experimental inventory (${c.experimentalStructures ?? 'unavailable'} structures) has five complexes for three pairs (3CDG, 2JJS, 4CMM, 4KJY, 4ZQK), three partial references (1MHE and 3BZE without receptor, 1IAU with inhibitor) and seven ancillary references (1EFX, 1IM9, 1BL4, 1JXQ, 1NW9, 2WII, 5O32). For SERPINB9 and granzyme B, ${c.predictedStructures ?? 'unavailable'} AlphaFold models represent individual proteins. No solved complex is claimed for this pair. Separate surveys have their own overlapping inventories, including a 13-structure peptide-bound HLA-E crystal survey, four cytokine/death-receptor crystal checks, four PVR/HLA-G1 crystal coordinate audits, soluble complement CFH–C3b–Factor I crystal audits (2WII and 5O32, strictly structural plausibility checks rather than membrane-fusion efficacy), biomaterial catalase/cuff structural and bioconjugation audits, product-scoped 5/5 vs 6/6 functional requirement resolution, 1NW9/1JXQ insertion-code clash reconciliation, soluble receptor-affinity reconciliations and non-gating CC-BY-4.0 AlphaMissense v3 variant provenance. Reference compatibility does not establish engineered-product folding, receptor selectivity, immune protection, clonal safety or pan-allelic function.`,
   },
   tissue: {
     name: 'The tissue layer (layer 4 of 5)',
@@ -34,6 +34,10 @@ const INTRO: Record<Layer, { name: string; plain: (c: Record<string, number | nu
 };
 
 const SURVIVAL_KEYS = /survival/i;
+// The patient model repeats percentages in narrative notes and in a
+// sensitivity analysis. Filter those sources before resolving item prefixes.
+// An equal-valued utility in a separate column is still a utility.
+const PATIENT_KEYS = /survival|provenance_note|scope.*note|clinical_interpretation|moderate_share_sensitivity|competing_risks_baseline_provenance/i;
 const RANK_KEYS = /composite|rank/i;
 
 /** Removes every entry whose name matches, at any depth, and counts them. */
@@ -43,8 +47,8 @@ function strip(value: any, pattern: RegExp, counter: { n: number }): any {
   if (value && typeof value === 'object') {
     return Object.fromEntries(
       Object.entries(value)
-        .filter(([k]) => {
-          const drop = pattern.test(k);
+        .filter(([k, v]) => {
+          const drop = pattern.test(k) || (pattern === PATIENT_KEYS && typeof v === 'string' && /surviv(?:al|ing|ed)/i.test(v));
           if (drop) counter.n++;
           return !drop;
         })
@@ -90,13 +94,13 @@ export async function layerAtlas(bundle: Bundle, cfg: Config, opts: { layer: Lay
   let shown = atlas;
   const survival = { n: 0 };
   const ranks = { n: 0 };
-  if (!cfg.simulatedSurvival) shown = strip(shown, SURVIVAL_KEYS, survival);
+  if (!cfg.simulatedSurvival) shown = strip(shown, layer === 'patient' ? PATIENT_KEYS : SURVIVAL_KEYS, survival);
   if (!cfg.scenarioScores) shown = strip(shown, RANK_KEYS, ranks);
   if (survival.n) notes.push('The simulated "5-year survival" percentages in this layer are held back by the switch SHOW_SIMULATED_SURVIVAL. They come from a scenario simulation, not from patients, and must not be read as the chance of success for anyone.');
   if (ranks.n) notes.push('Scenario scores are switched off in this connector for now, so ranking figures are left out.');
   const intro = INTRO[layer];
-  const scope = layer === 'patient' ? (atlas.part_b_personalized_patient_compiler_and_10k_population_trial?.model_classification_and_scope_note_sol_v80_10 as string | undefined) : undefined;
-  const evidenceClass = atlas.evidence_class as string | undefined;
+  const scope = layer === 'patient' ? !cfg.simulatedSurvival ? 'The simulation figures are held back.' : (shown.part_b_personalized_patient_compiler_and_10k_population_trial?.model_classification_and_scope_note_sol_v80_10 as string | undefined) : undefined;
+  const evidenceClass = shown.evidence_class as string | undefined;
 
   const head =
     md.h(1, intro.name) +
@@ -116,7 +120,7 @@ export async function layerAtlas(bundle: Bundle, cfg: Config, opts: { layer: Lay
     return {
       summary: `${intro.name}. ${intro.plain(release.counts, release.source_ceg_sha256)}`,
       body,
-      data: { layer, status: atlas.status, evidence_class: evidenceClass ?? null, scope_note: scope ?? null, items: Object.keys(shown), layer_summary: shown.summary ?? null },
+      data: { layer, status: shown.status, evidence_class: evidenceClass ?? null, scope_note: scope ?? null, items: Object.keys(shown), layer_summary: shown.summary ?? null },
       notes: [...notes, 'These are computer analyses. None has been tested in the lab.'],
     };
   }

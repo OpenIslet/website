@@ -165,6 +165,9 @@ test('release.json counts, blueprint-spec.md dual-track table, and built starter
   assert.equal(release.publishedDesignsTotal, rc.published_designs_total);
   assert.equal(release.draftRevision, registry.versioning.draft_revision);
   assert.equal(release.lastUpdated, registry.versioning.last_updated);
+  assert.equal(release.latestIip, registry.versioning.latest_iip);
+  assert.equal(release.latestDecision, registry.versioning.latest_decision);
+  assert.notEqual(release.draftRevision, release.version, 'the release family cannot replace the draft revision');
 
   const specMd = read('src/content/blueprint-spec.md');
   const requiredOddsTokens = [
@@ -194,6 +197,16 @@ test('release.json counts, blueprint-spec.md dual-track table, and built starter
   }
   if (existsSync(starterPath)) {
     const pack = readFileSync(starterPath, 'utf8');
+    const updated = new Intl.DateTimeFormat('en-GB', {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+    }).format(new Date(release.lastUpdated + 'T00:00:00Z'));
+    const drawer = read('dist/blueprint/index.html').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const packSummary = pack.split('## How to use this pack')[0];
+    const drawerSummary = drawer.split('Unified specification · ')[1]?.slice(0, 250) ?? '';
+    for (const value of [release.draftRevision, release.latestIip, release.latestDecision, updated]) {
+      assert.ok(packSummary.includes(value), 'Starter pack revision missing ' + value);
+      assert.ok(drawerSummary.includes(value), 'Blueprint drawer revision missing ' + value);
+    }
     for (const tok of ['73.52%', '72.42%', '73.05%', '73.20%', '54.12%', '50.78%', '63.71%', '61.88%', '66.87%', '64.18%', '67.20%']) {
       assert.ok(pack.includes(tok), `dist/openislet-starter-pack.md missing dual-track odds value ${tok}`);
     }

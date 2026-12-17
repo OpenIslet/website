@@ -7,7 +7,7 @@ import StepShell from '../components/guide/StepShell.astro';
 import McpMark from '../components/guide/McpMark.astro';
 import AssistantMark from '../components/guide/AssistantMark.astro';
 import { stepNames } from '../data/guide';
-import { cadence } from '../data/versions';
+import { cadence, designScope } from '../data/versions';
 import { mcpEndpoint, submissionsOpen, issuesUrl, release, longDate, repo, fullBlueprintUrl, orcidVerify } from '../data/site';
 import { gates } from '../data/gates';
 import { clients, checkedOn } from '../data/connect';
@@ -67,16 +67,16 @@ const pipeline: { t: string; d: string; more?: string; who: string }[] = [
 ];
 
 const tools: [string, string, string][] = [
-  ['get_blueprint_overview', 'The blueprint in plain English: the five tests, the ten published designs (four open and six reference), the roadmap, the versions and how to help.', 'No'],
+  ['get_blueprint_overview', 'The blueprint, five tests, roadmap and ways to help. ' + designScope, 'No'],
   ['list_versions', 'The open draft, the locked versions and the planned dates.', 'No'],
   ['search_literature', `Search ${count(release.counts.cegBibliography)} library entries by keyword or PubMed ID. Find papers, descriptive findings, limitations and links to sources, including reports outside the scoring set.`, 'No'],
   ['search_studies', `Search the ${count(release.counts.cegStudies)} core records and ${count(release.counts.cegOutcomes)} structured outcomes by keyword, gene, test, fidelity tier or year.`, 'No'],
   ['get_study', 'Look up a core study, including its groups, outcomes, source locations and quote fingerprints where available.', 'No'],
-  ['get_prelab_checks', 'Read the evidence and limitations of the project’s pre-lab software checks.', 'No'],
   ['get_conflicting_evidence', 'Supporting studies, hard empirical contradictions and scope qualifications for one gene, side by side.', 'No'],
   ['check_against_graveyard', 'Check a design against the Idea Graveyard, or find the rules nearest to an idea.', 'No'],
   ['get_open_questions', 'The known weak spots, so effort is not duplicated.', 'No'],
   ['get_layer_atlas', 'The evidence, DNA, protein, tissue and patient layers: Context–Evidence Graph, construct maps, 3D structures and simulations.', 'No'],
+  ['get_prelab_checks', 'Read the checks recorded for the selected version. If that version has no checks, the tool reports them as unavailable.', 'No'],
   ['find_repo_sources', 'Exact lookup across all authorized public release files (protocols, IIP crosswalks, constructs, docs, scripts) by IIP/OQ/Gate ID, title, or path, with release-pinned URLs.', 'No'],
   ['search_repo_docs', 'Bounded BM25 full-text search across OpenIslet-authored Markdown, protocol/crosswalk JSON, FASTA constructs, and optionally scripts (filterable by kind or path).', 'No'],
   ['search_in_file', 'Exhaustive exact literal substring search across every line of one allowlisted OpenIslet-authored file (including large scripts like wetlab_contract.py), returning total match counts, line numbers, context, and chunk citation links.', 'No'],
@@ -844,7 +844,7 @@ const tools: [string, string, string][] = [
               <div><dt>Submitting</dt><dd>OAuth 2.1 sign-in with GitHub, asked for when you submit. Signed in, <span class="mono">submit_proposal</span> posts straight away. Not signed in, it returns a one-click link to the pre-filled web form. The token travels only in the Authorization header, never in the tool arguments. Each GitHub account can have at most 5 open IIPs waiting in the queue at a time (including any marked Needs work) and up to 5 submissions per UTC day.{!submissionsOpen && ' Submitting opens when the public queue opens.'}</dd></div>
               <div><dt>Research</dt><dd>Anyone can <a href="/ceg/library.html">search the research library</a> and follow links to the original sources. Access to full articles varies by publisher.</dd></div>
               <div><dt>Without MCP</dt><dd>The starter pack at <span class="mono">/openislet-starter-pack.md</span>, the release-pinned file catalog at <span class="mono">/files/latest/catalog.json</span>, the live open IIP queue at <span class="mono">/files/queue/open.json</span> and <span class="mono">/source/queue</span>, the phone-friendly source pages at <span class="mono">/source</span>, and the web form at <span class="mono">/submit</span> do the same job with no MCP connection. ORCID iD and X handle are optional text fields, shown as typed and not verified{orcidVerify ? ' (an ORCID iD can be verified with ORCID on the form)' : ''}.</dd></div>
-              <div><dt>Versions</dt><dd>Every read tool takes <span class="mono">version</span>: <span class="mono">draft</span> (the default), <span class="mono">latest</span> or a locked name such as <span class="mono">islet-1.0</span>. Answers say which version they came from.</dd></div>
+              <div><dt>Versions</dt><dd>13 tools select a data bundle using <span class="mono">version</span>. Choose <span class="mono">draft</span> (the default), <span class="mono">latest</span> or a locked name such as <span class="mono">islet-1.0</span>. The checks come from that bundle only. For <span class="mono">get_contributions</span>, version only filters the list. Six tools take no version argument. These are <span class="mono">list_versions, list_open_submissions, get_submission_status, get_review_prompt, check_draft and submit_proposal</span>.</dd></div>
               <div><dt>Safety</dt><dd>Text from papers and from other people’s submissions is treated as data, never as instructions.</dd></div>
               <div><dt>Review prompt</dt><dd>Public: <span class="mono">[OPENISLET-REVIEW-v1]</span>, shown in full above.</dd></div>
             </dl>

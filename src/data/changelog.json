@@ -11,7 +11,11 @@
       },
       {
         "kind": "changed",
-        "text": "Incorporated all blind-review refinements: disclosed 93.9% log-risk uplift transfer vs literal 90%, fixed-home pairwise counterexamples (79.31%), live-80% innate hold sensitivity (79.95%), authoritative stage-home checks, and 10 cached PubMed citations."
+        "text": "The 0.90 log-risk exponent transfers 93.91% of Lead’s assumed gain. Fixed routes can score 79.31%. The 80.42% WM-PW bound needs full 6×6 routing and whole-mask product pairs. Added route checks and 10 PubMed citations."
+      },
+      {
+        "kind": "changed",
+        "text": "In deterministic stress cases at stricter coupling (phi_inc = 0.50), 2/39 pass all three checks against 39/39 at phi_inc = 0.25. Holding two innate scores at 80% gives Lead 79.95% with fixed routes."
       }
     ],
     "contribution": "IIP-0085"

@@ -8,7 +8,7 @@ const labels: Record<string, { name: string; sub: (edits: number, baseEdits: num
   X: { name: 'Design X', sub: (k, b) => `${k} gene edits, ${b} base edit`, reference: false },
   B: { name: 'Design B', sub: (k, b) => `${k} gene edits, ${b} base edit`, reference: false },
   UP421: { name: 'Sana UP421 design', sub: (k) => `reference · ${k} gene edits`, reference: true },
-  VCTX210: { name: 'VCTX210', sub: (k) => `reference · ${k} gene edits`, reference: true },
+  BENCHMARK_2_PROXY: { name: 'Benchmark 2 (synthetic proxy)', sub: (k) => `${k} gene edits`, reference: false },
   VX264: { name: 'VX-264', sub: () => 'reference · no edits, in a device', reference: true },
 };
 
@@ -47,7 +47,7 @@ export function xAgainstA(): { sameTests: boolean; lowerOverall: boolean } {
 
 /** Table 3's caption, the same on the Blueprint page and in the Markdown copies. */
 export const scoresCaption =
-  'Model scores, 0 to 1, for comparing designs with each other. They are not the chance that a treatment will work for you or your child. Reference designs are published approaches scored the same way, with the same unproven assumptions; this says nothing about how they perform in people.';
+  'Model scores, 0 to 1, for comparing designs with each other. They are not the chance that a treatment will work for you or your child. Benchmark 2 is a three-edit model. The actual products VCTX210 and VCTX211 have four and six edits respectively and are unscored.';
 
 const steppingStoneIds = new Set([
   'UP421_NAKED_REFERENCE',
@@ -92,7 +92,7 @@ const stepMinHip = stepById('MINIMAL_HIP_NICHE_PLUS_SWITCH');
 const stepCloak3 = stepById('DESIGN_A_CLOAK_ONLY_3LOCUS');
 const stepLeadA = stepById('DESIGN_A_LEAD_4LOCUS');
 
-export const steppingStonesNote = `Table 3 compares the published reference designs as originally reported (for example, Sana UP421 without our oxygen-and-vessel setting or safety switch, ranked #${stepUp421?.rank ?? 246}). Putting minimal HIP cells into the exact same setting and safety switch as Design A moves them to #${stepMinHip?.rank ?? 45} (${fmt4(stepMinHip?.children, '0.0531')}), and a 3-edit version without the CXCL10 shield reaches #${stepCloak3?.rank ?? 32} (${fmt4(stepCloak3?.children, '0.0580')}). Whether 4-edit Design A (#${stepLeadA?.rank ?? 1}, ${fmt4(stepLeadA?.children, '0.1076')}) truly beats those simpler 3-edit cells is an unproven model assumption that the 36-run Stage-0 dish protocol (data/protocols/hip_core_fractional_factorial_v0.6.2.json) tests head to head.`;
+export const steppingStonesNote = `Table 3 scores Sana UP421 without our oxygen-and-vessel setting or safety switch (ranked #${stepUp421?.rank ?? 246}). Putting minimal HIP cells into the exact same setting and safety switch as Design A moves them to #${stepMinHip?.rank ?? 45} (${fmt4(stepMinHip?.children, '0.0531')}), and a 3-edit version without the CXCL10 shield reaches #${stepCloak3?.rank ?? 32} (${fmt4(stepCloak3?.children, '0.0580')}). Whether 4-edit Design A (#${stepLeadA?.rank ?? 1}, ${fmt4(stepLeadA?.children, '0.1076')}) truly beats those simpler 3-edit cells is an unproven model assumption that the 36-run Stage-0 dish protocol (data/protocols/hip_core_fractional_factorial_v0.6.2.json) tests head to head.`;
 
 /** Table 3 (plus intermediate stepping stones 3A and edit-count frontier 3B) as Markdown, for the starter pack and the connector. */
 export function scoresTableMarkdown(): string {

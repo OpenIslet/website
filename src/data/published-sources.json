@@ -1,9 +1,9 @@
 {
-  "generation": "gen-5de29d6173d46ad1",
+  "generation": "gen-ec5c11efae759448",
   "blueprintRelease": "v0.8.0",
-  "total": 1054,
-  "shippedInR2": 403,
-  "readable": 270,
+  "total": 1068,
+  "shippedInR2": 417,
+  "readable": 271,
   "entries": [
     {
       "path": "ISLET-1-BLUEPRINT.md",

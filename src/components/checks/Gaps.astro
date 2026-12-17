@@ -4,6 +4,9 @@ const blocked = m.forbidden_arm_gate_pairs;
 const missing = m.unlisted_arm_gate_pairs;
 const pins = m.fasta_registry_pins;
 const ai = m.withheld_cellgemma_column;
+const tracks = [ai.track1_status, ai.track2_status];
+if (tracks.some((value) => !['PASSED', 'FAILED'].includes(value))) throw new Error('Missing Step-0 result');
+const passed = tracks.filter((value) => value === 'PASSED').length;
 const archived = m.archived_unverified_gpu_runs;
 ---
 <p class="lead-in">A blank result can mean different things. A check may be outside the rules for a design, still undecided or unsuitable for public use.</p>
@@ -25,9 +28,10 @@ const archived = m.archived_unverified_gpu_runs;
   <summary>Which DNA files does the design register identify? <span>{pins.pinned_in_blueprint_spec_registry_count} of {pins.tracked_fasta_count} files</span></summary>
   <div class="inside">The release lists the sequence files separately. A file can be in that list without being linked directly to a design in the register.<p>{pins.explanation}</p></div>
 </details>
+<p><strong>Correction to the archived CellGemma summary.</strong> The exclusion note reversed the count. Step-0 tracks passing {passed}/{tracks.length} (failing {tracks.length - passed}/{tracks.length}). The predictions remain withheld.</p>
 <details class="fold">
   <summary>Why we withheld CellGemma predictions</summary>
-  <div class="inside"><p>The tool missed both targets. Its history stays visible in the <a href={'#'+ai.linked_claim_id.toLowerCase()}>benchmark record</a>.</p>
+  <div class="inside"><p>We ran 3 generations per condition per regime instead of the planned 15. The original test remains in the <a href={'#'+ai.linked_claim_id.toLowerCase()}>benchmark record</a>.</p>
     <p>{ai.disposition} {ai.linked_guardrail_id} · First test {ai.track1_status} · Second test {ai.track2_status} · {ai.step0_cap_hits} of {ai.step0_total_runs} runs reached the generation limit.</p>
   </div>
 </details>

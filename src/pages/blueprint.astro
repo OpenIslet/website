@@ -112,7 +112,7 @@ const reference = Astro.props.reference === true;
       ) : (
         <DesignPicker>
           {openTrackDesignDetails.map((d, i) => (
-            <button type="button" data-open-scen={d.id} data-purpose={purposeById.get(d.id)} aria-pressed={String(i === 0)}>{d.shortLabel}</button>
+            <button type="button" data-open-scen={d.id} data-purpose={d.id === 'open-m' ? 'Regional fallback outside both models' : purposeById.get(d.id)} aria-pressed={String(i === 0)}>{d.shortLabel}</button>
           ))}
         </DesignPicker>
       )}
@@ -338,7 +338,7 @@ const reference = Astro.props.reference === true;
             {
               s.stagedNotice && (
                 <div class="stagednote">
-                  <p class="stagednote__k">{s.id === 'open-m' ? 'Regional fallback · outside headline odds' : 'Follow-on open design · staged pending lab checks'}</p>
+                  <p class="stagednote__k">{s.id === 'open-m' ? 'Regional fallback · outside both the WS7 and Open80 scores' : 'Follow-on open design · staged pending lab checks'}</p>
                   <p class="pretty">{s.stagedNotice}</p>
                 </div>
               )
@@ -620,7 +620,8 @@ npm run build</pre>
       <div class="grid dlnotes" style="--min: 22rem; --gap: 1.5rem">
         <div class="fact">
           <h3>Free to build on</h3>
-          <p>Take the blueprint and use it, adapt it or test it in any way you like. CC BY 4.0 covers the text and files, not third-party patent rights; making or delivering a treatment requires separate patent-counsel (Gate 46) and regulatory clearance. We ask that you credit the OpenIslet community, for example: “Based on the OpenIslet blueprint (openislet.org), made by the OpenIslet community.”</p>
+          <p>Our text and data use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code, schemas and tests use <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Third-party material has its own terms. Patent and regulatory clearance remain separate.</p>
+          <p>For example, “Adapted from <a href="https://openislet.org/blueprint">The Islet-1 blueprint</a> by the OpenIslet community (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). We shortened the text.” Describe your changes and keep all supplied credits, notices, disclaimers and earlier change notes.</p>
         </div>
         <div class="fact">
           <h3>How to check a file hasn’t changed</h3>

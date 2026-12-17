@@ -15,6 +15,8 @@ import { buildRepoCatalog } from './repo-catalog.mjs';
 import { build } from 'esbuild';
 import { acquireSyncLock } from '../../scripts/sync-io.mjs';
 import { readRegularFile } from './regular-files.mjs';
+import { checkBundleDates } from './bundle-dates.mjs';
+import { projectStudyFields, withheld } from './study-statistics.mjs';
 import MiniSearch from 'minisearch';
 import { FIGURE_WARNING, outcomeView } from '../src/core/outcome-view.mjs';
 import { createHash } from 'node:crypto';
@@ -149,7 +151,6 @@ const DIRECTION_MAP = {
   descriptive_or_neutral: 'descriptive',
   unknown_or_unresolvable: 'unknown',
 };
-const MEAN_STAT_TYPES = new Set(['mean_sem', 'mean_sd', 'mean_unspecified_spread']);
 const NON_HUMAN_OUTCOME_RE = /\b(murine\s+model|mouse\s+model|mouse\s+lupus|mouse\s+ibd|rat\s+model|nod\s+mice|c57bl\/?6|balb\/?c|stz[- ]diabetic\s+mice|streptozotocin[- ]diabetic\s+mice|syngeneic\s+mice|allogeneic\s+mice|murine\s+islet|mouse\s+islet|rat\s+islet|porcine\s+islet|cynomolgus|rhesus\s+macaque|non[- ]?human\s+primate)\b/i;
 const HUMAN_OUTCOME_RE = /\b(human|patient|clinical|phase\s*[1-3i]|hpsc|hesc|hipsc|sc[- ]?islet|humanized|pbMC|healthy\s+volunteer)\b/i;
 const DOMAIN_TESTS = {
@@ -180,7 +181,7 @@ const AXIS_NAMES = {
 const tidy = (s) => String(s ?? '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
 const plainTests = (s) => String(s ?? '').replace(/\bGate\s?(\d[AB]?)/gi, 'Test $1');
 const isStructuredStub = (s) => typeof s === 'string' && /^\[Structured\s+/i.test(s.trim());
-const isRedacted = (s) => typeof s === 'string' && (s.startsWith('[REDACTED_') || isStructuredStub(s));
+const isRedacted = withheld;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Read the compatibility graph (zero Ring-1 reads) and the expanded literature projection separately
@@ -662,36 +663,6 @@ function parseGatesToTests(...texts) {
   if (/Locus\s*3|SERPINB9|PD-?L1|cytokine/i.test(joined)) out.add('4');
   return [...out].sort();
 }
-const UNASSIGNED_P_RE = /\b(not\s+(?:unambiguously\s+)?(?:assigned|attributed|reported|stated)|cannot\s+be\s+assigned|not\s+applicable|generic|legend|adjacent|retained\s+only\s+as\s+sentence\s+context|for\s+another\s+contrast|not\s+for\s+this\s+contrast|not\s+assigned\s+to\s+this\s+contrast|no\s+exact\b[^.;]*\bp[- ]?value)\b/i;
-const NONSIG_P_RE = /\b(non[- ]?significant|nonsignificant|no\s+significant\s+difference|not\s+significantly\s+different|ns\b)\b/i;
-const P_EXPR_RE = /\bp\s*(<=|>=|<|>|≤|≥|=)\s*(0?\.\d+(?:[eE][-+]?\d+)?|\d+(?:\.\d+)?[eE][-+]?\d+|1(?:\.0+)?)\b/gi;
-const P_SCI_RE = /\bp\s*(?:<=|>=|<|>|≤|≥|=)\s*\d+(?:\.\d+)?\s*[×x]\s*10/gi;
-
-function parsePValue(raw) {
-  if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0 && raw <= 1) return { p: raw, p_relation: '=', p_bound: null };
-  if (typeof raw !== 'string') return { p: null, p_relation: null, p_bound: null };
-  const text = raw.trim();
-  if (!text || UNASSIGNED_P_RE.test(text)) return { p: null, p_relation: null, p_bound: null };
-  // Reject multi-expression or mixed scientific-notation p strings rather than picking an arbitrary p-value
-  const matches = [...text.matchAll(P_EXPR_RE)];
-  const sciMatches = [...text.matchAll(P_SCI_RE)];
-  if (matches.length + sciMatches.length > 1) return { p: null, p_relation: null, p_bound: null };
-  if (matches.length === 1) {
-    const rawRel = matches[0][1];
-    const rel = rawRel === '≤' ? '<=' : rawRel === '≥' ? '>=' : rawRel;
-    const num = Number(matches[0][2]);
-    if (!Number.isFinite(num) || num < 0 || num > 1) return { p: null, p_relation: null, p_bound: null };
-    // Never emit significant structured p <= 0.05 when the same text states non-significance
-    if ((rel === '=' || rel === '<' || rel === '<=') && num <= 0.05 && NONSIG_P_RE.test(text)) {
-      return { p: null, p_relation: null, p_bound: null };
-    }
-    if (rel === '=') return { p: num, p_relation: '=', p_bound: null };
-    return { p: null, p_relation: rel, p_bound: num };
-  }
-  const bare = parseNumber(text);
-  if (bare !== null && bare >= 0 && bare <= 1) return { p: bare, p_relation: '=', p_bound: null };
-  return { p: null, p_relation: null, p_bound: null };
-}
 function formatPin(pin) {
   if (!pin || typeof pin !== 'object') return { span: 'see source', table: null };
   const parts = [];
@@ -751,15 +722,8 @@ function inferOutcomeProvenance(o, recordClass, outcomeTier, epClean, compClean)
   if (outcomeTier === 'T6_Biophysical_Model_or_Regulatory' && (SIM_OUTCOME_RE.test(simCtx) || ELEVATION_TOOL_RE.test(simCtx))) return 'modeled';
   return 'empirical';
 }
-function parseNumber(val) {
-  if (typeof val === 'number' && Number.isFinite(val)) return val;
-  if (typeof val !== 'string') return null;
-  const m = /^-?\d+(?:\.\d+)?$/.exec(val.trim());
-  return m ? Number(m[0]) : null;
-}
-
 // Render human-readable, copyright-safe outcome wording with ZERO exposed [Structured ...] stubs
-function renderOutcomeText(o, pinSpan, gates) {
+function renderOutcomeText(o, pinSpan, gates, statistic) {
   if (descriptive(o)) {
     // Keep units, n, p and caveats together. Do not parse a free-text statistic.
     const fields = [o.endpoint_name, o.timepoint, o.quantitative_summary];
@@ -776,29 +740,27 @@ function renderOutcomeText(o, pinSpan, gates) {
   const epRaw = String(o.endpoint_name ?? '').trim();
   const qsRaw = String(o.quantitative_summary ?? '').trim();
   const compRaw = String(o.comparison_arms ?? '').trim();
-  const epClean = isStructuredStub(epRaw) ? '' : epRaw;
-  const qsClean = isStructuredStub(qsRaw) ? '' : qsRaw;
-  const compClean = isStructuredStub(compRaw) ? '' : compRaw;
+  const epClean = isRedacted(epRaw) ? '' : epRaw;
+  const qsClean = isRedacted(qsRaw) ? '' : qsRaw;
+  const compClean = isRedacted(compRaw) ? '' : compRaw;
 
   const bits = [];
   if (epClean) bits.push(epClean);
   else {
     const topics = (o.candidate_effector_topics ?? []).map((t) => tidy(String(t).replace(/^EFF:/, ''))).filter(Boolean);
     const gateTag = gates.length ? `Test ${gates.join('/')}` : '';
-    const hasReportedP = Boolean(o.p_value_or_ci && !isStructuredStub(o.p_value_or_ci) && !UNASSIGNED_P_RE.test(String(o.p_value_or_ci)));
-    const statTag =
-      o.stat_type === 'qualitative_with_pvalue' && !hasReportedP
-        ? 'qualitative (p-value not reported)'
-        : (o.stat_type && o.stat_type !== 'unspecified' ? tidy(o.stat_type) : '');
+    const statTag = o.stat_type === 'qualitative_with_pvalue'
+      ? 'qualitative (' + tidy(statistic.status) + ')'
+      : (o.stat_type && o.stat_type !== 'unspecified' ? tidy(o.stat_type) : '');
     const labelParts = [topics[0] || gateTag || 'Recorded study outcome', statTag, pinSpan !== 'see source' ? pinSpan : ''].filter(Boolean);
     bits.push(`${labelParts.join(' · ')} (paper wording withheld; verify at source)`);
   }
 
   const numBits = [];
-  if (o.intervention_value && !isStructuredStub(o.intervention_value)) numBits.push(`intervention: ${o.intervention_value}`);
-  if (o.comparator_value && !isStructuredStub(o.comparator_value)) numBits.push(`comparator: ${o.comparator_value}`);
-  if (o.p_value_or_ci && !isStructuredStub(o.p_value_or_ci)) numBits.push(`stat: ${o.p_value_or_ci}`);
-  if (o.n_summary && !isStructuredStub(o.n_summary)) numBits.push(`n: ${o.n_summary}`);
+  if (o.intervention_value && !isRedacted(o.intervention_value)) numBits.push(`intervention: ${o.intervention_value}`);
+  if (o.comparator_value && !isRedacted(o.comparator_value)) numBits.push(`comparator: ${o.comparator_value}`);
+  if (o.p_value_or_ci != null && !isRedacted(o.p_value_or_ci)) numBits.push(`stat: ${o.p_value_or_ci}`);
+  if (o.n_summary && !isRedacted(o.n_summary)) numBits.push(`n: ${o.n_summary}`);
   const summaryFallback = !numBits.length && Boolean(qsClean && qsClean !== epClean);
   if (numBits.length) bits.push(`[${numBits.join('; ')}]`);
   else if (summaryFallback) bits.push(qsClean);
@@ -989,7 +951,7 @@ for (const s of sortedStudies) {
         ? oco.outcome_effective_assay_tier
         : null;
     const epClean = isStructuredStub(o.endpoint_name) ? '' : String(o.endpoint_name ?? '');
-    const compClean = isStructuredStub(o.comparison_arms) ? '' : String(o.comparison_arms ?? '');
+    const compClean = isRedacted(o.comparison_arms) ? '' : String(o.comparison_arms ?? '');
     const qsClean = isStructuredStub(o.quantitative_summary) ? '' : String(o.quantitative_summary ?? '');
     if (isStructuredStub(o.endpoint_name) || isStructuredStub(o.quantitative_summary)) guardStats.outcome_wording++;
     const armCtx = resolveArmContextText(qid, o);
@@ -1115,43 +1077,20 @@ for (const s of sortedStudies) {
     if (qHash) distinctQuoteDigests.add(qHash);
     else missingPrimaryDigestCount++;
 
-    const factorText = scopeOnly ? epClean : compClean ? compClean.split(/\s+vs\.?\s+|\s+versus\s+/i)[0].trim() : (o.focal_arm_id ?? tidy(o.outcome_id));
-    const comparatorText = !scopeOnly && compClean && /\s+vs\.?\s+|\s+versus\s+/i.test(compClean)
-      ? compClean.split(/\s+vs\.?\s+|\s+versus\s+/i).slice(1).join(' vs ').trim()
-      : 'see study arms';
     const domain = (o.candidate_effector_topics?.[0] ?? (tests[0] ? `Test_${tests[0]}_Evidence` : 'General_Evidence')).replace(/^EFF:/, '');
     studyAreas.add(tidy(domain));
 
-    const { renderedOutcome, summaryFallback } = renderOutcomeText(o, span, tests);
+    const { factor, comparator: comparatorVal, stat: compactStat } = scopeOnly
+      ? {factor: epClean, comparator: 'see study arms', stat: {type:'descriptive', p:null}}
+      : projectStudyFields(o);
+    const { renderedOutcome, summaryFallback } = renderOutcomeText(o, span, tests, compactStat);
     const compact = outcomeView({
       ...scopeFields, outcome: renderedOutcome, requires_figure_digitization: Boolean(o.requires_figure_digitization),
       summary_fallback: summaryFallback, outcome_truncated: false,
-    }, 260);
+    }, scopeOnly ? 260 : Infinity);
     if (scopeOnly && [o.n_summary, o.p_value_or_ci, o.intervention_value, o.comparator_value].some((v) => v != null && v !== '')) {
       throw new Error('Detached statistic in a descriptive observation');
     }
-    const pv = parsePValue(o.p_value_or_ci);
-    const statType = o.stat_type ?? 'unspecified';
-    const compactStat = { type: statType, p: pv.p };
-    const isMeanStat = MEAN_STAT_TYPES.has(statType);
-    const tmVal = parseNumber(o.intervention_value);
-    const cmVal = parseNumber(o.comparator_value);
-    // n_summary alone does not identify a treatment arm. Keep it in the display only.
-    if (pv.p_relation && pv.p_relation !== '=' && pv.p_bound !== null) {
-      compactStat.p_relation = pv.p_relation;
-      compactStat.p_bound = pv.p_bound;
-    }
-    const rawPText = typeof o.p_value_or_ci === 'string' && !isRedacted(o.p_value_or_ci) ? o.p_value_or_ci.trim() : '';
-    if (rawPText && pv.p === null && pv.p_bound === null) {
-      compactStat.p_text = rawPText.slice(0, 240);
-    }
-    if (isMeanStat && tmVal !== null) compactStat.treatment_mean = tmVal;
-    if (isMeanStat && cmVal !== null) compactStat.control_mean = cmVal;
-    const rawIv = o.intervention_value != null && !isRedacted(String(o.intervention_value)) ? String(o.intervention_value).trim() : '';
-    const rawCv = o.comparator_value != null && !isRedacted(String(o.comparator_value)) ? String(o.comparator_value).trim() : '';
-    if (rawIv && (!isMeanStat || tmVal === null)) compactStat.intervention_value = rawIv.slice(0, 120);
-    if (rawCv && (!isMeanStat || cmVal === null)) compactStat.comparator_value = rawCv.slice(0, 120);
-    const comparatorVal = plainTests(tidy(comparatorText)).slice(0, 120);
     const sortedEdgeGenes = [...edgeGenes].sort();
     // Compact findings.jsonl entry (omits null/false/empty/default keys to minimize Worker V8 heap!)
     const fObj = {
@@ -1159,7 +1098,7 @@ for (const s of sortedStudies) {
       pmid: canonKey,
       queue_id: qid,
       cite,
-      factor: plainTests(tidy(factorText)).slice(0, 140) || oid,
+      factor,
       ...(comparatorVal && comparatorVal !== 'see study arms' ? { comparator: comparatorVal } : {}),
       ...scopeFields,
       ...(scopeOnly ? { source_arm_ids: o.source_arm_ids, comparison_role: o.comparison_role } : {}),
@@ -1372,6 +1311,10 @@ for (const s of sortedStudies) {
       quote_sha256: f.quote_sha256,
       quote_digest_available: Boolean(f.quote_sha256),
       stat_type: f.stat.type,
+      raw_statistic_type: f.stat.type,
+      statistic_status: f.stat.status,
+      ...(f.stat.scope ? { statistic_scope: f.stat.scope } : {}),
+      p_value: f.stat.p,
       p_value_relation: f.stat.p_relation ?? null,
       p_value_bound: f.stat.p_bound ?? null,
       ...(f.stat.p_text ? { p_value_text: f.stat.p_text } : {}),
@@ -1588,7 +1531,7 @@ function slug(s) {
   return s.toLowerCase().replace(/^\d+\.\s*/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 put('blueprint/spec.md', specFilled);
-put('blueprint/sections.json', { title: specTitle, sections });
+
 
 const gateCodes = site.gateColumns.map((g) => g.code);
 const marksToTests = (marks) => {
@@ -1736,7 +1679,7 @@ const refCoreMeta = {
   B: {
     subtitle: 'Design B (core HLA-C comparison)',
     status: 'Core reference comparison (scored on the 2,160-design grid; unmeasured)',
-    legacy_aliases: ['Design B', 'B1', 'B2'],
+    legacy_aliases: ['Design B', 'B1'],
     distinct_from: null,
     hurdles_pct: site.wholePercent(site.oddsDesignB),
   },
@@ -1764,7 +1707,7 @@ for (const sc of site.scenarios) {
     distinct_from: metaRef.distinct_from,
     headline: sc.headline,
     summary: sc.summary,
-    for_whom: sc.aim,
+    for_whom: sc.aimWithoutScores ?? sc.aim,
     main_risk: sc.risk,
     ...(sc.proposals ? { still_on_paper: sc.proposals.map((p) => ({ title: p.title, text: p.text })) } : {}),
     gene_edits: score.edits,
@@ -1787,7 +1730,7 @@ const refStagedMeta = {
   Y: {
     id: 'Y',
     subtitle: 'Design Y / ISLET1_DESIGN_Y_V3 (active Wave-6/Mega-Wave universal concept; SafeCell-2.0 & mini-FH)',
-    legacy_aliases: ['Design Y', 'ISLET1_DESIGN_Y_V3', 'Design Y-FullStack v2 (legacy v0.8.0 comparator)'],
+    legacy_aliases: ['Design Y', 'ISLET1_DESIGN_Y_V3'],
     distinct_from: null,
     hurdles_pct: WAVE6_ACTIVE_DESIGN_Y_PCT,
     hurdles_scope: 'Active Wave-6 central uncoated all-pass single-arm marginal (88% × 85% × 85% × 72% = 45.78%); legacy W_U3 Route 3P baseline (pre-Foundry v2.0 / pre-Route 4): ~43% (88% × 84% × 80% × 72%)',
@@ -1804,7 +1747,7 @@ const refStagedMeta = {
   D1: {
     id: 'D',
     subtitle: 'Design D / ISLET1_DESIGN_D1B_LEAN_K2 (active Wave-6/Mega-Wave patient-derived concept; K=2, B=0; selector D1)',
-    legacy_aliases: ['Design D', 'D1', 'ISLET1_DESIGN_D1B_LEAN_K2', 'D1b-Auto-C (legacy v0.8.0 comparator)'],
+    legacy_aliases: ['Design D', 'D1', 'ISLET1_DESIGN_D1B_LEAN_K2'],
     distinct_from: 'Open-S (IIP-0069 D-Open / Track 2 v2 D-Open-v2)',
     hurdles_pct: WAVE6_ACTIVE_DESIGN_D1_PCT,
     hurdles_scope: 'Active Wave-6 central uncoated all-pass single-arm marginal (78% × 92% × 78% × 80% = 44.78%); legacy W_U3 Route 3P baseline (pre-Foundry v2.0 / pre-Route 4, screened p1 = 62%): ~28% (62% × 92% × 70% × 70%)',
@@ -1863,6 +1806,7 @@ for (const sc of site.stagedScenarios) {
   };
 }
 put('blueprint/scores.json', {
+  unscored_clinical_references: release.unscoredClinicalReferences,
   caveat: scoreCaveat,
   scale: '0 to 1; a higher number is a better modelled outcome',
   designs: release.designs.map((d) => ({
@@ -1892,6 +1836,8 @@ put('blueprint/scores.json', {
     note: 'Variance decomposition applies strictly to the 12,960 pooled pediatric gate-logit evaluations (not the 0 to 1 composite index directly); empirical delta includes both literature and omics signals.',
   },
 });
+const frontierFile = 'data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json';
+const frontier = exists(frontierFile) ? readJson(frontierFile) : null;
 put('blueprint/overview.json', {
   title: 'Islet-1: an open blueprint for a personalised, drug-free cell therapy for type 1 diabetes',
   in_one_sentence:
@@ -2080,6 +2026,15 @@ put('blueprint/overview.json', {
         cond_high_modular_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondHighPct,
         cond_high_locked_pct: site.oddsPortfolioScenarios.megaWaveTrack2CondHighLockedPct,
       },
+      open80_assumptions: frontier ? {
+        source: frontierFile,
+        baseline: frontier.step_by_step_bridge[0].ceilings,
+        research: frontier.final_three_designs.V4_Lead_A20_CLU.effective_ceilings,
+        frozen_c3: frontier.frozen_c3_0p942_lead_research_check,
+      } : null,
+      open80: Object.fromEntries(
+        Object.entries(site.oddsPortfolioScenarios).filter(([key]) => key.startsWith('open80Class0')),
+      ),
       track2_v2: Object.fromEntries(
         Object.entries(site.oddsPortfolioScenarios).filter(([k]) => k.startsWith('track2V2')),
       ),
@@ -2141,7 +2096,21 @@ put('blueprint/overview.json', {
   },
 });
 
+// A static appendix may repeat scores and odds. Bind it to its inputs so
+// it cannot reintroduce a stale figure if another component is replaced.
+const specInputs = ['blueprint/overview.json', 'blueprint/scores.json'].map(key => JSON.parse(files.get(key)));
+put('blueprint/sections.json', { title: specTitle, sections, inputs_sha256: sha256(JSON.stringify(specInputs)) });
+
 const changelog = JSON.parse(fs.readFileSync(path.join(website, 'src', 'data', 'changelog.json'), 'utf8'));
+// Pin this component in the bundle inventory, independently of the code
+// version. A historical bundle may predate the checks ledger altogether.
+const checks = JSON.parse(fs.readFileSync(path.join(website, 'src', 'data', 'checks_v1_public_snapshot.json'), 'utf8'));
+checkBundleDates(specRegistry?.versioning, release.specRevision, {
+  odds: site.oddsLastUpdated,
+  checks_registry: checks.registry_versioning?.last_updated,
+  ...Object.fromEntries(changelog.map((item, index) => ['changelog-' + index, item.date])),
+});
+put('checks/snapshot.json', checks);
 const V = site.versions;
 put('versions/versions.json', {
   family: V.family,

@@ -44,7 +44,7 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 | `check_draft` | A dry run of the submission checks. It posts nothing |
 | `submit_proposal` | Sends an IIP to the public queue. Signed in with GitHub, it opens the public issue at once; not signed in, it saves the checked files for a day and returns a link to the web form with them filled in. When `SUBMISSIONS_OPEN` is `false`, it runs the same checks and reports that submissions are closed |
 
-Every read tool takes `version` (`draft`, `latest`, or a locked name such as `islet-1.0`). Every answer starts with a plain-English summary, ends with the version it came from, and comes with `structuredContent` for programs. Three prompts (`draft_a_proposal`, `blind_review`, `submit_my_proposal`) and six resources (the blueprint, the Idea Graveyard, versions, the review template, open questions and each study) are published too.
+13 tools select a data bundle using `version` (`draft`, `latest` or a locked name such as `islet-1.0`). This includes `get_prelab_checks`, which reports checks unavailable if the selected bundle lacks them. There is no fixed-snapshot fallback. For `get_contributions`, version only filters the list. Six tools take no version argument. These are list_versions, list_open_submissions, get_submission_status, get_review_prompt, check_draft and submit_proposal. Every answer starts with a plain-English summary, ends with the version it came from, and comes with `structuredContent` for programs. Three prompts (`draft_a_proposal`, `blind_review`, `submit_my_proposal`) and six resources (the blueprint, the Idea Graveyard, versions, the review template, open questions and each study) are published too.
 
 ## Reading the evidence
 

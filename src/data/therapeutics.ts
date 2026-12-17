@@ -325,16 +325,16 @@ export const boltz21AuditRows: Boltz21AuditRow[] = [
 ];
 
 const gatePlainLabels: Record<string, string> = {
-  'Boltz-2 iPTM (>=0.60)': 'Independent second-engine binding score (Boltz-2)',
-  'Protenix iPTM (>=0.60)': 'Primary multi-seed binding score across three HLA-DQ types',
-  'Cross-Engine Dock RMSD (<=3.5 A)': 'Do Protenix and Boltz-2 place the whole binder in the same spot?',
-  'Peptide-Contact Share (>=35%)': 'Share of binder contacts touching the HIP11 peptide vs MHC walls',
-  'DQ-Beta Contact Share (<=90%)': 'Avoids grabbing only the invariant HLA-DQ beta wall',
-  'Seed Convergence (<=2.5 A CL)': 'Tight pose agreement across at least 3 of 4 independent random seeds',
-  'Off-Target Ceiling (<=0.25)': 'Stays strictly quiet (<=0.25) across every tested self and decoy peptide',
-  'Celiac 6/6 Rejected (<=0.25)': 'Stays strictly quiet on all six celiac-disease gluten peptides',
-  'Scrambled NULL & Folded AAA': 'Loses binding when sequence is scrambled or key arginines are mutated',
-  'Explicit 10 ns MD (HIP11, n=1)': 'Stays docked for 10 ns in explicit simulated water at pH 7.4',
+  'Boltz-2 iPTM (>=0.60)': 'What score did Boltz-2 give the interaction?',
+  'Protenix iPTM (>=0.60)': 'How often did Protenix meet the score cutoff across the three HLA-DQ types?',
+  'Cross-Engine Dock RMSD (<=3.5 A)': 'How closely do the two programs agree on the position of the whole binder?',
+  'Peptide-Contact Share (>=35%)': 'What share of contacts involve the HIP11 peptide?',
+  'DQ-Beta Contact Share (<=90%)': 'What share of contacts involve the HLA-DQ beta wall?',
+  'Seed Convergence (<=2.5 A CL)': 'How closely do the positions agree across independent runs?',
+  'Off-Target Ceiling (<=0.25)': 'Did all tested self and decoy peptides meet the off-target ceiling?',
+  'Celiac 6/6 Rejected (<=0.25)': 'Did all six gluten peptides meet the ceiling?',
+  'Scrambled NULL & Folded AAA': 'How did the scrambled sequence and alanine controls score?',
+  'Explicit 10 ns MD (HIP11, n=1)': 'How much contact remained during the 10 ns water simulation?',
 };
 
 export const registeredGates: RegisteredGateRow[] = snapshot.registeredGates.map((g) => ({
@@ -354,17 +354,17 @@ export const gateCounts = {
 };
 
 const comp2PlainLabels: Record<string, string> = {
-  'Protenix-v1 4-Seed Native WT15 (>=0.60)': 'Primary 4-seed binding score on HLA-DQ8 + native human InsB:9–23',
-  '4-Seed Pose Convergence (<=2.5 A CL)': 'Tight pose agreement across independent random seeds',
-  '6DFX T1D3 TCR Steric Overlap (>=70%)': 'Physically blocks where the autoimmune T1D3 T-cell receptor sits',
-  'DQ-Beta Wall Share (<=90%)': 'Avoids relying solely on the invariant HLA-DQ8 beta wall',
-  'Register-3 vs Equilibrium Register-2 Frame': 'Binds native InsB:9–23 in equilibrium Register-2 vs engineered 6DFX Register-3',
-  'Peptide-Contact Share (>=35%)': 'Share of contacts landing directly on InsB:9–23 vs MHC walls',
-  'HLA-DQ8 14-Peptide Off-Target Ceiling (<=0.25)': 'Stays quiet (<=0.25) across 14 human self, viral, insulin, and celiac peptides on DQ8',
-  'Negative Binder Controls (NULL & AAA8 <=0.25)': 'Loses binding when scrambled or when 8 interface residues are mutated to alanine',
-  'Cross-Engine Pose Consensus (<=3.5 A)': 'Do local Boltz-2 (MIT) and OpenFold3 (Apache-2.0) agree on pose and selectivity?',
-  'Cocktail Compatibility (T006 + QF09_pI2 & Monomer)': 'Stays cleanly monomeric alone and when mixed 1:1 with Component 1 (QF09_pI2)',
-  'Explicit-Solvent 10 ns OpenMM 8.6.1 MD (n=1)': 'Stays bound on WT InsB:9–23 while destabilizing on matched CLIP1 over 10 ns water MD',
+  'Protenix-v1 4-Seed Native WT15 (>=0.60)': 'How many WT15 samples met the Protenix score cutoff?',
+  '4-Seed Pose Convergence (<=2.5 A CL)': 'How closely do predicted positions agree across four seeds?',
+  '6DFX T1D3 TCR Steric Overlap (>=70%)': 'How much does the model overlap the T1D3 receptor in 6DFX (a geometric proxy only)?',
+  'DQ-Beta Wall Share (<=90%)': 'What share of contacts involve the HLA-DQ8 beta wall?',
+  'Register-3 vs Equilibrium Register-2 Frame': 'Which peptide position does the model favour, Register-2 or Register-3?',
+  'Peptide-Contact Share (>=35%)': 'What share of contacts involve InsB:9–23?',
+  'HLA-DQ8 14-Peptide Off-Target Ceiling (<=0.25)': 'How many of 14 off-target peptides met the score ceiling?',
+  'Negative Binder Controls (NULL & AAA8 <=0.25)': 'Did the scrambled and eight-alanine controls both meet the ceiling?',
+  'Cross-Engine Pose Consensus (<=3.5 A)': 'How closely do Boltz-2 and OpenFold3 agree with the reference position and selectivity?',
+  'Cocktail Compatibility (T006 + QF09_pI2 & Monomer)': 'Do the models predict pairing with itself or Component 1?',
+  'Explicit-Solvent 10 ns OpenMM 8.6.1 MD (n=1)': 'How did contact retention compare for WT15 and CLIP1 in the 10 ns simulations?',
 };
 
 export const comp2RegisteredGates: RegisteredGateRow[] = comp2.registered_gates.map((g: any) => ({
@@ -404,9 +404,9 @@ export const mdRuns: MdRunRow[] = [
     id: 'MD10ns_IsletSHIELD_Comp2_DQ8_InsB_WT15_T006',
     label: 'Islet-SHIELD Comp. 2 (T006) + DQ8/WT InsB:9–23 (on-target)',
     program: 'Islet-SHIELD',
-    verdictLabel: 'FAIL (n=1 · −2.8% ret)',
+    verdictLabel: 'FAIL (n=1 · 2.8 percentage points below cutoff)',
     tone: 'block',
-    note: 'Passed <=3.5 Å backbone drift (2.748 Å post-eq; 2.592 Å vs input; 122 live peptide atom contacts at 10 ns; core Res 4–20 rigid 0.29–1.14 Å) but missed the 70.0% retention cutoff by 2.8% (67.2%) as Res 2 and loop 34–41 flexed.',
+    note: 'Backbone drift passed (2.748 Å after equilibration, 2.592 Å from input). WT15 mean contact retention over the last 25 frames was 67.2%, 2.8 percentage points (4.0% relative) below the 70.0% cutoff. The final frame was 70.0%. Matched CLIP1 averaged 72.56%.',
   },
   {
     id: 'MD10ns_IsletSHIELD_Comp2_DQ8_CLIP1_T006_NEG',
@@ -414,7 +414,7 @@ export const mdRuns: MdRunRow[] = [
     program: 'Islet-SHIELD',
     verdictLabel: 'FAIL-CTRL (trapped · pass_md_gate: true)',
     tone: 'block',
-    note: 'Did NOT separate from on-target over 10 ns: outperformed WT15 post-eq (2.527 Å, 72.6% ret, 131 live contacts, pass_md_gate: true) after a 30-clash grafted-start bounce (3.423 Å vs input) left it kinetically trapped.',
+    note: 'Did NOT separate from on-target over 10 ns: outperformed WT15 post-eq (2.527 Å, 72.56% retention over the last 25 frames, 131 live contacts, pass_md_gate: true) after a 30-clash grafted-start bounce (3.423 Å vs input) left it kinetically trapped.',
   },
   {
     id: 'MD10ns_IsletSHIELD_DQ25_HIP11_QF07',
@@ -482,7 +482,7 @@ export const programs: ProgramProfile[] = [
     nickname: 'The 2-component molecular blindfold',
     leadCode: '2-component cocktail · QF09_pI2 (58 aa) + T006 (56 aa)',
     tabId: 'qf09_pi2_dq25',
-    stageBadge: 'Long-term protection (co-formulated cocktail)',
+    stageBadge: 'Unvalidated combination · sustained use retired (GY-035)',
     blueprintHurdle: 'Blueprint Hurdle 3 — Autoimmune attack',
     labOutlookLabel: 'Lab outlook: Testable 2-protein cocktail · verify look-alikes & dimerization',
     statusLabel: `Computational hypothesis · Comp. 1 fails ${gateCounts.fail}/${gateCounts.total} · Comp. 2 fails ${comp2GateCounts.fail}/${comp2GateCounts.total}`,
@@ -492,17 +492,17 @@ export const programs: ProgramProfile[] = [
     whatItDoes:
       'In type 1 diabetes, rogue T cells recognize beta-cell insulin fragments displayed on two main genetic HLA-DQ windows: HLA-DQ2.5/DQ8-trans presenting Hybrid Insulin Peptides (HIP11) and HLA-DQ8 presenting native Insulin B:9–23. Because one tiny binder cannot cleanly cap both without becoming sticky, Islet-SHIELD pairs two neutral-pI, cysteine-free miniproteins (QF09_pI2 + IsletSHIELD_Comp2_T006) in one cocktail to physically cover both TCR docking faces without shutting down the wider immune system.',
     labChances:
-      'Both components are tiny (58 aa and 56 aa), cysteine-free, and inexpensive to synthesize together in E. coli — so a lab can test each half and the 1:1 mix in one plate. Component 1 (QF09_pI2) has stronger dual-engine support and passing 10 ns water MD, while Component 2 (T006) is a newer Protenix-v1 lead (12/12 on native InsB:9–23, 13/14 DQ8 off-targets quiet) whose parent still disagrees on Boltz-2 and OpenFold3 and carries a homodimer flag. Including 5 shipped Component 2 polish/Register-3 comparators alongside QF09_pI2 gives a high-information first bench screen.',
+      'Both components are tiny (58 aa and 56 aa), cysteine-free, and inexpensive to synthesize together in E. coli — so a lab can test each half and the 1:1 mix in one plate. Component 1 (QF09_pI2) has stronger dual-engine support and passing 10 ns water MD, while Component 2 (T006) is a newer Protenix-v1 lead (12/12 met the score cutoff but only 9/12 were clash-free, 13/14 DQ8 off-targets below the ceiling) whose parent still disagrees on Boltz-2 and OpenFold3 and carries a homodimer flag. Including 5 shipped Component 2 polish/Register-3 comparators alongside QF09_pI2 gives a high-information first bench screen.',
     positives: [
       'Dual HLA-DQ window targeting: pairing Component 1 (DQ2.5 / DQ8-trans / DQ2.2 + HIP11) with Component 2 (DQ8 + native WT InsB:9–23) addresses both major T1D HLA-DQ presentation grooves (Erlich 2008; Noble & Valdes 2011; Noble & Erlich 2012; quantitative ancestry-stratified patient coverage withheld pending a defined cohort denominator).',
       'Component 1 (QF09_pI2) clears C-peptide on DQ2.5 (0.162), CD43 (0.169), IGKV3 (0.154), 3/3 viral controls, 5/6 celiac peptides, Boltz-2 0.957–0.974 (H1 1–20 agrees 1.41–1.44 Å), and 10 ns OpenMM MD (2.87 Å, 85.3% retention vs CLIP1 3.81 Å / 0.8%).',
-      'Component 2 (T006) locks 12/12 Protenix-v1 4-seed models on native InsB:9–23 (0.871–0.887, best-3-seed CL 0.88 Å, 83–85% 6DFX T1D3 TCR overlap) and rejects 13/14 HLA-DQ8 off-targets (CLIP1 12/12 0.11–0.23, 5/5 MS-eluted human self 0.13–0.23, 3/3 viral, InsA, C-pep, NULL 0.207).',
+      'Component 2 (T006) met the score criterion alone in 12/12 Protenix-v1 samples on native InsB:9–23 (0.871–0.887, best-3-seed CL 0.88 Å, 83–85% 6DFX T1D3 TCR overlap) and met the ceiling for 13/14 HLA-DQ8 off-targets (CLIP1 12/12 0.11–0.23, 5/5 MS-eluted human self 0.13–0.23, 3/3 viral, InsA, C-pep and two gluten peptides). A separate scrambled control scored 0.207 (NULL).',
       'Cocktail cross-pairing check (T006 + QF09_pI2): OpenFold3 0.5.1 (Apache-2.0) scores 3/3 clean non-heterodimerizing (0.193–0.203) and local Boltz-2 scores 2/3 <=0.20 (0.171 / 0.195 / 0.378); both components are 0 Cys and 0 NG/NS/DG/DS.',
     ],
     negatives: [
       'Component 1 open risks: 3 flagged look-alikes above 0.25 (glutenin_L1 0.823, Self_IGKV2_EAED 0.709, DQ8-trans + C-pep 0.580), whole-binder Boltz-2 tilt (5.88–7.90 Å), 31.1% (<35%) peptide share, and 1/4 detached DQ2.5 seed.',
-      'Component 2 cross-engine disagreement: on parent T006, local Boltz-2 flips 180° (23.4 Å, CLIP1 0.938, DQ8-trans 0.983) and OpenFold3 0.5.1 ejects InsB while ranking CLIP1 (0.411–0.423) and glia-γ1a (0.325, 2.32 Å PTX match) higher; loop-repacked polish comparators (SH2_MP08 1.01–1.53 Å 5/5; SHIELD2_QQ 2.52–3.72 Å) recover the Boltz-2 pose only by trading off off-target selectivity or 4-seed convergence.',
-      'Component 2 specificity, register & stability flags: 1/14 off-target miss (celiac DQ8-glia-γ1a 0.529), <35% peptide share (21.2–32.0%), 3/12 WT15 samples with 1–4 clashes, 5 Met / 3 Trp oxidation watch, Protenix homodimer signal (0.669; untested on Boltz-2/OpenFold3), Register-2 vs Register-3 Type-B/T1D3 risk (R3_shv2_stk1 shipped as comparator), and 10 ns MD hairline retention miss (67.2% vs 70%) where matched CLIP1 remained kinetically trapped (pass_md_gate: true, 72.6%).',
+      'Component 2 cross-engine disagreement: on parent T006, local Boltz-2 flips 180° (23.4 Å, CLIP1 0.938, DQ8-trans 0.983) and OpenFold3 0.5.1 ejects InsB while ranking CLIP1 (0.411–0.423) and glia-γ1a (sample 3 only, 0.325 and 2.32 Å binder RMSD vs Protenix T006 seed 303) higher; loop-repacked polish comparators (SH2_MP08 1.01–1.53 Å 5/5; SHIELD2_QQ 2.52–3.72 Å) recover the Boltz-2 pose at a cost to off-target selectivity or 4-seed convergence.',
+      'Component 2 specificity, register & stability flags: 1/14 off-target miss (celiac DQ8-glia-γ1a 0.529), <35% peptide share (21.2–32.0%), 3/12 WT15 samples with 1–4 clashes, 5 Met / 3 Trp oxidation watch, Protenix homodimer signal (0.669; untested on Boltz-2/OpenFold3), Register-2 vs Register-3 Type-B/T1D3 risk (R3_shv2_stk1 shipped as comparator), and 10 ns MD retention miss (last 25 frames 67.2% vs 70.0% cutoff, with matched CLIP1 at 72.56%).',
     ],
     whatThisMeansForIslet1: {
       ifItWorks:
@@ -527,7 +527,7 @@ export const programs: ProgramProfile[] = [
           { label: 'Net charge (pH 7.4)', value: `${devPi2.net_charge_pH74.toFixed(2)}` },
           { label: 'Liabilities', value: `${devPi2.Cys} Cys · 0 NG/NS/DG/DS · ${devPi2.Met_positions.length} Met · 0 Trp` },
         ],
-        note: 'Verified in v1.1/v1.2 across 186 Protenix-v1 models, local Boltz-2, 10 ns OpenMM MD (PASS on HIP11 vs FAIL on CLIP1), and v1.2 Boltz-2.1.',
+        note: 'Component 1 has 31 jobs and 186 distinct Protenix-v1 job/sample pairs. Other comparisons include local Boltz-2 and 10 ns OpenMM MD (PASS on HIP11 vs FAIL on CLIP1), and v1.2 Boltz-2.1.',
       },
       {
         id: 'comp2',
@@ -759,11 +759,11 @@ export const viewerStructures: ViewerStructure[] = [
     metrics: [
       {
         k: 'Protenix 4-Seed WT15 (n=12)',
-        v: `PASS · 12/12 (${c2Fs.all12_min_b_pep.toFixed(4)}–${c2Fs.all12_max_b_pep.toFixed(4)}; CL ${c2Fs.best3_seed_cl_A.toFixed(2)} Å; ${c2Fs.n_clash_free_of_12}/12 clash-free)`,
+        v: `PASS · b_pep >= 0.60 only · 12/12 (${c2Fs.all12_min_b_pep.toFixed(4)}–${c2Fs.all12_max_b_pep.toFixed(4)}; CL ${c2Fs.best3_seed_cl_A.toFixed(2)} Å; ${c2Fs.n_clash_free_of_12}/12 clash-free, 1/1 selected best clash-free). Unscored max_clashes_lt_2A=0. Three samples had 1, 4 and 1 clashes.`,
         status: 'good',
       },
       {
-        k: '6DFX T1D3 TCR Overlap (>=70%)',
+        k: '6DFX T1D3 TCR geometric overlap (>=70%)',
         v: `PASS · ${c2Fs.t1d3_overlap_range_pct[0].toFixed(1)}–${c2Fs.t1d3_overlap_range_pct[1].toFixed(1)}% (84.4% s303)`,
         status: 'good',
       },
@@ -789,7 +789,7 @@ export const viewerStructures: ViewerStructure[] = [
       },
       {
         k: '10 ns OpenMM 8.6.1 (WT15)',
-        v: `FAIL (−2.8% ret) · ${c2WtMd.binder_rmsd_A.toFixed(2)} Å post-eq (${c2WtMd.binder_vs_input_rmsd_A.toFixed(2)} vs-in) · ${(c2WtMd.pep_retention * 100).toFixed(1)}% pep`,
+        v: `FAIL · 2.8 percentage points (4.0% relative) below 70.0% over last 25 frames · ${c2WtMd.binder_rmsd_A.toFixed(2)} Å post-eq (${c2WtMd.binder_vs_input_rmsd_A.toFixed(2)} vs-in) · ${(c2WtMd.pep_retention * 100).toFixed(1)}% pep`,
         status: 'fail',
       },
       {
@@ -824,7 +824,7 @@ export const viewerStructures: ViewerStructure[] = [
       zoomSel: { or: [{ chain: 'C' }, { chain: 'D', resi: [2, 5, 9, 13, 16, 19, 20] }] },
     },
     notes:
-      'Cocktail Component 2 (4 PASS / 3 PARTIAL / 4 FAIL of 11 registered gates). Native WT InsB:9–23 folds 3/3 in equilibrium Register-2 (1JK8 EALYLVCGE; note Type-B/T1D3 clones recognize Register-3, so R3_shv2_stk1 is shipped alongside for bench comparison). Open risks: DQ8-glia-γ1a (0.529), <35% peptide share (21.2–32.0%), 3/12 WT15 samples with 1–4 clashes, Protenix homodimer signal (0.669; untested on Boltz-2/OF3), parent Boltz-2 flip (23.4 Å; CLIP1 0.938; DQ8-trans 0.983) and OpenFold3 WT15 ejection + CLIP1/glia-γ1a inversion, plus 10 ns MD hairline retention miss (67.2%) where matched CLIP1 scored pass_md_gate: true (72.6%). Loop-polished SH2_MP08 (1.01–1.53 Å Boltz-2 lock) and SHIELD2_QQ recover Boltz-2 pose only by trading off off-target/convergence margins.',
+      'Cocktail Component 2 (4 PASS / 3 PARTIAL / 4 FAIL of 11 registered gates). Native WT InsB:9–23 folds 3/3 in equilibrium Register-2 (1JK8 EALYLVCGE; note Type-B/T1D3 clones recognize Register-3, so R3_shv2_stk1 is shipped alongside for bench comparison). Open risks: DQ8-glia-γ1a (0.529), <35% peptide share (21.2–32.0%), 3/12 WT15 samples with 1–4 clashes, Protenix homodimer signal (0.669; untested on Boltz-2/OF3), parent Boltz-2 flip (23.4 Å; CLIP1 0.938; DQ8-trans 0.983) and OpenFold3 WT15 ejection + CLIP1/glia-γ1a inversion, plus 10 ns contact retention below the cutoff (67.2% over the last 25 frames vs 72.56% for CLIP1). Loop-polished SH2_MP08 (1.01–1.53 Å Boltz-2 lock) and SHIELD2_QQ recover the Boltz-2 pose at a cost to off-target or convergence margins.',
   },
   {
     id: 'qf07_dq25',
@@ -1129,11 +1129,11 @@ export const downloadGroups: DownloadGroup[] = [
   {
     id: 'metrics',
     title: 'Raw audit JSONs & 100-frame MD traces',
-    lead: 'Every sample score, clash count, OpenFold3 check, SolubleMPNN polish readout, peptide register shift, and 10 ns trajectory trace behind the tables above.',
+    lead: 'Component 1 has 31 jobs and 186 distinct job/sample pairs. Component 2 has 8 selected per-seed summaries (4 of 12 each for WT15 and CLIP1, with the best entry repeated), group totals and partial clash counts. Assuming the 51-sample sweep includes the same 12 CLIP1 samples, this gives 63 distinct stated samples.',
     items: [
       {
-        name: 'v1.3 Islet-SHIELD Component 2 Full Audit JSON (Tier-1 CC-BY-4.0)',
-        what: 'All 11 pre-registered Component 2 gates, 14-peptide DQ8 sweep, 4-seed consensus, OpenFold3 0.5.1 inversion, homodimer audit, and 12-candidate SolubleMPNN polish results.',
+        name: 'v1.3 Islet-SHIELD Component 2 Audit JSON (Tier-1 CC-BY-4.0)',
+        what: 'All 11 pre-registered Component 2 gates, 14-peptide DQ8 sweep, selected seed summaries, OpenFold3 0.5.1 inversion, homodimer audit, and 12-candidate SolubleMPNN polish results.',
         path: 'metrics/islet_shield_comp2_v1_3_audit.json',
         href: `${BUNDLE_BASE}/metrics/islet_shield_comp2_v1_3_audit.json`,
         sizeLabel: fileSizeOf('metrics/islet_shield_comp2_v1_3_audit.json'),
@@ -1156,7 +1156,7 @@ export const downloadGroups: DownloadGroup[] = [
         format: 'JSON',
       },
       {
-        name: 'Tier-1 Sample-Level Gate Audit (v1.1/v1.2 · 186 Comp. 1 models + SORT/GUARD)',
+        name: 'Tier-1 Sample-Level Gate Audit (v1.1/v1.2 · 31 jobs and 186 Comp. 1 models + SORT/GUARD)',
         what: 'Per-sample Protenix-v1 iPTM, GPDE, clashes, peptide share, and the programmatic 10-row QF09_pI2 gate table (CC-BY-4.0).',
         path: 'metrics/sample_level_gate_audit.json',
         href: `${BUNDLE_BASE}/metrics/sample_level_gate_audit.json`,

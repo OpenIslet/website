@@ -7,7 +7,7 @@ interface Item {
   verdictNumber: string;
   whyRuledOut: string;
   instead: string;
-  receiptRef: string;
+  availability: string;
 }
 interface Props {
   items: readonly Item[];
@@ -33,7 +33,7 @@ const { items, labels } = Astro.props;
             <span class="out__k">{labels.instead}</span>
             <span class="pretty">{it.instead}</span>
           </p>
-          <p class="out__ref mono">{it.receiptRef}</p>
+          <p class="out__ref">{it.availability}</p>
         </div>
       </li>
     ))

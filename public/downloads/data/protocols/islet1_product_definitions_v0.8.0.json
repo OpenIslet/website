@@ -1,0 +1,3055 @@
+{
+  "schema_version": "0.8.0",
+  "status": "COMPUTATIONAL_VARIANT_CONTRACT_PHYSICAL_GATES_PENDING",
+  "mcb_donor_blocking_policy": {
+    "proposal_id": "IIP-0024",
+    "decision_id": "DEC-103",
+    "min_independent_abo_oo_seedlines": 2,
+    "kinship_pi_hat_lt": 0.05,
+    "donor1_paired_lot_blocks_min": 6,
+    "confirmatory_welch_tost_lots_per_bank": 6,
+    "welch_tost_equivalence_bounds_ratio": [
+      0.75,
+      1.333333333333
+    ],
+    "five_lineage_differentiation_lock_required": [
+      "beta",
+      "alpha",
+      "delta",
+      "isogenic_iEC",
+      "isogenic_iPericytes"
+    ]
+  },
+  "design_b_four_state_lifecycle_policy": {
+    "proposal_id": "IIP-0026",
+    "decision_id": "DEC-105",
+    "states": {
+      "STATE_1_STAGED_REFERENCE_FASTA_ARTIFACT": {
+        "state_id": "STAGED_REFERENCE_FASTA_ARTIFACT",
+        "fasta_path": "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta",
+        "fasta_sha256": "4bb20389773c76b2705031ba675487825dfbd94d920a692cde75b7d56af22aa4",
+        "construct_count": 6,
+        "mode_b_acc_shield_embedded": true,
+        "scope": "Six staged 2A-free HDR donor research comparators (c1..c3 at chr4 CXCL10, c4..c6 at chr19 AAVS1; role=STAGED_RESEARCH_COMPARATOR_*), held pending empirical HiFi-SpCas9 R691A re-cutting and ART3/PPP1R12C RT-PCR"
+      },
+      "STATE_2_REGISTRY_DONOR_REFERENCE_BOUND": {
+        "state_id": "REGISTRY_DONOR_REFERENCE_BOUND",
+        "bound_products": [
+          "ISLET1_B2_5LOCUS_BASE",
+          "ISLET1_B2_5LOCUS_TYK2_PE"
+        ],
+        "bound_construct_pair": [
+          "DESIGNB_L5A_CXCL10_BFB_SYN6_ACC_4078bp",
+          "DESIGNB_L6_AAVS1_CD47_ICASP9_2AFREE_HUMAN_ACC_4172bp"
+        ],
+        "bound_c1_c5_pair_sha256": "82c351af082e0f97361e715c36e2ab5872b8d097efa1c9f59dfda53ea60496ea"
+      },
+      "STATE_3_STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC": {
+        "state_id": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+        "execution_supported": false,
+        "stage0_research_evaluation_decoupled_from_bayesian_admission": true,
+        "scope": "Permits shared Stage-0 research evaluation, ingestion, and chronological replay on (product_variant_id, lot_id, campaign_id) while keeping execution_supported=false and blocking Bayesian prior updates"
+      },
+      "STATE_4_EXECUTION_SUPPORTED_QUALIFIED_PRODUCT": {
+        "state_id": "EXECUTION_SUPPORTED_QUALIFIED_PRODUCT",
+        "execution_supported": true,
+        "currently_achieved_family_b_count": 0,
+        "family_a_reference_compiler_note": "Family A retains its existing reference-DNA-compiler meaning of execution_supported=true with physical_qualification_status=PREREGISTERED_PENDING"
+      }
+    }
+  },
+  "products": [
+    {
+      "product_variant_id": "ISLET1_A4_ARM1A",
+      "family": "A",
+      "aliases": [
+        "SCENARIO_A_ARM_1A_BICISTRONIC_P2A_COMPARATOR",
+        "ARM_1A"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with locus1 reference cassette",
+        "CIITA": "biallelic LOF intended",
+        "CXCL10": "biallelic endogenous checkpoint swap intended",
+        "AAVS1": "biallelic inducible-caspase9 intended",
+        "TYK2": "unedited starting donor genotype; actual genotype separately declared"
+      },
+      "cassette_topology": {
+        "B2M": "HLA-E-SCT-GSG-P2A-CD47-IgV-GPI",
+        "CXCL10": "SERPINB9-GSG-P2A-PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": true,
+      "execution_scope": "reference DNA compiler only; no claim of manufactured cell product or assay pass",
+      "stage0_construct_selection_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_ARM1A_TYK2_PE",
+      "family": "A",
+      "aliases": [],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [
+        "TYK2"
+      ],
+      "K": 4,
+      "B": 1,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with locus1 reference cassette",
+        "CIITA": "biallelic LOF intended",
+        "CXCL10": "biallelic endogenous checkpoint swap intended",
+        "AAVS1": "biallelic inducible-caspase9 intended",
+        "TYK2": "P1104A intended via prime editing"
+      },
+      "cassette_topology": {
+        "B2M": "HLA-E-SCT-GSG-P2A-CD47-IgV-GPI",
+        "CXCL10": "SERPINB9-GSG-P2A-PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": true,
+      "execution_scope": "reference DNA compiler only; no claim of manufactured cell product or assay pass",
+      "stage0_construct_selection_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "s8b_epistasis_gate_required": true,
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification",
+        "Stage-0 Rule S8b co-primary X1:X4 / X3:X4 epistasis and 3x2 TYK2 x L3-BF-B satellite check"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_ARM1B",
+      "family": "A",
+      "aliases": [
+        "SCENARIO_A_ARM_1B_UNIVERSAL_LEAN_4LOCUS",
+        "ARM_1B",
+        "ISLET1_A_STAR_4LOCUS",
+        "ISLET1_A4_ARM1B_EMB_A_STAR_4143"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with locus1 reference cassette",
+        "CIITA": "biallelic LOF intended",
+        "CXCL10": "biallelic endogenous checkpoint swap intended",
+        "AAVS1": "biallelic inducible-caspase9 intended",
+        "TYK2": "unedited starting donor genotype; actual genotype separately declared"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI / sense inducible5xISRE-HLA-E-SCT (2A-free)",
+        "CXCL10": "SERPINB9-GSG-P2A-PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "locus1_donor_variants_metadata": {
+        "canonical_arm1b_3974bp": {
+          "donor_length_bp": 3974,
+          "packaged_aav6_length_bp": 4264,
+          "donor_sha256": "f74728767987c18bdcb8c9d49773ee8dbe10e6006e57aa622638e4fb07062b0b",
+          "l1_linker_aa": 15,
+          "sense_readthrough_terminator_154bp": false,
+          "b2m_s3_pam_shield": false
+        },
+        "embodiment_a_star_4143bp": {
+          "alias_id": "ISLET1_A_STAR_4LOCUS",
+          "donor_length_bp": 4143,
+          "packaged_aav6_length_bp": 4433,
+          "donor_sha256": "0995f8e35791d219dcc905df4bd50145c9b2a43ddb84efdb502b41dc1f2ae6a8",
+          "l1_linker_aa": 20,
+          "sense_readthrough_terminator_154bp": true,
+          "b2m_s3_pam_shield": true
+        }
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": true,
+      "execution_scope": "reference DNA compiler only; no claim of manufactured cell product or assay pass",
+      "stage0_construct_selection_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_ARM1B_TYK2_PE",
+      "family": "A",
+      "aliases": [
+        "ISLET1_A_PLUS_TYK2_PE"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [
+        "TYK2"
+      ],
+      "K": 4,
+      "B": 1,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with locus1 reference cassette",
+        "CIITA": "biallelic LOF intended",
+        "CXCL10": "biallelic endogenous checkpoint swap intended",
+        "AAVS1": "biallelic inducible-caspase9 intended",
+        "TYK2": "P1104A intended via prime editing"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI / sense inducible5xISRE-HLA-E-SCT (2A-free)",
+        "CXCL10": "SERPINB9-GSG-P2A-PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "locus1_donor_variants_metadata": {
+        "canonical_arm1b_3974bp": {
+          "donor_length_bp": 3974,
+          "packaged_aav6_length_bp": 4264,
+          "donor_sha256": "f74728767987c18bdcb8c9d49773ee8dbe10e6006e57aa622638e4fb07062b0b",
+          "l1_linker_aa": 15,
+          "sense_readthrough_terminator_154bp": false,
+          "b2m_s3_pam_shield": false
+        },
+        "embodiment_a_star_4143bp": {
+          "alias_id": "ISLET1_A_STAR_4LOCUS",
+          "donor_length_bp": 4143,
+          "packaged_aav6_length_bp": 4433,
+          "donor_sha256": "0995f8e35791d219dcc905df4bd50145c9b2a43ddb84efdb502b41dc1f2ae6a8",
+          "l1_linker_aa": 20,
+          "sense_readthrough_terminator_154bp": true,
+          "b2m_s3_pam_shield": true
+        }
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": true,
+      "execution_scope": "reference DNA compiler only; no claim of manufactured cell product or assay pass",
+      "stage0_construct_selection_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "s8b_epistasis_gate_required": true,
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification",
+        "Stage-0 Rule S8b co-primary X1:X4 / X3:X4 epistasis and 3x2 TYK2 x L3-BF-B satellite check"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B1_6LOCUS_TYK2_KO_INS",
+      "family": "B",
+      "aliases": [
+        "SCENARIO_B1_HLAC_RETAINED_TYK2_KO_6LOCUS",
+        "ISLET1_CHASSIS_B_HLA_C_RETAINED_6LOCUS_HYPOTHESIS"
+      ],
+      "dsb_or_indel_loci": [
+        "HLA-A",
+        "HLA-B",
+        "CIITA",
+        "CXCL10",
+        "AAVS1",
+        "TYK2"
+      ],
+      "base_or_prime_edit_loci": [
+        "INS"
+      ],
+      "K": 6,
+      "B": 1,
+      "alleles": {
+        "HLA-A": "biallelic LOF proposed",
+        "HLA-B": "biallelic LOF proposed",
+        "HLA-C": "retained KIR-matched donor allele(s), separately parameterized",
+        "B2M": "retained WT",
+        "CIITA": "biallelic LOF proposed",
+        "CXCL10": "2A-free checkpoint cassette proposed; exact donor unresolved",
+        "AAVS1": "biallelic iCasp9 proposed",
+        "TYK2": "biallelic KO proposed",
+        "INS": "epitope-edit locus proposed; exact allele unresolved (distinct from retired INS 3'-UTR EIF4G2 knock-in hypothesis OQ-011 / GY-022; IIP-0026; DEC-105)"
+      },
+      "cassette_topology": {
+        "CXCL10": "2A-free dual-promoter SERPINB9 / PD-L1 proposed; sequence unresolved",
+        "CD47_HLAE": "separate HLA-C-compatible donor design unresolved",
+        "AAVS1": "candidate HNRNPA2B1-proximal455bp/EEF1A1-iCasp9 proposed"
+      },
+      "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "explicit unmaterialized research comparator; assigned-rule scenario scores are not complete-product benefits",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "HLA-A/HLA-B disruption; HLA-C donor allele(s) retained and separately matched",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B2_5LOCUS_BASE",
+      "family": "B",
+      "aliases": [],
+      "dsb_or_indel_loci": [
+        "HLA-A",
+        "HLA-B",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 5,
+      "B": 0,
+      "alleles": {
+        "HLA-A": "biallelic LOF proposed across phased donor HLA-A/B/C/E screen",
+        "HLA-B": "biallelic LOF proposed across separated ~1.41 Mb chr6p21.3 passes",
+        "HLA-C": "retained KIR-matched donor allele(s), separately parameterized",
+        "B2M": "retained WT",
+        "CIITA": "biallelic Exon 5 LOF proposed",
+        "CXCL10": "staged 2A-free L3-BF-B SYN6 Mode-B ACC-shielded SERPINB9 + PD-L1 comparator c1 (DESIGNB_L5A_CXCL10_BFB_SYN6_ACC_4078bp; held pending 5'-RACE TSS N_UMI_eff >= 3,689 and HiFi re-cutting QC)",
+        "AAVS1": "staged 2A-free divergent CD47(1-138)-CD55(345-381) GPI + iCasp9 Mode-B ACC-shielded comparator c5 (DESIGNB_L6_AAVS1_CD47_ICASP9_2AFREE_HUMAN_ACC_4172bp; held pending 30d/84d Tier-6B joint retention and HiFi re-cutting QC)",
+        "TYK2": "unedited starting donor genotype; natural P1104A separately declared",
+        "INS": "WT (INS 3'-UTR EIF4G2 knock-ins retired per OQ-011 / GY-022)"
+      },
+      "cassette_topology": {
+        "CXCL10": "staged research comparator c1 DESIGNB_L5A_CXCL10_BFB_SYN6_ACC_4078bp (2A-free sPA + BasalFloor-SERPINB9 + SV40pA + MAZ4 + Syn5xISRE-PD-L1[SYN6] + bGHpA, Mode-B ACC shield; c2 3,799 bp and c3 3,772 bp all-human comparators co-staged)",
+        "CD47_HLAE": "AAVS1 divergent (-) CD47-IgV-GPI in c5 paired with WT B2M + endogenous donor HLA-C/HLA-E (endogenous HLA-E genotype/surface sufficiency unresolved pending per-lot QC)",
+        "AAVS1": "staged research comparator c5 DESIGNB_L6_AAVS1_CD47_ICASP9_2AFREE_HUMAN_ACC_4172bp (divergent (-) EEF1A1-CD47-IgV-GPI-HBBpA + A2UCOE + (+) UBC-iCasp9-UBCpA, Mode-B ACC shield; c4 3,457 bp iCasp9-only and two-factor c6 4,394 bp +cHS4[C72T/C73A]+SV40pA co-staged)"
+      },
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "staged_design_b_donor_reference_binding": {
+        "proposal_id": "IIP-0026",
+        "decision_id": "DEC-105",
+        "fasta_path": "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta",
+        "fasta_sha256": "4bb20389773c76b2705031ba675487825dfbd94d920a692cde75b7d56af22aa4",
+        "cxcl10_locus5_primary_donor_id": "DESIGNB_L5A_CXCL10_BFB_SYN6_ACC_4078bp",
+        "cxcl10_locus5_primary_donor_sha256": "3392af83d0b37b63c7db2094e88ae3b7034811e3a7b64f678f45ffd56194bf56",
+        "aavs1_locus6_primary_donor_id": "DESIGNB_L6_AAVS1_CD47_ICASP9_2AFREE_HUMAN_ACC_4172bp",
+        "aavs1_locus6_primary_donor_sha256": "ba264b14b5cf81b191a8e2126cf5f2c9949559a3782f6ff69bb206690d705882",
+        "bound_c1_c5_pair_sha256": "82c351af082e0f97361e715c36e2ab5872b8d097efa1c9f59dfda53ea60496ea",
+        "mode_b_acc_shield_status": "EMBEDDED_HELD_PENDING_HIFI_R691A_RECUT_AND_HOST_SPLICING_RTPCR"
+      },
+      "sequence_materialization_status": "STAGED_RESEARCH_COMPARATOR_DONORS_BOUND_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "State-3 Stage-0 research comparator (c1+c5 donor pair 82c351af... bound; HLA-A/B, CIITA, endogenous HLA-C/HLA-E, and edited-allele states remain pending per-lot QC; decoupled from Bayesian calibration admission; IIP-0026; DEC-105)",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "HLA-A/HLA-B disruption; HLA-C donor allele(s) retained and separately matched",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "phased donor HLA-A/B/C/E WGS, separated chr6p21.3 passes, and DT9+3D12 with matched HLA-E-only specificity control",
+        "5'/3'-RACE (N_UMI_eff >= 3,689, k=0) resolving c1 upstream regulatory start, ART3-201/PPP1R12C/CXCL9/11/INS 90% TOST, and HiFi R691A ACC re-cutting test",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield (canonical Readout 2 t50 <= 3.0 min)",
+        "30d/84d AAVS1 CD47 x AP1903 Tier-6B (N_eff >= 299,573,228) safety-switch depletion",
+        "exact-product molecular and delivery qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B2_5LOCUS_TYK2_PE",
+      "family": "B",
+      "aliases": [
+        "SCENARIO_B_HLAC_RETAINED_TYK2_P1104A_SUPERDONOR",
+        "SCENARIO_B2_HLAC_RETAINED_TYK2_P1104A_5LOCUS"
+      ],
+      "dsb_or_indel_loci": [
+        "HLA-A",
+        "HLA-B",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [
+        "TYK2"
+      ],
+      "K": 5,
+      "B": 1,
+      "alleles": {
+        "HLA-A": "biallelic LOF proposed across phased donor HLA-A/B/C/E screen",
+        "HLA-B": "biallelic LOF proposed across separated ~1.41 Mb chr6p21.3 passes",
+        "HLA-C": "retained KIR-matched donor allele(s), separately parameterized",
+        "B2M": "retained WT",
+        "CIITA": "biallelic Exon 5 LOF proposed",
+        "CXCL10": "staged 2A-free L3-BF-B SYN6 Mode-B ACC-shielded SERPINB9 + PD-L1 comparator c1 (DESIGNB_L5A_CXCL10_BFB_SYN6_ACC_4078bp; held pending 5'-RACE TSS N_UMI_eff >= 3,689 and HiFi re-cutting QC)",
+        "AAVS1": "staged 2A-free divergent CD47(1-138)-CD55(345-381) GPI + iCasp9 Mode-B ACC-shielded comparator c5 (DESIGNB_L6_AAVS1_CD47_ICASP9_2AFREE_HUMAN_ACC_4172bp; held pending 30d/84d Tier-6B joint retention and HiFi re-cutting QC)",
+        "TYK2": "P1104A intended via PE2max primary comparator (PE4max held behind pentaplex MSI=0 and piecewise repeat-indel cap; SAPTKFLEL HLA-C immunopeptidomics + G/G,G/C,C/C CD8+ holds active)",
+        "INS": "WT (INS 3'-UTR EIF4G2 knock-ins retired per OQ-011 / GY-022)"
+      },
+      "cassette_topology": {
+        "CXCL10": "staged research comparator c1 DESIGNB_L5A_CXCL10_BFB_SYN6_ACC_4078bp (2A-free sPA + BasalFloor-SERPINB9 + SV40pA + MAZ4 + Syn5xISRE-PD-L1[SYN6] + bGHpA, Mode-B ACC shield; c2 3,799 bp and c3 3,772 bp all-human comparators co-staged)",
+        "CD47_HLAE": "AAVS1 divergent (-) CD47-IgV-GPI in c5 paired with WT B2M + endogenous donor HLA-C/HLA-E (endogenous HLA-E genotype/surface sufficiency unresolved pending per-lot QC)",
+        "AAVS1": "staged research comparator c5 DESIGNB_L6_AAVS1_CD47_ICASP9_2AFREE_HUMAN_ACC_4172bp (divergent (-) EEF1A1-CD47-IgV-GPI-HBBpA + A2UCOE + (+) UBC-iCasp9-UBCpA, Mode-B ACC shield; c4 3,457 bp iCasp9-only and two-factor c6 4,394 bp +cHS4[C72T/C73A]+SV40pA co-staged)"
+      },
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "staged_design_b_donor_reference_binding": {
+        "proposal_id": "IIP-0026",
+        "decision_id": "DEC-105",
+        "fasta_path": "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta",
+        "fasta_sha256": "4bb20389773c76b2705031ba675487825dfbd94d920a692cde75b7d56af22aa4",
+        "cxcl10_locus5_primary_donor_id": "DESIGNB_L5A_CXCL10_BFB_SYN6_ACC_4078bp",
+        "cxcl10_locus5_primary_donor_sha256": "3392af83d0b37b63c7db2094e88ae3b7034811e3a7b64f678f45ffd56194bf56",
+        "aavs1_locus6_primary_donor_id": "DESIGNB_L6_AAVS1_CD47_ICASP9_2AFREE_HUMAN_ACC_4172bp",
+        "aavs1_locus6_primary_donor_sha256": "ba264b14b5cf81b191a8e2126cf5f2c9949559a3782f6ff69bb206690d705882",
+        "bound_c1_c5_pair_sha256": "82c351af082e0f97361e715c36e2ab5872b8d097efa1c9f59dfda53ea60496ea",
+        "mode_b_acc_shield_status": "EMBEDDED_HELD_PENDING_HIFI_R691A_RECUT_AND_HOST_SPLICING_RTPCR"
+      },
+      "sequence_materialization_status": "STAGED_RESEARCH_COMPARATOR_DONORS_BOUND_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "State-3 Stage-0 research comparator (c1+c5 donor pair 82c351af... bound; HLA-A/B, CIITA, TYK2 PE2max/PE4max, endogenous HLA-C/HLA-E, and edited-allele states remain pending per-lot QC; decoupled from Bayesian calibration admission; IIP-0026; DEC-105)",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "HLA-A/HLA-B disruption; HLA-C donor allele(s) retained and separately matched",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "phased donor HLA-A/B/C/E WGS, separated chr6p21.3 passes, and DT9+3D12 with matched HLA-E-only specificity control",
+        "5'/3'-RACE (N_UMI_eff >= 3,689, k=0) resolving c1 upstream regulatory start, ART3-201/PPP1R12C/CXCL9/11/INS 90% TOST, and HiFi R691A ACC re-cutting test",
+        "phased TYK2 P1104A SAP haplotype, SAPTKFLEL HLA-C immunopeptidomics + G/G,G/C,C/C CD8+ priming, and PE4max pentaplex MSI=0 + piecewise repeat-indel cap",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield (canonical Readout 2 t50 <= 3.0 min)",
+        "30d/84d AAVS1 CD47 x AP1903 Tier-6B (N_eff >= 299,573,228) safety-switch depletion",
+        "exact-product molecular and delivery qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_X_MOL_RNLS_WT",
+      "family": "A",
+      "aliases": [
+        "ISLET1_X_MOL_RNLS_WT",
+        "DESIGN_X_MOL_RNLS_SUBTRACTED"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette (materialized W_P=-1 baseline for Stage-0 RNLS+/+ lock; unmaterialized W_P=+1 Arm 1X challenger uses Syn_3xISRE_CpGminP_230bp_sense at 4,225 bp)",
+        "CIITA": "biallelic LOF intended",
+        "CXCL10": "biallelic endogenous checkpoint swap intended",
+        "AAVS1": "biallelic inducible-caspase9 intended",
+        "TYK2": "unedited starting donor genotype; actual genotype separately declared",
+        "RNLS": "unedited WT retained (RNLS+/+ subtracted per MacDonald 2025 PMID:39988068)"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp materialized baseline; or W_P=+1 Syn_3xISRE_CpGminP_230bp_sense 4,225 bp in Arm 1X)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CXCL10": "SERPINB9-GSG-P2A-PD-L1 (or scar-free / L3-BF-B basal-floor challenger per Gate 0C-kinetic)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": true,
+      "execution_scope": "reference DNA compiler only (materialized 4,143-bp Embodiment A* baseline under RNLS+/+ lock; serves as the Stage-0 registry anchor for the unmaterialized 4,225-bp W_P=+1 Syn_3xISRE_CpGminP_230bp_sense Arm 1X challenger); no claim of manufactured cell product or assay pass",
+      "stage0_construct_selection_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_DXS_ARM1C_L4CD47",
+      "family": "A",
+      "aliases": [
+        "ISLET1_DXS_ARM1C_L4CD47",
+        "DESIGN_X_SPLIT_CASSETTE_DXS"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with monocistronic Arm 1C HLA-E-SCT cassette",
+        "CIITA": "biallelic LOF intended",
+        "CXCL10": "biallelic endogenous checkpoint swap intended",
+        "AAVS1": "biallelic bicistronic iCasp9-GSG-tPT2A-CD47-IgV-GPI intended (single-locus shield+switch correlation priced per AUDIT-REF)"
+      },
+      "cassette_topology": {
+        "B2M": "Arm 1C monocistronic B2M::HLA-E-SCT (3,459 bp promoter-trapped [3,749 bp packaged with 2x145-bp ITRs] / 3,300 bp constitutive EEF1A1-5'TOP-CAGAGA PAM/uORF-shielded including 225-bp bGHpA [3,590 bp packaged with 2x145-bp ITRs; 600 HA-L + 230 EEF1A1 + 133 intron + 9 Kozak + 1503 SCT-stop + 225 bGHpA + 600 HA-R])",
+        "CD47_HLAE": "B2M Arm 1C HLA-E-SCT + AAVS1 EEF1A1(5'TOP-CAGAGA)-iCasp9-GSG-tPT2A-CD47-IgV-GPI",
+        "CXCL10": "SERPINB9-GSG-P2A-PD-L1 (or L3-BF-B basal-floor challenger)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1(5'TOP-CAGAGA)-iCasp9-GSG-tPT2A-CD47-IgV-GPI (U1-600G splice-rescued, 4,048 bp PAM-shielded donor)"
+      },
+      "single_locus_shield_switch_correlation_qualification_muse_r3": {
+        "co_located_safeguards_at_aavs1": [
+          "CD47-IgV-GPI myeloid shield",
+          "iCasp9 AP1903 suicide switch"
+        ],
+        "common_mode_silencing_or_loh_couples_shield_and_switch": true,
+        "required_stage0_gate": "Clone-level joint-retention assay (flow CD47 density x AP1903 log10 kill correlated at single-clone level after 30-day stress-ageing; AAVS1 silencing rate priced as joint failure probability in stage0_decision_tree_v1.json S1)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": true,
+      "execution_scope": "reference DNA compiler only; no claim of manufactured cell product or assay pass",
+      "stage0_construct_selection_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification",
+        "clone-level AAVS1 CD47 x iCasp9 joint-retention stress-ageing gate"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_L3_SCARFREE_3799",
+      "family": "A",
+      "aliases": [
+        "ISLET1_L3_SCARFREE_3799",
+        "LOCUS3_SCARFREE_DUAL_PROMOTER_3799BP"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette",
+        "CIITA": "biallelic LOF intended",
+        "CXCL10": "biallelic scar-free dual-promoter SERPINB9 + PD-L1 knock-in (3,799 bp donor)",
+        "AAVS1": "biallelic inducible-caspase9 intended"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CXCL10": "Scar-free native-C-terminus SERPINB9-STOP (1,131 bp, Pro376-COOH) + SV40pA (122 bp) + 82 bp spacer + Syn_5xISRE_minP (148 bp) + PD-L1 (873 bp) + bGHpA (225 bp) (3,799 bp donor / 4,089 bp packaged)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "scar_free_serpinb9_376aa_at_stop": true,
+      "pdl1_p2a_plus1_proline_cleaved_by_er_spase_at_ala18": false,
+      "pdl1_2a_free_native_met1_signal_peptide": true,
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": true,
+      "execution_scope": "reference DNA compiler only; no claim of manufactured cell product or assay pass",
+      "stage0_construct_selection_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_L3_BFB_BASALFLOOR",
+      "family": "A",
+      "aliases": [
+        "ISLET1_L3_BFB_BASALFLOOR",
+        "LOCUS3_L3_BF_B_BASALFLOOR_4078BP"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette",
+        "CIITA": "biallelic LOF intended",
+        "CXCL10": "biallelic L3-BF-B basal-floor scar-free dual-promoter SERPINB9 + PD-L1 knock-in (4,078 bp donor)",
+        "AAVS1": "biallelic inducible-caspase9 intended"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CXCL10": "SPA(49) + Syn_3xISRE_2xNFkB_hPGK1_Sp1_basalfloor_230(zero 5'TOP tract; 15-34% Sp1 basal floor -> 0.30 uM Hour-0 SERPINB9 + 0.89 uM 24h IFN-gamma surge [33.7% ratio]) + Kozak(9) + scar-free SERPINB9-STOP(1131, Pro376-COOH) + SV40pA(122) + spacer(82) + Syn_5xISRE_minP(148) + Kozak(9) + PD-L1(873) + bGHpA(225) (4,078 bp donor / 4,368 bp packaged, +332 bp AAV6 headroom; AUDIT-REF / AUDIT-REF / AUDIT-REF)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "scar_free_serpinb9_376aa_at_stop": true,
+      "pdl1_p2a_plus1_proline_cleaved_by_er_spase_at_ala18": false,
+      "pdl1_2a_free_native_met1_signal_peptide": true,
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": true,
+      "execution_scope": "reference DNA compiler only; no claim of manufactured cell product or assay pass",
+      "stage0_construct_selection_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification",
+        "Gate 0C-kinetic Hour-0 SERPINB9 >= 0.30 uM and 2h Regime-II lysis <= 8%"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B_SCT_C1_CIITA",
+      "family": "B",
+      "aliases": [
+        "ISLET1_BPRIME_SCT_C1",
+        "DESIGN_B_PRIME_SCT_C1_HLA_C0304"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette",
+        "CIITA": "biallelic LOF with chr6-free B2M-(G4S)4-HLA-C*03:04(GAVDPLLAL, Y84A) single-chain trimer knock-in",
+        "HLA-C": "retained C1 KIR2DL2/3 ligand function via chr6-free CIITA::B2M-(G4S)4-HLA-C*03:04(GAVDPLLAL) fixed-self-peptide single-chain trimer (endogenous chr6 HLA-C unassembled in B2M-/-; avoids 1.41 Mb 6p21.3 deletion and TAP-dependent allopeptidome; AUDIT-REF / AUDIT-REF)",
+        "CXCL10": "biallelic L3-BF-B or scar-free dual-promoter SERPINB9 / PD-L1 proposed",
+        "AAVS1": "biallelic iCasp9 proposed"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CIITA": "EEF1A1_core_230(5'TOP-CAGAGA) + Chimeric_Intron(133) + Kozak + B2M_SP(20aa)-GAVDPLLAL(9aa, human KPNA1/2 self-peptide PDB:1EFX)-L1[(G4S)4_20aa]-B2M(99aa)-L2[(G4S)4_20aa]-HLA-C*03:04(C1 Asn80, Y84A F-pocket exit channel for KIR2DL2/3 clearance) + bGHpA(225) + SPA+MAZ4(154, DEXI insulator) at CIITA exon 5 (3,465 bp donor / 3,755 bp packaged)",
+        "CXCL10": "L3-BF-B basal-floor or scar-free dual-promoter SERPINB9 / PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "hlac_sct_biophysical_spec_argon_r4": {
+        "tethered_self_peptide": "GAVDPLLAL",
+        "self_peptide_origin": "Human importin-alpha-1 (KPNA2, UniProt P52292 residues 204-212), crystallized with HLA-C*03:04:KIR2DL2 in PDB:1EFX (Boyington et al. 2000 PMID:10850706; replaces Influenza A M1 viral peptide GILGFVFTL)",
+        "l1_linker": "20-aa (G4S)4 (or 25-aa (G4S)5 on WT-Y84 challenger)",
+        "l2_linker": "20-aa (G4S)4",
+        "f_pocket_exit_engineering": "HLA-C*03:04 Tyr84Ala lateral F-pocket exit channel (or WT-Y84 with 25-aa L1 / Y84C-A139C disulfide trap; because native Tyr84:OH lies 3.5584 A from KIR2DL2 Asp183:OD2 with 4 atom pairs <4.5 A in PDB:1EFX [Moradi et al. 2021 PMID:33846289; AUDIT-REF], Y84A cannot inherit native K_D and requires monomeric SPR + primary KIR2DL2/3+ NK functional comparison)",
+        "ciita_exon5_constitutive_promoter": "EEF1A1_core_230 (5'TOP CAGAGA) + 154-bp SPA+MAZ4 pause terminator (transcriptional termination control at CIITA exon 5; isogenic DEXI/CLEC16A/SOCS1 expression verification required)",
+        "mandatory_stage0_gate": "Gate 0B-SCT monomeric KIR2DL2/3 SPR (K_D <= 10.29 uM), primary KIR2DL2/3+ NKG2A- NK inhibition, recipient-serum anti-HLA-C CDC/ADCC negative crossmatch (Aubert et al. 2014 PMID:24804568), and recipient CD8+ MLC non-reactivity (Whitelegg et al. 2005 PMID:16034111)"
+      },
+      "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "B-prime SCT pivot candidate (K=4, B=0, P_passes=2); requires CIITA::HLA-C-SCT donor sequence materialization and Gate 0B-SCT KIR2DL2/3-Fc & peptide/CD8 verification before execution_supported=true",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption; C1 KIR2DL2/3 ligand provided by fixed-peptide CIITA::HLA-C*03:04(GAVDPLLAL) SCT without endogenous peptidome presentation",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "Gate 0B-SCT monomeric KIR2DL2/3 SPR & tetramer binding, primary KIR2DL2/3+ NK lysis inhibition, recipient-serum anti-HLA-C CDC/ADCC crossmatch, and foreign-donor CD8 MLC non-reactivity",
+        "LC-MS/MS immunopeptidomics confirming single covalent GAVDPLLAL self-peptide without endogenous peptide exchange",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B_SCT_C2_CIITA",
+      "family": "B",
+      "aliases": [
+        "ISLET1_BPRIME_SCT_C2",
+        "DESIGN_B_PRIME_SCT_C2_HLA_C0401"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette",
+        "CIITA": "biallelic LOF with chr6-free B2M-(G4S)4-HLA-C*04:01(QYDDAVYKL, Y84A) single-chain trimer knock-in",
+        "HLA-C": "retained C2 KIR2DL1 ligand function via chr6-free CIITA::B2M-(G4S)4-HLA-C*04:01(QYDDAVYKL) fixed-peptide single-chain trimer (endogenous chr6 HLA-C unassembled in B2M-/-; avoids 1.41 Mb 6p21.3 deletion and TAP-dependent allopeptidome; AUDIT-REF / AUDIT-REF / AUDIT-REF)",
+        "CXCL10": "biallelic L3-BF-B or scar-free dual-promoter SERPINB9 / PD-L1 proposed",
+        "AAVS1": "biallelic iCasp9 proposed"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CIITA": "EEF1A1_core_230(5'TOP-CAGAGA) + Chimeric_Intron(133) + Kozak + B2M_SP(20aa)-QYDDAVYKL(9aa, HLA-Cw4 crystallographic consensus peptide PDB:1IM9; Fan & Wiley 1999 PMID:10429675)-L1[(G4S)4_20aa]-B2M(99aa)-L2[(G4S)4_20aa]-HLA-C*04:01(C2 Lys80, Y84A F-pocket exit channel for KIR2DL1 clearance) + bGHpA(225) + SPA+MAZ4(154, transcriptional terminator) at CIITA exon 5 (3,465 bp donor / 3,755 bp packaged)",
+        "CXCL10": "L3-BF-B basal-floor or scar-free dual-promoter SERPINB9 / PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "hlac_sct_biophysical_spec_argon_r4": {
+        "tethered_consensus_peptide": "QYDDAVYKL",
+        "tethered_self_peptide": "QYDDAVYKL",
+        "self_peptide_origin": "Crystallographic HLA-Cw4 consensus nonamer in PDB:1IM9 (Fan & Wiley 1999 PMID:10429675; Fan et al. 2001 PMID:11323700; not an established endogenous TUBB fragment, requiring all-recipient CD8+ MLC self-tolerance + activating KIR2DS1 [K_D=30 uM vs KIR2DL1 K_D=7.2 uM; Stewart et al. 2005 PMID:16141329] non-activation qualification alongside a verified endogenous HLA-C*04:01 self-peptide challenger; AUDIT-REF & AUDIT-REF)",
+        "l1_linker": "20-aa (G4S)4 (or 25-aa (G4S)5 on WT-Y84 challenger)",
+        "l2_linker": "20-aa (G4S)4",
+        "f_pocket_exit_engineering": "HLA-C*04:01 Tyr84Ala lateral F-pocket exit channel (or WT-Y84 with 25-aa L1 / Y84C-A139C alpha1-alpha2 staple / Y84C-L1[Cys2] peptide-linker disulfide trap; native Tyr84:OH and Tyr84:CE1 lie 3.3037 A and 3.2425 A from KIR2DL1 Asp183:OD2 with 8 atom pairs <4.5 A in PDB:1IM9; AUDIT-REF & AUDIT-REF)",
+        "ciita_exon5_constitutive_promoter": "EEF1A1_core_230 (5'TOP CAGAGA) + 154-bp SPA+MAZ4 pause terminator (transcriptional termination control at CIITA exon 5; isogenic DEXI/CLEC16A/SOCS1 expression verification required)",
+        "mandatory_stage0_gate": "Gate 0B-SCT monomeric KIR2DL1 SPR (K_D <= 10.29 uM), KIR2DS1+/KIR2DL1- primary NK non-activation (Stewart et al. 2005 PMID:16141329; Pittari et al. 2013 PMID:23554313), recipient-serum anti-HLA-C CDC/ADCC negative crossmatch (Aubert et al. 2014 PMID:24804568), and all-recipient (including 4-digit heavy-chain-matched) CD8+ MLC non-reactivity"
+      },
+      "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "B-prime SCT pivot candidate (K=4, B=0, P_passes=2); requires CIITA::HLA-C-SCT donor sequence materialization and Gate 0B-SCT KIR2DL1-Fc & peptide/CD8 verification before execution_supported=true",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption; C2 KIR2DL1 ligand provided by fixed-peptide CIITA::HLA-C*04:01(QYDDAVYKL) SCT without endogenous peptidome presentation",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "Gate 0B-SCT monomeric KIR2DL1 SPR & tetramer binding, KIR2DS1+/KIR2DL1- primary NK non-activation, recipient-serum anti-HLA-C CDC/ADCC crossmatch, and foreign-donor CD8 MLC non-reactivity",
+        "LC-MS/MS immunopeptidomics confirming single covalent QYDDAVYKL consensus peptide without endogenous peptide exchange",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B_SCT_C1_CIITA_TYK2_PE",
+      "family": "B",
+      "aliases": [
+        "ISLET1_BPRIME_SCT_C1_TYK2_PE"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [
+        "TYK2"
+      ],
+      "K": 4,
+      "B": 1,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette",
+        "CIITA": "biallelic LOF with chr6-free B2M-(G4S)4-HLA-C*03:04(GAVDPLLAL, Y84A) single-chain trimer knock-in",
+        "HLA-C": "retained C1 KIR2DL2/3 ligand function via chr6-free CIITA::B2M-(G4S)4-HLA-C*03:04(GAVDPLLAL) fixed-self-peptide single-chain trimer",
+        "CXCL10": "biallelic L3-BF-B basal-floor or scar-free dual-promoter SERPINB9 / PD-L1 proposed",
+        "AAVS1": "biallelic iCasp9 proposed",
+        "TYK2": "homozygous P1104A (rs34536443) hypomorph prime edit proposed"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CIITA": "EEF1A1_core_230(5'TOP-CAGAGA) + B2M_SP-GAVDPLLAL-(G4S)4-B2M-(G4S)4-HLA-C*03:04(Y84A) + bGHpA + SPA+MAZ4 at CIITA exon 5 (3,465 bp donor)",
+        "CXCL10": "L3-BF-B basal-floor SERPINB9 + inducible PD-L1 (4,078 bp)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "B-prime SCT + TYK2 P1104A candidate (K=4, B=1, P_passes=3)",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption; C1 KIR2DL2/3 ligand provided by fixed-peptide CIITA::HLA-C*03:04(GAVDPLLAL) SCT",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "Gate 0B-SCT monomeric KIR2DL2/3 SPR (K_D <= 10.29 uM), primary KIR2DL2/3+ NK lysis inhibition, recipient-serum anti-HLA-C CDC/ADCC crossmatch, and recipient CD8 MLC non-reactivity",
+        "LC-MS/MS immunopeptidomics confirming single covalent GAVDPLLAL self-peptide without endogenous peptide exchange",
+        "TYK2 P1104A homozygosity and ISRE interaction check",
+        "safety-switch depletion"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B_SCT_C2_CIITA_TYK2_PE",
+      "family": "B",
+      "aliases": [
+        "ISLET1_BPRIME_SCT_C2_TYK2_PE"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [
+        "TYK2"
+      ],
+      "K": 4,
+      "B": 1,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette",
+        "CIITA": "biallelic LOF with chr6-free B2M-(G4S)4-HLA-C*04:01(QYDDAVYKL, Y84A) single-chain trimer knock-in",
+        "HLA-C": "retained C2 KIR2DL1 ligand function via chr6-free CIITA::B2M-(G4S)4-HLA-C*04:01(QYDDAVYKL) fixed-consensus-peptide single-chain trimer",
+        "CXCL10": "biallelic L3-BF-B basal-floor or scar-free dual-promoter SERPINB9 / PD-L1 proposed",
+        "AAVS1": "biallelic iCasp9 proposed",
+        "TYK2": "homozygous P1104A (rs34536443) hypomorph prime edit proposed"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CIITA": "EEF1A1_core_230(5'TOP-CAGAGA) + B2M_SP-QYDDAVYKL-(G4S)4-B2M-(G4S)4-HLA-C*04:01(Y84A) + bGHpA + SPA+MAZ4 at CIITA exon 5 (3,465 bp donor)",
+        "CXCL10": "L3-BF-B basal-floor SERPINB9 + inducible PD-L1 (4,078 bp)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "B-prime SCT + TYK2 P1104A candidate (K=4, B=1, P_passes=3)",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption; C2 KIR2DL1 ligand provided by fixed-consensus-peptide CIITA::HLA-C*04:01(QYDDAVYKL) SCT",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "Gate 0B-SCT monomeric KIR2DL1 SPR (K_D <= 10.29 uM), KIR2DS1+/KIR2DL1- primary NK non-activation, recipient-serum anti-HLA-C CDC/ADCC crossmatch, and all-recipient CD8 MLC non-reactivity",
+        "LC-MS/MS immunopeptidomics confirming single covalent QYDDAVYKL consensus peptide without endogenous peptide exchange",
+        "TYK2 P1104A homozygosity and ISRE interaction check",
+        "safety-switch depletion"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B_SCT_C1C2_CIITA",
+      "family": "B",
+      "aliases": [
+        "ISLET1_B_SCT_C1_CIITA_PLUS_C2_SUBBANK",
+        "ISLET1_BPRIME_SCT_C1C2"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette",
+        "CIITA": "biallelic LOF with heteroallelic C1/C2 CIITA::HLA-C*03:04(GAVDPLLAL, Y84A) / CIITA::HLA-C*04:01(QYDDAVYKL, Y84A) single-chain trimer knock-in",
+        "HLA-C": "retained dual C1+C2 KIR2DL1/2/3 ligand function via heteroallelic CIITA::HLA-C*03:04(GAVDPLLAL) + CIITA::HLA-C*04:01(QYDDAVYKL) fixed-peptide SCTs",
+        "CXCL10": "biallelic L3-BF-B basal-floor or scar-free dual-promoter SERPINB9 / PD-L1 proposed",
+        "AAVS1": "biallelic iCasp9 proposed"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CIITA": "heteroallelic EEF1A1_core_230(5'TOP-CAGAGA) -> HLA-C*03:04(GAVDPLLAL, Y84A) SCT (allele 1) / HLA-C*04:01(QYDDAVYKL, Y84A) SCT (allele 2) + bGHpA + SPA+MAZ4 at CIITA exon 5",
+        "CXCL10": "L3-BF-B basal-floor SERPINB9 + inducible PD-L1 (4,078 bp)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "B-prime SCT C1/C2 heteroallelic sub-bank candidate (K=4, B=0, P_passes=2)",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption; dual C1+C2 KIR2DL1/2/3 ligands provided by fixed-peptide CIITA::HLA-C*03:04(GAVDPLLAL) + HLA-C*04:01(QYDDAVYKL) SCTs",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "Gate 0B-SCT monomeric KIR2DL1 and KIR2DL2/3 SPR (K_D <= 10.29 uM), KIR2DS1+/KIR2DL1- primary NK non-activation, recipient-serum anti-HLA-C CDC/ADCC crossmatch, and all-recipient CD8 MLC non-reactivity",
+        "LC-MS/MS immunopeptidomics confirming single covalent GAVDPLLAL and QYDDAVYKL peptides without endogenous peptide exchange",
+        "safety-switch depletion"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B_SCT_C1C2_CIITA_TYK2_PE",
+      "family": "B",
+      "aliases": [
+        "ISLET1_B_SCT_C1_CIITA_PLUS_C2_SUBBANK_TYK2_PE",
+        "ISLET1_BPRIME_SCT_C1C2_TYK2_PE"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [
+        "TYK2"
+      ],
+      "K": 4,
+      "B": 1,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette",
+        "CIITA": "biallelic LOF with heteroallelic C1/C2 CIITA::HLA-C*03:04(GAVDPLLAL, Y84A) / CIITA::HLA-C*04:01(QYDDAVYKL, Y84A) single-chain trimer knock-in",
+        "HLA-C": "retained dual C1+C2 KIR2DL1/2/3 ligand function via heteroallelic CIITA::HLA-C*03:04(GAVDPLLAL) + CIITA::HLA-C*04:01(QYDDAVYKL) fixed-peptide SCTs",
+        "CXCL10": "biallelic L3-BF-B basal-floor or scar-free dual-promoter SERPINB9 / PD-L1 proposed",
+        "AAVS1": "biallelic iCasp9 proposed",
+        "TYK2": "homozygous P1104A (rs34536443) hypomorph prime edit proposed"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CIITA": "heteroallelic EEF1A1_core_230(5'TOP-CAGAGA) -> HLA-C*03:04(GAVDPLLAL, Y84A) SCT (allele 1) / HLA-C*04:01(QYDDAVYKL, Y84A) SCT (allele 2) + bGHpA + SPA+MAZ4 at CIITA exon 5",
+        "CXCL10": "L3-BF-B basal-floor SERPINB9 + inducible PD-L1 (4,078 bp)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "B-prime SCT C1/C2 heteroallelic + TYK2 P1104A candidate (K=4, B=1, P_passes=3)",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption; dual C1+C2 KIR2DL1/2/3 ligands provided by fixed-peptide CIITA::HLA-C*03:04(GAVDPLLAL) + HLA-C*04:01(QYDDAVYKL) SCTs",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "Gate 0B-SCT monomeric KIR2DL1 and KIR2DL2/3 SPR (K_D <= 10.29 uM), KIR2DS1+/KIR2DL1- primary NK non-activation, recipient-serum anti-HLA-C CDC/ADCC crossmatch, and all-recipient CD8 MLC non-reactivity",
+        "LC-MS/MS immunopeptidomics confirming single covalent GAVDPLLAL and QYDDAVYKL peptides without endogenous peptide exchange",
+        "TYK2 P1104A homozygosity and ISRE interaction check",
+        "safety-switch depletion"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_COMP_R4_X_BFB_DXB_LOWLOAD1500",
+      "family": "A",
+      "aliases": [
+        "ISLET1_COMP_R4_COMPOSITE_RESEARCH_LEAD"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Arm 1X constitutive EEF1A1_core_230 -> HLA-E(WT D227/T228 conditional default; D227K/T228A activated only if Gate 0A CD8/CD94-NKG2A SPR and CD8+ Treg retention clear) + CD47(C15G)-IgV-GPI + 154-bp SPA+spacer+MAZ4 sense terminator + 4-nt S3 PAM+seed shield",
+        "CIITA": "biallelic LOF via Pass-1 AsCas12a Ultra (OI-GRNA-02) in Plan A/X (or CIITA::HLA-C*03:04[C1]/HLA-C*04:01[C2] 3,465-bp SCT in Plan B'-SCT)",
+        "CXCL10": "biallelic L3-BF-B 4,078-bp scar-free hybrid basal-floor SERPINB9 + inducible PD-L1 (ISLET1_A4_L3_BFB_BASALFLOOR)",
+        "AAVS1": "biallelic independent cHS4-A2UCOE-EEF1A1-iCasp9 (3,457 bp)"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1_core_230(5'TOP-CAGAGA)-CD47(C15G)-IgV-GPI / sense EEF1A1_core_230(5'TOP-CAGAGA)-HLA-E(WT D227/T228 conditional default vs D227K/T228A) 20-aa L1 + 154-bp SPA+spacer+MAZ4",
+        "CXCL10": "L3-BF-B Syn_3xISRE_2xNFkB_hPGK1_Sp1_basalfloor_230 -> SERPINB9(Pro376*) + 82-bp pause + Syn_5xISRE_minP -> PD-L1 (4,078 bp)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9 (3,457 bp)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Pre-registered Stage-0 4-way composite research lead (Arm 1X + L3-BF-B + DX-B-LowLoad-1500 at 1,500 IEQ/cm^2 across 333.33 cm^2); promoted only if STAGE0_COMBINED_STRESS_KILL_CHAIN_COUPON_MUSE_R4 clears",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "STAGE0_COMBINED_STRESS_KILL_CHAIN_COUPON_MUSE_R4 head-to-head vs Embodiment A* (4,143 bp)",
+        "Gate 0A Arm 1X constitutive HLA-E/CD47(C15G) and VMAPRTLFL NKG2C selectivity coupon",
+        "Gate 0C L3-BF-B Hour-0 SERPINB9 >= 0.30 uM and 12-pulse serial GzmB survival",
+        "safety-switch depletion"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_Z_X_MOL_140UM_ZERO_CAO2",
+      "family": "A",
+      "aliases": [
+        "DESIGN_Z_140UM_ZERO_CAO2_X_MOL"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with Embodiment A* 4143bp cassette (materialized W_P=-1 baseline for Stage-0 RNLS+/+ lock; unmaterialized W_P=+1 Arm 1X challenger uses Syn_3xISRE_CpGminP_230bp_sense at 4,225 bp)",
+        "CIITA": "biallelic LOF intended",
+        "CXCL10": "biallelic endogenous checkpoint swap intended",
+        "AAVS1": "biallelic inducible-caspase9 intended",
+        "TYK2": "unedited starting donor genotype; actual genotype separately declared",
+        "RNLS": "unedited WT retained (RNLS+/+ subtracted per MacDonald 2025 PMID:39988068)"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp materialized baseline; or W_P=+1 Syn_3xISRE_CpGminP_230bp_sense 4,225 bp in Arm 1X)",
+        "CD47_HLAE": "antisense EEF1A1(native CTTTTT 5'TOP in canonical pinned 0995f8e3...; optional 5'TOP-CAGAGA in challenger 28b6882c...)-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible5xISRE-HLA-E-SCT 20aa L1 (4,143 bp)",
+        "CXCL10": "SERPINB9-GSG-P2A-PD-L1 (or scar-free / L3-BF-B basal-floor challenger per Gate 0C-kinetic)",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Stage-0 cell x route wildcard comparator entry (IIP-0024; DEC-103): pairs ISLET1_A4_X_MOL_RNLS_WT molecular edits with physical_route_id Z_OMENTAL_140UM_ZERO_CAO2 inside the shared <= 20% Y/Z Stage-0 wildcard firewall; exempted strictly from CaO2 and UniProt P04040 chemical oxygen carrier gates while requiring two-stage 140-um Zero-CaO2 >= 15.0 / 5.0 mmHg spatial oxygen and loaded closed-state perifusion GSIS SI >= 3.0 qualification; non-executable comparator",
+      "stage0_construct_selection_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA LOF intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "edited-allele and genome integrity QC",
+        "lineage-specific surface density and immune challenge",
+        "dynamic insulin secretion and differentiation yield",
+        "safety-switch depletion",
+        "exact-product molecular and delivery qualification",
+        "Two-stage 140-um Zero-CaO2 empty-lumen (>= 40.0 mmHg, <= 15.0 um standoff) and loaded closed-state (>= 15.0 mmHg surface, >= 5.0 mmHg core, perifusion GSIS SI >= 3.0) qualification inside the shared <= 20% Y/Z Stage-0 wildcard firewall (IIP-0024; DEC-103)"
+      ],
+      "physical_route_id": "Z_OMENTAL_140UM_ZERO_CAO2",
+      "cao2_and_p04040_catalase_exempt": true,
+      "wildcard_budget_cap_fraction": 0.2
+    },
+    {
+      "product_variant_id": "ISLET1_A4_L2_V3_CO_PRIMARY_CD200",
+      "family": "A",
+      "aliases": [
+        "L2_V3_CO_PRIMARY_CD200"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with canonical Embodiment A* / Arm 1B reference donor",
+        "CIITA": "biallelic LOF with Mode-B v3 L2_V3_CO_PRIMARY_CD200 (4012 bp) CIITA Exon-5 knock-in (phased biallelic KI+KO Delta-Ex5 RT-PCR required)",
+        "CXCL10": "biallelic canonical SERPINB9 + PD-L1 checkpoint swap",
+        "AAVS1": "biallelic cHS4-A2UCOE-EEF1A1-iCasp9 safety switch"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible 5xISRE-HLA-E-SCT",
+        "CIITA": "2x375bp HAs (AA>CC PAM shield) + 12bp 3-frame stop + canonical 154bp SPA-spacer-MAZ4 shield + Syn_5xISRE_minP->CD200-hGAPDHpA + 80-bp cHS4 1xFII convergent left + 80-bp human DM1 CTCF1 convergent right + EEF1A1_core_230 (320-bp EEF1A1 5-UTR intron carrying CD276_v3_g1 (miR-E) + PVR_v3_g1 (miR-16-2) [B2M-/- only]) -> CFH[1-264]-CD55[286-381](Val62)-hHBBpA (4012 bp donor / 4302 bp nominal AAV6)",
+        "CXCL10": "SERPINB9 + PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Locus-2 (CIITA Exon 5) research comparator L2_V3_CO_PRIMARY_CD200 (IIP-0031; DEC-110); non-executable pending allele/Delta-Ex5/AAV6/Rule S11/Tier 6B qualification; Track-2 B-prime-SCT INCOMPATIBLE_AT_LOCUS_2",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA Exon-5 LOF intended (phased biallelic KI+KO Ex4->Ex6 + lineage-matched WT HLA-DR/DP/DQ induction required)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_locus2_modeb_donor_binding": {
+        "fasta_path": "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
+        "fasta_sha256": "25ffcb10e2bad77a4b34725c7eff0532990ebf7b80864cf7217d33f5ccbe5b6d",
+        "locus2_donor_id": "L2_V3_CO_PRIMARY_CD200",
+        "locus2_donor_sha256": "723e052172adfe5ae6c74e35e44cf727202d2716010772041d8c12abd76529c8",
+        "donor_length_bp": 4012,
+        "nominal_packaged_aav6_bp": 4302,
+        "background_id": "DESIGN_A_OR_TRACK1_X_B2M_NULL",
+        "has_intronic_mir": true,
+        "mir_class": "ACTIVE_CD276_PVR",
+        "unit2_cargo": "CD200",
+        "unit2_promoter": "Syn_5xISRE_minP",
+        "barrier_variant_type": "cHS4_1xFII_80bp",
+        "rule_s11_gate_id": "S11_Locus2_CIITA_ModeB_Vascular_Complement_and_Efferocytosis_Gate"
+      },
+      "pending_assay_gates": [
+        "Pre-order chr16 HA WGS and reconciled AAV6 species homogeneity (>=80% monomer, <10% truncated, <=15% dimeric/intermediate summing to 100%)",
+        "First-pass phased biallelic CIITA KI+KO informative transcript recovery (Ex4->Ex6), SOCS1/DEXI/CLEC16A cis sentinels, and lineage-matched WT Stage-7 HLA-DR/DP/DQ inducibility",
+        "Rule S11 post-cuff AP (C5b-9 <= 5.0%), classical (C4b2a <= 10.0%), lectin (C4b2a <= 10.0%), Playbook 20% NHS (<= 5.0%), conjunctive GY-023 intact+increment ADCC (both <= 5.0%), exact-stack efferocytosis (>= 80.0% abs AND >= 70.0% WT), Gate 0G pericytes (>= 70.0%), and PLVAP+ iEC morphogenesis",
+        "Pre-assembly Stage-7 CD31-/CD144- sorted-lot Tier 6B per-fraction binomial thinning (p_lot_U95 <= 3.0e-7, dual hPSC+edited differentiated calibrants d_i_L >= 0.50, k_i == 0 sticky hard stop)",
+        "Dual-promoter DEC-107 5-prime-RACE (EEF1A1 + Unit-2 promoter), bisulfite/CTCF ChIP, same-background cargo-linked RNAi attribution controls, PIGK, rs800292/Val62, and GY-010 DQ2/DQ8"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_L2_V3_CO_PRIMARY_MANF",
+      "family": "A",
+      "aliases": [
+        "L2_V3_CO_PRIMARY_MANF"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with canonical Embodiment A* / Arm 1B reference donor",
+        "CIITA": "biallelic LOF with Mode-B v3 L2_V3_CO_PRIMARY_MANF (3724 bp) CIITA Exon-5 knock-in (phased biallelic KI+KO Delta-Ex5 RT-PCR required)",
+        "CXCL10": "biallelic canonical SERPINB9 + PD-L1 checkpoint swap",
+        "AAVS1": "biallelic cHS4-A2UCOE-EEF1A1-iCasp9 safety switch"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible 5xISRE-HLA-E-SCT",
+        "CIITA": "2x375bp HAs (AA>CC PAM shield) + 12bp 3-frame stop + canonical 154bp SPA-spacer-MAZ4 shield + Syn_5xISRE_minP->MANF-hGAPDHpA + 80-bp cHS4 1xFII convergent left + 80-bp human DM1 CTCF1 convergent right + EEF1A1_core_230 (320-bp EEF1A1 5-UTR intron carrying CD276_v3_g1 (miR-E) + PVR_v3_g1 (miR-16-2) [B2M-/- only]) -> CFH[1-264]-CD55[286-381](Val62)-hHBBpA (3724 bp donor / 4014 bp nominal AAV6)",
+        "CXCL10": "SERPINB9 + PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Locus-2 (CIITA Exon 5) research comparator L2_V3_CO_PRIMARY_MANF (IIP-0031; DEC-110); non-executable pending allele/Delta-Ex5/AAV6/Rule S11/Tier 6B qualification; Track-2 B-prime-SCT INCOMPATIBLE_AT_LOCUS_2",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA Exon-5 LOF intended (phased biallelic KI+KO Ex4->Ex6 + lineage-matched WT HLA-DR/DP/DQ induction required)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_locus2_modeb_donor_binding": {
+        "fasta_path": "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
+        "fasta_sha256": "25ffcb10e2bad77a4b34725c7eff0532990ebf7b80864cf7217d33f5ccbe5b6d",
+        "locus2_donor_id": "L2_V3_CO_PRIMARY_MANF",
+        "locus2_donor_sha256": "e4d9ba0c1019ecc04930f38dd484d433f3a476e0af886765fa4779a3225a014a",
+        "donor_length_bp": 3724,
+        "nominal_packaged_aav6_bp": 4014,
+        "background_id": "DESIGN_A_OR_TRACK1_X_B2M_NULL",
+        "has_intronic_mir": true,
+        "mir_class": "ACTIVE_CD276_PVR",
+        "unit2_cargo": "MANF",
+        "unit2_promoter": "Syn_5xISRE_minP",
+        "barrier_variant_type": "cHS4_1xFII_80bp",
+        "rule_s11_gate_id": "S11_Locus2_CIITA_ModeB_Vascular_Complement_and_Efferocytosis_Gate"
+      },
+      "pending_assay_gates": [
+        "Pre-order chr16 HA WGS and reconciled AAV6 species homogeneity (>=80% monomer, <10% truncated, <=15% dimeric/intermediate summing to 100%)",
+        "First-pass phased biallelic CIITA KI+KO informative transcript recovery (Ex4->Ex6), SOCS1/DEXI/CLEC16A cis sentinels, and lineage-matched WT Stage-7 HLA-DR/DP/DQ inducibility",
+        "Rule S11 post-cuff AP (C5b-9 <= 5.0%), classical (C4b2a <= 10.0%), lectin (C4b2a <= 10.0%), Playbook 20% NHS (<= 5.0%), conjunctive GY-023 intact+increment ADCC (both <= 5.0%), exact-stack efferocytosis (>= 80.0% abs AND >= 70.0% WT), Gate 0G pericytes (>= 70.0%), and PLVAP+ iEC morphogenesis",
+        "Pre-assembly Stage-7 CD31-/CD144- sorted-lot Tier 6B per-fraction binomial thinning (p_lot_U95 <= 3.0e-7, dual hPSC+edited differentiated calibrants d_i_L >= 0.50, k_i == 0 sticky hard stop)",
+        "Dual-promoter DEC-107 5-prime-RACE (EEF1A1 + Unit-2 promoter), bisulfite/CTCF ChIP, same-background cargo-linked RNAi attribution controls, PIGK, rs800292/Val62, and GY-010 DQ2/DQ8"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_B2_L2_V3_DESIGN_B_CD200",
+      "family": "B",
+      "aliases": [
+        "L2_V3_DESIGN_B_CD200"
+      ],
+      "dsb_or_indel_loci": [
+        "HLA-A",
+        "HLA-B",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 5,
+      "B": 0,
+      "alleles": {
+        "HLA-A": "biallelic knockout intended (phased donor WGS CFD < 0.05)",
+        "HLA-B": "biallelic knockout intended (separated ~1.41 Mb chr6p21.3 pass)",
+        "HLA-C": "retained endogenous 4-digit matched HLA-C (intact B2M; miR(CD276+PVR) excluded from Locus 2)",
+        "CIITA": "biallelic LOF with Mode-B v3 L2_V3_DESIGN_B_CD200 (3692 bp) CIITA Exon-5 knock-in (phased biallelic KI+KO Delta-Ex5 RT-PCR required)",
+        "CXCL10": "biallelic 2A-free c1 SERPINB9 + PD-L1 comparator donor bound (82c351af...)",
+        "AAVS1": "biallelic 2A-free c5 CD47-IgV-GPI + iCasp9 comparator donor bound (82c351af...)"
+      },
+      "cassette_topology": {
+        "HLA_AB_C": "HLA-A-/- HLA-B-/- with retained endogenous HLA-C (B2M intact)",
+        "CIITA": "2x375bp HAs (AA>CC PAM shield) + 12bp 3-frame stop + canonical 154bp SPA-spacer-MAZ4 shield + Syn_5xISRE_minP->CD200-hGAPDHpA + 80-bp cHS4 1xFII convergent left + 80-bp human DM1 CTCF1 convergent right + EEF1A1_core_230 (intronless (miR(CD276+PVR) barred on HLA-C-intact Design B)) -> CFH[1-264]-CD55[286-381](Val62)-hHBBpA (3692 bp donor / 3982 bp nominal AAV6)",
+        "CXCL10": "2A-free c1 SERPINB9 + PD-L1",
+        "AAVS1": "2A-free c5 CD47-IgV-GPI + iCasp9"
+      },
+      "sequence_materialization_status": "STAGED_RESEARCH_COMPARATOR_DONORS_BOUND_PENDING_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Locus-2 (CIITA Exon 5) research comparator L2_V3_DESIGN_B_CD200 (IIP-0031; DEC-110); non-executable pending allele/Delta-Ex5/AAV6/Rule S11/Tier 6B qualification; Track-2 B-prime-SCT INCOMPATIBLE_AT_LOCUS_2",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "HLA-A-/- HLA-B-/- with retained endogenous 4-digit matched HLA-C",
+        "classical_MHC_II": "CIITA Exon-5 LOF intended (phased biallelic KI+KO Ex4->Ex6 + lineage-matched WT HLA-DR/DP/DQ induction required)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_locus2_modeb_donor_binding": {
+        "fasta_path": "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
+        "fasta_sha256": "25ffcb10e2bad77a4b34725c7eff0532990ebf7b80864cf7217d33f5ccbe5b6d",
+        "locus2_donor_id": "L2_V3_DESIGN_B_CD200",
+        "locus2_donor_sha256": "4b2b5713e29a190bcca115507a876fd48ce9ef92b0e6f793a08cd925a33334e1",
+        "donor_length_bp": 3692,
+        "nominal_packaged_aav6_bp": 3982,
+        "background_id": "DESIGN_B_ENDOGENOUS_HLAC_INTACT",
+        "has_intronic_mir": false,
+        "mir_class": "INTRONLESS_NO_MIR",
+        "unit2_cargo": "CD200",
+        "unit2_promoter": "Syn_5xISRE_minP",
+        "barrier_variant_type": "cHS4_1xFII_80bp",
+        "rule_s11_gate_id": "S11_Locus2_CIITA_ModeB_Vascular_Complement_and_Efferocytosis_Gate"
+      },
+      "pending_assay_gates": [
+        "Pre-order chr16 HA WGS and reconciled AAV6 species homogeneity (>=80% monomer, <10% truncated, <=15% dimeric/intermediate summing to 100%)",
+        "First-pass phased biallelic CIITA KI+KO informative transcript recovery (Ex4->Ex6), SOCS1/DEXI/CLEC16A cis sentinels, and lineage-matched WT Stage-7 HLA-DR/DP/DQ inducibility",
+        "Rule S11 post-cuff AP (C5b-9 <= 5.0%), classical (C4b2a <= 10.0%), lectin (C4b2a <= 10.0%), Playbook 20% NHS (<= 5.0%), conjunctive GY-023 intact+increment ADCC (both <= 5.0%), exact-stack efferocytosis (>= 80.0% abs AND >= 70.0% WT), Gate 0G pericytes (>= 70.0%), and PLVAP+ iEC morphogenesis",
+        "Pre-assembly Stage-7 CD31-/CD144- sorted-lot Tier 6B per-fraction binomial thinning (p_lot_U95 <= 3.0e-7, dual hPSC+edited differentiated calibrants d_i_L >= 0.50, k_i == 0 sticky hard stop)",
+        "Dual-promoter DEC-107 5-prime-RACE (EEF1A1 + Unit-2 promoter), bisulfite/CTCF ChIP, same-background cargo-linked RNAi attribution controls, PIGK, rs800292/Val62, and GY-010 DQ2/DQ8"
+      ],
+      "staged_design_b_donor_reference_binding": {
+        "fasta_path": "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta",
+        "fasta_sha256": "4bb20389773c76b2705031ba675487825dfbd94d920a692cde75b7d56af22aa4",
+        "cxcl10_locus5_primary_donor_id": "DESIGNB_L5A_CXCL10_BFB_SYN6_ACC_4078bp",
+        "cxcl10_locus5_primary_donor_sha256": "3392af83d0b37b63c7db2094e88ae3b7034811e3a7b64f678f45ffd56194bf56",
+        "aavs1_locus6_primary_donor_id": "DESIGNB_L6_AAVS1_CD47_ICASP9_2AFREE_HUMAN_ACC_4172bp",
+        "aavs1_locus6_primary_donor_sha256": "ba264b14b5cf81b191a8e2126cf5f2c9949559a3782f6ff69bb206690d705882",
+        "bound_c1_c5_pair_sha256": "82c351af082e0f97361e715c36e2ab5872b8d097efa1c9f59dfda53ea60496ea"
+      }
+    },
+    {
+      "product_variant_id": "ISLET1_B2_L2_V3_DESIGN_B_MANF",
+      "family": "B",
+      "aliases": [
+        "L2_V3_DESIGN_B_MANF"
+      ],
+      "dsb_or_indel_loci": [
+        "HLA-A",
+        "HLA-B",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 5,
+      "B": 0,
+      "alleles": {
+        "HLA-A": "biallelic knockout intended (phased donor WGS CFD < 0.05)",
+        "HLA-B": "biallelic knockout intended (separated ~1.41 Mb chr6p21.3 pass)",
+        "HLA-C": "retained endogenous 4-digit matched HLA-C (intact B2M; miR(CD276+PVR) excluded from Locus 2)",
+        "CIITA": "biallelic LOF with Mode-B v3 L2_V3_DESIGN_B_MANF (3404 bp) CIITA Exon-5 knock-in (phased biallelic KI+KO Delta-Ex5 RT-PCR required)",
+        "CXCL10": "biallelic 2A-free c1 SERPINB9 + PD-L1 comparator donor bound (82c351af...)",
+        "AAVS1": "biallelic 2A-free c5 CD47-IgV-GPI + iCasp9 comparator donor bound (82c351af...)"
+      },
+      "cassette_topology": {
+        "HLA_AB_C": "HLA-A-/- HLA-B-/- with retained endogenous HLA-C (B2M intact)",
+        "CIITA": "2x375bp HAs (AA>CC PAM shield) + 12bp 3-frame stop + canonical 154bp SPA-spacer-MAZ4 shield + Syn_5xISRE_minP->MANF-hGAPDHpA + 80-bp cHS4 1xFII convergent left + 80-bp human DM1 CTCF1 convergent right + EEF1A1_core_230 (intronless (miR(CD276+PVR) barred on HLA-C-intact Design B)) -> CFH[1-264]-CD55[286-381](Val62)-hHBBpA (3404 bp donor / 3694 bp nominal AAV6)",
+        "CXCL10": "2A-free c1 SERPINB9 + PD-L1",
+        "AAVS1": "2A-free c5 CD47-IgV-GPI + iCasp9"
+      },
+      "sequence_materialization_status": "STAGED_RESEARCH_COMPARATOR_DONORS_BOUND_PENDING_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Locus-2 (CIITA Exon 5) research comparator L2_V3_DESIGN_B_MANF (IIP-0031; DEC-110); non-executable pending allele/Delta-Ex5/AAV6/Rule S11/Tier 6B qualification; Track-2 B-prime-SCT INCOMPATIBLE_AT_LOCUS_2",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "HLA-A-/- HLA-B-/- with retained endogenous 4-digit matched HLA-C",
+        "classical_MHC_II": "CIITA Exon-5 LOF intended (phased biallelic KI+KO Ex4->Ex6 + lineage-matched WT HLA-DR/DP/DQ induction required)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_locus2_modeb_donor_binding": {
+        "fasta_path": "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
+        "fasta_sha256": "25ffcb10e2bad77a4b34725c7eff0532990ebf7b80864cf7217d33f5ccbe5b6d",
+        "locus2_donor_id": "L2_V3_DESIGN_B_MANF",
+        "locus2_donor_sha256": "841a52222c703426c44d4f18fe799b646db71479b008d4b8fdbdcb7c2c2038c8",
+        "donor_length_bp": 3404,
+        "nominal_packaged_aav6_bp": 3694,
+        "background_id": "DESIGN_B_ENDOGENOUS_HLAC_INTACT",
+        "has_intronic_mir": false,
+        "mir_class": "INTRONLESS_NO_MIR",
+        "unit2_cargo": "MANF",
+        "unit2_promoter": "Syn_5xISRE_minP",
+        "barrier_variant_type": "cHS4_1xFII_80bp",
+        "rule_s11_gate_id": "S11_Locus2_CIITA_ModeB_Vascular_Complement_and_Efferocytosis_Gate"
+      },
+      "pending_assay_gates": [
+        "Pre-order chr16 HA WGS and reconciled AAV6 species homogeneity (>=80% monomer, <10% truncated, <=15% dimeric/intermediate summing to 100%)",
+        "First-pass phased biallelic CIITA KI+KO informative transcript recovery (Ex4->Ex6), SOCS1/DEXI/CLEC16A cis sentinels, and lineage-matched WT Stage-7 HLA-DR/DP/DQ inducibility",
+        "Rule S11 post-cuff AP (C5b-9 <= 5.0%), classical (C4b2a <= 10.0%), lectin (C4b2a <= 10.0%), Playbook 20% NHS (<= 5.0%), conjunctive GY-023 intact+increment ADCC (both <= 5.0%), exact-stack efferocytosis (>= 80.0% abs AND >= 70.0% WT), Gate 0G pericytes (>= 70.0%), and PLVAP+ iEC morphogenesis",
+        "Pre-assembly Stage-7 CD31-/CD144- sorted-lot Tier 6B per-fraction binomial thinning (p_lot_U95 <= 3.0e-7, dual hPSC+edited differentiated calibrants d_i_L >= 0.50, k_i == 0 sticky hard stop)",
+        "Dual-promoter DEC-107 5-prime-RACE (EEF1A1 + Unit-2 promoter), bisulfite/CTCF ChIP, same-background cargo-linked RNAi attribution controls, PIGK, rs800292/Val62, and GY-010 DQ2/DQ8"
+      ],
+      "staged_design_b_donor_reference_binding": {
+        "fasta_path": "data/constructs/islet1_design_b_complete_constructs_v0.8.0.fasta",
+        "fasta_sha256": "4bb20389773c76b2705031ba675487825dfbd94d920a692cde75b7d56af22aa4",
+        "cxcl10_locus5_primary_donor_id": "DESIGNB_L5A_CXCL10_BFB_SYN6_ACC_4078bp",
+        "cxcl10_locus5_primary_donor_sha256": "3392af83d0b37b63c7db2094e88ae3b7034811e3a7b64f678f45ffd56194bf56",
+        "aavs1_locus6_primary_donor_id": "DESIGNB_L6_AAVS1_CD47_ICASP9_2AFREE_HUMAN_ACC_4172bp",
+        "aavs1_locus6_primary_donor_sha256": "ba264b14b5cf81b191a8e2126cf5f2c9949559a3782f6ff69bb206690d705882",
+        "bound_c1_c5_pair_sha256": "82c351af082e0f97361e715c36e2ab5872b8d097efa1c9f59dfda53ea60496ea"
+      }
+    },
+    {
+      "product_variant_id": "ISLET1_A4_L2_V3_ALT2_CCL22",
+      "family": "A",
+      "aliases": [
+        "L2_V3_ALT2_CCL22"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with canonical Embodiment A* / Arm 1B reference donor",
+        "CIITA": "biallelic LOF with Mode-B v3 L2_V3_ALT2_CCL22 (3457 bp) CIITA Exon-5 knock-in (phased biallelic KI+KO Delta-Ex5 RT-PCR required)",
+        "CXCL10": "biallelic canonical SERPINB9 + PD-L1 checkpoint swap",
+        "AAVS1": "biallelic cHS4-A2UCOE-EEF1A1-iCasp9 safety switch"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible 5xISRE-HLA-E-SCT",
+        "CIITA": "2x375bp HAs (AA>CC PAM shield) + 12bp 3-frame stop + canonical 154bp SPA-spacer-MAZ4 shield + Syn_5xISRE_minP->CCL22-hGAPDHpA + 80-bp cHS4 1xFII convergent left + 80-bp human DM1 CTCF1 convergent right + EEF1A1_core_230 (320-bp EEF1A1 5-UTR intron carrying CD276_v3_g1 (miR-E) + PVR_v3_g1 (miR-16-2) [B2M-/- only]) -> CFH[1-264]-CD55[286-381](Val62)-hHBBpA (3457 bp donor / 3747 bp nominal AAV6)",
+        "CXCL10": "SERPINB9 + PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Locus-2 (CIITA Exon 5) research comparator L2_V3_ALT2_CCL22 (IIP-0031; DEC-110); non-executable pending allele/Delta-Ex5/AAV6/Rule S11/Tier 6B qualification; Track-2 B-prime-SCT INCOMPATIBLE_AT_LOCUS_2",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA Exon-5 LOF intended (phased biallelic KI+KO Ex4->Ex6 + lineage-matched WT HLA-DR/DP/DQ induction required)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_locus2_modeb_donor_binding": {
+        "fasta_path": "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
+        "fasta_sha256": "25ffcb10e2bad77a4b34725c7eff0532990ebf7b80864cf7217d33f5ccbe5b6d",
+        "locus2_donor_id": "L2_V3_ALT2_CCL22",
+        "locus2_donor_sha256": "ba84d57577ff5143b3a2b813c4b12aab5139570eb60903a3c7aebae6fdaad30e",
+        "donor_length_bp": 3457,
+        "nominal_packaged_aav6_bp": 3747,
+        "background_id": "DESIGN_A_OR_TRACK1_X_B2M_NULL",
+        "has_intronic_mir": true,
+        "mir_class": "ACTIVE_CD276_PVR",
+        "unit2_cargo": "CCL22",
+        "unit2_promoter": "Syn_5xISRE_minP",
+        "barrier_variant_type": "cHS4_1xFII_80bp",
+        "rule_s11_gate_id": "S11_Locus2_CIITA_ModeB_Vascular_Complement_and_Efferocytosis_Gate"
+      },
+      "pending_assay_gates": [
+        "Pre-order chr16 HA WGS and reconciled AAV6 species homogeneity (>=80% monomer, <10% truncated, <=15% dimeric/intermediate summing to 100%)",
+        "First-pass phased biallelic CIITA KI+KO informative transcript recovery (Ex4->Ex6), SOCS1/DEXI/CLEC16A cis sentinels, and lineage-matched WT Stage-7 HLA-DR/DP/DQ inducibility",
+        "Rule S11 post-cuff AP (C5b-9 <= 5.0%), classical (C4b2a <= 10.0%), lectin (C4b2a <= 10.0%), Playbook 20% NHS (<= 5.0%), conjunctive GY-023 intact+increment ADCC (both <= 5.0%), exact-stack efferocytosis (>= 80.0% abs AND >= 70.0% WT), Gate 0G pericytes (>= 70.0%), and PLVAP+ iEC morphogenesis",
+        "Pre-assembly Stage-7 CD31-/CD144- sorted-lot Tier 6B per-fraction binomial thinning (p_lot_U95 <= 3.0e-7, dual hPSC+edited differentiated calibrants d_i_L >= 0.50, k_i == 0 sticky hard stop)",
+        "Dual-promoter DEC-107 5-prime-RACE (EEF1A1 + Unit-2 promoter), bisulfite/CTCF ChIP, same-background cargo-linked RNAi attribution controls, PIGK, rs800292/Val62, and GY-010 DQ2/DQ8"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_L2_V3_CTRL_NT_SCRAMBLE",
+      "family": "A",
+      "aliases": [
+        "L2_V3_CTRL_NT_SCRAMBLE"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with canonical Embodiment A* / Arm 1B reference donor",
+        "CIITA": "biallelic LOF with Mode-B v3 L2_V3_CTRL_NT_SCRAMBLE (4012 bp) CIITA Exon-5 knock-in (phased biallelic KI+KO Delta-Ex5 RT-PCR required)",
+        "CXCL10": "biallelic canonical SERPINB9 + PD-L1 checkpoint swap",
+        "AAVS1": "biallelic cHS4-A2UCOE-EEF1A1-iCasp9 safety switch"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible 5xISRE-HLA-E-SCT",
+        "CIITA": "2x375bp HAs (AA>CC PAM shield) + 12bp 3-frame stop + canonical 154bp SPA-spacer-MAZ4 shield + Syn_5xISRE_minP->CD200-hGAPDHpA + 80-bp cHS4 1xFII convergent left + 80-bp human DM1 CTCF1 convergent right + EEF1A1_core_230 (320-bp EEF1A1 5-UTR intron carrying matched non-targeting scrambles NT1_v3 + NT2_v3 [CD200 control only]) -> CFH[1-264]-CD55[286-381](Val62)-hHBBpA (4012 bp donor / 4302 bp nominal AAV6)",
+        "CXCL10": "SERPINB9 + PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Locus-2 (CIITA Exon 5) research comparator L2_V3_CTRL_NT_SCRAMBLE (IIP-0031; DEC-110); non-executable pending allele/Delta-Ex5/AAV6/Rule S11/Tier 6B qualification; Track-2 B-prime-SCT INCOMPATIBLE_AT_LOCUS_2",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA Exon-5 LOF intended (phased biallelic KI+KO Ex4->Ex6 + lineage-matched WT HLA-DR/DP/DQ induction required)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_locus2_modeb_donor_binding": {
+        "fasta_path": "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
+        "fasta_sha256": "25ffcb10e2bad77a4b34725c7eff0532990ebf7b80864cf7217d33f5ccbe5b6d",
+        "locus2_donor_id": "L2_V3_CTRL_NT_SCRAMBLE",
+        "locus2_donor_sha256": "d1c8d1bbe01e89dac2256d48b51d2dac03b7cba41d076a0e9bbed6cc249c43ff",
+        "donor_length_bp": 4012,
+        "nominal_packaged_aav6_bp": 4302,
+        "background_id": "DESIGN_A_OR_TRACK1_X_B2M_NULL",
+        "has_intronic_mir": true,
+        "mir_class": "NON_TARGETING_SCRAMBLE",
+        "unit2_cargo": "CD200",
+        "unit2_promoter": "Syn_5xISRE_minP",
+        "barrier_variant_type": "cHS4_1xFII_80bp",
+        "rule_s11_gate_id": "S11_Locus2_CIITA_ModeB_Vascular_Complement_and_Efferocytosis_Gate"
+      },
+      "pending_assay_gates": [
+        "Pre-order chr16 HA WGS and reconciled AAV6 species homogeneity (>=80% monomer, <10% truncated, <=15% dimeric/intermediate summing to 100%)",
+        "First-pass phased biallelic CIITA KI+KO informative transcript recovery (Ex4->Ex6), SOCS1/DEXI/CLEC16A cis sentinels, and lineage-matched WT Stage-7 HLA-DR/DP/DQ inducibility",
+        "Rule S11 post-cuff AP (C5b-9 <= 5.0%), classical (C4b2a <= 10.0%), lectin (C4b2a <= 10.0%), Playbook 20% NHS (<= 5.0%), conjunctive GY-023 intact+increment ADCC (both <= 5.0%), exact-stack efferocytosis (>= 80.0% abs AND >= 70.0% WT), Gate 0G pericytes (>= 70.0%), and PLVAP+ iEC morphogenesis",
+        "Pre-assembly Stage-7 CD31-/CD144- sorted-lot Tier 6B per-fraction binomial thinning (p_lot_U95 <= 3.0e-7, dual hPSC+edited differentiated calibrants d_i_L >= 0.50, k_i == 0 sticky hard stop)",
+        "Dual-promoter DEC-107 5-prime-RACE (EEF1A1 + Unit-2 promoter), bisulfite/CTCF ChIP, same-background cargo-linked RNAi attribution controls, PIGK, rs800292/Val62, and GY-010 DQ2/DQ8"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_L2_V3_BARRIER_CHS4_250",
+      "family": "A",
+      "aliases": [
+        "L2_V3_BARRIER_CHS4_250"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with canonical Embodiment A* / Arm 1B reference donor",
+        "CIITA": "biallelic LOF with Mode-B v3 L2_V3_BARRIER_CHS4_250 (4182 bp) CIITA Exon-5 knock-in (phased biallelic KI+KO Delta-Ex5 RT-PCR required)",
+        "CXCL10": "biallelic canonical SERPINB9 + PD-L1 checkpoint swap",
+        "AAVS1": "biallelic cHS4-A2UCOE-EEF1A1-iCasp9 safety switch"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible 5xISRE-HLA-E-SCT",
+        "CIITA": "2x375bp HAs (AA>CC PAM shield) + 12bp 3-frame stop + canonical 154bp SPA-spacer-MAZ4 shield + Syn_5xISRE_minP->CD200-hGAPDHpA + 250-bp cHS4 barrier comparator (combined length-and-sequence change: 250 bp + U78775.2 C79T/C80A) + EEF1A1_core_230 (320-bp EEF1A1 5-UTR intron carrying CD276_v3_g1 (miR-E) + PVR_v3_g1 (miR-16-2) [B2M-/- only]) -> CFH[1-264]-CD55[286-381](Val62)-hHBBpA (4182 bp donor / 4472 bp nominal AAV6)",
+        "CXCL10": "SERPINB9 + PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Locus-2 (CIITA Exon 5) research comparator L2_V3_BARRIER_CHS4_250 (IIP-0031; DEC-110); non-executable pending allele/Delta-Ex5/AAV6/Rule S11/Tier 6B qualification; Track-2 B-prime-SCT INCOMPATIBLE_AT_LOCUS_2",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA Exon-5 LOF intended (phased biallelic KI+KO Ex4->Ex6 + lineage-matched WT HLA-DR/DP/DQ induction required)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_locus2_modeb_donor_binding": {
+        "fasta_path": "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
+        "fasta_sha256": "25ffcb10e2bad77a4b34725c7eff0532990ebf7b80864cf7217d33f5ccbe5b6d",
+        "locus2_donor_id": "L2_V3_BARRIER_CHS4_250",
+        "locus2_donor_sha256": "f58995d9396ed09432e14a2d231a995aecd76122b852ee07ddd629cb07b6af66",
+        "donor_length_bp": 4182,
+        "nominal_packaged_aav6_bp": 4472,
+        "background_id": "DESIGN_A_OR_TRACK1_X_B2M_NULL",
+        "has_intronic_mir": true,
+        "mir_class": "ACTIVE_CD276_PVR",
+        "unit2_cargo": "CD200",
+        "unit2_promoter": "Syn_5xISRE_minP",
+        "barrier_variant_type": "cHS4_250bp_C79T_C80A_COMBINED_LENGTH_AND_SEQUENCE",
+        "rule_s11_gate_id": "S11_Locus2_CIITA_ModeB_Vascular_Complement_and_Efferocytosis_Gate"
+      },
+      "pending_assay_gates": [
+        "Pre-order chr16 HA WGS and reconciled AAV6 species homogeneity (>=80% monomer, <10% truncated, <=15% dimeric/intermediate summing to 100%)",
+        "First-pass phased biallelic CIITA KI+KO informative transcript recovery (Ex4->Ex6), SOCS1/DEXI/CLEC16A cis sentinels, and lineage-matched WT Stage-7 HLA-DR/DP/DQ inducibility",
+        "Rule S11 post-cuff AP (C5b-9 <= 5.0%), classical (C4b2a <= 10.0%), lectin (C4b2a <= 10.0%), Playbook 20% NHS (<= 5.0%), conjunctive GY-023 intact+increment ADCC (both <= 5.0%), exact-stack efferocytosis (>= 80.0% abs AND >= 70.0% WT), Gate 0G pericytes (>= 70.0%), and PLVAP+ iEC morphogenesis",
+        "Pre-assembly Stage-7 CD31-/CD144- sorted-lot Tier 6B per-fraction binomial thinning (p_lot_U95 <= 3.0e-7, dual hPSC+edited differentiated calibrants d_i_L >= 0.50, k_i == 0 sticky hard stop)",
+        "Dual-promoter DEC-107 5-prime-RACE (EEF1A1 + Unit-2 promoter), bisulfite/CTCF ChIP, same-background cargo-linked RNAi attribution controls, PIGK, rs800292/Val62, and GY-010 DQ2/DQ8"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_A4_L2_V3_CD274P_ZERO_TATATA",
+      "family": "A",
+      "aliases": [
+        "L2_V3_CD274P_ZERO_TATATA"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with canonical Embodiment A* / Arm 1B reference donor",
+        "CIITA": "biallelic LOF with Mode-B v3 L2_V3_CD274P_ZERO_TATATA (4114 bp) CIITA Exon-5 knock-in (phased biallelic KI+KO Delta-Ex5 RT-PCR required)",
+        "CXCL10": "biallelic canonical SERPINB9 + PD-L1 checkpoint swap",
+        "AAVS1": "biallelic cHS4-A2UCOE-EEF1A1-iCasp9 safety switch"
+      },
+      "cassette_topology": {
+        "B2M": "antisense EEF1A1-CD47-IgV-GPI + 154bp SPA-pause shield / sense inducible 5xISRE-HLA-E-SCT",
+        "CIITA": "2x375bp HAs (AA>CC PAM shield) + 12bp 3-frame stop + canonical 154bp SPA-spacer-MAZ4 shield + human_CD274_prom_250bp->CD200-hGAPDHpA + 80-bp cHS4 1xFII convergent left + 80-bp human DM1 CTCF1 convergent right + EEF1A1_core_230 (320-bp EEF1A1 5-UTR intron carrying CD276_v3_g1 (miR-E) + PVR_v3_g1 (miR-16-2) [B2M-/- only]) -> CFH[1-264]-CD55[286-381](Val62)-hHBBpA (4114 bp donor / 4404 bp nominal AAV6)",
+        "CXCL10": "SERPINB9 + PD-L1",
+        "AAVS1": "cHS4 + HNRNPA2B1-proximal455bp candidate + EEF1A1-iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Locus-2 (CIITA Exon 5) research comparator L2_V3_CD274P_ZERO_TATATA (IIP-0031; DEC-110); non-executable pending allele/Delta-Ex5/AAV6/Rule S11/Tier 6B qualification; Track-2 B-prime-SCT INCOMPATIBLE_AT_LOCUS_2",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M disruption intended",
+        "classical_MHC_II": "CIITA Exon-5 LOF intended (phased biallelic KI+KO Ex4->Ex6 + lineage-matched WT HLA-DR/DP/DQ induction required)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_locus2_modeb_donor_binding": {
+        "fasta_path": "data/constructs/islet1_locus2_ciita_modeb_comparators_v0.8.0.fasta",
+        "fasta_sha256": "25ffcb10e2bad77a4b34725c7eff0532990ebf7b80864cf7217d33f5ccbe5b6d",
+        "locus2_donor_id": "L2_V3_CD274P_ZERO_TATATA",
+        "locus2_donor_sha256": "ecd6df0d48f0fc6f897482d14e4ec2c92e1f4740e58e11b77c40fe9760de5577",
+        "donor_length_bp": 4114,
+        "nominal_packaged_aav6_bp": 4404,
+        "background_id": "DESIGN_A_OR_TRACK1_X_B2M_NULL",
+        "has_intronic_mir": true,
+        "mir_class": "ACTIVE_CD276_PVR",
+        "unit2_cargo": "CD200",
+        "unit2_promoter": "human_CD274_prom_250bp",
+        "barrier_variant_type": "cHS4_1xFII_80bp",
+        "rule_s11_gate_id": "S11_Locus2_CIITA_ModeB_Vascular_Complement_and_Efferocytosis_Gate"
+      },
+      "pending_assay_gates": [
+        "Pre-order chr16 HA WGS and reconciled AAV6 species homogeneity (>=80% monomer, <10% truncated, <=15% dimeric/intermediate summing to 100%)",
+        "First-pass phased biallelic CIITA KI+KO informative transcript recovery (Ex4->Ex6), SOCS1/DEXI/CLEC16A cis sentinels, and lineage-matched WT Stage-7 HLA-DR/DP/DQ inducibility",
+        "Rule S11 post-cuff AP (C5b-9 <= 5.0%), classical (C4b2a <= 10.0%), lectin (C4b2a <= 10.0%), Playbook 20% NHS (<= 5.0%), conjunctive GY-023 intact+increment ADCC (both <= 5.0%), exact-stack efferocytosis (>= 80.0% abs AND >= 70.0% WT), Gate 0G pericytes (>= 70.0%), and PLVAP+ iEC morphogenesis",
+        "Pre-assembly Stage-7 CD31-/CD144- sorted-lot Tier 6B per-fraction binomial thinning (p_lot_U95 <= 3.0e-7, dual hPSC+edited differentiated calibrants d_i_L >= 0.50, k_i == 0 sticky hard stop)",
+        "Dual-promoter DEC-107 5-prime-RACE (EEF1A1 + Unit-2 promoter), bisulfite/CTCF ChIP, same-background cargo-linked RNAi attribution controls, PIGK, rs800292/Val62, and GY-010 DQ2/DQ8"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_Y_FULLSTACK_V2_B2M_11TU",
+      "family": "A",
+      "aliases": [
+        "DESIGN_Y_FULLSTACK_V2_B2M_11TU"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CLYBL"
+      ],
+      "base_or_prime_edit_loci": [
+        "CIITA",
+        "CXCL10"
+      ],
+      "K": 2,
+      "B": 2,
+      "alleles": {
+        "B2M": "biallelic classical-MHC-I disruption with intended 17,237-bp 11-TU 0x-2A CTCF-insulated chr15 B2M Design Y-FullStack v2 reference payload (HLA-E SCT, CD47-IgV-GPI, CD64t[1-313], CD46_WT, SERPINB9, PD-L1[SYN6], IL1RN, VTCN1, FSP1/AIFM2, hCDH5+4xmiR375::CD200, iCasp9; intended staged assembly via HALF_A 10,450 bp + HALF_B 6,909 bp = 17,359 bp carrying 122 bp docking overhead [exact 10,366 bp prefix + 6,871 bp suffix], junction QC pending)",
+        "CLYBL": "independent chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y (2,297 bp, CCA->CGA PAM shield) companion safety switch (DEC-053)",
+        "CIITA": "biallelic DSB-free TadCBEd base-edit LOF intended",
+        "CXCL10": "biallelic DSB-free TadCBEd M1I initiation-codon ablation intended"
+      },
+      "cassette_topology": {
+        "B2M": "17,237-bp 11-TU 0x-2A reference payload separated into 6 chromatin blocks by 5 unique verified CTCF insulators (HBB_5HS4_80, DM1_CTCF1_80, HOXA_CTCF_C5_80, HBA_CTCF_80, cHS4_C72T_C73A_250 + UCOE_2strand_455) and 14 unique stop-rich Pol-II pauses; 0 uninsulated 0-bp boundaries, 0/0 clipping introns, 0 post-stop ATGs >= 8 aa, PIGK = 1, exact IIP-0026 PD-L1 SYN6",
+        "CLYBL": "Companion chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y (DESIGN_Y_FULLSTACK_v2_DEC053_CHR13_CLYBL_CDK1_HTMPK, 2,297 bp)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 primary full chr15 11-TU CD46_WT Design Y-FullStack v2 candidate (IIP-0034; DEC-113; host-family chassis lineage 'A', Design Y Route 3P compatibility binding); non-executable pending full Y-01..Y-09 and R3P-01..R3P-06 Stage-0 qualification; +0.00 pp live headline odds today",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M Exon-1 landing-pad disruption intended (HLA-E SCT + CD47-IgV-GPI + multi-layer immune shield)",
+        "classical_MHC_II": "CIITA LOF via DSB-free TadCBEd base editing intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_design_y_fullstack_v2_donor_binding": {
+        "proposal_id": "IIP-0034",
+        "decision_id": "DEC-113",
+        "fasta_path": "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
+        "fasta_sha256": "9826f7917c73f56b62f38db9df0fd61d2ffbf90da3f454392c9f415c16de336c",
+        "fasta_record_id": "DESIGN_Y_FULLSTACK_v2_B2M_11TU",
+        "donor_sha256": "e77a358ca5bc55c9e0a3070ab46b115c3314660d3a9be6221ef9e91d698cab4e",
+        "donor_length_bp": 17237,
+        "tu_count": 11,
+        "pigk_ectopic_gpi_count": 1,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "FULL_CHR15_11TU_REFERENCE",
+        "stage0_promotion_gates": "Y-01..Y-09 + R3P-01..R3P-06 (primary 11-TU CD46_WT full-stack candidate)"
+      },
+      "pending_assay_gates": [
+        "Y-01..Y-04 exact-product re-verification inheriting DEC-102 endpoints (prior IIP-0023 wildcard coupon clearance governs the coupon screen ONLY inside the shared <= 20% Stage-0 Y/Z wildcard firewall and never transfers to exact products; ONLY coupon delivery >= 3% and retention >= 95% are superseded by Y-05): Y-01 >= 60-day classical HLA-A/B/C, HLA-II & CXCL10 escape U95 <= 1.0% across beta/alpha/delta/iEC (>= 10,000 cells/lineage) + TadCBEd C>T/A>G/indel haplotype NGS (CBE off-target U95 <= 0.10%) + 5 DEC-102 supporting boolean controls (5'/3' RACE attL/R, zero-2A proteomics, DPCPX antagonist, anti-CD200 reversal, Y-04 full co-culture/clonogenic) + EXPLICIT_SE_SUPPLIED + EEPASSIGE polarity; Y-02 retained structural integrity (ddPCR CN [1.90, 2.10], phased ONT >= 99% intactness, WT B2M <= 0.001, kanR/ori <= 1e-4, k == 0 pseudosites) + HLA-E/CD47 rescue; Y-03 hCDH5+4xmiR-375 CD200 iEC:SC-beta L95 >= 50:1 + AGO2/miR-375 L95 >= 90% + co-culture GSIS SI L95 >= 2.5 + GSIS retention L95 >= 90% + supernatant adenosine U95 <= 25.0 nM + DPCPX GSIS delta U95 <= 10.0% + Readout 2 obs_gsis_si L95 >= 3.0; Y-04 HLA-DQ2/DQ8 indirect CD4 SI <= 1.5, NKG2A- KIR+ NK <= 8.0%, and AP1903 iCasp9 clonogenic escape/survival upper bound U95 <= 1e-8 (k == 0 at N_eff >= 299,573,228)",
+        "Y-05 primary 11-TU staged sequential orthogonal Bxb1 attP-GT (HALF_A 10,450 bp) -> attP-CA (HALF_B 6,909 bp) KI >= 1.0%/step PASS (0.8% <= rate < 1.0% -> HOLD; < 0.8% triggers proposed 2 x ~9 kb Prime Assembly fallback; N_95 <= 384 colonies/step; HALF_A + HALF_B terminates specifically at the intended 11-TU CD46_WT reference), Barrier4_HBA_CTCF readthrough <= 1.0%, and 11-TU Stage-7 Day-28 retention >= 80% (one-sided 95% LCB across n >= 3 independent differentiations)",
+        "Y-06 three independent subgates (any single missing readout holds composite): (1) CD64t[1-313] intact non-DTT IgM-preserved + IgG2 + 5-10 mg/mL polyclonal IgG saturation ADCC U95 <= 5.0% (BOTH intact-serum total AND paired IgG-attributable cellular killing per GY-023); (2) complete same-MCB Gate 0V viral clearance (DEC-103 Day-28 k == 0 observed-zero hard veto, U95 <= 0.0005 at n >= 5,990, plus full prior Gate 0V verdict); (3) primary CD46_WT arm-resolved complement C5b-9 U95 <= 5.0%",
+        "Y-07 CD274p::IL1RN sterile induction (10-100x molar IL-1Ra:IL-1beta target window [>= 10x min pass floor, <= 100x upper secretory-load bound], < 5% basal leak) AND conjunctive 2-pulse dynamic GSIS non-inferiority evaluating BOTH SI AND first-phase AUC on BOTH pulse 1 AND pulse 2 against EACH comparator separately (paired ISLET1_Y_FULLSTACK_V2_CTRL_EQUAL_SPACING AND donor-matched Stage-7 controls, never pooled; n >= 3 independent paired differentiation blocks, exact paired Student-t on log-ratios, one-sided 95% LCB >= 0.85, zero/undefined denominator -> HOLD; explicitly separate from standing GY-024 Rule S8 [n >= 6, n >= 8 for registered mixtures, adult-islet & absolute secretion floors]); Y-08 exploratory Stage-0 definitions (n >= 3 independent differentiations, HOLD_PENDING_ASSAY_SOP if unmeasured): VTCN1 NRD1 shed fraction <= 10% (one-sided 95% U95_t) & FSP1/AIFM2 ferroptosis viable fraction >= 80% (one-sided 95% L95_t)",
+        "Y-09 DEC-053 chr13q32.3 CLYBL::CDK1p::hTMPK-F105Y (CCA->CGA PAM shield): quiescent G0 C-peptide+ Ki67- beta-cell leak <= 0.1% (one-sided 95% U95_t, n >= 3), >= 4-log10 AZT dividing-cell reduction (one-sided 95% L95_t vs matched edited no-AZT control after forced chr15 loss), AND full standing GY-024/DEC-108 ZM447439 washout verdict (LC-MS/MS <= 0.005 uM, >= 3 washes, 80-120% spike recovery, pre-co-assembly iEC/pericyte vascular function verified)",
+        "R3P-01..R3P-06 modular flat-ribbon planar envelope (strictly barred on unhardened A/B/X): R3P-01 H_slot = 180-200 um, d_cluster < H_slot and d_cluster + 2*fibrin <= H_slot, net usable one-sided area >= 260 cm^2, tau_w <= 0.50 Pa (modeled from prescribed 6/8 min load durations), empirical load < 10.0 min, post-load viability >= 95%; R3P-02 peak F_pull <= 15.0 N per individually extracted ribbon (critical adhesion 2.70/3.00/2.31 kPa; concurrent two-ribbon extraction warning 20.0-22.2 N), fibrin < 15.0 um for > 90 um VPIOs / < 30.0 um for <= 90 um clusters (mixed populations with any cluster > 90 um governed by stricter < 15.0 um cap; geometric compliance necessary but not sufficient for oxygen); R3P-03 per-envelope Week 2.5-4.0 CEUS/Doppler microvascular perfusion + pO2 >= 30.0 mmHg readiness (any failing envelope holds that envelope; Jin 2026 single-cynomolgus-monkey observation is timing warning only); R3P-04 conjunctive loaded-coupon oxygen (Day-0 worst-face >= 15.0 / core >= 5.0 mmHg; post-anastomosis 2.5x GSIS stressed core >= 5.0 mmHg) AND empirical chamber-corrected fall t_50 < 3.0 min (spatial 65 um H200 modeled margin 0.235 s; centered 120 um VPIO fails clean shutoff even where Hybrid H180 nominal oxygen passes); R3P-05 acute 72 h Gate 0S AP1903+AZT + predeclared hemostatic modular retrieval completeness & bleeding endpoints under canonical exact 7-key DEC-103 ASSEMBLED_DEVICE_LOT_SCOPE (product_variant_id matching an eligible full-stack candidate excluding controls/components, construct_sha256 matching registered chr15 donor_sha256 [not whole-product chr13+chr15 attestation], donor_seedline_id, mcb_id, lot_id, device_assembly_id, physical_route_id == ROUTE_3P_MODULAR_PLANAR_ENVELOPE; no control/zero-width chars, whitespace padding, extra keys, or cross-lot/device pooling; backup CD55+CFH requires explicit backup_gate0v_primary_failed is True tied to a scoped primary Gate 0V MCB FAIL), explicit independent biological opportunities (strict str sampling_independence_model == INDEPENDENT_BIOLOGICAL_OPPORTUNITIES and clustered_sampling is False), strict hard cap <= 1e-6, explicit calibration & f_clonogenic_provenance (KNOWN_OR_CONSERVATIVELY_ESTABLISHED or INDEPENDENTLY_ESTIMATED_WITH_ALPHA_ALLOCATION preserving >= 90% Bonferroni joint coverage via explicit alpha_obs + alpha_eta + alpha_f <= 0.10 with alpha_eta >= 0.05 when L95 recovery eta < 1.0; eta >= 0.30 floor when < 1.0; NEVER floor(n_raw*eta)), unconditional k == 0 hard veto (with separate attribution_status) AND exact 80-digit conservative Decimal U95 <= 1e-6 (n_raw >= 2,995,731 at 1.00; >= 5,991,464 at 0.50, holding 5,991,463 & 5,991,462; single Blueprint reference dose of 93,350 clonogenic opportunities yields U95 = 3.20909e-5 at 1.00 / 6.41818e-5 at 0.50 -> HOLD_INCONCLUSIVE_INSUFFICIENT_INDEPENDENT_DENOMINATOR, distinct from Day-90 shedding k == 0, Stage-2/3 safety, and GRAVEYARD_002); R3P-06 5-day perioperative rest window with observable glycemic/interruption criteria (project design rule; ADA 2026 s16 distinguishes critically ill 140-180 vs noncritical/perioperative 100-180 mg/dL)"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_Y_FULLSTACK_V2_B2M_HALF_A_ATTB_GT",
+      "family": "A",
+      "aliases": [
+        "DESIGN_Y_FULLSTACK_V2_B2M_HALF_A_ATTB_GT"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CLYBL"
+      ],
+      "base_or_prime_edit_loci": [
+        "CIITA",
+        "CXCL10"
+      ],
+      "K": 2,
+      "B": 2,
+      "alleles": {
+        "B2M": "Step-1 sequential orthogonal Bxb1 eePASSIGE attP-GT landing donor (10,450 bp, 7 TUs + embedded 48-bp attP-CA docking site at Barrier3_HOXA_CTCF_C5 chromatin seam; dbDNA+H-151 N_95(1) = 231 colonies)",
+        "CLYBL": "independent chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y companion safety switch (DEC-053)",
+        "CIITA": "biallelic DSB-free TadCBEd base-edit LOF intended",
+        "CXCL10": "biallelic DSB-free TadCBEd M1I initiation-codon ablation intended"
+      },
+      "cassette_topology": {
+        "B2M": "10,450-bp 7-TU Step-1 attB-GT donor with embedded 48-bp attP-CA docking site at Barrier3_HOXA_CTCF_C5 (0 uninsulated 0-bp gaps, 0/0 clipping introns, 0x 2A, PIGK = 1)",
+        "CLYBL": "Companion chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y (2,297 bp)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Step-1 orthogonal Bxb1 attB-GT component donor (HALF_A, 10,450 bp; IIP-0034; DEC-113; host-family chassis lineage 'A', Design Y Route 3P binding); component-only intermediate encoding 10,366 bp prefix plus docking sequences toward intended primary B2M_11TU reference and explicitly excluded from standalone full-stack clearance",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M Exon-1 landing-pad disruption intended (HLA-E SCT + CD47-IgV-GPI + multi-layer immune shield)",
+        "classical_MHC_II": "CIITA LOF via DSB-free TadCBEd base editing intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_design_y_fullstack_v2_donor_binding": {
+        "proposal_id": "IIP-0034",
+        "decision_id": "DEC-113",
+        "fasta_path": "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
+        "fasta_sha256": "9826f7917c73f56b62f38db9df0fd61d2ffbf90da3f454392c9f415c16de336c",
+        "fasta_record_id": "DESIGN_Y_FULLSTACK_v2_B2M_HALF_A_ATTB_GT",
+        "donor_sha256": "bd8dd98ae5a81f1ac1157523ac7195fe409af34e52ae310528071c896e0708df",
+        "donor_length_bp": 10450,
+        "tu_count": 7,
+        "pigk_ectopic_gpi_count": 1,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "SEQUENTIAL_STEP1_ATTB_GT_DONOR",
+        "stage0_promotion_gates": "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE (Y-05 Step-1 attP-GT knock-in and attP-CA landing-site fidelity only)"
+      },
+      "pending_assay_gates": [
+        "Y-05 Step-1 attP-GT Bxb1 knock-in >= 1.0% PASS (0.8% <= rate < 1.0% -> HOLD; < 0.8% fallback trigger; N_95 <= 384 colonies), intact embedded 48 bp attP-CA landing site, and Barrier4_HBA_CTCF readthrough <= 1.0%",
+        "Component intermediate only: excluded from full-stack Design Y-FullStack v2 and Route 3P clearance until assembled and allele-verified into primary full-stack candidate ISLET1_Y_FULLSTACK_V2_B2M_11TU"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_Y_FULLSTACK_V2_B2M_HALF_B_ATTB_CA",
+      "family": "A",
+      "aliases": [
+        "DESIGN_Y_FULLSTACK_V2_B2M_HALF_B_ATTB_CA"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CLYBL"
+      ],
+      "base_or_prime_edit_loci": [
+        "CIITA",
+        "CXCL10"
+      ],
+      "K": 2,
+      "B": 2,
+      "alleles": {
+        "B2M": "Step-2 sequential orthogonal Bxb1 eePASSIGE attP-CA landing donor (6,909 bp, 4 TUs landing into HALF_A's embedded attP-CA site; dbDNA+H-151 N_95(1) = 141 colonies; 372 total colonies across Steps 1+2)",
+        "CLYBL": "independent chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y companion safety switch (DEC-053)",
+        "CIITA": "biallelic DSB-free TadCBEd base-edit LOF intended",
+        "CXCL10": "biallelic DSB-free TadCBEd M1I initiation-codon ablation intended"
+      },
+      "cassette_topology": {
+        "B2M": "6,909-bp 4-TU Step-2 attB-CA donor completing the 11-TU chr15 B2M assembly (0 uninsulated 0-bp gaps, 0/0 clipping introns, 0x 2A, PIGK = 0)",
+        "CLYBL": "Companion chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y (2,297 bp)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Step-2 orthogonal Bxb1 attB-CA component donor (HALF_B, 6,909 bp; IIP-0034; DEC-113; host-family chassis lineage 'A', Design Y Route 3P binding); component-only intermediate encoding 6,871 bp suffix plus docking sequences pairing sequentially with HALF_A toward intended primary B2M_11TU reference and explicitly excluded from standalone full-stack clearance",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M Exon-1 landing-pad disruption intended (HLA-E SCT + CD47-IgV-GPI + multi-layer immune shield)",
+        "classical_MHC_II": "CIITA LOF via DSB-free TadCBEd base editing intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_design_y_fullstack_v2_donor_binding": {
+        "proposal_id": "IIP-0034",
+        "decision_id": "DEC-113",
+        "fasta_path": "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
+        "fasta_sha256": "9826f7917c73f56b62f38db9df0fd61d2ffbf90da3f454392c9f415c16de336c",
+        "fasta_record_id": "DESIGN_Y_FULLSTACK_v2_B2M_HALF_B_ATTB_CA",
+        "donor_sha256": "097f8b46bd8be54f6305372ddcba2b7e863aa62c3736b912808bd2ec3206fa2b",
+        "donor_length_bp": 6909,
+        "tu_count": 4,
+        "pigk_ectopic_gpi_count": 0,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "SEQUENTIAL_STEP2_ATTB_CA_DONOR",
+        "stage0_promotion_gates": "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE (Y-05 Step-2 attP-CA knock-in into HALF_A clone only)"
+      },
+      "pending_assay_gates": [
+        "Y-05 Step-2 attP-CA Bxb1 knock-in >= 1.0% PASS (0.8% <= rate < 1.0% -> HOLD; < 0.8% fallback trigger; N_95 <= 384 colonies) into verified HALF_A-docked hiPSC clone with seamless 11-TU B2M junction confirmation",
+        "Component intermediate only: excluded from full-stack Design Y-FullStack v2 and Route 3P clearance until assembled and allele-verified into primary full-stack candidate ISLET1_Y_FULLSTACK_V2_B2M_11TU"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_Y_FULLSTACK_V2_DEC053_CLYBL_CDK1_HTMPK",
+      "family": "A",
+      "aliases": [
+        "DESIGN_Y_FULLSTACK_V2_DEC053_CHR13_CLYBL_CDK1_HTMPK"
+      ],
+      "dsb_or_indel_loci": [
+        "CLYBL"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 1,
+      "B": 0,
+      "alleles": {
+        "CLYBL": "standalone double-insulated chr13q32.3 CLYBL Intron-2 HDR donor (2,297 bp, CCA->CGA PAM shield) expressing human DTYMK/hTMPK-F105Y under unmodified native GRCh38 CDK1_prom_300bp (Sato 2007 PMID:17375075; Uenaka 2026 PMID:41690310; retiring HSPA5/BiP IRES UPR inversion)"
+      },
+      "cassette_topology": {
+        "CLYBL": "5' cHS4_C72T_C73A_250 + Pause + unmodified GRCh38 CDK1_prom_300bp -> human hTMPK-F105Y + Pause + 3' DM1_CTCF1_80 at chr13q32.3 CLYBL Intron 2 (2,297 bp; AAV6 HDR N_95(1) = 26 colonies; 0 divergent bleed, max_IR = 10 bp, 0 ectopic 6-PWM)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 independent-chromosome DEC-053 secondary small-molecule AZT safety-switch component donor at chr13q32.3 CLYBL (2,297 bp; IIP-0034; DEC-113; host-family chassis lineage 'A', Design Y Route 3P binding); standalone donor encodes ONLY CDK1p::hTMPK-F105Y (does not encode B2M/CIITA/HLA-E/CD47 edits) and is explicitly excluded from standalone full-stack clearance",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "Not encoded by this standalone chr13 donor; intended paired host cell line carries B2M Exon-1 landing-pad disruption",
+        "classical_MHC_II": "Not encoded by this standalone chr13 donor; intended paired host cell line carries CIITA LOF",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING_HOST_PAIRING_REQUIRED"
+      },
+      "staged_design_y_fullstack_v2_donor_binding": {
+        "proposal_id": "IIP-0034",
+        "decision_id": "DEC-113",
+        "fasta_path": "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
+        "fasta_sha256": "9826f7917c73f56b62f38db9df0fd61d2ffbf90da3f454392c9f415c16de336c",
+        "fasta_record_id": "DESIGN_Y_FULLSTACK_v2_DEC053_CHR13_CLYBL_CDK1_HTMPK",
+        "donor_sha256": "f631592ed4c08fd433a03d2b085c04196b4b5b812b6f7fd49916c06e865d1323",
+        "donor_length_bp": 2297,
+        "tu_count": 1,
+        "pigk_ectopic_gpi_count": 0,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "DEC053_CHR13_CLYBL_SAFETY_SWITCH",
+        "stage0_promotion_gates": "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE (Y-09 independent chr13 CLYBL::CDK1p::hTMPK-F105Y module only)"
+      },
+      "pending_assay_gates": [
+        "Y-09 chr13q32.3 CLYBL Intron-2 insertion + CCA->CGA PAM shield fidelity, quiescent G0 C-peptide+ Ki67- beta-cell leak <= 0.1% (U95_t, n >= 3), >= 4-log10 AZT dividing reduction (L95_t vs matched edited no-AZT control after forced chr15 loss), and full standing GY-024/DEC-108 ZM447439 washout verdict (<= 0.005 uM, >= 3 washes, 80-120% spike recovery, pre-co-assembly iEC/pericyte vascular function verified)",
+        "Component safety-switch module only (encodes chr13 CLYBL::CDK1p::hTMPK-F105Y alone): excluded from full-stack Design Y-FullStack v2 and Route 3P clearance unless paired with a qualified chr15 full-stack candidate"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_Y_FULLSTACK_V2_CD55_CFH_COMPARATOR",
+      "family": "A",
+      "aliases": [
+        "DESIGN_Y_FULLSTACK_V2_CD55_CFH_COMPARATOR"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CLYBL"
+      ],
+      "base_or_prime_edit_loci": [
+        "CIITA",
+        "CXCL10"
+      ],
+      "K": 2,
+      "B": 2,
+      "alleles": {
+        "B2M": "Gate 0V viral-tropism backup comparator (18,760 bp, 12 TUs) replacing CD46_WT with CD55 + CFH complement regulators, activated only if primary CD46_WT fails Gate 0V MCB viral clearance (3 ectopic GPI clients [PIGK substrate count = 3, not 3x enzyme expression], +26/+12 seam peptides audited)",
+        "CLYBL": "independent chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y companion safety switch (DEC-053)",
+        "CIITA": "biallelic DSB-free TadCBEd base-edit LOF intended",
+        "CXCL10": "biallelic DSB-free TadCBEd M1I initiation-codon ablation intended"
+      },
+      "cassette_topology": {
+        "B2M": "18,760-bp 12-TU 0x-2A Gate 0V backup comparator substituting CD55 + CFH for CD46_WT (0 uninsulated 0-bp gaps, 0/0 clipping introns, PIGK = 3)",
+        "CLYBL": "Companion chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y (2,297 bp)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 Gate 0V 12-TU CD55+CFH viral-tropism backup full-stack candidate (18,760 bp; IIP-0034; DEC-113; host-family chassis lineage 'A', Design Y Route 3P binding); activated only if primary CD46_WT fails Gate 0V MCB viral clearance (scoped FAIL verdict required; missing or held primary verdict does NOT activate backup); non-executable pending dedicated 12-TU delivery spec and full 12-TU Y-01..Y-09 and R3P-01..R3P-06 qualification",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M Exon-1 landing-pad disruption intended (HLA-E SCT + CD47-IgV-GPI + multi-layer immune shield)",
+        "classical_MHC_II": "CIITA LOF via DSB-free TadCBEd base editing intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_design_y_fullstack_v2_donor_binding": {
+        "proposal_id": "IIP-0034",
+        "decision_id": "DEC-113",
+        "fasta_path": "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
+        "fasta_sha256": "9826f7917c73f56b62f38db9df0fd61d2ffbf90da3f454392c9f415c16de336c",
+        "fasta_record_id": "DESIGN_Y_FULLSTACK_v2_CD55_CFH_COMPARATOR",
+        "donor_sha256": "d7291ca6e610f8251ab04bbf6fc62d7747e7baaf0e680300f46b895920aab9d8",
+        "donor_length_bp": 18760,
+        "tu_count": 12,
+        "pigk_ectopic_gpi_count": 3,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "GATE0V_CD55_CFH_BACKUP_COMPARATOR",
+        "stage0_promotion_gates": "Y-01..Y-09 + R3P-01..R3P-06 (12-TU CD55+CFH Gate 0V backup full-stack candidate; activated only if primary CD46_WT fails Gate 0V MCB viral clearance)"
+      },
+      "pending_assay_gates": [
+        "Y-01..Y-04 exact-product re-verification inheriting DEC-102 endpoints (prior IIP-0023 wildcard coupon clearance governs the coupon screen ONLY inside the shared <= 20% Stage-0 Y/Z wildcard firewall and never transfers to exact products; ONLY coupon delivery >= 3% and retention >= 95% are superseded by Y-05): Y-01 >= 60-day classical HLA-A/B/C, HLA-II & CXCL10 escape U95 <= 1.0% across beta/alpha/delta/iEC (>= 10,000 cells/lineage) + TadCBEd C>T/A>G/indel haplotype NGS (CBE off-target U95 <= 0.10%) + 5 DEC-102 supporting boolean controls (5'/3' RACE attL/R, zero-2A proteomics, DPCPX antagonist, anti-CD200 reversal, Y-04 full co-culture/clonogenic) + EXPLICIT_SE_SUPPLIED + EEPASSIGE polarity; Y-02 retained structural integrity (ddPCR CN [1.90, 2.10], phased ONT >= 99% intactness, WT B2M <= 0.001, kanR/ori <= 1e-4, k == 0 pseudosites) + HLA-E/CD47 rescue; Y-03 hCDH5+4xmiR-375 CD200 iEC:SC-beta L95 >= 50:1 + AGO2/miR-375 L95 >= 90% + co-culture GSIS SI L95 >= 2.5 + GSIS retention L95 >= 90% + supernatant adenosine U95 <= 25.0 nM + DPCPX GSIS delta U95 <= 10.0% + Readout 2 obs_gsis_si L95 >= 3.0; Y-04 HLA-DQ2/DQ8 indirect CD4 SI <= 1.5, NKG2A- KIR+ NK <= 8.0%, and AP1903 iCasp9 clonogenic escape/survival upper bound U95 <= 1e-8 (k == 0 at N_eff >= 299,573,228)",
+        "Y-05 backup 12-TU holds at HOLD_PENDING_DEDICATED_12TU_BACKUP_DELIVERY_DONOR_SPEC (IIP-0034 stages ONLY the full-length 18,760-bp 12-TU reference sequence and does NOT stage a dedicated 12-TU Step-2 split donor; staged HALF_A + HALF_B terminates at the primary product) until a dedicated 12-TU Step-2 attB-CA donor or direct 18.8-kb delivery protocol is preregistered and clears KI >= 1.0%/step PASS (0.8% <= rate < 1.0% -> HOLD; < 0.8% fallback trigger; N_95 <= 384 colonies/step), Barrier4_HBA_CTCF readthrough <= 1.0%, 12-TU Stage-7 Day-28 retention >= 80% (one-sided 95% LCB, n >= 3 independent differentiations), AND quantitative PIGK 3 ectopic GPI-client surface burden clearance (n >= 3 independent paired differentiation blocks; one-sided 95% LCB paired surface density ratio >= 0.80 vs paired ISLET1_Y_FULLSTACK_V2_CTRL_EQUAL_SPACING for BOTH endogenous CD59 AND engineered CD47-IgV-GPI, PLUS absolute CD47 >= 180,000 molecules/cell [one-sided 95% LCB]; missing or failing -> HOLD_PIGK_GPI_COMPETITION)",
+        "Y-06 three independent subgates (any single missing readout holds composite): (1) CD64t[1-313] intact non-DTT IgM-preserved + IgG2 + 5-10 mg/mL polyclonal IgG saturation ADCC U95 <= 5.0% (BOTH intact-serum total AND paired IgG-attributable cellular killing per GY-023); (2) complete same-MCB Gate 0V viral clearance (DEC-103 Day-28 k == 0 observed-zero hard veto, U95 <= 0.0005 at n >= 5,990, plus full prior Gate 0V verdict); (3) backup CD55+CFH arm-resolved complement C5b-9 U95 <= 5.0%",
+        "Y-07 CD274p::IL1RN sterile induction (10-100x molar IL-1Ra:IL-1beta target window [>= 10x min pass floor, <= 100x upper secretory-load bound], < 5% basal leak) AND conjunctive 2-pulse dynamic GSIS non-inferiority evaluating BOTH SI AND first-phase AUC on BOTH pulse 1 AND pulse 2 against EACH comparator separately (paired ISLET1_Y_FULLSTACK_V2_CTRL_EQUAL_SPACING AND donor-matched Stage-7 controls, never pooled; n >= 3 independent paired differentiation blocks, exact paired Student-t on log-ratios, one-sided 95% LCB >= 0.85, zero/undefined denominator -> HOLD; explicitly separate from standing GY-024 Rule S8 [n >= 6, n >= 8 for registered mixtures, adult-islet & absolute secretion floors]); Y-08 exploratory Stage-0 definitions (n >= 3 independent differentiations, HOLD_PENDING_ASSAY_SOP if unmeasured): VTCN1 NRD1 shed fraction <= 10% (one-sided 95% U95_t) & FSP1/AIFM2 ferroptosis viable fraction >= 80% (one-sided 95% L95_t)",
+        "Y-09 DEC-053 chr13q32.3 CLYBL::CDK1p::hTMPK-F105Y (CCA->CGA PAM shield): quiescent G0 C-peptide+ Ki67- beta-cell leak <= 0.1% (one-sided 95% U95_t, n >= 3), >= 4-log10 AZT dividing-cell reduction (one-sided 95% L95_t vs matched edited no-AZT control after forced chr15 loss), AND full standing GY-024/DEC-108 ZM447439 washout verdict (LC-MS/MS <= 0.005 uM, >= 3 washes, 80-120% spike recovery, pre-co-assembly iEC/pericyte vascular function verified)",
+        "R3P-01..R3P-06 modular flat-ribbon planar envelope (strictly barred on unhardened A/B/X): R3P-01 H_slot = 180-200 um, d_cluster < H_slot and d_cluster + 2*fibrin <= H_slot, net usable one-sided area >= 260 cm^2, tau_w <= 0.50 Pa (modeled from prescribed 6/8 min load durations), empirical load < 10.0 min, post-load viability >= 95%; R3P-02 peak F_pull <= 15.0 N per individually extracted ribbon (critical adhesion 2.70/3.00/2.31 kPa; concurrent two-ribbon extraction warning 20.0-22.2 N), fibrin < 15.0 um for > 90 um VPIOs / < 30.0 um for <= 90 um clusters (mixed populations with any cluster > 90 um governed by stricter < 15.0 um cap; geometric compliance necessary but not sufficient for oxygen); R3P-03 per-envelope Week 2.5-4.0 CEUS/Doppler microvascular perfusion + pO2 >= 30.0 mmHg readiness (any failing envelope holds that envelope; Jin 2026 single-cynomolgus-monkey observation is timing warning only); R3P-04 conjunctive loaded-coupon oxygen (Day-0 worst-face >= 15.0 / core >= 5.0 mmHg; post-anastomosis 2.5x GSIS stressed core >= 5.0 mmHg) AND empirical chamber-corrected fall t_50 < 3.0 min (spatial 65 um H200 modeled margin 0.235 s; centered 120 um VPIO fails clean shutoff even where Hybrid H180 nominal oxygen passes); R3P-05 acute 72 h Gate 0S AP1903+AZT + predeclared hemostatic modular retrieval completeness & bleeding endpoints under canonical exact 7-key DEC-103 ASSEMBLED_DEVICE_LOT_SCOPE (product_variant_id matching an eligible full-stack candidate excluding controls/components, construct_sha256 matching registered chr15 donor_sha256 [not whole-product chr13+chr15 attestation], donor_seedline_id, mcb_id, lot_id, device_assembly_id, physical_route_id == ROUTE_3P_MODULAR_PLANAR_ENVELOPE; no control/zero-width chars, whitespace padding, extra keys, or cross-lot/device pooling; backup CD55+CFH requires explicit backup_gate0v_primary_failed is True tied to a scoped primary Gate 0V MCB FAIL), explicit independent biological opportunities (strict str sampling_independence_model == INDEPENDENT_BIOLOGICAL_OPPORTUNITIES and clustered_sampling is False), strict hard cap <= 1e-6, explicit calibration & f_clonogenic_provenance (KNOWN_OR_CONSERVATIVELY_ESTABLISHED or INDEPENDENTLY_ESTIMATED_WITH_ALPHA_ALLOCATION preserving >= 90% Bonferroni joint coverage via explicit alpha_obs + alpha_eta + alpha_f <= 0.10 with alpha_eta >= 0.05 when L95 recovery eta < 1.0; eta >= 0.30 floor when < 1.0; NEVER floor(n_raw*eta)), unconditional k == 0 hard veto (with separate attribution_status) AND exact 80-digit conservative Decimal U95 <= 1e-6 (n_raw >= 2,995,731 at 1.00; >= 5,991,464 at 0.50, holding 5,991,463 & 5,991,462; single Blueprint reference dose of 93,350 clonogenic opportunities yields U95 = 3.20909e-5 at 1.00 / 6.41818e-5 at 0.50 -> HOLD_INCONCLUSIVE_INSUFFICIENT_INDEPENDENT_DENOMINATOR, distinct from Day-90 shedding k == 0, Stage-2/3 safety, and GRAVEYARD_002); R3P-06 5-day perioperative rest window with observable glycemic/interruption criteria (project design rule; ADA 2026 s16 distinguishes critically ill 140-180 vs noncritical/perioperative 100-180 mg/dL)"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_Y_FULLSTACK_V2_CTRL_EQUAL_SPACING",
+      "family": "A",
+      "aliases": [
+        "DESIGN_Y_FULLSTACK_V2_CTRL_EQUAL_SPACING"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CLYBL"
+      ],
+      "base_or_prime_edit_loci": [
+        "CIITA",
+        "CXCL10"
+      ],
+      "K": 2,
+      "B": 2,
+      "alleles": {
+        "B2M": "length- and chromatin-spacing-matched 17,237-bp 11-TU-slot Stage-0 v1-baseline attribution control (retaining the 6 Design Y v1 baseline TUs [1 ectopic GPI client] while replacing the 5 new v2 TU slots with ORF-less caps, 0 cap ORFs >= 8 aa; 1,523 bp shorter than 18,760-bp 12-TU backup) benchmarking Stage-7 retention/spacing, Y-05 backup paired surface density (CD59 & CD47-IgV-GPI), and Y-07 2-pulse GSIS against ISLET1_Y_FULLSTACK_V2_B2M_11TU and (if activated on primary Gate 0V MCB failure) ISLET1_Y_FULLSTACK_V2_CD55_CFH_COMPARATOR",
+        "CLYBL": "independent chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y companion safety switch (DEC-053)",
+        "CIITA": "biallelic DSB-free TadCBEd base-edit LOF intended",
+        "CXCL10": "biallelic DSB-free TadCBEd M1I initiation-codon ablation intended"
+      },
+      "cassette_topology": {
+        "B2M": "17,237-bp 11-TU equal-spacing Stage-0 v1-baseline attribution control matching B2M_11TU length and insulator layout (retaining the 6 baseline Design Y v1 TUs [PIGK = 1] and replacing only the 5 new v2 TUs with ORF-less caps; 0 cap ORFs >= 8 aa, 0 uninsulated 0-bp gaps, 0/0 clipping introns, 0x 2A)",
+        "CLYBL": "Companion chr13q32.3 CLYBL Intron-2 double-insulated CDK1p::hTMPK-F105Y (2,297 bp)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 length- and spacing-matched pooled 5-TU v2-vs-v1 attribution control (17,237 bp, 11 TU slots [6 active v1 TUs + 5 ORF-less caps]; 1,523 bp shorter than 12-TU backup; IIP-0034; DEC-113; host-family chassis lineage 'A', Design Y Route 3P binding); tests combined effect of the five added v2 TUs vs v1 baseline (cannot isolate individual TU contributions); control-only comparator explicitly excluded from full-stack clearance",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "single master hPSC clone; accession and donor genotype not yet assigned",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "B2M Exon-1 landing-pad disruption intended (HLA-E SCT + CD47-IgV-GPI + multi-layer immune shield)",
+        "classical_MHC_II": "CIITA LOF via DSB-free TadCBEd base editing intended",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_design_y_fullstack_v2_donor_binding": {
+        "proposal_id": "IIP-0034",
+        "decision_id": "DEC-113",
+        "fasta_path": "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
+        "fasta_sha256": "9826f7917c73f56b62f38db9df0fd61d2ffbf90da3f454392c9f415c16de336c",
+        "fasta_record_id": "DESIGN_Y_FULLSTACK_v2_CTRL_EQUAL_SPACING",
+        "donor_sha256": "d5f69bd613cc0d598b846ba061154dc522b8ec6fb064610cfad01562505d2925",
+        "donor_length_bp": 17237,
+        "tu_count": 11,
+        "pigk_ectopic_gpi_count": 1,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "EQUAL_SPACING_ATTRIBUTION_CONTROL",
+        "stage0_promotion_gates": "CONTROL_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE (pooled 5-TU v2-vs-v1 spacing/retention, Y-05 conditional backup CD59/CD47-IgV-GPI surface-density ratio, and Y-07 paired 2-pulse GSIS comparator only)"
+      },
+      "pending_assay_gates": [
+        "Y-05 paired Stage-7 differentiation and Barrier4/chromatin-spacing retention comparator for primary ISLET1_Y_FULLSTACK_V2_B2M_11TU (equal 17,237-bp length) AND conditional paired surface-density comparator for backup ISLET1_Y_FULLSTACK_V2_CD55_CFH_COMPARATOR (if activated on primary Gate 0V MCB failure: n >= 3 paired differentiation blocks; backup must achieve one-sided 95% LCB surface density ratio >= 0.80 vs CTRL_EQUAL_SPACING on BOTH endogenous CD59 AND engineered CD47-IgV-GPI with CD47 >= 180,000 molecules/cell; otherwise HOLD_PIGK_GPI_COMPETITION)",
+        "Y-07 paired 2-pulse dynamic GSIS benchmark (conjunctive SI AND first-phase AUC on both pulses, n >= 3 paired differentiation blocks, one-sided 95% LCB >= 0.85) against primary ISLET1_Y_FULLSTACK_V2_B2M_11TU (equal 17,237-bp length) and, if activated on primary Gate 0V MCB failure, against backup ISLET1_Y_FULLSTACK_V2_CD55_CFH_COMPARATOR (1,523 bp longer; non-equal-length GSIS comparator)",
+        "Control-only attribution comparator (11 TU slots: 6 active v1 TUs + 5 ORF-less caps): evaluates the pooled 5-TU v2 addition relative to v1 baseline without isolating individual TU effects, and is strictly excluded from full-stack Design Y-FullStack v2 or Route 3P clearance"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_D1_AUTO_V2_L1A_CIITA_CD64T_IL1RN",
+      "family": "A",
+      "aliases": [
+        "D1AUTO_V2_L1A_CIITA_CD64T_IL1RN"
+      ],
+      "dsb_or_indel_loci": [
+        "CIITA"
+      ],
+      "base_or_prime_edit_loci": [
+        "HLA-A",
+        "HLA-B"
+      ],
+      "K": 1,
+      "B": 2,
+      "alleles": {
+        "CIITA": "biallelic chr16p13.13 CIITA Exon-5 knockout HDR donor (3,455 bp; 3,745 bp single-AAV6 pkg, AA>CC PAM shield) expressing CD274p::IL1RN (WT 177 aa) and EEF1A1_230::CD64t[1-313] separated by HOXA_CTCF_C5_80 (primary Gate 0V viral-receptor-clean Locus-1 full-product candidate)",
+        "HLA-A": "patient-specific N=1 DSB-free CBE knockout verified by phased long-read WGS against patient HLA-C/E (OFFGRID_GUARD_011; >= 99.0% WT HLA-C retention, < 0.5% bystander C->T, 0.0% chr6p21.3 deletion)",
+        "HLA-B": "patient-specific N=1 DSB-free CBE knockout verified by phased long-read WGS against patient HLA-C/E (OFFGRID_GUARD_011; paired with KIR3DL1+ missing-Bw4 NK release assay <= 8.0%)"
+      },
+      "cassette_topology": {
+        "CIITA": "STOP_3F + SPA_MAZ4_154 + CD274p_250::IL1RN + HGAPDH_PA_HARD + PAUSE + HOXA_CTCF_C5_80 + EEF1A1_230::CD64t[1-313] + HPRT1_PA_HARD + PAUSE + DM1_RC80 (3,455 bp donor / 3,745 bp AAV6; author-declared staging metadata: 0 introns, 0x HUBC_250, 0x HHBB_PA, 0x 2A, 0 uATG, 0 foreign peptides — not independently recomputed by verifier)",
+        "HLA-A": "DSB-free patient-specific phased-WGS-verified CBE disruption eliminating ~90% Class-I beta-cell autoantigen repertoire and 100% of constitutive iCasp9 HLA-A/B neo-epitopes",
+        "HLA-B": "DSB-free patient-specific phased-WGS-verified CBE disruption while preserving endogenous patient-matched self-HLA-C and HLA-E"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 autologous D1b-Auto-C v2 primary single-locus CIITA donor keyed as the full-panel D1-01..D1-09 reference scenario (L1A CIITA Exon 5; Gate 0V viral-receptor-clean; single-AAV6 donor; assembled whole-product identity requires explicit multi-locus manifest binding L1A+L2+L3+L4 donor versions and patient-specific HLA-A/B CBE provenance; IIP-0035; DEC-114); orthogonal high-PRA/allo-refractory vanguard complementing universal off-the-shelf A/B/X + Design Y-FullStack v2; +0.00 pp live headline odds today",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "autologous patient-derived sun-protected ADSC-CiPSC vs peripheral-blood CiPSC (head-to-head Stage-0 BCOR/TP53/PPM1D WGS + >=1,000x NUMT-filtered chrM QC); 29-41 week N=1 GMP turnaround; orthogonal high-PRA/allo-refractory vanguard complementing universal off-the-shelf A/B/X + Design Y-FullStack v2",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "N=1 phased-WGS CBE HLA-A/B knockout with endogenous self-HLA-C and HLA-E retained (D1-01 pre-enrollment genotyping routes nonfunctional SP-3C/SP-4C HLA-C*07, HLA-C*17, and C*18:01 homozygotes AND compound heterozygotes lacking any functional VL9-competent HLA-C signal peptide to allogeneic Design Y-FullStack v2 or D1a-Auto-Intact; 10.9-16.0% European T1D AH8.1 exclusion is a modeled prospective sensitivity hypothesis from Lin 2023 PMID:37264229 [4 US NMDP populations + 1,274 1000G genotypes / 1,266 SP assignments, with C*18:01 in SP-3C and C*17:01 in SP-4C; no phased European T1D denominator] requiring direct phased T1D cohort genotyping)",
+        "classical_MHC_II": "CIITA Exon-5 HDR knockout intended (L1A primary or L1B Gate 0V comparator)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_d1b_auto_v2_donor_binding": {
+        "proposal_id": "IIP-0035",
+        "decision_id": "DEC-114",
+        "fasta_path": "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
+        "fasta_sha256": "36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974",
+        "fasta_record_id": "D1AUTO_v2_L1A_CIITA_CD64T_IL1RN",
+        "donor_sha256": "e03a0582bc17db37ff89531065fef503402ef5d15ad3a8253cab752ee6c725ec",
+        "donor_length_bp": 3455,
+        "nominal_aav6_packaged_bp": 3745,
+        "tu_count": 2,
+        "pigk_ectopic_gpi_count": 0,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "PRIMARY_LOCUS1_CIITA_IL1RN_CD64T_GATE0V_CLEAN",
+        "stage0_promotion_gates": "D1-01..D1-09 (primary single-locus CIITA donor keyed as full-panel reference scenario; Gate 0V viral-receptor-clean; assembled multi-locus manifest binding L1A+L2+L3+L4 required for clinical product identity)"
+      },
+      "pending_assay_gates": [
+        "D1-01 pre-enrollment two-field HLA-A/B/C genotyping + separately specified KIR genotyping routing nonfunctional SP-3C/SP-4C (HLA-C*07, HLA-C*17, and C*18:01; Lin 2023 PMID:37264229 Table 1 SP-3C/SP-4C) homozygotes AND compound heterozygotes lacking any VL9-competent HLA-C signal peptide to allogeneic Design Y-FullStack v2 or D1a-Auto-Intact (10.9-16.0% European T1D AH8.1 exclusion is a modeled prospective sensitivity hypothesis from 4 US NMDP populations + 1,274 1000G genotypes / 1,266 SP assignments lacking a phased European T1D denominator)",
+        "D1-02 patient-specific N=1 phased long-read WGS verification of HLA-A/B/C/E (OFFGRID_GUARD_011: reject <= 2 mm to patient HLA-C/E; >= 99.0% WT HLA-C retention, < 0.5% bystander C->T, 0.0% chr6p21.3 inter-locus deletion)",
+        "D1-03 sun-protected ADSC-CiPSC vs serum-free blood-CiPSC head-to-head clonal WGS (0 TP53/BCOR/PPM1D/20q11.21/1q32.1-MDM4 hits) + >= 1,000x NUMT-filtered chrM amplicon sequencing vs matched somatic DNA (0 novel nonsynonymous heteroplasmy >= 1.0%; < 1.0%)",
+        "D1-04 L4 chr13q32.3 CLYBL tandem 404-bp insulated CDK1_300::hTMPK-F105Y located on chr13 separate from chr19 (joint dual-switch failure probability unmeasured): Stage-7 G0-beta leak <= 0.1%, HLA-C*07:01/02 RYAFSGVAY ELISpot <= 0.1% above background, >= 4.0-log10 AZT dividing kill after forced chr19 loss (admissible range [0, 10] log10), and AP1903 iCasp9 clonogenic escape (k >= 1 is FAIL_HARD_STOP; k == 0 evaluates exact 80-digit sound Decimal Clopper-Pearson U95 <= 1.0e-8 using outward-directed ln()/exp() Taylor bounds and exact rational/budgeted comparison; mathematical count subgate arithmetic only: exact binomial k = 0, N_eff = 299,573,226 PASS vs 299,573,225 HOLD [Poisson ceiling 299,573,228], conditional on validated recovery/eligible-fraction calibration and supplying no empirical safety clearance)",
+        "D1-05 L3 UCOE_2strand_455::iCasp9 / RPLP0::VTCN1 and L4 TUBA1B_250::FSP1 per-locus Stage-7 Day-28 retention (both L3 >= 80.0% and L4 >= 80.0%, min(L3, L4) >= 80.0%) and RSL3 ferroptosis survival >= 80.0% (preregistered to test Stage-7 beta-cell retention; Uenaka 2026 tested neuronal/microglial constructs)",
+        "D1-06 KIR3DL1+ missing-Bw4 autologous NK cytotoxicity <= 8.0% (E:T 10:1 + IFN-gamma); D1-07 VTCN1/NRD1 soluble sB7-H4 shedding <= 10.0%",
+        "D1-08 residual HLA-C*03:04 insulin A-chain CD8+ lysis and intact non-DTT T1D serum complement C5b-9 (k >= 1 is FAIL_HARD_STOP; k == 0 evaluates exact 80-digit sound Decimal Clopper-Pearson U95 <= 5.0%; mathematical count subgate arithmetic only: k = 0, N = 59 PASS [4.9508%] vs N = 58 HOLD [5.0340% conservative upper ceiling; exact 0.050339338...], conditional on validated assay recovery/calibration and supplying no empirical safety clearance)",
+        "D1-09 N=1 sequential 6-locus GMP biopsy-to-release turnaround <= 41.0 weeks (admissible range [1, 104] wk; 29-41 week modeled target; p1 = 0.62 screened / 0.55 ITT first-gen CMC assumptions); primary Gate 0V viral-receptor-clean L1A full-panel reference scenario"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_D1_AUTO_V2_L1B_CIITA_CD64T_CD46WT_COMPARATOR",
+      "family": "A",
+      "aliases": [
+        "D1AUTO_V2_L1B_CIITA_CD64T_CD46WT_COMPARATOR"
+      ],
+      "dsb_or_indel_loci": [
+        "CIITA"
+      ],
+      "base_or_prime_edit_loci": [
+        "HLA-A",
+        "HLA-B"
+      ],
+      "K": 1,
+      "B": 2,
+      "alleles": {
+        "CIITA": "secondary Gate 0V viral-screened chr16p13.13 CIITA Exon-5 HDR full-product comparator (4,100 bp; 4,390 bp single-AAV6 pkg, AA>CC PAM shield) expressing PGK1_250::CD46_WT (392 aa; HUBC_250 retired) and EEF1A1_230::CD64t[1-313] separated by HOXA_CTCF_C5_80 (requires lot-matched structured global_gate0v_record with matching mcb_lot_id; any Gate 0V failure routes to L1A IL1RN)",
+        "HLA-A": "patient-specific N=1 DSB-free CBE knockout verified by phased long-read WGS against patient HLA-C/E (OFFGRID_GUARD_011; >= 99.0% WT HLA-C retention, < 0.5% bystander C->T, 0.0% chr6p21.3 deletion)",
+        "HLA-B": "patient-specific N=1 DSB-free CBE knockout verified by phased long-read WGS against patient HLA-C/E (OFFGRID_GUARD_011; paired with KIR3DL1+ missing-Bw4 NK release assay <= 8.0%)"
+      },
+      "cassette_topology": {
+        "CIITA": "STOP_3F + SPA_MAZ4_154 + PGK1_250::CD46_WT + HGAPDH_PA_HARD + PAUSE + HOXA_CTCF_C5_80 + EEF1A1_230::CD64t[1-313] + HPRT1_PA_HARD + PAUSE + DM1_RC80 (4,100 bp donor / 4,390 bp AAV6; author-declared staging metadata: 0 introns, 0x HUBC_250, 0x HHBB_PA, 0x 2A, 0 uATG, 0 foreign peptides — not independently recomputed by verifier)",
+        "HLA-A": "DSB-free patient-specific phased-WGS-verified CBE disruption eliminating ~90% Class-I beta-cell autoantigen repertoire and 100% of constitutive iCasp9 HLA-A/B neo-epitopes",
+        "HLA-B": "DSB-free patient-specific phased-WGS-verified CBE disruption while preserving endogenous patient-matched self-HLA-C and HLA-E"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 autologous D1b-Auto-C v2 secondary Gate 0V viral-screened single-locus CIITA donor keyed as the full-panel D1-01..D1-09 comparator reference scenario (L1B CIITA Exon 5, CD46_WT; requires structured global_gate0v_record carrying lot-matched mcb_lot_id; never a bare caller boolean; assembled whole-product identity requires explicit multi-locus manifest binding L1B+L2+L3+L4 donor versions and patient-specific HLA-A/B CBE provenance; IIP-0035; DEC-114); +0.00 pp live",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "autologous patient-derived sun-protected ADSC-CiPSC vs peripheral-blood CiPSC (head-to-head Stage-0 BCOR/TP53/PPM1D WGS + >=1,000x NUMT-filtered chrM QC); 29-41 week N=1 GMP turnaround; orthogonal high-PRA/allo-refractory vanguard complementing universal off-the-shelf A/B/X + Design Y-FullStack v2",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "N=1 phased-WGS CBE HLA-A/B knockout with endogenous self-HLA-C and HLA-E retained (D1-01 pre-enrollment genotyping routes nonfunctional SP-3C/SP-4C HLA-C*07, HLA-C*17, and C*18:01 homozygotes AND compound heterozygotes lacking any functional VL9-competent HLA-C signal peptide to allogeneic Design Y-FullStack v2 or D1a-Auto-Intact; 10.9-16.0% European T1D AH8.1 exclusion is a modeled prospective sensitivity hypothesis from Lin 2023 PMID:37264229 [4 US NMDP populations + 1,274 1000G genotypes / 1,266 SP assignments, with C*18:01 in SP-3C and C*17:01 in SP-4C; no phased European T1D denominator] requiring direct phased T1D cohort genotyping)",
+        "classical_MHC_II": "CIITA Exon-5 HDR knockout intended (L1A primary or L1B Gate 0V comparator)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_d1b_auto_v2_donor_binding": {
+        "proposal_id": "IIP-0035",
+        "decision_id": "DEC-114",
+        "fasta_path": "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
+        "fasta_sha256": "36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974",
+        "fasta_record_id": "D1AUTO_v2_L1B_CIITA_CD64T_CD46WT_COMPARATOR",
+        "donor_sha256": "4ff3748792ecf8d8cb6f0e17f9b016552a67a3f81b7677c524984703986a4b97",
+        "donor_length_bp": 4100,
+        "nominal_aav6_packaged_bp": 4390,
+        "tu_count": 2,
+        "pigk_ectopic_gpi_count": 0,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "SECONDARY_GATE0V_LOCUS1_CIITA_CD46WT_CD64T_COMPARATOR",
+        "stage0_promotion_gates": "D1-01..D1-09 + structured lot-matched global_gate0v_record (secondary single-locus CIITA donor keyed as full-panel comparator scenario; assembled multi-locus manifest binding L1B+L2+L3+L4 required for clinical product identity)"
+      },
+      "pending_assay_gates": [
+        "D1-01 pre-enrollment two-field HLA-A/B/C genotyping + separately specified KIR genotyping routing nonfunctional SP-3C/SP-4C (HLA-C*07, HLA-C*17, and C*18:01; Lin 2023 PMID:37264229 Table 1 SP-3C/SP-4C) homozygotes AND compound heterozygotes lacking any VL9-competent HLA-C signal peptide to allogeneic Design Y-FullStack v2 or D1a-Auto-Intact (10.9-16.0% European T1D AH8.1 exclusion is a modeled prospective sensitivity hypothesis from 4 US NMDP populations + 1,274 1000G genotypes / 1,266 SP assignments lacking a phased European T1D denominator)",
+        "D1-02 patient-specific N=1 phased long-read WGS verification of HLA-A/B/C/E (OFFGRID_GUARD_011: reject <= 2 mm to patient HLA-C/E; >= 99.0% WT HLA-C retention, < 0.5% bystander C->T, 0.0% chr6p21.3 inter-locus deletion)",
+        "D1-03 sun-protected ADSC-CiPSC vs serum-free blood-CiPSC head-to-head clonal WGS (0 TP53/BCOR/PPM1D/20q11.21/1q32.1-MDM4 hits) + >= 1,000x NUMT-filtered chrM amplicon sequencing vs matched somatic DNA (0 novel nonsynonymous heteroplasmy >= 1.0%; < 1.0%)",
+        "D1-04 L4 chr13q32.3 CLYBL tandem 404-bp insulated CDK1_300::hTMPK-F105Y located on chr13 separate from chr19 (joint dual-switch failure probability unmeasured): Stage-7 G0-beta leak <= 0.1%, HLA-C*07:01/02 RYAFSGVAY ELISpot <= 0.1% above background, >= 4.0-log10 AZT dividing kill after forced chr19 loss (admissible range [0, 10] log10), and AP1903 iCasp9 clonogenic escape (k >= 1 is FAIL_HARD_STOP; k == 0 evaluates exact 80-digit sound Decimal Clopper-Pearson U95 <= 1.0e-8 using outward-directed ln()/exp() Taylor bounds and exact rational/budgeted comparison; mathematical count subgate arithmetic only: exact binomial k = 0, N_eff = 299,573,226 PASS vs 299,573,225 HOLD [Poisson ceiling 299,573,228], conditional on validated recovery/eligible-fraction calibration and supplying no empirical safety clearance)",
+        "D1-05 L3 UCOE_2strand_455::iCasp9 / RPLP0::VTCN1 and L4 TUBA1B_250::FSP1 per-locus Stage-7 Day-28 retention (both L3 >= 80.0% and L4 >= 80.0%, min(L3, L4) >= 80.0%) and RSL3 ferroptosis survival >= 80.0% (preregistered to test Stage-7 beta-cell retention; Uenaka 2026 tested neuronal/microglial constructs)",
+        "D1-06 KIR3DL1+ missing-Bw4 autologous NK cytotoxicity <= 8.0% (E:T 10:1 + IFN-gamma); D1-07 VTCN1/NRD1 soluble sB7-H4 shedding <= 10.0%",
+        "D1-08 residual HLA-C*03:04 insulin A-chain CD8+ lysis and intact non-DTT T1D serum complement C5b-9 (k >= 1 is FAIL_HARD_STOP; k == 0 evaluates exact 80-digit sound Decimal Clopper-Pearson U95 <= 5.0%; mathematical count subgate arithmetic only: k = 0, N = 59 PASS [4.9508%] vs N = 58 HOLD [5.0340% conservative upper ceiling; exact 0.050339338...], conditional on validated assay recovery/calibration and supplying no empirical safety clearance)",
+        "D1-09 N=1 sequential 6-locus GMP biopsy-to-release turnaround <= 41.0 weeks (admissible range [1, 104] wk; 29-41 week modeled target; p1 = 0.62 screened / 0.55 ITT first-gen CMC assumptions); L1B CD46_WT comparator additionally requires a structured global_gate0v_record carrying an explicit mcb_lot_id matching the evaluated lot (Day-14 >= 3.0-log10 reduction AND Day-28 VP1/IE1 k == 0 with U95 <= 0.0005 at n >= 5,990 plus explicit gate0v_verdict == PASS; never a bare caller boolean; any Gate 0V failure routes to L1A IL1RN)"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_D1_AUTO_V2_L2_CXCL10_SERPINB9_PDL1",
+      "family": "A",
+      "aliases": [
+        "D1AUTO_V2_L2_CXCL10_SERPINB9_PDL1"
+      ],
+      "dsb_or_indel_loci": [
+        "CXCL10"
+      ],
+      "base_or_prime_edit_loci": [
+        "HLA-A",
+        "HLA-B"
+      ],
+      "K": 1,
+      "B": 2,
+      "alleles": {
+        "CXCL10": "chr4q21.1 CXCL10 Exon-1 knockout HDR component donor (3701 bp; 3991 bp single-AAV6 pkg) placing native SERPINB9 (376 aa) under endogenous NF-kB-preserving CXCL10 promoter plus HBA_CTCF_80-insulated CD274p::PD-L1 (290 aa); COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE",
+        "HLA-A": "Not encoded by this standalone chr4 CXCL10 component donor; intended host D1b-Auto-C v2 background uses N=1 phased-WGS CBE HLA-A knockout (OFFGRID_GUARD_011)",
+        "HLA-B": "Not encoded by this standalone chr4 CXCL10 component donor; intended host D1b-Auto-C v2 background uses N=1 phased-WGS CBE HLA-B knockout (OFFGRID_GUARD_011)"
+      },
+      "cassette_topology": {
+        "CXCL10": "Endogenous CXCL10::SERPINB9 + ACTB_PA_HARD + PAUSE + HBA_CTCF_80 + CD274p_250::PD-L1 + B2M_PA_HARD + 100-bp PAUSE + DM1_RC80 (3701 bp donor / 3991 bp AAV6; author-declared staging metadata: 0 introns, 0x HUBC_250, 0x HHBB_PA, 0x 2A, 0 uATG, 0 foreign peptides — not independently recomputed by verifier)",
+        "HLA-A": "Not encoded by standalone chr4 CXCL10 component donor (supplied on host background)",
+        "HLA-B": "Not encoded by standalone chr4 CXCL10 component donor (supplied on host background)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 autologous D1b-Auto-C v2 Locus-2 component donor ONLY (chr4q21.1 CXCL10 Exon 1; SERPINB9 + CD274p::PD-L1; strictly EXCLUDED_FROM_FULLSTACK_CLEARANCE; IIP-0035; DEC-114); +0.00 pp live",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "autologous patient-derived sun-protected ADSC-CiPSC vs peripheral-blood CiPSC (head-to-head Stage-0 BCOR/TP53/PPM1D WGS + >=1,000x NUMT-filtered chrM QC); 29-41 week N=1 GMP turnaround; orthogonal high-PRA/allo-refractory vanguard complementing universal off-the-shelf A/B/X + Design Y-FullStack v2",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "Not encoded by this standalone chr4 CXCL10 component donor; intended host D1b-Auto-C v2 genotype uses N=1 phased-WGS CBE HLA-A/B knockout with endogenous self-HLA-C and HLA-E retained under D1-01/D1-02.",
+        "classical_MHC_II": "Not encoded by this standalone chr4 CXCL10 component donor; CIITA Exon-5 HDR knockout is supplied separately by Locus-1 donor L1A or L1B.",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_d1b_auto_v2_donor_binding": {
+        "proposal_id": "IIP-0035",
+        "decision_id": "DEC-114",
+        "fasta_path": "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
+        "fasta_sha256": "36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974",
+        "fasta_record_id": "D1AUTO_v2_L2_CXCL10_SERPINB9_PDL1",
+        "donor_sha256": "8f2dd931b41d1c00de5d62832008b7da765286d5b0f6c7d6c9ed730b3c9416c8",
+        "donor_length_bp": 3701,
+        "nominal_aav6_packaged_bp": 3991,
+        "tu_count": 2,
+        "pigk_ectopic_gpi_count": 0,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "LOCUS2_CXCL10_SERPINB9_PDL1_SINGLE_AAV6",
+        "stage0_promotion_gates": "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE (L2 chr4 CXCL10::SERPINB9+PD-L1 D1-08 component evidence only)"
+      },
+      "pending_assay_gates": [
+        "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE: standalone chr4q21.1 CXCL10::SERPINB9 + CD274p::PD-L1 HDR component donor supporting D1-08 immune-shield evaluation (residual HLA-C*03:04 CD8+ lysis and intact T1D serum C5b-9: k >= 1 is FAIL_HARD_STOP; k == 0 evaluates exact 80-digit sound Decimal Clopper-Pearson U95 <= 5.0%); cannot independently clear full-product D1-01..D1-09"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_D1_AUTO_V2_L3_AAVS1_VTCN1_UCOE2S_ICASP9",
+      "family": "A",
+      "aliases": [
+        "D1AUTO_V2_L3_AAVS1_VTCN1_UCOE2S_ICASP9"
+      ],
+      "dsb_or_indel_loci": [
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [
+        "HLA-A",
+        "HLA-B"
+      ],
+      "K": 1,
+      "B": 2,
+      "alleles": {
+        "AAVS1": "chr19q13.42 AAVS1 Intron-1 safe-harbor HDR component donor (4,320 bp; 4,610 bp single-AAV6 pkg) expressing RPLP0_250::VTCN1 (282 aa) and IIP-0026 2-strand splice-hardened UCOE_2strand_455 + EEF1A1_230::iCasp9 (396 aa, DEC-053 Switch #1; WT A2UCOE_455 retired); COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE",
+        "HLA-A": "Not encoded by this standalone chr19 AAVS1 component donor; intended host D1b-Auto-C v2 background uses N=1 phased-WGS CBE HLA-A knockout (OFFGRID_GUARD_011)",
+        "HLA-B": "Not encoded by this standalone chr19 AAVS1 component donor; intended host D1b-Auto-C v2 background uses N=1 phased-WGS CBE HLA-B knockout (OFFGRID_GUARD_011)"
+      },
+      "cassette_topology": {
+        "AAVS1": "DM1_CTCF1_80 + RPLP0_250::VTCN1 + EEF1A1_PA_HARD + PAUSE + HBB_5HS4_80 + UCOE_2strand_455 + EEF1A1_230::iCasp9 + UBC_PA_HARD + PAUSE (4,320 bp donor / 4,610 bp AAV6; author-declared staging metadata: 0 introns, 0x 2A, 0 uATG, 0 foreign peptides — not independently recomputed by verifier)",
+        "HLA-A": "Not encoded by standalone chr19 AAVS1 component donor (supplied on host background)",
+        "HLA-B": "Not encoded by standalone chr19 AAVS1 component donor (supplied on host background)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 autologous D1b-Auto-C v2 Locus-3 component donor ONLY (chr19 AAVS1; VTCN1 + UCOE_2strand_455::iCasp9 DEC-053 Switch #1; strictly EXCLUDED_FROM_FULLSTACK_CLEARANCE; IIP-0035; DEC-114); +0.00 pp live",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "autologous patient-derived sun-protected ADSC-CiPSC vs peripheral-blood CiPSC (head-to-head Stage-0 BCOR/TP53/PPM1D WGS + >=1,000x NUMT-filtered chrM QC); 29-41 week N=1 GMP turnaround; orthogonal high-PRA/allo-refractory vanguard complementing universal off-the-shelf A/B/X + Design Y-FullStack v2",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "Not encoded by this standalone chr19 AAVS1 component donor; intended host D1b-Auto-C v2 genotype uses N=1 phased-WGS CBE HLA-A/B knockout with endogenous self-HLA-C and HLA-E retained under D1-01/D1-02.",
+        "classical_MHC_II": "Not encoded by this standalone chr19 AAVS1 component donor; CIITA Exon-5 HDR knockout is supplied separately by Locus-1 donor L1A or L1B.",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_d1b_auto_v2_donor_binding": {
+        "proposal_id": "IIP-0035",
+        "decision_id": "DEC-114",
+        "fasta_path": "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
+        "fasta_sha256": "36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974",
+        "fasta_record_id": "D1AUTO_v2_L3_AAVS1_VTCN1_UCOE2S_ICASP9",
+        "donor_sha256": "440d8b0399d79e239f6f9ec6fb6964ce1f3d70ac62ac5ef22336cf2a3f965092",
+        "donor_length_bp": 4320,
+        "nominal_aav6_packaged_bp": 4610,
+        "tu_count": 2,
+        "pigk_ectopic_gpi_count": 0,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "LOCUS3_AAVS1_VTCN1_UCOE2S_ICASP9_DEC053_SW1",
+        "stage0_promotion_gates": "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE (L3 chr19 AAVS1 Switch #1 + VTCN1 D1-04/D1-05/D1-07 component evidence only)"
+      },
+      "pending_assay_gates": [
+        "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE: standalone chr19q13.42 AAVS1 component donor supporting D1-04 AP1903 iCasp9 clonogenic escape (k >= 1 is FAIL_HARD_STOP; k == 0 evaluates exact 80-digit sound Decimal Clopper-Pearson U95 <= 1.0e-8), D1-05 L3 Stage-7 Day-28 retention >= 80.0%, and D1-07 VTCN1/NRD1 soluble sB7-H4 shedding <= 10.0%; cannot independently clear full-product D1-01..D1-09"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_D1_AUTO_V2_L4_CLYBL_TANDEM_TUBA1B_FSP1_CHS4_CDK1_HTMPK_F105Y",
+      "family": "A",
+      "aliases": [
+        "D1AUTO_V2_L4_CLYBL_TANDEM_TUBA1B_FSP1_CHS4_CDK1_HTMPK_F105Y"
+      ],
+      "dsb_or_indel_loci": [
+        "CLYBL"
+      ],
+      "base_or_prime_edit_loci": [
+        "HLA-A",
+        "HLA-B"
+      ],
+      "K": 1,
+      "B": 2,
+      "alleles": {
+        "CLYBL": "chr13q32.3 CLYBL Intron-2 safe-harbor HDR component donor (4,067 bp; 4,357 bp single-AAV6 pkg, CCA>CGA PAM shield) in strictly tandem +/+ orientation pairing TUBA1B_250::FSP1/AIFM2 (Met1-Gly2 myristoylation preserved) with 404-bp insulated CDK1_300::hTMPK-F105Y (DEC-053 Switch #2; 80-bp divergent HUBC|CDK1 retired); COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE",
+        "HLA-A": "Not encoded by this standalone chr13 CLYBL component donor; intended host D1b-Auto-C v2 background uses N=1 phased-WGS CBE HLA-A knockout (OFFGRID_GUARD_011)",
+        "HLA-B": "Not encoded by this standalone chr13 CLYBL component donor; intended host D1b-Auto-C v2 background uses N=1 phased-WGS CBE HLA-B knockout (OFFGRID_GUARD_011)"
+      },
+      "cassette_topology": {
+        "CLYBL": "HBB_5HS4_80 + TUBA1B_250::FSP1 + PGK1_PA_HARD + 404-bp barrier (SPA_MAZ4_154 + cHS4_C72T_C73A_250) + CDK1_300::hTMPK-F105Y + RPLP0_PA_HARD + 100-bp PAUSE + DM1_CTCF1_80 (4,067 bp donor / 4,357 bp AAV6; author-declared staging metadata: 0 divergent bleed, 0 introns, 0x 2A, 0 uATG, 0 foreign peptides — not independently recomputed by verifier)",
+        "HLA-A": "Not encoded by standalone chr13 CLYBL component donor (supplied on host background)",
+        "HLA-B": "Not encoded by standalone chr13 CLYBL component donor (supplied on host background)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "lifecycle_state": "STAGE0_RESEARCH_COMPARATOR_PENDING_ALLELE_QC",
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "execution_supported": false,
+      "execution_scope": "Unscored Mode-B Stage-0 autologous D1b-Auto-C v2 Locus-4 component donor ONLY (chr13 CLYBL tandem 404-bp insulated TUBA1B::FSP1 + CDK1_300::hTMPK-F105Y DEC-053 Switch #2; strictly EXCLUDED_FROM_FULLSTACK_CLEARANCE; IIP-0035; DEC-114); +0.00 pp live",
+      "physical_manufacturing_yield": null,
+      "physical_route_id": "ROUTE_3P_MODULAR_PLANAR_ENVELOPE",
+      "donor_lineage": {
+        "cell_source": "autologous patient-derived sun-protected ADSC-CiPSC vs peripheral-blood CiPSC (head-to-head Stage-0 BCOR/TP53/PPM1D WGS + >=1,000x NUMT-filtered chrM QC); 29-41 week N=1 GMP turnaround; orthogonal high-PRA/allo-refractory vanguard complementing universal off-the-shelf A/B/X + Design Y-FullStack v2",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta"
+        ],
+        "actual_donor_identity_status": "PREREGISTERED_PENDING",
+        "donor_seedline_id_required": true,
+        "kinship_pi_hat_lt": 0.05
+      },
+      "hla_retention": {
+        "classical_MHC_I": "Not encoded by this standalone chr13 CLYBL component donor; intended host D1b-Auto-C v2 genotype uses N=1 phased-WGS CBE HLA-A/B knockout with endogenous self-HLA-C and HLA-E retained under D1-01/D1-02.",
+        "classical_MHC_II": "Not encoded by this standalone chr13 CLYBL component donor; CIITA Exon-5 HDR knockout is supplied separately by Locus-1 donor L1A or L1B.",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "staged_d1b_auto_v2_donor_binding": {
+        "proposal_id": "IIP-0035",
+        "decision_id": "DEC-114",
+        "fasta_path": "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
+        "fasta_sha256": "36b5c38181fd6d9409e82d53edee16130f4309e08c481a59055d705de4f01974",
+        "fasta_record_id": "D1AUTO_v2_L4_CLYBL_TANDEM_TUBA1B_FSP1_CHS4_CDK1_HTMPK_F105Y",
+        "donor_sha256": "fae0a4f597297aefc0b774532ef36885b5f65ba625df257e4fe9c0410adbc7f8",
+        "donor_length_bp": 4067,
+        "nominal_aav6_packaged_bp": 4357,
+        "tu_count": 2,
+        "pigk_ectopic_gpi_count": 0,
+        "encoded_2a_motifs_6frame": 0,
+        "role": "LOCUS4_CHR13_CLYBL_TANDEM_FSP1_CDK1_HTMPK_DEC053_SW2",
+        "stage0_promotion_gates": "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE (L4 chr13 CLYBL tandem FSP1+CDK1::hTMPK-F105Y D1-04/D1-05 component evidence only)"
+      },
+      "pending_assay_gates": [
+        "COMPONENT_ONLY_EXCLUDED_FROM_FULLSTACK_CLEARANCE: standalone chr13q32.3 CLYBL tandem 404-bp insulated component donor supporting D1-04 (Stage-7 G0-beta hTMPK-F105Y leak <= 0.1%, HLA-C*07:01/02 RYAFSGVAY ELISpot <= 0.1% above background, >= 4.0-log10 AZT dividing kill after forced chr19 loss) and D1-05 (L4 Stage-7 Day-28 retention >= 80.0% and RSL3 ferroptosis survival >= 80.0%); cannot independently clear full-product D1-01..D1-09"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_A_V080_REF",
+      "family": "A",
+      "wave6_arm_id": "A",
+      "aliases": [
+        "WAVE6_ARM_A"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CXCL10",
+        "AAVS1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm A staged edit at B2M",
+        "CIITA": "Wave-6 Arm A staged edit at CIITA",
+        "CXCL10": "Wave-6 Arm A staged edit at CXCL10",
+        "AAVS1": "Wave-6 Arm A staged edit at AAVS1"
+      },
+      "cassette_topology": {
+        "B2M": "chr15:B2M_KO_KI",
+        "CIITA": "chr16:CIITA_KO",
+        "CXCL10": "chr4:CXCL10_KI(v0.8.0_ARM1B_ref)",
+        "AAVS1": "chr19:AAVS1_iCasp9(v0.8.0_ref)"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_B_V090",
+      "family": "B",
+      "wave6_arm_id": "B",
+      "aliases": [
+        "WAVE6_ARM_B"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CLYBL",
+        "TBP"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 4,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm B staged edit at B2M",
+        "CIITA": "Wave-6 Arm B staged edit at CIITA",
+        "CLYBL": "Wave-6 Arm B staged edit at CLYBL",
+        "TBP": "Wave-6 Arm B staged edit at TBP"
+      },
+      "cassette_topology": {
+        "B2M": "chr15:B2M_KO_KI",
+        "CIITA": "chr16:CIITA_KO",
+        "CLYBL": "chr13:CLYBL_ModeB",
+        "TBP": "chr6:TBP_iCasp9"
+      },
+      "sequence_materialization_status": "NOT_MATERIALIZED_SEPARATE_DONOR_LEDGER_REQUIRED",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "B2M-/- CIITA-/- + CD47 + PD-L1",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_X_V090",
+      "family": "A",
+      "wave6_arm_id": "X",
+      "aliases": [
+        "WAVE6_ARM_X"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CLYBL",
+        "CXCL10",
+        "TBP"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 5,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm X staged edit at B2M",
+        "CIITA": "Wave-6 Arm X staged edit at CIITA",
+        "CLYBL": "Wave-6 Arm X staged edit at CLYBL",
+        "CXCL10": "Wave-6 Arm X staged edit at CXCL10",
+        "TBP": "Wave-6 Arm X staged edit at TBP"
+      },
+      "cassette_topology": {
+        "B2M": "chr15:B2M_partial_HLA-C_retained",
+        "CIITA": "chr16:CIITA_KO",
+        "CLYBL": "chr13:CLYBL_ModeB",
+        "CXCL10": "chr4:CXCL10_KI",
+        "TBP": "chr6:TBP_iCasp9"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "HLA-C-retained B2M-edited + CIITA-/-",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_Y_V3",
+      "family": "A",
+      "wave6_arm_id": "Y",
+      "aliases": [
+        "WAVE6_ARM_Y"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CLYBL",
+        "TBP",
+        "CDK1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 5,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm Y staged edit at B2M",
+        "CIITA": "Wave-6 Arm Y staged edit at CIITA",
+        "CLYBL": "Wave-6 Arm Y staged edit at CLYBL",
+        "TBP": "Wave-6 Arm Y staged edit at TBP",
+        "CDK1": "Wave-6 Arm Y staged edit at CDK1"
+      },
+      "cassette_topology": {
+        "B2M": "chr15:B2M_KO_KI(HLA-E+CD47)",
+        "CIITA": "chr16:CIITA_RNP_KO",
+        "CLYBL": "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+        "TBP": "chr6:TBP_iCasp9",
+        "CDK1": "chr10:CDK1_HSV-TK"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_DESIGN_D1B_LEAN_K2",
+      "family": "A",
+      "wave6_arm_id": "D",
+      "aliases": [
+        "WAVE6_ARM_D"
+      ],
+      "dsb_or_indel_loci": [
+        "ACTB",
+        "CXCL10"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 2,
+      "B": 0,
+      "alleles": {
+        "ACTB": "Wave-6 Arm D staged edit at ACTB",
+        "CXCL10": "Wave-6 Arm D staged edit at CXCL10"
+      },
+      "cassette_topology": {
+        "ACTB": "chr7:ACTB_iCasp8",
+        "CXCL10": "chr4:CXCL10_KI(SERPINB9+PD-L1[SYN6+])"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "AUTOLOGOUS_D1B_AUTO_C",
+      "bank_origin": "autologous_hiPSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "autologous_hiPSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "Native autologous self-HLA preserved (K=2, B=0)",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    },
+    {
+      "product_variant_id": "ISLET1_ARM_Z_ENSC_V090",
+      "family": "A",
+      "wave6_arm_id": "Z",
+      "aliases": [
+        "WAVE6_ARM_Z"
+      ],
+      "dsb_or_indel_loci": [
+        "B2M",
+        "CIITA",
+        "CLYBL",
+        "TBP",
+        "CDK1"
+      ],
+      "base_or_prime_edit_loci": [],
+      "K": 5,
+      "B": 0,
+      "alleles": {
+        "B2M": "Wave-6 Arm Z staged edit at B2M",
+        "CIITA": "Wave-6 Arm Z staged edit at CIITA",
+        "CLYBL": "Wave-6 Arm Z staged edit at CLYBL",
+        "TBP": "Wave-6 Arm Z staged edit at TBP",
+        "CDK1": "Wave-6 Arm Z staged edit at CDK1"
+      },
+      "cassette_topology": {
+        "B2M": "chr15:B2M_KO_KI(HLA-E+CD47)",
+        "CIITA": "chr16:CIITA_RNP_KO",
+        "CLYBL": "chr13:CLYBL_KI(TM-mini-FH-mono-v2+CD59+CXCL10::SERPINB9+PD-L1)",
+        "TBP": "chr6:TBP_iCasp9",
+        "CDK1": "chr10:CDK1_HSV-TK"
+      },
+      "sequence_materialization_status": "REFERENCE_DONORS_AVAILABLE_REQUIRES_EDITED_ALLELE_QC",
+      "product_tier_family": "ALLOGENEIC_MCB_BANKED",
+      "bank_origin": "allogeneic_EnSC",
+      "execution_supported": false,
+      "physical_qualification_status": "PREREGISTERED_PENDING",
+      "physical_manufacturing_yield": null,
+      "donor_lineage": {
+        "cell_source": "allogeneic_EnSC",
+        "derivative_lineages": [
+          "beta",
+          "alpha",
+          "delta",
+          "isogenic_iEC",
+          "isogenic_iPericytes"
+        ]
+      },
+      "hla_retention": {
+        "hla_state": "B2M-/- CIITA-/- + HLA-E + CD47",
+        "actual_allele_and_KIR_matching_status": "PREREGISTERED_PENDING"
+      },
+      "pending_assay_gates": [
+        "Gate 0V 5-lineage viral & stressed AP1903 qualification",
+        "Gate 5 OQ-012 pan-lineage clonogenic eradication",
+        "Gate 34 hygiene, SafeCell, and orthogonality qualification"
+      ]
+    }
+  ]
+}

@@ -166,7 +166,7 @@
       "threeArmPct": 88,
       "badge": "Shown in people",
       "badgeKind": "shown",
-      "plain": "Yes, once cells survive—in that setting. In Vertex’s interim one-year adult trial, all 12 full-dose completers hit blood-sugar targets with zero severe lows (days 90–365), and 10 of 12 stopped insulin. That 88% post-release anchor is for liver infusion with chronic anti-rejection drugs; Hurdles 2–4 separately price rejection, autoimmunity and extrahepatic delivery, while staged Islet-SORT targets post-release cell purity on patient-derived Design D and Arm Z-EnSC tests an endoderm path.",
+      "plain": "In the Vertex trial, success meant no severe lows on days 90–365 and either HbA1c below 7% or a drop of at least one percentage point at one or more visits on days 180–365. In the interim results, all 12 adults on the full dose had no severe lows and reached below 7%. On day 365, 10 of 12 needed no insulin. All took anti-rejection drugs. The 88% estimate starts from cells infused into the liver. The other hurdles cover rejection, autoimmunity and delivery elsewhere.",
       "evidence": "Vertex VX-880 (Reichman et al., NEJM 2025), Gate 28-A clinical audit and Wave-6 Arm Z-EnSC / Islet-SORT specs.",
       "pmid": "40544428",
       "next": ""
@@ -183,8 +183,8 @@
       "threeArmPct": 87,
       "badge": "Seen in one person",
       "badgeKind": "partial",
-      "plain": "It has worked once: edited donor islet cells survived more than a year in one recipient with no anti-rejection drugs. Rather than bet on one cloak, Design A pairs HLA-E and CD47, Design B keeps one matched HLA-C gene, Design X screens a 20-variant HLA-E panel, and staged arms add antibody/complement shields (CD64t, mini-FH), whole-graft viral safety (Gate 0V) and optional local TYK2 coatings.",
-      "evidence": "Sana UP421 (Carlsson et al., NEJM 2025) plus Islet-1 HLA-E, HLA-C, Gate 0V and Wave-6/7 models.",
+      "plain": "Edited donor islets made insulin through 14 months in one recipient without anti-rejection drugs. Immune testing ran for one year and the person still needed insulin. Design A pairs HLA-E and CD47, Design B keeps one matched HLA-C gene, Design X screens a 20-variant HLA-E panel, and staged arms add antibody/complement shields (CD64t, mini-FH), whole-graft viral safety (Gate 0V) and optional local TYK2 coatings.",
+      "evidence": "Sana UP421 (Carlsson et al., NEJM 2025 and 2026, same recipient) plus Islet-1 HLA-E, HLA-C, Gate 0V and Wave-6/7 models.",
       "pmid": "40757665",
       "followUpPmid": "42430558",
       "next": "Next: head-to-head cloak tests on stem-cell islets plus Gate 0V whole-graft viral checks (Stage 0–1)."

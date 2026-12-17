@@ -89,6 +89,7 @@ export interface OpenDesignDetail {
   loci: Locus[];
 }
 
+// Historical WS7 v2 only. The separate six-arm Class-0 comparison uses the IIP-0085 receipt.
 export const openTrackArmOdds: OpenTrackArmOdds[] = [
   {
     id: 'open-s',
@@ -132,19 +133,22 @@ export const openTrackArmOdds: OpenTrackArmOdds[] = [
   },
 ];
 
+// Conditional H1 union across the six designs, separate from the Gate 28-A lock.
+export const openTrackH1UnionPct = 95.937684;
+
 export const openTrackHurdles: OpenTrackHurdle[] = [
   {
     id: 'people',
     number: 1,
     hurdleIndex: 0,
     title: 'Do lab-grown islet cells work as a treatment in people?',
-    portfolioPct: 96,
-    badge: 'Shown in people',
-    badgeKind: 'shown',
-    plain: 'Yes, once cells survive—under chronic anti-rejection drugs. In Vertex’s interim one-year adult trial, all 12 full-dose completers hit blood-sugar targets with zero severe lows (days 90–365), and 10 stopped insulin. Open donor designs share that post-release clinical anchor, price patient-derived performance lower, and add an open endoderm path.',
-    evidence: 'Vertex VX-880 (Reichman et al., NEJM 2025) and OpenIslet open-track models.',
+    portfolioPct: Math.round(openTrackH1UnionPct),
+    badge: 'Model estimate',
+    badgeKind: 'partial',
+    plain: 'Vertex required no severe lows on days 90–365 and either HbA1c below 7% or a drop of at least one percentage point at one or more visits on days 180–365. Interim results under anti-rejection drugs showed all 12 full-dose adults had no severe lows and reached below 7%. On day 365, 10 of 12 needed no insulin.',
+    evidence: 'Vertex delivered cells into the portal vein. The Open estimate models whether at least one of six designs clears the hurdle. It assumes lower performance for a person’s own cells.',
     pmid: '40544428',
-    next: '',
+    next: 'Gate 28-A keeps the clinical H1 assumption at 88%.',
   },
   {
     id: 'cloak',
@@ -154,8 +158,8 @@ export const openTrackHurdles: OpenTrackHurdle[] = [
     portfolioPct: 97,
     badge: 'Untested in people',
     badgeKind: 'unknown',
-    plain: 'None of the open designs has been tested in people. In a separate study, Sana’s UP421 donor islets survived for over a year in one person without anti-rejection drugs. UP421 used a proprietary CD47 shield that the open designs leave out.',
-    evidence: 'The comparison comes from Sana UP421 (Carlsson et al., NEJM 2025).',
+    plain: 'None of the open designs has been tested in people. In a separate study, Sana’s UP421 donor islets still made insulin after 14 months in one person without anti-rejection drugs. That person still needed insulin. Immune testing ran for one year. UP421 used a proprietary CD47 shield that the open designs leave out.',
+    evidence: 'The comparison comes from Sana UP421 (Carlsson et al., NEJM 2025 and 2026, same recipient).',
     pmid: '40757665',
     followUpPmid: '42430558',
     next: 'Next: bench tests of CRISPR-free editing and immune-cell escape.',
@@ -203,8 +207,8 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     how: 'Placed on the omental fold-back, with porous drug-free pouches as backup.',
     status: 'Open core (D-Open-v2), distinct from Design D. No Kyoto/CiRA HLA-C licence expected. Written patent review is pending under Gate 46.',
     delivery: 'Omental fold-back (R4-Open primary); porous pouches as backup',
-    switchSite: 'OSH-1 / OSH-2 open safe sites',
-    safetySwitch: '100% human OpenSwitch-2',
+    switchSite: 'OSH-1 / OSH-2 (proposed)',
+    safetySwitch: 'iCasp8 at OSH-1, OpenSwitch-2 at OSH-2. Escape risk unmeasured.',
     distinctFrom: 'Design D',
   },
   {
@@ -218,11 +222,11 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     role: 'Main design',
     badgeKind: 'pass',
     summary: 'One shared off-the-shelf cell bank edited without commercial CRISPR or patented cloaks, housed in a pre-vascularised drug-free sheet.',
-    how: 'Removes foreign tissue flags using our open CRISPR-free editor (OpenFokI-Het-v1) and carries two human safety switches.',
+    how: 'Would target donor tissue markers with a CRISPR-free editor (OpenFokI-Het-v1). Both proposed safety switches await testing.',
     status: 'Open core (O-Null-v2). No Kyoto/CiRA HLA-C licence expected. Written patent review is pending under Gate 46. The omental fold awaits safety-switch tests.',
     delivery: 'Pre-vascularised passive sheet (R2-Open primary); removable pouch as backup',
-    switchSite: 'OSH-1 / OSH-2 open safe sites',
-    safetySwitch: '100% human OpenSwitch-2',
+    switchSite: 'OSH-1 / OSH-2 (proposed)',
+    safetySwitch: 'iCasp8 at OSH-1, OpenSwitch-2 at OSH-2. Escape risk unmeasured.',
     distinctFrom: null,
   },
   {
@@ -237,10 +241,10 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     badgeKind: 'neutral',
     summary: 'A small shared cell panel that removes mismatched flags while keeping one calming HLA-C signal, inside a removable drug-free pouch.',
     how: 'Uses open CRISPR-free editing without commercial cloaks.',
-    status: 'Specified open core on paper (X-Open-v2; pending lab and Gate 46 patent-counsel checks). Needs a Kyoto/CiRA licence; a 2-design fallback excludes it completely.',
+    status: 'Specified open core on paper (X-Open-v2; pending lab and Gate 46 patent-counsel checks). Open-C requires a Kyoto/CiRA HLA-C licence. The two-arm fallback excludes the Open-C HLA-C licence assumption (FTO-14). Separate Kyoto/CiRA reprogramming and source-line review (FTO-07) remains open under Gate 46.',
     delivery: 'Flat, porous removable pouch (R3P-Open primary); passive sheet as backup',
-    switchSite: 'OSH-1 / OSH-2 open safe sites',
-    safetySwitch: '100% human OpenSwitch-2',
+    switchSite: 'OSH-1 / OSH-2 (proposed)',
+    safetySwitch: 'iCasp8 at OSH-1, OpenSwitch-2 at OSH-2. Escape risk unmeasured.',
     distinctFrom: 'Design X',
   },
   {
@@ -255,7 +259,7 @@ export const openTrackDesigns: OpenTrackDesign[] = [
     badgeKind: 'neutral',
     summary: 'Optional regional fallback drawing matched lines from public volunteer stem-cell registries inside a removable drug-free pouch.',
     how: 'Uses tissue matching instead of universal immune-cloaking edits.',
-    status: 'Regional option (O-Haplo); kept outside headline totals because donor coverage varies by ancestry.',
+    status: 'Regional option (O-Haplo); excluded from both the earlier five-design and newer six-design scores because donor coverage varies by ancestry.',
     delivery: 'Flat, porous removable pouch (R3P-Open)',
     switchSite: 'TBP · chr 6',
     safetySwitch: 'iCasp9',
@@ -302,9 +306,9 @@ const osh1Vtcn1Locus: Locus = {
     { label: 'MYC MINE', sub: 'insulator', kind: 'ins', grow: 1.3 },
   ],
   notes: [
-    'Placed in an open gap on chromosome 20 (57 kb from any gene) to avoid patented safe-harbor sites.',
-    'Framed by pre-2006 human boundary insulators designed to keep the genes switched on over time (to be confirmed in the lab).',
-    'Uses clean single-copy DNA inserts; an IL1RN anti-inflammatory shield can be swapped in at the second copy instead of VTCN1.',
+    'The proposed site lies between genes on chromosome 20. Patent review is pending.',
+    'The HBB, MYC and DM1 papers concern insulators only. Long-term expression here remains unverified.',
+    'Single-copy insertion remains unverified. IL1RN is a proposed alternative to VTCN1.',
   ],
   pmids: ['11997516', '14645543', '11479593', '24848066', '26773144'],
 };
@@ -322,9 +326,9 @@ const osh2Fsp1Locus: Locus = {
     { label: 'MYC MINE', sub: 'insulator', kind: 'ins', grow: 1.3 },
   ],
   notes: [
-    'Places a second, 100% human safety switch (OpenSwitch-2) on a separate chromosome from the primary switch so a single mutation cannot disable both.',
-    'Independent drug triggering and clean clearance on the same cell bank remain mandatory Stage-0 bench checks.',
-    'FSP1 protects beta cells against low-oxygen oxidative stress (ferroptosis) while new blood vessels grow in.',
+    'The proposed primary switch, iCasp8, is at OSH-1. The backup, OpenSwitch-2, is at OSH-2. Both could fail together.',
+    'Stage 0 still needs to check both triggers and whether any cells escape. The HBB and MYC studies concern insulators only.',
+    'FSP1 aims to limit a form of cell death called ferroptosis as vessels grow in. Protection here remains unmeasured.',
   ],
   pmids: ['11997516', '14645543', '31634899', '31634900', '29789532'],
 };
@@ -380,7 +384,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
         ],
         notes: [
           'Keeping native self-HLA avoids foreign-donor rejection and natural-killer mismatch without knocking out B2M or HLA genes.',
-          'OpenFokI-Het-v1 is our provisional US and global primary CRISPR-free editor (OpenFokI-Het-v2 stays US-held pending patent-counsel review).',
+          'OpenFokI-Het-v1 is our provisional US and global primary CRISPR-free editor (OpenFokI-Het-v2 and OpenFokI-Het-v3 remain US-held pending patent-counsel review).',
           'Claims zero bonus in the odds model until wet-lab cutting and safety checks pass.',
         ],
         pmids: ['9724743', '9724744', '19002164', '38843830', '31427818'],
@@ -410,13 +414,13 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
         gates: 'Tests 2A and 3',
         action: 'Switch off B2M and CIITA with OpenFokI-Het-v1 and 6-finger zinc-finger guides (zero commercial cloaks)',
         elems: [
-          { label: 'B2M', sub: 'class I off', kind: 'ko', grow: 1.8 },
+          { label: 'B2M', sub: 'classical I target', kind: 'ko', grow: 1.8 },
           { label: 'CIITA', sub: 'class II off', kind: 'ko', grow: 1.8 },
           { label: 'OpenFokI-Het-v1', sub: 'CRISPR-free cut', kind: 'edit', grow: 2.2 },
           { label: '6-finger ZFP', sub: 'DNA guide', kind: 'reg', grow: 1.6 },
         ],
         notes: [
-          'Removes donor tissue flags without proprietary CD47, CD64t or PD-L1 cloaks and without commercial CRISPR enzymes.',
+          'Aims to reduce donor tissue markers without proprietary CD47, CD64t or PD-L1 cloaks and without commercial CRISPR enzymes.',
           'Takes zero bonus credit in the odds model until wet-lab cutting and chromosome safety checks pass.',
           'Because shed cell debris can still trigger host immune cells (GY-010), VTCN1 and porous pouches are paired alongside.',
         ],
@@ -436,7 +440,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
           { label: 'MYC MINE', sub: 'insulator', kind: 'ins', grow: 1.3 },
         ],
         notes: [
-          'Pairs 100% human OpenSwitch-2 with a backup guard that stops runaway dividing cells, completing all four open safe-site slots.',
+          'DivGuard is an untested additional safeguard. Cells could still escape. The three studies concern HBB, MYC and DM1 insulators only.',
           'Allogeneic omental placement stays off-limits until both safety switches pass lab clearance on the same cell bank.',
         ],
         pmids: ['11997516', '14645543', '11479593'],
@@ -475,7 +479,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
         notes: [
           'Picks HLA-C versions that actively calm natural killer cells and excludes non-calming variants like HLA-C*07:02 (GY-005).',
           'Edits HLA-A and HLA-B in separate passes so chromosome 6 does not lose HLA-C in between (GY-021).',
-          'Requires a Kyoto/CiRA academic licence; the 2-design fallback excludes Open-C and its licence completely.',
+          'Open-C requires a Kyoto/CiRA HLA-C licence. The two-arm fallback excludes the Open-C HLA-C licence assumption (FTO-14). Separate Kyoto/CiRA reprogramming and source-line review (FTO-07) remains open under Gate 46.',
         ],
         pmids: ['30853558', '37264229', '34407395', '9724743', '19002164'],
       },
@@ -539,11 +543,11 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
         gates: 'Test 5',
         action: 'Anchor the drug-triggered iCasp9 safety switch in the active TBP gene',
         elems: [
-          { label: 'TBP site', sub: 'always active', kind: 'reg', grow: 2 },
+          { label: 'TBP site', sub: 'activity to verify', kind: 'reg', grow: 2 },
           { label: 'iCasp9', sub: 'safety switch', kind: 'cds', grow: 2.4 },
         ],
         notes: [
-          'Gives a reliable drug-triggered shut-off switch while retiring antibody-based huEGFRt switches (GY-033).',
+          'The proposed iCasp9 shut-off switch still needs escape testing. The earlier huEGFRt option was retired (GY-033).',
           'Because Open-M carries one switch, unretrievable abdominal placement stays off-limits.',
         ],
         pmids: ['35795779', '27626039'],
@@ -557,7 +561,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
     headline: 'O-miR: fusion-free B2M knockdown plus HLA-G1 calming signal (follow-on)',
     specAnchor: 'spec-open-mir',
     plateId: 'open-n',
-    stagedNotice: 'Staged follow-on design. Counted in the 5-design staged odds, and kept separate from the specified 3-design core until its donor construct is built and tested.',
+    stagedNotice: 'Staged follow-on design. Included in the historical WS7 v2 five-design comparison, and kept separate from the specified 3-design core until its donor construct is built and tested.',
     aim: 'A universal follow-on testing whether RNA knockdown of B2M plus an unfused HLA-G1 signal can calm natural killer cells without commercial fusion patents.',
     risk: 'The follow-on donor DNA is not built yet; partial B2M knockdown must hide from T cells while still protecting against natural killer cells in lab tests.',
     rows: [
@@ -595,7 +599,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
     headline: 'Open-Z: open-access endoderm cell path and optional oxygen chamber (follow-on)',
     specAnchor: 'spec-open-z',
     plateId: 'open-n',
-    stagedNotice: 'Staged follow-on design. Counted in the 5-design staged odds, pending endoderm cell-bank checks, bench oxygen-chamber tests, and patent-counsel sign-off.',
+    stagedNotice: 'Staged follow-on design. Included in the historical WS7 v2 five-design comparison, pending endoderm cell-bank checks, bench oxygen-chamber tests, and patent-counsel sign-off.',
     aim: 'A second off-the-shelf growth route starting from open-access endoderm progenitor cells, paired with an optional non-pumped oxygen chamber (never replacing passive pouches).',
     risk: 'Must stay within strict cell-doubling limits without ALK5i (GY-024, GY-036); the optional oxygen chamber awaits bench oxygen, swelling and flight-pressure tests (GY-039).',
     rows: [
@@ -617,10 +621,10 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
           { label: 'Single-pass limit', sub: 'bank safety check', kind: 'edit', grow: 1.9 },
         ],
         notes: [
-          'Uses a progenitor growth path designed to stay clear of older mature-islet patents while counsel reviews exact country timelines.',
-          'Follows ALK5i-free maturation (GY-024) and strict cell-doubling limits (GY-036) to protect chromosome stability.',
+          'Wu 2024 (type 2 diabetes) and Shi 2026 (type 1) describe endoderm-derived islets. They do not validate this proposed bank or establish patent clearance.',
+          'The 2019 study reports glucose responses in stem-cell-derived beta cells. Safety, chromosome stability and function here remain untested.',
         ],
-        pmids: ['38684699', '41765034', '30661993', '10655528'],
+        pmids: ['38684699', '41765034', '30661993'],
       },
       { ...osh1Vtcn1Locus, id: 'open-z-osh1' },
       { ...osh2Fsp1Locus, id: 'open-z-osh2' },
@@ -629,24 +633,24 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
 ];
 
 export const openTrackNiche = [
-  { k: 'Cell mix', v: '60% beta, 30% alpha and 10% delta cells matured without ALK5i (GY-024) and tested side by side against donated human islets.' },
-  { k: 'Cluster size', v: 'Small cell clusters (up to 65 µm wide) so oxygen reaches the centre of every cluster without starving the inner cells.' },
+  { k: 'Cell mix', v: 'The proposed mix is 60% beta, 30% alpha and 10% delta cells, with no ALK5i in final maturation (GY-024). Comparison with donated human islets is pending.' },
+  { k: 'Cluster size', v: 'Clusters up to 65 µm wide aim to limit oxygen loss. Oxygen levels at the centre need testing.' },
   { k: 'Drug-free coating', v: 'A thin, non-cross-linked polymer brush grafted onto porous pouch walls to reduce scarring—with zero commercial anti-scarring drugs.' },
   { k: 'Biological delivery first', v: 'Open-S uses a folded flap of blood-rich abdominal tissue; universal donor banks start in thin, removable porous pouches until dual switches clear lab checks.' },
   { k: 'Optional oxygen chamber', v: 'A non-pumped silicone gas chamber (4A-OpenV3) adds an extra fourth route that never replaces passive pouches (GY-039) and awaits bench tests.' },
-  { k: 'Open support proteins', v: 'Uses expired full-length human sCR1 purified with open methods, while four failed Wave-2 protein candidates stay blocked at zero credit (GY-041).' },
+  { k: 'Earlier support proteins', v: 'The earlier comparison included sCR1. The six-design Class 0 model excludes added biologics. The four rejected Wave-2 candidates retain zero credit (GY-041).' },
 ];
 
 export const openTrackSwaps: OpenTrackSwap[] = [
   {
     area: 'Cloaking & gene editing',
     replaced: 'Patented CD47 / CD64t cloaks, Salk PD-L1, and commercial CRISPR editors',
-    openChoice: 'Our provisional CRISPR-free editor (OpenFokI-Het-v1) with open zinc-finger guides (OpenFokI-Het-v2 stays US-held pending counsel review; zero editor bonus claimed).',
+    openChoice: 'Our provisional CRISPR-free editor (OpenFokI-Het-v1) with open zinc-finger guides (OpenFokI-Het-v2 and OpenFokI-Het-v3 remain US-held pending counsel review; zero editor bonus claimed).',
   },
   {
     area: 'Safety switch & safe sites',
     replaced: 'Patented cell-division switches and older landing sites prone to silencing',
-    openChoice: '100% human OpenSwitch-2 placed in two open intergenic safe sites (OSH-1 and OSH-2) with clean single-copy DNA inserts.',
+    openChoice: 'Primary iCasp8 at OSH-1 and backup OpenSwitch-2 at OSH-2. Single-copy insertion and reliable clearance remain unverified. Both switches could fail together.',
   },
   {
     area: 'Oxygen & delivery',
@@ -661,7 +665,7 @@ export const openTrackSwaps: OpenTrackSwap[] = [
   {
     area: 'Support proteins',
     replaced: 'Patented shortened complement-blocking proteins (CSL040)',
-    openChoice: 'The expired full-length human protein (sCR1-FL) purified with standard open methods.',
+    openChoice: 'The earlier model considered full-length sCR1. Class 0 excludes added biologics. Patent clearance remains open.',
   },
   {
     area: 'Autoimmune shields',

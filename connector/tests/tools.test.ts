@@ -274,10 +274,15 @@ describe('get_conflicting_evidence', () => {
     expect(JSON.stringify(d47)).not.toContain('37229747');
 
     // CD274 (PD-L1): preserves hard contradiction M0319 (Subudhi 2004, PMID:14991067) alongside protective studies.
-    const cd274 = await s.call('get_conflicting_evidence', { gene: 'CD274', per_side: 6 });
+    const cd274 = await s.call('get_conflicting_evidence', { gene: 'CD274', per_side: 15 });
     const d274 = cd274.structuredContent!;
     expect(d274.counts.improved).toBeGreaterThan(0);
-    expect(d274.counts.impaired).toBeGreaterThan(0);
+    // This record also qualifies scope. It contributes to both display
+    // lists and exactly one study-level category.
+    expect(d274.counts.impaired).toBe(0);
+    expect(d274.counts.mixed).toBeGreaterThan(0);
+    expect(d274.impaired.length).toBeGreaterThan(0);
+    expect(JSON.stringify(d274.qualifying)).toContain('14991067');
     expect(d274.disagree).toBe(true);
     expect(JSON.stringify(d274.impaired)).toContain('14991067');
 

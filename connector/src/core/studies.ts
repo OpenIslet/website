@@ -65,7 +65,10 @@ function fullFinding(f: Finding, shard?: Record<string, unknown>): FullFinding {
   }, Infinity);
   const stats: Record<string, string | number> = {};
   const s = f.stat;
-  if (s.type && s.type !== 'unspecified' && s.type !== 'qualitative_statement') stats.statistic_type = tidy(s.type);
+  if (s.type && f.evidence_use !== 'descriptive_only') stats.raw_statistic_type = s.type;
+  if (s.status) stats.statistic_status = s.status;
+  if (s.scope) stats.statistic_scope = s.scope;
+  if (s.type && !['unspecified', 'qualitative_statement', 'qualitative_with_pvalue'].includes(s.type)) stats.statistic_type = tidy(s.type);
   if (s.unit && s.unit !== 'qualitative_statement') stats.unit = tidy(s.unit);
   if (MEAN_STAT_TYPES.has(s.type)) {
     if (s.treatment_mean != null) stats.treatment_mean = s.treatment_mean;
@@ -533,7 +536,7 @@ export async function conflictingEvidence(bundle: Bundle, geneInput: string, per
       if (hasCon) conStudies.push(sorted.find((x) => x.attr.relation === 'contradicts')!);
       if (hasQual) qualStudies.push(sorted.find((x) => x.attr.relation === 'scoping_qualification')!);
 
-      if (hasSup && (hasCon || hasQual)) mixedCount++;
+      if (Number(hasSup) + Number(hasCon) + Number(hasQual) >= 2) mixedCount++;
       else if (hasCon) conCount++;
       else if (hasSup) supCount++;
       else if (hasQual) qualCount++;

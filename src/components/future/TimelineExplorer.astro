@@ -53,7 +53,7 @@ const labels = [
   <div class="comparison">
     <fieldset class="choices">
       <legend>Time to later-stage results</legend>
-      <p>Month 0 is when a partner lab starts.</p>
+      <p>Month 0 is when a partner lab starts. Both faster schedules assume a 42-day batch. All runs reach a first result. The model cannot estimate the chance of success.</p>
       <div class="options">
         {scenarios.map((s) => (
           <label class="option">
@@ -139,6 +139,7 @@ const labels = [
   </details>
   <details class="astable">
     <summary>{copy.table.caption}</summary>
+    <p>Both faster schedules assume a 42-day batch. The ranges show rounded estimates. The first result can come before everyone finishes follow-up.</p>
     <div class="tablewrap" data-scroll-region tabindex="0" role="region" aria-label={copy.table.caption}>
       <table>
         <thead>

@@ -467,9 +467,9 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
     ]);
   }
 
-  const entry = catalog.entries.find((e) => (rawPath && e.path === rawPath) || (rawSlug && e.slug === rawSlug));
+  const entry = catalog.entries.find((e) => (rawPath === undefined || e.path === rawPath) && (rawSlug === undefined || e.slug === rawSlug));
   if (!entry) {
-    return problem(`No public release file matches "${rawPath ?? rawSlug}".`, [
+    return problem(`No public release file matches "${[rawPath, rawSlug].filter(v => v !== undefined).join(' and ')}".`, [
       'Call find_repo_sources first to get an exact catalog path or slug.',
     ]);
   }
@@ -882,8 +882,34 @@ function unescapeJsonPointerSeg(seg: string): string {
 
 function parseJsonPointer(ptr: string): string[] | null {
   if (ptr === '') return [];
-  if (!ptr.startsWith('/')) return null;
+  if (!ptr.startsWith('/') || /~(?![01])/.test(ptr)) return null;
   return ptr.slice(1).split('/').map(unescapeJsonPointerSeg);
+}
+
+// A locator can find a candidate chunk without proving that the final
+// field exists. Validate every remaining segment inside the verified JSON.
+export function chunkContainsPointer(
+  chunk: { locator: string; array_range?: [number, number] }, text: string, pointer: string,
+): boolean {
+  const base = parseJsonPointer(chunk.locator);
+  const target = parseJsonPointer(pointer);
+  if (!base || !target || !base.every((key, i) => target[i] === key)) return false;
+  if (base.length === target.length) return true;
+  let value: unknown;
+  try { value = JSON.parse(text.replace(/^\/\/ RFC 6901 JSON Pointer:[^\n]*\n/, '')); }
+  catch { return false; } // A partial fragment cannot prove a deeper pointer.
+  for (let i = base.length; i < target.length; i++) {
+    const key = target[i];
+    if (Array.isArray(value)) {
+      if (!/^(?:0|[1-9]\d*)$/.test(key)) return false;
+      const index = Number(key) - (i === base.length ? chunk.array_range?.[0] ?? 0 : 0);
+      if (index < 0 || index >= value.length) return false;
+      value = value[index];
+    } else if (value && typeof value === 'object' && Object.prototype.hasOwnProperty.call(value, key)) {
+      value = (value as Record<string, unknown>)[key];
+    } else return false;
+  }
+  return true;
 }
 
 function resolveJsonPointerChunk<
@@ -893,7 +919,7 @@ function resolveJsonPointerChunk<
   if (!targetSegs || targetSegs.length === 0) return null;
 
   // 1. Exact RFC 6901 pointer match
-  const exact = chunks.find((c) => c.locator === rawLoc) ?? chunks.find((c) => c.locator.toLowerCase() === rawLoc.toLowerCase());
+  const exact = chunks.find((c) => c.locator === rawLoc);
   if (exact) return exact;
 
   // 2. Grouped object key slice match (chunk.locator + chunk.slice_keys)
@@ -904,7 +930,7 @@ function resolveJsonPointerChunk<
     if (!baseSegs || targetSegs.length <= baseSegs.length) continue;
     if (!baseSegs.every((s, idx) => s === targetSegs[idx])) continue;
     const nextSeg = targetSegs[baseSegs.length];
-    if (c.slice_keys.includes(nextSeg) || c.slice_keys.some((k) => k.toLowerCase() === nextSeg.toLowerCase())) {
+    if (c.slice_keys.includes(nextSeg)) {
       const depth = baseSegs.length + 1;
       if (!bestSlice || depth > bestSlice.depth) bestSlice = { chunk: c, depth };
     }
@@ -931,9 +957,9 @@ function resolveJsonPointerChunk<
   // 4. Longest ancestor prefix match for deep sub-pointers inside a non-sliced leaf chunk
   let bestAncestor: { chunk: T; depth: number } | null = null;
   for (const c of chunks) {
-    if (c.locator === '' || (c.slice_keys?.length ?? 0) > 0 || (c.array_range?.length ?? 0) === 2) continue;
+    if ((c.slice_keys?.length ?? 0) > 0 || (c.array_range?.length ?? 0) === 2) continue;
     const baseSegs = parseJsonPointer(c.locator);
-    if (!baseSegs || baseSegs.length === 0 || targetSegs.length <= baseSegs.length) continue;
+    if (!baseSegs || targetSegs.length <= baseSegs.length) continue;
     if (baseSegs.every((s, idx) => s === targetSegs[idx])) {
       if (!bestAncestor || baseSegs.length > bestAncestor.depth) bestAncestor = { chunk: c, depth: baseSegs.length };
     }
@@ -965,9 +991,9 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
     ]);
   }
 
-  const entry = catalog.entries.find((e) => (rawPath && e.path === rawPath) || (rawSlug && e.slug === rawSlug));
+  const entry = catalog.entries.find((e) => (rawPath === undefined || e.path === rawPath) && (rawSlug === undefined || e.slug === rawSlug));
   if (!entry) {
-    return problem(`No public release file matches "${rawPath ?? rawSlug}".`, [
+    return problem(`No public release file matches "${[rawPath, rawSlug].filter(v => v !== undefined).join(' and ')}".`, [
       'Call find_repo_sources first to get an exact catalog path or slug.',
     ]);
   }
@@ -1026,38 +1052,19 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
 
   let selectedIndex = 0;
   if (typeof input.locator === 'string') {
-    const rawLoc = input.locator.trim();
-    const target = rawLoc.toLowerCase();
-    // Accept "" (RFC 6901 root) or "/" for root JSON chunks, RFC 6901 pointers (including grouped slice_keys & array_range),
-    // or exact/partial heading & title matches.
-    if (rawLoc === '' || rawLoc === '/') {
-      const rootChunk = manifest.chunks.find((c) => c.locator === '' || c.locator === '/');
-      if (rootChunk) selectedIndex = rootChunk.index;
-    } else {
-      const pointerHit = rawLoc.startsWith('/') ? resolveJsonPointerChunk(manifest.chunks, rawLoc) : null;
-      const exact =
-        pointerHit ??
-        manifest.chunks.find(
-          (c) =>
-            c.locator.toLowerCase() === target ||
-            (c.locator_label ?? '').toLowerCase() === target ||
-            c.title.toLowerCase() === target,
-        );
-      const partial =
-        exact ??
-        manifest.chunks.find(
-          (c) =>
-            c.locator.toLowerCase().includes(target) ||
-            (c.locator_label ?? '').toLowerCase().includes(target) ||
-            c.title.toLowerCase().includes(target),
-        );
-      if (!partial) {
-        return problem(`No section or JSON Pointer matched "${input.locator}" in \`${entry.path}\`.`, [
-          `Available locators: ${manifest.chunks.slice(0, 20).map((c) => c.locator_label ?? (c.locator || '(root)')).join(', ')}`,
-        ]);
-      }
-      selectedIndex = partial.index;
+    const rawLoc = input.locator;
+    const target = rawLoc.trim().toLowerCase();
+    const match = rawLoc === '' ? manifest.chunks.find((c) => c.locator === '')
+      : rawLoc.startsWith('/') ? resolveJsonPointerChunk(manifest.chunks, rawLoc)
+      : !target ? undefined
+      : manifest.chunks.find((c) => [c.locator, c.locator_label, c.title].some((v) => v?.toLowerCase() === target))
+        ?? manifest.chunks.find((c) => [c.locator, c.locator_label, c.title].some((v) => v?.toLowerCase().includes(target)));
+    if (!match || (input.chunk !== undefined && input.chunk !== match.index)) {
+      return problem(`No section or JSON Pointer matched "${input.locator}" in \`${entry.path}\` with the supplied selectors.`, [
+        `Available locators: ${manifest.chunks.slice(0, 20).map((c) => c.locator_label ?? (c.locator || '(root)')).join(', ')}`,
+      ]);
     }
+    selectedIndex = match.index;
   } else if (typeof input.chunk === 'number' && Number.isInteger(input.chunk)) {
     if (input.chunk < 0 || input.chunk >= manifest.total_chunks) {
       return problem(`Chunk index ${input.chunk} is out of range for \`${entry.path}\`.`, [
@@ -1073,6 +1080,12 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
   if (text === null) {
     return problem(`Chunk ${selectedIndex} of \`${entry.path}\` could not be loaded from bundle storage.`, [
       'Retry once or read the pinned raw URL directly.',
+    ]);
+  }
+
+  if (input.locator?.startsWith('/') && !chunkContainsPointer(metaChunk, text, input.locator)) {
+    return problem(`Cannot verify the complete JSON Pointer "${input.locator}" in \`${entry.path}\`.`, [
+      'Check exact case, field names, escapes and array indices, or read the containing chunk.',
     ]);
   }
 

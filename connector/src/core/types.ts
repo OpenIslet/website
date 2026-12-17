@@ -215,6 +215,8 @@ export interface Finding {
     p_relation?: string | null;
     p_bound?: number | null;
     p_text?: string | null;
+    status?: string;
+    scope?: string;
     effect?: number | null;
     treatment_mean?: number | null;
     control_mean?: number | null;

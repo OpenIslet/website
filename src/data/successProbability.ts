@@ -229,7 +229,7 @@ export interface PortfolioScenarios {
   track2V2EarnedCore3ArmZeroDrugLockedPct: number;
   /** Track 2 v2 Tier-1 locked 3-arm core strictly zero-drug modular (phi = 0.25). */
   track2V2EarnedCore3ArmZeroDrugPhi025ModularPct: number;
-  /** Track 2 v2 Tier-1 2-arm no-X fallback strictly zero-drug modular (phi = 0.50; excludes Kyoto/CiRA licence). */
+  /** Track 2 v2 Tier-1 2-arm no-X fallback strictly zero-drug modular (phi = 0.50; excludes the Open-C HLA-C licence assumption (FTO-14). Kyoto/CiRA reprogramming and source-line review (FTO-07) stays open under Gate 46). */
   track2V2EarnedCore2ArmNoXZeroDrugModularPct: number;
   /** Track 2 v2 Tier-1 2-arm no-X fallback strictly zero-drug locked (phi = 0.50). */
   track2V2EarnedCore2ArmNoXZeroDrugLockedPct: number;
@@ -499,22 +499,22 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct ?? 73.34, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgPhi025ModularPct'),
   track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct ?? 68.09, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsideModularPct'),
   track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct: percent(rawScenarios?.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct ?? 70.96, 'portfolioScenarios.track2V2StagedGate28A5ArmMeldAtgAeDownsidePhi025Pct'),
-  open80Class0SixArmStrictModularPct: percent(rawScenarios?.open80Class0SixArmStrictModularPct ?? 81.40, 'portfolioScenarios.open80Class0SixArmStrictModularPct'),
-  open80Class0SixArmCentralModularPct: percent(rawScenarios?.open80Class0SixArmCentralModularPct ?? 82.91, 'portfolioScenarios.open80Class0SixArmCentralModularPct'),
-  open80Class0SixArmCentralLockedPct: percent(rawScenarios?.open80Class0SixArmCentralLockedPct ?? 81.67, 'portfolioScenarios.open80Class0SixArmCentralLockedPct'),
-  open80Class0SixArmCentralFlexWmPwPct: percent(rawScenarios?.open80Class0SixArmCentralFlexWmPwPct ?? 81.83, 'portfolioScenarios.open80Class0SixArmCentralFlexWmPwPct'),
-  open80Class0SixArmIndepSixHomeLockPct: percent(rawScenarios?.open80Class0SixArmIndepSixHomeLockPct ?? 80.12, 'portfolioScenarios.open80Class0SixArmIndepSixHomeLockPct'),
-  open80Class0SixArmFlexWmPwPct: percent(rawScenarios?.open80Class0SixArmFlexWmPwPct ?? 80.42, 'portfolioScenarios.open80Class0SixArmFlexWmPwPct'),
-  open80Class0SixArmSixHomePwCounterexamplePct: percent(rawScenarios?.open80Class0SixArmSixHomePwCounterexamplePct ?? 79.31, 'portfolioScenarios.open80Class0SixArmSixHomePwCounterexamplePct'),
-  open80Class0FiveArmGinsWithheldCentralModularPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldCentralModularPct ?? 80.98, 'portfolioScenarios.open80Class0FiveArmGinsWithheldCentralModularPct'),
-  open80Class0FiveArmGinsWithheldModularPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldModularPct ?? 79.51, 'portfolioScenarios.open80Class0FiveArmGinsWithheldModularPct'),
-  open80Class0FiveArmGinsWithheldLockedPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldLockedPct ?? 77.63, 'portfolioScenarios.open80Class0FiveArmGinsWithheldLockedPct'),
-  open80Class0NoAidLockLowPct: percent(rawScenarios?.open80Class0NoAidLockLowPct ?? 79.35, 'portfolioScenarios.open80Class0NoAidLockLowPct'),
-  open80Class0NoAidLockHighPct: percent(rawScenarios?.open80Class0NoAidLockHighPct ?? 79.85, 'portfolioScenarios.open80Class0NoAidLockHighPct'),
-  open80Class0StressLockFloorPct: percent(rawScenarios?.open80Class0StressLockFloorPct ?? 78.44, 'portfolioScenarios.open80Class0StressLockFloorPct'),
-  open80Class0UpliftTransferSharePct: percent(rawScenarios?.open80Class0UpliftTransferSharePct ?? 93.91, 'portfolioScenarios.open80Class0UpliftTransferSharePct'),
-  open80Class0Literal90UpliftLockPct: percent(rawScenarios?.open80Class0Literal90UpliftLockPct ?? 80.11, 'portfolioScenarios.open80Class0Literal90UpliftLockPct'),
-  open80Class0Gy043Live80LockPct: percent(rawScenarios?.open80Class0Gy043Live80LockPct ?? 79.95, 'portfolioScenarios.open80Class0Gy043Live80LockPct'),
+  open80Class0SixArmStrictModularPct: percent(rawScenarios?.open80Class0SixArmStrictModularPct, 'portfolioScenarios.open80Class0SixArmStrictModularPct'),
+  open80Class0SixArmCentralModularPct: percent(rawScenarios?.open80Class0SixArmCentralModularPct, 'portfolioScenarios.open80Class0SixArmCentralModularPct'),
+  open80Class0SixArmCentralLockedPct: percent(rawScenarios?.open80Class0SixArmCentralLockedPct, 'portfolioScenarios.open80Class0SixArmCentralLockedPct'),
+  open80Class0SixArmCentralFlexWmPwPct: percent(rawScenarios?.open80Class0SixArmCentralFlexWmPwPct, 'portfolioScenarios.open80Class0SixArmCentralFlexWmPwPct'),
+  open80Class0SixArmIndepSixHomeLockPct: percent(rawScenarios?.open80Class0SixArmIndepSixHomeLockPct, 'portfolioScenarios.open80Class0SixArmIndepSixHomeLockPct'),
+  open80Class0SixArmFlexWmPwPct: percent(rawScenarios?.open80Class0SixArmFlexWmPwPct, 'portfolioScenarios.open80Class0SixArmFlexWmPwPct'),
+  open80Class0SixArmSixHomePwCounterexamplePct: percent(rawScenarios?.open80Class0SixArmSixHomePwCounterexamplePct, 'portfolioScenarios.open80Class0SixArmSixHomePwCounterexamplePct'),
+  open80Class0FiveArmGinsWithheldCentralModularPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldCentralModularPct, 'portfolioScenarios.open80Class0FiveArmGinsWithheldCentralModularPct'),
+  open80Class0FiveArmGinsWithheldModularPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldModularPct, 'portfolioScenarios.open80Class0FiveArmGinsWithheldModularPct'),
+  open80Class0FiveArmGinsWithheldLockedPct: percent(rawScenarios?.open80Class0FiveArmGinsWithheldLockedPct, 'portfolioScenarios.open80Class0FiveArmGinsWithheldLockedPct'),
+  open80Class0NoAidLockLowPct: percent(rawScenarios?.open80Class0NoAidLockLowPct, 'portfolioScenarios.open80Class0NoAidLockLowPct'),
+  open80Class0NoAidLockHighPct: percent(rawScenarios?.open80Class0NoAidLockHighPct, 'portfolioScenarios.open80Class0NoAidLockHighPct'),
+  open80Class0StressLockFloorPct: percent(rawScenarios?.open80Class0StressLockFloorPct, 'portfolioScenarios.open80Class0StressLockFloorPct'),
+  open80Class0UpliftTransferSharePct: percent(rawScenarios?.open80Class0UpliftTransferSharePct, 'portfolioScenarios.open80Class0UpliftTransferSharePct'),
+  open80Class0Literal90UpliftLockPct: percent(rawScenarios?.open80Class0Literal90UpliftLockPct, 'portfolioScenarios.open80Class0Literal90UpliftLockPct'),
+  open80Class0Gy043Live80LockPct: percent(rawScenarios?.open80Class0Gy043Live80LockPct, 'portfolioScenarios.open80Class0Gy043Live80LockPct'),
 };
 
 export const oddsGates: OddsGate[] = data.gates.map((g, i) => {

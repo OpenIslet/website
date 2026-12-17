@@ -3,7 +3,7 @@ import { type Answer, md } from './answer';
 import type { Bundle } from './bundle';
 import { longDate } from './text';
 
-export async function listVersions(bundle: Bundle): Promise<Answer> {
+export async function listVersions(bundle: Bundle, includeChanges = true): Promise<Answer> {
   const v = await bundle.versions();
   const locked = v.locked;
   const next = v.planned[0];
@@ -40,8 +40,8 @@ export async function listVersions(bundle: Bundle): Promise<Answer> {
   return {
     summary,
     body,
-    data: { family: v.family, draft: v.draft, locked: v.locked, planned: v.planned, history: v.history.map((h) => ({ version: h.version, date: h.date, title: h.title, summary: h.summary, changes: h.changes })) },
-    notes: ['A locked version never changes. Answers say which version they came from.'],
+    data: { family: v.family, draft: v.draft, locked: v.locked, planned: v.planned, history: v.history.map((h) => ({ version: h.version, date: h.date, title: h.title, summary: h.summary, ...(includeChanges ? { changes: h.changes } : {}) })) },
+    notes: [...(includeChanges ? [] : ['Detailed change records include scenario scores and are hidden while scores are switched off.']), 'A locked version never changes. Answers say which version they came from.'],
   };
 }
 

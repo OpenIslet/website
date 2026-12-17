@@ -1,9 +1,25 @@
 {
-  "source_manifest_sha256": "841cc2d859dce58f9567acd03ac107992e3b41386e895c827a401e068e017e5f",
-  "source_ranking_sha256": "c3e902390087c1796241224669e3ac5edd5ac48ee7489351e3e5911078907129",
+  "source_manifest_sha256": "e0fdaf6868427f083da906ae11551bf5357a3f645d69a52317c66bb6334d58a9",
+  "source_ranking_sha256": "69880db0410f0a5d5a59a67814ccc7b6ba8b863b531535ff36b55f1d39c3dee5",
   "source_ceg_sha256": "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3",
   "source_expanded_ceg_sha256": "027e4b70e069919e5ca5c8676e1a5be5282aef93849722c0ebab4cdd0893183a",
-  "source_registry_sha256": "ff42c4d3f68cf72b9fb611d8f1de92f2354d10869c041c49857abfd6717b3567",
+  "source_registry_sha256": "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4",
+  "source_iip0085_sha256": "d0c234f1e2a12f4e931c15e02e94063fa29bb80e2ea2cf7dc893b68f1af99843",
+  "specRevision": {
+    "baseline_schema_version": "v0.8.0",
+    "baseline_release_date": "2026-11-01",
+    "latest_iip": "IIP-0085",
+    "latest_decision": "DEC-169",
+    "draft_revision": "v0.8.0-iip0085",
+    "last_updated": "2026-12-14"
+  },
+  "gate52Checks": "56/56",
+  "open80HurdleUnionsPct": [
+    95.9376839782374,
+    96.53815989585858,
+    94.38291766945315,
+    95.3731648250968
+  ],
   "champion_challenger_portfolio": {
     "slots": {
       "A": {
@@ -148,16 +164,51 @@
         },
         "orthogonal_variance_multiplier_in_plus_minus_1_coding": 0.125,
         "full_contrast_2beta_variance_multiplier": 0.5,
+        "contrast_reporting": {
+          "units": "percentage points",
+          "scope": "Two-sided orthogonal factorial screening only. No D2 confirmatory power established.",
+          "alpha": 0.05,
+          "target_power": 0.8,
+          "clones_per_cell": 3,
+          "se_rounding_decimal_places": 4,
+          "clone_only_no_residual": {
+            "half_effect_se_pp": 1.633,
+            "full_contrast_se_pp": 3.266
+          },
+          "one_batch_with_residual": {
+            "half_effect_se_pp": 2.1699,
+            "full_contrast_se_pp": 4.3397
+          },
+          "two_batches_with_residual": {
+            "half_effect_se_pp": 1.9203,
+            "full_contrast_se_pp": 3.8406,
+            "exact_noncentral_t_df16": {
+              "half_effect_mde_pp": 5.7312,
+              "full_contrast_mde_pp": 11.4624
+            },
+            "legacy_approximate_df13_multiplier": {
+              "half_effect_mde_pp": 5.82,
+              "full_contrast_mde_pp": 11.64
+            },
+            "power_at_5pp_full_contrast": {
+              "orthogonal_r3_exact_df16": 0.2318,
+              "orthogonal_r15_exact_df112": 0.8228,
+              "external_pair_r3_exact_df4": 0.0804,
+              "external_pair_r15_exact_df28": 0.2901,
+              "orthogonal_r3_normal_approximation": 0.2558
+            }
+          }
+        },
         "main_effect_and_interaction_se_pp_at_sigma_run_4p6188": 1.633,
         "main_effect_and_interaction_mde_80pct_power_two_sided_alpha05_df13_pp": 4.95,
         "full_biological_contrast_2beta_se_pp_at_sigma_run_4p6188": 3.266,
         "full_biological_contrast_2beta_mde_80pct_power_two_sided_alpha05_df13_pp": 9.9,
         "two_batch_hip_core_matched_sigma_run_pp": 5.4314,
         "main_effect_and_interaction_se_pp_at_two_batch_sigma_run_5p4314": 1.9203,
-        "main_effect_and_interaction_mde_80pct_power_two_sided_alpha05_df16_at_5p4314_pp": 5.82,
+        "main_effect_and_interaction_mde_80pct_power_two_sided_alpha05_df16_at_5p4314_pp": 5.7312,
         "main_effect_mde_exact_df16_noncentral_t_at_5p4314_pp": 5.7312,
         "full_biological_contrast_2beta_se_pp_at_two_batch_sigma_run_5p4314": 3.8406,
-        "full_biological_contrast_2beta_mde_80pct_power_two_sided_alpha05_df16_at_5p4314_pp": 11.64,
+        "full_biological_contrast_2beta_mde_80pct_power_two_sided_alpha05_df16_at_5p4314_pp": 11.4624,
         "full_biological_contrast_2beta_mde_exact_df16_noncentral_t_at_5p4314_pp": 11.4624,
         "standalone_two_sided_power_for_5pp_full_contrast_at_n8_two_batch": 0.2558,
         "standalone_two_sided_power_exact_df16_noncentral_t_for_5pp_full_contrast": 0.2318,
@@ -179,12 +230,12 @@
         "clones_per_cell_exact_power_at_r15_df112_under_two_batch_variance_model": 0.8228,
         "arm1x_tier_endpoint_role_distinction": {
           "tier1_r3_molecular_screen_24_clones": "r = 3 clones/cell (24 factorial clones + 3 unmodified 3,974-bp Arm 1B controls + 3 mandatory 15-aa L1 controls = 30 clones) serves as the Stage-0 molecular-endpoint screen for high-SNR biochemical readouts (W_P: QuantiBRITE Hour-0 HLA-E >= 15,000 molecules/cell; W_D: recombinant CD8alpha/beta SPR K_D > 1,000 uM; W_C: DTNB/maleimide-PEG2-biotin free-thiol elimination & SIRPa avidity).",
-          "tier2_r15_functional_lysis_confirmation": "r = 15 clones/cell (df = 112, 82.28% exact noncentral-t power at two-batch sigma_run = 5.4314 pp) is required only for standalone 5.0-pp functional immune-evasion / lysis contrast confirmation on surviving parsimonious sub-combinations (AUDIT-REF).",
+          "tier2_r15_functional_lysis_confirmation": "r = 15 clones/cell (df = 112, 82.28% exact noncentral-t power at two-batch sigma_run = 5.4314 pp) refers only to a standalone 5.0-pp orthogonal factorial contrast. It cannot establish power for a selected pair or D2.",
           "external_control_pairwise_two_sample_se_note": "Note on contrast topology (AUDIT-REF & AUDIT-REF): because sigma_run(r)^2 = (64 + 49/2)/r = 88.5 / r already divides by the within-cell clone count r, SE(2*beta_j) = sqrt(88.5 / (2*r)) = 3.8406 pp at r = 3 (df = 16, 23.18% power) or 1.7176 pp at r = 15 (df = 112, 82.28% power) applies to each orthogonal 4-cell vs 4-cell main/interaction contrast within the 2^3 factorial, whereas pairwise two-sample comparisons between a single factorial cell (r_cell clones) and an external reference arm (r_ctrl clones of unmodified 3,974-bp Arm 1B or canonical 15-aa L1) have SE_pairwise = sqrt(sigma_run(r_cell)^2 + sigma_run(r_ctrl)^2) = sqrt(88.5 * (1/r_cell + 1/r_ctrl)): at r_cell = r_ctrl = 3, SE_pairwise = sqrt(88.5 * 2/3) = 7.6811 pp (two-sample t df = 4, power = 8.04% for 5.0 pp); at r_cell = 15 with r_ctrl = 3, SE_pairwise = sqrt(88.5 * (1/15 + 1/3)) = 5.9498 pp (df = 16, power = 12.41%); and if the external reference arm is co-expanded to r_ctrl = 15 alongside r_cell = 15, SE_pairwise = sqrt(88.5 * 2/15) = 3.4351 pp (df = 28, exact noncentral-t power = 29.01% [0.290119; 29.07% is an earlier approximation]; AUDIT-REF)."
         },
         "matched_l1_linker_15aa_vs_20aa_satellite_contrast": "MANDATORY Stage-0 satellite arm (3 clones of 4,128-bp Arm 1B + SPA+MAZ4 + S3 with canonical 15-aa L1=(G4S)3 vs 3 clones of 4,143-bp L1-Run 1 with 20-aa L1=(G4S)4, plus 3 clones on the promoted W_P/W_D/W_C background at 4,210 bp vs 4,225 bp) to deconfound the +15-bp 20-aa L1=(G4S)4 linker extension from the +154-bp SPA+MAZ4 terminator shield and adopt L1=(G4S)4 as the default platform linker across A*, B-prime, and X unless 15-aa achieves >= 20-aa Hour-0 HLA-E density and NKG2A+ protection (AUDIT-REF & AUDIT-REF).",
         "mandatory_satellite_status": "MANDATORY_STAGE0_LINKER_DECONFOUNDING_CONTROL",
-        "estimand_scale_reconciliation_note": "In {-1, +1} coding, beta_j = (mu_{+1} - mu_{-1}) / 2 is the regression half-effect (Var(beta_j) = sigma_run^2 / 8 = 0.125 * sigma_run^2, SE = 1.6330 pp single-batch / 1.9203 pp two-batch, MDE_80%(beta_j) = 4.95 pp [df=13] / 5.7312 pp exact df=16 noncentral-t [5.82 pp conservative df=13 multiplier]), whereas the full biological level difference Delta_j = mu_{+1} - mu_{-1} = 2 * beta_j has Var(2*beta_j) = sigma_run^2 / 2 = 0.500 * sigma_run^2, SE(2*beta_j) = 3.2660 pp single-batch / 3.8406 pp two-batch, and MDE_80%(2*beta_j) = 9.90 pp (df=13) / 11.4624 pp exact df=16 noncentral-t (11.64 pp conservative df=13 multiplier). A +5.0 pp full contrast corresponds to beta_j = +2.50 pp (23.18% exact df=16 noncentral-t / 25.58% normal-approx standalone two-sided power at r=3 clones/cell [N=8 runs, delta = 5.0 / 3.840573 = 1.301889]; under sigma_run^2(r) = 64/r + 49/(2r) with df = 8(r-1), r = 9 clones/cell yields SE(2*beta_j) = 2.2174 pp and 60.30% power, while r = 15 clones/cell [SE(2*beta_j) = 1.7176 pp, df = 112] achieves 82.28% >= 80% standalone power; AUDIT-REF, AUDIT-REF, & AUDIT-REF).",
+        "estimand_scale_reconciliation_note": "In {-1, +1} coding, beta_j = (mu_{+1} - mu_{-1}) / 2 is the regression half-effect (Var(beta_j) = sigma_run^2 / 8 = 0.125 * sigma_run^2, SE = 1.6330 pp clone-only / 2.1699 pp single-batch / 1.9203 pp two-batch, MDE_80%(beta_j) = 4.95 pp [df=13] / 5.7312 pp exact df=16 noncentral-t [5.82 pp conservative df=13 multiplier]), whereas the full biological level difference Delta_j = mu_{+1} - mu_{-1} = 2 * beta_j has Var(2*beta_j) = sigma_run^2 / 2 = 0.500 * sigma_run^2, SE(2*beta_j) = 3.2660 pp clone-only / 4.3397 pp single-batch / 3.8406 pp two-batch, and MDE_80%(2*beta_j) = 9.90 pp (df=13) / 11.4624 pp exact df=16 noncentral-t (11.64 pp conservative df=13 multiplier). A +5.0 pp full contrast corresponds to beta_j = +2.50 pp (23.18% exact df=16 noncentral-t / 25.58% normal-approx standalone two-sided power at r=3 clones/cell [N=8 runs, delta = 5.0 / 3.840573 = 1.301889]; under sigma_run^2(r) = 64/r + 49/(2r) with df = 8(r-1), r = 9 clones/cell yields SE(2*beta_j) = 2.2174 pp and 60.30% power, while r = 15 clones/cell [SE(2*beta_j) = 1.7176 pp, df = 112] achieves 82.28% >= 80% standalone power; AUDIT-REF, AUDIT-REF, & AUDIT-REF).",
         "hierarchical_parsimony_promotion_rule": "Promote the full 3-change Arm 1X (+1, +1, +1) only if each positive factor improves its target readout (W_P: resting Hour-0 HLA-E >= 15,000 molecules/cell; W_D: CD8alpha/beta SPR KD > 1,000 uM without ER export loss; W_C: free-thiol elimination and SIRPa avidity) without degrading any co-primary gate; otherwise promote the highest-scoring parsimonious sub-combination (closing AUDIT-REF, AUDIT-REF, & AUDIT-REF).",
         "locus3_w_bf_basal_floor_2arm_satellite": {
           "satellite_id": "STAGE0_LOCUS3_W_BF_BASAL_FLOOR_2ARM_SATELLITE",
@@ -206,10 +257,10 @@
   "version": "v0.8.0",
   "date": "2026-11-01",
   "baselineSchemaVersion": "v0.8.0",
-  "draftRevision": "v0.8.0-iip0083",
-  "lastUpdated": "2026-12-12",
-  "latestIip": "IIP-0083",
-  "latestDecision": "DEC-166",
+  "draftRevision": "v0.8.0-iip0085",
+  "lastUpdated": "2026-12-14",
+  "latestIip": "IIP-0085",
+  "latestDecision": "DEC-169",
   "publishedDesignsTotal": 10,
   "counts": {
     "studies": 642,
@@ -237,7 +288,7 @@
     "graveyardRules": 44,
     "graveyardGridRules": 10,
     "graveyardOffGridRules": 34,
-    "pinnedFiles": 1836,
+    "pinnedFiles": 1850,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,
@@ -320,7 +371,7 @@
       }
     },
     {
-      "id": "VCTX210",
+      "id": "BENCHMARK_2_PROXY",
       "rank": 378,
       "edits": 3,
       "baseEdits": 0,
@@ -354,6 +405,32 @@
         "2A": 0.3775,
         "2B": 0.2891
       }
+    }
+  ],
+  "unscoredClinicalReferences": [
+    {
+      "product": "VCTX210",
+      "trial": "NCT05210530",
+      "edits": [
+        "B2M KO",
+        "TXNIP KO",
+        "CD274/PD-L1 KI",
+        "HLA-E KI"
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1674416/000095017023003441/crsp-20221231.htm"
+    },
+    {
+      "product": "VCTX211",
+      "trial": "NCT05565248",
+      "edits": [
+        "B2M KO",
+        "TXNIP KO",
+        "CD274/PD-L1 KI",
+        "HLA-E KI",
+        "MANF KI",
+        "TNFAIP3/A20 KI"
+      ],
+      "source": "https://www.sec.gov/Archives/edgar/data/1674416/000095017024017571/crsp-20231231.htm"
     }
   ],
   "steppingStones": [

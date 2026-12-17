@@ -53,6 +53,7 @@ export interface Scenario {
   summary: string;
   headline: string;
   aim: string;
+  aimWithoutScores?: string;
   risk: string;
   rows: Row[];
   loci: Locus[];
@@ -122,6 +123,12 @@ const ciita: Locus = {
   pmids: ['34407395', '28615073', '31492834', '19503104', '28671664', '30032427', '37643018', '42875686'],
 };
 
+const b1Row = release.designs.find((d) => d.id === 'B');
+const b1Aim = 'The B1 result does not apply to B2 or Wave-6 B. Patient eligibility remains unproven.';
+const b1ScoreWords = b1Row
+  ? `The historical B1 model ranked #${b1Row.rank} with a score of ${b1Row.composite.toFixed(4)}. `
+  : '';
+
 const named: Scenario[] = [
   {
     id: 'A',
@@ -153,7 +160,7 @@ const named: Scenario[] = [
         notes: [
           'Removes the HLA proteins T cells use to spot foreign cells.',
           'Pictured: Arm 1B, with separate opposing promoters. Arm 1A instead encodes HLA-E first, then one 22-aa GSG-P2A element and CD47.',
-          'Full-length CD47 can slow insulin release and endogenous CD47/TSP-1 rises under hypoxia (Ghimire 2023; Kale 2025); the surface-anchored form was tested in non-islet immune, blood-stem-cell and endothelial models (Xu 2024) while retaining mature Ser64/Ser79 glycosaminoglycan sites (Kaur 2011), so insulin secretion, ER stress/UPR, deconvolved surface density (baseline floor-only under IIP-0047, with a conditional Gate 38 ceiling of ≤ 385,784 mol/cell unless hypoxic TSP-1/UPR safety is verified) and macrophage protection in stem-cell islets are compared side by side under normoxia and low oxygen ± TSP-1.',
+          'Full-length CD47 can slow insulin release and endogenous CD47/TSP-1 rises under hypoxia (Ghimire 2023; Kale 2025); the surface-anchored form was tested in non-islet immune, blood-stem-cell and endothelial models (Xu 2024) while retaining mature Ser64/Ser79 glycosaminoglycan sites (Kaur 2011), so insulin secretion, ER stress/UPR, deconvolved surface density (baseline floor-only under IIP-0047, with a conditional Gate 38 ceiling of ≤ 385,784 molecules/cell unless hypoxic TSP-1/UPR safety is verified) and macrophage protection in stem-cell islets are compared side by side under normoxia and low oxygen ± TSP-1.',
           'The HLA-E peptide is a candidate immune signal: on soluble HLA-E*01:03 none of the six human leader peptides in Lin 2023 reaches a fourfold NKG2C-over-NKG2A affinity gap on its own (kept separate from older HLA-E*01:01 monomer assays), and VMAPRTLFL acts as an activating NKG2C control.',
           'Stage-0 checks measure resting (0 h) surface density across every cell type (rule GY-009, rescoped to the active EEF1A1-core and 5xISRE promoters), track promoter methylation and start sites across maturation (OQ-019), and gate any HLA-E upgrade on the 20-construct splice-cleaned HLA-E panel across resting and interferon-stimulated NK and T-cell subsets.',
         ],
@@ -176,7 +183,7 @@ const named: Scenario[] = [
           'The proposed inflammation-responsive protection retains STAT1; switching STAT1 off would conflict with this trigger.',
           'SERPINB9 is made first, then PD-L1; Stage-0 lab tests compare this reference GSG-P2A cassette against scar-free (2A-free) dual-promoter SERPINB9 comparators and the reverse gene order while keeping the template inside one AAV6 virus.',
           'Stage-0 tests check that nearby inflammatory genes (CXCL9 and CXCL11) and opposite-strand ART3 transcripts stay undisturbed—comparing one-change-at-a-time silent PD-L1 variants, a 3′-end cleavage check and an optional single-sided 80-bp boundary element alongside the untouched reference donor without adding hairpin repeats to the AAV6 virus—and test whether PD-L1 shed into cell-free liquid around the cells calms a separate immune response on its own.',
-          'Screening 112 type 1 diabetes genetic regions pointed to IL-1β and Fas-ligand bystander killing while ruling out 16 protective genes we must not switch off (including PTPN2, TNFAIP3, STAT1, CASP8, FADD and CLEC16A). Stage-0 tests therefore evaluate a held 6-arm Multi-miR(IL1R1 + FAS) challenger inside one AAV6 virus alongside standalone FAS/IL1R1 base-editor stop comparators, gated on splicing, insulin release, proliferation safety (IIP-0046) and ≥ 99.99% iCasp9 kill (keeping FCMR on GY-025 pre-screen hold).',
+          'Of the top 200 Open Targets records for MONDO_0005147, 121 exceeded the raw 0.05 threshold and 112 distinct germline-associated genes were retained. A separate 34-entry expert rubric ranked FAS first and IL1R1 second. Neither is in the retained set. Only 11 entries overlap, including 7 of 16 exclusions by judgement. The proposed challengers remain on hold pending lab checks (IIP-0046, GY-025).',
         ],
         pmids: ['28526819', '30952982', '28813417', '28462820', '29345283', '35880017', '24332856', '22426547', '21368762', '15538371', '28092375', '34127860', '34012112', '24949970', '30478640', '24608439', '24982147', '25888699', '20042454', '26758067', '32668238', '41886504'],
       },
@@ -186,9 +193,10 @@ const named: Scenario[] = [
   {
     id: 'B',
     name: 'Design B',
-    summary: 'B1: 6 loci + INS edit; B2: 5 loci ± TYK2 prime edit',
-    headline: 'Design B family: HLA-C-retaining hypotheses',
-    aim: 'Test matched HLA-C retention; no exact B product benefit or patient eligibility is established.',
+    summary: 'Historical B1 (K6/B1) and staged B2. Wave-6 B (K4/B0) is separate.',
+    headline: 'Historical B1 and staged B2',
+    aim: b1ScoreWords + b1Aim,
+    aimWithoutScores: b1Aim,
     risk: 'One HLA-C gene may not calm natural killer cells (GY-005). Editing HLA-A and HLA-B together can delete the DNA between them, so they have to be edited one after the other. More edits also make manufacturing harder.',
     rows: [
       { name: 'HLA-A and HLA-B genes', sub: 'Switch off, keep one HLA-C', marks: 'npnpnn' },
@@ -257,7 +265,19 @@ const named: Scenario[] = [
         ],
         pmids: ['12370285', '22618870', '12951775', '31914802', '11696543', '21029861', '27667365'],
       },
-      aavs1,
+      {
+        ...aavs1,
+        title: 'AAVS1 in B1 and B2',
+        action: 'B1 has a proposed safety switch. Both B2 variants list the staged c5 component.',
+        elems: [
+          { label: 'iCasp9', sub: 'proposed safety switch', kind: 'cds', grow: 2 },
+          { label: 'CD47-IgV-GPI', sub: 'B2 only', kind: 'cds', grow: 2 },
+        ],
+        notes: [
+          'B1 has only its own CD47. The B2 base and TYK2 prime-edit variants both need CD47 and TSP-1 review.',
+          'Both B2 variants remain on research hold. Their performance is unmeasured.',
+        ],
+      },
       {
         id: 'ins',
         label: 'INS',
@@ -282,16 +302,16 @@ const designA = named.find((d) => d.id === 'A')!;
 const insX: Locus = {
   id: 'ins',
   label: 'INS',
-  title: 'INS gene: one base edit',
+  title: 'Historical X and the INS locus',
   gates: 'Test 2B',
-  action: 'Make one base edit in the insulin gene',
+  action: 'The model counts one INS locus. The exact allele is unresolved.',
   elems: [
     { label: 'INS signal sequence', sub: 'base edit', kind: 'edit', grow: 2 },
-    { label: 'Hidden start signal', sub: 'removed, insulin unchanged', kind: 'edit', grow: 2 },
+    { label: 'Hidden start signal', sub: 'effect unresolved', kind: 'edit', grow: 2 },
   ],
   notes: [
     'Designed to make the graft’s own insulin a harder target for the autoimmune attack. A base edit changes DNA letters without cutting both strands.',
-    'It also removes a hidden start signal in the insulin gene. That signal can make a faulty insulin-like fragment, which T cells in people with type 1 diabetes have been reported to attack.',
+    'Historical X follows the B2M branch. Its INS option may affect the signal sequence, a hidden start signal or both. Neither effect is established.',
     'It cannot hide the other proteins the attack is known to target (GAD65, IA-2 and ZnT8), or stop the patient’s own immune cells passing on cell debris (rule GY-010), so that warning stays on.',
     'Whether it helps, and whether insulin works normally afterwards, is unmeasured. It is one more edit to manufacture, and the model charges a small penalty for it.',
   ],
@@ -301,14 +321,14 @@ const insX: Locus = {
 // The scores come from the same data as the rest of the site, so these words cannot go stale. If the data has no Design X row the numbers are left out.
 const xRow = release.designs.find((d) => d.id === 'X');
 const xScoreWords = xRow
-  ? `The computer model scores it ${xRow.children.toFixed(4)} for children (${xRow.composite.toFixed(4)} overall), ranked ${xRow.rank} of ${release.counts.designs.toLocaleString('en-US')}, tied with another design. `
+  ? `The historical Layer 1 model scores X (K4/B1) ${xRow.children.toFixed(4)} for children (${xRow.composite.toFixed(4)} overall), ranked ${xRow.rank} of ${release.counts.designs.toLocaleString('en-US')}, tied with another design. `
   : '';
 
 const designX: Scenario = {
   id: 'X',
   name: 'Design X',
-  summary: 'Design A plus one INS base edit (scored); a separate unscored proposal with upgrades, none built',
-  headline: 'Design X: Design A plus one small insulin-gene edit',
+  summary: 'Historical X (K4/B1) adds an INS edit to A. Wave-6 X (K5/B0) is separate and unscored here.',
+  headline: 'Historical X adds one insulin-gene edit to Design A',
   aim: 'A challenger that tests whether making the graft’s own insulin harder to target helps against the autoimmune attack. A hypothesis for the lab, not an established benefit.',
   risk: 'An insulin-only edit cannot hide the other targets of the attack, or stop the patient’s own immune cells passing on debris (GY-010). It adds one more edit to manufacture. The proposed upgrades are not built or measured.',
   rows: [
@@ -332,7 +352,7 @@ const designX: Scenario = {
     {
       art: 'signals',
       title: 'Redesigned “don’t attack me” and receptor shields',
-      text: 'A new DNA switch, a cysteine-cleaned CD47 protein and a 20-construct splice-cleaned HLA-E panel screened to avoid triggering activating NKG2C natural killer cells while keeping NKG2A protection (plus an optional D227K/T228A control against viral-reactive killer T cells), paired at CXCL10 with a 6-arm synthetic-intron Multi-miR(IL1R1 + FAS) shield that dials down the cell’s own IL-1 and Fas bystander death receptors inside one AAV6 virus. Held behind Stage-0 lab pass gates; not in the fixed grid score.',
+      text: 'A new DNA switch, a cysteine-cleaned CD47 protein and a 20-construct splice-cleaned HLA-E panel screened to avoid triggering activating NKG2C natural killer cells while keeping NKG2A protection (plus an optional D227K/T228A control against viral-reactive killer T cells), paired at CXCL10 with a 6-arm synthetic-intron Multi-miR(IL1R1 + FAS) shield intended to reduce the cell’s IL-1 and Fas death receptors. The effect remains unmeasured. Held behind Stage-0 lab pass gates; not in the fixed grid score.',
     },
     {
       art: 'line',
@@ -359,7 +379,7 @@ const designYStaged: StagedScenario = {
   aim: 'An off-the-shelf universal concept pairing HLA-E/CD47 and prospective viral-entry-sparing mini-FH/CD59 complement shields with SafeCell-2.0 dual safety switches on separate chromosomes and a drug-free linear polymer-brush Route 3P pouch (or Route 4).',
   risk: 'Five edited loci (four knock-ins) remain unmeasured in stem-cell islets, prospective TM-mini-FH-mono-v2 + CD59 viral-entry safety awaits Gate 0V qualification, and Route 3P/4 vascularization and ≤ 3.5 µm linear polymer-brush durability remain unmeasured.',
   rows: [
-    { name: 'B2M (chr15)', sub: 'Switch off class I; add HLA-E and CD47', marks: 'xpspnn' },
+    { name: 'B2M (chr15)', sub: 'Target native HLA-A, -B and -C. Add HLA-E and CD47', marks: 'xpspnn' },
     { name: 'CIITA (chr16)', sub: 'Switch off class II with RNP editing', marks: 'npsnnn' },
     { name: 'CLYBL (chr13)', sub: 'Add TM-mini-FH-mono-v2, CD59 and CXCL10::SERPINB9 + PD-L1', marks: 'nnsppn' },
     { name: 'TBP (chr6)', sub: 'Add SafeCell-2.0 primary pan-lineage switch (iCasp9)', marks: 'nnnnnp' },
@@ -372,7 +392,7 @@ const designYStaged: StagedScenario = {
       label: 'B2M',
       title: 'B2M gene (chr15) · HLA-E and CD47',
       gates: 'Tests 2A and 3',
-      action: 'Switch off HLA class I and insert HLA-E and CD47 at the B2M locus',
+      action: 'Aim to remove endogenous classical HLA class I (HLA-A, -B and -C) and insert HLA-E and CD47 at the B2M locus',
       elems: [
         { label: 'B2M', sub: 'knockout', kind: 'ko', grow: 1.3 },
         { label: 'HLA-E', sub: 'NK shield', kind: 'cds', grow: 2.1 },
@@ -380,9 +400,9 @@ const designYStaged: StagedScenario = {
       ],
       notes: [
         'Active Wave-6/Mega-Wave Design Y (ISLET1_DESIGN_Y_V3) replaces the earlier v0.8.0 11-unit B2M landing-pad comparator (archived legacy comparator only) with five consolidated loci across separate chromosomes.',
-        'Pairs HLA class I removal with HLA-E and CD47 while keeping resting surface-density verification governed under Gate 38 and GY-009.',
+        'The aim is to remove endogenous classical HLA class I. Parent 2021 retained HLA-A2 in one strategy. Some non-classical proteins such as CD1d can persist in other tissues. Surface levels here remain unverified (Gate 38 and GY-009).',
       ],
-      pmids: ['38508139', '37156915', '28504668', '37264229'],
+      pmids: ['38508139', '37156915', '28504668', '37264229', '34407395'],
     },
     {
       id: 'y-ciita',
@@ -524,19 +544,19 @@ const designD1Staged: StagedScenario = {
 const designZStaged: StagedScenario = {
   id: 'Z',
   name: 'Design Z',
-  summary: 'Staged endoderm stem-cell universal build (Arm Z-EnSC): 5 edited loci, Dual-FailSafe switches and Route 3P / optional Route 4',
+  summary: 'Staged endoderm stem-cell design (Arm Z-EnSC) with 5 edited loci and Dual-FailSafe switches. Home Route 4, backup Route 3P.',
   headline: 'Design Z: endoderm stem-cell universal build (Arm Z-EnSC)',
   stagedNotice:
     'Design Z (Arm Z-EnSC, ISLET1_ARM_Z_ENSC_V090) is an unmeasured Wave-6 Stage-0 research concept evaluated in the exact 2²⁴ six-design odds below rather than the 2,160-design grid (IIP-0058 / Gate 37). Its protocol and Wave-6 crosswalk are available under Get the data.',
-  aim: 'An orthogonal off-the-shelf universal concept differentiated via a lineage-restricted hiPSC-derived endoderm stem-cell (EnSC) intermediate rather than direct pluripotent differentiation, pairing five multiplexed edits with Route 3P or optional Route 4 omental bilayer delivery.',
-  risk: 'Multiplexed single-pass editing must stay within a strict <= 55.0 population-doubling (P20) ceiling (dual sequential clonal picks breach P25), published EnSC clinical precedent is unedited under immunosuppression (autologous withdrawal lost C-peptide, proving zero intrinsic H3 immunity), and Stage-0 dynamic perifusion, monohormonal alpha yield, and 5-lineage Gate 0V viral safety remain unmeasured.',
+  aim: 'Design Z would use endoderm stem cells derived from either reprogrammed fat cells or clinical-grade embryonic stem cells. Route 4 is the home route and Route 3P is the backup.',
+  risk: 'These cells have no demonstrated intrinsic autoimmune protection, so the model assigns zero credit for it. The 55-division limit (P20), insulin and glucagon responses and five-lineage viral safety still need lab checks.',
   rows: [
-    { name: 'B2M (chr15)', sub: 'Switch off class I; add HLA-E and CD47', marks: 'xpspnn' },
+    { name: 'B2M (chr15)', sub: 'Target native HLA-A, -B and -C. Add HLA-E and CD47', marks: 'xpspnn' },
     { name: 'CIITA (chr16)', sub: 'Switch off class II with RNP editing', marks: 'npsnnn' },
     { name: 'CLYBL (chr13)', sub: 'Add TM-mini-FH-mono-v2, CD59 and CXCL10::SERPINB9 + PD-L1', marks: 'nnsppn' },
     { name: 'TBP (chr6)', sub: 'Add primary pan-lineage safety switch (iCasp9)', marks: 'nnnnnp' },
     { name: 'CDK1 (chr10)', sub: 'Add dividing-cell backup safety switch (HSV-TK)', marks: 'nnnnnp' },
-    { name: 'Route 3P / Route 4', sub: 'Removable 65 µm bilayer pouch or optional laparoscopic omental bilayer', marks: 'pnsnsp' },
+    { name: 'Route 4 / Route 3P', sub: 'Home omental fold-back or backup removable 65 µm pouch', marks: 'pnsnsp' },
   ],
   loci: [
     {
@@ -544,18 +564,18 @@ const designZStaged: StagedScenario = {
       label: 'B2M',
       title: 'B2M gene (chr15) · HLA-E and CD47',
       gates: 'Tests 2A and 3',
-      action: 'Switch off HLA class I and insert HLA-E and CD47 within one multiplexed editing pass',
+      action: 'Aim to remove endogenous classical HLA class I (HLA-A, -B and -C) and insert HLA-E and CD47 within one multiplexed editing pass',
       elems: [
         { label: 'B2M', sub: 'knockout', kind: 'ko', grow: 1.3 },
         { label: 'HLA-E', sub: 'NK shield', kind: 'cds', grow: 2.1 },
         { label: 'CD47', sub: 'macrophage shield', kind: 'cds', grow: 2.1 },
       ],
       notes: [
-        'Starts from a non-PBMC hiPSC-derived endoderm stem-cell intermediate (Arm Z-EnSC; distinct from earlier unscored 140 µm bead-free Design Z pouch shorthand) to test an orthogonal differentiation path against direct hPSC arms.',
+        'Gate 37 allows reprogrammed fat cells or clinical-grade embryonic stem cells. Neither source is blood-derived. Arm Z-EnSC is distinct from the earlier unscored 140 µm bead-free Design Z pouch.',
         'Single-pass multiplexed editing stays at ~53.3 population doublings (~P19.1), inside the unrounded <= 55.0 PD / P20 ceiling (dual sequential clonal picks reach ~76.6 PD / P27.4 and fail Gate 37).',
-        'Published unedited EnSC transplants (Wu 2024 in T2D; Shi 2026 under immunosuppression, where autologous withdrawal lost C-peptide and the long-term T1D case was autoantibody-negative fulminant T1D per Imagawa 2000) do not qualify an edited allogeneic bank or prove autoimmune immunity.',
+        'Wu 2024 concerned type 2 diabetes. Secondary reporting on Shi 2026 (three people with type 1) describes loss of C-peptide after stopping immunosuppression. Case details await full-text review. Neither study validates this edited bank.',
       ],
-      pmids: ['38684699', '41765034', '10655528', '35953586', '38508139', '37156915'],
+      pmids: ['38684699', '41765034', '35953586', '38508139', '37156915'],
     },
     {
       id: 'z-ciita',
@@ -633,8 +653,8 @@ export const niche = [
   { k: 'Cell mix', v: '60% beta, 30% alpha, 10% delta by default, matured under ALK5i-free Stage-7 culture (rule GY-024) and gated on two-pulse glucose perifusion with adult-islet controls; higher-beta mixes (70:20:10) are allowed only if oxygen demand, shut-off and glucagon retention all pass.' },
   { k: 'Cluster size', v: '≤ 120 µm in the scored baseline (≤ 100 µm in thinner-core Stage-0 designs with ordered microwells, rule GY-020), plus a 65 µm staggered-bilayer specification (Gate Bilayer-1, GY-028) for Route 3P and Route 4.' },
   { k: 'Blood vessels', v: 'Proposed stem-cell-derived blood-vessel fragments (iECs and pericytes, verified free of residual Stage-7 kinase inhibitor under GY-024), tested in models across delayed and zero-vessel bounds; unmeasured in a graft.' },
-  { k: 'Early oxygen support', v: 'Route 1 (Designs A & X): CaO2 oxygen layer paired strictly with wet-sieved beads (≤ 50 µm) and ≥ 20 µm planar human catalase (P04040) barrier films (coupled Gates 31 & 44). Route 2 (Design B): 140 µm bead-free pre-vascularized sheet. Route 3P (Designs Y, D & Z): peroxide-free removable 65 µm bilayer pouch. Route 4 (optional): laparoscopic omental bilayer fold-back with 18–24 h ex vivo rest (Gate 35). All primary routes model ≥ 15.0 mmHg worst-face floors (unmeasured in lab).' },
-  { k: 'Layer thickness', v: '350 µm total in the scored baseline (119 µm oxygen core; thinned to 100 µm in Stage-0 proposals), 140 µm for bead-free Route 2, 180–200 µm ribbon slots for removable Route 3P, and folded 65 µm bilayer geometry for optional Route 4.' },
+  { k: 'Early oxygen support', v: 'Route 1 (Designs A & X): CaO2 oxygen layer paired strictly with wet-sieved beads (≤ 50 µm) and ≥ 20 µm planar human catalase (P04040) barrier films (coupled Gates 31 & 44). Route 2 (Design B): 140 µm bead-free pre-vascularized sheet. Y defaults to Route 3P (peroxide-free 65 µm pouch). D and Z default to Route 4 (omental fold, 18–24 h ex vivo rest, Gate 35). Both routes are options for all three. The ≥ 15.0 mmHg floor is modelled only.' },
+  { k: 'Layer thickness', v: '350 µm total in the scored baseline (119 µm oxygen core; thinned to 100 µm in Stage-0 proposals), 140 µm for bead-free Route 2, 180–200 µm ribbon slots for removable Route 3P, and folded 65 µm bilayer geometry for Route 4.' },
   { k: 'Gel particles & biologics', v: 'Protective proteins and outer-ring clotting barriers (Islet-GUARD, Islet-SHIELD and Cuff-v2) are staged alongside the cells to calm early clotting and immune attack, with full details on the Therapeutics page. For scarring around the pouch, a thin drug-free polymer coating now leads the main track (replacing earlier pirfenidone drug coatings, with a backup kept in cold storage and Design A kept strictly drug-free).' },
 ];
 

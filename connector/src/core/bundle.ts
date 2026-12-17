@@ -287,7 +287,7 @@ export class Bundle {
   structure = () => this.json<PromptStructure>('prompts/structure.json');
   overview = () => this.json<Record<string, any>>('blueprint/overview.json'); // eslint-disable-line @typescript-eslint/no-explicit-any
   scores = () => this.json<Record<string, any>>('blueprint/scores.json'); // eslint-disable-line @typescript-eslint/no-explicit-any
-  sections = () => this.json<{ title: string; sections: { id: string; title: string; markdown: string }[] }>('blueprint/sections.json');
+  sections = () => this.json<{ title: string; inputs_sha256?: string; sections: { id: string; title: string; markdown: string }[] }>('blueprint/sections.json');
   stages = () => this.json<Record<string, any>[]>('roadmap/stages.json'); // eslint-disable-line @typescript-eslint/no-explicit-any
 
   /**

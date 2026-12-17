@@ -11,7 +11,7 @@
     {
       "name": "get_blueprint_overview",
       "category": "read_only_anonymous",
-      "description": "Read the OpenIslet blueprint (Islet-1) in plain English. Start here. Returns both published families: four main open designs aiming to be patent-free (Open-S, Open-N, Open-C and Open-M, shown first) plus two segregated Track 2 v2 open staged follow-ons (O-miR-Open and Arm-Z-Open-EP; aliases O-miR, Open-Z, Arm-Z-Open, Open S/N/C/M, Open-Self/Match/HLA-C/Null, IIP-0069 D-Open/O-Haplo/X-Open/O-Null, and Track 2 v2 D-Open-v2/X-Open-v2/O-Null-v2 also resolve) and six reference designs — core scored designs A, B and X plus staged research concepts Y (ISLET1_DESIGN_Y_V3), D (ISLET1_DESIGN_D1B_LEAN_K2, selector D1) and Z (Arm Z-EnSC). Sections: summary (both families and overview), tests (the five tests a design must pass), designs (all twelve published and staged open/reference designs), edits (edit-by-edit DNA & safety switches), environment (oxygen, vessels, pouches and 4A-OpenV3), odds (dual-track computational odds and scoring), roadmap (the seven stages), versions (draft and locked versions), help (how to contribute). Pass design to read any one of the twelve designs directly. Set detail to \"full\" to add the technical text from the concise specification without truncation.",
+      "description": "The current registry has 10 design families (Open-S, Open-N, Open-C, Open-M, A, B, X, Y, D, Z), including fallback Open-M and staged Reference designs Y, D and Z. Stage 0 tracks 12 options by adding O-miR-Open and Arm-Z-Open-EP. The separate Open80 Class-0 comparison covers 6 options (Open-S, Open-N, Open-C, O-miR-Open, Arm-Z-Open-EP, Auto-GINS-Open). Read the OpenIslet blueprint (Islet-1) in plain English. Start here. Returns both published families: four main open designs aiming to be patent-free (Open-S, Open-N, Open-C and Open-M, shown first) plus two segregated Track 2 v2 open staged follow-ons (O-miR-Open and Arm-Z-Open-EP; aliases O-miR, Open-Z, Arm-Z-Open, Open S/N/C/M, Open-Self/Match/HLA-C/Null, IIP-0069 D-Open/O-Haplo/X-Open/O-Null, and Track 2 v2 D-Open-v2/X-Open-v2/O-Null-v2 also resolve) and six reference designs — core scored designs A, B and X plus staged research concepts Y (ISLET1_DESIGN_Y_V3), D (ISLET1_DESIGN_D1B_LEAN_K2, selector D1) and Z (Arm Z-EnSC). Sections: summary (both families and overview), tests (the five tests a design must pass), designs (all Stage 0 options), edits (edit-by-edit DNA & safety switches), environment (oxygen, vessels, pouches and 4A-OpenV3), odds (dual-track computational odds and scoring), roadmap (the seven stages), versions (draft and locked versions), help (how to contribute). Pass design to read any one of the twelve designs directly. Set detail to \"full\" to add the technical text from the concise specification without truncation.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1877,7 +1877,7 @@
     {
       "name": "get_prelab_checks",
       "category": "read_only_anonymous",
-      "description": "Read OpenIslet's claim-level pre-lab verification ledger (IIP-0084 / DEC-168) from the exact immutable snapshot rendered on https://openislet.org/checks. Separates open holds, live specification contradictions, missing/withheld evidence (forbidden and unlisted arm-gate pairs, withheld CellGemma column, Rule C3 quarantine), retrospective clinical case studies (with honest zero-replay banner and separated prospective lane), all 12 published designs/topology arms, verified exact/synthetic transport records (18/18 checks), and refusal-boundary probes. Strictly non-authorizing (release_authorizing=false, +0.00 pp live odds impact, $0.00 GPU spend).",
+      "description": "Read OpenIslet's claim-level pre-lab verification ledger (IIP-0084 / DEC-168) from the selected bundle. Older versions may predate the checks ledger. Separates open holds, live specification contradictions, missing/withheld evidence (forbidden and unlisted arm-gate pairs, withheld CellGemma column, Rule C3 quarantine), retrospective clinical case studies (with honest zero-replay banner and separated prospective lane), all 12 published designs/topology arms, verified exact/synthetic transport records (18/18 checks), and refusal-boundary probes. Strictly non-authorizing (release_authorizing=false, +0.00 pp live odds impact, $0.00 GPU spend).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1900,7 +1900,7 @@
             "maxLength": 80
           },
           "design": {
-            "description": "Filter claim records and Stage-0 applicability by one of the 12 published designs (\"Open-S\", \"Open-N\", \"Open-C\", \"Open-M\", \"O-miR-Open\", \"Arm-Z-Open-EP\", \"A\", \"B\", \"X\", \"Y\", \"D\", \"Z\").",
+            "description": "Filter claim records and Stage-0 applicability by one of the 12 Stage 0 options (\"Open-S\", \"Open-N\", \"Open-C\", \"Open-M\", \"O-miR-Open\", \"Arm-Z-Open-EP\", \"A\", \"B\", \"X\", \"Y\", \"D\", \"Z\").",
             "type": "string",
             "enum": [
               "Open-S",

@@ -48,15 +48,51 @@ describe('One-snapshot website sync', () => {
     for(const d of [path.join(w,'scripts'),path.join(w,'src/data'),path.join(w,'connector/scripts'),path.join(w,'connector/src/core'),path.join(r,'scripts'),path.join(r,'data/extracted')])fs.mkdirSync(d,{recursive:true});
     fs.copyFileSync(process.env.ROUND2_SYNC_SOURCE??path.join(websiteRoot,'scripts/sync-data.mjs'),path.join(w,'scripts/sync-data.mjs'));
     fs.copyFileSync(path.join(websiteRoot,'scripts/build-ceg-library.mjs'),path.join(w,'scripts/build-ceg-library.mjs'));
-    fs.copyFileSync(path.join(websiteRoot,'scripts/sync-io.mjs'),path.join(w,'scripts/sync-io.mjs'));
+    for(const file of ['sync-io.mjs','spec-render.mjs','spec-evidence.mjs','download-links.mjs']) {
+      fs.copyFileSync(path.join(websiteRoot,'scripts',file),path.join(w,'scripts',file));
+    }
+    for(const file of ['changelog.json','success-probability.json']) {
+      fs.copyFileSync(path.join(websiteRoot,'src/data',file),path.join(w,'src/data',file));
+    }
+    fs.writeFileSync(path.join(w,'src/data/download-dependencies.json'),'[]');
+    fs.writeFileSync(path.join(w,'src/data/spec-template.md'),'# Fixture\n<!--gen:gate52_checks-->\n');
     fs.copyFileSync(path.join(connectorRoot,'scripts/bundle-io.mjs'),path.join(w,'connector/scripts/bundle-io.mjs'));
     fs.copyFileSync(path.join(connectorRoot,'scripts/regular-files.mjs'),path.join(w,'connector/scripts/regular-files.mjs'));
     fs.writeFileSync(path.join(w,'src/data/assets.json'),JSON.stringify([{path:'manifest.json'},{path:'ISLET-1-BLUEPRINT.md'}]));
     fs.writeFileSync(path.join(w,'src/data/release.json'),'previous-good-release');
-    const rankings={ranked_candidate_architectures:[],total_valid_combinatorial_stacks_evaluated:1620,total_feasible_unblocked_stacks:360,total_graveyard_blocked_stacks:1260,direct_output_logit_sensitivity_and_variance_decomposition:{uniform_grid_pooled_pediatric_gate_logit_variance_decomposition:{structural_share_of_total_variance:.99,empirical_gene_signal_share_of_total_variance:.001}}};
+    // Supply the two mandatory comparator shapes without copying a private ranking file.
+    const registry = JSON.parse(fs.readFileSync(path.join(connectorRoot, 'export/data/protocols/blueprint_spec_registry.json'), 'utf8'));
+    function comparator(id: string) {
+      const c = registry.design_catalog.reference_track.core_3.find((item: {canonical_id:string}) => item.canonical_id === id).historical_layer1_comparator;
+      return {
+        combination_id: c.combination_id, matched_combinatorial_search_id: c.combination_id,
+        global_rank_among_all_combinations: c.layer1_grid_rank,
+        genomic_locus_edit_count_K: c.K, base_edit_count_B: c.B,
+        total_genomic_cuts_K: c.K, total_base_edits_B: c.B,
+        composite_series_system_utility: c.layer1_composite_score,
+        utility_pediatric_early_onset_t1d: {
+          series_system_joint_survival_probability: c.layer1_child_score,
+          limiting_bottleneck_gate: 'Gate1_fixture', gate_scores: {},
+        },
+        utility_adult_onset_lada: {series_system_joint_survival_probability: c.layer1_adult_score},
+      };
+    }
+    const B = comparator('B'), X = comparator('X');
+    const rankings={
+      unscored_clinical_references: [{product:'VCTX210', edits:Array(4).fill('fixture')}, {product:'VCTX211', edits:Array(6).fill('fixture')}],
+      champion_challenger_portfolio:{slots:{B,X}}, all_evaluated_combinatorial_stacks:[X],
+      ranked_candidate_architectures:[{architecture_id:'ISLET1_CHASSIS_B_HLA_C_RETAINED_6LOCUS_HYPOTHESIS',...B}],
+      total_valid_combinatorial_stacks_evaluated:1620,total_feasible_unblocked_stacks:360,total_graveyard_blocked_stacks:1260,direct_output_logit_sensitivity_and_variance_decomposition:{uniform_grid_pooled_pediatric_gate_logit_variance_decomposition:{structural_share_of_total_variance:.99,empirical_gene_signal_share_of_total_variance:.001}}};
     const rankText=JSON.stringify(rankings);fs.writeFileSync(path.join(r,'data/extracted/islet1_candidate_stack_rankings.json'),rankText);
-    fs.writeFileSync(path.join(r,'ISLET-1-BLUEPRINT.md'),'**Date:** 2026-10-24');
-    const payloads:Record<string,string>={'ISLET-1-BLUEPRINT.md':'**Date:** 2026-10-24','data/graveyard/idea_graveyard_v0.5.json':'{}','data/protocols/wetlab_endpoint_contract_v0.8.0.json':'{}','data/protocols/wetlab_endpoint_contract_v0.9.0.json':'{}','data/protocols/wave6_canonical_arm_manifest.json':'{}','data/protocols/wave6_master_contract.json':'{}','data/protocols/blueprint_spec_registry.json':JSON.stringify({versioning:{baseline_schema_version:'v0.8.0',draft_revision:'v0.8.0-fixture',last_updated:'2026-10-24',latest_iip:'IIP-0001',latest_decision:'DEC-001'},counts:{published_designs_total:10}}),'data/constructs/islet1_scenario_a_constructs_v0.7.0.fasta':'>fixture\nATG\n'};
+    fs.writeFileSync(path.join(r,'ISLET-1-BLUEPRINT.md'),'**Date:** 2026-11-01');
+    const payloads:Record<string,string>={'ISLET-1-BLUEPRINT.md':'**Date:** 2026-11-01','data/graveyard/idea_graveyard_v0.5.json':'{}','data/protocols/wetlab_endpoint_contract_v0.8.0.json':'{}','data/protocols/wetlab_endpoint_contract_v0.9.0.json':'{}','data/protocols/wave6_canonical_arm_manifest.json':'{}','data/protocols/wave6_master_contract.json':'{}','data/constructs/islet1_scenario_a_constructs_v0.7.0.fasta':'>fixture\nATG\n'};
+    // Keep the ranking input synthetic. The specification reader also requires
+    // real, mutually consistent registry and receipt bytes from the test export.
+    for (const rel of [
+      'data/protocols/blueprint_spec_registry.json',
+      'data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json',
+      'data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json',
+    ]) payloads[rel]=fs.readFileSync(path.join(connectorRoot,'export',rel),'utf8');
     for(const name of ['layer1_context_evidence_graph_atlas','layer2_regulatory_and_perturbation_atlas','layer3_structural_verification_atlas','layer4_tissue_and_metabolic_twin_atlas','layer5_personalized_patient_and_crispr_atlas'])payloads[`data/extracted/${name}.json`]='{}';
     const expandedPath='data/extracted/context_evidence_graph.json';
     const core='data/extracted/context_evidence_graph_v1.json';

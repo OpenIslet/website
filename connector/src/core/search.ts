@@ -133,7 +133,7 @@ export function briefFinding(f: Finding): BriefFinding {
     tests: f.tests,
     area: tidy(f.domain),
     what_was_changed: f.factor,
-    ...outcomeView(f, 200),
+    ...outcomeView(f, f.evidence_use ? 200 : Infinity),
     ...(f.evidence_use ? { source_arm_ids: f.source_arm_ids, comparison_role: f.comparison_role } : {}),
     direction: f.direction,
     evidence_level: tierPlain(effTier),

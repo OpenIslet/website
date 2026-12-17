@@ -89,14 +89,9 @@ const scenBars = [
   { id: 'Z', label: 'One design (Design Z, staged)', key: 'designZPct' as const },
 ];
 
-const aVal = wholePercent(oddsDesignA);
-const bVal = wholePercent(oddsDesignB);
-const xVal = wholePercent(oddsDesignX);
 const sharedAxLockedExact = oddsPortfolioScenarios.sharedAxLockedPct.toFixed(2);
-const sharedAxModularVal = wholePercent(oddsPortfolioScenarios.sharedAxModularPct);
 const sharedAxModularExact = oddsPortfolioScenarios.sharedAxModularPct.toFixed(2);
 const fiveArmModularExact = oddsPortfolioScenarios.fiveArmStagedModularPct.toFixed(2);
-const wave5ZeroDrugModularExact = oddsPortfolioScenarios.wave5ZeroDrugModularPct.toFixed(2);
 const wave6SixArmCentralModularExact = oddsPortfolioScenarios.wave6SixArmCentralModularPct.toFixed(2);
 const wave7SixArmCentralLockedExact = oddsPortfolioScenarios.wave7SixArmCentralLockedPct.toFixed(2);
 const wave7SixArmCentralModularVal = wholePercent(oddsPortfolioScenarios.wave7SixArmCentralModularPct);
@@ -104,7 +99,6 @@ const wave7SixArmCentralModularExact = oddsPortfolioScenarios.wave7SixArmCentral
 const wave7SixArmCentralCeilingExact = oddsPortfolioScenarios.wave7SixArmCentralCeilingPct.toFixed(2);
 const wave7SixArmCeilLiftLowExact = oddsPortfolioScenarios.wave7SixArmCeilLiftLowPct.toFixed(2);
 const wave7SixArmCeilLiftHighExact = oddsPortfolioScenarios.wave7SixArmCeilLiftHighPct.toFixed(2);
-const wave7ScenarioAvg192ModularExact = oddsPortfolioScenarios.wave7ScenarioAvg192CentralModularPct.toFixed(2);
 const sharedAxCeilingExact = oddsPortfolioScenarios.commonShockCeilingPct.toFixed(2);
 const mwHeadlineModExact = oddsPortfolioScenarios.megaWaveBookingAHeadlineModularPct.toFixed(2);
 const mwHeadlineLockExact = oddsPortfolioScenarios.megaWaveBookingAHeadlineLockedPct.toFixed(2);
@@ -114,10 +108,6 @@ const mwArch192Exact = oddsPortfolioScenarios.megaWavePrimaryDrugFreeArch1Modula
 const mwEvNoFbStrictExact = oddsPortfolioScenarios.megaWaveTristatePhold1NoFallbackStrictG28AModularPct.toFixed(2);
 const mwEvNoFbArch1Exact = oddsPortfolioScenarios.megaWaveTristatePhold1NoFallbackArch1ModularPct.toFixed(2);
 const mwEvUpperArch1Exact = oddsPortfolioScenarios.megaWaveTristatePhold0UpperSensArch1ModularPct.toFixed(2);
-const t2v2Core3ArmZdExact = oddsPortfolioScenarios.track2V2EarnedCore3ArmZeroDrugModularPct.toFixed(2);
-const t2v2Staged5ArmPhi025Exact = oddsPortfolioScenarios.track2V2Staged5ArmZeroDrugPhi025ModularPct.toFixed(2);
-const open80SixArmCentralExact = oddsPortfolioScenarios.open80Class0SixArmCentralModularPct.toFixed(2);
-const open80SixArmCentralWhole = wholePercent(oddsPortfolioScenarios.open80Class0SixArmCentralModularPct);
 const designAExact = oddsDesignA.toFixed(2);
 
 const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip chip--warn' } as const;
@@ -182,27 +172,27 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
         <div class="odds__herohead">
           <div class="odds__herotitle">
             <p class="res__k"><strong>Six designs staged side by side</strong></p>
-            <p class="odds__herosub">Designs A, B, X, Y, D and Z across four routes · drug-free pouch coating first; no daily anti-rejection drugs (staged arms retain periodic targeted biologics)</p>
+            <p class="odds__herosub">Wave-7 benchmark for A, B, X, Y, D and Z with local pouch coatings. The primary plan uses a drug-free coating and retains periodic biologics on staged arms.</p>
           </div>
           <p class="res__big mono"><span class="res__about">about</span> {wave7SixArmCentralModularVal}% <span class="res__mod">(modular · staged · 2<sup>24</sup> base grid)</span></p>
         </div>
         <span class="bar odds__herobar" aria-hidden="true"><span style={`width:${wave7SixArmCentralModularVal}%`}></span></span>
         <dl class="odds__stats">
           <div>
-            <dt>Staged 6-design headline</dt>
+            <dt>Wave-7 coating benchmark</dt>
             <dd class="mono"><strong>{mwHeadlineModExact}%</strong> <span>{mwHeadlineLockExact}% locked · {mwHeadlineCeilExact}% independent cap</span></dd>
           </div>
           <div>
             <dt>Drug-free pouch primary path</dt>
-            <dd class="mono"><strong>{mwStrict92Exact}%–{mwArch192Exact}%</strong> <span>No daily anti-rejection drugs · staged arms keep targeted biologics</span></dd>
+            <dd class="mono"><strong>{mwStrict92Exact}%–{mwArch192Exact}%</strong> <span>Design D hurdle 2 fixed at 0.92 · includes periodic biologics</span></dd>
           </div>
           <div>
             <dt>Core 3 baseline</dt>
             <dd class="mono"><strong>{sharedAxModularExact}%</strong> <span>{sharedAxLockedExact}% locked · Design A stays {designAExact}% (drug-free)</span></dd>
           </div>
           <div>
-            <dt>Pre-lab avg (no pouch-drug fallback)</dt>
-            <dd class="mono"><strong>{mwEvNoFbStrictExact}%–{mwEvNoFbArch1Exact}%</strong> <span>Up to {mwEvUpperArch1Exact}% with cold-storage fallback · Wave-7 avg {wave7ScenarioAvg192ModularExact}%</span></dd>
+            <dt>Pre-lab average · no fallback</dt>
+            <dd class="mono"><strong>{mwEvNoFbStrictExact}%–{mwEvNoFbArch1Exact}%</strong> <span>45% weight on D hurdle 2 at 0.93 · up to {mwEvUpperArch1Exact}% with fallback</span></dd>
           </div>
         </dl>
       </div>
@@ -244,13 +234,13 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
         </div>
       </div>
 
-      <p class="odds__rule">Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. Multi-design portfolios come from exact shared-biology models across routes: 2<sup>12</sup> for the core three, 2<sup>20</sup> for five arms, and a 2<sup>24</sup> six-arm base grid (16,777,216 base states plus two Wave-7 exposure-specific coating options, central coupling &phi; = 0.25) for all six designs; the {mwHeadlineCeilExact}% cap is a block-independent product of hurdle ceilings.</p>
+      <p class="odds__rule">Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The core three share biological hurdles and the A/X route, with zero residual coupling for hurdles 2 and 3. Portfolio calculations use 2<sup>12</sup> for the core three, 2<sup>20</sup> for five arms, and a 2<sup>24</sup> six-arm base grid (16,777,216 base states plus two Wave-7 exposure-specific coating options, central coupling &phi; = 0.25) for all six designs; the {mwHeadlineCeilExact}% cap is a block-independent product of hurdle ceilings.</p>
 
       <div class="notes">
         <p><strong>What these numbers are.</strong> Our computational estimates for each design, anchored to human trials where partial proof exists (hurdles 1 and 2) and 3D physics and protein models where it does not yet (hurdles 3 and 4). None of these figures is a lab measurement or the chance of a cure.</p>
-        <p><strong>Why six designs and four routes.</strong> No single blueprint is strong enough alone (A about {aVal}%, B about {bVal}%, X about {xVal}%). Running independent edits and routes raises the odds to about {sharedAxModularVal}% ({sharedAxModularExact}% modular / {sharedAxLockedExact}% locked) for the core three, and <strong>about {wave7SixArmCentralModularVal}%</strong> ({wave7SixArmCentralModularExact}% modular; {mwEvNoFbStrictExact}%–{mwEvNoFbArch1Exact}% no-fallback pre-lab avg, or {mwEvUpperArch1Exact}% with pouch-drug fallback) across all six — see the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>blueprint</a> and <a href="/downloads/data/extracted/phase1_megawave_receipt.json" download>receipt</a>.</p>
+        <p><strong>Why the scores differ.</strong> Partially independent edits and routes still share biological hurdles and the A/X route. The core three reach {sharedAxModularExact}%. Wave-7 with local pouch coatings reaches {mwHeadlineModExact}%. The primary drug-free coating gives {mwStrict92Exact}%–{mwArch192Exact}% with Design D’s second hurdle fixed at 0.92 and periodic biologics retained. The separate pre-lab average gives 45% weight to a possible rise to 0.93.</p>
         <p><strong>Not the same as the model score.</strong> The 0 to 1 scores on the home page rank fixed-grid designs against each other. They are not percentages, and they are not these odds.</p>
-        <p><strong>Updated as designs evolve.</strong> Up from about {oddsLaunchThree}% ({oddsLaunchSingle}% solo) on {longDate(draft.opens)} to {sharedAxModularExact}% (core three), {fiveArmModularExact}% (five-arm), {wave5ZeroDrugModularExact}% (Wave-5), {wave6SixArmCentralModularExact}% (Wave-6), and <strong>about {wave7SixArmCentralModularVal}%</strong> ({wave7SixArmCentralModularExact}%). On the same setting, our drug-free <a href="/blueprint">Open designs</a> reach <strong>about {open80SixArmCentralWhole}%</strong> ({open80SixArmCentralExact}% staged six-design; {t2v2Staged5ArmPhi025Exact}% prior five-design; {t2v2Core3ArmZdExact}% stricter core). Updated {longDate(oddsLastUpdated)}.</p>
+        <p><strong>Updated as designs evolve.</strong> On {longDate(draft.opens)} we estimated about {oddsLaunchThree}% across three designs and {oddsLaunchSingle}% for one. Later models reached {fiveArmModularExact}% for five designs and {wave6SixArmCentralModularExact}% for six in Wave 6. See the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>blueprint</a> and <a href="/downloads/data/extracted/phase1_megawave_receipt.json" download>receipt</a>, or compare the <a href="/blueprint#open-odds">Open designs</a>. Updated {longDate(oddsLastUpdated)}.</p>
       </div>
     </div>
   </div>

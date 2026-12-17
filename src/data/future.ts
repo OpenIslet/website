@@ -95,7 +95,7 @@ export interface RuledOutPhysicsCard extends UnbuiltMetadata {
   readonly verdictNumber: string;
   readonly whyRuledOut: string;
   readonly instead: string;
-  readonly receiptRef: string;
+  readonly availability: string;
 }
 
 export interface StorySource {
@@ -125,12 +125,14 @@ export const LOCKED_SAFETY_UNITS: readonly [number, number, number, number, numb
   16, // Stage 6: Staggered 3+3 retrievable sentinel + full 60-day independent review
 ] as const;
 
+const pairedTiming = 'In 10,000 paired runs (seed 2026111602), we changed the parallel growth assumption from 20/22/25 to 38/42/45 days (minimum/mode/maximum). Each pair used the same quantiles and repeat flags. Banking finished at the same time in every pair. Of 8,494 delays to step 3, parallel work absorbed 7,507. Only 987 (9.87% of all pairs) delayed the first later result, all on step 3 repeat paths. The difference between readout medians was +0.016174 months. The median delay within pairs was zero.';
+
 export const scenarios: readonly ScenarioEndpointSummary[] = [
   {
     id: 'sequential',
     radioLabel: 'One step at a time',
     shortBadge: 'About 48 to 50 months',
-    headlineRange: '48 months if nothing repeats, about 50 with usual lab repeats',
+    headlineRange: '48 months if nothing repeats, about 50 with modelled repeats',
     sentinelMonths: '~36–38 months',
     review60Months: '~40–42 months',
     readoutMonths: '~48–50 months',
@@ -143,14 +145,14 @@ export const scenarios: readonly ScenarioEndpointSummary[] = [
   {
     id: 'prepared',
     radioLabel: 'Prepared ahead',
-    shortBadge: 'About 38 months (35 to 45)',
-    headlineRange: 'Likely range: 35 to 45 months from Month 0',
-    sentinelMonths: '~26 months (24–31 mo)',
-    review60Months: '~31–32 months',
-    readoutMonths: '~38 months',
-    readoutRange: '35–45 months (middle 80%, shared-cause range)',
+    shortBadge: 'About 38 months',
+    headlineRange: 'The middle 80% of simulated first results fell between about 34.5 and 44.8 months.',
+    sentinelMonths: '26.1 months (23.5–32.8)',
+    review60Months: '31.1 months (28.1–38.2)',
+    readoutMonths: '37.6 months',
+    readoutRange: '34.5–44.8 months (middle 80%)',
     summary:
-      'Templates, potency tests, backup designs, and regulator questions are prepared early so total model time drops by about 12 months through shorter queues between checks — while every safety check keeps its full length.',
+      'This model assumes a matching batch usually takes 42 days. Shared delays can affect several steps at once. All runs reach a first result. Some people could still need follow-up.',
     waitUnits: [7, 6, 5, 8, 6, 8],
     safetyUnits: LOCKED_SAFETY_UNITS,
   },
@@ -160,11 +162,11 @@ export const scenarios: readonly ScenarioEndpointSummary[] = [
     shortBadge: 'About 33 months',
     headlineRange: 'No-repeat planning case if zero steps needed repeating',
     sentinelMonths: '~22.5 months',
-    review60Months: '~26–27 months',
-    readoutMonths: '~32.5–33.5 months',
-    readoutRange: 'No-repeat baseline (32.4–33.4 mo)',
+    review60Months: '~27.0 months',
+    readoutMonths: '~33.4 months',
+    readoutRange: 'Single estimate with a 42-day batch',
     summary:
-      'The baseline path if every experiment passed on the first try and frontier automation removed queue delays — while every biological and safety watch keeps its full length.',
+      'Here the matching batch takes 42 days, the first group and review take 4.5 months in total and no step repeats.',
     waitUnits: [4, 3, 3, 4, 3, 5],
     safetyUnits: LOCKED_SAFETY_UNITS,
   },
@@ -175,23 +177,23 @@ export const setbackModes: readonly SetbackDistribution[] = [
     id: 'shared',
     label: 'Shared delays',
     caption:
-      'When setbacks share a root cause — one stubborn cell batch or one busy cleanroom — about 62 runs in 100 need at least one repeat and 10 need four or more, widening the middle range to 35–45 months.',
+      'When setbacks share a root cause — one stubborn cell batch or one busy cleanroom — about 62 runs in 100 need at least one repeat and 10 need four or more, widening the middle range to 34.5–44.8 months.',
     cleanCount: 38,
     moderateRepeatCount: 52,
     bunchedRepeatCount: 10,
-    over48MonthsPct: '4.0%',
-    middle80Range: '35–45 months',
+    over48MonthsPct: '3.98%',
+    middle80Range: '34.5–44.8 months',
   },
   {
     id: 'independent',
     label: 'Independent coin flips',
     caption:
-      'If every step failed on its own, only 3 runs in 100 would hit four or more repeats (35–43 months). Real labs share equipment and cells, so the shared-cause view is the honest test.',
+      'If delays are independent, about 3 runs in 100 have four or more repeats. The middle 80% take about 35.0–42.8 months.',
     cleanCount: 22,
     moderateRepeatCount: 75,
     bunchedRepeatCount: 3,
-    over48MonthsPct: '0.4%',
-    middle80Range: '35–43 months',
+    over48MonthsPct: '0.44%',
+    middle80Range: '35.0–42.8 months',
   },
 ] as const;
 
@@ -210,9 +212,9 @@ export const timelineStages: readonly TimelineStageRow[] = [
       'Checks across at least 6 independent batches and 6 unseen type 1 diabetes immune donors, islet-chip equivalence within ±20% of the bench insulin assay plus out-of-sample fresh-batch confirmation, 6 day/night clock points confirming <=3 min insulin shut-off, mouse time-zone re-sync checks, and a 120-hour oxygen-demand test.',
     stopRule: 'Drop any optical camera check whose stressed-batch match to real insulin release falls below 0.80, take zero closed-loop model credit if the islet chip diverges past ±20% from bench insulin or misses on a fresh batch, and drop any rhythm tweak that raises oxygen appetite.',
     science: [
-      'Closed-loop 80 µm vs 100 µm living-islet validation (IIP-0025 / DEC-104 Contrast B1; Balboa et al. PMID 35241836; Suszynski et al. PMID 21693022): Stage 0 locks the 3D FVM prediction on published human-islet benchmarks (100 µm worst-face oxygen 12.64–13.05 mmHg on 350 µm barrier and 13.58–13.84 mmHg on 390 µm barrier — both < 15.0 mmHg despite 17.08 mmHg spatial mean — vs dose-matched 80 µm at 142.22 µm pitch clearing 15.71–15.95 mmHg on 350 µm barrier, 16.12–16.32 mmHg on 350 µm no-film, and 16.27–16.44 mmHg on 390 µm barrier; paired primary 390 µm gain +2.68 mmHg and 350 µm gain +3.07 mmHg weighed against 1.953x cluster-count aggregation loss); partner-lab check requires microfluidic islet-chip insulin 90% TOST within [0.80, 1.25] (±20%) vs standard dynamic perifusion before testing net insulin per starting cell, <=8.0 min rise, and t50 <= 3.0 min shut-off under hypoxic stress across n >= 8 paired lots and confirming the recalibrated model prediction on a fresh held-out batch.',
-      'Proteome-remodelling floor (artifacts-sonnet/receipts/s8_clonogenic_and_maturation_floors.json): 95% protein turnover takes 4.32 half-lives (17.3–25.9 d for t_1/2 = 4–6 d); baseline DAG books 0 days of circadian compression on Bank 1 (22 d vs 42 d differentiation shifts P50 by +0.005 mo because 119-d compendial banking governs), whereas validated ~20–25 d maturation cuts downstream test-lot and clinical-lot turnaround.',
-      'Circadian maturation & two-stage PAT gates (PMID 31839570 + IIP-0021 + biostat_results.json): non-elevated sXBP1/CHOP, >=72 h cue washout, 120-h Nec-1s x Ferrostatin-1 washed-pellet (<10 nM LC-MS) assembled-organoid OCR coupon (upper95 <= 0.80) across >=6 circadian phases over 24–48 h; in computer simulations, replacing an early Day-7/Day-14 rule with a two-stage Day-14 progenitor-Z + Day-21 logit-slope check cut mistaken stops of healthy batches from 93.12% to 1.37% (99.99% to 3.36% in slow, variable batches) while catching 99.7% of simulated dead-end runs (gated on zero false discards observed across >=59 / 72 / 80 successful runs per group).',
+      'Closed-loop 80 µm vs 100 µm living-islet validation (IIP-0025 / DEC-104 Contrast B1; Balboa et al. PMID 35241836; Buchwald 2011, PMID 21693022, a finite-element model calibrated with experimental data). Stage 0 records a separate 3D prediction (100 µm worst-face oxygen 12.64–13.05 mmHg on 350 µm barrier and 13.58–13.84 mmHg on 390 µm barrier — both < 15.0 mmHg despite 17.08 mmHg spatial mean — vs dose-matched 80 µm at 142.22 µm pitch clearing 15.71–15.95 mmHg on 350 µm barrier, 16.12–16.32 mmHg on 350 µm no-film, and 16.27–16.44 mmHg on 390 µm barrier; paired primary 390 µm gain +2.68 mmHg and 350 µm gain +3.07 mmHg weighed against 1.953x cluster-count aggregation loss); partner-lab check requires microfluidic islet-chip insulin 90% TOST within [0.80, 1.25] (±20%) vs standard dynamic perifusion before testing net insulin per starting cell, <=8.0 min rise, and t50 <= 3.0 min shut-off under hypoxic stress across n >= 8 paired lots and confirming the recalibrated model prediction on a fresh held-out batch.',
+      'Protein turnover at 95% takes 4.32 half-lives (17.3–25.9 days for 4–6 day half-lives). '+pairedTiming,
+      'Circadian maturation & two-stage PAT gates (PMID 31839570 + IIP-0021 + archived calculation unavailable publicly): non-elevated sXBP1/CHOP, >=72 h cue washout, 120-h Nec-1s x Ferrostatin-1 washed-pellet (<10 nM LC-MS) assembled-organoid OCR coupon (upper95 <= 0.80) across >=6 circadian phases over 24–48 h; in computer simulations, replacing an early Day-7/Day-14 rule with a two-stage Day-14 progenitor-Z + Day-21 logit-slope check cut mistaken stops of healthy batches from 93.12% to 1.37% (99.99% to 3.36% in slow, variable batches) while catching 99.7% of simulated dead-end runs (gated on zero false discards observed across >=59 / 72 / 80 successful runs per group).',
       'Potency ring-study & live single-islet traces: dynamic perifusion GSIS + <=3.0 min shut-off + alpha-cell glucagon + iCasp9 clearance anchor alongside a never-frozen fresh comparator arm, plus watch-only label-free single-islet secretion traces (Zitzmann et al. PMID 42054864; PMID 42197878).',
     ],
   },
@@ -231,7 +233,7 @@ export const timelineStages: readonly TimelineStageRow[] = [
     stopRule: 'Hold the starter-to-subline shortcut if two-copy intactness drops below 99% or any off-target insertion appears.',
     science: [
       'Single-pass 0-DSB landing pads & Design Y provenance (IIP-0023 / DEC-102; Pandey et al. PMID 38858586 eePASSIGE; Pelea et al. PMID 41642947 RNA-guided bridge recombinases): 73-bp B2M Exon-1 attP-in-genome + 11.1–12.6 kb attB-minicircle is registered as a Stage-0 wildcard (Y-01..Y-04 unchanged); dossier gates FD-01..FD-04 cover founder vs parallel subline aliquot banking.',
-      'Duplex sequencing floor (verify_immunology_purge_and_schedule.py): N >= 63,000 independent duplex molecules gives P(X >= 3) = 95.02% binomial power per tested locus at VAF = 10^-4 across TP53/PPM1D/BCOR under the stated Poisson-binomial model; 63,000 raw reads at 10x family size (~6,300 duplexes) gives 2.62% power.',
+      'Duplex sequencing floor (archived calculation unavailable publicly): N >= 63,000 independent duplex molecules gives P(X >= 3) = 95.02% binomial power per tested locus at VAF = 10^-4 across TP53/PPM1D/BCOR under the stated Poisson-binomial model; 63,000 raw reads at 10x family size (~6,300 duplexes) gives 2.62% power.',
       'Cell-free enzymatic dbDNA/minicircle (s8): 0.63–1.25% polymerase point-error copies across 12.5 kb are filtered at clonal long-read verification; binding release specs are endotoxin, residual backbone, and ssDNA fraction.',
     ],
   },
@@ -250,9 +252,9 @@ export const timelineStages: readonly TimelineStageRow[] = [
       'Full ~17-week cell-bank testing alongside the full 84-day aging tail (60 days aging + 3 days trigger + 21 days recovery) including the exact clinical freeze-thaw cycle, plus ~750-cell competitive mixes checking whether thawing gives switch-silenced cells a survival edge beyond the 1.2x margin.',
     stopRule: 'Take zero scheduling credit from frozen vials if thawing gives switch-silenced cells more than a 1.2x survival edge or shifts beta-cell share past 3 percentage points.',
     science: [
-      'Freeze-thaw selection guards (artifacts-sonnet/receipts/s4_cryo_selection_bias.json, gates G-07..G-09): 1:1 (~750 cells/arm resolves R = 1.2), 1:100, and 1:10^4 competitive mixes with apoptosis-resistant and iCasp9-silenced spikes must prove R <= 1.2 (95% UCB); satellite tail lot must undergo the exact freeze-thaw (G-08); post-recovery beta-fraction TOST within +-3 percentage points (>=22 lots/arm, G-09).',
-      'Two-tier transient miRNA-switch purification (Tsujisaka et al. PMID 35688152 / PMC9287667, which paired RNA switches with MACS sorting; biostat_results.json) & rapid microbial QC: applied strictly pre-vascular co-culture (before mixing miR-375-negative iECs/pericytes, which a post-mix miR-375-repressed switch would deplete by ~94.9%); Tier A uses an explicit SC-EC-depleting step (CD49a+ sort or TPH1/SLC18A1-ON switch, since miR-375-repressed clearance spares miR-375+ enterochromaffin cells at 8.3–9.6% leak) to cut SLC18A1+ enterochromaffin cells <1% (0.60% pre-mix; q*_EC = 0.0818); proposed Tier B tandem >=2-stage miR-302/367-OFF positive tag + orthogonal miR-375-repressed clearance targets f_post = 6.57e-9 <= 10^-8 (gated on <0.01% dsRNA and >=72 h washout). Compendial rapid microbial/mycoplasma checks (USP <72>/<1071>, Ph. Eur. 2.6.27, Kang et al. PMID 41034515 one-day microbial test) aim to compress lot-release quarantine holds where product-specific suitability passes.',
-      'Tier 6A / 6B clonogenic arithmetic & CLK-3 span: >=99.99% 72-h Stage-7 clearance (Tier 6A) and N_eff >= 299,573,228 zero-survivor clonogenic opportunities (8.97e8–1.11e9 physical sorted clonogenic cells at eta = 0.27–0.334 across 9.335e8 pan-lineage cells; q_max <= 6.70e-5), running 17.0 wk (119 d) compendial QC beside the 134-d (42 d + 84 d + 8 d) satellite tail.',
+      'Freeze-thaw selection guards (archived calculation unavailable publicly, gates G-07..G-09): 1:1 (~750 cells/arm resolves R = 1.2), 1:100, and 1:10^4 competitive mixes with apoptosis-resistant and iCasp9-silenced spikes must prove R <= 1.2 (95% UCB); satellite tail lot must undergo the exact freeze-thaw (G-08); post-recovery beta-fraction TOST within +-3 percentage points (>=22 lots/arm, G-09).',
+      'Two-tier transient miRNA-switch purification (Tsujisaka et al. PMID 35688152 / PMC9287667, which paired RNA switches with MACS sorting; archived calculation unavailable publicly) & rapid microbial QC: applied strictly pre-vascular co-culture (before mixing miR-375-negative iECs/pericytes, which a post-mix miR-375-repressed switch would deplete by ~94.9%); Tier A uses an explicit SC-EC-depleting step (CD49a+ sort or TPH1/SLC18A1-ON switch, since miR-375-repressed clearance spares miR-375+ enterochromaffin cells at 8.3–9.6% leak) to cut SLC18A1+ enterochromaffin cells <1% (0.60% pre-mix; q*_EC = 0.0818); proposed Tier B tandem >=2-stage miR-302/367-OFF positive tag + orthogonal miR-375-repressed clearance targets f_post = 6.57e-9 <= 10^-8 (gated on <0.01% dsRNA and >=72 h washout). Compendial rapid microbial/mycoplasma checks (USP <72>/<1071>, Ph. Eur. 2.6.27, Kang et al. PMID 41034515 one-day microbial test) aim to compress lot-release quarantine holds where product-specific suitability passes.',
+      'Tier 6A / 6B clonogenic arithmetic & CLK-3 span: >=99.99% 72-h Stage-7 clearance (Tier 6A) and N_eff >= 299,573,228 zero-survivor clonogenic opportunities (8.97e8–1.11e9 physical sorted clonogenic cells at eta = 0.27–0.334 across 9.335e8 pan-lineage cells; q_max <= 6.70e-5), running 17.0 wk (119 d) compendial QC beside the parallel branch (22 d mode + 84 d tail). The representative batch has a separate 42 d mode.',
     ],
   },
   {
@@ -260,18 +262,18 @@ export const timelineStages: readonly TimelineStageRow[] = [
     step: 4,
     id: 'stage-row-4',
     title: 'The 26-week mouse watch & parallel clinical prep',
-    scopeBadge: 'Zero primates · parallel clinical batch & rolling review',
-    evidenceClass: 'Computed',
+    scopeBadge: 'The percentages are assumptions. No study has measured a reduction in delays.',
+    evidenceClass: 'Assumption',
     parallelOverlap: true,
     parallelCaption: 'Clinical sentinel batch freezing, early regulator dossier reading, and observational glucose tracking before anyone receives study cells can run alongside the 26-week mouse watch — while zero cells enter a person until Week-26 pathology clears.',
     preparedAhead:
-      'Screen batches beforehand with sensitive stem-cell purity checks (droplet PCR down to ~3–10 stray cells per million, plus magnetic-enrichment culture assays tested to 1 in 5 million in reference cells) and 50-donor human blood chips so 9-month mouse restarts stay rare; optionally start mouse dosing ~4.4–7.0 weeks before bank paperwork finishes (budgeting ~1-in-8 restart risk); and use those 26 weeks to manufacture and deep-freeze the human clinical batch, open rolling regulator review, and pre-book digital slide pathology.',
+      'The model allows a seven-week overlap if the matching batch takes 42 days. On every overlap path it assumes a 12% chance that the early start fails. Separately, it assumes an 18% chance of a delay to check whether batches are comparable or need extra evidence. A delay may leave the original study intact.',
     safetyFloor:
       'The complete 26-week (182-day) in-life mouse safety and unwanted-growth watch on the exact human clinical product — kept 100% intact in our baseline model, with zero primates used anywhere in OpenIslet.',
     stopRule: 'Zero early-start overlap if regulators decline or cleanrooms are full, and zero human dosing until the final 26-week mouse pathology report lands clean.',
     science: [
-      'Same-MCB overlap identity (v4_receipts.json & s10_rederivations.json): 17.00 wk bank span minus 4.00 wk vial banking minus representative coated-lot manufacture (60 d = 8.57 wk at baseline: 42 d differentiation + 8 d washout/OCR + 10 d coating & pre-dose sterility release = 4.43 wk overlap; 42 d = 6.00 wk if the entire matching lot is ready in 42 d = 7.00 wk overlap; 50 d = 7.14 wk without coating hold = 5.86 wk).',
-      'Upstream human kill-filters & nonclinical trajectory: HESI CT-TRACS multisite ddPCR (Yasuda et al. PMID 39120125: ~3 per million in shared spiked cardiomyocyte RNA, 10 per million / 1 in 100,000 in site-prepared samples) alongside MACS-enriched culture validation (Watanabe et al. PMID 32978066: 0.00002% / 1 in 5 million in spiked reference cells; islet-specific recovery must be established empirically) + 3e8-opportunity human clonogenic dishes inspect far more human cells than fit in an NSG mouse graft, cutting the ~18% r4 GLP restart risk today.',
+      'For the modelled 42-day matching batch, 17 weeks of bank checks minus 4 weeks for vials and 6 weeks for the batch leaves 7 weeks of possible overlap. A separate 60-day batch would leave 4.43 weeks. Neither overlap has been approved.',
+      'Upstream human kill-filters & nonclinical trajectory: HESI CT-TRACS multisite ddPCR (Yasuda et al. PMID 39120125: ~3 per million in shared spiked cardiomyocyte RNA, 10 per million / 1 in 100,000 in site-prepared samples) alongside MACS-enriched culture validation (Watanabe et al. PMID 32978066: 0.00002% / 1 in 5 million in spiked reference cells; islet-specific recovery must be established empirically). These results do not estimate schedule effects. The r3 input is 0.12 on each modelled overlap path, with no comparison against starting later. The r4 input is 0.18 for a GLP comparability or bridging delay. It does not require a full restart.',
     ],
   },
   {
@@ -288,8 +290,8 @@ export const timelineStages: readonly TimelineStageRow[] = [
       'Full regulator sign-off, real-time batch stability, loaded Day-0 sleeve oxygen at or above 8 mmHg, and clean recipient blood checks. Because blood tubes cannot see immune memory tucked inside deep lymph nodes, a small removable patch always comes first.',
     stopRule: 'Never load living cells into any sleeve whose loaded Day-0 oxygen reading falls below 8 mmHg, and cancel any pre-work credit invalidated by regulator feedback.',
     science: [
-      'Why unloaded Day-0 optodes fail (artifacts-sonnet/receipts/s1_o2_stack_gap_budget.json, gate G-03): an empty cell-free sleeve has zero O2 consumption, reading 40.0 mmHg behind both a healthy 15 µm scar and a failing 45 µm scar (0 mmHg difference unloaded, whereas under 1.15x–1.30x oxygen-sink load a thick 45 µm scar exhausts available luminal oxygen down toward zero while a 15 µm layer stays comfortably above 8 mmHg). A calibrated oxygen-sink plug + 4-electrode impedance gap gauge (dR/R = dg/g, median gap <= 10 µm, G-02) makes Day 0 discriminative.',
-      'Non-overlapping 25–50 mL blood ledger (v4_receipts.json): Phase A uses 5–10 mL whole blood (GPRP thrombin-preserving PMC8428748 / PMID 34380648 vs lepirudin PMID 12176911 + compstatin PMID 35570131 across >=299 [353–658 ICC] IIP-0020 human-cuff clusters); Phase B uses 20–40 mL for 72-h direct + 7-d expanded recall calibrated by TCR spike-ins f_95(s) (1.07e-7–4.99e-7 at s = 0.50; 5.35e-7–2.50e-6 at s = 0.10; PLN memory f_blood = 0 has P_miss = 1.0).',
+      'Why unloaded Day-0 optodes fail (archived calculation unavailable publicly, gate G-03): an empty cell-free sleeve has zero O2 consumption, reading 40.0 mmHg behind both a healthy 15 µm scar and a failing 45 µm scar (0 mmHg difference unloaded, whereas under 1.15x–1.30x oxygen-sink load a thick 45 µm scar exhausts available luminal oxygen down toward zero while a 15 µm layer stays comfortably above 8 mmHg). A calibrated oxygen-sink plug + 4-electrode impedance gap gauge (dR/R = dg/g, median gap <= 10 µm, G-02) makes Day 0 discriminative.',
+      'Non-overlapping 25–50 mL blood ledger (archived calculation unavailable publicly): Phase A uses 5–10 mL whole blood (GPRP thrombin-preserving PMC8428748 / PMID 34380648 vs lepirudin PMID 12176911 + compstatin PMID 35570131 across >=299 [353–658 ICC] IIP-0020 human-cuff clusters); Phase B uses 20–40 mL for 72-h direct + 7-d expanded recall calibrated by TCR spike-ins f_95(s) (1.07e-7–4.99e-7 at s = 0.50; 5.35e-7–2.50e-6 at s = 0.10; PLN memory f_blood = 0 has P_miss = 1.0).',
       'Regulatory route precision: early INTERACT / parallel scientific advice and Device/Biologics Master Files take ~75-day advice cycles off the critical path; statutory Platform Technology Designation (21 U.S.C. 356k) requires prior use in an approved product and is never assumed for Candidate 1.',
     ],
   },
@@ -307,8 +309,8 @@ export const timelineStages: readonly TimelineStageRow[] = [
       'Informed consent, staggered 3+3 implantation of a small removable test patch (only if regulators permit), and a full 60-day independent safety review after the last test patch before a single cell enters the adult expansion group.',
     stopRule: 'Pause immediately into a separate protocol review on any safety signal, and drop the DNA blood-tag layer if large-animal plasma DNA release falls below 2%.',
     science: [
-      'Staggered sentinel & seamless Phase 1/2 transition (verify_immunology_purge_and_schedule.py; FDA Adaptive Design Guidance / ICH E20): T_DSMB = max_i(T_implant,i + 60 d) + T_clean (4.5-mo base span inclusive of the 60-day hold). Pre-staging <= -150 °C cryo-intermediate lots (8-d thaw recovery + rapid release after Day-60 clearance) compresses the 2.5-mo post-DSMB manufacturing wait without touching the 60-d hold. Retrieval does not reverse prior immune sensitisation.',
-      'Rate-dependent barcoded cfDNA SNR physics (artifacts-sonnet/receipts/s3_cfdna_canary_snr.json, gate G-10): non-coding barcode in Design Y attB spacer (0 new peptides) cuts plasma detection floor 2.8–8.6x vs unmethylated INS (N_beta = 4.8e8, 3 L plasma, t_1/2 = 30 min, daily blood-draw assumption). Detecting 1%/d single-cartridge loss (59–229 d lead) requires a plasma DNA release fraction f >= 5.36% (vs f >= 22.3% plasma-release fraction for INS, a release parameter distinct from T-cell blood-sampling miss rates); at f = 2.0%, threshold is ~2.68%/d (at 3%/d, f >= 1.79% gives 19–76 d lead; at 10%/d, f >= 0.54% gives 5–22 d lead); quiet turnover (10^-5–3e-4/d) stays invisible.',
+      'Staggered sentinel & seamless Phase 1/2 transition (archived calculation unavailable publicly; FDA Adaptive Design Guidance / ICH E20): T_DSMB = max_i(T_implant,i + 60 d) + T_clean (4.5-mo base span inclusive of the 60-day hold). Pre-staging <= -150 °C cryo-intermediate lots (8-d thaw recovery + rapid release after Day-60 clearance) compresses the 2.5-mo post-DSMB manufacturing wait without touching the 60-d hold. Retrieval does not reverse prior immune sensitisation.',
+      'Rate-dependent barcoded cfDNA SNR physics (archived calculation unavailable publicly, gate G-10): non-coding barcode in Design Y attB spacer (0 new peptides) cuts plasma detection floor 2.8–8.6x vs unmethylated INS (N_beta = 4.8e8, 3 L plasma, t_1/2 = 30 min, daily blood-draw assumption). Detecting 1%/d single-cartridge loss (59–229 d lead) requires a plasma DNA release fraction f >= 5.36% (vs f >= 22.3% plasma-release fraction for INS, a release parameter distinct from T-cell blood-sampling miss rates); at f = 2.0%, threshold is ~2.68%/d (at 3%/d, f >= 1.79% gives 19–76 d lead; at 10%/d, f >= 0.54% gives 5–22 d lead); quiet turnover (10^-5–3e-4/d) stays invisible.',
       'Master Timeline anchor note: in OPENISLET-2026-2030-MASTER-TIMELINE.md, illustrative Month 1 = Nov 2026 aligns with the 48.0-mo sequential reference row; /future anchors at arbitrary partner Month 0 and makes zero calendar-year predictions.',
     ],
   },
@@ -401,8 +403,8 @@ export const horizon2Items: readonly HorizonItem[] = [
 ] as const;
 
 export const horizon2ScienceDrawer: readonly string[] = [
-  'Why flat-tangent hydrogel contact failed 2D FVM (artifacts-sonnet/receipts/s2_unit_cell_o2_fvm.json, F-01): an 80 µm cluster merely tangent to a breathable wall inside standard hydrogel (K_gel = 1.26e-12) leaves 28.9% (base) to 67.2% (1.30x snapback) of cluster volume <5 mmHg. Recessing >=40 µm into high-K silicone micro-wells drops <5 mmHg volume to 0.0% at 0–10 µm clean water (p_min = 8.3 mmHg at 0 µm; 5.82 mmHg at 10 µm; 1.94% <5 mmHg at 15 µm water; 14.93% <5 mmHg at 10 µm fouled fluid), while ~20% hydrophilic windows keep exponential insulin release time constant tau = 10.7 s (t50 = 7.4 s <= 20 s gate G-04, <0.1 mmHg O2 drop).',
-  'Keyhole strip kinematics, gap budget & acute iEOG contingency (receipts s1 & transport_results.json, F-02/F-07): rigid 9.1 x 9.1 cm tiles (29.7 mm rolled OD) cannot pass a 12 mm port; 2–3 cm strips roll to 7.1–10.3 mm OD (7.9–11.8% bend strain, 14.6–20.8% rib occlusion across ~3.3M <=80 µm clusters at 142 µm pitch — a spec shift from Islet-1 <=120 µm). Sliding gap must stay <=10 µm in clean saline (G-02) or use continuous liquid PFC (53x saline O2 conductance, 0.105 mmHg drop at 20 µm, gated on 12-mo zero-egress at 200 mmHg cycling, G-05). Optional Day 0–7 vapour-fed PEM iEOG contingency (11.61–13.36 mA, 132–152 mL/d H2) requires a 4–11 mmHg Laplace condensation guard and >13.36 mA O2 back-diffusion margin.',
+  'Why flat-tangent hydrogel contact failed 2D FVM (archived calculation unavailable publicly, F-01): an 80 µm cluster merely tangent to a breathable wall inside standard hydrogel (K_gel = 1.26e-12) leaves 28.9% (base) to 67.2% (1.30x snapback) of cluster volume <5 mmHg. Recessing >=40 µm into high-K silicone micro-wells drops <5 mmHg volume to 0.0% at 0–10 µm clean water (p_min = 8.3 mmHg at 0 µm; 5.82 mmHg at 10 µm; 1.94% <5 mmHg at 15 µm water; 14.93% <5 mmHg at 10 µm fouled fluid), while ~20% hydrophilic windows keep exponential insulin release time constant tau = 10.7 s (t50 = 7.4 s <= 20 s gate G-04, <0.1 mmHg O2 drop).',
+  'Keyhole strip kinematics, gap budget & acute iEOG contingency (archived calculation unavailable publicly, F-02/F-07): rigid 9.1 x 9.1 cm tiles (29.7 mm rolled OD) cannot pass a 12 mm port; 2–3 cm strips roll to 7.1–10.3 mm OD (7.9–11.8% bend strain, 14.6–20.8% rib occlusion across ~3.3M <=80 µm clusters at 142 µm pitch — a spec shift from Islet-1 <=120 µm). Sliding gap must stay <=10 µm in clean saline (G-02) or use continuous liquid PFC (53x saline O2 conductance, 0.105 mmHg drop at 20 µm, gated on 12-mo zero-egress at 200 mmHg cycling, G-05). Optional Day 0–7 vapour-fed PEM iEOG contingency (11.61–13.36 mA, 132–152 mL/d H2) requires a 4–11 mmHg Laplace condensation guard and >13.36 mA O2 back-diffusion margin.',
   'Illustrative mass-scaling geometry & innervation gates (not a clinical paediatric dose): 4,000–8,000 IEQ/kg at 25 kg corresponds to 83.3–166.7 cm² gross area (~1–2 modular units vs 416.67 cm² adult gross; passive 548.39 cm² rescue exceeds the 420 cm² adult omental ceiling). Paediatric anatomy, oxygen supply, and SC-islet potency per IEQ are unmeasured. Sympathetic NGF/GDNF innervation cues (Rodriguez-Diaz et al. PMID 21723503) require ADRA2A-reversible t50 <= 3.0 min shut-off with preserved pO2 >= 15 mmHg.',
   'Viral, NK & 50-year durability bounds: CMV beta-cell susceptibility (PMID 22158077), granule-localised CAR-SIV proinsulin-processing check before any CXADR edit (PMID 30074059), IIP-0022 split Track-2 B-SCT KIR (upper95 <= 8%) vs held HLA-G1 NK gates, and 50-year system framing via modular strip swaps/click-refresh (passive 90% 50-yr retention would require t_1/2 >= 328.9 yr, s10).',
 ] as const;
@@ -421,7 +423,7 @@ export const horizon3Padlocks: readonly HorizonPadlock[] = [
     stopRule: 'Hold unless local human-organ selectivity and paired liver-comparison studies reach >=100:1 pancreas-to-liver targeting with digestive enzymes below 3x baseline.',
     pmid: '37252614',
     science: [
-      'Detargeting & AND-gate arithmetic (artifacts-sonnet/receipts/s9_horizon3_arithmetic.json, gate G-15; normothermic perfused human pancreas Parmentier et al. PMID 37252614): under the 100–1,000:1 IV liver-uptake planning assumption, keeping liver expression <=1% of pancreas needs 10^4–10^5x detargeting after IV delivery vs 10^2–10^3x via retrograde intra-ductal infusion (1–10:1; single-organ perfusion measures intra-pancreatic selectivity while pancreas-to-liver ratios require paired liver comparison). Short-half-life non-persistent ADAR/miRNA AND-gates (P_harm = 10^-3) relax combined two-gate leakage 1,000x (10^-10 -> 10^-7 at N_off = 10^10), corresponding to ~31.6x (sqrt(1,000)) relaxation per independent gate under independence (1.0e-5 -> 3.2e-4 per gate).',
+      'Detargeting & AND-gate arithmetic (archived calculation unavailable publicly, gate G-15; normothermic perfused human pancreas Parmentier et al. PMID 37252614): under the 100–1,000:1 IV liver-uptake planning assumption, keeping liver expression <=1% of pancreas needs 10^4–10^5x detargeting after IV delivery vs 10^2–10^3x via retrograde intra-ductal infusion (1–10:1; single-organ perfusion measures intra-pancreatic selectivity while pancreas-to-liver ratios require paired liver comparison). Short-half-life non-persistent ADAR/miRNA AND-gates (P_harm = 10^-3) relax combined two-gate leakage 1,000x (10^-10 -> 10^-7 at N_off = 10^10), corresponding to ~31.6x (sqrt(1,000)) relaxation per independent gate under independence (1.0e-5 -> 3.2e-4 per gate).',
     ],
   },
   {
@@ -452,7 +454,7 @@ export const horizon3Padlocks: readonly HorizonPadlock[] = [
     stopRule: 'Hold unless human tissue reaches >=5% mature working beta-like cells with zero cells left behind on removal.',
     pmid: '40650727',
     science: [
-      'Quantitative substrate deficit & imaging calibration (artifacts-sonnet/receipts/s9_horizon3_arithmetic.json, gate G-14 + Missima et al. PMID 40650727: 53.2 vs 87.4 mL [~39% smaller] in 135 established T1D vs 61 controls, plus 15 pre-diagnosis = 150 T1D scans; mouse exocrine conversion Zhou et al. PMID 18754011; progenitor/alpha conversion Matsuoka et al. PMID 28223284; human donor alpha conversion Furuyama et al. PMID 30760930; exendin PET validation Jansen et al. PMID 39405026 & Sakaki et al. PMID 41814494): restoring 4.8e8 beta cells in a 50 g T1D pancreas requires converting 2.4–9.6% (central 4.8% at 2e8 cells/g) of exocrine cells — or 0.94–16.0% across the 3.0e8–8.0e8 x 50–80 g grid — vs ~0.183% naive midpoint (~26.2x short).',
+      'Quantitative substrate deficit & imaging calibration (archived calculation unavailable publicly, gate G-14 + Missima et al. PMID 40650727: 53.2 vs 87.4 mL [~39% smaller] in 135 established T1D vs 61 controls, plus 15 pre-diagnosis = 150 T1D scans; mouse exocrine conversion Zhou et al. PMID 18754011; progenitor/alpha conversion Matsuoka et al. PMID 28223284; human donor alpha conversion Furuyama et al. PMID 30760930; exendin PET validation Jansen et al. PMID 39405026 & Sakaki et al. PMID 41814494): restoring 4.8e8 beta cells in a 50 g T1D pancreas requires converting 2.4–9.6% (central 4.8% at 2e8 cells/g) of exocrine cells — or 0.94–16.0% across the 3.0e8–8.0e8 x 50–80 g grid — vs ~0.183% naive midpoint (~26.2x short).',
     ],
   },
 ] as const;
@@ -473,7 +475,7 @@ export const failureModes: readonly FailureModeCard[] = [
       'Seat <=80 µm clusters halfway (>=40 µm deep) inside breathable silicone micro-cups paired with ~20% water-loving insulin windows, then check in a full 3D oxygen model.',
     stopThreshold: 'Hold if >=1% of cell volume drops below 5 mmHg after a meal in a full 3D model.',
     science: [
-      'Receipts s2 & v4_receipts.json (gates G-01, G-04): 40 µm silicone-well recess drops snapback <5 mmHg cluster volume from 67.2% to 0.0% (p_min = 8.3 mmHg at 0 µm gap); ~20% hydrophilic window area gives exponential release time constant tau = 10.7 s (t50 = 7.4 s <= 20 s) with <0.1 mmHg O2 drop.',
+      'archived calculation unavailable publicly (gates G-01, G-04): 40 µm silicone-well recess drops snapback <5 mmHg cluster volume from 67.2% to 0.0% (p_min = 8.3 mmHg at 0 µm gap); ~20% hydrophilic window area gives exponential release time constant tau = 10.7 s (t50 = 7.4 s <= 20 s) with <0.1 mmHg O2 drop.',
     ],
   },
   {
@@ -491,7 +493,7 @@ export const failureModes: readonly FailureModeCard[] = [
       'Keep 2–3 cm keyhole strips flat and hold the clean watery gap <=10 µm, or cushion the gap with a thin oxygen-carrying liquid-PFC film.',
     stopThreshold: 'Hold if median watery gap exceeds 10 µm or any oxygen-carrying liquid film leaks over 12 months.',
     science: [
-      'Receipts s1 & s2 (gates G-02, G-05): at 1.30x snapback, a 20 µm gap loses 5.58 mmHg in clean saline and 11.16 mmHg in protein-fouled fluid (14.93% <5 mmHg at 10 µm fouled; 1.94% <5 mmHg at 15 µm clean saline in 40 µm wells) vs 0.105 mmHg for continuous liquid PFC retained behind <=1 µm pores (80 kPa Laplace barrier vs 26.7 kPa cough spike).',
+      'Archived calculations unavailable publicly (gates G-02, G-05): at 1.30x snapback, a 20 µm gap loses 5.58 mmHg in clean saline and 11.16 mmHg in protein-fouled fluid (14.93% <5 mmHg at 10 µm fouled; 1.94% <5 mmHg at 15 µm clean saline in 40 µm wells) vs 0.105 mmHg for continuous liquid PFC retained behind <=1 µm pores (80 kPa Laplace barrier vs 26.7 kPa cough spike).',
     ],
   },
   {
@@ -509,7 +511,7 @@ export const failureModes: readonly FailureModeCard[] = [
       'Slide in a calibrated oxygen-consuming test plug + electrical gap gauge on Day 0 to test under real load, leave rib edges cell-free, and test 90-day animal retrieval.',
     stopThreshold: 'Never load living cells if loaded Day-0 sleeve oxygen falls below 8 mmHg.',
     science: [
-      'Receipts s1 & transport_results.json (gate G-03): unloaded sensor difference (15 vs 45 µm scar) = 0.0 mmHg; under 1.15x–1.30x oxygen-sink load, a thick 45 µm scar exhausts available luminal oxygen down toward zero while a 15 µm layer stays comfortably above 8 mmHg; 4-electrode gap conductance G = sigma*A/g gives 5% signal per 1 µm at 20 µm.',
+      'archived calculation unavailable publicly (gate G-03): unloaded sensor difference (15 vs 45 µm scar) = 0.0 mmHg; under 1.15x–1.30x oxygen-sink load, a thick 45 µm scar exhausts available luminal oxygen down toward zero while a 15 µm layer stays comfortably above 8 mmHg; 4-electrode gap conductance G = sigma*A/g gives 5% signal per 1 µm at 20 µm.',
     ],
   },
   {
@@ -527,7 +529,7 @@ export const failureModes: readonly FailureModeCard[] = [
       'Use a split 25–50 mL spike-calibrated blood check AND always start with a small removable test patch.',
     stopThreshold: 'Drop rare-clone blood claims if spike-in assay sensitivity falls below 0.25.',
     science: [
-      'v4_receipts.json & s10_rederivations.json: f_95(s) = 2.9957/(N*s); at 5 mL conservative yield (6.0e5 T/mL), blood-sampling miss probability is 22.3% at s = 0.50, 30.1% at s = 0.40, and ~47.2% at the s = 0.25 stop floor (a T-cell sampling probability distinct from the INS cfDNA plasma-release parameter in Step 6); PLN f_blood = 0 -> P_miss = 1.0.',
+      'archived calculation unavailable publiclyarchived calculation unavailable publicly: f_95(s) = 2.9957/(N*s); at 5 mL conservative yield (6.0e5 T/mL), blood-sampling miss probability is 22.3% at s = 0.50, 30.1% at s = 0.40, and ~47.2% at the s = 0.25 stop floor (a T-cell sampling probability distinct from the INS cfDNA plasma-release parameter in Step 6); PLN f_blood = 0 -> P_miss = 1.0.',
     ],
   },
   {
@@ -544,7 +546,7 @@ export const failureModes: readonly FailureModeCard[] = [
       'Keep physical sorting primary until tandem two-stage microRNA logic switches (positive tag + orthogonal mature-islet-protected clearance) prove <1-in-100-million purity with independent safety pathways.',
     stopThreshold: 'Reject multi-barrier multiplication if escapers from barrier one survive barrier two above 1 in 10,000.',
     science: [
-      'biostat_results.json & s8 (gate G-12; Tsujisaka et al. PMID 35688152): q_neg(u, eps) = u + (1-u)*eps >= u; applied strictly pre-vascular co-culture (before mixing miR-375-negative iECs/pericytes) and paired with explicit SC-EC depletion (CD49a+ sort or TPH1/SLC18A1-ON switch, avoiding 8.3–9.6% miR-375+ SC-EC escape), tandem >=2-stage miR-302/367-OFF positive selection (eps_sel <= 10^-4) + orthogonal miR-375-repressed clearance reaches f_post = 6.57e-9 <= 10^-8; certification requires >=3e4 first-barrier escapers challenged (beta <= 10^-4).',
+      'archived calculation unavailable publicly (gate G-12; Tsujisaka et al. PMID 35688152): q_neg(u, eps) = u + (1-u)*eps >= u; applied strictly pre-vascular co-culture (before mixing miR-375-negative iECs/pericytes) and paired with explicit SC-EC depletion (CD49a+ sort or TPH1/SLC18A1-ON switch, avoiding 8.3–9.6% miR-375+ SC-EC escape), tandem >=2-stage miR-302/367-OFF positive selection (eps_sel <= 10^-4) + orthogonal miR-375-repressed clearance reaches f_post = 6.57e-9 <= 10^-8; certification requires >=3e4 first-barrier escapers challenged (beta <= 10^-4).',
     ],
   },
   {
@@ -561,7 +563,7 @@ export const failureModes: readonly FailureModeCard[] = [
       'Test substoichiometric BRICHOS helper proteins and refreshable coatings head-to-head against internal ITM2B expression alongside replaceable strips.',
     stopThreshold: 'Drop if coating fails to beat uncoated gel on fibril seeding, >=95% monomer washout, and inflammation over 60 days.',
     science: [
-      'transport_results.json (PMIDs 29507232, 40035576): 5.30 nmol monolayer vs 2.39–11.95 nmol/d co-secreted hIAPP -> 0.44–2.22 d 1:1 saturation if the coating captures every secreted molecule; 50-yr 90% passive retention requires t_1/2 >= 328.9 yr, framing 50-yr durability as a modular strip-refresh target.',
+      'archived calculation unavailable publicly (PMIDs 29507232, 40035576): 5.30 nmol monolayer vs 2.39–11.95 nmol/d co-secreted hIAPP -> 0.44–2.22 d 1:1 saturation if the coating captures every secreted molecule; 50-yr 90% passive retention requires t_1/2 >= 328.9 yr, framing 50-yr durability as a modular strip-refresh target.',
     ],
   },
   {
@@ -578,7 +580,7 @@ export const failureModes: readonly FailureModeCard[] = [
       'Start sensors in watch-only mode until 59–80 runs per group show zero false discards observed, include the exact freeze-thaw inside the 84-day check, and run ~750-cell competitive mixes.',
     stopThreshold: 'Zero scheduling credit if thawing gives switch-silenced cells more than a 1.2x survival edge.',
     science: [
-      'Receipts biostat_results.json & s4 (gates G-07..G-09): replacing an early Day-7/14 rule with two-stage Day-14 Z + Day-21 logit-slope cuts false prunes 93.12% -> 1.37% in ordinary batches and 99.99% -> 3.36% in slow/variable healthy batches (gated on zero false discards observed across >=59 / 72 / 80 successful runs per group); two thaws at 2x survival edge give 4x odds enrichment (8x with one week of selective post-thaw growth); 1:1 mix (~750 cells/arm) resolves R = 1.2.',
+      'archived calculation unavailable publicly (gates G-07..G-09): replacing an early Day-7/14 rule with two-stage Day-14 Z + Day-21 logit-slope cuts false prunes 93.12% -> 1.37% in ordinary batches and 99.99% -> 3.36% in slow/variable healthy batches (gated on zero false discards observed across >=59 / 72 / 80 successful runs per group); two thaws at 2x survival edge give 4x odds enrichment (8x with one week of selective post-thaw growth); 1:1 mix (~750 cells/arm) resolves R = 1.2.',
     ],
   },
   {
@@ -589,13 +591,13 @@ export const failureModes: readonly FailureModeCard[] = [
     evidenceClass: 'Computed',
     shortcut: 'Subtract the entire 17–18 week cell-bank testing phase from the 26-week mouse study on paper.',
     finding:
-      'Freezing bank vials (4 weeks) and growing, washing, coating, and releasing a matching test lot (8.6 weeks at baseline 60 days, or 6.0 weeks if the entire matching lot finishes in 42 days) take 10–12.6 weeks before Day-0 mouse dosing — leaving ~4.4–7.0 weeks of true overlap (while bigger savings come from running clinical lot freezing and rolling review alongside the 26-week watch).',
+      'The 42-day scenario allows four weeks for vials and six weeks for the matching batch. That leaves seven weeks of possible overlap with a 17-week check.',
     doesNotProve: 'Paper calendar overlap does not erase cleanroom queues if a late bank check fails.',
     instead:
-      'Book only 4.4–7.0 weeks of at-risk start overlap, parallelize downstream human batch freezing alongside the 26-week watch, and keep restart room.',
+      'Keep the full safety checks and leave time to repeat work if bank checks fail.',
     stopThreshold: 'Zero early-start weeks credited without regulator agreement and backup cleanroom capacity.',
     science: [
-      'v4_receipts.json & s10: 17.00 - 4.00 - 8.57 = 4.43 wk at baseline 60-d lot (42 d diff + 8 d washout/OCR + 10 d coating & pre-dose release); 7.00 wk assumes the entire matching coated lot is ready in 42 d (6.00 wk).',
+      'The timing model uses 17 − 4 − 6 = 7 weeks. With a separate 60-day batch assumption, the overlap would be 17 − 4 − 60/7 = 4.43 weeks.',
     ],
   },
 ] as const;
@@ -609,7 +611,7 @@ export const ruledOutByPhysics: readonly RuledOutPhysicsCard[] = [
     whyRuledOut:
       'Even a tiny 0.4 cm³ neodymium magnet hits 0.6–1.2 N·m of peak wrenching torque (20–41x gravity) inside a standard 1.5–3 T clinical MRI scanner.',
     instead: 'Use non-magnetic PEEK polymer or nitinol mechanical clips.',
-    receiptRef: 'artifacts-sonnet/receipts/s7_abort_switch_physics.json',
+    availability: 'Archived calculation unavailable publicly.',
   },
   {
     ...UNBUILT,
@@ -619,7 +621,7 @@ export const ruledOutByPhysics: readonly RuledOutPhysicsCard[] = [
     whyRuledOut:
       'High-voltage pulses across a 100 cm², 200 µm-gap strip exceed safe electrode limits by 2–45x (with up to a 73 K no-cooling upper-bound heat jump) and leave dead cell debris trapped inside.',
     instead: 'Spot the stressed strip via its DNA blood tag and slide it out coolly.',
-    receiptRef: 'artifacts-sonnet/receipts/s7_abort_switch_physics.json',
+    availability: 'Archived calculation unavailable publicly.',
   },
   {
     ...UNBUILT,
@@ -629,7 +631,7 @@ export const ruledOutByPhysics: readonly RuledOutPhysicsCard[] = [
     whyRuledOut:
       'Holding 50 °C for two minutes sends a millimetre-wide heat wave into the outer sleeve, injuring the very capillaries the sleeve was built to protect.',
     instead: 'Keep the blood-vessel sleeve cool and slide out only the inner strip.',
-    receiptRef: 'artifacts-sonnet/receipts/s7_abort_switch_physics.json',
+    availability: 'Archived calculation unavailable publicly.',
   },
   {
     ...UNBUILT,
@@ -639,22 +641,22 @@ export const ruledOutByPhysics: readonly RuledOutPhysicsCard[] = [
     whyRuledOut:
       'Capillary suction pressure (2.5–25 kPa) across a 5–50 µm gap exceeds soft islet stiffness by up to 50x, while lifting straight off would fight 267–1,013 N of pull.',
     instead: 'Rest mechanical load on silicone cup rims and slide sideways on a thin liquid film.',
-    receiptRef: 'artifacts-sonnet/receipts/s1_o2_stack_gap_budget.json',
+    availability: 'Archived calculation unavailable publicly.',
   },
   {
     ...UNBUILT,
     id: 'ro-998-prob',
     title: '"99.8% finished within 48 months" schedule claim',
-    verdictNumber: '~9x jump in >48-month runs',
+    verdictNumber: '9.10 times as many runs over 48 months',
     whyRuledOut:
-      'Treating lab steps like independent coin flips hid shared cell-line and cleanroom delays, which lift >48-month runs from 0.44% to 3.98%.',
+      'In the 42-day scenario, the number taking more than 48 months rose from 175 to 1,593 per 40,000 simulations (0.44% to 3.98%) when delays shared a cause.',
     instead: 'Retire completion-probability claims; show shared-cause ranges and explore closed isolator steps to decouple room queues.',
-    receiptRef: 'artifacts-sonnet/receipts/s5_schedule_tail_probe.json',
+    availability: 'Archived calculation unavailable publicly.',
   },
 ] as const;
 
 export const clinicalContextSidebar: readonly string[] = [
-  'Since 2025, independent research groups have reported encouraging early human milestones: stem-cell-derived islets restoring insulin production under full anti-rejection drugs (zimislecel phase 1–2 in 14 participants, PMID 40544428; phase 3 NCT04786262 ongoing) and a low safety dose of genetically cloaked donor islets surviving over a year in one participant without anti-rejection drugs (UP421 12-week report PMID 40757665 and 14-month follow-up PMID 42430558; pilot study NCT06239636). Meanwhile, development of an unedited macro-encapsulation device (VX-264, NCT05791201) stopped in 2025 after falling short on insulin output while participant follow-up continued — underscoring why implant transport cannot be left to guesswork even when the exact trial bottleneck remains open.',
+  'Since 2025, independent research groups have reported encouraging early human milestones: stem-cell-derived islets restoring insulin production under full anti-rejection drugs (zimislecel phase 1–2 in 14 participants, PMID 40544428; phase 3 NCT04786262 ongoing) and a low safety dose of genetically cloaked donor islets surviving over a year in one participant without anti-rejection drugs (UP421 12-week report PMID 40757665 and 14-month follow-up PMID 42430558; pilot study NCT06239636). On 28 March 2025 Vertex said it would not advance VX-264 after Part B missed its day 90 target for stimulated C-peptide, a marker of insulin production. No single cause was established. On 9 October 2026 the trial register (NCT05791201) listed seven participants and the study as active, not recruiting.',
   'Those studies belong to independent teams and do not test OpenIslet’s designs. OpenIslet remains at Stage 0 on paper and in computer models, uses zero primates, and requires dedicated wet-lab, nonclinical, and regulatory proof for every proposal on this page.',
 ] as const;
 
@@ -799,12 +801,12 @@ export const pageCopy = {
       heading: 'Can we cut a year of idle waiting around lab and animal tests while keeping every safety check in full?',
       paragraphsBeforeFigure: [
         'Even if AI and laboratory robots work through every night, two clocks are never rushed. The first is a cell’s internal **biological clock**: turning a stem cell into a steady, adult-like beta cell means replacing nearly its entire working set of proteins, which physically takes weeks. The second is the **safety clock**: we watch the cells for 84 days after growth to see whether any survive the safety switch, follow mice for a full 26 weeks against unwanted growth, and hold for 60 full days after a small removable test patch in the first volunteers so an independent board can check every reading.',
-        'Where years vanish in traditional medicine is in the **idle waiting queued up around those checks** — building DNA templates one after another instead of concurrently in cloud labs **ahead of Month 0**, waiting to grow human clinical vials until animal tests end, or re-writing trial paperwork from scratch between cohorts. In our six-stage model below (counted from **Month 0**, the day a partner lab starts), preparing early already cuts the model’s total time from **about 48–50 months down to about 38 months (likely 35 to 45)** by shrinking the grey waiting between checks — while every green safety bar stays 100% locked.',
+        'If a lab books time and prepares paperwork early, it may spend less time waiting. From the day the lab starts, the model gives **about 48–50 months** for sequential work and **about 38 months** for early preparation with a 42-day batch. These estimates assume the project reaches a first later-stage result.',
       ],
       paragraphsAfterFigure: [
-        '**Why the middle option shows a 35-to-45-month range — and how frontier tools push closer to the ~33-month no-repeat case:** Real steps share donor cell lines and cleanrooms, so setbacks arrive in bunches rather than polite coin flips (our own math threw out an early "99.8% under 48 months" claim once shared bottlenecks were counted). Exploring **closed, automated isolator pods** aims to stop one delayed batch from blocking the next room slot. Beyond that, new discoveries are opening two concrete ways to squeeze remaining dead air as we reach each stage:',
+        '**Why does the range span 34.5–44.8 months?** A problem with one batch could delay several steps. The model allows for these shared delays. The same plan takes about 33.4 months with no repeats.',
         '**1. Single-pass zero-break gene installation & smart-RNA purification (Steps 1–3):** Instead of editing genes one cut at a time over four to five months, pairing prime editing with evolved or RNA-guided recombinases ([[Pandey et al., Nat. Biomed. Eng. 2025|https://pubmed.ncbi.nlm.nih.gov/38858586/]]; [[Pelea et al., Science 2026|https://pubmed.ncbi.nlm.nih.gov/41642947/]]) aims to drop an entire protective cloak into a pre-checked landing pad in **one gentle ~6–9 week pass** without snapping both DNA strands. At harvest, building on microRNA-sensing RNA switches paired with magnetic sorting to enrich pancreatic precursors ([[Tsujisaka et al., Stem Cell Reports 2022|https://pubmed.ncbi.nlm.nih.gov/35688152/]]), we propose testing two-stage smart-RNA logic for whole-tank clearance without cell-by-cell sorting, while one-day rapid microbial checks ([[Kang et al., Nat. Biomed. Eng. 2026|https://pubmed.ncbi.nlm.nih.gov/41034515/]]) aim to shrink two-week release holds where regulators accept product suitability.',
-        '**2. Surrounding the 26-week mouse study from before and alongside (Steps 4–6, zero primates):** OpenIslet **never uses primates**. *Before* Day 0 of the mouse study, sensitive purity screens — multisite droplet PCR detecting ~3 to 10 stray stem cells per million in spiked heart-cell samples ([[Yasuda et al., 2024|https://pubmed.ncbi.nlm.nih.gov/39120125/]]) alongside magnetic-enrichment culture assays validated down to **1 in 5 million** in reference cells ([[Watanabe et al., 2021|https://pubmed.ncbi.nlm.nih.gov/32978066/]]) — plus 50-donor human blood chips aim to filter out flawed batches before animal dosing starts (once islet-specific sensitivity is verified). *Alongside* the 26-week mouse watch, frozen pause-points let labs manufacture, test, and deep-freeze the human clinical batch, open early rolling regulator review (with the strict lock that **zero cells enter a volunteer until full 26-week mouse pathology lands clean**), pre-book digital slide pathology, and run **observational glucose tracking before anyone receives study cells** so baseline data is ready on Day 1. After the 60-day human patch review, a **single seamless Phase 1/2 protocol** with pre-frozen vials trims another six to eight weeks of post-review waiting.',
+        '**What could delay the work?** The model assumes every overlapping start has a 12% chance of needing another attempt. It also allows an 18% chance of a delay while teams check whether earlier safety findings still apply. Neither figure is a measured benefit. The full 26-week safety watch and the review after the last small patch still apply.',
       ],
       edgeCallout:
         '**Predicting the next shift in animal testing (without cutting safety):** Our baseline chart locks the complete 26-week mouse watch because no responsible first-in-human stem-cell team assumes regulators will waive it today. Yet a single mouse physically holds **less than 1% of an adult human dose**. As regulators adopt 2025–2026 human-relevant nonclinical rules, the *only* way an animal step ever shrinks in future cycles is when testing **hundreds of millions of human cells directly** — via single-molecule DNA sensors, 300-million-cell dish tests, AI pathology, and human organ-chips alongside shorter targeted animal confirmation — proves **strictly sharper** at catching rare rogue cells than a 26-week mouse.',
@@ -825,13 +827,13 @@ export const pageCopy = {
       heading: 'Can we test the AI’s predictions on living islets, grow healthier cells faster, and freeze finished batches ready for when they are needed?',
       paragraphs: [
         'Before changing a single letter of DNA in today’s [[Islet-1 blueprint|/blueprint]], four practical living-islet, incubator, and banking upgrades are candidates we actively want partner and robotic labs to test on Version 1. Their goal is simple: close the loop between computer predictions and living human islets, waste fewer batches, sharpen how cleanly the cells behave, and untie a person’s surgery date from a live six-week incubator timer.',
-        'First, we want to **test the AI’s oxygen predictions directly on living islets** inside Step 1 without adding another roadmap stage ([[IIP-0025|/contributions#iip-0025]]). At Stage 0, we benchmark the transport model on published human-islet data ([[Suszynski et al., 2012|https://pubmed.ncbi.nlm.nih.gov/21693022/]]; [[Balboa et al., Nat. Biotechnol. 2022|https://pubmed.ncbi.nlm.nih.gov/35241836/]]) and record its prediction for **80 µm versus 100 µm clusters** before a dish is touched. Next, a partner lab checks that an automated islet chip gives consistent insulin readings within ±20% of the standard bench assay. Then the robotic bench tests whether smaller clusters actually deliver **more insulin per starting cell** under oxygen stress (since forming nearly twice as many smaller clusters can lose cells during aggregation) and whether they respond promptly when glucose rises and shut off within 3 minutes when glucose drops. That closes the loop: the model makes a prediction, the lab tests it, the result informs the next comparison, and the revised prediction is confirmed on a **fresh batch**.',
+        'First, we want to **test the AI’s oxygen predictions directly on living islets** inside Step 1 without adding another roadmap stage ([[IIP-0025|/contributions#iip-0025]]). At Stage 0, we compare our calculations with a finite-element model calibrated with experimental data ([[Buchwald, 2011|https://pubmed.ncbi.nlm.nih.gov/21693022/]]) and published islet data ([[Balboa et al., 2022|https://pubmed.ncbi.nlm.nih.gov/35241836/]]). We record our own prediction for **80 µm versus 100 µm clusters** before a dish is touched. Next, a partner lab checks that an automated islet chip gives consistent insulin readings within ±20% of the standard bench assay. Then the robotic bench tests whether smaller clusters actually deliver **more insulin per starting cell** under oxygen stress (since forming nearly twice as many smaller clusters can lose cells during aggregation) and whether they respond promptly when glucose rises and shut off within 3 minutes when glucose drops. That closes the loop: the model makes a prediction, the lab tests it, the result informs the next comparison, and the revised prediction is confirmed on a **fresh batch**.',
         'Inside a healthy body, islets also never sit in unchanging soup; they ride 24-hour waves of meals, fasting, and sleep hormones. Daily feeding and fasting cues in lab bioreactors helped lab-grown islets respond more like adult islets and release less insulin when blood sugar is low ([[Alvarez-Dominguez et al., Cell Stem Cell 2020|https://pubmed.ncbi.nlm.nih.gov/31839570/]]), building on maturation benchmarks in [[Balboa et al., Nat. Biotechnol. 2022|https://pubmed.ncbi.nlm.nih.gov/35241836/]]. We want to see whether an automated tank can do the same, hit our 3-minute shut-off target, and eventually trim six-week batch loops toward ~20–25 days without cell stress (while booking zero days of shortcut on Bank 1). Beside the tank, gentle label-free cameras and real-time single-islet secretion sensors ([[Zitzmann et al., 2026|https://pubmed.ncbi.nlm.nih.gov/42054864/]]; [[Sensors 2026|https://pubmed.ncbi.nlm.nih.gov/42197878/]]) start in "watch-only" mode so future AI can learn early signs of drift — and once validated across 59 to 80 runs per group with zero false discards observed, our simulated **two-stage Day-14 and Day-21 slope check** cuts mistaken stops of healthy runs from **93.1% down to 1.4%** while catching **99.7%** of simulated dead-end runs roughly three weeks early.',
         'Right beside the incubator sit two banking upgrades. Qualifying a **deep-freeze pause point (−150 °C or colder)** means clinical batches can be grown, tested, and stored safely in the freezer *while* mouse and regulator reviews finish — provided lab mixes prove thawing never gives rare safety-switch-silenced cells an unfair survival edge. And qualifying one **reusable starter cell bank** lets robot benches load and compare updated protective designs in matching vials side by side, while still running every single deep DNA check and the full 84-day safety watch.',
       ],
       sourcesLabel: 'Peer-reviewed studies cited in Chapter 3 (5)',
       sources: [
-        { pmid: '21693022', citation: 'Suszynski et al., Transplant. Rev. (2012)', note: 'Human islet oxygen-transport and cluster-size hypoxia benchmarks anchoring the 80 µm vs 100 µm closed-loop test.' },
+        { pmid: '21693022', citation: 'Buchwald P, Theor Biol Med Model (2011)', note: 'This finite-element model of glucose, oxygen and insulin secretion was calibrated with experimental data. The 80 µm versus 100 µm comparison remains untested.' },
         { pmid: '31839570', citation: 'Alvarez-Dominguez et al., Cell Stem Cell (2020)', note: 'Circadian 24-hour nutrient/hormone entrainment improving functional maturation and lowering low-glucose insulin leak in stem-cell islets.' },
         { pmid: '35241836', citation: 'Balboa et al., Nat. Biotechnol. (2022)', note: 'Functional, metabolic, and dynamic insulin-secretion maturation benchmarks in human stem-cell-derived islets.' },
         { pmid: '42054864', citation: 'Zitzmann et al., Biosens. Bioelectron. (2026)', note: 'Real-time, label-free impedimetric tracking of insulin secretion from individual 3D human stem-cell-derived islets.' },
@@ -936,11 +938,12 @@ export const pageCopy = {
       lockedFloor: 'Locked',
     },
     science: {
-      summary: 'For scientists: unified Round-3 DAG parameters, Gaussian copula & Master Timeline reconciliation',
+      summary: 'How the timing estimates were calculated',
       items: [
-        '**Causal DAG provenance ({mono|verify_immunology_purge_and_schedule.py}, seed {mono|2026111602}, & {mono|artifacts-v4/verify_future_roadmap_v4.py}):** Full dependency-graph Monte Carlo uses a staggered {mono|3+3} sentinel base case ({mono|4.5 mo} total sentinel span *including* the {mono|60-day} DSMB hold after the last required sentinel -> no-repeat planning baseline {mono|33.42 mo}, or {mono|32.42 mo} at {mono|3.5 mo} stagger; individual stochastic draws can land slightly earlier when steps finish ahead of nominal duration) and unbooked {mono|42-day} differentiation on Bank 1 (comparing {mono|22 d} vs {mono|42 d} shifts Bank-1 P50 by {mono|+0.005 mo} in {mono|s5_schedule_tail_probe.json} because {mono|119-d} compendial banking governs, before counting {mono|8-d} washout/OCR or downstream test/clinical-lot loops).',
+        '**Archived timing model.** The model assumes all projects finish. The 42-day scenario uses PERT durations of 38/42/52 days for the representative batch and 20/22/25 days for a separate parallel step, followed by 84 days. The staggered first group takes 4.5 months in the base case, including 60 days of review after the last patch. The estimate without repeats is 33.416 months. The archived summary only records later results. The first-patch range comes from a separate replay. The scripts and underlying records are unavailable publicly.',
+        pairedTiming,
         '**Reconciling {mono|Month 0} with the Master Timeline:** In {mono|OPENISLET-2026-2030-MASTER-TIMELINE.md}, illustrative {mono|Month 1 = Nov 2026} corresponds to the {mono|48.0-month} deterministic sequential reference row ({mono|50.35 mo} PERT P50, {mono|47.45–54.47 mo} P10–P90); {mono|/future} anchors strictly at partner {mono|Month 0} and makes zero calendar-year predictions.',
-        '**Shared-cause Gaussian copula tail probe ({mono|artifacts-sonnet/receipts/s5_schedule_tail_probe.json}):** Modelling shared donor/cleanroom shocks with a one-factor Gaussian copula ({mono|rho = 0.35}, {mono|n = 40,000}) gives median sentinel patch {mono|26.13 mo} ({mono|24.0–31.1 mo} P10–P90) and shifts staggered prepared-ahead readout P10–P90 from {mono|35.00–42.83 mo} (independent, P50 {mono|38.41 mo}, {mono|78.0%} >=1 repeat, {mono|2.8%} >=4 repeats) to {mono|34.55–44.75 mo} (shared-cause, P50 {mono|37.57 mo} on a 42-d representative lot; {mono|38.16 mo} P50 with {mono|35.14–45.51 mo} P10–P90 on the 60-d coated lot + 134-d satellite branch — both rounding to ~38 mo, with 35–45 mo on the 42-d representative lot baseline and 35–46 mo on the 60-d coated lot + 134-d satellite branch) and lifts {mono|>48 mo} tail mass ~9x ({mono|0.44% -> 3.98%}; {mono|7.49%} at {mono|rho = 0.60}).',
+        '**Shared delays.** In 40,000 runs (seed 2026111613, Gaussian copula with rho = 0.35), the first patch fell at 23.4562/26.1331/32.8019 months and the first later result at 34.5496/37.5728/44.7515 months (P10/P50/P90). We round only for display. Of these runs, 1,593 took more than 48 months, compared with 175 under independent delays. A first result does not guarantee 180 days of follow-up for everyone.',
       ],
     },
     table: {
@@ -960,7 +963,7 @@ export const pageCopy = {
   setbacks: {
     heading: 'Why setbacks arrive in bunches (100-dot view of 40,000 simulated runs)',
     intro:
-      'Each dot represents about 1% of the outcomes across 40,000 simulated schedules starting at Month 0. Because real steps share donor cells and cleanrooms, repeats cluster together unless closed isolator steps decouple room queues.',
+      'Each dot represents about 1% of 40,000 simulations with a 42-day batch assumption. Compare shared delays with independent delays. These runs all reach a first result.',
     legend: 'How setbacks are modelled',
     cleanLabel: 'runs need zero repeats',
     moderateLabel: 'runs need 1 to 3 repeats',
@@ -996,7 +999,7 @@ export const pageCopy = {
       note:
         '**Why flat gel failed screening:** Clusters merely touching a flat breathable wall inside ordinary gel still starve across 29%–67% of their volume, pure silicone blocks sugar and insulin, and rigid 9 × 9 cm tiles cannot pass a 12 mm keyhole port.',
       scienceSummary:
-        'For scientists: Generation-2 2D FVM cup+gap receipts, keyhole kinematics, iEOG & mass-scaling arithmetic',
+        'For scientists: Generation-2 2D FVM cup+gap calculations, keyhole kinematics, iEOG & mass-scaling arithmetic',
     },
     h3: {
       kicker: 'Generation 3 · Stage-0 hold',
@@ -1197,9 +1200,9 @@ export const pageCopy = {
     boundaryNote:
       '**Boundary note:** OpenIslet does not provide medical treatment or medical advice, uses zero primates, and is not recruiting trial participants.',
     provenance:
-      'Forward-planning model {mono|v4.2} · Illustrative planning model — not OpenIslet’s plan for any partner · Checked against open script receipts ({mono|CC BY 4.0}) in *For scientists* folds.',
+      'Illustrative planning model. The archived scripts and calculation records are unavailable publicly.',
     classes: {
-      Computed: 'From an open physics or statistical script on this project (still unbuilt in a wet lab).',
+      Computed: 'A model result based on assumptions. The archived calculations are unavailable publicly and have no lab validation.',
       Literature: 'Backed by peer-reviewed published studies, cited by PubMed ID.',
       Assumption: 'A working planning estimate written down openly so anyone can challenge it.',
       Idea: 'An early engineering or incubator proposal that still needs its first dish check.',
@@ -1209,7 +1212,7 @@ export const pageCopy = {
 
 // ---------------------------------------------------------------------------
 // Oxygen Margin Ladder model — derived directly from the unified 2D axisymmetric FVM
-// solver (`s2_unit_cell_o2_fvm.py`: 80 µm cluster seated 40 µm deep in high-K silicone
+// solver (`archived calculation unavailable publicly`: 80 µm cluster seated 40 µm deep in high-K silicone
 // micro-well, 20 µm breathable silicone sleeve wall, standard hydrogel interior, 1.30x
 // post-meal snapback load, stop rule >=1.0% cluster volume <5 mmHg):
 //   - pfc:     5..50 µm -> 0.00% <5 mmHg (p_min 8.27 -> 8.06 mmHg, core Comfortable); >35 µm marks gap Tight on mechanical shear/pocket tolerance

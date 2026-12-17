@@ -8,6 +8,7 @@ import v8 from 'node:v8';
 import vm from 'node:vm';
 import { type Config, defaultConfig } from '../src/core/answer';
 import { Bundle } from '../src/core/bundle';
+import type { BundleStore } from '../src/core/store';
 import { FsStore } from '../src/node/fs-store';
 import { createConnectorServer } from '../src/server';
 
@@ -23,9 +24,9 @@ export const readJson = <T = any>(...parts: string[]): T => JSON.parse(fs.readFi
 export const store = new FsStore(bundleRoot);
 export const bundle = () => new Bundle(store, bundleId);
 
-export async function connect(config: Partial<Config> = {}) {
+export async function connect(config: Partial<Config> = {}, source: BundleStore = store) {
   const [clientSide, serverSide] = InMemoryTransport.createLinkedPair();
-  const server = createConnectorServer({ store, config: { ...defaultConfig, ...config } });
+  const server = createConnectorServer({ store: source, config: { ...defaultConfig, ...config } });
   await server.connect(serverSide);
   const client = new Client({ name: 'openislet-tests', version: '1.0.0' });
   await client.connect(clientSide);

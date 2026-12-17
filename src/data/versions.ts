@@ -54,9 +54,18 @@ export const cadence = {
   contributors: 'it goes into the next version (a new one is locked every three months)',
 };
 
+// Open-M is a fallback. The separate Open80 comparison has its own membership.
+const publicOpen = ['Open-S', 'Open-N', 'Open-C', 'Open-M'] as const;
+const reference = ['A', 'B', 'X', 'Y', 'D', 'Z'] as const;
+const followOns = ['O-miR-Open', 'Arm-Z-Open-EP'] as const;
+const registry = [...publicOpen, ...reference];
+const topology = [...registry, ...followOns];
+const frontier = [...publicOpen.filter(id => id !== 'Open-M'), ...followOns, 'Auto-GINS-Open'];
+export const designScope = `The registry lists ${registry.length} design families. The Open group includes ${publicOpen.join(', ')}, with Open-M as a fallback. The Reference group includes ${reference.join(', ')}, with Y, D and Z still staged. Stage 0 tracks ${topology.length} options by adding ${followOns.join(' and ')}. The separate Open80 Class-0 comparison covers ${frontier.length} options (${frontier.join(', ')}).`;
+
 /** What the names mean, in plain English. */
 export const explainer = {
-  family: 'Islet-1 is the design family: ten published designs across four open designs aiming to be patent-free (Open-S, Open-N, Open-C, Open-M) and six reference designs (core scored Design A, B and X plus staged Design Y, D and Z).',
+  family: designScope,
   draft: 'The draft changes all the time. It is where new IIPs are added and tested.',
   lock: 'A locked version is frozen. It never changes, it has its own DOI so it can be cited, and a lab can take it and test it exactly as written.',
   patch: 'A correction to a locked version (a typo, a wrong citation or a wrong sequence label) is numbered 1.1.1. It never changes the design.',

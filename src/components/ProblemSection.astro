@@ -34,17 +34,17 @@ const rows: { today: string; todayText: string; example: string; source?: { href
       'In Vertex’s one-year adult trial (people with severe low-blood-sugar unawareness), 10 of 12 completers no longer needed insulin injections after a year, but only with chronic immune-suppressing drugs. In general clinical practice, those drugs raise risks of serious infection, kidney damage and cancer, so they are rarely used for children or most young adults.',
     example: 'Example: zimislecel (VX-880)',
     source: zimislecelSource,
-    ours: 'Cells designed to be left alone by the immune system',
-    oursText: 'Gene edits are meant to make the cells hard for the immune system to see or attack, so that no drugs should be needed.',
+    ours: 'Different ways to protect the cells',
+    oursText: 'The aim is to avoid long-term drugs that suppress the whole immune system. Some Reference designs still include regular targeted injections. Some also include a separate treatment before transplant.',
   },
   {
     today: 'Devices that wall the cells off',
-    todayText: 'A device can protect the cells without drugs, but scar tissue can grow around it and starve the cells of oxygen. Vertex reported VX-264 was generally well tolerated at 90 days, but it did not make enough insulin, so Vertex stopped the trial (no single cause was publicly established).',
+    todayText: 'A device can protect the cells, but scarring can limit oxygen. On 28 March 2025 Vertex said it would not advance VX-264 after Part B missed its day 90 target for stimulated C-peptide, a marker of insulin production. No single cause was established. On 9 October 2026 the trial register (NCT05791201) listed seven participants and the study as active, not recruiting.',
     example: 'Example: VX-264',
     source: { href: 'https://investors.vrtx.com/news-releases/news-release-details/vertex-announces-program-updates-type-1-diabetes-portfolio', label: 'Vertex, March 2025' },
-    ours: 'Built-in oxygen and blood supply',
+    ours: 'How oxygen could reach the cells',
     oursText:
-      'No sealed wall. Small clusters, pre-built blood-vessel fragments and an oxygen-releasing material are designed to keep the cells alive while the body’s own vessels grow in.',
+      'Some designs rely on oxygen moving in from nearby blood vessels. Others add a temporary source of oxygen while new vessels grow.',
   },
   {
     today: 'No shield against inflammation, and no off-switch',
@@ -52,18 +52,18 @@ const rows: { today: string; todayText: string; example: string; source?: { href
       'The first gene-edited islets to survive in a person without immune-suppressing drugs were still working after 14 months, in one person, using donor cells at a low dose. They carry no extra protection against inflammation, and no way to switch the cells off.',
     example: 'Example: Sana UP421',
     source: { href: 'https://ir.sana.com/news-releases/news-release-details/sana-biotechnology-announces-follow-publication-new-england', label: 'Sana, July 2026' },
-    ours: 'Protection, and a safety switch',
+    ours: 'Protection that can change over time',
     oursText:
-      'Two of the protective genes are designed to switch on when inflammation appears, and every cell is designed to carry a switch that can remove it if anything goes wrong.',
+      'Some proposed protections stay on. Others switch on in response to inflammation. The safety switch is a separate idea that still needs testing.',
   },
   {
     today: 'One design for everyone',
     todayText:
       'People’s immune systems differ, so one set of edits may hide the cells better from some patients than from others.',
     example: '',
-    ours: 'Matched to the patient',
+    ours: 'Different starting cells',
     oursText:
-      'The plan starts from one universal design and switches to a matched design where a patient’s immune type calls for it.',
+      'Open-S and Reference Design D start with the person’s own cells. Other designs aim to suit many people. Open-M is a matched donor option. Matched Reference banks would be a separate Stage 6 option only after approval.',
   },
 ];
 ---
@@ -73,8 +73,8 @@ const rows: { today: string; todayText: string; example: string; source?: { href
     {!standalone && <p class="eyebrow">The problem</p>}
     <h2 class="h2 intro__h" id="biology-title">{standalone ? 'Keeping new cells alive' : 'Why type 1 diabetes still has no cure'}</h2>
     <p class="lead intro__lead">{standalone
-      ? 'In type 1 diabetes, the immune system attacks the cells that make insulin. The challenge is keeping replacement cells alive and working without lifelong anti-rejection drugs.'
-      : 'Replacing lost cells is only the first step. The challenge is keeping them alive and working without lifelong anti-rejection drugs.'}</p>
+      ? 'In type 1 diabetes, the immune system attacks the cells that make insulin. The challenge is keeping replacement cells alive and working without long-term drugs that suppress the whole immune system.'
+      : 'Replacing lost cells is only the first step. The challenge is keeping them alive and working without long-term drugs that suppress the whole immune system.'}</p>
 
     <ol class="journey">
       <li class="journey__item">
@@ -113,13 +113,13 @@ const rows: { today: string; todayText: string; example: string; source?: { href
     <h2 class="h2 aim__h">What Islet-1 aims to do differently</h2>
     <p class="lead aim__lead">{standalone
       ? 'The cells need to release the right amount of insulin and get enough oxygen. A barrier that keeps immune cells out could also make it harder for oxygen to get in. Islet-1 is still a computer design.'
-      : 'Today’s best approaches each solve one part of the problem and leave another behind. Islet-1 is designed to keep what works, fix what doesn’t, and go further.'}</p>
+      : 'OpenIslet is comparing several designs on paper. Each takes a different approach to the problems below. None has been tested in a lab yet.'}</p>
 
     <div class="compare" role="list">
       <div class="compare__head" aria-hidden="true">
         <span>What goes wrong today</span>
         <span></span>
-        <span>What Islet-1 does about it</span>
+        <span>What Islet-1 proposes</span>
       </div>
       {
         rows.map((r, i) => {
@@ -151,7 +151,7 @@ const rows: { today: string; todayText: string; example: string; source?: { href
               <div class="ours">
                 <div class="vis vis--ours"><OursVisual /></div>
                 <div class="compare__text">
-                  <span class="chip">Islet-1</span>
+                  <span class="chip">Islet-1 options</span>
                   <h3>{r.ours}</h3>
                   <p>{r.oursText}</p>
                 </div>

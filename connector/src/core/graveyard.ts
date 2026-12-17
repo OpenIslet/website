@@ -58,7 +58,7 @@ const RULES: RuleSpec[] = [
     defaults: ['SAF_G6PC2_ENDOGENOUS_ICASP9'],
     severity: 'BLOCK',
     reason: () =>
-      'Lineage-restricted (G6PC2::iCasp9) suicide switch fails to ablate dedifferentiated, teratoma, or SLC18A1+ off-target cells (PMID:27626039, PMID:35795779).',
+      'Complete coverage across relevant cell states has not been demonstrated for G6PC2::iCasp9. The block is precautionary.',
   },
   {
     id: 'GRAVEYARD_003_G6PC2_NULL_FASTING_HYPOGLYCEMIA_RISK',
@@ -595,8 +595,8 @@ export async function checkOffGridArmGuardrails(
   const scopeNote =
     `Design ${design} (${routing.product_id}, ${routing.track} track, ${routing.tier}) sits outside the 6-axis Layer-1 combinatorial grid: ` +
     `0 combinatorial-grid rules were evaluated and fabricating Layer-1 grid modules is prohibited. ` +
-    `Returning ${offGrid.length} off-grid molecular/structural/biophysical Stage-0 guardrails (out of ${rules.length} total Graveyard rules) ` +
-    `for separate Stage-0 review.${extraBaseNote} Use get_prelab_checks with design="${design}" for claim-level holds and contradictions.`;
+    `The shared screening catalogue lists ${offGrid.length} off-grid Stage-0 guardrails (out of ${rules.length} total Graveyard rules) ` +
+    `for manual review. All off-grid designs share this list. Each rule has its own scope.${extraBaseNote} Use get_prelab_checks with design="${design}" for claim-level holds and contradictions.`;
   return {
     ok: true,
     mode: 'off_grid_arm_lookup',

@@ -42,7 +42,11 @@ describe('Published designs and Design X in the connector', () => {
 
     const designs = await s.call('get_blueprint_overview', { section: 'designs' });
     expect(designs.text).toContain('Open-S');
-    expect(designs.text).toContain('Design X: Design A plus one small insulin-gene edit');
+    expect(designs.text).toContain('### Historical X adds one insulin-gene edit to Design A');
+    expect(designs.structuredContent!.designs.X).toMatchObject({
+      id: 'X', gene_edits: 4, base_edits: 1,
+      summary: 'Historical X (K4/B1) adds an INS edit to A. Wave-6 X (K5/B0) is separate and unscored here.',
+    });
     expect(designs.text).toContain('Still on paper');
     expect(designs.text).toContain('Design Y: hardened universal build');
     expect(designs.text).toContain('Design D: patient-derived cells');
@@ -155,7 +159,8 @@ describe('Published designs and Design X in the connector', () => {
 
   it('gives Design X in plain English, and keeps the scored challenger apart from the proposals', async () => {
     const r = await s.call('get_blueprint_overview', { design: 'X' });
-    expect(r.text).toContain('Design A plus one small insulin-gene edit');
+    expect(r.text).toContain('# Historical X adds one insulin-gene edit to Design A');
+    expect(r.text).toContain('Design A plus one base edit in the insulin gene (scored, K=4, B=1)');
     expect(r.text).toContain('Two things are meant by Design X');
     expect(r.text).toContain('A challenger replaces the lead design only if lab results show it is better');
     expect(r.text).not.toContain('```json'); // the machine-readable detail is in structuredContent, or on request

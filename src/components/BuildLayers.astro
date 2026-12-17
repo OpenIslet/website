@@ -33,7 +33,7 @@ const layers = [
     Visual: Layer3,
     name: 'Check the proteins',
     tag: 'AlphaFold and 3D structures',
-    text: `We checked three receptor-target crystal pairs (HLA-E/NKG2A, CD47/SIRPα, PD-L1/PD-1) and compared separate AlphaFold monomer models for SERPINB9 and Granzyme B against a Granzyme B active-site peptide crystal (using ${word(c.predictedStructures)} AlphaFold models and ${n(c.experimentalStructures)} lab-measured structures across ${word(c.proteinPairs)} pairs). Engineered fit and function remain unresolved pending lab tests, including SERPINB9’s flexible loop.`,
+    text: `Of ${n(c.experimentalStructures)} experimental structures, five show both partners for three protein pairs. Three provide partial comparisons and seven support other checks, including two on complement. For the fourth pair, SERPINB9 and granzyme B, we compared ${word(c.predictedStructures)} separate AlphaFold models. The engineered proteins still need lab tests.`,
   },
   {
     Visual: Layer4,

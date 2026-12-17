@@ -347,13 +347,13 @@ const byStage = [...programs].sort((a, b) => guide[a.id].order - guide[b.id].ord
         <details>
           <summary>How we set and interpreted the thresholds</summary>
           <p class="pretty">
-            Before running validation, we locked strict quantitative thresholds in <span class="mono-chip">configs/t1d_cleanroom_targets.json</span>. Below is the complete programmatic scorecard for <span class="nobr">Islet-SHIELD</span> Component 1 (<span class="mono">QF09_pI2</span>: <strong>{gateCounts.pass} PASS</strong>, <strong>{gateCounts.partial} PARTIAL</strong>, <strong>{gateCounts.fail} FAIL</strong> of {gateCounts.total}) — followed immediately by Component 2 (<span class="mono">IsletSHIELD_Comp2_T006</span>: <strong>{comp2GateCounts.pass} PASS</strong>, <strong>{comp2GateCounts.partial} PARTIAL</strong>, <strong>{comp2GateCounts.fail} FAIL</strong> of {comp2GateCounts.total}), all 7 MD trajectories, and inherited <span class="mono">v1.2</span> cross-checks.
+            The planned thresholds are in <span class="mono-chip">configs/t1d_cleanroom_targets.json</span>. Below is the complete programmatic scorecard for <span class="nobr">Islet-SHIELD</span> Component 1 (<span class="mono">QF09_pI2</span>: <strong>{gateCounts.pass} PASS</strong>, <strong>{gateCounts.partial} PARTIAL</strong>, <strong>{gateCounts.fail} FAIL</strong> of {gateCounts.total}) — followed immediately by Component 2 (<span class="mono">IsletSHIELD_Comp2_T006</span>: <strong>{comp2GateCounts.pass} PASS</strong>, <strong>{comp2GateCounts.partial} PARTIAL</strong>, <strong>{comp2GateCounts.fail} FAIL</strong> of {comp2GateCounts.total}), all 7 MD trajectories, and inherited <span class="mono">v1.2</span> cross-checks.
           </p>
 
           <p class="insight gates__summary" role="note">
             <span class="insight__k">Reading PASS, PARTIAL, and FAIL across both cocktail components</span>
             <span>
-              Failing strict computer perfection cutoffs does <strong>not</strong> mean a miniprotein cannot bind at the bench: passes confirm clean folding, strong <span class="mono">Protenix-v1</span> docking, and broad decoy rejection, while fails pinpoint the exact look-alike peptides, secondary-engine disagreements, and monomer/MD questions a single early SPR/BLI + SEC-MALS panel must settle.
+              These are computer checks. Component 2’s first PASS graded <span class="mono">b_pep &gt;= 0.60</span> only. The declared <span class="mono">max_clashes_lt_2A=0</span> criterion was unscored. Only 9/12 samples were clash-free (three had 1, 4 and 1 clashes), including the selected best pose (1/1). The historical totals are unchanged. <a href="/therapeutics/v1.3-erratum.md">Read the corrections to the v1.3 report</a>.
             </span>
           </p>
         </details>
@@ -522,7 +522,7 @@ const byStage = [...programs].sort((a, b) => guide[a.id].order - guide[b.id].ord
           <div class="acc-body">
             <p class="audit-title">Explicit-solvent 10.0 ns OpenMM molecular dynamics — all {mdRuns.length} runs (5 v1.1 + 2 v1.3 Comp. 2)</p>
             <p class="pretty">
-              Every 10.0 ns explicit-solvent trajectory is archived as a 100-frame JSON trace under <span class="mono-chip">metrics/md_traces/</span>. All three Round-1 runs failed (<span class="mono">pass_md_gate: false</span>). In Round 2 (<span class="mono">OpenMM 8.6.1</span>, pH 7.4, zero stripped heterogens), Component 1 (<span class="mono">QF09_pI2</span>) passed on <span class="mono">DQ2.5 + HIP11</span> and drifted off matched <span class="mono">CLIP1</span>. In <span class="mono">v1.3</span>, Component 2 (<span class="mono">T006</span>) passed backbone drift on <span class="mono">DQ8 + WT InsB:9–23</span> (2.748 Å post-eq; 2.592 Å vs input) but missed 70% contact retention by 2.8% (67.2%), while matched <span class="mono">CLIP1</span> remained kinetically trapped (<span class="mono">pass_md_gate: true</span>, 72.6%) — underscoring why short 10 ns MD cannot substitute for SPR/BLI off-rate kinetics.
+              The archive contains 100 frames per simulation. All three Round 1 runs failed. In Round 2, Component 1 passed on HIP11 and failed on CLIP1. For Component 2, backbone drift passed (2.748 Å after equilibration, 2.592 Å from input). WT15 mean contact retention over the last 25 frames was 67.2%, 2.8 percentage points (4.0% relative) below the 70.0% cutoff. The final frame was 70.0%. Matched CLIP1 averaged 72.56%. These simulations cannot establish how long a protein stays bound in a lab test.
             </p>
             <div tabindex="0" role="region" aria-labelledby="md-table-caption" class="rtable-wrap rtable-wrap--nested">
               <table class="rtable rtable--md">

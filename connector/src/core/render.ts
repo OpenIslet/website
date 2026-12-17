@@ -1,6 +1,5 @@
 // Small pieces of wording shared by the tools, so a finding reads the same wherever it appears.
 import type { Direction } from './types';
-import { clip } from './text';
 import { FIGURE_WARNING } from './outcome-view.mjs';
 
 export const resultWords: Record<Direction, string> = {
@@ -83,5 +82,5 @@ export function findingLine(f: Renderable, sourceLabel?: string): string {
     : f.quote_withheld === false
       ? ` (Citation only — no abstract indexed${sourceLabel ? ` in ${sourceLabel}` : ''}.)`
       : ` (The paper's wording is withheld: see the record${where}.)`;
-  return `*${clip(f.what_was_changed, 150)}* → **${result}**${tests} · ${f.area}.${warning}${caveat}${tail}`;
+  return `*${f.what_was_changed}* → **${result}**${tests} · ${f.area}.${warning}${caveat}${tail}`;
 }

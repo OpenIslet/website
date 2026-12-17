@@ -5,13 +5,13 @@
 import {
   openTrackArmOdds,
   openTrackHurdles,
+  openTrackH1UnionPct,
   openTrackDesignDetails,
 } from '../data/openTrack';
 import { combine, oddsPortfolioScenarios, wholePercent } from '../data/successProbability';
-import { pubmed } from '../data/site';
+import { pubmed, release } from '../data/site';
 import OddsArt from './odds/OddsArt.astro';
 
-const mainHeadlineWhole = wholePercent(oddsPortfolioScenarios.wave7SixArmCentralModularPct);
 const mainHeadlineExact = oddsPortfolioScenarios.wave7SixArmCentralModularPct.toFixed(2);
 const mainPostG28aExact = oddsPortfolioScenarios.megaWaveLiveGate28ARegulated90OnlyModularPct.toFixed(2);
 
@@ -49,7 +49,7 @@ const open80FiveArmLockExact = oddsPortfolioScenarios.open80Class0FiveArmGinsWit
 const open80NoAidLowExact = oddsPortfolioScenarios.open80Class0NoAidLockLowPct.toFixed(2);
 const open80NoAidHighExact = oddsPortfolioScenarios.open80Class0NoAidLockHighPct.toFixed(2);
 const open80StressFloorExact = oddsPortfolioScenarios.open80Class0StressLockFloorPct.toFixed(2);
-const open80UpliftShareExact = oddsPortfolioScenarios.open80Class0UpliftTransferSharePct.toFixed(1);
+const open80UpliftShareExact = oddsPortfolioScenarios.open80Class0UpliftTransferSharePct.toFixed(2);
 const open80Lit90LockExact = oddsPortfolioScenarios.open80Class0Literal90UpliftLockPct.toFixed(2);
 const open80Gy043LockExact = oddsPortfolioScenarios.open80Class0Gy043Live80LockPct.toFixed(2);
 
@@ -62,6 +62,17 @@ const formatArm = (a: (typeof openTrackArmOdds)[number]) => ({
 const coreArms = openTrackArmOdds.filter((a) => a.group === 'core').map(formatArm);
 const stagedArms = openTrackArmOdds.filter((a) => a.group === 'staged').map(formatArm);
 const armById = new Map(openTrackArmOdds.map((a) => [a.id, a]));
+
+// Marginals report whether *any* arm clears a particular hurdle. Their
+// product is only a diagnostic. A valid outcome must match across hurdles.
+const unions = release.open80HurdleUnionsPct;
+if (Number(unions[0].toFixed(6)) !== openTrackH1UnionPct ||
+    openTrackHurdles.length !== 4 || openTrackHurdles.some((h, i) => Math.round(unions[i]) !== h.portfolioPct)) {
+  throw new Error('Open80 hurdle labels differ from the verified Lead receipt');
+}
+const productPct = (values: number[]) => values.reduce((p, x) => p * (x / 100), 100).toFixed(6);
+const roundedProduct = productPct(openTrackHurdles.map(h => h.portfolioPct));
+const unionProduct = productPct(unions);
 
 const hurdleScens = openTrackDesignDetails.map((d) => ({
   id: d.id,
@@ -82,7 +93,7 @@ const hurdleChipClass = {
       <p class="eyebrow">Odds</p>
       <h2 class="h2" id="ot-odds-h">Chance of clearing four hurdles: our rough estimate</h2>
       <p class="lead ot-lead">
-        Choose a design in the menu to see its estimates for four hurdles. The model multiplies these estimates together. The figures describe a computer model and cannot tell us whether a treatment will work.
+        The menu shows five designs scored in the earlier model (WS7) and Open-M, an unscored regional fallback. The second bar shows whether any design in the six-arm Open80 model clears that hurdle.
       </p>
 
       <div class="ot-hurdles">
@@ -111,7 +122,7 @@ const hurdleChipClass = {
                   })}
                 </li>
                 <li class="ot-odd__row">
-                  <span class="ot-odd__lab">Six open designs side by side</span>
+                  <span class="ot-odd__lab">{g.number === 1 ? 'At least one of six · model' : 'Any of six · Open80'}</span>
                   <strong class="mono ot-odd__pct">{g.portfolioPct}%</strong>
                   <span class="bar ot-odd__bar ot-odd__bar--all" aria-hidden="true">
                     <span style={`width:${g.portfolioPct}%`}></span>
@@ -133,16 +144,16 @@ const hurdleChipClass = {
       <div class="card ot-sum">
         <h3 class="h3">Putting the four hurdles together</h3>
         <p class="ot-scope">
-          These computer estimates assume each design works as modelled and passes its lab safety and patent checks before any human trial. They are not the chance of a cure.
+          Different designs can clear different hurdles. The model needs one design to clear the first three and a compatible route to clear the fourth. These scores assume the lab and patent checks pass. They are not the chance of a cure.
         </p>
 
         <div class="ot-hero">
           <div class="ot-herohead">
             <div class="ot-herotitle">
-              <p class="ot-k"><strong>Six open designs staged side by side</strong></p>
-              <p class="ot-herosub">Three specified core open designs plus three staged follow-ons across six drug-free routes · same central model setting as the reference designs (about {mainHeadlineWhole}%).</p>
+              <p class="ot-k"><strong>Open80 · six proposed designs</strong></p>
+              <p class="ot-herosub">The five scored options plus a stomach-cell design (Auto-GINS-Open), still on hold. The model assumes all six routes work with each design.</p>
             </div>
-            <p class="ot-big mono"><span class="ot-about">about</span> {open80ModCentralWhole}% <span class="ot-mod">(modular · zero-drug)</span></p>
+            <p class="ot-big mono"><span class="ot-about">about</span> {open80ModCentralWhole}% <span class="ot-mod">(modular · Class 0)</span></p>
           </div>
           <span class="ot-herobar" aria-hidden="true"><span style={`width:${open80ModCentralWhole}%`}></span></span>
 
@@ -157,18 +168,22 @@ const hurdleChipClass = {
             </div>
             <div>
               <dt>Specified core (3)</dt>
-              <dd class="mono"><strong>{openCorePhi025Exact}%</strong> <span>{openCorePhi050Exact}% stricter · {openNoXPhi025Exact}% / {openNoXPhi050Exact}% without Open-C</span></dd>
+              <dd class="mono"><strong>{openCorePhi025Exact}%</strong> <span>{openCorePhi050Exact}% stricter · {openNoXPhi025Exact}% / {openNoXPhi050Exact}% without Open-C (see licence note)</span></dd>
             </div>
             <div>
-              <dt>Pairwise &amp; stress bounds</dt>
-              <dd class="mono"><strong>{open80WmPwFlexExact}%</strong> <span>Flexible only · {open80SixHomePwCeExact}% 6-home · {open80NoAidLowExact}%–{open80NoAidHighExact}% no-pump</span></dd>
+              <dt>Flexible route bound</dt>
+              <dd class="mono"><strong>{open80WmPwFlexExact}%</strong> <span>Full 6×6 routing and whole-mask product pairs only · {open80SixHomePwCeExact}% fixed example</span></dd>
             </div>
           </dl>
         </div>
 
+        <p class="ot-rule"><strong>Licence note.</strong> The two-arm fallback excludes the Open-C HLA-C licence assumption (FTO-14). Separate Kyoto/CiRA reprogramming and source-line review (FTO-07) remains open under Gate 46.</p>
+        <p class="ot-rule">
+          Class 0 excludes induction, peri-transplant and chronic immunosuppression, graft-directed drugs and added non-insulin biologics or enzymes. It assumes background insulin with a 90-day taper on automated insulin delivery (AID). This taper is uncalibrated. Tests with no extra pump credit still allow pump support.
+        </p>
         <div class="ot-arms">
           <div class="ot-armgroup">
-            <p class="ot-k"><strong>One design on its own · Main open designs</strong> <span>Fully specified core on paper (pending lab and patent checks)</span></p>
+            <p class="ot-k"><strong>WS7 baseline · three core designs</strong> <span>Fully specified core on paper (pending lab and patent checks)</span></p>
             <ul class="ot-stack">
               {
                 coreArms.map((a) => (
@@ -186,7 +201,7 @@ const hurdleChipClass = {
           </div>
 
           <div class="ot-armgroup">
-            <p class="ot-k"><strong>Follow-on open designs</strong> <span>Staged pending follow-on donor or cell-bank checks</span></p>
+            <p class="ot-k"><strong>WS7 baseline · two follow-ons</strong> <span>Staged pending follow-on donor or cell-bank checks</span></p>
             <ul class="ot-stack">
               {
                 stagedArms.map((a) => (
@@ -205,11 +220,11 @@ const hurdleChipClass = {
         </div>
 
         <p class="ot-rule">
-          Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The about {open80ModCentralWhole}% staged headline ({open80LockCentralExact}% six-home locked) uses the same central shared-biology coupling (&phi; = 0.25) as the about {mainHeadlineWhole}% reference headline; stricter coupling (&phi; = 0.50) gives {open80ModStrictExact}% across six staged open designs ({open80FiveArmModExact}% without the stomach-derived option), {openStagedPhi050Exact}% on the prior five-design baseline ({openStagedPhi025Exact}% central; {openStagedPhi050LockExact}% stricter locked), and {openCorePhi050Exact}% for the three specified core designs.
+          For one design, multiply its four estimates. Multiplying the Open80 bars gives {roundedProduct}% ({unionProduct}% before bar rounding), but that counts mismatched designs. Matching the same design to a compatible route gives {open80ModCentralExact}% with flexible routes or {open80LockCentralExact}% with fixed routes.
         </p>
 
         <div class="ot-notes">
-          <p><strong>How this compares to reference designs.</strong> At the same central setting, six staged open designs reach {open80ModCentralExact}% without drugs ({openStagedPhi025Exact}% on the prior five-design baseline) and six reference designs reach {mainHeadlineExact}%. Under stricter coupling, the six open designs reach {open80ModStrictExact}% ({openStagedPhi050Exact}% prior five-design). At that stricter setting, the earlier three-design model with two routes and no commercial PD-L1 gave {openNoPdl1Phi050Exact}%.</p>
+          <p><strong>How this compares to reference designs.</strong> At the same central setting, six staged open designs reach {open80ModCentralExact}% under Class 0 ({openStagedPhi025Exact}% on the prior five-design baseline) and six reference designs reach {mainHeadlineExact}%. Under stricter coupling, the six open designs reach {open80ModStrictExact}% ({openStagedPhi050Exact}% prior five-design). At that stricter setting, the earlier three-design model with two routes and no commercial PD-L1 gave {openNoPdl1Phi050Exact}%.</p>
           <p><strong>Zero credit for failed candidates.</strong> The open designs aim to avoid commercial cloaks, CRISPR patents and drug coatings. Four early protein candidates failed our computer stress tests and earn zero credit (GY-041), and our open CRISPR-free editor earns no bonus until lab checks pass.</p>
           <p><strong>Optional one-day Thymoglobuline.</strong> Adding one low dose of Thymoglobuline is modelled separately on the prior five-design baseline as an unvalidated scenario ({openStagedAtgPhi025Exact}% nominal; {openStagedAtgAePhi025Exact}% with side-effect downside). The cited MELD-ATG trial tested native cells in recent-onset T1D—not transplants—with serum sickness in roughly one-third.</p>
           <p><strong>What still needs testing.</strong> All estimates assume lab safety checks, bench oxygen tests on the non-pumped gas chambers (which never replace passive pouches, GY-039), and written patent-counsel review all pass. Full receipts, strict sweeps and provisional FTO screening summaries (<a href="/downloads/docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md" download>IIP-0073</a> · <a href="/downloads/docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md" download>IIP-0076</a> · <a href="/downloads/docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md" download>IIP-0085</a>) live in the spec and downloads.</p>
@@ -226,7 +241,10 @@ const hurdleChipClass = {
           <span class="chip chip--warn">Pre-lab model · +0.00 pp lab credit</span>
         </div>
         <p class="ot-research__lead">
-          The staged {open80ModCentralExact}% central ({open80ModStrictExact}% stricter) six-design headline adds an unproven stomach-derived option (held at zero wet-lab credit under GY-036) and updated shared-failure assumptions across six drug-free routes while keeping native intracellular CD59 untouched. Prior five-design ({openStagedPhi025Exact}% central / {openStagedPhi050Exact}% stricter) and core three-design ({openCorePhi025Exact}% / {openCorePhi050Exact}%) baselines stay visible above.
+          The first hurdle estimates whether at least one of six designs works ({openTrackH1UnionPct}%, rounded to {Math.round(openTrackH1UnionPct)}%). The model applies uncalibrated discounts to results from people who received cells into the portal vein under immune suppression. The clinical assumption at Gate 28-A stays fixed.
+        </p>
+        <p class="ot-research__lead">
+          The six-design estimate adds an unproven stomach-derived option and changes how the model links failures across six Class 0 routes. The stomach option receives no lab credit under GY-036. Native intracellular CD59 stays untouched.
         </p>
         <dl class="ot-research__stats">
           <div>
@@ -235,19 +253,25 @@ const hurdleChipClass = {
           </div>
           <div>
             <dt>Pairwise routing bounds</dt>
-            <dd class="mono"><strong>{open80WmPwFlexExact}%</strong> <span>Flexible routing only · {open80SixHomePwCeExact}% fixed 6-home counterexample</span></dd>
+            <dd class="mono"><strong>{open80WmPwFlexExact}%</strong> <span>Full 6×6 routing and whole-mask product pairs only. Fixed routes can give {open80SixHomePwCeExact}%.</span></dd>
           </div>
           <div>
             <dt>Five-arm (no stomach option)</dt>
             <dd class="mono"><strong>{open80FiveArmModExact}%</strong> <span>{open80FiveArmCentralExact}% central · {open80FiveArmLockExact}% stricter locked</span></dd>
           </div>
           <div>
-            <dt>No extra pump benefit &amp; floor</dt>
-            <dd class="mono"><strong>{open80NoAidLowExact}%–{open80NoAidHighExact}%</strong> <span>All 12 no-extra-pump locks below target · stress floor {open80StressFloorExact}%</span></dd>
+            <dt>No extra pump credit</dt>
+            <dd class="mono"><strong>{open80NoAidLowExact}%–{open80NoAidHighExact}%</strong> <span>All 12 miss the target in deterministic stress cases at stricter coupling (phi_inc = 0.50). Across all 39 cases the lowest fixed-route score is {open80StressFloorExact}%.</span></dd>
           </div>
         </dl>
         <p class="ot-research__note">
-          <strong>Key caveats from blind review.</strong> The central scenario still assumes background insulin with an uncalibrated 90-day pump taper and transfers {open80UpliftShareExact}% of D-Open’s assumed autoimmune uplift via a 0.90 log-risk exponent (literal ninety-percent uplift gives {open80Lit90LockExact}% locked). Holding Open-N and Arm-Z innate scores at their live baseline drops Lead’s six-home lock to {open80Gy043LockExact}%, a five-percent outage on the second active oxygen route drops every six-home lock below target, and only two of 39 combined stresses clear all three benchmarks. Every edit, knockout readout replacement, deferred donor, device, cross-route pairing, licence, and patent check remains open (<a href="/downloads/docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md" download>IIP-0085 dossier</a> · <a href="/downloads/docs/OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md" download>readout &amp; compatibility guards</a> · <a href="/downloads/data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json" download>receipt</a>).
+          <strong>What the assumptions mean.</strong> Full routing means any design can use any route. For any two hurdles, the full set of six outcomes for one must be independent of the full set for the other. Checking individual outcomes in pairs is weaker.
+        </p>
+        <p class="ot-research__note">
+          <strong>How the results change.</strong> In deterministic stress cases, 2/39 pass all three checks at stricter coupling (phi_inc = 0.50) and 39/39 at central coupling (phi_inc = 0.25). Holding Open-N and Arm-Z at their current innate scores gives Lead {open80Gy043LockExact}% with fixed routes at the stricter setting. At the same setting, a separate five per cent outage on oxygen route 4B takes all three variants below target.
+        </p>
+        <p class="ot-research__note">
+          The Class 0 model retains background insulin with an uncalibrated 90-day automated pump taper. For Lead, the 0.90 log-risk exponent transfers {open80UpliftShareExact}% of D-Open’s assumed gain against autoimmunity. Transferring exactly nine tenths gives {open80Lit90LockExact}% with fixed routes. Every edit, knockout readout replacement, deferred donor, device, cross-route pairing, licence, and patent check remains open (<a href="/downloads/docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md" download>IIP-0085 dossier</a> · <a href="/downloads/docs/OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md" download>readout &amp; compatibility guards</a> · <a href="/downloads/data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json" download>receipt</a>).
         </p>
       </details>
 

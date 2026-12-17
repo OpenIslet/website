@@ -6,7 +6,7 @@ import { rules } from './graveyard';
 
 const n = (v: number | null | undefined) => typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString('en-US') : 'unavailable';
 const c = release.counts;
-const relMeta = release as Record<string, unknown>;
+const revision = release.specRevision;
 const a = designScore('A');
 const b = designScore('B');
 const x = designScore('X');
@@ -17,11 +17,11 @@ const fmt4 = (v: unknown, fallback: string) => (typeof v === 'number' && Number.
 export const specTokens: Record<string, string> = {
   version: release.version,
   date: longDate(release.date),
-  draftRevision: typeof relMeta.draftRevision === 'string' ? relMeta.draftRevision : release.version,
-  lastUpdated: longDate(typeof relMeta.lastUpdated === 'string' ? relMeta.lastUpdated : release.date),
-  latestIip: typeof relMeta.latestIip === 'string' ? relMeta.latestIip : 'IIP-0076',
-  latestDecision: typeof relMeta.latestDecision === 'string' ? relMeta.latestDecision : 'DEC-158',
-  publishedDesignsTotal: String(typeof relMeta.publishedDesignsTotal === 'number' ? relMeta.publishedDesignsTotal : 10),
+  draftRevision: revision.draft_revision,
+  lastUpdated: longDate(revision.last_updated),
+  latestIip: revision.latest_iip,
+  latestDecision: revision.latest_decision,
+  publishedDesignsTotal: String(release.publishedDesignsTotal),
   studies: n(c.studies),
   arms: n(c.arms),
   findings: n(c.findings),
@@ -87,8 +87,10 @@ export const specTokens: Record<string, string> = {
 
 /** Replaces every {{token}} in the specification. An unknown token is an error, so a typo cannot reach the site. */
 export function fillTokens(text: string): string {
-  return text.replace(/\{\{(\w+)\}\}/g, (m, key: string) => {
+  const filled = text.replace(/\{\{(\w+)\}\}/g, (m, key: string) => {
     if (!Object.hasOwn(specTokens, key)) throw new Error(`The specification uses ${m}, which is not in specTokens (src/data/specTokens.ts). Add it there.`);
     return specTokens[key];
   });
+  if (/\{\{[^{}]*\}\}/.test(filled)) throw new Error('Unfilled specification placeholder');
+  return filled;
 }

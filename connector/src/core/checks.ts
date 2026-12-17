@@ -1,11 +1,10 @@
 // OpenIslet MCP connector — pure TypeScript view & formatter for /checks v1 (IIP-0084).
-// Reads the EXACT same checks_v1_public_snapshot.json as src/pages/checks.astro,
-// guaranteeing snapshot-SHA, projection-SHA, registry-SHA, release-generation,
-// study-denominator (Ring-1 vs CEG), and +0.00 pp odds-isolation parity.
+// The selected bundle pins its own /checks snapshot. Only the shape of
+// the current file is imported here. A historical bundle never inherits it.
 // Zero Worker-runtime dependencies; compiles cleanly under connector/tsconfig.json (module: ES2022)
 // and is compatible with Cloudflare Workers, Node, esbuild, and Vitest.
 
-import defaultSnapshotRaw from '../../../src/data/checks_v1_public_snapshot.json';
+import type defaultSnapshotRaw from '../../../src/data/checks_v1_public_snapshot.json';
 
 export const CHECKS_SECTIONS = [
   'all',
@@ -108,22 +107,17 @@ const ARM_ALIASES: Record<string, PublishedArmId> = {
   a: 'A',
   b: 'B',
   b1: 'B',
-  b2: 'B',
   x: 'X',
   'islet-x': 'X',
   'blueprint x': 'X',
   y: 'Y',
   'y-v3': 'Y',
   islet1_design_y_v3: 'Y',
-  'y-fullstack': 'Y',
-  'y-fullstack v2': 'Y',
   d: 'D',
   d1: 'D',
   d1b: 'D',
   'd1b-lean-k2': 'D',
   islet1_design_d1b_lean_k2: 'D',
-  'd1b-auto-c': 'D',
-  'd1b-auto-c v2': 'D',
   z: 'Z',
   'arm z-ensc': 'Z',
   'z-ensc': 'Z',
@@ -1112,13 +1106,8 @@ export function assertMcpSnapshotInvariants(snap: ChecksSnapshotData): void {
   }
 }
 
-export function getDefaultChecksSnapshot(): ChecksSnapshotData {
-  assertMcpSnapshotInvariants(defaultSnapshotRaw);
-  return defaultSnapshotRaw;
-}
-
 export function buildConnectorCoherenceView(
-  snap: ChecksSnapshotData = getDefaultChecksSnapshot(),
+  snap: ChecksSnapshotData,
 ): CoherenceSurfaceView {
   assertMcpSnapshotInvariants(snap);
   const canon = snap.cross_surface_coherence.canonical_surface_view;
@@ -1429,8 +1418,8 @@ function formatOriginalMissesBlock(snap: ChecksSnapshotData): string {
 }
 
 export function getPreLabChecks(
-  opts: GetPreLabChecksOptions = {},
-  snap: ChecksSnapshotData = getDefaultChecksSnapshot(),
+  opts: GetPreLabChecksOptions,
+  snap: ChecksSnapshotData,
 ): ChecksAnswer {
   assertMcpSnapshotInvariants(snap);
   const view = buildConnectorCoherenceView(snap);

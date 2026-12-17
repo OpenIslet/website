@@ -45,7 +45,7 @@ const labels: Record<string,string> = {
     ))}
     <p>{bpr15.takeaway}</p>
     <p>At the default setting, changing thickness from 169.9 to 170.0 µm shifts the half-time from {disc170.h_169p9_um_t50_min.toFixed(4)} to {disc170.h_170p0_um_t50_min.toFixed(4)} minutes (+{disc170.jump_min.toFixed(4)} min). {disc170.note}</p>
-    <p>240-step cap reached at 0.5 s steps · {model.hardcoded_240_step_cap_triggered_at_dt_0p5s ? 'Yes':'No'}<br/>Calculation stops at half-time and omits the later decline · {model.stops_at_t50_omits_t90_and_tail ? 'Yes':'No'}</p>
+    <p>239-update cap (240 states incl. t=0) reached at 0.5 s steps (stops at 119.5 s) · {model.hardcoded_240_step_cap_triggered_at_dt_0p5s ? 'Yes':'No'}<br/>Calculation stops at half-time and omits the later decline · {model.stops_at_t50_omits_t90_and_tail ? 'Yes':'No'}</p>
   </div>
 </details>
 

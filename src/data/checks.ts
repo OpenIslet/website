@@ -1249,7 +1249,7 @@ export function validateChecksSnapshotInvariants(snap: ChecksV1PublicSnapshot): 
   const s5OpenAdv = Array.isArray(s5Rec.open_adverse_findings)
     ? (s5Rec.open_adverse_findings as Array<Record<string, unknown>>).filter((x) => x.status === 'OPEN')
     : [];
-  // ASTRA-R06-03: Cross-check exported 240-step cap boolean against Stage-5 claim valid_domain disclosure
+  // ASTRA-R06-03: Cross-check the legacy cap flag (239 updates plus the initial state) against Stage-5 claim valid_domain disclosure
   const s5Vd = (s5Ep?.valid_domain ?? {}) as Record<string, unknown>;
   const stepCapNote = String(s5Vd.openislet_solver_step_cap_limitation ?? '');
   const exportedStepCap = retro.transport_model_limitations_and_counterexample.hardcoded_240_step_cap_triggered_at_dt_0p5s;

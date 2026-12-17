@@ -25,13 +25,16 @@ async function loadTs(relative, overrides = {}) {
 }
 
 const tokenInputs = {
-  './site': `export const release = {version:'v0.8.0',date:'2026-10-25',counts:{experimentalStructures:8,predictedStructures:2},variance:{assumptions:80,overlap:15,findings:5}}; export const longDate = x => x;`,
+  './site': `export const release = {version:'v0.8.0',date:'2026-11-01',publishedDesignsTotal:10,specRevision:{draft_revision:'v0.8.0-iip0085',last_updated:'2026-12-14',latest_iip:'IIP-0085',latest_decision:'DEC-169'},counts:{experimentalStructures:8,predictedStructures:2},variance:{assumptions:80,overlap:15,findings:5}}; export const longDate = x => x;`,
   './scenarios': `export const designScore = () => ({edits:4,baseEdits:0,weakestTest:'2B',rank:1,composite:0.1085}); export const xAgainstA = () => ({sameTests:true,lowerOverall:true});`,
   './graveyard': 'export const rules = [];',
 };
 test('specification tokens reject inherited and unknown names', async () => {
   const { fillTokens } = await loadTs('src/data/specTokens.ts', tokenInputs);
   assert.equal(fillTokens('{{version}}/{{version}}'), 'v0.8.0/v0.8.0');
+  assert.equal(fillTokens('{{date}}/{{draftRevision}}/{{lastUpdated}}/{{latestIip}}/{{latestDecision}}/{{publishedDesignsTotal}}'),
+    '2026-11-01/v0.8.0-iip0085/2026-12-14/IIP-0085/DEC-169/10');
+  assert.throws(() => fillTokens('{{draftRevision!}}'), /Unfilled/);
   for (const key of ['constructor', 'toString', '__proto__', 'not_a_token']) {
     assert.throws(() => fillTokens(`{{${key}}}`), Error, key);
   }
