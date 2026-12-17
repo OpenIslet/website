@@ -41,7 +41,7 @@ test('The worked example links to the same report and keeps its outcomes distinc
   assert.match(at('E02').text, /At three years, 10 of 23 .*independent of insulin .*43%/i);
   assert.match(at('E02').limit, /same people .*graft function count.*cannot be added/i);
   assert.match(guide, /'Graft still functioning', count: 19/);
-  assert.match(guide, /'No insulin needed', count: 10/);
+  assert.match(guide, /'No insulin treatment needed', count: 10/);
 });
 
 test('The public guide connects readers to the standalone paper, code and expanded graph', () => {
@@ -56,6 +56,17 @@ test('The public guide connects readers to the standalone paper, code and expand
     assert.ok(page.includes('href={cegGraphUrl}'));
     assert.doesNotMatch(page, /scope of this revision|(?:v\d+\.\d+|version \d+) (?:paper|pdf)/i);
   }
+});
+
+test('The paper card introduces the method and leaves evaluation results in the paper', () => {
+  const card = guide.split('id="sources"')[1].split('class="card pair__card"')[1];
+  assert.match(card, /compare findings across multiple studies/);
+  assert.match(card, /traced back to the evidence/);
+  assert.doesNotMatch(card, /synthetic cases|sentence patterns|(?:passed|rejected|accepted) (?:all |only )?[\d,]+|\d+ of \d+ (?:cases|sentences)/i);
+  assert.match(guide, /context window/i);
+  assert.doesNotMatch(guide, /A percentage makes sense only|The developers knew the sentence patterns/i);
+  assert.ok(guide.includes('<details class="quickstart"'));
+  assert.ok(guide.includes('<details class="coverage"'));
 });
 
 test('Reader instructions and the MCP reference expose the full tool inventory', () => {

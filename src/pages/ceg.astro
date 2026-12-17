@@ -17,20 +17,20 @@ const benefits = [
   {
     Visual: Keep,
     k: '1 · Context',
-    t: 'What does the number measure?',
-    d: 'A percentage makes sense only when you know who counted towards it. Look up the group, the measurement and the follow-up time.',
+    t: 'How can AI compare many studies?',
+    d: 'An AI model’s context window limits how much it can consider at once. Compact records let you load a graph or a relevant part of it, keeping each result linked to its study group, dose and source.',
   },
   {
     Visual: Lanes,
     k: '2 · Comparison',
-    t: 'Do the studies answer the same question?',
-    d: 'Studies in cells, animals and people can shed light on different parts of a problem. The graph identifies which setting each result came from.',
+    t: 'Why might studies disagree?',
+    d: 'Two studies may test different doses, measure different outcomes or study different species. Compare those details to see which findings apply to your question.',
   },
   {
     Visual: Gate,
     k: '3 · Verification',
-    t: 'Can we trace the claim?',
-    d: 'The verifier checks a claim against the recorded evidence. Follow the source link to check that the record matches what the authors reported.',
+    t: 'What supports the claim?',
+    d: 'Follow a claim to the findings for and against it. The verifier can flag a mix-up between groups or units. Read the original papers to judge the interpretation.',
   },
 ];
 
@@ -38,10 +38,10 @@ const quickstart = `# Run the CEG demonstration with Python 3.12
 git clone https://github.com/openislet/ceg.git
 cd ceg
 
-# Check a synthetic example and inspect the diagnostics
+# Check the example claim against its evidence
 python3 -B ceg_reference.py verify examples/minimal_valid_package.json
 
-# Run the synthetic benchmark and the PubMed evaluation
+# Repeat the two evaluations in the paper
 python3 -B ceg_synthetic_benchmark.py
 python3 -B ceg_real_text_evaluation.py`;
 ---
@@ -49,10 +49,10 @@ python3 -B ceg_real_text_evaluation.py`;
 <Layout
   title="Context–Evidence Graph"
   share="ceg"
-  description="Search the OpenIslet research library, compare study findings and trace their sources. Read the Context–Evidence Graph paper and try its Python verifier."
+  description="Explore how a Context–Evidence Graph helps people and AI compare findings across studies, examine disagreements and trace claims to the original papers."
 >
-  <PageBanner label="An open method for reading research" title="Context–Evidence Graph (CEG)" seed={42}>
-    A Context–Evidence Graph connects a scientific claim to the findings behind it. Readers and AI assistants can check what was measured, in which group, under what conditions and where to find it in the original paper.
+  <PageBanner label="Comparing research with AI" title="Context–Evidence Graph (CEG)" seed={42}>
+    A Context–Evidence Graph condenses findings from many studies so an AI model can consider them together. Each finding keeps a link to its source and the conditions of the study. You can look for patterns, explore why studies disagree and decide what to test next.
     <Fragment slot="actions">
       <a class="btn btn--light" href="/ceg/library.html">Search the research library</a>
       <a href="/ceg/context-evidence-graph.pdf">Read the paper (PDF)</a>
@@ -74,7 +74,7 @@ python3 -B ceg_real_text_evaluation.py`;
       <div class="study__copy">
         <p class="eyebrow">Inside the graph</p>
         <h2 id="example" class="h2 sec__h">One study, two measures of success</h2>
-        <p class="pretty">Three years after an islet transplant, 19 of 23 participants in one study still had a functioning graft. Ten of the 23 no longer needed insulin. A summary that simply said “the transplant worked” would hide the difference.</p>
+        <p class="pretty">Three years after an islet transplant, 19 of 23 participants in one study still had a functioning graft. Ten of those same 23 participants no longer needed insulin treatment. A summary that simply said “the transplant worked” would hide the difference.</p>
         <div class="study__links">
           <a class="textlink" href="/ceg/library.html#pmid=22996144">See the findings in the library →</a>
           <a class="textlink" href="https://pubmed.ncbi.nlm.nih.gov/22996144/" rel="noopener">PubMed 22996144 ↗</a>
@@ -84,7 +84,7 @@ python3 -B ceg_real_text_evaluation.py`;
         <figcaption>At three years in the same 23 people</figcaption>
         {[
           { label: 'Graft still functioning', count: 19 },
-          { label: 'No insulin needed', count: 10 },
+          { label: 'No insulin treatment needed', count: 10 },
         ].map(({ label, count }) => (
           <div class="study__result">
             <p><span>{label}</span><strong>{count} / 23</strong></p>
@@ -93,7 +93,7 @@ python3 -B ceg_real_text_evaluation.py`;
             </div>
           </div>
         ))}
-        <p class="study__key">Each mark represents one participant. The rows show totals for each outcome.</p>
+        <p class="study__key">Each mark represents one person. Both rows describe the same group, so the two counts cannot be added together.</p>
       </figure>
     </div>
   </section>
@@ -121,11 +121,10 @@ python3 -B ceg_real_text_evaluation.py`;
       <p class="eyebrow">A fictional comparison</p>
       <h2 class="h2 sec__h">Two studies that seem to disagree</h2>
       <p class="lead sec__lead">
-        Imagine two studies of a signal called X. One reports that it protected cells. The other reports that it impaired their function. Compare the one-line summaries with the study records.
+        One study says a signal called X protected cells. Another says it impaired their function. Could both findings be true?
       </p>
 
       <Compare />
-      <a class="textlink try-it" href="#verifier">Try the Python verifier ↓</a>
     </div>
   </section>
 
@@ -135,34 +134,34 @@ python3 -B ceg_real_text_evaluation.py`;
       <p class="eyebrow">How to use it</p>
       <h2 class="h2 sec__h">Build a graph for your own question</h2>
       <p class="lead sec__lead">
-        Start with the outcome you want to explain, the population it matters to and the conditions under which you expect it to hold.
+        Start with a specific question, such as how many people no longer needed insulin treatment three years after an islet transplant.
       </p>
 
       <div class="steps">
         <div class="card step">
           <span class="chip chip--ink">Step 1</span>
-          <h3>Record who was compared</h3>
-          <p class="pretty">Record each study group and its comparison group separately. For every finding, keep the reported unit, group size, time point and its location in the source. Flag missing details.</p>
+          <h3>Describe each group</h3>
+          <p class="pretty">Record who took part, how many people were in each group, what was measured and when. Keep the units and a link to the result. Mark any missing details.</p>
         </div>
         <div class="card step">
           <span class="chip chip--ink">Step 2</span>
-          <h3>Check which settings apply</h3>
-          <p class="pretty">State which differences matter for your question. Record why you think a result applies in another setting, and identify where the evidence is insufficient.</p>
+          <h3>Compare like with like</h3>
+          <p class="pretty">Check whether the studies measured the same outcome over the same period. If the groups or settings differ, explain how that affects the comparison.</p>
         </div>
         <div class="card step">
           <span class="chip chip--ink">Step 3</span>
-          <h3>Test the claim</h3>
-          <p class="pretty">Link the claim to the evidence for and against it. Run the verifier to detect problems such as a missing group or inconsistent units. Read the sources to check the interpretation.</p>
+          <h3>Explore possible explanations</h3>
+          <p class="pretty">Give an AI assistant the relevant records. Ask why the studies might disagree and what evidence would help you decide between explanations.</p>
         </div>
       </div>
 
-      <div class="quickstart" id="verifier">
-        <h3 class="h3">Try the standalone Python package</h3>
+      <details class="quickstart" id="verifier">
+        <summary>Try the verifier in Python</summary>
         <p class="quickstart__p pretty">
-          The <a href={cegRepo + '/blob/main/HOW-TO-USE-CEG.md'}>practical guide</a> walks through a small graph. These commands check the example and run the evaluations described in the paper. The examples use the Python standard library.
+          The <a href={cegRepo + '/blob/main/HOW-TO-USE-CEG.md'}>practical guide</a> walks you through a small graph. With Git and Python 3.12 installed, you can run the example and repeat the tests in the paper.
         </p>
         <CopyBox text={quickstart} label="Run the verifier" buttonLabel="Copy commands" />
-      </div>
+      </details>
     </div>
   </section>
 
@@ -170,13 +169,13 @@ python3 -B ceg_real_text_evaluation.py`;
   <section id="sources" class="section section--white">
     <div class="container">
       <p class="eyebrow">In practice</p>
-      <h2 class="h2 sec__h">The paper and the evidence behind Islet-1</h2>
+      <h2 class="h2 sec__h">Read the paper and explore the evidence</h2>
       <div class="pair">
         <div class="card pair__card">
-          <p class="kicker">Method paper and reference code</p>
+          <p class="kicker">Research paper</p>
           <h3 class="h3">Context–Evidence Graph (CEG): In-Context Multi-Study Scientific Synthesis with Large Language Models</h3>
           <p class="pretty">
-            The verifier rejected all 1,521 deliberately flawed synthetic cases and accepted 310 of 410 cases labelled valid. The developers knew the sentence patterns. Just five of 36 sentences from published abstracts passed, illustrating how difficult it is to check free-form writing.
+            The paper introduces the Context–Evidence Graph, explains how it enables AI systems to compare findings across multiple studies, and demonstrates how scientific claims can be traced back to the evidence behind them.
           </p>
           <p class="pair__meta">Paper · CC BY 4.0 &nbsp; Code · Apache 2.0</p>
           <div class="pair__links">
@@ -189,12 +188,14 @@ python3 -B ceg_real_text_evaluation.py`;
           <p class="kicker">Type 1 diabetes research</p>
           <h3 class="h3">Explore the Islet-1 evidence graph</h3>
           <p class="pretty">
-            The <a href="/ceg/library.html">library</a> indexes {n(c.cegBibliography)} entries. The graph covers {n(c.cegRecords)} records, including {n(c.cegStudies)} in the core and {n(c.cegDescriptiveReports)} reports for background and comparison. Several papers can cover the same people.
+            Search the <a href="/ceg/library.html">research library</a> by topic, title or author. Open a study to see its findings and follow the link to the original paper. Several papers may describe the same participants.
           </p>
-          <p class="pretty">
-            Of those comparison reports, {n(c.cegDescriptiveSources)} have {n(c.cegDescribed)} findings. A further {n(c.cegRestricted)} outcome records have no published summary. These reports help readers assess the evidence without changing the blueprint scores or odds.
-          </p>
-          <p class="pair__meta">JSON · OpenIslet records under CC BY 4.0. Original articles keep their own terms.</p>
+          <details class="coverage">
+            <summary>Which reports are in the graph?</summary>
+            <p>The graph includes {n(c.cegStudies)} core records and {n(c.cegDescriptiveReports)} reports for comparison. The comparison reports do not affect blueprint scores or odds.</p>
+            <p>The library summarises {n(c.cegDescribed)} findings from {n(c.cegDescriptiveSources)} of those reports. Another {n(c.cegRestricted)} outcomes have a source link but no summary.</p>
+          </details>
+          <p class="pair__meta">OpenIslet records · CC BY 4.0. Each article has its own licence.</p>
           <div class="pair__links">
             <a class="btn btn--quiet" href={cegGraphUrl} rel="noopener">Get the graph (JSON)</a>
             <a class="textlink" href="/blueprint#data">Blueprint files →</a>
@@ -325,21 +326,6 @@ python3 -B ceg_real_text_evaluation.py`;
     font-size: 0.96875rem;
     color: var(--body);
   }
-  .code {
-    margin-top: 1rem;
-    padding: clamp(1.25rem, 3vw, 1.75rem);
-    background: var(--ink);
-    border-radius: 0.75rem;
-    color: var(--dark-text);
-  }
-  .code pre {
-    font-family: var(--mono);
-    font-size: 0.875rem;
-    line-height: 1.7;
-    overflow-x: auto;
-    white-space: pre;
-  }
-
   .pair {
     margin-top: 2.25rem;
     display: grid;
@@ -386,6 +372,14 @@ python3 -B ceg_real_text_evaluation.py`;
     .graph-total dt {font-size:.94rem;}
   }
   .quickstart :global(.copybox) {margin-top:1.2rem;}
-  .vis {border-radius:.5rem;}
-  .try-it {margin-top:1.35rem;}
+  .quickstart summary, .coverage summary {
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 600;
+    padding-block: .625rem;
+    line-height: 1.5;
+  }
+  .quickstart summary:hover, .coverage summary:hover {text-decoration: underline;}
+  .coverage[open] summary {margin-bottom: .5rem;}
+  .coverage p + p {margin-top: .75rem;}
 </style>

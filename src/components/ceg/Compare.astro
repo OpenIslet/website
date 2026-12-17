@@ -4,8 +4,8 @@
 // The example is illustrative: "Signal X" is not a real signal, and the two studies are made up.
 const rows = [
   { k: 'Tested in', a: 'Human cells in a dish', b: 'Graft in a mouse', wa: 78, wb: 60 },
-  { k: 'Version of X', a: 'Surface-anchored', b: 'Full-length, at a 5× higher level', wa: 58, wb: 86 },
-  { k: 'Measured', a: 'Cell survival (%)', b: 'Insulin release (ratio)', wa: 66, wb: 74 },
+  { k: 'Amount of X', a: 'Low dose', b: 'Five times the dose in Study A', wa: 58, wb: 86 },
+  { k: 'Measured', a: 'Cell survival', b: 'Insulin release', wa: 66, wb: 74 },
   { k: 'Source', a: 'Fig. 3B', b: 'Table 1', wa: 38, wb: 42, pin: true },
 ];
 
@@ -14,19 +14,19 @@ const sides = [
     id: 'flat',
     keeps: false,
     k: 'One-line summaries',
-    t: 'The details are dropped',
+    t: 'What the summaries leave out',
     label: 'What a one-line summary keeps from each study',
-    verdict: 'Looks like a contradiction',
-    detail: 'The summaries omit the setting and the outcome measured in each study.',
+    verdict: 'The findings seem to conflict',
+    detail: 'What did the researchers mean by “protected” and “impaired”?',
   },
   {
     id: 'ceg',
     keeps: true,
     k: 'Context–Evidence Graph',
-    t: 'Measurements stay in context',
+    t: 'What each study measured',
     label: 'What a Context–Evidence Graph keeps from each study',
-    verdict: 'These studies measured different things',
-    detail: 'One measured survival in human cells in a dish. The other measured insulin release from a mouse graft. The two findings can coexist.',
+    verdict: 'Both findings can be true',
+    detail: 'More cells survived in Study A. In Study B, the transplanted cells released less insulin.',
   },
 ];
 ---
@@ -108,7 +108,7 @@ const sides = [
     }
   </div>
   <figcaption>
-    Both summaries omit details about the measurements. Reading the source records side by side shows why averaging the two findings would be misleading.
+    These studies leave a question open. How much insulin did the surviving cells in Study A release?
   </figcaption>
 </figure>
 
