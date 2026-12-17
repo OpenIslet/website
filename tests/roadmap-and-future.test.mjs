@@ -25,8 +25,17 @@ test('All seven stages are reachable from Home and the published roadmap', { ski
   }
   assert.match(roadmap, /Animal studies and safety/);
   assert.match(roadmap, /roadmap-v3\.jpg/);
+});
+
+test('The launch film links to the original transcript and the transcript links to current plans', { skip }, () => {
+  for (const path of ['dist/index.html', 'dist/about/index.html']) {
+    const page = read(path);
+    assert.match(page, /id="film-date"[^>]*>[\s\S]*?datetime="2026-11"[\s\S]*?href="\/launch-film-transcript"[^>]*>Transcript<\/a>/);
+    assert.doesNotMatch(page, /early ambition/i);
+  }
   const transcript = read('dist/launch-film-transcript/index.html');
-  assert.match(transcript, /sets no deadline/);
+  assert.doesNotMatch(transcript, /early ambition/i);
+  assert.match(transcript, /Explore our <a href="\/roadmap"[^>]*>current roadmap<\/a> for the latest plans\./);
   assert.match(transcript, /id="scene-164"[\s\S]*?first person by 2030/);
 });
 
