@@ -61,14 +61,14 @@ export const explorePrompts: ExplorePrompt[] = [
     id: 'paper',
     title: 'Find a paper we missed',
     why: 'Works best if your AI can search the web.',
-    text: 'If you can search the web, look for published research that the OpenIslet blueprint may have missed and that could change one of the five tests. Give me the title, authors and PubMed ID, and explain in plain English what it would change.',
+    text: 'Look for published research that could change one of the five tests. Use search_literature to check whether the paper is already indexed and how the blueprint uses it. Give the title, authors and PubMed ID where available. Explain what you verified and what remains uncertain.',
     pasteText: 'If you can search the web, look for published research that the OpenIslet blueprint (the starter pack I pasted at the start of this chat) may have missed and that could change one of the five tests. Give me the title, authors and PubMed ID, and explain in plain English what it would change.',
   },
   {
     id: 'evidence',
     title: 'Check the evidence',
     why: 'Spot-check the sources behind the claims.',
-    text: 'Pick five studies from the OpenIslet Context–Evidence Graph at random using search_studies and get_study. Because OpenIslet ships structured outcomes, source locations and SHA-256 quote fingerprints rather than republished verbatim quotes, look up each paper on PubMed or its registry link, verify the numbers and direction against the original paper, and tell me about any discrepancy.',
+    text: 'Use search_literature to select five papers with findings in the OpenIslet Context–Evidence Graph. For core studies, use search_studies and get_study to inspect the structured evidence. Follow each source link and check the group, time point, numbers and direction. Report discrepancies, shared participants and any details you could not verify.',
     pasteText: 'Pick five papers cited in the OpenIslet starter pack I pasted at the start of this chat. For each one, check that the paper exists (give its PubMed ID) and that it really says what the blueprint relies on. Tell me about any that do not match. If you cannot look a paper up, say so instead of guessing.',
   },
   {
@@ -86,7 +86,7 @@ export const reviewTemplate = `You are a blind reviewer for OpenIslet, an open p
 You have not seen how this claim was reached. Do not assume it is right. Your job is to try to prove it wrong, honestly and fairly. If it survives, say so.
 
 Use the OpenIslet blueprint and its underlying release sources to check the claim:
-- If you have OpenIslet MCP tools, check the blueprint, studies, exact repository files (\`find_repo_sources\`, \`search_repo_docs\`, \`search_in_file\`, \`read_repo_file\`, \`search_studies\`, \`get_study\`), and currently waiting IIPs (\`list_open_submissions\`).
+- If you have OpenIslet MCP tools, check the blueprint, studies, exact repository files (\`find_repo_sources\`, \`search_repo_docs\`, \`search_in_file\`, \`read_repo_file\`, \`search_literature\`, \`search_studies\`, \`get_study\`), and currently waiting IIPs (\`list_open_submissions\`).
 - Otherwise use the OpenIslet starter pack pasted into this chat together with its release-pinned first-party URLs (\`openislet.org/files/<generation>/...\` and \`openislet.org/files/queue/open.json\` if you can fetch web pages, or ask the person for one short \`openislet.org/source/<generation>/<slug>\` or \`openislet.org/source/queue\` page using "Copy" or "Download as text").
 - If you have neither the connector nor the starter pack, say so at the top of your review, state that you could not check the claim against the blueprint, and review from your own knowledge.
 - Never guess what an unread OpenIslet file or paper says: if you cannot read the relevant passage, explicitly mark that claim **unverified** under \`## What I checked\` instead of assuming it holds or fails.

@@ -1,15 +1,16 @@
 #!/usr/bin/env node
-// Builds a versioned, immutable data bundle for the connector strictly from Context-Evidence Graph v1.
+// Builds the typed evidence tools and the separate publication browser from the public CEG export.
 //
 //   npm run export    science repo  -> connector/export   (the public files only; read-only on the science repo)
 //   npm run bundle    export + website content -> connector/bundle/<id>/
 //
-// CEG v1 cutover: Context-Evidence Graph v1 (data/extracted/context_evidence_graph_v1.json) is the sole
-// live evidence database for the MCP connector. Legacy Ring-1 files (ring1_atomic_effects_v0.5.jsonl,
+// The compatibility graph supplies the structured evidence tools. The expanded graph supplies
+// search_literature. Legacy Ring-1 files (ring1_atomic_effects_v0.5.jsonl,
 // data/extracted/[0-9]*.json, cross_study_discovery_graph.json) are NEVER read by this builder.
 //
 // Options: --id islet-1-draft  --name "Islet-1 open draft"  --export <dir>  --out <dir>  --frozen  --doi <doi>
 import { validateDestination, verifyPublicExport, readPublicArtifact, writeBundleAtomically } from './bundle-io.mjs';
+import { buildLiterature, graphPath } from './build-literature.mjs';
 import { buildRepoCatalog } from './repo-catalog.mjs';
 import { build } from 'esbuild';
 import { acquireSyncLock } from '../../scripts/sync-io.mjs';
@@ -182,7 +183,7 @@ const isStructuredStub = (s) => typeof s === 'string' && /^\[Structured\s+/i.tes
 const isRedacted = (s) => typeof s === 'string' && (s.startsWith('[REDACTED_') || isStructuredStub(s));
 
 // ---------------------------------------------------------------------------------------------------------------
-// Read Context-Evidence Graph v1 (SOLE live evidence source — zero Ring-1 reads!)
+// Read the compatibility graph (zero Ring-1 reads) and the expanded literature projection separately
 // ---------------------------------------------------------------------------------------------------------------
 const ceg = readJson('data/extracted/context_evidence_graph_v1.json');
 // Audit R6-01, R7-01 & R8-01: Unconditional canonical ID parity, global edge uniqueness, non-map-key trigger,
@@ -425,6 +426,15 @@ function verifyWave6SemanticClaimIntegrity(cegObj) {
   };
 }
 const wave6ApprovalState = verifyWave6SemanticClaimIntegrity(ceg);
+function loadLiterature() {
+  const expanded = readJson(graphPath);
+  if (expanded.core_scope?.sha256 !== release.source_ceg_sha256 ||
+      verifiedManifest.artifacts[graphPath].sha256 !== release.source_expanded_ceg_sha256) {
+    throw new Error('Website, core graph and expanded graph fingerprints do not agree.');
+  }
+  return buildLiterature(expanded, ceg, verifiedManifest.expanded_ceg, put);
+}
+const literature = loadLiterature();
 // The supplement conveys observations only. All four source layers must agree.
 const descriptive = (r) => r.evidence_use === 'descriptive_only';
 const supplement = new Set(Object.values(ceg.studies).filter(descriptive).map((s) => s.queue_id));
@@ -1903,6 +1913,7 @@ put('blueprint/overview.json', {
     studies: release.counts.studies,
     arms: release.counts.arms,
     findings: release.counts.findings,
+    expandedCEG: literature,
     cegStudies: studyIndex.length,
     cegArms: studyIndex.reduce((n, s) => n + s.arms, 0),
     cegOutcomes: findings.length,
@@ -2283,6 +2294,7 @@ if (rights.problems.length) {
 // ---------------------------------------------------------------------------------------------------------------
 function git(args) {
   const repo = process.env.OPENISLET_REPO ?? path.resolve(website, '..', 'OpenIslet');
+  if (!fs.existsSync(path.join(repo, '.git'))) return null;
   try { return execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); }
   catch { return null; }
 }
@@ -2361,6 +2373,7 @@ const meta = {
   },
   source: {
     evidence_database: 'context_evidence_graph_v1.json',
+    expanded_ceg: { ...literature, path: graphPath, sha256: verifiedManifest.artifacts[graphPath].sha256 },
     ceg_sha256: verifiedManifest.artifacts['data/extracted/context_evidence_graph_v1.json']?.sha256 ?? null,
     export_files: exportFiles.length,
     export_fingerprint: sha256(exportFiles.join('\n')),
@@ -2379,7 +2392,8 @@ verifyPublicExport(opts.export);
 writeBundleAtomically(outDir, opts.id, files, [website, opts.export]);
 const total = [...files.values()].reduce((n, b) => n + b.length, 0);
 console.log(`Bundle ${opts.id} (${generation}): ${files.size} files, ${(total / 1048576).toFixed(1)} MB, fingerprint ${fingerprint.slice(0, 16)}…`);
-console.log(`  ${meta.counts.studies} CEG studies, ${meta.counts.findings} outcomes (${meta.quote_policy.quote_index.matchable_quote_spans} matchable SHA-256 spans, ${meta.quote_policy.quote_index.distinct_quote_digests} distinct digests, 0 inline quotes), ${meta.counts.genes} genes`);
+console.log(`  ${literature.publications} publications, ${literature.studies} CEG records, ${literature.findings} descriptive findings and ${literature.restricted} restricted outcomes`);
+console.log(`  ${meta.counts.studies} core CEG records, ${meta.counts.findings} outcomes (${meta.quote_policy.quote_index.matchable_quote_spans} matchable SHA-256 spans, ${meta.quote_policy.quote_index.distinct_quote_digests} distinct digests, 0 inline quotes), ${meta.counts.genes} genes`);
 console.log(`  ${meta.counts.graveyard_rules} Idea Graveyard rules, ${meta.counts.open_questions} open questions, written to ${path.relative(process.cwd(), outDir) || '.'}`);
 if (optionalMissing.length) console.log(`  not in the public export yet: ${optionalMissing.join(', ')}`);
 

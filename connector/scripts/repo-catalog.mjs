@@ -22,7 +22,7 @@ export function classifyPublicPath(rel) {
   if (rel === 'manifest.json') {
     return { access_mode: 'openislet_source', kind: 'manifest', searchable: false, indexInScripts: false, shipRawInR2: true };
   }
-  if (rel === 'data/extracted/context_evidence_graph_v1.json') {
+  if (rel === 'data/extracted/context_evidence_graph_v1.json' || rel === 'data/extracted/context_evidence_graph.json') {
     return { access_mode: 'study_record_via_ceg', kind: 'evidence_graph', searchable: false, indexInScripts: false, shipRawInR2: true };
   }
   if (

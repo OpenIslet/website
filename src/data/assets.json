@@ -424,11 +424,11 @@
   },
   {
     "group": "check",
-    "title": "Context–Evidence Graph ({{cegStudies}} typed records)",
+    "title": "Context–Evidence Graph core ({{cegStudies}} typed records)",
     "path": "data/extracted/context_evidence_graph_v1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "{{cegStudies}} evidence records including {{cegEmpiricalStudies}} primary studies, {{cegArms}} groups, {{cegOutcomes}} outcomes and {{cegLinks}} links to blueprint checks. New descriptive records add context only and do not change the scoring set.",
+    "what": "{{cegStudies}} evidence records including {{cegEmpiricalStudies}} primary studies, {{cegArms}} groups, {{cegOutcomes}} outcomes and {{cegLinks}} links to blueprint checks. Use the CEG library for the full collection of reports and descriptive findings.",
     "for": "Scientists and developers"
   },
   {

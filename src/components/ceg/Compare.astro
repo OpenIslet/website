@@ -17,13 +17,13 @@ const sides = [
     t: 'The details are dropped',
     label: 'What a one-line summary keeps from each study',
     verdict: 'Looks like a contradiction',
-    detail: 'With nothing else to go on, an AI averages the two or picks a side.',
+    detail: 'The summaries omit the setting and the outcome measured in each study.',
   },
   {
     id: 'ceg',
     keeps: true,
     k: 'Context–Evidence Graph',
-    t: 'Every detail stays attached',
+    t: 'Measurements stay in context',
     label: 'What a Context–Evidence Graph keeps from each study',
     verdict: 'These studies measured different things',
     detail: 'One measured survival in human cells in a dish. The other measured insulin release from a mouse graft. The two findings can coexist.',
@@ -108,7 +108,7 @@ const sides = [
     }
   </div>
   <figcaption>
-    Standard retrieval pipelines strip experimental groups and units to fit snippets into a prompt. A Context–Evidence Graph stores them as fields on every record.
+    Both summaries omit details about the measurements. Reading the source records side by side shows why averaging the two findings would be misleading.
   </figcaption>
 </figure>
 

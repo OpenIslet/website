@@ -19,13 +19,14 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 
 `npm run export` reads the blueprint repository at `../../OpenIslet` (or `OPENISLET_REPO`) and writes nothing there. A plain clone of the public repository already is the export, so it is checked and copied as it is, without its `.git` folder and Python caches. Exporting it again would change its manifest, and the website's numbers would stop matching it. The full working repository is exported with its own allowlist instead (`export_public_bundle()`). Either way the result is verified before `npm run bundle` uses it.
 
-## The nineteen tools
+## The twenty tools
 
 | Tool | What it does |
 | --- | --- |
 | `get_blueprint_overview` | The blueprint in plain English. Sections: summary, tests, designs, edits, environment, odds, roadmap, versions, help. `detail: "full"` adds the technical text |
 | `list_versions` | The open draft, locked versions (frozen, citable) and the planned lock dates |
-| `search_studies` | Search the studies and their findings by words, gene, test, direction, year. Paged |
+| `search_literature` | Find sources across the graph and wider bibliography, with descriptive findings, restrictions and source links |
+| `search_studies` | Search the core studies and their findings by words, gene, test, direction, year. Paged |
 | `get_study` | One study: groups compared, every finding, paper locations and SHA-256 quote fingerprints (zero third-party verbatim quotes are republished) |
 | `get_conflicting_evidence` | For a gene: supporting, qualifying, noninformative and contradicting evidence side by side, with domain-applicability and eligibility preserved |
 | `check_against_graveyard` | `exact`: a core Layer-1 design (`A`, `B`, `X`) from named modules (evaluates the 10 combinatorial-grid rules), or any of the 9 off-grid published designs (`Open-S`, `Open-N`, `Open-C`, `Open-M`, `O-miR-Open`, `Arm-Z-Open-EP`, `Y`, `D`, `Z`) for an honest off-grid Stage-0 guardrail lookup without fabricating grid modules. `suggest`: an idea in words, labelled as suggestions. `list`: every module and rule |
@@ -44,6 +45,18 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 | `submit_proposal` | Sends an IIP to the public queue. Signed in with GitHub, it opens the public issue at once; not signed in, it saves the checked files for a day and returns a link to the web form with them filled in. When `SUBMISSIONS_OPEN` is `false`, it runs the same checks and reports that submissions are closed |
 
 Every read tool takes `version` (`draft`, `latest`, or a locked name such as `islet-1.0`). Every answer starts with a plain-English summary, ends with the version it came from, and comes with `structuredContent` for programs. Three prompts (`draft_a_proposal`, `blind_review`, `submit_my_proposal`) and six resources (the blueprint, the Idea Graveyard, versions, the review template, open questions and each study) are published too.
+
+## Reading the evidence
+
+Start with `search_literature` for a paper, including reports outside the scoring data. An empty request browses all 10,671 publication records in stable key order. The graph covers 2,878 study and report records. Its core has 1,289 records. The other 1,589 reports include 4,249 descriptive findings and 69 restricted outcome entries. Different papers may describe the same people. Search labels and descriptive findings do not enter rankings, pooled estimates or odds.
+
+- `{"query":"graft survival","scope":"graph","limit":3}` searches the titles, identifiers, authors, journal, subject terms, design tags and available descriptive findings. Each term must occur in the publication record. The words can occur in different outcomes.
+- `{"pmid":"22996144"}` returns the publication, its outcome descriptions and the limits of each. Check the cited source before applying a result. A source link may point to a related edition.
+- `{"reference":12}` locates a numbered reference in the paper. `{"hurdle":"H3"}` selects reports with an outcome related to recurrent autoimmunity. Reports include all outcomes to preserve context.
+- Use `scope` to restrict the search to `core`, `descriptive` (including reports on hold), `graph` (both) or `bibliography` (references outside the graph). For detailed results on a core study, call `get_study`. Use `search_studies` to search structured core findings.
+- Repeat all arguments with the returned `next_cursor` as `cursor` until it is null. Pages contain up to ten whole records. A changed query or data snapshot requires a fresh search.
+
+The bundle reads the [expanded graph](https://github.com/openislet/openislet/blob/main/data/extracted/context_evidence_graph.json) through a separate checked index. Requests fetch matching pages on demand. The core search, study records and scoring inputs continue to use the compatibility graph.
 
 ## Switches
 

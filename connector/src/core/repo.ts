@@ -480,6 +480,7 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
     return {
       summary: `\`${entry.path}\` is a study/evidence-graph archive (${(entry.bytes / 1048576).toFixed(2)} MB) and cannot be raw-text searched inside MCP.`,
       body: md.bullets([
+        'Use **`search_literature`** for citations, descriptive findings and restrictions.',
         'Use **`search_studies`**, **`get_study`**, and **`get_conflicting_evidence`** to inspect structured study outcomes safely under the zero-inline-third-party-quote policy.',
         fileUrls.pinned_raw_url
           ? `Pinned raw file URL (outside MCP): ${fileUrls.pinned_raw_url}`
@@ -494,7 +495,7 @@ export async function searchInFile(bundle: Bundle, config: Config, input: Search
         generation: gen,
         bytes: entry.bytes,
         sha256: entry.sha256,
-        redirect_tools: ['search_studies', 'get_study', 'get_conflicting_evidence'],
+        redirect_tools: ['search_literature', 'search_studies', 'get_study', 'get_conflicting_evidence'],
         ...fileUrls,
       },
       notes: ['Raw line-search is disabled on study archives to preserve the zero-inline-third-party-quote policy and Worker memory bounds.'],
@@ -977,6 +978,7 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
     return {
       summary: `\`${entry.path}\` is a study/evidence-graph archive (${(entry.bytes / 1048576).toFixed(2)} MB) and is not served as raw line excerpts inside MCP.`,
       body: md.bullets([
+        'Use **`search_literature`** for citations, descriptive findings and restrictions.',
         'Use **`search_studies`**, **`get_study`**, and **`get_conflicting_evidence`** to inspect structured study outcomes safely under the zero-inline-third-party-quote policy.',
         fileUrls.pinned_raw_url
           ? `Pinned raw file URL (outside MCP): ${fileUrls.pinned_raw_url}`
@@ -991,7 +993,7 @@ export async function readRepoFile(bundle: Bundle, config: Config, input: ReadRe
         generation: gen,
         bytes: entry.bytes,
         sha256: entry.sha256,
-        redirect_tools: ['search_studies', 'get_study', 'get_conflicting_evidence'],
+        redirect_tools: ['search_literature', 'search_studies', 'get_study', 'get_conflicting_evidence'],
         ...fileUrls,
       },
     };

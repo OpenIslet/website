@@ -2,8 +2,7 @@
 import PageBanner from '../components/PageBanner.astro';
 import CopyBox from '../components/CopyBox.astro';
 import Layout from '../layouts/Layout.astro';
-import sizes from '../data/downloads.json';
-import { release, startHref } from '../data/site';
+import { cegGraphUrl, release, startHref } from '../data/site';
 import Compare from '../components/ceg/Compare.astro';
 import Keep from '../components/ceg/Keep.astro';
 import Lanes from '../components/ceg/Lanes.astro';
@@ -11,38 +10,36 @@ import Gate from '../components/ceg/Gate.astro';
 
 const n = (v: number) => v.toLocaleString('en-US');
 const c = release.counts;
-const graphPath = 'data/extracted/context_evidence_graph_v1.json';
-const graphSize = (sizes[graphPath] / 1_000_000).toFixed(1);
 const cegRepo = 'https://github.com/openislet/ceg';
 
 // What the method gives a reader, each with a small picture. Plain words first; the method's own terms follow in the text.
 const benefits = [
   {
     Visual: Keep,
-    k: '1 · Keeps the details',
-    t: 'Groups, doses and units stay attached',
-    d: 'Look up the groups, sample sizes and source locations that the record includes. Check the paper for missing details.',
+    k: '1 · Context',
+    t: 'What does the number measure?',
+    d: 'A percentage makes sense only when you know who counted towards it. Look up the group, the measurement and the follow-up time.',
   },
   {
     Visual: Lanes,
-    k: '2 · Shows why studies differ',
-    t: 'Different settings stay separate',
-    d: 'Results from cells, animals and clinical studies stay separate. You can see where the evidence comes from before deciding whether it applies.',
+    k: '2 · Comparison',
+    t: 'Do the studies answer the same question?',
+    d: 'Studies in cells, animals and people can shed light on different parts of a problem. The graph identifies which setting each result came from.',
   },
   {
     Visual: Gate,
-    k: '3 · Explore freely, check at save',
-    t: 'Check the record and its source',
-    d: 'The verifier checks the structure of a record. A reviewer still needs to check the original paper, including what each number means.',
+    k: '3 · Verification',
+    t: 'Can we trace the claim?',
+    d: 'The verifier checks a claim against the recorded evidence. Follow the source link to check that the record matches what the authors reported.',
   },
 ];
 
-const quickstart = `# Run the v3.9 demonstration with Python 3.12
+const quickstart = `# Run the CEG demonstration with Python 3.12
 git clone https://github.com/openislet/ceg.git
 cd ceg
 
 # Check a synthetic example and inspect the diagnostics
-python3 -B ceg_reference.py verify examples/pinned_example.json
+python3 -B ceg_reference.py verify examples/minimal_valid_package.json
 
 # Run the synthetic benchmark and the PubMed evaluation
 python3 -B ceg_synthetic_benchmark.py
@@ -52,25 +49,55 @@ python3 -B ceg_real_text_evaluation.py`;
 <Layout
   title="Context–Evidence Graph"
   share="ceg"
-  description="An open method to read scientific studies with AI without losing experimental context, with a plain-English guide, methodology paper and Python verifier."
+  description="Search the OpenIslet research library, compare study findings and trace their sources. Read the Context–Evidence Graph paper and try its Python verifier."
 >
   <PageBanner label="An open method for reading research" title="Context–Evidence Graph (CEG)" seed={42}>
-    Two studies can reach opposite results and both be right. The graph keeps the dose, setting and measurements with each finding so people and AI can see why.
+    A Context–Evidence Graph connects a scientific claim to the findings behind it. Readers and AI assistants can check what was measured, in which group, under what conditions and where to find it in the original paper.
     <Fragment slot="actions">
-      <a class="btn btn--light" href="#compare">Compare two studies ↓</a>
-      <a href="/ceg/context-evidence-graph.pdf" download>Download the v3.9 paper (PDF)</a>
+      <a class="btn btn--light" href="/ceg/library.html">Search the research library</a>
+      <a href="/ceg/context-evidence-graph.pdf">Read the paper (PDF)</a>
       <a href={cegRepo} rel="noopener">Code on GitHub →</a>
     </Fragment>
     <aside class="graph-total" slot="aside" aria-labelledby="corpus">
-         <p id="corpus">The Islet-1 evidence graph</p>
-         <dl>
-           <div><dt>Evidence records</dt><dd>{n(c.cegStudies)}</dd></div>
-           <div><dt>Primary studies included</dt><dd>{n(c.cegEmpiricalStudies)}</dd></div>
-           <div><dt>Recorded outcomes</dt><dd>{n(c.cegOutcomes)}</dd></div>
-         </dl>
-         <a href="#sources">See the source data →</a>
+      <p id="corpus">Type 1 diabetes research</p>
+      <dl>
+        <div><dt>Library entries</dt><dd>{n(c.cegBibliography)}</dd></div>
+        <div><dt>Records in the graph</dt><dd>{n(c.cegRecords)}</dd></div>
+        <div><dt>Outcome records</dt><dd>{n(c.cegEndpoints)}</dd></div>
+      </dl>
+      <a href="#sources">Get the graph and source files ↓</a>
     </aside>
   </PageBanner>
+
+  <section aria-labelledby="example" class="study">
+    <div class="container study__row">
+      <div class="study__copy">
+        <p class="eyebrow">Inside the graph</p>
+        <h2 id="example" class="h2 sec__h">One study, two measures of success</h2>
+        <p class="pretty">Three years after an islet transplant, 19 of 23 participants in one study still had a functioning graft. Ten of the 23 no longer needed insulin. A summary that simply said “the transplant worked” would hide the difference.</p>
+        <div class="study__links">
+          <a class="textlink" href="/ceg/library.html#pmid=22996144">See the findings in the library →</a>
+          <a class="textlink" href="https://pubmed.ncbi.nlm.nih.gov/22996144/" rel="noopener">PubMed 22996144 ↗</a>
+        </div>
+      </div>
+      <figure class="study__rates">
+        <figcaption>At three years in the same 23 people</figcaption>
+        {[
+          { label: 'Graft still functioning', count: 19 },
+          { label: 'No insulin needed', count: 10 },
+        ].map(({ label, count }) => (
+          <div class="study__result">
+            <p><span>{label}</span><strong>{count} / 23</strong></p>
+            <div class="study__marks" aria-hidden="true">
+              {Array.from({ length: 23 }, (_, index) => <span class:list={{ filled: index < count }} />)}
+            </div>
+          </div>
+        ))}
+        <p class="study__key">Each mark represents one participant. The rows show totals for each outcome.</p>
+      </figure>
+    </div>
+  </section>
+
   <section class="intro">
     <div class="container">
       <ul class="explain">
@@ -91,10 +118,10 @@ python3 -B ceg_real_text_evaluation.py`;
   <!-- The same two studies, read two ways -->
   <section id="compare" class="section section--white">
     <div class="container">
-      <p class="eyebrow">An example</p>
+      <p class="eyebrow">A fictional comparison</p>
       <h2 class="h2 sec__h">Two studies that seem to disagree</h2>
       <p class="lead sec__lead">
-        Take two made-up studies of a signal called X. One reports that it protected the cells, the other that it impaired their function. A one-line summary keeps only those two sentences.
+        Imagine two studies of a signal called X. One reports that it protected cells. The other reports that it impaired their function. Compare the one-line summaries with the study records.
       </p>
 
       <Compare />
@@ -106,33 +133,33 @@ python3 -B ceg_real_text_evaluation.py`;
   <section class="section">
     <div class="container">
       <p class="eyebrow">How to use it</p>
-      <h2 class="h2 sec__h">Build or query a Context–Evidence Graph in any field</h2>
+      <h2 class="h2 sec__h">Build a graph for your own question</h2>
       <p class="lead sec__lead">
-        The examples below show how to keep a finding tied to the people or materials studied, the comparison and the setting.
+        Start with the outcome you want to explain, the population it matters to and the conditions under which you expect it to hold.
       </p>
 
       <div class="steps">
         <div class="card step">
           <span class="chip chip--ink">Step 1</span>
-          <h3>Turn each paper into groups and outcomes</h3>
-          <p class="pretty">For each primary study, list every experimental and control group separately (species, tissue or system, intervention, dose and timing), then record each measured outcome with its exact unit, sample size and figure or table pointer where reported in the source.</p>
+          <h3>Record who was compared</h3>
+          <p class="pretty">Record each study group and its comparison group separately. For every finding, keep the reported unit, group size, time point and its location in the source. Flag missing details.</p>
         </div>
         <div class="card step">
           <span class="chip chip--ink">Step 2</span>
-          <h3>Keep settings in a partial order</h3>
-          <p class="pretty">Declare which experimental settings are closer to the target question without pretending two different models can always be ranked. A human cell dish and a mouse graft answer different parts of the problem; both stay visible.</p>
+          <h3>Check which settings apply</h3>
+          <p class="pretty">State which differences matter for your question. Record why you think a result applies in another setting, and identify where the evidence is insufficient.</p>
         </div>
         <div class="card step">
           <span class="chip chip--ink">Step 3</span>
-          <h3>Check the saved record</h3>
-          <p class="pretty">Run the verifier on the structured record. It can flag inconsistent units or a missing study group. Then check the source to see whether the result answers your question.</p>
+          <h3>Test the claim</h3>
+          <p class="pretty">Link the claim to the evidence for and against it. Run the verifier to detect problems such as a missing group or inconsistent units. Read the sources to check the interpretation.</p>
         </div>
       </div>
 
       <div class="quickstart" id="verifier">
         <h3 class="h3">Try the standalone Python package</h3>
         <p class="quickstart__p pretty">
-          Version 3.9 separates recorded evidence from commentary. The example uses only the Python standard library. The repository explains how to export the structured view and check the file against a trusted copy.
+          The <a href={cegRepo + '/blob/main/HOW-TO-USE-CEG.md'}>practical guide</a> walks through a small graph. These commands check the example and run the evaluations described in the paper. The examples use the Python standard library.
         </p>
         <CopyBox text={quickstart} label="Run the verifier" buttonLabel="Copy commands" />
       </div>
@@ -143,31 +170,34 @@ python3 -B ceg_real_text_evaluation.py`;
   <section id="sources" class="section section--white">
     <div class="container">
       <p class="eyebrow">In practice</p>
-      <h2 class="h2 sec__h">Paper, open code and a {n(c.cegStudies)}-record working example</h2>
+      <h2 class="h2 sec__h">The paper and the evidence behind Islet-1</h2>
       <div class="pair">
         <div class="card pair__card">
-          <p class="kicker">Method paper v3.9 &amp; reference code</p>
+          <p class="kicker">Method paper and reference code</p>
           <h3 class="h3">Context–Evidence Graph (CEG): In-Context Multi-Study Scientific Synthesis with Large Language Models</h3>
           <p class="pretty">
-            The paper explains what the software checks and where it can miss misleading wording. Its historical example covers a smaller set of records than the current graph. The example verifier and the search tool use different formats.
+            The verifier rejected all 1,521 deliberately flawed synthetic cases and accepted 310 of 410 cases labelled valid. The developers knew the sentence patterns. Just five of 36 sentences from published abstracts passed, illustrating how difficult it is to check free-form writing.
           </p>
-          <p class="pair__meta">Paper and OpenIslet records · CC BY 4.0 · Code · Apache 2.0. Third-party material keeps its own terms.</p>
+          <p class="pair__meta">Paper · CC BY 4.0 &nbsp; Code · Apache 2.0</p>
           <div class="pair__links">
-            <a class="btn btn--primary" href="/ceg/context-evidence-graph.pdf" download>Download v3.9 PDF</a>
+            <a class="btn btn--primary" href="/ceg/context-evidence-graph.pdf" download>Download the paper (PDF)</a>
             <a class="textlink" href={cegRepo} rel="noopener">View code on GitHub →</a>
           </div>
         </div>
 
         <div class="card pair__card">
-          <p class="kicker">Live corpus in type 1 diabetes</p>
-          <h3 class="h3">{n(c.cegStudies)} typed evidence records mapped for the Islet-1 blueprint</h3>
+          <p class="kicker">Type 1 diabetes research</p>
+          <h3 class="h3">Explore the Islet-1 evidence graph</h3>
           <p class="pretty">
-            The graph includes {n(c.cegEmpiricalStudies)} primary studies and {n(c.cegNonEmpiricalStudies)} other records. It covers {n(c.cegArms)} groups, {n(c.cegOutcomes)} outcomes and {n(c.cegLinks)} links to blueprint checks. The added clinical observations provide context only. They do not change the design scores or the model’s estimates.
+            The <a href="/ceg/library.html">library</a> indexes {n(c.cegBibliography)} entries. The graph covers {n(c.cegRecords)} records, including {n(c.cegStudies)} in the core and {n(c.cegDescriptiveReports)} reports for background and comparison. Several papers can cover the same people.
           </p>
-          <p class="pair__meta">JSON · {graphSize} MB · OpenIslet records under CC BY 4.0 · Blueprint {release.version}</p>
+          <p class="pretty">
+            Of those comparison reports, {n(c.cegDescriptiveSources)} have {n(c.cegDescribed)} findings. A further {n(c.cegRestricted)} outcome records have no published summary. These reports help readers assess the evidence without changing the blueprint scores or odds.
+          </p>
+          <p class="pair__meta">JSON · OpenIslet records under CC BY 4.0. Original articles keep their own terms.</p>
           <div class="pair__links">
-            <a class="btn btn--quiet" href={`/downloads/${graphPath}`} download>Download the T1D graph</a>
-            <a class="textlink" href="/blueprint#data">All blueprint files →</a>
+            <a class="btn btn--quiet" href={cegGraphUrl} rel="noopener">Get the graph (JSON)</a>
+            <a class="textlink" href="/blueprint#data">Blueprint files →</a>
             <a class="textlink" href={startHref}>Connect an AI assistant →</a>
           </div>
         </div>
@@ -177,6 +207,24 @@ python3 -B ceg_real_text_evaluation.py`;
 </Layout>
 
 <style>
+  .study {background:var(--white);padding-block:clamp(2rem,4.5vw,4rem);}
+  .study__row {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(18rem,1fr);align-items:center;gap:clamp(2rem,5vw,5rem);}
+  .study__copy .pretty {margin-top:1rem;color:var(--body);max-width:58ch;}
+  .study__links {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:1rem;}
+  .study__links a {display:inline-flex;align-items:center;min-height:2.75rem;}
+  .study__rates {padding:clamp(1rem,3vw,1.75rem);border:1px solid var(--line);border-radius:.75rem;background:var(--paper);margin:0;}
+  .study__rates figcaption {font-weight:600;color:var(--ink);}
+  .study__result {margin-top:1rem;}
+  .study__result p {display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;line-height:1.3;color:var(--body);}
+  .study__result strong {white-space:nowrap;font:500 1rem var(--mono);color:var(--ink);}
+  .study__marks {display:grid;grid-template-columns:repeat(23,1fr);gap:clamp(2px,.28vw,5px);margin-top:.55rem;}
+  .study__marks span {height:1.25rem;border:1px solid var(--line-strong);border-radius:3px;background:var(--white);}
+  .study__marks .filled {background:var(--accent);border-color:var(--accent);}
+  .study__key {margin-top:1.1rem;font-size:.875rem;color:var(--muted);}
+  @media (max-width:50rem) {
+    .study__row {grid-template-columns:minmax(0,1fr);gap:1.25rem;}
+    .study__result p {font-size:.9375rem;}
+  }
   .intro {padding-block:clamp(2rem,4vw,3.5rem);}
   /* Three across, then one, so the row is never two and one. Each item leads with its picture. */
   .explain {

@@ -9,6 +9,7 @@
 // first with --soft, which only warns if the repository is missing.
 // Pass --check to verify every generated/synced file matches disk byte-for-byte without writing (exits 1 on drift).
 // Override the location with OPENISLET_REPO=/path/to/OpenIslet.
+import { buildLibraryData } from './build-ceg-library.mjs';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { verifyPublicExport, readPublicArtifact } from '../connector/scripts/bundle-io.mjs';
@@ -289,6 +290,24 @@ try {
 
 try {
 manifest = verifyPublicExport(publicBundleDir);
+const expandedPath = 'data/extracted/context_evidence_graph.json';
+if (manifest.expanded_ceg?.path !== expandedPath) throw new Error('Expanded graph missing from manifest');
+const expanded = JSON.parse(readPublicArtifact(publicBundleDir, manifest, expandedPath).toString('utf8'));
+const coreDigest = manifest.artifacts['data/extracted/context_evidence_graph_v1.json'].sha256;
+if (expanded.core_scope?.sha256 !== coreDigest) throw new Error('Expanded CEG uses a different computational input');
+const libraryRows = expanded.literature.records;
+const reports = libraryRows.filter(row => row.outcomes.length);
+const reported = reports.flatMap(row => row.outcomes);
+const measured = {
+  studies: Object.keys(expanded.studies).length, arms: Object.keys(expanded.arms).length,
+  outcomes: Object.keys(expanded.outcomes).length, edges: expanded.edges.length,
+  publications: libraryRows.length, reports: reports.length,
+  findings: reported.filter(row => row.text).length, restricted: reported.filter(row => !row.text).length
+};
+for (const [key, value] of Object.entries(measured)) {
+  if (manifest.expanded_ceg[key] !== value) throw new Error('Expanded CEG count mismatch for ' + key);
+}
+stageWrite(join(root, 'public/ceg/library-data.js'), buildLibraryData(expanded));
 const rankings = JSON.parse((await readPinnedSource(repo, manifest, 'data/extracted/islet1_candidate_stack_rankings.json')).toString('utf8'));
 const paretoRel = 'data/extracted/islet1_combinatorial_pareto_and_ladder_v0.8.0.json';
 const paretoSummary = existsSync(join(publicBundleDir, paretoRel))
@@ -440,6 +459,7 @@ const release = {
   source_manifest_sha256: createHash('sha256').update(await readFile(join(publicBundleDir, 'manifest.json'))).digest('hex'),
   source_ranking_sha256: manifest.artifacts['data/extracted/islet1_candidate_stack_rankings.json'].sha256,
   source_ceg_sha256: manifest.artifacts['data/extracted/context_evidence_graph_v1.json']?.sha256 ?? null,
+  source_expanded_ceg_sha256: manifest.artifacts[expandedPath].sha256,
   source_registry_sha256: sourceRegistrySha256,
   // Only the grid slots and the Stage-0 molecular spec are read (by this script and the connector). The rest of the portfolio, an
   // internal review registry, is not copied into the public repository.
@@ -461,6 +481,15 @@ const release = {
     studies: manifest.counts.extracted_studies_total,
     arms: manifest.counts.extracted_arms_total,
     findings: manifest.counts.extracted_atomic_effects_total,
+    cegRecords: measured.studies,
+    cegContexts: measured.arms,
+    cegEndpoints: measured.outcomes,
+    cegEvidenceLinks: measured.edges,
+    cegBibliography: measured.publications,
+    cegDescriptiveReports: measured.reports,
+    cegDescribed: measured.findings,
+    cegDescriptiveSources: reports.filter(row => row.outcomes.some(item => item.text)).length,
+    cegRestricted: measured.restricted,
     cegScreened: manifest.counts.ceg_screened_records_total,
     cegStudies: manifest.counts.ceg_studies_total,
     cegEmpiricalStudies: manifest.counts.ceg_empirical_primary_studies_total ?? manifest.counts.ceg_studies_total,

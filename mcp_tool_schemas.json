@@ -6,7 +6,7 @@
   "license": "Apache-2.0 (Code/Schemas) & CC-BY-4.0 (Structured Scientific Metadata; third-party verbatim quotes carved out under fair use/dealing and capped at <=240 chars in public bundles)",
   "authentication_transport": "Reading needs no sign-in. submit_proposal signed in through GitHub (OAuth 2.1 with PKCE; the token travels only in the HTTP Authorization: Bearer header, never in tool arguments) posts the Islet Improvement Proposal (IIP) straight away. Without a token it stages the checked draft and returns a one-click link to the pre-filled form at https://openislet.org/submit. GitHub is the only sign-in. ORCID iD, X handle and a display name are optional text fields, shown as typed and never as verified (docs/connector/QUEUE-API.md).",
   "gatekeeper_prompt_id": "OPENISLET-REVIEW-v1",
-  "gatekeeper_blind_review_prompt_template": "You are a blind reviewer for OpenIslet, an open project to design a personalised, drug-free cure for type 1 diabetes. [OPENISLET-REVIEW-v1]\n\nYou have not seen how this claim was reached. Do not assume it is right. Your job is to try to prove it wrong, honestly and fairly. If it survives, say so.\n\nUse the OpenIslet blueprint and its underlying release sources to check the claim:\n- If you have OpenIslet MCP tools, check the blueprint, studies, exact repository files (`find_repo_sources`, `search_repo_docs`, `search_in_file`, `read_repo_file`, `search_studies`, `get_study`), and currently waiting IIPs (`list_open_submissions`).\n- Otherwise use the OpenIslet starter pack pasted into this chat together with its release-pinned first-party URLs (`openislet.org/files/<generation>/...` and `openislet.org/files/queue/open.json` if you can fetch web pages, or ask the person for one short `openislet.org/source/<generation>/<slug>` or `openislet.org/source/queue` page using \"Copy\" or \"Download as text\").\n- If you have neither the connector nor the starter pack, say so at the top of your review, state that you could not check the claim against the blueprint, and review from your own knowledge.\n- Never guess what an unread OpenIslet file or paper says: if you cannot read the relevant passage, explicitly mark that claim **unverified** under `## What I checked` instead of assuming it holds or fails.\n- Never claim a symbol, check, guard, or return field is absent from a multi-chunk file (such as `scripts/wetlab_contract.py`) from a partial search or chunk slice alone: run `search_in_file` over that file and check every matching occurrence (or inspect the pinned raw file URL) before asserting absence.\n\nCLAIM TO TEST\n[CLAIM]\n\nHow to review:\n1. Restate the claim in one plain-English sentence. This goes on the \"Claim reviewed\" line.\n2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in \"What I checked\"). Which of the five tests does it affect, and does it conflict with the current design (Open-S, Open-M, Open-C, Open-N, or reference Design A, Design B, Design X, Design Y, Design D or Design Z)? If it is about a roadmap stage, check it against the roadmap instead.\n3. Check it against the Idea Graveyard. Has this idea, or one very like it, already been ruled out or flagged as risky?\n4. Check the evidence. Do the cited papers and OpenIslet source passages exist, and do they say what the claim needs them to say? Do not trust any quote, number, or source passage you have not read yourself; mark anything unread as **unverified**. Look for evidence against the claim as hard as you look for evidence for it.\n5. Look for other ways it could fail in the design itself: biology, maths, physics, engineering and safety. Judge the blueprint, not how later lab or clinical stages would be run, unless the claim is about a roadmap stage: then judge it as a change to that stage.\n6. Say which single experiment or analysis would settle it most cheaply.\n\nWrite your review as a Markdown document with exactly these headings:\n# Review: [short title]\n**Claim reviewed:** [The claim, restated in one plain-English sentence]\n**Verdict:** [Supported | Partly supported | Not supported | Cannot tell]\n**Confidence:** [Low | Medium | High]\n**Submit to OpenIslet?** [Yes, only if the verdict is Supported or Partly supported. Otherwise No]\n**In plain English:** [3 to 5 sentences a person with type 1 diabetes could follow]\n## What I checked\n## Evidence for\n## Evidence against\n## Idea Graveyard check\n## Other ways it could fail\n## Cheapest way to settle it\n## AI tools used\n[Your model name and effort setting. Write \"Unreleased model\" if you cannot say.]\n\nBe strict. Only a claim that survives your attempt to disprove it should get Supported or Partly supported.\n\nThen do both of these, so I can use the review:\n(a) If you can create files, save the review as openislet-review-[short-title].md so I can download it.\n(b) Also show the whole review inside one code block, so I can press Copy.",
+  "gatekeeper_blind_review_prompt_template": "You are a blind reviewer for OpenIslet, an open project to design a personalised, drug-free cure for type 1 diabetes. [OPENISLET-REVIEW-v1]\n\nYou have not seen how this claim was reached. Do not assume it is right. Your job is to try to prove it wrong, honestly and fairly. If it survives, say so.\n\nUse the OpenIslet blueprint and its underlying release sources to check the claim:\n- If you have OpenIslet MCP tools, check the blueprint, studies, exact repository files (`find_repo_sources`, `search_repo_docs`, `search_in_file`, `read_repo_file`, `search_literature`, `search_studies`, `get_study`), and currently waiting IIPs (`list_open_submissions`).\n- Otherwise use the OpenIslet starter pack pasted into this chat together with its release-pinned first-party URLs (`openislet.org/files/<generation>/...` and `openislet.org/files/queue/open.json` if you can fetch web pages, or ask the person for one short `openislet.org/source/<generation>/<slug>` or `openislet.org/source/queue` page using \"Copy\" or \"Download as text\").\n- If you have neither the connector nor the starter pack, say so at the top of your review, state that you could not check the claim against the blueprint, and review from your own knowledge.\n- Never guess what an unread OpenIslet file or paper says: if you cannot read the relevant passage, explicitly mark that claim **unverified** under `## What I checked` instead of assuming it holds or fails.\n- Never claim a symbol, check, guard, or return field is absent from a multi-chunk file (such as `scripts/wetlab_contract.py`) from a partial search or chunk slice alone: run `search_in_file` over that file and check every matching occurrence (or inspect the pinned raw file URL) before asserting absence.\n\nCLAIM TO TEST\n[CLAIM]\n\nHow to review:\n1. Restate the claim in one plain-English sentence. This goes on the \"Claim reviewed\" line.\n2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in \"What I checked\"). Which of the five tests does it affect, and does it conflict with the current design (Open-S, Open-M, Open-C, Open-N, or reference Design A, Design B, Design X, Design Y, Design D or Design Z)? If it is about a roadmap stage, check it against the roadmap instead.\n3. Check it against the Idea Graveyard. Has this idea, or one very like it, already been ruled out or flagged as risky?\n4. Check the evidence. Do the cited papers and OpenIslet source passages exist, and do they say what the claim needs them to say? Do not trust any quote, number, or source passage you have not read yourself; mark anything unread as **unverified**. Look for evidence against the claim as hard as you look for evidence for it.\n5. Look for other ways it could fail in the design itself: biology, maths, physics, engineering and safety. Judge the blueprint, not how later lab or clinical stages would be run, unless the claim is about a roadmap stage: then judge it as a change to that stage.\n6. Say which single experiment or analysis would settle it most cheaply.\n\nWrite your review as a Markdown document with exactly these headings:\n# Review: [short title]\n**Claim reviewed:** [The claim, restated in one plain-English sentence]\n**Verdict:** [Supported | Partly supported | Not supported | Cannot tell]\n**Confidence:** [Low | Medium | High]\n**Submit to OpenIslet?** [Yes, only if the verdict is Supported or Partly supported. Otherwise No]\n**In plain English:** [3 to 5 sentences a person with type 1 diabetes could follow]\n## What I checked\n## Evidence for\n## Evidence against\n## Idea Graveyard check\n## Other ways it could fail\n## Cheapest way to settle it\n## AI tools used\n[Your model name and effort setting. Write \"Unreleased model\" if you cannot say.]\n\nBe strict. Only a claim that survives your attempt to disprove it should get Supported or Partly supported.\n\nThen do both of these, so I can use the review:\n(a) If you can create files, save the review as openislet-review-[short-title].md so I can download it.\n(b) Also show the whole review inside one code block, so I can press Copy.",
   "tools": [
     {
       "name": "get_blueprint_overview",
@@ -76,9 +76,82 @@
       }
     },
     {
+      "name": "search_literature",
+      "category": "read_only_anonymous",
+      "description": "Search the public CEG and wider bibliography by words, exact PMID, publication key or manuscript reference. Returns source links, warnings and all descriptive outcomes or restrictions for matching reports. Study groups and structured outcomes on core records are available through get_study. These results carry no scoring weight. Repeat the same arguments with next_cursor as cursor while more results remain.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "One to sixteen whitespace-separated terms. All must occur somewhere in the record. Matching ignores case and accents.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          },
+          "pmid": {
+            "description": "Exact publication PMID as digits, optionally prefixed with PMID:.",
+            "type": "string",
+            "pattern": "^(?:PMID:)?[1-9][0-9]{0,11}$"
+          },
+          "key": {
+            "description": "Exact key returned for a publication.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          },
+          "reference": {
+            "description": "Numbered reference in the CEG paper.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          },
+          "scope": {
+            "description": "Default all. Graph covers core and descriptive reports. Descriptive includes restricted reports. Bibliography returns citations outside the graph.",
+            "type": "string",
+            "enum": [
+              "all",
+              "graph",
+              "descriptive",
+              "core",
+              "bibliography"
+            ]
+          },
+          "hurdle": {
+            "description": "Reports with a descriptive finding on function, donor immunity, recurrent autoimmunity or delivery and safety, respectively. Returns the full report for context.",
+            "type": "string",
+            "enum": [
+              "H1",
+              "H2",
+              "H3",
+              "H4"
+            ]
+          },
+          "limit": {
+            "description": "Maximum records per page. Default 5. A byte limit also applies.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "cursor": {
+            "description": "Pass next_cursor with the same arguments to continue.",
+            "type": "string",
+            "maxLength": 74,
+            "pattern": "^[1-9][0-9]{0,7}\\.[0-9a-f]{64}$"
+          },
+          "version": {
+            "description": "Which version to read: \"draft\" (the default, the open draft), \"latest\" (the newest locked version) or a name such as \"islet-1.0\".",
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "search_studies",
       "category": "read_only_anonymous",
-      "description": "Search the studies and findings behind the blueprint by words, gene, test, direction or year. Returns studies, each with its best-matching findings and a link to its primary source (PubMed, DOI, ClinicalTrials.gov, DailyMed, or regulatory URL). Findings are grouped by the five tests (1, 2A, 2B, 3, 4, 5); the grouping is the project's, not the paper's. Results come in pages: pass next_offset as offset to read more.",
+      "description": "Search the core studies and findings behind the blueprint by words, gene, test, direction or year. Returns studies, each with its best-matching findings and a link to its primary source (PubMed, DOI, ClinicalTrials.gov, DailyMed, or regulatory URL). Findings are grouped by the five tests (1, 2A, 2B, 3, 4, 5); the grouping is the project's, not the paper's. Results come in pages: pass next_offset as offset to read more. Use search_literature for the wider bibliography and descriptive reports.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -168,7 +241,7 @@
     {
       "name": "get_study",
       "category": "read_only_anonymous",
-      "description": "Get one study by PubMed ID: its title and source, the groups that were compared (with any gene edits), every finding extracted from it, and the exact quote where the publisher's rules allow it. Where a quote is withheld, the location in the paper and a fingerprint are given so it can be checked against the paper.",
+      "description": "Get one core study by PubMed ID (search_literature covers the wider bibliography): its title and source, the groups that were compared (with any gene edits), every finding extracted from it, and the exact quote where the publisher's rules allow it. Where a quote is withheld, the location in the paper and a fingerprint are given so it can be checked against the paper.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1745,7 +1818,7 @@
     {
       "name": "read_repo_file",
       "category": "read_only_anonymous",
-      "description": "Read one precomputed bounded section (<= 24 KiB) of any OpenIslet-authored public document, protocol, verification/portfolio JSON, FASTA, schema, or script by exact path/slug and either a chunk index or heading / RFC 6901 JSON Pointer locator. Large study archives (such as the 23 MiB Context-Evidence Graph) redirect to search_studies/get_study and return their pinned download URL instead of loading the whole file.",
+      "description": "Read one precomputed bounded section (<= 24 KiB) of any OpenIslet-authored public document, protocol, verification/portfolio JSON, FASTA, schema, or script by exact path/slug and either a chunk index or heading / RFC 6901 JSON Pointer locator. For large study archives, this tool returns a pinned download URL. Use search_literature to find publications and descriptive findings across the expanded graph, or search_studies and get_study for the computational core.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -1866,7 +1939,7 @@
     }
   ],
   "stage1_lab_desk_and_layer_simulation_extension_schemas": {
-    "note": "Input contracts for the blueprint repository's layer scripts and wet-lab ingestor. The connector does not serve them; its 19 tools are listed above.",
+    "note": "Input contracts for the blueprint repository's layer scripts and wet-lab ingestor. The connector does not serve them; its 20 tools are listed above.",
     "layer2_perturbation_genotype_id_enum": [
       "WT_UNEDITED_CONTROL",
       "SCENARIO_A_ARM_1B_UNIVERSAL_LEAN_4LOCUS",

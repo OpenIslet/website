@@ -18,7 +18,7 @@ import OpenTrack from '../components/OpenTrack.astro';
 import DesignMatrix from '../components/DesignMatrix.astro';
 import { allBlueprintDesigns, niche, assets, reproduce } from '../data/blueprint';
 import { openTrackDesignDetails, openTrackNiche, openTrackDesigns, openTrackStagedFollowOns } from '../data/openTrack';
-import { pubmed, longDate } from '../data/site';
+import { cegGraphUrl, pubmed, longDate, release } from '../data/site';
 import { draft as openDraft } from '../data/versions';
 import changelog from '../data/changelog.json';
 import ledger from '../data/contributions.json';
@@ -544,7 +544,7 @@ npm run build</pre>
       <h2 class="h2">Download the data behind the blueprint</h2>
       <div class="insight data__note">
         <span class="insight__k">You don’t need to download anything to help.</span>
-        <span>Your connected AI can already read all of this. Download a file only if you want to read offline, check a claim against its source, or run your own analysis.</span>
+        <span>You can <a href="/ceg/library.html">search the research library</a> or ask a connected AI assistant to find a paper. Download a file to work offline or run your own analysis.</span>
       </div>
 
       <FileFinder example="Search by name, topic or file type" />
@@ -558,6 +558,19 @@ npm run build</pre>
               <h3>{g.title}</h3>
               <p class="dlgroup__t">{g.text}</p>
               <ul class="assets">
+                {g.id === 'check' && (
+                  <li class="assets__row">
+                    <div class="assets__name">
+                      <strong>Full Context–Evidence Graph ({release.counts.cegRecords.toLocaleString('en-US')} records)</strong>
+                      <span class="assets__what">The full graph includes the structured core, descriptive findings and the searchable bibliography. Use this file to explore the literature. The separate core file supports the existing calculations.</span>
+                      <span class="assets__meta">JSON · OpenIslet records under CC BY 4.0. Third-party material retains its own terms.</span>
+                    </div>
+                    <div class="assets__btns">
+                      <a class="btn btn--quiet" href="/ceg/library.html">Search the library</a>
+                      <a class="btn btn--primary" href={cegGraphUrl} rel="noopener">Get the full graph (JSON)</a>
+                    </div>
+                  </li>
+                )}
                 {primaryItems.map((x) => (
                   <li class="assets__row">
                     <div class="assets__name">
@@ -571,13 +584,13 @@ npm run build</pre>
                 {g.id === 'check' && (
                   <li class="assets__row">
                     <div class="assets__name">
-                      <strong>Context–Evidence Graph: method paper, guide and verifier</strong>
-                      <span class="assets__what">How a Context–Evidence Graph keeps experimental groups, units and settings attached to every finding, with a plain-English guide and Python verifier for building one in any field.</span>
+                      <strong>Context–Evidence Graph (CEG)</strong>
+                      <span class="assets__what">Explore the method, read a worked example and try the Python verifier. The research library links findings to their sources.</span>
                       <span class="assets__meta">Scientists, developers and AI users · Guide, PDF and Python · CC-BY-4.0 / Apache-2.0</span>
                     </div>
                     <div class="assets__btns">
                       <a class="btn btn--quiet" href="/ceg">Read the guide</a>
-                      <a class="btn btn--primary" href="/ceg/context-evidence-graph.pdf" download>Download v3.9 PDF</a>
+                      <a class="btn btn--primary" href="/ceg/context-evidence-graph.pdf" download>Download the paper (PDF)</a>
                     </div>
                   </li>
                 )}

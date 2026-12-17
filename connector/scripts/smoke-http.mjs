@@ -23,10 +23,14 @@ const expect = (ok, what) => {
 const text = (r) => r.content.map((c) => c.text).join('\n');
 
 const { tools } = await client.listTools();
-expect(tools.length === 19, `lists 19 tools (${tools.map((t) => t.name).join(', ')})`);
+expect(tools.length === 20, `lists 20 tools (${tools.map((t) => t.name).join(', ')})`);
 
 let r = await client.callTool({ name: 'get_blueprint_overview', arguments: {} });
 expect(!r.isError && text(r).includes('Islet-1') && r.structuredContent?.counts?.studies === 642 && r.structuredContent?.counts?.ceg_studies === 1289 && text(r).includes('typed evidence records'), 'get_blueprint_overview answers in plain English');
+
+r = await client.callTool({ name: 'search_literature', arguments: { pmid: '22996144' } });
+expect(!r.isError && r.structuredContent?.total === 1 && r.structuredContent?.results?.[0]?.outcomes?.length === 4 &&
+  r.structuredContent?.ranking_eligible === false, 'search_literature returns the descriptive report, excluded from ranking');
 
 r = await client.callTool({ name: 'search_in_file', arguments: { path: 'scripts/wetlab_contract.py', query: 'iip0020_eval_summary' } });
 expect(

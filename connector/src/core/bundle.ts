@@ -102,7 +102,7 @@ export class Bundle {
   }
 
   /** Shares heavy parsed indexes across concurrent requests on the same immutable `(bundleId, fingerprint)` generation. */
-  private onceShared<T>(key: string, load: () => Promise<T>): Promise<T> {
+  private onceShared<T>(key: string, load: () => Promise<T>, retain = true): Promise<T> {
     return this.once(key, async () => {
       const m = await this.meta();
       if (!m.generation) return load();
@@ -118,9 +118,10 @@ export class Bundle {
       if (!p) {
         p = load();
         slot.memo.set(key, p);
-        p.catch(() => {
+        const forget = () => {
           if (slot && slot.memo.get(key) === p) slot.memo.delete(key);
-        });
+        };
+        p.then(retain ? undefined : forget, forget);
       }
       return p;
     });
@@ -249,6 +250,22 @@ export class Bundle {
       if (pendingBucket.get(this.id) === pendingEntry) pendingBucket.delete(this.id);
     }
   });
+  literatureIndex = () => this.onceShared('literatureIndex', () =>
+    this.json<import('./literature').LiteratureIndex>('literature/index.json'));
+  // Share concurrent reads, then free the terms when the calls finish. Keeping
+  // them alongside the full core search and finding indexes wastes Worker memory.
+  literatureTerms = () => this.onceShared('literatureTerms', async () => {
+    // Keep only UTF-8 bytes and row offsets. Decode one row after cheap filters,
+    // so a keyword search never materializes the entire text index in the heap.
+    const bytes = await this.verifiedBytes('literature/terms.txt');
+    const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
+    const starts = [0];
+    for (let end = bytes.indexOf(10); end >= 0; end = bytes.indexOf(10, end + 1)) starts.push(end + 1);
+    return {
+      length: starts.length,
+      row: (i: number) => decoder.decode(bytes.subarray(starts[i], i + 1 < starts.length ? starts[i + 1] - 1 : bytes.length)),
+    };
+  }, false);
   studyIndex = () => this.onceShared<StudyIndexRecord[]>('studyIndex', async () => {
     const value = await this.text('studies/index.json');
     try { return JSON.parse(value) as StudyIndexRecord[]; }
@@ -356,9 +373,25 @@ export class Bundle {
 
   /** The full-text search index over studies and findings, loaded from the bundle (built by the bundle script). */
   search(): Promise<MiniSearch> {
-    return this.onceShared('search', async () =>
-      MiniSearch.loadJSON(await this.text('search/index.json'), { fields: searchConfig.fields, idField: searchConfig.idField }),
-    );
+    return this.onceShared('search', async () => {
+      // MiniSearch 7 loads the terms in a single pass. Drop each input row as
+      // it builds the map to avoid keeping two full indexes on a cold Worker.
+      const raw = JSON.parse(await this.text('search/index.json'));
+      const rows = raw.index;
+      if (!Array.isArray(rows)) throw new BundleError('Invalid search postings.');
+      raw.index = (function* () {
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i];
+          rows[i] = null;
+          yield row;
+        }
+      })();
+      const index = MiniSearch.loadJS(raw, { fields: searchConfig.fields, idField: searchConfig.idField });
+      if (index.termCount !== rows.length || index.documentCount !== raw.documentCount) {
+        throw new BundleError('Incomplete search index.');
+      }
+      return index;
+    });
   }
 
   /** One study's full record (by PMID, NCT, DOI, SPL set id, queue_id, or shard key), or null if absent. */

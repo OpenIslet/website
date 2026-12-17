@@ -1,6 +1,6 @@
 [
   {
-    "part": "The Context–Evidence Graph",
+    "part": "The computational core of the Context–Evidence Graph",
     "section": "9.0",
     "data": "data/extracted/context_evidence_graph_v1.json",
     "code": "scripts/build_context_evidence_graph.py"

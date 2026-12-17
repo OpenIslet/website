@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Search OpenIslet’s research library. Find original papers, inspect findings and their limits, and follow the sources behind the Context–Evidence Graph.">
+  <title>Research library · OpenIslet</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://openislet.org/ceg/library.html">
+  <link rel="stylesheet" href="library.css">
+  <script defer src="library-data.js"></script>
+  <script defer src="library.js"></script>
+</head>
+<body>
+  <a href="#q" class="skip">Skip to search</a>
+  <header>
+    <nav class="wrap row" aria-label="Library navigation">
+      <a href="/" class="brand" aria-label="OpenIslet home">
+        <svg viewBox="0 0 34 34" width="32" height="32" aria-hidden="true">
+          <circle cx="14" cy="19" r="11" fill="#0B1B26"></circle>
+          <circle cx="25.5" cy="10" r="7.8" fill="#2A3FD6" stroke="#fff" stroke-width="1.5"></circle>
+          <circle cx="26" cy="26" r="4.5" fill="#fff" stroke="#0B1B26" stroke-width="2"></circle>
+        </svg>OpenIslet
+      </a>
+      <div class="links">
+        <a href="/ceg">CEG guide</a>
+        <a class="paper" href="/ceg/context-evidence-graph.pdf">Paper <span>PDF</span></a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <div class="mast">
+      <div class="wrap">
+        <p class="kicker">Context–Evidence Graph</p>
+        <h1>Research library</h1>
+        <p class="intro">Find a paper, read the reported findings and check the original source.</p>
+        <div role="search" class="search">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.7" cy="10.7" r="7.5"></circle><path d="m16 16 5 5" stroke-linecap="round"></path></svg>
+          <label class="sr" for="q">Search by title, author, topic, finding, PMID or DOI</label>
+          <input id="q" placeholder="Title, author, topic, finding, PMID or DOI" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="500" aria-controls="list" disabled>
+          <button class="text" id="reset" type="button" disabled>Reset<span> all</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <noscript><p>Enable JavaScript to search the library, or <a href="https://github.com/openislet/openislet/blob/main/data/extracted/context_evidence_graph.json">open the graph data</a>.</p></noscript>
+      <div id="load" role="status">Loading the library…</div>
+      <div id="workspace" hidden>
+        <div class="filters">
+          <section aria-labelledby="collection-label">
+            <h2 id="collection-label">Collection</h2>
+            <div id="collections" role="group" aria-label="Choose one collection"></div>
+          </section>
+          <details id="more" open>
+            <summary>Filters <span id="active" class="counter"></span></summary>
+            <div class="stack">
+              <label>Article access
+                <select id="access">
+                  <option value="">All sources</option>
+                  <option value="article">PMC or other article link</option>
+                  <option value="pmc">PubMed Central</option>
+                  <option value="other">Other article link</option>
+                  <option value="none">No article copy listed</option>
+                </select>
+              </label>
+              <label>Finding topic
+                <select id="topic">
+                  <option value="">All topics</option>
+                  <option value="H1">H1 · Function</option>
+                  <option value="H2">H2 · Rejection</option>
+                  <option value="H3">H3 · Autoimmunity</option>
+                  <option value="H4">H4 · Oxygen and safety</option>
+                  <option value="background">Background</option>
+                </select>
+              </label>
+              <label>Blueprint tag
+                <select id="design"><option value="">All blueprints</option></select>
+              </label>
+              <label>Reading status
+                <select id="status">
+                  <option value="">All records</option>
+                  <option value="restricted">Any withheld outcome</option>
+                  <option value="partial">Some outcomes withheld</option>
+                  <option value="hold_notice">Notice under review</option>
+                  <option value="linked_report">Related citation</option>
+                  <option value="scope_only">Scope only</option>
+                </select>
+              </label>
+            </div>
+          </details>
+          <button type="button" id="export" class="download">Save references <span>RIS</span></button>
+          <p class="caption">Exports all matching citations with available author details.</p>
+        </div>
+        <div class="results">
+          <div class="row result-head">
+            <h2 id="matches" role="status" aria-live="polite" tabindex="-1"></h2>
+            <label class="sort"><span class="sr">Sort records</span>
+              <select id="sort">
+                <option value="access">Summaries first</option>
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+                <option value="az">Title A–Z</option>
+                <option value="ref">Reference number</option>
+              </select>
+            </label>
+          </div>
+          <p id="scope" class="context"></p>
+          <div class="row range"><p id="range"></p><button type="button" id="open" class="text">Show findings on this page</button></div>
+          <section id="list" aria-label="Search results"></section>
+          <nav class="row pages" aria-label="Search result pages">
+            <button id="prev" type="button">← Previous</button><span id="page"></span><button id="next" type="button">Next →</button>
+          </nav>
+        </div>
+      </div>
+      <footer>
+        <h2>About this library</h2>
+        <p>The bibliography includes articles, trial records, notices and guidance. The graph covers a subset of these sources. Multiple reports may describe the same people. Topic and blueprint tags help with discovery. They carry no weight in success estimates.</p>
+        <p>Findings summarise selected outcomes. Study groups, timing and measurement methods vary. Check the cited paper before drawing comparisons. An article link can lead to a different edition or a paywall. Access and reuse terms depend on the source.</p>
+        <div class="links"><a href="/ceg">How the graph works</a><a href="https://github.com/openislet/openislet/blob/main/data/extracted/context_evidence_graph.json">Graph data</a><a href="https://github.com/openislet/ceg">Reference code</a></div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -4,6 +4,9 @@ import releaseData from './release.json';
 
 export const release = releaseData;
 
+/** Public graph, including both the structured core and the searchable literature. */
+export const cegGraphUrl = 'https://raw.githubusercontent.com/openislet/openislet/main/data/extracted/context_evidence_graph.json';
+
 /** The hand-held guide: give your AI the blueprint, explore, draft, review, submit. */
 export const startHref = '/start';
 
@@ -68,6 +71,7 @@ export const menuSections = [
   ] },
   { title: 'The evidence', icon: 'graph', links: [
     { href: '/ceg', label: 'Evidence graph', hint: 'See how studies fit together' },
+    { href: '/ceg/library.html', label: 'Research library', hint: 'Find papers and their sources' },
     { href: '/idea-graveyard', label: 'Idea Graveyard', hint: 'Ideas ruled out or flagged as risky' },
     { href: '/contributions', label: 'Contributions', hint: 'Who changed what and why' },
   ] },
