@@ -288,7 +288,7 @@ test('Odds surfaces and starter pack explain modular primary Open odds, pre-lab 
   const pack = read('src/pages/openislet-starter-pack.md.ts');
   assert.match(pack, /two separate computational models/i);
   assert.match(pack, /pw_base_scale = \$\{gridScale\}/);
-  assert.match(pack, /0\/3\\?` eligible out-of-sample retrospective replays/);
+  assert.match(pack, /0\/3 eligible out-of-sample retrospective replays/);
   assert.match(pack, /same central coupling parameter used for the six-design Reference comparison/);
   assert.ok(!pack.includes('0.1091'), 'openislet-starter-pack.md.ts must derive Reference Design A score dynamically under showScenarioIndices');
   assert.match(pack, /49\.55% to 57\.71%/);

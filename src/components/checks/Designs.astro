@@ -18,12 +18,12 @@ const orderedOpen = [...d.open_family].sort((a, b) => {
   return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
 });
 ---
-<p class="lead-in">The Blueprint lists {published} designs. We also track {d.registry_open_staged_followons_count} Open follow-on designs (Open-R and Open-Z), making {d.total_arms} full check records here. Held Open-G (Auto-GINS-Open) is noted separately below because it is awaiting lab checks and has no full record yet. Each version keeps its own evidence and requirements.</p>
+<p class="lead-in">The Blueprint lists {published} designs. We also track {d.registry_open_staged_followons_count} Open follow-on designs (Open-R and Open-Z), making {d.total_arms} full check records here. Early concept Open-G (Auto-GINS-Open) is noted separately below because it is on hold and has no full record yet. Each version keeps its own evidence and requirements.</p>
 <div class="families">
   {['Open designs', 'Reference designs'].map((title,i) => (
     <div>
       <h3>{title}</h3>
-      <p>{i ? d.registry_reference_core_count + ' core designs and ' + d.registry_reference_staged_count + ' research concepts.' : '3 core designs, 2 follow-on designs (Open-R, Open-Z), 1 held proposal (Open-G), and 1 separate regional fallback (Open-M).'}</p>
+      <p>{i ? d.registry_reference_core_count + ' core designs and ' + d.registry_reference_staged_count + ' research concepts.' : '3 core designs, 2 follow-on designs (Open-R, Open-Z), 1 early concept on hold (Open-G), and 1 separate regional fallback (Open-M).'}</p>
       {(i ? d.reference_family : orderedOpen).map(arm=> {
         const pub = displayName(arm.canonical_id);
         return (
@@ -53,7 +53,7 @@ const orderedOpen = [...d.open_family].sort((a, b) => {
             <p>Held Open concept · Not one of the {d.total_arms} full check records yet</p>
             <dl class="facts">
               <div><dt>Canonical model ID</dt><dd class="mono">Auto-GINS-Open</dd></div>
-              <div><dt>Hold status</dt><dd>On hold awaiting Stage-0 non-integrating proof, durability, polyclonal testing, and alpha-cell rescue checks (GY-036 / GATE-37-GINS). Earns zero lab credit.</dd></div>
+              <div><dt>Hold status</dt><dd>Early concept on hold pending Stage-0 non-integrating proof, durability, polyclonal testing, and alpha-cell rescue checks (GY-036 / GATE-37-GINS). Earns zero lab credit.</dd></div>
               <div><dt>Where it appears</dt><dd>Included as a sixth possibility in the six-design Open odds estimate on the <a href="/blueprint#open-g">Blueprint</a> alongside the five-design estimate without it.</dd></div>
             </dl>
           </div>
