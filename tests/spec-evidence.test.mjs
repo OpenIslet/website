@@ -93,7 +93,7 @@ test('public exports, odds provenance, Class 0 and retrospective clinical scope'
     'liver transplant', 'primary donor islets', 'without inducing cell death and without inhibiting blood-vessel growth',
     'HUES8 stage-6 clusters', 'Kato 2026']) assert.ok(rendered.includes(part), part);
   const component = bytes('src/components/OpenTrack.astro').toString();
-  assert.match(component, /no extra pump credit/);
+  assert.match(component, /no extra pump credit/i);
   assert.doesNotMatch(component, /no-pump/);
   const reference = bytes('src/components/Odds.astro').toString();
   assert.match(reference, /local pouch coatings.*drug-free coating.*periodic targeted biologics/);

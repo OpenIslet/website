@@ -54,14 +54,14 @@ export const cadence = {
   contributors: 'it goes into the next version (a new one is locked every three months)',
 };
 
-// Open-M is a fallback. The separate Open80 comparison has its own membership.
+// Open-M is a regional fallback outside the six-design Open odds model.
 const publicOpen = ['Open-S', 'Open-N', 'Open-C', 'Open-M'] as const;
 const reference = ['A', 'B', 'X', 'Y', 'D', 'Z'] as const;
 const followOns = ['O-miR-Open', 'Arm-Z-Open-EP'] as const;
 const registry = [...publicOpen, ...reference];
 const topology = [...registry, ...followOns];
 const frontier = [...publicOpen.filter(id => id !== 'Open-M'), ...followOns, 'Auto-GINS-Open'];
-export const designScope = `The registry lists ${registry.length} design families. The Open group includes ${publicOpen.join(', ')}, with Open-M as a fallback. The Reference group includes ${reference.join(', ')}, with Y, D and Z still staged. Stage 0 tracks ${topology.length} options by adding ${followOns.join(' and ')}. The separate Open80 Class-0 comparison covers ${frontier.length} options (${frontier.join(', ')}).`;
+export const designScope = `The registry lists ${registry.length} design families. The Open group includes ${publicOpen.join(', ')}, with Open-M as a regional fallback outside the odds models. The Reference group includes ${reference.join(', ')}, with Y, D and Z still staged. Stage 0 tracks ${topology.length} options by adding Open-R (${followOns[0]}) and Open-Z (${followOns[1]}). The separate six-design zero-drug Open model covers ${frontier.length} options (Open-S, Open-N, Open-C, Open-R [${followOns[0]}], Open-Z [${followOns[1]}], and held Open-G [Auto-GINS-Open]).`;
 
 /** What the names mean, in plain English. */
 export const explainer = {

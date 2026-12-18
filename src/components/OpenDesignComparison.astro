@@ -1,49 +1,84 @@
 ---
-import { openTrackDesignDetails, openTrackDesigns, openTrackStagedFollowOns, openTrackSwaps } from '../data/openTrack';
+import { openRouteExample, openTrackDesigns, openTrackSwaps } from '../data/openTrack';
 
-// Reuse the cell-source drawings already included by WiderAccessFigure.
-const illustrations = { 'open-s': '#self-art', 'open-n': '#future-art', 'open-c': '#selected-art', 'open-m': '#matched-art' };
+// The six model rows and the six specification tables have different members.
+// Reference the same symbols as the drawing plates. Preserve the technical keys in deep links.
 const core = openTrackDesigns.filter(d => d.id !== 'open-m');
-const other = [...openTrackDesigns.filter(d => d.id === 'open-m'), ...openTrackStagedFollowOns];
+const regional = openTrackDesigns.find(d => d.id === 'open-m')!;
+const cards = {
+  'open-s': {
+    symbol: '#self-art', title: 'Patient’s own cells',
+    summary: 'The idea is to grow islets from the person’s own cells to avoid a donor mismatch. The cells would sit on a fold of tissue in the abdomen.',
+  },
+  'open-n': {
+    symbol: '#future-art', title: 'CRISPR-free universal bank',
+    summary: 'One shared cell bank could supply many people. The design uses a different editing method from CRISPR and a thin sheet with a blood supply.',
+  },
+  'open-c': {
+    symbol: '#selected-art', title: 'Matched HLA-C bank',
+    summary: 'A shared bank would offer cells matched to the person on one immune marker, HLA-C. The cells would sit in a removable pouch.',
+  },
+  'open-mir': {
+    symbol: '#mir-art', title: 'MicroRNA and HLA-G1',
+    summary: 'This shared bank would use small RNA molecules and a signal called HLA-G1 to try to limit immune rejection. The donor cells still need lab checks.',
+  },
+  'open-z': {
+    symbol: '#endo-art', title: 'Endoderm and oxygen',
+    summary: 'The cells would pass through an early stage called endoderm on the way to becoming islets. An optional refillable oxygen chamber still needs testing.',
+  },
+  'open-g': {
+    symbol: '#gastric-art', title: 'Stomach lining cells',
+    summary: 'The aim is to turn cells from the patient’s own stomach lining into insulin-making cells without using pluripotent stem cells. We show the odds with and without Open-G.',
+  },
+} as const;
 ---
 
 <div class="overview">
   <div class="intro">
     <div>
-      <h2 class="h2" id="ot-designs-h">Compare the open designs</h2>
-      <p class="lead">The three main designs differ in where the cells come from and where they would go. All three still need lab tests and a patent review.</p>
+      <h2 class="h2" id="ot-designs-h">Compare the six designs in the odds model</h2>
+      <p class="lead">There are three core Open designs, two follow-ons and one proposal on hold. All six still need lab tests and patent review.</p>
     </div>
     <a class="textlink" href="/blueprint/reference#reference-comparison">Compare reference designs A, B and X →</a>
   </div>
 
   <div class="options">
-    {core.map(d => (
-      <article>
-        <svg viewBox="0 18 306 136" aria-hidden="true"><use href={illustrations[d.id]} /></svg>
-        <h3>{d.name}</h3>
-        <p>{d.summary}</p>
-        <a class="textlink" data-view-design={d.id} href={`?design=${d.id}#open-table`}>View {d.code} table ↓</a>
+    {openRouteExample.rows.map(({ key, name, held }) => (
+      <article data-model-design={key}>
+        <svg viewBox="0 18 306 136" aria-hidden="true"><use href={cards[key].symbol} /></svg>
+        <div class="identity">
+          <span class:list={['status', { held, follow: !held && !core.some(d => d.id === key) }]}>
+            {held ? 'Early concept · on hold' : core.some(d => d.id === key) ? 'Core design' : 'Follow-on'}
+          </span>
+          <h3>{name} · {cards[key].title}</h3>
+        </div>
+        <p>{cards[key].summary}</p>
+        <div class="actions">
+          <a class="textlink" href={`?design=${key}#${key}`} aria-label={`View ${name} drawing`}>View drawing ↑</a>
+          {held
+            ? <a class="textlink" href="?design=open-g#open-odds">Compare odds ↓</a>
+            : <a class="textlink" data-view-design={key} href={`?design=${key}#open-table`}>View {name} table ↓</a>}
+        </div>
       </article>
     ))}
   </div>
 
-  <p class="licence">Open-C requires a Kyoto/CiRA academic licence. The plans are available under CC BY 4.0 and the code under Apache 2.0.</p>
-  <details>
-    <summary>Other options · Open-M, O-miR and Open-Z</summary>
-    <div class="options">
-      {other.map(d => (
-        <article>
-          <p class="eyebrow">{d.role}</p>
-          <h3>{d.name}</h3>
-          <p>{d.summary}</p>
-          <p class="footnote">{d.status}</p>
-          <a class="textlink" data-view-design={d.id} href={`?design=${d.id}#open-table`}>View {openTrackDesignDetails.find(item => item.id === d.id)?.shortLabel ?? d.code} table ↓</a>
-        </article>
-      ))}
+  <aside class="regional" aria-labelledby="regional-h">
+    <svg viewBox="0 18 306 136" aria-hidden="true"><use href="#matched-art" /></svg>
+    <div class="identity">
+      <span class="status">Regional option · outside the odds model</span>
+      <h3 id="regional-h">{regional.code} · Matched donor bank</h3>
     </div>
-  </details>
+    <p>Open-M would use a matched volunteer’s cells in a removable pouch. It depends on finding a suitable donor match in the region. The model leaves this option out.</p>
+    <div class="actions">
+      <a class="textlink" href="?design=open-m#open-m" aria-label="View Open-M drawing">View drawing ↑</a>
+      <a class="textlink" data-view-design={regional.id} href={`?design=${regional.id}#open-table`}>View {regional.code} table ↓</a>
+    </div>
+  </aside>
+
+  <p class="licence">The Open-C proposal assumes a Kyoto/CiRA academic licence. The plans are available under CC BY 4.0 and the code under Apache 2.0.</p>
   <details>
-    <summary>Patent and licence notes for the three main designs</summary>
+    <summary>Patent and licence notes for the three core designs</summary>
     <dl>
       {core.map(d => (
         <div><dt>{d.code}</dt><dd>{d.status}</dd></div>
@@ -78,7 +113,7 @@ const other = [...openTrackDesigns.filter(d => d.id === 'open-m'), ...openTrackS
     gap: 0.5rem 1.5rem;
   }
   .intro > div {
-    max-width: 45rem;
+    max-width: 51rem;
   }
   h2, h3, dt {
     color: var(--ink);
@@ -92,34 +127,67 @@ const other = [...openTrackDesigns.filter(d => d.id === 'open-m'), ...openTrackS
   .options, dl {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 2vw, 2rem);
+    gap: clamp(1.25rem, 2vw, 2rem);
     margin: 1.5rem 0 1rem;
   }
   article {
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
+    gap: .55rem;
+    min-width: 0;
   }
   svg {
-    height: clamp(7rem, 10vw, 9rem);
+    height: clamp(6rem, 8.5vw, 8.5rem);
     width: 100%;
-    border-radius: 0.6rem;
+    border-radius: .6rem;
     background: var(--dark-panel);
     color: var(--dark-text);
-    margin-bottom: 0.375rem;
+    margin-bottom: .18rem;
   }
   h3 {
-    font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+    font-size: clamp(1.125rem, 1.5vw, 1.32rem);
     line-height: 1.25;
     font-weight: 600;
     text-wrap: balance;
+    margin-top: .35rem;
   }
-  article a {
+  .status {
+    display: inline-block;
+    padding: .17rem .65rem;
+    border-radius: 1rem;
+    background: var(--tint);
+    color: var(--accent-dk);
+    font-size: .82rem;
+    font-weight: 600;
+  }
+  .status.held {
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+  .status.follow, .regional .status {
+    background: var(--neutral-bg);
+    color: var(--body);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .1rem 1.2rem;
     margin-top: auto;
-    align-self: start;
   }
+  .actions a {font-size: .95rem; min-height: 2.5rem;}
+  .regional {
+    display: grid;
+    grid-template-columns: minmax(8rem, 17%) minmax(0, 1fr);
+    align-items: center;
+    gap: .35rem 1.25rem;
+    border-block: 1px solid var(--line);
+    padding-block: 1.25rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .regional svg {grid-row: 1 / 4; margin: 0;}
   .licence {
-    font-size: 0.9375rem;
+    font-size: .9375rem;
     margin-bottom: 1.25rem;
   }
   details {
@@ -165,26 +233,26 @@ const other = [...openTrackDesigns.filter(d => d.id === 'open-m'), ...openTrackS
     margin-top: 0.5rem;
   }
   @media (max-width: 50em) {
-    .options, dl {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .options article:has(svg) {
+    .options, dl {grid-template-columns: minmax(0, 1fr);}
+    .options article, .regional {
       display: grid;
-      grid-template-columns: 30% 1fr;
+      grid-template-columns: 30% minmax(0, 1fr);
       align-items: center;
-      gap: 0.5rem 1rem;
+      gap: .55rem .9rem;
     }
-    svg {
+    svg, .regional svg {
+      grid-row: auto;
       margin: 0;
       height: auto;
-      min-height: 3.5rem;
+      min-height: 3.75rem;
+      max-height: 6rem;
     }
-    article p, article a {
-      grid-column: 1 / -1;
-    }
+    article p, .regional p, .actions {grid-column: 1 / -1;}
+    .actions {column-gap: 1rem;}
+    .actions a {min-height: 2.75rem;}
     article + article {
       border-top: 1px solid var(--line);
-      padding-top: 1rem;
+      padding-top: 1.25rem;
     }
   }
 </style>

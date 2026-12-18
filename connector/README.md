@@ -23,7 +23,7 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 
 | Tool | What it does |
 | --- | --- |
-| `get_blueprint_overview` | The blueprint in plain English. Sections: summary, tests, designs, edits, environment, odds, roadmap, versions, help. `detail: "full"` adds the technical text |
+| `get_blueprint_overview` | The blueprint in plain English. Sections: summary, tests, designs, edits, environment, odds, roadmap, versions, help. Direct `design` lookup covers all 12 published designs (accepting public names like `Open-R`, `Open-Z` and legacy aliases) plus the overview-only held concept (**`Open-G`**, `Auto-GINS-Open`, early concept · on hold; rejected outside `get_blueprint_overview`). `detail: "full"` adds the technical text |
 | `list_versions` | The open draft, locked versions (frozen, citable) and the planned lock dates |
 | `search_literature` | Find sources across the graph and wider bibliography, with descriptive findings, restrictions and source links |
 | `search_studies` | Search the core studies and their findings by words, gene, test, direction, year. Paged |

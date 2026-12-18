@@ -4,7 +4,7 @@
 // raw SHA-256 digests and script paths) belong strictly in downloads, the collapsible spec, and the MCP connector.
 // See docs/NOTE-FOR-ALL-AGENTS-WEBSITE-UI-UX-GATE.md.
 import test from 'node:test';
-import { openTrackArmOdds, openTrackDesigns, openTrackDesignDetails, openTrackHurdles } from '../src/data/openTrack.ts';
+import { openRouteExample, openTrackArmOdds, openTrackDesigns, openTrackDesignDetails, openTrackHurdles } from '../src/data/openTrack.ts';
 import { gates } from '../src/data/gates.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -158,21 +158,22 @@ test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain En
   assert.ok(heroSubMatch, 'expected .ot-herosub in OpenTrack.astro');
   assertPlainEnglish('OpenTrack.astro hero subtitle', stripTagsAndExprs(heroSubMatch[1]), 185);
 
-  const statsMatch = /<dl class="ot-stats">([\s\S]*?)<\/dl>/.exec(markup);
-  assert.ok(statsMatch, 'expected .ot-stats in OpenTrack.astro');
-  const tileSpans = [...statsMatch[1].matchAll(/<dd[^>]*>[\s\S]*?<span>([\s\S]*?)<\/span>/g)];
-  assert.equal(tileSpans.length, 4, 'OpenTrack.astro hero stat grid must have exactly 4 tiles');
-  tileSpans.forEach((m, i) => {
-    assertPlainEnglish(`OpenTrack.astro stat tile #${i + 1}`, stripTagsAndExprs(m[1]), 95);
-  });
-
-  const notesMatch = /<div class="ot-notes">([\s\S]*?)<\/div>/.exec(markup);
-  assert.ok(notesMatch, 'expected .ot-notes in OpenTrack.astro');
-  const otParagraphs = [...notesMatch[1].matchAll(/<p>([\s\S]*?)<\/p>/g)];
-  assert.equal(otParagraphs.length, 4, `OpenTrack.astro .ot-notes must have strictly 4 balanced paragraphs, found ${otParagraphs.length}`);
-  otParagraphs.forEach((m, i) => {
-    assertPlainEnglish(`OpenTrack.astro .ot-notes paragraph #${i + 1}`, stripTagsAndExprs(m[1]), 450);
-  });
+  const [front, details] = markup.split('<details class="ot-research" id="open80-research">');
+  assert.ok(details?.includes('All baselines, stricter checks &amp; caveats'));
+  assert.ok(front.includes('Untested in a lab — not a cure rate.'));
+  assert.ok(front.includes('One cell design must pass the first three together'));
+  assert.ok(front.includes('every pairing is compatible'));
+  assert.ok(front.includes('Without Open-G') && front.includes('{open80FiveArmCentralExact}%'));
+  assert.match(front, /sensitivity[.]map/);
+  assert.match(front, /Open-M is a regional fallback/);
+  assert.match(front, /fixed-route stress case across all variants/);
+  assert.equal((front.match(/type="radio" name="ot-match"/g) ?? []).length, 3);
+  assert.doesNotMatch(front.slice(front.indexOf('<div class="card ot-sum">')), /coreArms|stagedArms|open80ModStrictExact|openStagedPhi/);
+  for (const hook of ['GY-039', 'GY-041', 'FTO-14', 'FTO-07', 'Gate 46', 'MELD-ATG', '90-day', '2 of 39', 'open80WmPwFlexExact', 'open80SixHomePwCeExact', 'openStagedPhi025Exact', 'openStagedPhi050Exact', 'mainHeadlineExact', 'openNoXPhi050Exact', 'showScenarioIndices && gridScore']) {
+    assert.ok(details.includes(hook), hook);
+  }
+  const prose = stripTagsAndExprs(markup.slice(markup.indexOf('<div class="opentrack">'))).replace(/\s+/g,' ');
+  for (const re of BANNED_PUBLIC_JARGON) assert.doesNotMatch(prose, re);
 
   const hurdlesMatch = /export const openTrackHurdles:[\s\S]*?\n\];/.exec(ts);
   assert.ok(hurdlesMatch, 'expected openTrackHurdles array in src/data/openTrack.ts');
@@ -267,4 +268,99 @@ test('Test 5 and the specification table scope the safety switch example to Desi
     assert.match(text, /Design D uses iCasp8/);
     assert.match(text, /OpenSwitch-2/);
   }
+});
+
+test('Odds surfaces and starter pack explain modular primary Open odds, pre-lab purpose, and two separate models', () => {
+  const open = read('src/components/OpenTrack.astro');
+  assert.match(open, /Open designs are OpenIslet’s primary track/i);
+  assert.match(open, /pre-lab modular model/i);
+  assert.match(open, /separate from the \{gridCount\}-design grid ranking score/i);
+  assert.ok(open.includes('{whereModelsMiss.eligible_quantitative_replays} eligible out-of-sample replays across {whereModelsMiss.retrospective_cases.length}'));
+  assert.ok(open.includes('release.counts.designs.toLocaleString'));
+  assert.match(open, /href="\/checks"/);
+
+  const ref = read('src/components/Odds.astro');
+  assert.match(ref, /primary <a href="\/blueprint#open-odds">Open designs<\/a>/i);
+  assert.match(ref, /pre-lab modular model/i);
+  assert.match(ref, /pw_base_scale/);
+  assert.match(ref, /zero eligible out-of-sample replays yet/i);
+
+  const pack = read('src/pages/openislet-starter-pack.md.ts');
+  assert.match(pack, /two separate computational models/i);
+  assert.match(pack, /pw_base_scale = \$\{gridScale\}/);
+  assert.match(pack, /0\/3\\?` eligible out-of-sample retrospective replays/);
+  assert.match(pack, /same central coupling parameter used for the six-design Reference comparison/);
+  assert.ok(!pack.includes('0.1091'), 'openislet-starter-pack.md.ts must derive Reference Design A score dynamically under showScenarioIndices');
+  assert.match(pack, /49\.55% to 57\.71%/);
+});
+
+test('Built public pages and accessible labels stay clean of leaked internal task jargon (AUDIT #9 & #10)', (t) => {
+  const pages = [
+    'dist/blueprint/index.html',
+    'dist/blueprint/reference/index.html',
+    'dist/start/index.html',
+    'dist/roadmap/index.html',
+    'dist/checks/index.html',
+  ];
+  if (!process.env.CI_REQUIRE_DIST && !existsSync(join(root, pages[0]))) {
+    return t.skip('Build the site first');
+  }
+  const bannedPublicCopy = [/\bOpen80\b/i, /\bWS7\b/i, /\bBooking A\b/i, /\bMega-Wave\b/i, /\bClass[- ]0\b/i, /\bphi_inc\b/i, /\bAUDIT-REF\b/i];
+  const visibleText = (html) => {
+    const body = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? html)
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      // Exclude the collapsible technical specification table (sourced from pinned registry JSON) and historical changelog
+      .replace(/<details\b[^>]*id="spec"[\s\S]*?(?=<section\b|<footer\b|<\/main>)/i, ' ')
+      .replace(/<section\b[^>]*id="changelog"[\s\S]*?<\/section>/i, ' ')
+      // Strip literal technical code/filename tags where reproducible paths or anchors live
+      .replace(/<code\b[^>]*>[\s\S]*?<\/code>/gi, ' ');
+    const ariaLabels = [...body.matchAll(/\b(?:aria-label|title|alt)="([^"]*)"/g)].map((m) => m[1]).join(' ');
+    const text = body.replace(/<[^>]+>/g, ' ');
+    return `${text} ${ariaLabels}`.replace(/\s+/g, ' ');
+  };
+
+  for (const rel of pages) {
+    const html = read(rel);
+    const prose = visibleText(html);
+    for (const re of bannedPublicCopy) {
+      const m = re.exec(prose);
+      assert.ok(!m, `${rel} leaked banned internal label "${m?.[0]}" in rendered prose or accessible labels`);
+    }
+  }
+
+  // Also ensure the rendered technical specification prose itself never reintroduces Open80 outside filenames/URLs/legacy anchors
+  const specProse = read('src/content/blueprint-spec.md')
+    .replace(/<a\s+id="[^"]*"><\/a>/gi, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/https?:\/\/\S+/g, ' ')
+    .replace(/\]\([^)]*\)/g, ']');
+  assert.doesNotMatch(specProse, /\bOpen80\b/i, 'blueprint-spec.md must not leak Open80 in non-filename prose');
+
+  // Mutation-resistant verification of Open odds context, labels, held badge, and sensitivity ordering
+  const openHtml = read('dist/blueprint/index.html');
+  assert.match(openHtml, /82\.91%[\s\S]{0,600}80\.98%/, '/blueprint must show 80.98% without held Open-G immediately beside 82.91%');
+  assert.match(openHtml, /Early concept · on hold/, '/blueprint must visibly badge Open-G as held');
+  assert.match(openHtml, /80\.42%[\s\S]{0,200}lower bound/i, '/blueprint must label 80.42% explicitly as a lower bound');
+  assert.match(openHtml, /79\.31%[\s\S]{0,200}counterexample/i, '/blueprint must label 79.31% explicitly as a feasible counterexample');
+});
+
+test('One current cell design must pass all three cell hurdles before switching routes', () => {
+  const m = openRouteExample;
+  const release = readJson('src/data/release.json');
+  const numbers = readJson('src/data/success-probability.json').portfolioScenarios;
+  assert.equal(m.sourceHash, release.source_iip0085_sha256);
+  assert.deepEqual(m.rows.map(a => a.name), ['Open-S','Open-N','Open-C','Open-R','Open-Z','Open-G']);
+  assert.deepEqual(m.rows.filter(a => a.held).map(a => a.name), ['Open-G']);
+  assert.deepEqual(m.rows.map(a => a.home), ['R4-Open','R2-Open','R3P-Open','R5-VascBed-Open','4A-OpenV3','4B-iEOG-Open']);
+  for (const row of m.rows) {
+    assert.equal(row.factors.length, 4);
+    assert.ok(Math.abs(row.factors.reduce((a,b)=>a*b,100)-row.singlePct) < 1e-10);
+  }
+  assert.deepEqual(m.rows.map(a => a.id), ['D-Open','O-Null','X-Open','O-miR-Open','Arm-Z-Open','Auto-GINS-Open']);
+  assert.equal(m.rows[3].key,'open-mir');
+  assert.equal(m.rows[0].singlePct.toFixed(2), '57.71');
+  assert.equal((m.sameDesignPct*m.anyRoutePct/100).toFixed(2),numbers.open80Class0SixArmCentralModularPct.toFixed(2));
+  assert.equal(m.anyRoutePct.toFixed(6),release.open80HurdleUnionsPct[3].toFixed(6));
+  assert.equal(release.counts.designs, 2160);
 });

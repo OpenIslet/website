@@ -257,7 +257,7 @@ test('all six blueprint designs (A, B, X, Y, D1, Z) stay wired across drawing, m
   }
   if (existsSync(bpHtmlPath)) {
     const bpHtml = readFileSync(bpHtmlPath, 'utf8');
-    for (const id of ['open-s', 'open-n', 'open-c', 'open-m', 'open-mir', 'open-z']) {
+    for (const id of ['open-s', 'open-n', 'open-c', 'open-mir', 'open-z', 'open-g', 'open-m']) {
       assert.ok(bpHtml.includes(`data-open-scen="${id}"`), `dist/blueprint/index.html missing open switcher button for ${id}`);
     }
     assert.ok(bpHtml.includes('id="open-designs"'), 'dist/blueprint/index.html missing #open-designs dot-matrix section');
@@ -265,6 +265,26 @@ test('all six blueprint designs (A, B, X, Y, D1, Z) stay wired across drawing, m
     const dataSection = bpHtml.slice(bpHtml.indexOf('id="data"'));
     assert.ok(!dataSection.includes('1,151'), 'dist/blueprint/index.html #data must not contain stale 1,151 CEG count');
     assert.ok(dataSection.includes('typed records'), 'dist/blueprint/index.html #data should render dynamic typed records CEG label');
+  }
+  const release = readJson('src/data/release.json');
+  assert.equal(release.variance.assumptions, 97.01, 'release.variance.assumptions must round to 97.01');
+  assert.equal(release.variance.overlap, 2.88, 'release.variance.overlap must round independently to 2.88 (not 2.87)');
+  assert.equal(release.variance.findings, 0.12, 'release.variance.findings must round to 0.12');
+  const checksHtmlPath = join(root, 'dist/checks/index.html');
+  if (existsSync(checksHtmlPath)) {
+    const checksHtml = readFileSync(checksHtmlPath, 'utf8');
+    const families = checksHtml.slice(checksHtml.indexOf('id="design-families"'));
+    assert.match(families, /<summary\b[^>]*>\s*Open-R\s*<\/summary>/, '/checks #design-families should display Open-R');
+    assert.match(families, /<summary\b[^>]*>\s*Open-Z\s*<\/summary>/, '/checks #design-families should display Open-Z');
+    assert.ok(families.includes('Open-G · Early concept · on hold'), '/checks #design-families should note held Open-G');
+    assert.ok(families.includes('O-miR-Open') && families.includes('Arm-Z-Open-EP'), '/checks #design-families must preserve canonical IDs inside disclosures');
+  }
+  if (existsSync(join(root, 'dist/openislet-starter-pack.md'))) {
+    const packText = read('dist/openislet-starter-pack.md');
+    for (const token of ['Open-R', 'Open-Z', 'Open-G', 'O-miR-Open', 'Arm-Z-Open-EP', 'Auto-GINS-Open', '97.01%', '2.88%', '0.12%', '49.55% to 57.71%']) {
+      assert.ok(packText.includes(token), `dist/openislet-starter-pack.md missing ${token}`);
+    }
+    assert.ok(!packText.includes('2.87%'), 'dist/openislet-starter-pack.md must not report stale 2.87% variance overlap');
   }
   if (existsSync(bpRefHtmlPath)) {
     const bpRefHtml = readFileSync(bpRefHtmlPath, 'utf8');

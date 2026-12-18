@@ -1604,7 +1604,7 @@ for (const od of site.openTrackDesigns) {
 }
 const openStagedMeta = {
   'open-mir': {
-    aliases: ['O-miR', 'o-mir', 'open-mir', 'O-miR-Open', 'o-mir-open'],
+    aliases: ['Open-R', 'open-r', 'O-miR', 'o-mir', 'open-mir', 'O-miR-Open', 'o-mir-open', 'O-miR-Open-v3'],
     distinctFrom: null,
     delivery: 'Pre-vascularised passive sheet (R2-Open primary); omental fold held until dual-switch Gate 48 passes',
     dossierPath: 'docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md',
@@ -1612,7 +1612,7 @@ const openStagedMeta = {
     gate: 'GATE-46 / GATE-48 / GATE-50',
   },
   'open-z': {
-    aliases: ['Open-Z', 'open-z', 'Arm-Z-Open', 'arm-z-open', 'Arm-Z-Open-EP', 'arm-z-open-ep'],
+    aliases: ['Open-Z', 'open-z', 'Arm-Z-Open', 'arm-z-open', 'Arm-Z-Open-EP', 'arm-z-open-ep', 'Arm-Z-Open-EP-v3'],
     distinctFrom: 'Design Z (Arm Z-EnSC)',
     delivery: 'Passive pouches/sheet primary plus optional non-pumped silicone gas chamber (4A-OpenV3, awaiting Gate 47 bench tests; never replacing passive pouches under GY-039)',
     dossierPath: 'docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md',
@@ -1838,6 +1838,38 @@ put('blueprint/scores.json', {
 });
 const frontierFile = 'data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json';
 const frontier = exists(frontierFile) ? readJson(frontierFile) : null;
+const heldOpenGSource =
+  frontier &&
+  frontier.epistemic_locks?.active_gy036_gins_credit === 'HELD_PENDING_GATE_37_GINS' &&
+  Array.isArray(frontier.six_arms)
+    ? frontier.six_arms.find((arm) => arm?.arm_id === 'Auto-GINS-Open') ?? null
+    : null;
+const heldOpenDesigns = heldOpenGSource
+  ? {
+      'Auto-GINS-Open': {
+        id: 'Auto-GINS-Open',
+        display_name: 'Open-G',
+        slug: 'open-g',
+        family: 'open',
+        tier: 'held',
+        scored_on_grid: false,
+        status: 'Early concept · on hold',
+        hold_code: frontier.epistemic_locks.active_gy036_gins_credit,
+        subtitle: 'Patient’s own stomach-lining cells (held concept)',
+        legacy_aliases: ['Open-G', 'Auto-GINS-Open'],
+        home_route: heldOpenGSource.six_home_route ?? '4B-iEOG-Open',
+        summary:
+          'Patient’s own stomach-lining cells converted toward insulin-making cells without pluripotent stem cells. Held at zero lab credit pending Stage-0 proof (GY-036 / GATE-37-GINS).',
+        sources: {
+          website: 'https://openislet.org/blueprint#open-g',
+          dossier_path: 'docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md',
+          data_path: frontierFile,
+          iip: 'IIP-0085',
+          gate: 'GY-036 / GATE-37-GINS',
+        },
+      },
+    }
+  : null;
 put('blueprint/overview.json', {
   title: 'Islet-1: an open blueprint for a personalised, drug-free cell therapy for type 1 diabetes',
   in_one_sentence:
@@ -2060,6 +2092,7 @@ put('blueprint/overview.json', {
     reference_staged: site.stagedScenarios.map((s) => (s.id === 'D1' ? 'D' : s.id)),
   },
   designs,
+  held_open_designs: heldOpenDesigns,
   open_track_swaps: site.openTrackSwaps,
   champion_challenger_portfolio: release.champion_challenger_portfolio ?? null,
   environment: site.niche.map((n) => ({ what: n.k, detail: n.v })),

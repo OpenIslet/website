@@ -20,7 +20,7 @@ const {reference=false} = Astro.props;
     const active = () => items.find(b=>b.getAttribute('aria-pressed')==='true') || items[0];
     const label = toggle.querySelector('.choice-label')!;
     const refresh = () => {
-      const code = active().textContent?.trim() || '';
+      const code = active().dataset.label ?? active().textContent?.trim() ?? '';
       label.textContent = code;
     };
     const showing = () => toggle.getAttribute('aria-expanded')==='true';
@@ -29,6 +29,7 @@ const {reference=false} = Astro.props;
       if (showing()) return close();
       toggle.setAttribute('aria-expanded','true');
       active().focus({preventScroll:true});
+      active().scrollIntoView({block:"nearest"});
     });
     options.addEventListener('click',e=>{
       if (e.target instanceof Element && e.target.closest('button')) {
@@ -99,4 +100,14 @@ const {reference=false} = Astro.props;
     .picker {gap:.3rem;padding:0;font-size:.93rem;}
   }
   @media print {.picker,#design-options {display:none;}}
+  .picker[aria-expanded=true]+#design-options:has([data-label]) {max-height:min(82dvh,calc(100dvh - var(--bar, 5rem) - .75rem));overscroll-behavior:contain;}
+  #design-options :global(button[data-label]), .picker[aria-expanded=true]+#design-options :global(button[data-label]) {
+    width:100%;display:grid;grid-template-columns:4.45rem minmax(0,1fr);
+    padding:.66rem .8rem;align-items:baseline;text-align:left;white-space:normal;gap:.38rem;
+  }
+  .picker[aria-expanded=true]+#design-options :global(button[data-label])::after {content:none;}
+  @media(max-width:420px) {
+    .picker[aria-expanded=true]+#design-options:has([data-label]) {right:.5rem;width:calc(100% - 1rem);}
+    .picker[aria-expanded=true]+#design-options :global(button[data-label]) {padding:.56rem .5rem;grid-template-columns:4.1rem minmax(0,1fr);font-size:.89rem;}
+  }
 </style>

@@ -1,5 +1,6 @@
 ---
 import OpenDesignBlueprint from './OpenDesignBlueprint.astro';
+import OpenConceptBlueprint from './OpenConceptBlueprint.astro';
 import WiderAccessSymbols from './WiderAccessSymbols.astro';
 import { openTrackDesigns, type OpenDesignId } from '../data/openTrack';
 
@@ -9,7 +10,7 @@ const drawings = {
     caption: 'Open-S uses lab-grown islets made from the person’s own cells with two human safety switches, placed on a folded flap of abdominal tissue.',
   },
   'open-m': {
-    code: 'Open-M', symbol: 'matched-art', source: 'Matched donor bank',
+    code: 'Open-M', symbol: 'matched-art', source: 'Regional · outside model',
     caption: 'Open-M is a regional fallback using a matched volunteer donor line inside a flat, porous removable pouch.',
   },
   'open-c': {
@@ -22,7 +23,15 @@ const drawings = {
   },
 } satisfies Record<OpenDesignId, { code: string; symbol: string; source: string; caption: string }>;
 
-const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[design.id] }));
+// Keep the four detailed engineering drawings separate from the newer concept plates.
+const original = (id: OpenDesignId) => ({ ...openTrackDesigns.find(d => d.id === id)!, ...drawings[id], concept: false as const });
+const designs = [
+  original('open-s'), original('open-n'), original('open-c'),
+  { id: 'open-mir', code: 'Open-R', source: 'microRNA bank', concept: true },
+  { id: 'open-z', code: 'Open-Z', source: 'Endoderm path', concept: true },
+  { id: 'open-g', code: 'Open-G', source: 'Stomach cells · on hold', concept: true },
+  original('open-m'),
+] as const;
 ---
 <WiderAccessSymbols />
 <div class="explorer" data-access-plates>
@@ -31,12 +40,12 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
       <a href={`#${d.id}`} id={`tab-${d.id}`} data-plate-tab={d.id}><strong>{d.code}</strong><span>{d.source}</span></a>
     ))}
   </nav>
-  <div class="staged-banner" data-open-staged-banner hidden role="status" aria-live="polite">
-    <p>
-      <strong data-staged-name></strong> is a follow-on open design. Showing the base drawing (<span data-staged-base>Open-N</span>) as a visual proxy; compare its tests, odds and edits below, or <a href="#spec-open-track" data-staged-spec data-spec="spec-open-track">read its specification →</a>
-    </p>
-  </div>
   {designs.map((d) => {
+    if (d.concept) return (
+      <section id={d.id} data-plate aria-label={d.code}>
+        <OpenConceptBlueprint id={d.id} code={d.code} />
+      </section>
+    );
     const fold = d.id === 'open-s';
     return (
       <section id={d.id} data-plate aria-label={d.code}>
@@ -70,24 +79,14 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
 </div>
 <script>
   const LEGACY_PREFIX: [string, string][] = [
-    ['d-open-v2', 'open-s'],
-    ['d-open', 'open-s'],
-    ['open-self', 'open-s'],
-    ['o-haplo', 'open-m'],
-    ['open-match', 'open-m'],
-    ['x-open-v2', 'open-c'],
-    ['x-open', 'open-c'],
-    ['open-hla-c', 'open-c'],
-    ['o-null-v2', 'open-n'],
-    ['o-null', 'open-n'],
-    ['open-null', 'open-n'],
-    ['o-mir-open', 'open-mir'],
-    ['arm-z-open-ep', 'open-z'],
+    ['d-open-v2', 'open-s'], ['d-open-v3', 'open-s'], ['d-open', 'open-s'], ['open-self', 'open-s'],
+    ['o-haplo', 'open-m'], ['open-match', 'open-m'],
+    ['x-open-v2', 'open-c'], ['x-open-v3', 'open-c'], ['x-open', 'open-c'], ['open-hla-c', 'open-c'],
+    ['o-null-v2', 'open-n'], ['o-null-v3', 'open-n'], ['o-null', 'open-n'], ['open-null', 'open-n'],
+    ['o-mir-open-v3', 'open-mir'], ['o-mir-open', 'open-mir'], ['o-mir', 'open-mir'], ['open-r', 'open-mir'],
+    ['arm-z-open-ep-v3', 'open-z'], ['arm-z-open-ep', 'open-z'], ['arm-z-open', 'open-z'],
+    ['auto-gins-open', 'open-g'],
   ];
-  const STAGED_META: Record<string, { name: string; plateId: string; baseLabel: string; spec: string }> = {
-    'open-mir': { name: 'O-miR-Open', plateId: 'open-n', baseLabel: 'Open-N', spec: 'spec-open-mir' },
-    'open-z': { name: 'Arm-Z-Open-EP', plateId: 'open-n', baseLabel: 'Open-N', spec: 'spec-open-z' },
-  };
   function resolveTargetId(raw: string): string {
     const lower = raw.trim().toLowerCase().replace(/\s+/g, '-');
     for (const [oldId, newId] of LEGACY_PREFIX) {
@@ -100,11 +99,6 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
     const nav = root.querySelector('nav')!;
     const tabs = [...nav.querySelectorAll('a')];
     const panels = [...root.querySelectorAll<HTMLElement>('[data-plate]')];
-    const banner = root.querySelector<HTMLElement>('[data-open-staged-banner]');
-    const bannerName = root.querySelector<HTMLElement>('[data-staged-name]');
-    const bannerBase = root.querySelector<HTMLElement>('[data-staged-base]');
-    const bannerSpec = root.querySelector<HTMLAnchorElement>('[data-staged-spec]');
-
     nav.setAttribute('role', 'tablist');
     for (const [i, tab] of tabs.entries()) {
       tab.setAttribute('role', 'tab');
@@ -112,37 +106,22 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
       panels[i].setAttribute('role', 'tabpanel');
       panels[i].setAttribute('aria-labelledby', tab.id);
     }
-    function selectPlate(index: number, stagedId?: string) {
+    function selectPlate(index: number) {
       tabs.forEach((tab, i) => {
         tab.tabIndex = i === index ? 0 : -1;
         tab.setAttribute('aria-selected', String(i === index));
-        tab.toggleAttribute('data-staged-proxy', Boolean(stagedId && i === index));
         panels[i].hidden = i !== index;
       });
-      if (banner) {
-        const meta = stagedId ? STAGED_META[stagedId] : undefined;
-        banner.hidden = !meta;
-        if (meta) {
-          if (bannerName) bannerName.textContent = meta.name;
-          if (bannerBase) bannerBase.textContent = meta.baseLabel;
-          if (bannerSpec) {
-            bannerSpec.href = `#${meta.spec}`;
-            bannerSpec.dataset.spec = meta.spec;
-          }
-        }
-      }
     }
     function selectById(id: string) {
-      const staged = STAGED_META[id];
-      const index = panels.findIndex(p => p.id === (staged?.plateId ?? id));
+      const index = panels.findIndex(p => p.id === id);
       if (index < 0) return;
-      selectPlate(index, staged ? id : undefined);
+      selectPlate(index);
       root.dataset.selected = id;
       window.dispatchEvent(new CustomEvent('openislet:open-design-select', { detail: { id, source: 'plates' } }));
     }
 
     function designFor(target: string) {
-      if (Object.hasOwn(STAGED_META, target)) return target;
       return document.getElementById(target)?.closest<HTMLElement>('[data-plate]')?.id;
     }
 
@@ -158,12 +137,9 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
       if (fromDrawing && (target !== hash || fromDrawing !== fromQuery)) {
         url.hash = target;
         url.searchParams.set('design', fromDrawing);
-        history.replaceState(history.state, '', url);
+        if (url.protocol !== 'file:') history.replaceState(history.state, '', url);
       }
-      // A staged design shares a drawing, so its notice is the fragment destination.
-      if (fromDrawing && Object.hasOwn(STAGED_META, fromDrawing)) {
-        banner?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      } else if (fromDrawing && target !== hash) {
+      if (fromDrawing && target !== hash) {
         document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     }
@@ -172,7 +148,7 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
       const url = new URL(location.href);
       url.searchParams.set('design', id);
       url.hash = hash;
-      if (url.href !== location.href) history.pushState(null, '', url);
+      if (url.href !== location.href && url.protocol !== 'file:') history.pushState(null, '', url);
       selectById(id);
     }
     function activate(i: number) {
@@ -202,8 +178,8 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
         activate(i);
       });
       tab.addEventListener('keydown', (e) => {
-        const row = matchMedia('(max-width: 640px)').matches ? 2 : 1;
-        const next = ({ ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + row, ArrowUp: i - row, Home: 0, End: tabs.length - 1, ' ': i } as Record<string, number>)[e.key];
+        const row = getComputedStyle(nav).gridTemplateColumns.split(' ').length;
+        const next = ({ ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + (row < tabs.length ? row : 1), ArrowUp: i - (row < tabs.length ? row : 1), Home: 0, End: tabs.length - 1, ' ': i } as Record<string, number>)[e.key];
         if (next === undefined) return;
         e.preventDefault();
         const idx = (next + tabs.length) % tabs.length;
@@ -217,16 +193,14 @@ const designs = openTrackDesigns.map((design) => ({ ...design, ...drawings[desig
   }
 </script>
 <style>
-  .selector {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .4rem; margin-bottom: .625rem;}
+  .selector {display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: .4rem; margin-bottom: .625rem;}
   .selector a {display: grid; align-content: center; min-height: 3rem; padding: .45rem .8rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--ink); text-decoration: none;}
   .selector a[aria-selected=true] {background: var(--ink); color: white; border-color: var(--ink);}
-  .selector a[data-staged-proxy] {background: var(--accent-dk); border-style: dashed;}
+  .selector a:last-child {border-style: dashed;}
+  @media (max-width: 65em) { .selector {grid-template-columns: repeat(4,minmax(0,1fr));} }
   .selector span {font-size: .83rem;}
   .selector a:focus-visible, .backup:focus-visible {outline: 3px solid var(--accent); outline-offset: 2px;}
-  .staged-banner {margin: 0 0 .625rem; padding: .75rem 1rem; border-left: 3px solid var(--accent); border-radius: 0 .5rem .5rem 0; background: var(--paper); font-size: .9375rem; color: var(--body);}
-  .staged-banner p {margin: 0;}
-  .staged-banner a {color: var(--accent); font-weight: 600;}
-  .staged-banner, [data-plate], .concept :target {scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);}
+  [data-plate], .concept :target {scroll-margin-top: calc(var(--bar, 3.5rem) + 1rem);}
   .concept {display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); align-items: center; gap: clamp(.85rem, 2.4vw, 2.2rem); margin: .7rem 0 0; padding: clamp(.85rem, 1.6vw, 1.3rem); border: 1px solid var(--line); border-radius: .72rem; background: white;}
   .concept h4 {margin: 0 0 .35rem; color: var(--ink); font-size: 1.12rem;}
   .concept p {margin: 0; max-width: 54ch; color: var(--body); font-size: .95rem; line-height: 1.5;}

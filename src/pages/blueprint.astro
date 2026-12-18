@@ -17,16 +17,14 @@ import OpenDesignComparison from '../components/OpenDesignComparison.astro';
 import OpenTrack from '../components/OpenTrack.astro';
 import DesignMatrix from '../components/DesignMatrix.astro';
 import { allBlueprintDesigns, niche, assets, reproduce } from '../data/blueprint';
-import { openTrackDesignDetails, openTrackNiche, openTrackDesigns, openTrackStagedFollowOns } from '../data/openTrack';
+import OpenDesignPicker from '../components/OpenDesignPicker.astro';
+import { openTrackDesignDetails, openTrackNiche } from '../data/openTrack';
 import { cegGraphUrl, pubmed, longDate, release } from '../data/site';
 import { draft as openDraft } from '../data/versions';
 import changelog from '../data/changelog.json';
 import ledger from '../data/contributions.json';
 import sizes from '../data/downloads.json';
 
-const purposeById = new Map<string,string>(
-  [...openTrackDesigns, ...openTrackStagedFollowOns].map(d => [d.id, d.subtitle] as const)
-);
 
 // ---- changelog ----
 const kindLabel: Record<string, string> = { added: 'Added', changed: 'Changed', fixed: 'Fixed', removed: 'Removed' };
@@ -110,11 +108,7 @@ const reference = Astro.props.reference === true;
           <button type="button" data-scen="Z" data-purpose="Endoderm stem cells" aria-pressed="false">Design Z</button>
         </DesignPicker>
       ) : (
-        <DesignPicker>
-          {openTrackDesignDetails.map((d, i) => (
-            <button type="button" data-open-scen={d.id} data-purpose={d.id === 'open-m' ? 'Regional fallback outside both models' : purposeById.get(d.id)} aria-pressed={String(i === 0)}>{d.shortLabel}</button>
-          ))}
-        </DesignPicker>
+        <OpenDesignPicker />
       )}
     </div>
   </nav>
@@ -305,16 +299,16 @@ const reference = Astro.props.reference === true;
   <section class="drawing" id="drawing">
     <div class="container">
       <h2 class="h2">Open design drawings</h2>
-      <p class="drawing__lead">Choose one of four drawings. Select a numbered part to read its specification.</p>
+      <p class="drawing__lead">Explore seven proposals. Six are in the odds model. Open-M is a regional alternative.</p>
       <div class="drawing__fig"><WiderAccessFigure /></div>
       <div class="explain">
         <div class="explain__item">
           <h3>What the drawings show</h3>
-          <p>Each open design pairs lab-grown islet cells with open-access safety switches and a drug-free pouch or tissue fold. Select a numbered part to read its details in the specification.</p>
+          <p>The drawings show where cells might come from and how a design might work. Numbered parts link to more detail where available.</p>
         </div>
         <div class="explain__item">
           <h3>Main designs and follow-ons</h3>
-          <p>Open-S, Open-N and Open-C are the main designs. Open-M is a regional option. The design menu also includes two follow-ons, O-miR and Open-Z, which use the Open-N drawing. Your choice updates the table, odds and edit diagrams.</p>
+          <p>The model includes three core designs (Open-S, Open-N and Open-C), two follow-ons (Open-R and Open-Z) and one proposal on hold (Open-G). We also show the estimate without Open-G.</p>
         </div>
       </div>
     </div>
@@ -330,6 +324,10 @@ const reference = Astro.props.reference === true;
       <h2 class="h2" id="open-table" tabindex="-1">How to read the design table</h2>
       <p class="lead designs__lead">Each row shows one edit or delivery setting. The dots show its intended role in the five tests. Test 2 has two parts. Lab results are still needed.</p>
 
+      <div data-open-scen="open-g" hidden class="stagednote">
+        <p class="stagednote__k">Open-G · Early concept · on hold</p>
+        <p>This early concept is on hold under GY-036 and does not have a published edit table yet. <a href="?design=open-g#open-g">View the Open-G concept drawing →</a></p>
+      </div>
       {
         openTrackDesignDetails.map((s) => (
           <div data-open-scen={s.id} hidden={s.id !== 'open-s'}>
@@ -374,6 +372,10 @@ const reference = Astro.props.reference === true;
       <h2 class="h2">The open gene edits, one by one</h2>
       <p class="lead designs__lead">Pick an edit to see how the open gene cassettes and CRISPR-free tools are built, plus the papers behind them.</p>
 
+      <div data-open-scen="open-g" hidden class="stagednote">
+        <p class="stagednote__k">Open-G · Early concept · on hold</p>
+        <p>This early concept is on hold under GY-036 and does not have a published edit table yet. <a href="?design=open-g#open-g">View the Open-G concept drawing →</a></p>
+      </div>
       {
         openTrackDesignDetails.map((s) => (
           <div data-open-scen={s.id} class="locwrap" hidden={s.id !== 'open-s'}>
@@ -779,7 +781,8 @@ npm run build</pre>
   // #odds stays on /blueprint (Open-first, scrolling to #open-odds) while /blueprint/reference#odds stays on Reference.
   const REF_ONLY_HASHES = new Set(['designs', 'edits', 'reference-comparison']);
   const OPEN_ONLY_HASHES = new Set([
-    'open-s', 'open-n', 'open-c', 'open-m', 'open-mir', 'open-z',
+    'open-s', 'open-n', 'open-c', 'open-m', 'open-mir', 'open-z', 'open-r', 'open-g',
+    'auto-gins-open', 'o-mir', 'arm-z-open', 'd-open-v3', 'o-null-v3', 'x-open-v3', 'o-mir-open-v3', 'arm-z-open-ep-v3',
     'd-open', 'd-open-v2', 'open-self',
     'o-null', 'o-null-v2', 'open-null',
     'x-open', 'x-open-v2', 'open-hla-c',

@@ -81,7 +81,7 @@ test('Every connector tool appears on Start and in the guide with its version se
 function specScope(spec) {
   for (const term of ['zero chronic systemic immunosuppression', 'No-InvVax',
     'reactivity in 17 of 50 T-cell lines or clones tested (236 generated from nine donors with type 1 diabetes) ([Babon 2016](#ref-27798614))',
-    'Open80 Class-0 Six-Arm Upgrade']) assert.ok(spec.includes(term), term);
+    'Six-Design Zero-Drug Open Model']) assert.ok(spec.includes(term), term);
   const summary = spec.split('\n').find(line => line.startsWith('The blueprint spans '));
   assert.ok(summary, 'Missing registry and topology summary');
   assert.equal(JSON.parse(read('src/data/release.json')).publishedDesignsTotal, 10);
@@ -91,10 +91,10 @@ function specScope(spec) {
   assert.deepEqual([...registry.matchAll(/\*\*(?:Design )?(Open-[SNCM]|[ABXYDZ])\*\*/g)].map(m => m[1]),
     ['Open-S', 'Open-N', 'Open-C', 'Open-M', 'A', 'B', 'X', 'Y', 'D', 'Z']);
   assert.ok(registry.includes('fallback **Open-M**'));
-  assert.ok(registry.includes('three staged Wave-6/Mega-Wave designs'));
-  assert.ok(topology.startsWith('(`O-miR-Open` and `Arm-Z-Open-EP`). ' +
-    'The five-arm WS7 baseline combines those two with Open-S, Open-C and Open-N. ' +
-    'The six-arm Open80 research scenario also models the held Auto-GINS-Open option. Neither includes Open-M.'));
+  assert.ok(registry.includes('three staged Reference designs'));
+  assert.ok(topology.startsWith('(**Open-R** `O-miR-Open` and **Open-Z** `Arm-Z-Open-EP`). ' +
+    'The earlier five-design Open baseline combines those two with Open-S, Open-C and Open-N. ' +
+    'The six-design zero-drug Open model also includes the held **Open-G** (`Auto-GINS-Open`) option. Neither includes Open-M.'));
   assert.doesNotMatch(spec, /title: .*drug-free|50\/236|Wave-5 strict zero-drug/);
 }
 test('Design counts follow explicit, separate memberships', () => {

@@ -98,11 +98,11 @@ export function renderStageHomes(receipt) {
     return `| ${arm.arm_id} | ${i === 5 ? 'Excluded' : ws7[i]} | ${i === 5 ? '—' : backups(oldRoutes, ws7[i])} | ${t5[i]} | ${w5[i]} | ${w6[i]} | ${backups(newRoutes, w6[i])} |`;
   });
   return [
-    '| Arm | WS7 home | WS7 alternatives | T5–W4 home | W5 home | W6 home | W6 alternatives if all pairings clear |',
+    '| Arm | Earlier 5-design home | Earlier 5-design alternatives | T5–W4 home | W5 home | W6 home | W6 alternatives if all pairings clear |',
     '| :-- | :-- | :-- | :-- | :-- | :-- | :-- |',
     ...rows,
     '',
-    '*IIP-0085 stage home map and route lists. Alternatives are modelling assumptions only. Auto-GINS-Open remains on hold under GY-036. Open-M is outside both scenarios.*',
+    '*IIP-0085 stage home map and route lists. Alternatives are modelling assumptions only. Open-G (`Auto-GINS-Open`) remains on hold under GY-036. Open-M is outside both scenarios.*',
   ].join('\n');
 }
 

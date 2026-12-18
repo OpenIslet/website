@@ -8,6 +8,7 @@ interface Props { claim: ClaimDisplayCard; retrospective?: RetrospectiveCaseCard
 const {claim:c, retrospective:rc} = Astro.props;
 const [label,title,summary] = describe(c);
 const {state} = c;
+const armLabel = (id: string) => id === 'O-miR-Open' ? 'Open-R (O-miR-Open)' : id === 'Arm-Z-Open-EP' ? 'Open-Z (Arm-Z-Open-EP)' : id;
 const id = c.claim_id.toLowerCase();
 const tone = !rc && !c.is_refusal_boundary_probe && state.finding !== 'matches_spec' ?
   ['hold','contradicts_spec','failed_benchmark','adverse_concern','outside_bound'].includes(state.finding) ? 'issue' : 'caution' : 'quiet';
@@ -32,7 +33,7 @@ const tone = !rc && !c.is_refusal_boundary_probe && state.finding !== 'matches_s
         <div><dt>Claim and subject</dt><dd class="mono">{c.claim_id} · {c.subject_id}</dd><dd>{c.claim_statement}</dd></div>
         <div><dt>Scope on {c.as_of_date}</dt>
           <dd>{c.context_scope}{c.context_horizon && ' · '+c.context_horizon}</dd>
-          <dd>Linked designs · {c.linked_canonical_arms.join(', ') || 'None specified'}</dd>
+          <dd>Linked designs · {c.linked_canonical_arms.map(armLabel).join(', ') || 'None specified'}</dd>
           <dd class="mono">{[c.subject_product_id,c.subject_product_revision,c.subject_route_id,c.subject_gate_id].filter(Boolean).join(' · ')}</dd>
         </div>
         <div><dt>Evidence and status</dt>

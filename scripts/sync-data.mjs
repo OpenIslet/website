@@ -22,7 +22,7 @@ import { existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -292,6 +292,7 @@ for (const id of ['B', 'X']) {
 const spread = rankings.direct_output_logit_sensitivity_and_variance_decomposition
   .uniform_grid_pooled_pediatric_gate_logit_variance_decomposition;
 const total = round(spread.structural_share_of_total_variance * 100, 2);
+const overlap = round(spread.twice_covariance_share_of_total_variance * 100, 2);
 const findings = round(spread.empirical_gene_signal_share_of_total_variance * 100, 2);
 
 // The Stage-0 molecular spec carries tags from the review rounds that shaped it: a round tag at the end of a key name (for example
@@ -317,6 +318,37 @@ const withoutReviewTags = (value, path = 'molecular spec') => {
 };
 
 const artifacts = manifest.artifacts;
+const openTrackPath = join(root, 'src/data/openTrack.ts');
+if (existsSync(openTrackPath)) {
+  const { openRouteExample } = await import(pathToFileURL(openTrackPath).href);
+  const receipt = evidence.receipt;
+  if (openRouteExample.sourceHash !== evidence.receiptSha256) {
+    throw new Error(`openRouteExample.sourceHash (${openRouteExample.sourceHash}) does not match pinned IIP-0085 receipt (${evidence.receiptSha256})`);
+  }
+  const byId = new Map((receipt.six_arms ?? []).map((arm) => [arm.arm_id, arm]));
+  if (openRouteExample.rows.length !== 6 || byId.size !== 6) {
+    throw new Error(`openRouteExample must join all 6 IIP-0085 arms by ID (got ${openRouteExample.rows.length} vs ${byId.size})`);
+  }
+  const ginsHeld = receipt.epistemic_locks?.active_gy036_gins_credit === 'HELD_PENDING_GATE_37_GINS';
+  const seenIds = new Set();
+  for (const row of openRouteExample.rows) {
+    const arm = byId.get(row.id);
+    if (!arm) throw new Error(`openRouteExample arm ${row.id} not found in IIP-0085 receipt`);
+    if (seenIds.has(row.id)) throw new Error(`openRouteExample duplicate arm ID ${row.id}`);
+    seenIds.add(row.id);
+    if (row.home !== arm.six_home_route) {
+      throw new Error(`openRouteExample assigned route for ${row.id} (${row.home}) differs from receipt (${arm.six_home_route})`);
+    }
+    const expectedHeld = row.id === 'Auto-GINS-Open' && ginsHeld;
+    if (row.held !== expectedHeld) {
+      throw new Error(`openRouteExample held flag for ${row.id} (${row.held}) differs from receipt (${expectedHeld})`);
+    }
+    const prod = row.factors.reduce((a, b) => a * b, 1) * 100;
+    if (Math.abs(prod - row.singlePct) > 1e-9) {
+      throw new Error(`openRouteExample singlePct for ${row.id} (${row.singlePct}) differs from factor product (${prod})`);
+    }
+  }
+}
 const release = {
   source_manifest_sha256: createHash('sha256').update(await readFile(join(publicBundleDir, 'manifest.json'))).digest('hex'),
   source_ranking_sha256: manifest.artifacts['data/extracted/islet1_candidate_stack_rankings.json'].sha256,
@@ -408,8 +440,8 @@ const release = {
     overallBestUnswitchedHold: p.overall_best.unswitched_clinical_hold,
   })),
   priorSensitivity: paretoSummary.one_way_engineering_prior_sensitivity ?? {},
-  // Share of the total spread in design scores, as percentages that add up to 100.
-  variance: { assumptions: total, overlap: round(100 - total - findings, 2), findings },
+  // Share of variance across the 12,960 pooled paediatric gate-logit evaluations, rounded independently (sum may be 100.01%).
+  variance: { assumptions: total, overlap, findings },
 };
 stageWrite(join(root, 'src/data/release.json'), JSON.stringify(release, null, 2) + '\n');
 console.log(`staged release.json (${version} / ${release.draftRevision}, ${release.counts.studies} studies, ${release.counts.designs} designs)`);

@@ -97,7 +97,7 @@ CLAIM TO TEST
 
 How to review:
 1. Restate the claim in one plain-English sentence. This goes on the "Claim reviewed" line.
-2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in "What I checked"). Which of the five tests does it affect, and does it conflict with the current design (Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP, or Reference Design A, Design B, Design X, Design Y, Design D or Design Z — or the held Auto-GINS-Open option in IIP-0085)? If it is about a roadmap stage, check it against the roadmap instead.
+2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in "What I checked"). Which of the five tests does it affect, and does it conflict with the current design (Open-S, Open-N, Open-C, Open-R [O-miR-Open], Open-Z [Arm-Z-Open-EP], held Open-G [Auto-GINS-Open], regional fallback Open-M, or Reference Design A, Design B, Design X, Design Y, Design D or Design Z)? If it is about a roadmap stage, check it against the roadmap instead.
 3. Check it against the Idea Graveyard. Has this idea, or one very like it, already been ruled out or flagged as risky?
 4. Check the evidence. Do the cited papers and OpenIslet source passages exist, and do they say what the claim needs them to say? Do not trust any quote, number, or source passage you have not read yourself; mark anything unread as **unverified**. Look for evidence against the claim as hard as you look for evidence for it.
 5. Look for other ways it could fail in the design itself: biology, maths, physics, engineering and safety. Judge the blueprint, not how later lab or clinical stages would be run, unless the claim is about a roadmap stage: then judge it as a change to that stage.
@@ -135,7 +135,7 @@ Write my IIP as a Markdown file called openislet-iip-[short-title].md. If you ca
 **Claim in one sentence:** [What I am claiming]
 **In plain English:** [3 to 5 sentences a person with type 1 diabetes could follow]
 **Affects test:** [1 | 2A | 2B | 3 | 4 | 5 | None (a roadmap IIP), and why]
-**Affects design:** [Name the design(s): Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP, or a Reference design (Design A, Design B, Design X, Design Y, Design D or Design Z). For the held Auto-GINS-Open proposal, cite the six-design IIP-0085 comparison. You can also name a design family or a roadmap stage.]
+**Affects design:** [Name the design(s): Open-S, Open-N, Open-C, Open-R (O-miR-Open), Open-Z (Arm-Z-Open-EP), held Open-G (Auto-GINS-Open), regional fallback Open-M, or a Reference design (Design A, Design B, Design X, Design Y, Design D or Design Z). You can also name a design family or a roadmap stage.]
 ## Evidence
 - [For a paper: title, PubMed ID or DOI where available, and exact quote if accessible. For a project file: pinned link, path and location. For a report: title, publisher and link. Never invent identifiers or quotes.]
 ## What I propose changing

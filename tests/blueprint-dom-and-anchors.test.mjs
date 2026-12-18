@@ -282,11 +282,12 @@ test('/blueprint/reference visibly renders sticky .subnav, all 6 design switcher
   assertVisibleContainer(dom, '/blueprint/reference #edits', dom.byId.get('edits'));
 });
 
-test('Blueprint offers all six open designs before the table and keeps chapter navigation outside each track', (t) => {
+test('Blueprint offers seven drawings, six model cards plus separate Open-M, six tables plus held Open-G, and keeps chapter navigation outside each track', (t) => {
   if (!process.env.CI_REQUIRE_DIST && (!existsSync(openHtmlPath) || !existsSync(refHtmlPath))) {
     return t.skip('Build the site first');
   }
-  const open = parseHtmlDom(readFileSync(openHtmlPath, 'utf8'));
+  const openHtml = readFileSync(openHtmlPath, 'utf8');
+  const open = parseHtmlDom(openHtml);
   const reference = parseHtmlDom(readFileSync(refHtmlPath, 'utf8'));
   for (const dom of [open, reference]) {
     const nav = dom.elements.find((e) => e.classes.has('subnav'));
@@ -294,17 +295,43 @@ test('Blueprint offers all six open designs before the table and keeps chapter n
     assert.ok(dom.elements.some((e) => e.tag === 'a' && e.attrs.get('href') === '/therapeutics' && e.ancestorIds.has('main')));
   }
 
+  const orderedSeven = ['open-s', 'open-n', 'open-c', 'open-mir', 'open-z', 'open-g', 'open-m'];
+  const orderedModelSix = ['open-s', 'open-n', 'open-c', 'open-mir', 'open-z', 'open-g'];
+
+  // Seven unique drawing tabs, seven unique drawing panels, seven grouped header selectors in order
+  const drawingTabs = open.elements.filter((e) => e.tag === 'a' && e.attrs.has('data-plate-tab'));
+  assert.deepEqual(drawingTabs.map((e) => e.attrs.get('data-plate-tab')), orderedSeven);
+
+  const drawingPanels = open.elements.filter((e) => e.tag === 'section' && e.attrs.has('data-plate'));
+  assert.deepEqual(drawingPanels.map((e) => e.id), orderedSeven);
+
+  const pickerOptions = open.elements.filter((e) => e.tag === 'button' && e.attrs.has('data-open-scen') && e.attrs.has('data-label'));
+  assert.deepEqual(pickerOptions.map((e) => e.attrs.get('data-open-scen')), orderedSeven);
+
+  // Seven detail containers inside #open-designs (six engineering tables + honest held Open-G explanation)
+  const detailPanels = open.elements.filter((e) => e.tag === 'div' && e.attrs.has('data-open-scen') && e.ancestorIds.has('open-designs'));
+  assert.equal(new Set(detailPanels.map((e) => e.attrs.get('data-open-scen'))).size, 7);
+
+  // Six distinct model cards + separate Open-M regional fallback in Compare
+  const modelCards = open.elements.filter((e) => e.tag === 'article' && e.attrs.has('data-model-design') && e.ancestorIds.has('open-designs'));
+  assert.deepEqual(modelCards.map((e) => e.attrs.get('data-model-design')), orderedModelSix);
+  const regionalCard = open.elements.find((e) => e.tag === 'aside' && e.classes.has('regional') && e.ancestorIds.has('open-designs'));
+  assert.ok(regionalCard, '/blueprint Compare must render separate Open-M regional aside');
+
   const comparison = open.elements.filter((e) => e.tag === 'a' && e.ancestorIds.has('open-designs'));
   const table = open.elements.indexOf(open.byId.get('open-table'));
   const choices = comparison.filter((e) => e.attrs.has('data-view-design'));
   assert.equal(choices.length, 6);
-  for (const id of ['open-s', 'open-n', 'open-c', 'open-m', 'open-mir', 'open-z']) {
+  for (const id of ['open-s', 'open-n', 'open-c', 'open-mir', 'open-z', 'open-m']) {
     const link = choices.find((e) => e.attrs.get('data-view-design') === id);
     assert.ok(link && open.elements.indexOf(link) < table, id);
     assert.equal(link.attrs.get('href'), `?design=${id}#open-table`);
   }
+  assert.ok(comparison.some((e) => e.attrs.get('href') === '?design=open-g#open-g'), 'Open-G card must link to Open-G drawing');
+  assert.ok(comparison.some((e) => e.attrs.get('href') === '?design=open-g#open-odds'), 'Open-G card must link to Compare odds');
   assert.ok(comparison.some((e) => e.attrs.get('href') === '/blueprint/reference#reference-comparison'));
   assert.ok(reference.byId.has('reference-comparison'));
+  assert.ok(openHtml.includes('Early concept · on hold'), 'Open-G held badge must be visible on /blueprint');
 });
 
 test('Blueprint changelog links display contributor handles with an @ prefix', (t) => {

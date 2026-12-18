@@ -58,6 +58,7 @@ const cases = w.retrospective_cases;
 const claims = [...concerns.claims,...cases.map(c => c.claim_card),...exactAndTransport.claims,...refusalBoundaryDemos.claims];
 const statuses = [...new Set(claims.map(c=>describe(c)[0]))];
 const arms = [...new Set(claims.flatMap(c=>c.linked_canonical_arms))].sort();
+const armLabel = (id: string) => id === 'O-miR-Open' ? 'Open-R (O-miR-Open)' : id === 'Arm-Z-Open-EP' ? 'Open-Z (Arm-Z-Open-EP)' : id;
 const sections = [
   ['unresolved','Open concerns'],
   ['missing-withheld','Missing evidence'],
@@ -96,7 +97,7 @@ const title = 'Check-0 — Pre-lab testing for biology';
               <input type="search" placeholder="Try “safety switches”" id="keyword" autocomplete="off"/>
             </label>
             <label>Status<select id="status"><option value="">All statuses</option>{statuses.map(item=><option>{item}</option>)}</select></label>
-            <label>Linked design<select id="design"><option value="">All designs</option>{arms.map(item=><option>{item}</option>)}</select></label>
+            <label>Linked design<select id="design"><option value="">All designs</option>{arms.map(item=><option value={item}>{armLabel(item)}</option>)}</select></label>
           </div>
           <div class="results" hidden>
             <span role="status" aria-live="polite" aria-atomic="true"></span>

@@ -118,7 +118,7 @@ export const openTrackArmOdds: OpenTrackArmOdds[] = [
   {
     id: 'open-mir',
     code: 'O-miR-Open',
-    name: 'O-miR (O-miR-Open)',
+    name: 'Open-R',
     sub: 'Follow-on · fusion-free HLA-G1 bank · passive sheet',
     group: 'staged',
     hurdles: [86, 82, 74, 72],
@@ -271,13 +271,13 @@ export const openTrackStagedFollowOns: OpenTrackStagedFollowOn[] = [
   {
     id: 'open-mir',
     code: 'O-miR-Open',
-    name: 'O-miR · Fusion-free HLA-G1 bank',
+    name: 'Open-R · Fusion-free HLA-G1 bank',
     subtitle: 'Follow-on universal design',
     role: 'Follow-on',
     badgeKind: 'warn',
     summary: 'Tests RNA silencing of foreign tissue flags paired with an unfused HLA-G1 calming signal on a passive pre-vascularised sheet.',
     how: 'Avoids commercial HLA-E and CD47 fusion patents.',
-    status: 'Staged follow-on (O-miR-Open) awaiting donor build and lab checks.',
+    status: 'Open-R follow-on awaiting donor build and lab checks.',
   },
   {
     id: 'open-z',
@@ -556,9 +556,9 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
   },
   {
     id: 'open-mir',
-    shortLabel: 'O-miR',
-    name: 'O-miR-Open',
-    headline: 'O-miR: fusion-free B2M knockdown plus HLA-G1 calming signal (follow-on)',
+    shortLabel: 'Open-R',
+    name: 'Open-R',
+    headline: 'Open-R: fusion-free B2M knockdown plus HLA-G1 calming signal (follow-on)',
     specAnchor: 'spec-open-mir',
     plateId: 'open-n',
     stagedNotice: 'Follow-on Open proposal included in the earlier five-design comparison, kept separate from the specified 3-design core until its donor construct is built and tested. The figure shows Open-N for comparison.',
@@ -673,3 +673,22 @@ export const openTrackSwaps: OpenTrackSwap[] = [
     openChoice: 'Local open signals (IL1RN, VTCN1, FSP1) with zero credit for four failed earlier biologics (GY-041); optional 1-day Thymoglobuline is modelled separately.',
   },
 ];
+
+// IIP-0085 only. Display order differs from receipt order. Join by ID. The earlier five scores and the menu have different membership.
+// Inputs are probability fractions. Each single estimate uses the assigned route and unrounded factors.
+// Match this snapshot against release.source_iip0085_sha256 before rendering.
+export const openRouteExample = {
+  referencePct: 80, // IIP-0085 analysis benchmark only
+  switchGain: 1.2498531306896012,
+  sourceHash: 'd0c234f1e2a12f4e931c15e02e94063fa29bb80e2ea2cf7dc893b68f1af99843',
+  central: 0.25, strict: 0.5,
+  sameDesignPct: 86.93744827097882, anyRoutePct: 95.3731648250968, independentCellsPct: 95.31069709460259,
+  rows: [
+    {name: 'Open-S', key: 'open-s', label: 'Folded abdominal tissue', held: false, id: 'D-Open', home: 'R4-Open', factors: [0.8646885579428578, 0.9504115247290689, 0.8778175715192253, 0.8], singlePct: 57.711938623346214},
+    {name: 'Open-N', key: 'open-n', label: 'Passive sheet', held: false, id: 'O-Null', home: 'R2-Open', factors: [0.9279584524264816, 0.8825850847354239, 0.8710207293106473, 0.775], singlePct: 55.286017782761476},
+    {name: 'Open-C', key: 'open-c', label: 'Removable pouch', held: false, id: 'X-Open', home: 'R3P-Open', factors: [0.8899965157363073, 0.8899350330506499, 0.8773883903216455, 0.765], singlePct: 53.161830759857175},
+    {name: 'Open-R', key: 'open-mir', label: 'Bed of blood vessels', held: false, id: 'O-miR-Open', home: 'R5-VascBed-Open', factors: [0.9153044735297567, 0.8899350330506499, 0.8773883903216455, 0.74], singlePct: 52.88682454181992},
+    {name: 'Open-Z', key: 'open-z', label: 'Refillable chamber', held: false, id: 'Arm-Z-Open', home: '4A-OpenV3', factors: [0.9109063891668604, 0.8802353804344694, 0.8547681944850943, 0.7275789473684211], singlePct: 49.86559978102692},
+    {name: 'Open-G', key: 'open-g', label: 'Oxygen generator', held: true, id: 'Auto-GINS-Open', home: '4B-iEOG-Open', factors: [0.8546786082663899, 0.9417246914311125, 0.870333957853904, 0.7073684210526316], singlePct: 49.55168054291777},
+  ],
+} as const;

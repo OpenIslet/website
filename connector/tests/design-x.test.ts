@@ -1,7 +1,7 @@
 // All published designs (four main open designs + two Track 2 v2 staged open follow-ons first, then three core and three staged reference designs),
 // plus Design X's plain-English separation between the scored challenger and the proposals on paper.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { OPEN_DESIGNS, PUBLISHED_DESIGNS, STAGED_OPEN_DESIGNS } from '../src/core/blueprint';
+import { OPEN_DESIGNS, OVERVIEW_DESIGN_INPUTS, PUBLISHED_DESIGNS, PUBLISHED_DESIGN_INPUTS, STAGED_OPEN_DESIGNS } from '../src/core/blueprint';
 import { connect, readJson } from './helpers';
 
 type Session = Awaited<ReturnType<typeof connect>>;
@@ -16,13 +16,21 @@ afterAll(async () => {
 });
 
 describe('Published designs and Design X in the connector', () => {
-  it('advertises all twelve published designs (including O-miR-Open and Arm-Z-Open-EP) in tools/list, with open designs first', async () => {
+  it('advertises all twelve published designs first plus accepted aliases (and overview-only Open-G) in tools/list', async () => {
     const { tools } = await s.client.listTools();
     const overview = tools.find((t) => t.name === 'get_blueprint_overview');
     const designProp = (overview?.inputSchema as any)?.properties?.design; // eslint-disable-line @typescript-eslint/no-explicit-any
-    expect(designProp?.enum).toEqual([...PUBLISHED_DESIGNS]);
+    expect(designProp?.enum).toEqual([...OVERVIEW_DESIGN_INPUTS]);
+    expect(designProp?.enum.slice(0, 12)).toEqual([...PUBLISHED_DESIGNS]);
     expect(designProp?.enum.slice(0, 4)).toEqual([...OPEN_DESIGNS]);
     expect(designProp?.enum.slice(4, 6)).toEqual([...STAGED_OPEN_DESIGNS]);
+    for (const toolName of ['check_against_graveyard', 'get_open_questions', 'get_prelab_checks']) {
+      const tool = tools.find((t) => t.name === toolName);
+      const prop = (tool?.inputSchema as any)?.properties?.design; // eslint-disable-line @typescript-eslint/no-explicit-any
+      expect(prop?.enum, toolName).toEqual([...PUBLISHED_DESIGN_INPUTS]);
+      expect(prop?.enum, toolName).not.toContain('Open-G');
+      expect(prop?.enum, toolName).not.toContain('Auto-GINS-Open');
+    }
   });
 
   it('lists both families (four main open designs + two open staged follow-ons first, then six reference designs) in summary and designs', async () => {

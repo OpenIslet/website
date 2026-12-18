@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { defaultConfig } from '../src/core/answer';
-import { blueprintOverview, PUBLISHED_DESIGNS } from '../src/core/blueprint';
+import { blueprintOverview, OVERVIEW_DESIGN_INPUTS, PUBLISHED_DESIGNS, PUBLISHED_DESIGN_INPUTS } from '../src/core/blueprint';
 import { Bundle } from '../src/core/bundle';
 import { checkExact, listModules } from '../src/core/graveyard';
 import { layerAtlas } from '../src/core/layers';
@@ -416,8 +416,14 @@ describe('Round-2 MCP bundle & tool regressions (R2-MCP-01..12, R2-GY-02)', () =
 
     const overviewTool = schemas.tools.find((t) => t.name === 'get_blueprint_overview');
     const designProp = overviewTool?.inputSchema.properties?.design;
-    expect(designProp?.enum).toEqual([...PUBLISHED_DESIGNS]);
-    expect(designProp?.description).toMatch(/Strict JSON-Schema clients must pass one of the 12 canonical enum values/i);
+    expect(designProp?.enum).toEqual([...OVERVIEW_DESIGN_INPUTS]);
+    expect(designProp?.enum?.slice(0, 12)).toEqual([...PUBLISHED_DESIGNS]);
+    expect(designProp?.description).toMatch(/12 canonical published IDs/i);
+    expect(designProp?.description).toMatch(/held overview-only "Open-G"/i);
+    for (const toolName of ['check_against_graveyard', 'get_open_questions', 'get_prelab_checks']) {
+      const prop = schemas.tools.find((t) => t.name === toolName)?.inputSchema.properties?.design;
+      expect(prop?.enum, toolName).toEqual([...PUBLISHED_DESIGN_INPUTS]);
+    }
 
     const readme = fs.readFileSync(path.join(connectorRoot, 'README.md'), 'utf8');
     expect(readme).toContain('## The twenty tools');

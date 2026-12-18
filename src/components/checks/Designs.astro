@@ -6,32 +6,59 @@ const keys = {
   route_conditional_only:'Depends on delivery method', route_conditional_and_optional_module:'Delivery method and optional component',
   v090_candidate_extra_only:'Additional candidate checks', unclassified_in_arm_record:'Undecided'
 };
+const displayNames: Record<string, string> = {
+  'O-miR-Open': 'Open-R',
+  'Arm-Z-Open-EP': 'Open-Z',
+};
+const displayName = (id: string) => displayNames[id] ?? id;
+const openOrder = ['Open-S', 'Open-N', 'Open-C', 'O-miR-Open', 'Arm-Z-Open-EP', 'Open-M'];
+const orderedOpen = [...d.open_family].sort((a, b) => {
+  const ai = openOrder.indexOf(a.canonical_id);
+  const bi = openOrder.indexOf(b.canonical_id);
+  return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+});
 ---
-<p class="lead-in">The Blueprint lists {published} designs. We also track {d.registry_open_staged_followons_count} proposed variations, making {d.total_arms} records here. Each version has its own evidence and requirements.</p>
+<p class="lead-in">The Blueprint lists {published} designs. We also track {d.registry_open_staged_followons_count} Open follow-on designs (Open-R and Open-Z), making {d.total_arms} full check records here. Held Open-G (Auto-GINS-Open) is noted separately below because it is awaiting lab checks and has no full record yet. Each version keeps its own evidence and requirements.</p>
 <div class="families">
   {['Open designs', 'Reference designs'].map((title,i) => (
     <div>
       <h3>{title}</h3>
-      <p>{i ? d.registry_reference_core_count + ' core designs and ' + d.registry_reference_staged_count + ' research concepts.' : d.registry_open_core_public_families_count + ' published designs and ' + d.registry_open_staged_followons_count + ' proposed variations.'}</p>
-      {(i ? d.reference_family : d.open_family).map(arm=> (
+      <p>{i ? d.registry_reference_core_count + ' core designs and ' + d.registry_reference_staged_count + ' research concepts.' : '3 core designs, 2 follow-on designs (Open-R, Open-Z), 1 held proposal (Open-G), and 1 separate regional fallback (Open-M).'}</p>
+      {(i ? d.reference_family : orderedOpen).map(arm=> {
+        const pub = displayName(arm.canonical_id);
+        return (
         <details class="fold">
-          <summary>{arm.canonical_id}</summary>
+          <summary>{pub}{arm.canonical_id === 'Open-M' ? ' · regional fallback' : ''}</summary>
           <div class="inside">
             <p>{arm.tier_label} · {arm.stage_label}</p>
             <dl class="facts">
+              {pub !== arm.canonical_id && <div><dt>Canonical record ID</dt><dd class="mono">{arm.canonical_id}</dd></div>}
               <div><dt>Current product</dt><dd>{arm.product_id}</dd></div>
               <div><dt>Delivery options</dt><dd>{arm.allowed_routes.join(', ')} · Default {arm.home_route}</dd></div>
               {arm.licence_status && <div><dt>Licensing</dt><dd>{arm.licence_status}</dd></div>}
               {arm.gating_condition && <div><dt>Conditions</dt><dd>{arm.gating_condition}</dd></div>}
               {arm.archival_non_interchangeable_product_id && <div><dt>Archived separately</dt><dd>{arm.archival_non_interchangeable_product_id}</dd></div>}
-              {arm.track2_v2_arm_id_is_null && <div><dt>Separate identity</dt><dd>There is no Track 2 version 2 identifier. This record stays separate.</dd></div>}
+              {arm.track2_v2_arm_id_is_null && <div><dt>Separate identity</dt><dd>Regional fallback outside the odds model. This record stays separate.</dd></div>}
               {arm.v090_hygiene_candidate_id && <div><dt>Separate candidate</dt><dd>{arm.v090_hygiene_candidate_id}</dd></div>}
               {d.non_interchangeable_identity_boundaries.filter(bound=>bound.canonical_id===arm.canonical_id).map(bound=><div><dt>Version rule</dt><dd>{String(bound.rule)}</dd></div>)}
             </dl>
             <ul>{Object.entries(arm.gate_counts_27).map(([key,value])=><li>{keys[key as keyof typeof keys]} · {value}</li>)}</ul>
           </div>
         </details>
-      ))}
+      );})}
+      {!i && (
+        <details class="fold">
+          <summary>Open-G · Early concept · on hold</summary>
+          <div class="inside">
+            <p>Held Open concept · Not one of the {d.total_arms} full check records yet</p>
+            <dl class="facts">
+              <div><dt>Canonical model ID</dt><dd class="mono">Auto-GINS-Open</dd></div>
+              <div><dt>Hold status</dt><dd>On hold awaiting Stage-0 non-integrating proof, durability, polyclonal testing, and alpha-cell rescue checks (GY-036 / GATE-37-GINS). Earns zero lab credit.</dd></div>
+              <div><dt>Where it appears</dt><dd>Included as a sixth possibility in the six-design Open odds estimate on the <a href="/blueprint#open-g">Blueprint</a> alongside the five-design estimate without it.</dd></div>
+            </dl>
+          </div>
+        </details>
+      )}
     </div>
   ))}
 </div>

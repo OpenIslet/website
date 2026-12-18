@@ -1,0 +1,216 @@
+---
+import Pin from './PlatePin.astro';
+
+const concepts = {
+  'open-g': {
+    badge: 'Early concept · on hold',
+    heading: ['Stomach', 'lining'], target: ['Insulin-making', 'cells'],
+    left: 'The project would start with cells from the lining of the patient’s own stomach.',
+    right: 'The aim is to convert those cells into insulin-making cells without using pluripotent stem cells. Whether they would make enough insulin is unknown.',
+    summary: 'The six-design model includes Open-G as a possibility. You can also see how the estimate changes if the model leaves it out.',
+    symbol: 'gastric-art',
+    details: [['Source', 'Stomach lining'], ['Donor', 'Same person'], ['Proposed change', 'Direct conversion'], ['Evidence needed', 'Lab results']],
+  },
+  'open-mir': {
+    badge: 'Follow-on · awaiting lab checks',
+    heading: ['Shared', 'cell bank'], target: ['microRNA', 'and HLA-G1'],
+    left: 'Open-R would use one shared bank of donor cells. The idea is to make the same cells suitable for many people.',
+    right: 'The design combines short molecules called microRNAs with a signal called HLA-G1. Researchers still need to test how the immune system would respond.',
+    summary: 'Open-R is one of two follow-on designs in the six-design model. The proposed cell bank still needs lab checks.',
+    symbol: 'mir-art',
+    details: [['Source', 'Donor cells'], ['Cell bank', 'Shared'], ['Approach', 'microRNA'], ['Signal', 'HLA-G1']],
+  },
+  'open-z': {
+    badge: 'Follow-on · awaiting lab checks',
+    heading: ['Endoderm', 'cells'], target: ['Oxygen', 'supply'],
+    left: 'Open-Z proposes growing insulin-making cells through an early stage of development called endoderm.',
+    right: 'An optional, refillable chamber would supply oxygen without a pump. It still needs lab testing. Passive pouches remain an option.',
+    summary: 'Open-Z is one of two follow-on designs in the six-design model. The cell bank and oxygen supply both need testing.',
+    symbol: 'endo-art',
+    details: [['Cell stage', 'Endoderm'], ['Goal', 'Islet cells'], ['Chamber', 'Optional'], ['Pump', 'None proposed']],
+  },
+} as const;
+interface Props { id: keyof typeof concepts; code: string }
+const { id, code } = Astro.props;
+const d = concepts[id];
+const held = id === 'open-g';
+const bank = id === 'open-mir';
+const rightLabel = d.target.join(' ');
+const leftLabel = d.heading.join(' ');
+---
+<figure class="engineering" id={id+'-blueprint'} aria-labelledby={id+'-drawing-title'}>
+  <div class="plate" data-engineering-sheet={id}>
+    <div class="plate__rim">
+      <header class="print-head">
+        <h3 id={id+'-drawing-title'}>{code} <span>concept</span></h3>
+        <span class:list={['print-role',{held}]}>{d.badge}</span>
+      </header>
+      <div class="print-views">
+        <section class="print-view" aria-label={leftLabel}>
+          <h4>Cell <span>source</span></h4>
+          <svg class="schematic" viewBox="0 0 420 222" role="group" aria-label={d.left}>
+            <path class="construction" d="M12 118h396M92 18v185M288 14v194"/>
+            {held ? <>
+              <use href="#gastric-source" transform="translate(94 112) scale(1.55)" />
+              <circle cx="139" cy="134" r="17" class="selection" />
+              <path class="construction" d="M147 119L239 70M152 145l85 26"/>
+              <circle cx="288" cy="118" r="70" class="tissue"/>
+              <circle cx="288" cy="118" r="64" class="texture"/>
+              <g stroke="#dfe7ff" stroke-width="1.5">
+                {[248,268,288,308,328].map((cx,i) => (
+                  <g transform={'translate('+cx+' '+[120,113,111,114,118][i]+')'}>
+                    <rect x="-10" y="-29" width="20" height="57" rx="9" fill="#627cd3"/>
+                    <ellipse cy="10" rx="5.5" ry="9" fill="#253798" />
+                  </g>
+                ))}
+              </g>
+              <path d="M239 156q48-18 98-2" fill="none" stroke="#ffcf72" stroke-width="3"/>
+              <Pin x={213} y={24} path="M225 24h20l21 29" note={1} design={id} label={leftLabel} solid/>
+              <text class="figure-label" x="255" y="29">{leftLabel}</text>
+            </> : <>
+              {bank ? <>
+                {[54,96,138].map(x => <use href="#vial" transform={'translate('+x+' 121) scale(1.45)'}/>)}
+                <path d="M23 164h148v8H23Zm11 9v8m125-8v8" fill="none" stroke="#e5ecff" stroke-width="2"/>
+              </> : <>
+                <circle cx="93" cy="119" r="69" class="tissue"/>
+                <circle cx="93" cy="119" r="63" class="texture"/>
+                <use href="#endo-group" transform="translate(93 118) scale(1.35)"/>
+              </>}
+              <path d="M184 118h38m-9-7 9 7-9 7" fill="none" stroke="#ccd6ff" stroke-width="2"/>
+              <use href="#open-sheet-islet" transform="translate(292 118) scale(2.43)"/>
+              <circle cx="292" cy="118" r="65" class="texture"/>
+              <Pin x={184} y={26} path="M172 26H140L109 62" note={1} design={id} label={leftLabel} solid/>
+              <text class="figure-label" x="205" y="31">{leftLabel}</text>
+            </>}
+          </svg>
+          <p class="figure-key" id={id+'-note-1'} tabindex="-1">{d.left}</p>
+          <dl class="detail-strip">
+            {d.details.slice(0,2).map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+        </section>
+        <section class="print-view" aria-label={rightLabel}>
+          <h4>{held ? 'Proposed' : bank ? 'Immune' : 'Optional'} <span>{held ? 'result' : bank ? 'signals' : 'oxygen chamber'}</span></h4>
+          <svg class="schematic" viewBox="0 0 420 222" role="group" aria-label={d.right}>
+            <path class="construction" d="M10 118h398M142 18v187"/>
+            {held ? <>
+              <circle cx="141" cy="116" r="82" class="texture"/>
+              <use href="#cluster" transform="translate(141 116) scale(2.94)"/>
+              <circle cx="161" cy="122" r="22" class="selection"/>
+              <path class="construction" d="M174 104l102-36M177 137l97 27"/>
+              <circle cx="304" cy="116" r="57" class="tissue"/>
+              <circle cx="304" cy="116" r="50" class="texture"/>
+              <ellipse cx="296" cy="115" rx="24" ry="21" fill="#667bdb" stroke="#e5edff" stroke-width="1.7"/>
+              {[[283,86],[301,80],[317,88],[330,102],[338,114],[326,127],[334,137],[311,146],[294,147],[270,125],[268,103]].map(([cx,cy]) => <circle cx={cx} cy={cy} r="4" fill="#fae2a0" stroke="#fff3c8"/>)}
+              <Pin x={181} y={24} path="M169 24h-29l-14 36" note={2} design={id} label={rightLabel} solid/>
+              <text class="figure-label" x="202" y="29">{rightLabel}</text>
+            </> : bank ? <>
+              <circle cx="141" cy="118" r="78" class="tissue"/>
+              <circle cx="141" cy="118" r="72" class="texture"/>
+              <use href="#micro-rna" transform="translate(143 129) scale(1.31)"/>
+              <path d="M217 98l16-5m-13 25h23m-26 20 16 5" stroke="#a2e8cb" stroke-width="2"/>
+              <g fill="#254e88" stroke="#a2e8cb" stroke-width="2">
+                {[93,118,143].map(y => <circle cx={y===118?249:239} cy={y} r="6"/>)}
+              </g>
+              <path class="construction" d="M260 118h16"/>
+              <text class="figure-label" x="282" y="123">HLA-G1</text>
+              <Pin x={239} y={28} path="M227 28h-20l-43 69" note={2} design={id} label={rightLabel} solid/>
+              <text class="figure-label" x="260" y="33">microRNA</text>
+            </> : <>
+              <rect x="36" y="50" width="168" height="133" rx="18" class="tissue"/>
+              <rect x="43" y="57" width="154" height="119" rx="14" class="texture"/>
+              <text x="117" y="125" text-anchor="middle" fill="#fff" font-size="26">O₂</text>
+              <g fill="none" stroke="#9ee7ca" stroke-width="1.8">
+                {[[68,91,7],[93,76,3],[132,86,5],[170,93,6],[79,143,4],[106,156,6],[152,147,4],[172,128,3]].map(([cx,cy,r]) => <circle cx={cx} cy={cy} r={r}/>)}
+                {[86,118,150].map(y => <path d={'M219 '+y+'h45m-7-6 7 6-7 6'}/>)}
+              </g>
+              <use href="#open-sheet-islet" transform="translate(322 118) scale(1.95)"/>
+              <Pin x={184} y={23} path="M172 23h-27l-17 26" note={2} design={id} label={rightLabel} solid/>
+              <text class="figure-label" x="205" y="28">Refillable chamber</text>
+            </>}
+          </svg>
+          <p class="figure-key" id={id+'-note-2'} tabindex="-1">{d.right}</p>
+          <dl class="detail-strip">
+            {d.details.slice(2).map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+        </section>
+      </div>
+      <footer class="title-block">
+        <span>Islet-1 <b> / </b> {code}</span><span>Research proposal</span><span>Schematic · not to scale</span>
+      </footer>
+    </div>
+  </div>
+  <figcaption class="concept-summary" id={id+'-concept'}>
+    <svg viewBox="0 18 306 136" aria-hidden="true"><use href={'#'+d.symbol}/></svg>
+    <div><strong>{code} in the model</strong><p>{d.summary} <a href="#open-odds">See the estimates →</a></p></div>
+  </figcaption>
+</figure>
+
+<style>
+  .engineering { margin: 0; }
+  .plate {
+    padding: clamp(.55rem, 1.25vw, 1rem);
+    color: #e9eeff; border-radius: .875rem; box-shadow: var(--shadow);
+    background-color: #172381;
+    background-image: linear-gradient(#fff2 1px, transparent 1px), linear-gradient(90deg,#fff2 1px,transparent 1px),
+      linear-gradient(#fff1 1px, transparent 1px), linear-gradient(90deg,#fff1 1px,transparent 1px),
+      radial-gradient(ellipse at 50% 45%, #2236b8, #131f78);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px, auto;
+  }
+  .plate__rim { border: 1px solid #dbe3ffcb; outline: 1px solid #c9d3ff55; outline-offset: -5px; padding: clamp(.9rem, 2vw, 1.65rem); }
+  .print-head, .title-block { display: flex; }
+  .print-head { justify-content: space-between; align-items: center; gap: .8rem; border-bottom: 1px solid #d3daff57; padding-bottom: .75rem; }
+  .print-head h3 { margin: 0; font-size: clamp(1.38rem,2.4vw,2.1rem); color: white; line-height: 1.12; }
+  .print-head h3 span { font-weight: 400; }
+  .print-role, .title-block { font: .78rem/1.45 var(--mono); color: #e9eeff; }
+  .print-role { text-align: right; }
+  .print-views { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-block: 1.1rem .9rem; }
+  .print-view { display: flex; flex-direction: column; min-width: 0; padding-right: clamp(.7rem,2vw,1.7rem); }
+  .print-view + .print-view { border-left: 1px dashed #d3daff65; padding-right: 0; padding-left: clamp(.7rem,2vw,1.7rem); }
+  .print-view h4 { margin: 0; color: #fff; font: 600 clamp(.86rem,1.2vw,1.05rem)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  .print-view h4 span { color: #d6deff; font-weight: 400; }
+  .schematic { display: block; width: 100%; height: auto; margin: .5rem 0 .2rem; }
+  .figure-label { fill: #f3f5ff; font: 15px 'IBM Plex Sans', sans-serif; }
+  .construction { fill: none; stroke: #c3cfff; stroke-opacity: .54; stroke-dasharray: 4 5; stroke-width: 1.2; }
+  .selection { stroke: #ffcf66; fill: none; stroke-width: 1.6; }
+  .tissue { fill: #a9b7f5; fill-opacity: .28; stroke: #e9eeff; stroke-width: 2; }
+  .texture { fill: none; stroke: #c9d3ff; stroke-width: 1.25; stroke-dasharray: 4 5; }
+  .figure-key { margin: 0 0 .7rem; color: #dfe6ff; font-size: .9rem; line-height: 1.42; max-width: 57ch; }
+  .detail-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; margin: auto 0 0; border: 1px solid #b4c2ffa1; background: #131f784c; }
+  .detail-strip div { padding: .32rem .6rem; }
+  .detail-strip div + div { border-left: 1px solid #b4c2ff91; }
+  .detail-strip dt { color: #d1daff; font-size: .76rem; }
+  .detail-strip dd { margin: 0; color: #fff; font: 600 .82rem/1.5 var(--mono); }
+  .title-block { width: fit-content; margin-left: auto; border: 1px solid #cbd5ffaf; flex-wrap: wrap; font-size: .72rem; }
+  .title-block span { padding: .22rem .52rem; }
+  .title-block span + span { border-left: 1px solid #cbd5ff80; }
+  .title-block span:first-child { font-weight: 600; }
+  .title-block b { color: #efcb71; }
+  @media (max-width: 48em) {
+    .print-views { grid-template-columns: 1fr; gap: .8rem; }
+    .print-view { padding: 0; }
+    .print-view + .print-view { border-left: 0; border-top: 1px dashed #d3daff65; padding: .85rem 0 0; }
+    .schematic { max-width: 27rem; margin-inline: auto; }
+    .title-block { margin-inline: 0; }
+  }
+  @media(max-width: 28em) {
+    .print-role { max-width: 7rem; font-size: .72rem; }
+    .title-block { border: 0; row-gap: .18rem; }
+    .title-block span { padding: 0 .36rem; }
+    .title-block span:first-child { padding-left: 0; }
+    .figure-key { font-size: .87rem; }
+  }
+  .print-role.held { padding: .33rem .7rem; border-radius: 1.4rem; font: 600 .875rem/1.35 var(--sans, sans-serif); color: #553203; background: #ffe4ac; text-align: center; }
+  .figure-key:target { outline: 2px solid #ffcf72; outline-offset: 3px; }
+  .concept-summary { display: flex; align-items: center; gap: 1.25rem; margin-top: .7rem; padding: 1rem; border-radius: .72rem; background: white; border: 1px solid var(--line); }
+  .concept-summary svg { flex: none; width: 12rem; border-radius: .45rem; background: var(--dark-panel); color: var(--dark-text); }
+  .concept-summary strong { font-size: 1.12rem; color: var(--ink); }
+  .concept-summary p { margin: .25rem 0 0; color: var(--body); line-height: 1.5; font-size: .95rem; }
+  .concept-summary a { color: var(--accent); font-weight: 600; }
+  @media (max-width: 38em) {
+    .print-head { flex-wrap: wrap; gap: .65rem; }
+    .print-role { max-width: none; text-align: left; }
+    .concept-summary { flex-direction: column; align-items: start; gap: .5rem; }
+    .detail-strip div { padding-inline: .4rem; overflow-wrap: anywhere; }
+    .figure-label { font-size: 16px; }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import DesignPicker from './DesignPicker.astro';
+import { openRouteExample } from '../data/openTrack';
+import { wholePercent, oddsPortfolioScenarios } from '../data/successProbability';
+
+const purposes = {
+  'open-s': 'Patient’s own cells',
+  'open-n': 'CRISPR-free universal bank',
+  'open-c': 'Matched HLA-C universal bank · Kyoto/CiRA licence',
+  'open-mir': 'Follow-on · microRNA and HLA-G1 universal bank',
+  'open-z': 'Follow-on · endoderm and oxygen supply',
+  'open-g': 'Patient’s own stomach lining',
+} as const;
+const estimate = wholePercent(oddsPortfolioScenarios.open80Class0SixArmCentralModularPct);
+---
+<DesignPicker>
+  <div role="group" aria-labelledby="model-label" class="model-group">
+    <p id="model-label">Six designs in the odds model <span>· about {estimate}%</span></p>
+    {openRouteExample.rows.map(d => (
+      <button type="button" data-open-scen={d.key} data-label={d.name} aria-pressed={String(d.key === 'open-s')}>
+        {d.name}<span>{purposes[d.key]}{d.held && <small>Early concept · on hold</small>}</span>
+      </button>
+    ))}
+  </div>
+  <div role="group" aria-labelledby="region-label" class="model-group">
+    <p id="region-label">Regional option <span>· outside the odds model</span></p>
+    <button type="button" data-open-scen="open-m" data-label="Open-M" aria-pressed="false">Open-M<span>Matched donor bank</span></button>
+  </div>
+</DesignPicker>
+<style>
+  .model-group {min-width:0; flex:1 0 min(24rem,95%);}
+  .model-group + .model-group {border-top:1px solid var(--line);margin-top:.35rem;}
+  .model-group p {margin:0;padding:.62rem .8rem .4rem;font-size:.87rem;font-weight:600;line-height:1.4;color:var(--ink);}
+  .model-group span {color:var(--body);font-weight:400;line-height:1.35;}
+  .model-group small {display:block; width:fit-content; margin-top:.26rem; padding:.14rem .52rem; border-radius:.4rem; font-size:.81rem; font-weight:600; color:#774500; background:#fff2d9;}
+</style>

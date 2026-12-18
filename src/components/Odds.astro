@@ -16,7 +16,7 @@ import {
   oddsPortfolioScenarios,
   wholePercent,
 } from '../data/successProbability';
-import { longDate, pubmed, release } from '../data/site';
+import { longDate, pubmed, release, showScenarioIndices } from '../data/site';
 import { draft } from '../data/versions';
 import changelog from '../data/changelog.json';
 import OddsArt from './odds/OddsArt.astro';
@@ -109,6 +109,8 @@ const mwEvNoFbStrictExact = oddsPortfolioScenarios.megaWaveTristatePhold1NoFallb
 const mwEvNoFbArch1Exact = oddsPortfolioScenarios.megaWaveTristatePhold1NoFallbackArch1ModularPct.toFixed(2);
 const mwEvUpperArch1Exact = oddsPortfolioScenarios.megaWaveTristatePhold0UpperSensArch1ModularPct.toFixed(2);
 const designAExact = oddsDesignA.toFixed(2);
+const gridScore = release.designs.find((d) => d.id === 'A')?.composite.toFixed(4);
+const gridScale = release.priorSensitivity?.pw_base_scale?.point_estimate ?? 0.08;
 
 const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip chip--warn' } as const;
 ---
@@ -118,9 +120,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
     <p class="eyebrow">Odds</p>
     <h2 class="h2">Chance of clearing four hurdles: our rough estimate</h2>
     <p class="lead odds__lead">
-      Nobody can know yet, so we show our working instead of one confident number. We split the question into four hurdles a design has to
-      clear, give our best computational estimate for each blueprint (use the Design A, B, X, Y, D and Z buttons above to switch the hurdle bars),
-      and multiply them together.
+      Reference designs sit alongside our primary <a href="/blueprint#open-odds">Open designs</a> as a comparison benchmark. We compute these pre-lab odds across four hurdles to find weak points and strengthen the blueprint before lab testing (use the Design A, B, X, Y, D and Z buttons above to switch the hurdle bars).
     </p>
 
     <div class="odds__cards">
@@ -174,7 +174,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
             <p class="res__k"><strong>Six Reference designs side by side</strong></p>
             <p class="odds__herosub">Six Reference designs (A, B, X, Y, D and Z) with local pouch coatings. The main plan uses a drug-free coating and still assumes periodic targeted biologics on non-A designs.</p>
           </div>
-          <p class="res__big mono"><span class="res__about">about</span> {wave7SixArmCentralModularVal}% <span class="res__mod">(flexible routes · 2<sup>24</sup> grid)</span></p>
+          <p class="res__big mono"><span class="res__about">about</span> {wave7SixArmCentralModularVal}% <span class="res__mod">(pre-lab modular model · 2<sup>24</sup> grid)</span></p>
         </div>
         <span class="bar odds__herobar" aria-hidden="true"><span style={`width:${wave7SixArmCentralModularVal}%`}></span></span>
         <dl class="odds__stats">
@@ -199,7 +199,7 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
 
       <div class="odds__arms">
         <div class="res">
-          <p class="res__k"><strong>One design on its own · Core blueprints</strong> <span>Modelled head to head on the 2,160-design grid</span></p>
+          <p class="res__k"><strong>One design on its own · Core blueprints</strong> <span>Each Reference design with its own delivery route</span></p>
           <ul class="res__stack">
             {
               singleDesigns.map((d) => (
@@ -237,9 +237,9 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
       <p class="odds__rule">Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The core three share biological hurdles and the A/X route, with zero residual coupling for hurdles 2 and 3. Portfolio calculations use 2<sup>12</sup> for the core three, 2<sup>20</sup> for five designs, and a 2<sup>24</sup> six-design base grid (16,777,216 base states plus two local-coating comparison options, central shared-failure coupling &phi; = 0.25) for all six designs; the {mwHeadlineCeilExact}% cap is a block-independent product of hurdle ceilings.</p>
 
       <div class="notes">
-        <p><strong>What these numbers are.</strong> Our computational estimates for each design, anchored to human trials where partial proof exists (hurdles 1 and 2) and 3D physics and protein models where it does not yet (hurdles 3 and 4). None of these figures is a lab measurement or the chance of a cure.</p>
+        <p><strong>What these numbers are.</strong> Pre-lab computational estimates used to strengthen the blueprint before lab work, anchored to human trials (hurdles 1–2) and 3D physics and protein models (hurdles 3–4). None is a lab measurement or chance of a cure; there are zero eligible out-of-sample replays yet (<a href="/checks">checks ledger</a>).</p>
         <p><strong>Why the scores differ.</strong> Partially independent edits and routes still share biological hurdles and the A/X route. The core three reach {sharedAxModularExact}%. The local-coating comparison reaches {mwHeadlineModExact}%. The main drug-free coating plan gives {mwStrict92Exact}%–{mwArch192Exact}% with Design D’s second hurdle fixed at 0.92 and periodic targeted biologics retained on non-A designs. The separate pre-lab average gives 45% weight to a possible rise to 0.93.</p>
-        <p><strong>Not the same as the ranking index.</strong> The 0 to 1 scores in the design ranking compare 2,160 fixed-grid combinations against each other. They are not percentages, and they are not these odds.</p>
+        <p><strong>Not the same as the ranking index.</strong> A separate model ranks 2,160 fixed Reference combinations{showScenarioIndices && gridScore ? ` (Design A leads at ${gridScore})` : ''} using engineering priors (<code>pw_base_scale = {gridScale}</code>). Its score tells us their order—it is not a percentage and does not enter these four-hurdle odds.</p>
         <p><strong>Updated as designs evolve.</strong> On {longDate(draft.opens)} we estimated about {oddsLaunchThree}% across three designs and {oddsLaunchSingle}% for one. Later models reached {fiveArmModularExact}% for five designs and {wave6SixArmCentralModularExact}% for six. See the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>blueprint</a> and <a href="/downloads/data/extracted/phase1_megawave_receipt.json" download>receipt</a>, or compare the <a href="/blueprint#open-odds">Open designs</a>. Updated {longDate(oddsLastUpdated)}.</p>
       </div>
     </div>

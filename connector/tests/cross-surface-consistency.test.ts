@@ -5,8 +5,8 @@ import { descriptiveSupplement } from '../src/core/text';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { bundleDir, connect, readJson, websiteRoot } from './helpers';
-import { OPEN_DESIGNS, PUBLISHED_DESIGNS, STAGED_OPEN_DESIGNS } from '../src/core/blueprint';
+import { bundleDir, bundleId, connect, readJson, websiteRoot } from './helpers';
+import { OPEN_DESIGNS, OPEN_MODEL_DESIGNS, OVERVIEW_DESIGN_INPUTS, PUBLISHED_DESIGNS, PUBLISHED_DESIGN_INPUTS, REGIONAL_FALLBACK, STAGED_OPEN_DESIGNS } from '../src/core/blueprint';
 import { fillTokens } from '../../src/data/specTokens';
 import { scoresTableMarkdown } from '../../src/data/scenarios';
 import contract from '../src/core/wetlab-endpoint-contract.json';
@@ -237,6 +237,16 @@ describe('cross-surface propagation in the connector', () => {
     expect(oddsFull.text).toContain('73.52%');
     expect(oddsFull.text).toContain('63.71%');
     expect(oddsFull.text).toContain('66.87%');
+    expect(oddsFull.text).toContain('Open designs are the primary track');
+    expect(oddsFull.text).toContain('Two separate computational models');
+    expect(oddsFull.text).toContain('pw_base_scale = 0.08');
+    expect(oddsFull.text).toContain('same central coupling (φ = 0.25)');
+    expect(oddsFull.text).toContain('0/3');
+    const oddsModelScope = (oddsFull.structuredContent as any)?.model_scope; // eslint-disable-line @typescript-eslint/no-explicit-any
+    expect(oddsModelScope?.primary_track).toBe('open');
+    expect(oddsModelScope?.separate_models?.layer1_grid_ranking).toContain('pw_base_scale');
+    expect(oddsModelScope?.calibration_status).toContain('0/3');
+    expect(oddsModelScope?.derivation_dossier).toContain('IIP-0085');
 
     const allOqs = await s.call('get_open_questions', {});
     expect(allOqs.isError).toBeFalsy();
@@ -257,7 +267,7 @@ describe('cross-surface propagation in the connector', () => {
     expect(sec7?.markdown).toContain('63.71%');
     expect(sec7?.markdown).toContain('66.87%');
 
-    for (const id of [...PUBLISHED_DESIGNS, 'D-Open-v2', 'O-Null-v2', 'X-Open-v2', 'O-miR', 'Open-Z', 'Arm-Z-Open']) {
+    for (const id of [...PUBLISHED_DESIGNS, 'Open-R', 'D-Open-v2', 'D-Open-v3', 'O-Null-v2', 'O-Null-v3', 'X-Open-v2', 'X-Open-v3', 'O-miR', 'open-mir', 'Open-Z', 'Arm-Z-Open', 'O-Haplo']) {
       const r = await s.call('get_blueprint_overview', { design: id, detail: 'full' });
       expect(r.isError, `design=${id} detail=full`).toBeFalsy();
       expect(r.text, `design=${id} detail=full`).not.toContain('about ?%');
@@ -266,6 +276,147 @@ describe('cross-surface propagation in the connector', () => {
       }
       expect(r.text, `design=${id} detail=full truncated!`).not.toContain('[Cut here');
     }
+  });
+
+  it('supports Open-R/Open-Z/Open-G public names, v3 aliases, held Open-G overview-only boundary, 2.88% variance, and clean plain output across score switches', async () => {
+    const schemas = JSON.parse(fs.readFileSync(path.join(websiteRoot, 'mcp_tool_schemas.json'), 'utf8'));
+    const overviewEnum: string[] = schemas.tools.find((t: { name: string }) => t.name === 'get_blueprint_overview').inputSchema.properties.design.enum;
+    const publishedEnum: string[] = schemas.tools.find((t: { name: string }) => t.name === 'check_against_graveyard').inputSchema.properties.design.enum;
+    expect(overviewEnum).toEqual([...OVERVIEW_DESIGN_INPUTS]);
+    expect(publishedEnum).toEqual([...PUBLISHED_DESIGN_INPUTS]);
+
+    const aliasMap: Array<[string, string, string]> = [
+      ['Open-S', 'Open-S', 'Open-S'],
+      ['D-Open', 'Open-S', 'Open-S'],
+      ['D-Open-v2', 'Open-S', 'Open-S'],
+      ['D-Open-v3', 'Open-S', 'Open-S'],
+      ['Open-N', 'Open-N', 'Open-N'],
+      ['O-Null', 'Open-N', 'Open-N'],
+      ['O-Null-v2', 'Open-N', 'Open-N'],
+      ['O-Null-v3', 'Open-N', 'Open-N'],
+      ['Open-C', 'Open-C', 'Open-C'],
+      ['X-Open', 'Open-C', 'Open-C'],
+      ['X-Open-v2', 'Open-C', 'Open-C'],
+      ['X-Open-v3', 'Open-C', 'Open-C'],
+      ['Open-R', 'O-miR-Open', 'Open-R'],
+      ['O-miR', 'O-miR-Open', 'Open-R'],
+      ['open-mir', 'O-miR-Open', 'Open-R'],
+      ['O-miR-Open', 'O-miR-Open', 'Open-R'],
+      ['Open-Z', 'Arm-Z-Open-EP', 'Open-Z'],
+      ['Arm-Z-Open', 'Arm-Z-Open-EP', 'Open-Z'],
+      ['Arm-Z-Open-EP', 'Arm-Z-Open-EP', 'Open-Z'],
+      ['Open-M', 'Open-M', 'Open-M'],
+      ['O-Haplo', 'Open-M', 'Open-M'],
+      ['Z', 'Z', 'Design Z'],
+    ];
+
+    for (const scenarioScores of [false, true]) {
+      const client = await connect({ scenarioScores });
+      try {
+        for (const [input, expectedId, expectedDisplay] of aliasMap) {
+          expect(overviewEnum, `schema missing ${input}`).toContain(input);
+          for (const detail of ['plain', 'full'] as const) {
+            const r = await client.call('get_blueprint_overview', { design: input, detail });
+            expect(r.isError, `${input} (${detail}, scores=${scenarioScores})`).toBeFalsy();
+            const d = r.structuredContent as Record<string, unknown>;
+            expect(d.design, input).toBe(expectedId);
+            expect(d.display_name, input).toBe(expectedDisplay);
+            if (!scenarioScores) {
+              const allText = r.text + JSON.stringify(d);
+              expect(/\b0\.(?:1091|1076|1053|1038|0660|0670|0160|0531)\b|counterfactual_projection/.test(allText), `${input} leaked score`).toBe(false);
+            }
+          }
+        }
+
+        // Open-G / Auto-GINS-Open works ONLY on get_blueprint_overview and is clearly held
+        for (const gInput of ['Open-G', 'Auto-GINS-Open', 'Open G']) {
+          for (const detail of ['plain', 'full'] as const) {
+            const g = await client.call('get_blueprint_overview', { design: gInput, detail });
+            expect(g.isError, `${gInput} (${detail})`).toBeFalsy();
+            const d = g.structuredContent as Record<string, unknown>;
+            expect(d.design).toBe('Auto-GINS-Open');
+            expect(d.display_name).toBe('Open-G');
+            expect(d.tier).toBe('held');
+            expect(d.scored_on_grid).toBe(false);
+            expect(d.open_model_designs).toEqual([...OPEN_MODEL_DESIGNS]);
+            expect(d.regional_fallback).toBe(REGIONAL_FALLBACK);
+            expect(g.text).toContain('Open-G · Early concept · on hold.');
+            if (detail === 'full') {
+              expect(d.portfolio_comparison).toBeTruthy();
+              expect(g.text).toContain('82.91%');
+              expect(g.text).toContain('80.98%');
+            } else {
+              expect(d.portfolio_comparison).toBeUndefined();
+            }
+            if (!scenarioScores) {
+              expect(/\b0\.1091\b/.test(g.text + JSON.stringify(d))).toBe(false);
+            }
+          }
+        }
+
+        // Open-G MUST be rejected outside get_blueprint_overview, while Open-R and v3 aliases work on checks/graveyard/questions
+        for (const tool of ['check_against_graveyard', 'get_open_questions', 'get_prelab_checks'] as const) {
+          for (const bad of ['Open-G', 'Auto-GINS-Open', 'Not-A-Design']) {
+            const res = await client.call(tool, { design: bad });
+            expect(res.isError, `${tool}(${bad}) must fail`).toBe(true);
+          }
+          for (const okAlias of ['Open-R', 'Open-Z', 'D-Open-v3', 'O-Null-v3', 'X-Open-v3']) {
+            const res = await client.call(tool, { design: okAlias });
+            expect(res.isError, `${tool}(${okAlias}) must succeed`).toBeFalsy();
+          }
+        }
+
+        // Plain summary and odds must omit internal jargon (WS7, Mega-Wave, Booking A), report 2.88% (never 2.87%), and expose open_model_designs / regional_fallback
+        for (const section of ['summary', 'odds'] as const) {
+          const r = await client.call('get_blueprint_overview', { section, detail: 'plain' });
+          expect(r.isError).toBeFalsy();
+          expect(r.text).toContain('2.88%');
+          expect(r.text).not.toContain('2.87%');
+          expect(r.text).toContain('One cell design must pass hurdles 1–3 together');
+          expect(r.text).not.toMatch(/\bWS7\b|\bMega-Wave\b|\bBooking A\b/);
+          const d = r.structuredContent as Record<string, unknown>;
+          expect(d.open_model_designs).toEqual([...OPEN_MODEL_DESIGNS]);
+          expect(d.regional_fallback).toBe(REGIONAL_FALLBACK);
+          expect(OPEN_MODEL_DESIGNS).not.toContain('Open-M');
+        }
+      } finally {
+        await client.close();
+      }
+    }
+
+    // Historical bundle without held_open_designs returns honest problem() for Open-G
+    const oldOverview = readJson<Record<string, unknown>>('blueprint/overview.json');
+    delete oldOverview.held_open_designs;
+    const oldMeta = readJson<Record<string, unknown>>('meta.json');
+    const registry = readJson<Record<string, unknown>>('versions/versions.json');
+    const entries = [
+      ['blueprint/overview.json', JSON.stringify(oldOverview)],
+      ['versions/versions.json', JSON.stringify(registry)],
+    ] as const;
+    const sha = (t: string) => createHash('sha256').update(t).digest('hex');
+    const pins = entries.map(([p, text]) => ({ path: p, bytes: Buffer.byteLength(text), sha256: sha(text) }));
+    const fp = sha(pins.map((pin) => `${pin.path}\t${pin.sha256}`).join('\n'));
+    const gen = `gen-${fp.slice(0, 16)}`;
+    const files = new Map<string, string>([
+      [`${bundleId}/meta.json`, JSON.stringify({ ...oldMeta, id: bundleId, files: pins, fingerprint: fp, generation: gen })],
+      ...entries.map(([p, text]) => [`${bundleId}/generations/${gen}/${p}`, text] as const),
+    ]);
+    const custom = await connect({}, { read: async (id: string, rel: string) => files.get(`${id}/${rel}`) ?? null });
+    try {
+      const missingG = await custom.call('get_blueprint_overview', { design: 'Open-G' });
+      expect(missingG.isError).toBe(true);
+      expect(missingG.text).toContain('unavailable in this version');
+    } finally {
+      await custom.close();
+    }
+
+    // Bundle scores.json variance overlap must be 2.88 (not 2.87)
+    const scores = readJson<{ spread: { starting_assumptions_pct: number; twice_covariance_pct: number; overlap_pct: number; empirical_gene_signal_pct: number; published_findings_pct: number } }>('blueprint/scores.json');
+    expect(scores.spread.starting_assumptions_pct).toBe(97.01);
+    expect(scores.spread.twice_covariance_pct).toBe(2.88);
+    expect(scores.spread.overlap_pct).toBe(2.88);
+    expect(scores.spread.empirical_gene_signal_pct).toBe(0.12);
+    expect(scores.spread.published_findings_pct).toBe(0.12);
   });
 });
 
