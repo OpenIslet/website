@@ -1,5 +1,32 @@
 [
   {
+    "group": "blueprint",
+    "title": "Two-pathway Open-Track calculations (JSON)",
+    "path": "data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json",
+    "license": "CC-BY-4.0",
+    "format": "JSON",
+    "what": "Machine-readable verification receipt for IIP-0086 and IIP-0087 (Primary Open Pathway 92.68%, Zero-Drug Foundation 78.52% unchanged / 82.20% staged, and IIP-0085 82.91% baseline).",
+    "for": "Scientists and developers"
+  },
+  {
+    "group": "blueprint",
+    "title": "Design C reclassification & Zero-Drug Foundation (IIP-0086)",
+    "path": "docs/IIP-0086-DESIGN-C-AND-ZERO-DRUG-FOUNDATION.md",
+    "license": "CC-BY-4.0",
+    "format": "Markdown",
+    "what": "Moves licence-dependent Open-C to Reference Design C, defines the Zero-Drug Foundation (78.52% unchanged / 82.20% staged), clarifies zero-deceased-donor scaling and segregates Islet-COAT.",
+    "for": "Researchers and reviewers"
+  },
+  {
+    "group": "blueprint",
+    "title": "Primary Open Pathway & withdrawal rules (IIP-0087)",
+    "path": "docs/IIP-0087-PRIMARY-OPEN-PATHWAY-ZERO-LIFELONG-IS.md",
+    "license": "CC-BY-4.0",
+    "format": "Markdown",
+    "what": "Organises Open designs around zero lifelong anti-rejection drugs (92.68% staged model) with strict entry-fixed planned-withdrawal rules.",
+    "for": "Researchers and clinicians"
+  },
+  {
     "group": "read",
     "title": "The full blueprint",
     "path": "ISLET-1-BLUEPRINT.md",

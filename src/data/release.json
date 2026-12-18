@@ -1,17 +1,17 @@
 {
-  "source_manifest_sha256": "2a059e3e37ada06a82e1fa0edd1a4553aa533d1ec86efb7c42ddafcce3c30a42",
+  "source_manifest_sha256": "d903fa2ba572e91921675bab9ede10ee63eceedb1330f6f0f3ef8be337c8d687",
   "source_ranking_sha256": "69880db0410f0a5d5a59a67814ccc7b6ba8b863b531535ff36b55f1d39c3dee5",
   "source_ceg_sha256": "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3",
   "source_expanded_ceg_sha256": "027e4b70e069919e5ca5c8676e1a5be5282aef93849722c0ebab4cdd0893183a",
-  "source_registry_sha256": "8c5cd23657c8d47db2910571afba3bb19c58db0fc045728f9ea7c32a325982b4",
+  "source_registry_sha256": "0b0604f428da31009b13d8de150dc8719976bd9685c06e3b95b08bc78b68f5f1",
   "source_iip0085_sha256": "d0c234f1e2a12f4e931c15e02e94063fa29bb80e2ea2cf7dc893b68f1af99843",
   "specRevision": {
     "baseline_schema_version": "v0.8.0",
     "baseline_release_date": "2026-11-01",
-    "latest_iip": "IIP-0085",
-    "latest_decision": "DEC-169",
-    "draft_revision": "v0.8.0-iip0085",
-    "last_updated": "2026-12-14"
+    "latest_iip": "IIP-0087",
+    "latest_decision": "DEC-171",
+    "draft_revision": "v0.8.0-iip0087",
+    "last_updated": "2026-12-18"
   },
   "gate52Checks": "56/56",
   "open80HurdleUnionsPct": [
@@ -257,10 +257,10 @@
   "version": "v0.8.0",
   "date": "2026-11-01",
   "baselineSchemaVersion": "v0.8.0",
-  "draftRevision": "v0.8.0-iip0085",
-  "lastUpdated": "2026-12-14",
-  "latestIip": "IIP-0085",
-  "latestDecision": "DEC-169",
+  "draftRevision": "v0.8.0-iip0087",
+  "lastUpdated": "2026-12-18",
+  "latestIip": "IIP-0087",
+  "latestDecision": "DEC-171",
   "publishedDesignsTotal": 10,
   "counts": {
     "studies": 642,
@@ -288,7 +288,7 @@
     "graveyardRules": 44,
     "graveyardGridRules": 10,
     "graveyardOffGridRules": 34,
-    "pinnedFiles": 1850,
+    "pinnedFiles": 1855,
     "constructs": 4,
     "dnaChanges": null,
     "experimentalStructures": 15,

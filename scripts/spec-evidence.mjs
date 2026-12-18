@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 
 export const receipt85Path = 'data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json';
+export const receipt87Path = 'data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json';
 export const receipt81Path = 'data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json';
 
 function requireThat(condition, detail) {
@@ -44,16 +45,23 @@ export function readSpecEvidence(registry, readBytes, latest, scenarios) {
     return { sha256, data: JSON.parse(bytes.toString('utf8')) };
   }
   const { sha256: receiptSha256, data: receipt } = load(receipt85Path);
+  const { data: receipt87 } = load(receipt87Path);
   const gate52 = gate52Count(load(receipt81Path).data);
   const draft = registry.versioning;
   const { latest_iip: iip, latest_decision: decision, last_updated: date } = draft;
-  requireThat(iip === 'IIP-0085' && decision === 'DEC-169' && date === '2026-12-14' &&
+  requireThat(iip === 'IIP-0087' && decision === 'DEC-171' && date === '2026-12-18' &&
     draft.baseline_schema_version === 'v0.8.0' && draft.baseline_release_date === '2026-11-01' &&
-    draft.draft_revision === 'v0.8.0-iip0085' && receipt.contribution_id === iip &&
-    receipt.decision_id === decision && receipt.date_utc === date &&
+    draft.draft_revision === 'v0.8.0-iip0087' &&
+    receipt.contribution_id === 'IIP-0085' && receipt.decision_id === 'DEC-169' &&
+    receipt87.contribution_id === iip && receipt87.decision_id === decision && receipt87.date_utc === date &&
     latest.version === draft.baseline_schema_version && latest.date === date &&
     latest.title.match(/\bIIP-\d+\b/)?.[0] === iip &&
     latest.changes[0].text.match(/\bDEC-\d+\b/)?.[0] === decision, 'draft identity disagrees with the changelog or receipt');
+  requireThat(
+    percentage(scenarios.primaryOpenPathwayZeroLifelongIsPct) === receipt87.staged_two_pathway_computational_scenarios.primary_open_pathway_zero_lifelong_is_headline_2dp &&
+    percentage(scenarios.zeroDrugFoundationFourDesignUnchangedIip85Pct) === receipt87.unchanged_iip0085_projections.central_phi_0p25.four_arm_16_passive_edges_2dp,
+    'stale IIP-0086/0087 two-pathway scenario percentages',
+  );
 
   const core = registry.odds_snapshot.core_3design_baseline;
   requireThat(core.residual_phi === 0 && core.residual_phi_scope === 'H2/H3_within_shared_ceilings_fixed_AX_route', 'Core-3 coupling scope');

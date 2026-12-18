@@ -2417,5 +2417,59 @@
       "kind": "changed_blueprint",
       "note": "Updated the six-design Open model comparison to 82.91% (~83% central flexible / 81.40% stricter / 80.12% fixed; +0.00 pp lab evidence) alongside 69.94% and 63.71% baselines, added a 12-stage offline verifier (82,215 fixed graphs, 39 stress cases), and added readout guards."
     }
+  },
+  {
+    "id": "IIP-0086",
+    "date": "2026-12-18",
+    "decided": "2026-12-18",
+    "title": "Reclassify Open-C as Reference Design C, Zero-Drug Foundation & non-cadaveric Master-Bank scaling",
+    "summary": "Moves Kyoto/CiRA-licensed Open-C (X-Open) publicly into Reference designs as Design C, sets up the four-design Zero-Drug Foundation (78.52% unchanged / 82.20% staged) alongside the 82.91% six-design baseline, clarifies zero-deceased-donor stem-cell bank scaling, and segregates Islet-COAT in an unscored appendix.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Carbon (high)",
+      "GPT-6.3 Astra (xhigh)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Reclassified Open-C publicly as Reference Design C, established the four-design Zero-Drug Foundation (78.52% unchanged / 82.20% staged, zero deceased organ donors), separated intact Open-Z from provisional null Z, and kept Islet-COAT unscored (+0.00 pp lab evidence)."
+    }
+  },
+  {
+    "id": "IIP-0087",
+    "date": "2026-12-18",
+    "decided": "2026-12-18",
+    "title": "Primary Open Pathway (zero lifelong anti-rejection drugs, 92.68% staged model) & planned-withdrawal rules",
+    "summary": "Organises Open designs around zero lifelong anti-rejection drugs by launching the Primary Open Pathway (short upfront immune calming + planned withdrawal; 92.68% staged computational model without Design C or academic licences) alongside Zero-Drug Foundation, with strict entry-fixed withdrawal rules.",
+    "type": "Improvement",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "agent-kev",
+      "kind": "person",
+      "github": "agent-kev",
+      "verified": {
+        "github": false,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Gemini 4 Carbon (high)",
+      "GPT-6.3 Astra (xhigh)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "note": "Established Primary Open Pathway at 92.68% staged computational odds (zero lifelong anti-rejection drugs; +0.00 pp lab evidence) alongside the unchanged zero-drug baselines (82.91% / 80.98% / 78.52%), added six entry-fixed withdrawal rules and a pure-Python verifier."
+    }
   }
 ]

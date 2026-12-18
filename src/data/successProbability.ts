@@ -331,6 +331,17 @@ export interface PortfolioScenarios {
   open80Class0Literal90UpliftLockPct: number;
   /** IIP-0085 GY-043 sensitivity holding Open-N and Arm-Z H2 at live 80% six-home lock on Lead. */
   open80Class0Gy043Live80LockPct: number;
+  /** IIP-0087 Primary Open Pathway (zero lifelong anti-rejection drugs: short upfront immune calming + planned withdrawal, zero patented Design C, zero academic licences). */
+  primaryOpenPathwayZeroLifelongIsPct: number;
+  primaryOpenPathwayZeroLifelongIsZeroBackupPct: number;
+  primaryOpenPathwayZeroLifelongIsFloorAdjustedPct: number;
+  /** IIP-0086 Zero-Drug Foundation (4 zero-licence Class 0 arms, unchanged IIP-0085 hurdle law). */
+  zeroDrugFoundationFourDesignUnchangedIip85Pct: number;
+  zeroDrugFoundationFourDesignUnchangedStricterPct: number;
+  zeroDrugFoundationNineEdgeUnchangedIip85Pct: number;
+  zeroDrugFoundationNineEdgeUnchangedStricterPct: number;
+  zeroDrugFoundationStagedConservativePct: number;
+  zeroDrugFoundationStagedUpsidePct: number;
 }
 
 const KINDS: readonly string[] = ['shown', 'partial', 'unknown'];
@@ -515,6 +526,15 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   open80Class0UpliftTransferSharePct: percent(rawScenarios?.open80Class0UpliftTransferSharePct, 'portfolioScenarios.open80Class0UpliftTransferSharePct'),
   open80Class0Literal90UpliftLockPct: percent(rawScenarios?.open80Class0Literal90UpliftLockPct, 'portfolioScenarios.open80Class0Literal90UpliftLockPct'),
   open80Class0Gy043Live80LockPct: percent(rawScenarios?.open80Class0Gy043Live80LockPct, 'portfolioScenarios.open80Class0Gy043Live80LockPct'),
+  primaryOpenPathwayZeroLifelongIsPct: percent(rawScenarios?.primaryOpenPathwayZeroLifelongIsPct, 'portfolioScenarios.primaryOpenPathwayZeroLifelongIsPct'),
+  primaryOpenPathwayZeroLifelongIsZeroBackupPct: percent(rawScenarios?.primaryOpenPathwayZeroLifelongIsZeroBackupPct, 'portfolioScenarios.primaryOpenPathwayZeroLifelongIsZeroBackupPct'),
+  primaryOpenPathwayZeroLifelongIsFloorAdjustedPct: percent(rawScenarios?.primaryOpenPathwayZeroLifelongIsFloorAdjustedPct, 'portfolioScenarios.primaryOpenPathwayZeroLifelongIsFloorAdjustedPct'),
+  zeroDrugFoundationFourDesignUnchangedIip85Pct: percent(rawScenarios?.zeroDrugFoundationFourDesignUnchangedIip85Pct, 'portfolioScenarios.zeroDrugFoundationFourDesignUnchangedIip85Pct'),
+  zeroDrugFoundationFourDesignUnchangedStricterPct: percent(rawScenarios?.zeroDrugFoundationFourDesignUnchangedStricterPct, 'portfolioScenarios.zeroDrugFoundationFourDesignUnchangedStricterPct'),
+  zeroDrugFoundationNineEdgeUnchangedIip85Pct: percent(rawScenarios?.zeroDrugFoundationNineEdgeUnchangedIip85Pct, 'portfolioScenarios.zeroDrugFoundationNineEdgeUnchangedIip85Pct'),
+  zeroDrugFoundationNineEdgeUnchangedStricterPct: percent(rawScenarios?.zeroDrugFoundationNineEdgeUnchangedStricterPct, 'portfolioScenarios.zeroDrugFoundationNineEdgeUnchangedStricterPct'),
+  zeroDrugFoundationStagedConservativePct: percent(rawScenarios?.zeroDrugFoundationStagedConservativePct, 'portfolioScenarios.zeroDrugFoundationStagedConservativePct'),
+  zeroDrugFoundationStagedUpsidePct: percent(rawScenarios?.zeroDrugFoundationStagedUpsidePct, 'portfolioScenarios.zeroDrugFoundationStagedUpsidePct'),
 };
 
 export const oddsGates: OddsGate[] = data.gates.map((g, i) => {

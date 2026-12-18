@@ -11,7 +11,7 @@
 
 <p align="center"><a href="https://openislet.org">Website</a> · <a href="https://openislet.org/problem">The problem</a> · <a href="https://openislet.org/blueprint">Blueprint</a> · <a href="https://openislet.org/checks">Check-0</a> · <a href="https://openislet.org/start">Take part</a> · <a href="https://github.com/openislet/openislet">Blueprint repository</a></p>
 
-OpenIslet is an open effort to design a personalised cure for type 1 diabetes that aims to work without anti-rejection drugs. Anyone can help with the AI tools they already have.
+OpenIslet is an open effort to design a personalised cure for type 1 diabetes that aims to work **without lifelong anti-rejection drugs** — organising Open designs into the **Primary Open Pathway** (short temporary immune calming + planned complete withdrawal) and the **Zero-Drug Foundation** (strictly zero systemic drugs, zero deceased organ donors), alongside **Reference designs** (including Design C, formerly Open-C). Anyone can help with the AI tools they already have.
 
 **OpenIslet is a research design, not a medical product. Nothing here is medical advice.**
 

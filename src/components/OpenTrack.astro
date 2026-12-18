@@ -48,6 +48,13 @@ const open80StressFloorExact = oddsPortfolioScenarios.open80Class0StressLockFloo
 const open80UpliftShareExact = oddsPortfolioScenarios.open80Class0UpliftTransferSharePct.toFixed(2);
 const open80Lit90LockExact = oddsPortfolioScenarios.open80Class0Literal90UpliftLockPct.toFixed(2);
 const open80Gy043LockExact = oddsPortfolioScenarios.open80Class0Gy043Live80LockPct.toFixed(2);
+// Two-pathway Open designs frontier (IIP-0086 / DEC-170 & IIP-0087 / DEC-171)
+const primaryOpenZeroLifelongExact = oddsPortfolioScenarios.primaryOpenPathwayZeroLifelongIsPct.toFixed(2);
+const zeroDrugFourUnchangedExact = oddsPortfolioScenarios.zeroDrugFoundationFourDesignUnchangedIip85Pct.toFixed(2);
+const zeroDrugFourUnchangedStrictExact = oddsPortfolioScenarios.zeroDrugFoundationFourDesignUnchangedStricterPct.toFixed(2);
+const zeroDrugNineUnchangedExact = oddsPortfolioScenarios.zeroDrugFoundationNineEdgeUnchangedIip85Pct.toFixed(2);
+const zeroDrugStagedConsExact = oddsPortfolioScenarios.zeroDrugFoundationStagedConservativePct.toFixed(2);
+const zeroDrugStagedUpsideExact = oddsPortfolioScenarios.zeroDrugFoundationStagedUpsidePct.toFixed(2);
 
 const formatArm = (a: (typeof openTrackArmOdds)[number]) => ({
   ...a,
@@ -250,12 +257,14 @@ const hurdleChipClass = {
             <p>Counting the cell designs as independent would give about {wholePercent(routeModel.independentCellsPct)}%. But the same immune response could affect several designs at once. That shared risk brings the estimate down.</p>
           </div>
           <div class="ot-herotitle">
-            <p class="ot-k">Pre-lab modular model · zero-drug</p>
+            <p class="ot-k">Pre-lab modular model · two Open pathways</p>
             <dl class="estimates">
-              <div><dt>All six designs</dt><dd>{open80ModCentralExact}%</dd></div>
-              <div><dt>Without Open-G</dt><dd>{open80FiveArmCentralExact}%</dd></div>
+              <div><dt>Primary Open Pathway (no lifelong drugs)</dt><dd>{primaryOpenZeroLifelongExact}%</dd></div>
+              <div><dt>Zero-Drug Foundation (4-design unchanged)</dt><dd>{zeroDrugFourUnchangedExact}%</dd></div>
+              <div><dt>Six-design zero-drug baseline</dt><dd>{open80ModCentralExact}%</dd></div>
+              <div><dt>Without Open-G (zero-drug)</dt><dd>{open80FiveArmCentralExact}%</dd></div>
             </dl>
-            <p class="ot-herosub"><strong>Untested in a lab — not a cure rate.</strong> Both estimates assume all six routes are available, every pairing is compatible and lab and patent checks pass.</p>
+            <p class="ot-herosub"><strong>Untested in a lab — not a cure rate.</strong> Primary Open uses short immune calming; Zero-Drug uses none. Assumes every pairing is compatible and checks pass.</p>
           </div>
         </div>
 
@@ -281,6 +290,7 @@ const hurdleChipClass = {
           <summary>All baselines, stricter checks &amp; caveats</summary>
           <div class="match-more">
             <h4>Where the numbers come from</h4>
+            <p>For the six-design zero-drug baseline, Both estimates assume all six routes are available, every pairing is compatible and lab and patent checks pass.</p>
             <p>Open designs are OpenIslet’s primary track. Published studies, 3D simulations and protein models help identify weak points before lab testing. These estimates are uncalibrated. The <a href="/checks">checks ledger</a> records {whereModelsMiss.eligible_quantitative_replays} eligible out-of-sample replays across {whereModelsMiss.retrospective_cases.length} past cases. These cases can’t tell us how well the model predicts new results.</p>
             <p><strong>One design at a time.</strong> In the six-design model, multiply the four estimates for each design and its assigned route. These estimates range from {singleRange[0]}% to {singleRange[1]}%. The factors below follow the order of the hurdles. Totals use the unrounded inputs.</p>
             <ul class="match-data">
@@ -327,6 +337,8 @@ const hurdleChipClass = {
             <p><strong>How this compares to Reference designs.</strong> At the same central setting, six Open proposals reach {open80ModCentralExact}% in the zero-drug model ({openStagedPhi025Exact}% on the earlier five-design model) and six Reference designs with local drug coatings reach {mainHeadlineExact}%. Under stricter coupling, the six Open proposals reach {open80ModStrictExact}% ({openStagedPhi050Exact}% earlier five-design). At that stricter setting, an earlier three-design comparison with two routes and no commercial PD-L1 gave {openNoPdl1Phi050Exact}%.</p>
 
             <h4>What still needs checking</h4>
+            <p><strong>Primary Open Pathway (IIP-0087).</strong> Targets zero lifelong anti-rejection drugs by pairing four zero-licence Open designs (Open-S, Open-N, Open-R and the model’s provisional null Z, excluding licence-dependent Design C and optional academic backups) with a short upfront immune-calming course and planned complete withdrawal. The staged computational modular estimate is {primaryOpenZeroLifelongExact}% (+0.00 pp wet-lab credit). Entry-fixed operational rules keep unplanned or complication-driven stops (such as Wisel et al., PMID 37359825 Fig. 3B) strictly separate from planned withdrawal, classify missing stop dates as unascertained and report the full assigned group. The separate six-criterion durable-withdrawal target remains clinically unestimated.</p>
+            <p><strong>Zero-Drug Foundation &amp; Design C (IIP-0086).</strong> Moves Kyoto/CiRA-licensed Open-C publicly into Reference designs as Design C and tracks the four zero-licence drug-free designs separately: {zeroDrugFourUnchangedExact}% central ({zeroDrugFourUnchangedStrictExact}% stricter) across 16 passive pairings and {zeroDrugNineUnchangedExact}% across nine non-R5 pairings (7 of 9 exact matches exist in the current matrix, conferring no clearance) under the unchanged IIP-0085 hurdle law, or {zeroDrugStagedConsExact}%–{zeroDrugStagedUpsideExact}% in staged sensitivities. Universal Open banks use zero deceased organ donors (one screened living volunteer iPSC Master Cell Bank). Islet-COAT remains segregated in an unscored, untested appendix.</p>
             <p><strong>Zero-drug scope.</strong> The model excludes induction, peri-transplant and chronic immunosuppression, graft-directed drugs and added non-insulin biologics or enzymes. It allows temporary insulin support during an uncalibrated 90-day automated insulin delivery (AID) taper while transplanted cells engraft.</p>
             <p><strong>Design checks.</strong> All edits, replacement measurements for gene knockouts, donor sources, devices and cross-route pairings still need checking. The optional non-pumped chamber needs bench oxygen tests and never replaces passive pouches (GY-039).</p>
             <p><strong>Zero credit for failed candidates.</strong> The Open designs aim to avoid commercial cloaks, CRISPR patents and drug coatings. Four early protein candidates failed our computer stress tests and earn zero credit (GY-041), and our provisional CRISPR-free editor earns no bonus until lab checks pass.</p>
@@ -334,6 +346,9 @@ const hurdleChipClass = {
             <p><strong>Licences and patents.</strong> The two-design fallback excludes the Open-C HLA-C licence assumption (FTO-14). Separate Kyoto/CiRA reprogramming and source-line review (FTO-07) remains open under Gate 46. All necessary licences and written patent checks remain outstanding.</p>
             <h4>Read the source material</h4>
             <div class="match-links-out">
+              <a href="/downloads/docs/IIP-0087-PRIMARY-OPEN-PATHWAY-ZERO-LIFELONG-IS.md" download>Primary Open Pathway (IIP-0087)</a>
+              <a href="/downloads/docs/IIP-0086-DESIGN-C-AND-ZERO-DRUG-FOUNDATION.md" download>Design C &amp; Zero-Drug Foundation (IIP-0086)</a>
+              <a href="/downloads/data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json" download>Two-pathway calculation (JSON)</a>
               <a href="/downloads/docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md" download>Six-design assumptions (IIP-0085)</a>
               <a href="/downloads/data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json" download>Six-design calculation (JSON)</a>
               <a href="/downloads/docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md" download>Earlier five-design report (IIP-0076)</a>
@@ -590,8 +605,10 @@ const hurdleChipClass = {
   .match-compare strong { color:var(--ink); font-weight:600; }
   .ot-herotitle { background:#e9edff; border-radius:.8rem; padding:1.12rem 1.4rem; color:var(--body); }
   .ot-k { color:var(--accent-dk); font-size:.94rem; font-weight:600; }
-  .estimates { display:grid; grid-template-columns:1fr 1fr; margin:.8rem 0; color:var(--ink); line-height:1.21; }
-  .estimates > div + div { border-left:1px solid #bcc6ea; padding-left:clamp(.6rem,2cqi,2rem); }
+  .estimates { display:grid; grid-template-columns:1fr 1fr; gap:.75rem 0; margin:.8rem 0; color:var(--ink); line-height:1.21; }
+  .estimates > div:nth-child(odd) { padding-right:clamp(.6rem,2cqi,1.25rem); }
+  .estimates > div:nth-child(even) { border-left:1px solid #bcc6ea; padding-left:clamp(.6rem,2cqi,1.5rem); }
+  .estimates > div:nth-child(n+3) { border-top:1px solid #bcc6ea; padding-top:.7rem; }
   .estimates dt { font-weight:500; font-size:.97rem; }
   .estimates dd { font:600 clamp(1.55rem,3.35cqi,2.45rem)/1.15 var(--mono); letter-spacing:-.05em; margin-top:.25rem; }
   .estimates > div:first-child dd { color:var(--accent); }

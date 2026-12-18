@@ -91,6 +91,7 @@ describe('One-snapshot website sync', () => {
     for (const rel of [
       'data/protocols/blueprint_spec_registry.json',
       'data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json',
+      'data/extracted/iip0086_0087_open_track_two_pathway_frontier_v0.9.1.json',
       'data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json',
     ]) payloads[rel]=fs.readFileSync(path.join(connectorRoot,'export',rel),'utf8');
     for(const name of ['layer1_context_evidence_graph_atlas','layer2_regulatory_and_perturbation_atlas','layer3_structural_verification_atlas','layer4_tissue_and_metabolic_twin_atlas','layer5_personalized_patient_and_crispr_atlas'])payloads[`data/extracted/${name}.json`]='{}';
