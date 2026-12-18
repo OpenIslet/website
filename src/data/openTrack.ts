@@ -54,7 +54,7 @@ export interface OpenTrackArmOdds {
   name: string;
   sub: string;
   group: 'core' | 'staged' | 'regional';
-  /** Per-hurdle percentages [H1, H2, H3, H4] on home route (WS7 v2.14.0 Earned-Only, zero pre-Gate-49 editor lift). */
+  /** Per-hurdle percentages [H1, H2, H3, H4] on home route (earlier five-design Open model, zero pre-Gate-49 editor lift). */
   hurdles: [number, number, number, number];
 }
 
@@ -89,7 +89,7 @@ export interface OpenDesignDetail {
   loci: Locus[];
 }
 
-// Historical WS7 v2 only. The separate six-arm Class-0 comparison uses the IIP-0085 receipt.
+// Earlier five-design model only. The separate six-design zero-drug comparison uses the IIP-0085 receipt.
 export const openTrackArmOdds: OpenTrackArmOdds[] = [
   {
     id: 'open-s',
@@ -127,7 +127,7 @@ export const openTrackArmOdds: OpenTrackArmOdds[] = [
     id: 'open-z',
     code: 'Arm-Z-Open-EP',
     name: 'Open-Z (Arm-Z-Open-EP)',
-    sub: 'Follow-on · endoderm cell path · passive gas chamber',
+    sub: 'Follow-on · endoderm cell path · optional non-pumped refillable oxygen chamber (awaiting bench tests; never replaces passive pouches, GY-039)',
     group: 'staged',
     hurdles: [85.5, 80, 74, 72.76],
   },
@@ -145,10 +145,10 @@ export const openTrackHurdles: OpenTrackHurdle[] = [
     portfolioPct: Math.round(openTrackH1UnionPct),
     badge: 'Model estimate',
     badgeKind: 'partial',
-    plain: 'Vertex required no severe lows on days 90–365 and either HbA1c below 7% or a drop of at least one percentage point at one or more visits on days 180–365. Interim results under anti-rejection drugs showed all 12 full-dose adults had no severe lows and reached below 7%. On day 365, 10 of 12 needed no insulin.',
-    evidence: 'Vertex delivered cells into the portal vein. The Open estimate models whether at least one of six designs clears the hurdle. It assumes lower performance for a person’s own cells.',
+    plain: 'Vertex required no severe lows on days 90–365 and either HbA1c below 7% or a drop of at least one percentage point at one or more visits on days 180–365. Interim results under anti-rejection drugs showed 14 adults completed at least a year across both dose groups; all 12 full-dose adults had no severe lows and reached below 7%, and on day 365, 10 of 12 needed no insulin.',
+    evidence: 'Vertex used different cells, portal vein delivery and anti-rejection drugs. Our 96% figure models whether at least one of six designs works (not a trial) and assumes lower performance for a person’s own cells.',
     pmid: '40544428',
-    next: 'Gate 28-A keeps the clinical H1 assumption at 88%.',
+    next: 'Separate Reference clinical input at Gate 28-A stays at 88% (distinct from the six-design model union above).',
   },
   {
     id: 'cloak',
@@ -561,7 +561,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
     headline: 'O-miR: fusion-free B2M knockdown plus HLA-G1 calming signal (follow-on)',
     specAnchor: 'spec-open-mir',
     plateId: 'open-n',
-    stagedNotice: 'Staged follow-on design. Included in the historical WS7 v2 five-design comparison, and kept separate from the specified 3-design core until its donor construct is built and tested.',
+    stagedNotice: 'Follow-on Open proposal included in the earlier five-design comparison, kept separate from the specified 3-design core until its donor construct is built and tested. The figure shows Open-N for comparison.',
     aim: 'A universal follow-on testing whether RNA knockdown of B2M plus an unfused HLA-G1 signal can calm natural killer cells without commercial fusion patents.',
     risk: 'The follow-on donor DNA is not built yet; partial B2M knockdown must hide from T cells while still protecting against natural killer cells in lab tests.',
     rows: [
@@ -599,7 +599,7 @@ export const openTrackDesignDetails: OpenDesignDetail[] = [
     headline: 'Open-Z: open-access endoderm cell path and optional oxygen chamber (follow-on)',
     specAnchor: 'spec-open-z',
     plateId: 'open-n',
-    stagedNotice: 'Staged follow-on design. Included in the historical WS7 v2 five-design comparison, pending endoderm cell-bank checks, bench oxygen-chamber tests, and patent-counsel sign-off.',
+    stagedNotice: 'Follow-on Open proposal included in the earlier five-design comparison, pending endoderm cell-bank checks, bench tests on the optional non-pumped oxygen chamber (never replacing passive pouches, GY-039), and patent-counsel sign-off.',
     aim: 'A second off-the-shelf growth route starting from open-access endoderm progenitor cells, paired with an optional non-pumped oxygen chamber (never replacing passive pouches).',
     risk: 'Must stay within strict cell-doubling limits without ALK5i (GY-024, GY-036); the optional oxygen chamber awaits bench oxygen, swelling and flight-pressure tests (GY-039).',
     rows: [
@@ -638,7 +638,7 @@ export const openTrackNiche = [
   { k: 'Drug-free coating', v: 'A thin, non-cross-linked polymer brush grafted onto porous pouch walls to reduce scarring—with zero commercial anti-scarring drugs.' },
   { k: 'Biological delivery first', v: 'Open-S uses a folded flap of blood-rich abdominal tissue; universal donor banks start in thin, removable porous pouches until dual switches clear lab checks.' },
   { k: 'Optional oxygen chamber', v: 'A non-pumped silicone gas chamber (4A-OpenV3) adds an extra fourth route that never replaces passive pouches (GY-039) and awaits bench tests.' },
-  { k: 'Earlier support proteins', v: 'The earlier comparison included sCR1. The six-design Class 0 model excludes added biologics. The four rejected Wave-2 candidates retain zero credit (GY-041).' },
+  { k: 'Earlier support proteins', v: 'The earlier comparison included sCR1. The six-design zero-drug model excludes added biologics. The four rejected earlier protein candidates retain zero credit (GY-041).' },
 ];
 
 export const openTrackSwaps: OpenTrackSwap[] = [
@@ -665,11 +665,11 @@ export const openTrackSwaps: OpenTrackSwap[] = [
   {
     area: 'Support proteins',
     replaced: 'Patented shortened complement-blocking proteins (CSL040)',
-    openChoice: 'The earlier model considered full-length sCR1. Class 0 excludes added biologics. Patent clearance remains open.',
+    openChoice: 'The earlier model considered full-length sCR1. The zero-drug six-design model excludes added biologics. Patent clearance remains open.',
   },
   {
     area: 'Autoimmune shields',
     replaced: 'Unverified new proteins or credit for failed computer candidates',
-    openChoice: 'Local open signals (IL1RN, VTCN1, FSP1) with zero credit for four failed Wave-2 biologics (GY-041); optional 1-day Thymoglobuline is modelled separately.',
+    openChoice: 'Local open signals (IL1RN, VTCN1, FSP1) with zero credit for four failed earlier biologics (GY-041); optional 1-day Thymoglobuline is modelled separately.',
   },
 ];

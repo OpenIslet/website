@@ -130,6 +130,6 @@ test('Open summaries map two proposed switches separately and limit the evidence
   const bank = locus('open-z-ep');
   assert.deepEqual(bank.pmids, ['38684699', '41765034', '30661993']);
   assert.match(bank.notes.join(' '), /type 2 diabetes.*type 1.*2019.*glucose responses.*untested/);
-  assert.match(openTrackNiche.map(r => r.v).join(' '), /earlier comparison included sCR1.*Class 0 model excludes added biologics/);
+  assert.match(openTrackNiche.map(r => r.v).join(' '), /earlier comparison included sCR1.*(?:Class 0|zero-drug) model excludes added biologics/);
 });
 

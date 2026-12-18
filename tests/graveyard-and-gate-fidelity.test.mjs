@@ -75,7 +75,7 @@ test('src/data/roadmap.ts has exact factual fidelity on Gate 38 (iCasp9, NOT iCa
   assert.match(gy39Blob, /4A-OpenV3/, 'graveyard.json GY-039 must preserve Track 2 v2 4A-OpenV3 reconciliation');
 
   const previews = readJson('src/data/graveyard-previews.json');
-  for (let i = 1; i <= 43; i++) {
+  for (let i = 1; i <= 44; i++) {
     const id = `GY-${String(i).padStart(3, '0')}`;
     assert.ok(typeof previews[id] === 'string' && previews[id].trim().length > 10, `src/data/graveyard-previews.json missing curated plain-English preview for ${id}`);
   }
@@ -108,7 +108,7 @@ test('src/data/roadmap.ts has exact factual fidelity on Gate 38 (iCasp9, NOT iCa
   assert.match(roadmap, /63\.71%/, 'src/data/roadmap.ts must cite Track 2 v2 63.71% core zero-drug odds');
   assert.match(roadmap, /61\.88%/, 'src/data/roadmap.ts must cite Track 2 v2 61.88% 2-arm no-X odds');
   assert.match(roadmap, /66\.87%/, 'src/data/roadmap.ts must cite Track 2 v2 66.87% 5-arm staged odds');
-  assert.match(roadmap, /Wave-2[\s\S]{0,60}biologics[\s\S]{0,60}GY-041/i, 'src/data/roadmap.ts must link failed Wave-2 biologics zero credit to GY-041');
+  assert.match(roadmap, /(?:Wave-2|earlier)[\s\S]{0,60}(?:biologics|protein candidates)[\s\S]{0,60}GY-041/i, 'src/data/roadmap.ts must link failed earlier biologics zero credit to GY-041');
   assert.match(roadmap, /GY-042/, 'src/data/roadmap.ts must cite GY-042');
   assert.match(roadmap, /PGK1_300/, 'src/data/roadmap.ts must disclose shared PGK1_300 switch promoter');
   assert.match(roadmap, /GY-043/, 'src/data/roadmap.ts must cite GY-043');

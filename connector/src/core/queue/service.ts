@@ -212,6 +212,8 @@ export interface BeginInput {
   binding_hash: string;
   /** From /api/orcid/complete, when the person verified their ORCID iD on the form. */
   orcid_proof?: string;
+  /** True when the contributor chose to drop assistant-attached wet-lab readouts on the consent form. */
+  drop_wetlab?: boolean;
 }
 export interface CompleteInput {
   code: string;
@@ -658,7 +660,7 @@ export class QueueService implements QueueForTool {
     if (!rec) return fail(404, 'staged_unknown', MESSAGES.stagedUnknown);
     // The form fills its boxes from this. A verified mark never travels with it: only a fresh ORCID check sets one again.
     const { orcid_verified: _verified, ...contributor } = rec.contributor;
-    return ok({ draft: rec.draft, review: rec.review, ai_tools: rec.ai_tools, contributor, expires_at: iso(rec.expires_at) });
+    return ok({ draft: rec.draft, review: rec.review, ai_tools: rec.ai_tools, contributor, wetlab: rec.wetlab ?? null, expires_at: iso(rec.expires_at) });
   }
 
   // ---- POST /api/begin ----
@@ -680,7 +682,7 @@ export class QueueService implements QueueForTool {
       ai_tools: input.ai_tools ?? base?.ai_tools ?? {},
       consent: input.consent,
       contributor: input.contributor !== undefined ? input.contributor : base?.contributor,
-      wetlab: base?.wetlab ?? null,
+      wetlab: input.drop_wetlab ? null : (base?.wetlab ?? null),
       via: base?.via ?? 'web_form',
       idempotency_key: base?.idempotency_key ?? null,
     });

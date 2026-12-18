@@ -18,7 +18,11 @@ If you're technically inclined and want to explore open-source options, there is
 
 Many people who are newly diagnosed stay up late searching for ways to protect their remaining insulin-producing beta cells or extend the "honeymoon" period (when the pancreas temporarily still makes a bit of its own insulin once blood sugars settle).
 
-It's worth being completely honest here: right now there is no strong clinical evidence behind over-the-counter supplements or unproven protocols claiming to save beta cells in newly diagnosed type 1 diabetes, so be cautious of anything promising quick fixes. If you do want to look into legitimate clinical research aimed at protecting newly diagnosed beta cells (such as immune-modulation or antigen-specific tolerance studies), ask your endocrinologist and explore active therapies and trials on [type1.science](https://type1.science/) alongside established clinical trial networks like [TrialNet](https://www.trialnet.org), [INNODIA](https://www.innodia.org), and [ClinicalTrials.gov](https://clinicaltrials.gov).
+It's worth being completely honest here: right now there is no strong clinical evidence behind over-the-counter supplements or unproven protocols claiming to save beta cells in newly diagnosed type 1 diabetes, so be cautious of anything promising quick fixes. If you're curious about clinical research aimed at protecting the insulin-making cells left right after diagnosis (such as immune-modulation or tolerance studies), ask your endocrinologist and explore:
+
+- **Family guides & therapy comparisons:** [type1.science](https://type1.science/)
+- **Established clinical research networks:** [TrialNet](https://www.trialnet.org) and [INNODIA](https://www.innodia.org)
+- **Official trial registry:** [ClinicalTrials.gov](https://clinicaltrials.gov)
 
 ## Where OpenIslet fits in (whenever you're ready)
 

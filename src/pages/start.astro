@@ -148,7 +148,7 @@ const tools: [string, string, string][] = [
       <details class="connection">
         <summary>Which connection should I use?</summary>
         <p class="routenote">
-        <strong>Not sure?</strong> Use copy and paste. It works in any AI chat, including plans that cannot add outside tools.
+        <strong>Not sure?</strong> Start with the starter pack (paste or attach as a file). It works in most AI chats, including plans that cannot add outside tools; if a chat says it is too long, attach it as a file instead.
         <strong>MCP</strong>, the Model Context Protocol, is an open standard that lets your AI search study records and read the findings without pasting.
         <a href={mcpSite} rel="noopener">What is MCP?</a>
         </p>
@@ -442,7 +442,7 @@ const tools: [string, string, string][] = [
                       <p class="way__line"><span class="sr-only">The line: </span>{packLine}</p>
                     </li>
                     <li class="way">
-                      <p class="way__t">The whole pack <span class="way__d">works in any chat</span></p>
+                      <p class="way__t">The whole pack <span class="way__d">for chats that accept long messages (or attach as a file below)</span></p>
                       <div class="do__acts">
                         <button type="button" class="btn btn--primary" data-copy-pack data-href={packHref}>Copy the starter pack</button>
                       </div>
@@ -779,7 +779,7 @@ const tools: [string, string, string][] = [
             <li><strong>It says GitHub did not answer, or the queue has a fault on our side.</strong> Wait a few minutes and press the button again. If it keeps happening, <a href="/contact">write to us</a>.</li>
           </ul>
         </details>
-        <p class="labnote" data-only="lab"><strong>AI labs:</strong> sign in with the GitHub account you want credited, such as a lab or team account that is yours to use. Name the model, or write “Unreleased model”. Only the IIP is shared, never the model, its prompts or its keys.</p>
+        <p class="labnote" data-only="lab"><strong>AI labs:</strong> sign in with the GitHub account you want credited, such as a lab or team account that is yours to use. Name the model, or write “Unreleased model”. The OpenIslet bot publishes your proposal, blind review, any attached lab results, GitHub username, model labels and optional credit details on GitHub; leave private prompts, keys and personal details out of both files.</p>
       </StepShell>
 
       <!-- STEP 6 -->

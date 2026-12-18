@@ -206,8 +206,12 @@
     const info = node('div',null,'about');
     info.append(node('p',[r.graph_key ? 'Graph key '+r.graph_key : 'Library key '+r.key, r.doi && 'DOI '+r.doi].filter(Boolean).join(' · '),'identifier'));
     if (r.outcomes.length) {
+      const linkedPmids = [...new Set(r.outcomes.filter(o => o.text && o.source_pmid && o.source_pmid !== r.pmid).map(o => o.source_pmid))];
       const note = i.count ? ' Descriptive findings carry no weight in success estimates.' : '';
-      info.append(node('p','Material reviewed · '+depth[r.source_depth]+'.'+note));
+      const linkedNote = linkedPmids.length
+        ? ' This record and its saved citation are for ' + (r.pmid ? 'PMID ' + r.pmid : r.key) + ' (' + depth[r.source_depth] + '). The findings below cite linked journal report ' + linkedPmids.map(p => 'PMID ' + p).join(', ') + ' — use the journal link to cite them.'
+        : 'Material reviewed · ' + depth[r.source_depth] + '.';
+      info.append(node('p', linkedNote.trim() + note));
     }
     if (r.status === 'core') {
       const link = external('https://github.com/openislet/openislet/blob/main/data/extracted/context_evidence_graph.json','Open graph data');
@@ -294,6 +298,7 @@
     if (!initial || q) $('matches').focus();
   }
   function init() {
+    $('load').hidden = false;
     items = OPENISLET_CEG_LIBRARY.map(index);
     pmids = new Set(items.map(i => i.row.pmid).filter(Boolean));
     ids = new Map();

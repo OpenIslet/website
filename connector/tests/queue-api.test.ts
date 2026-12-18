@@ -112,6 +112,7 @@ describe('POST /api/stage and GET /api/staged/:id', () => {
       review,
       ai_tools: { draft: 'Model A', review: 'Model B' },
       contributor: { name: 'Ada', orcid: '0000-0002-1825-0097', x: 'ada' },
+      wetlab: null,
       expires_at: body.expires_at,
     });
   });

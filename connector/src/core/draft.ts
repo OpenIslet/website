@@ -409,10 +409,11 @@ function designOnlyLabels(value: string | undefined): { labels: string[]; text: 
   const { letters, neither } = designsNamed(value);
   const key = letters.join('');
   if (neither) return { labels: ['design:neither'], text: 'Neither' };
-  if (key === 'abx') return { labels: ['design:all-three'], text: 'All three' };
-  if (key === 'ab') return { labels: ['design:both'], text: 'Both' };
+  if (key === 'abx') return { labels: ['design:all-three'], text: 'Reference designs A, B and X' };
+  if (key === 'ab') return { labels: ['design:both'], text: 'Reference designs A and B' };
   if (letters.length === 1) return { labels: [`design:${key}`], text: `Design ${key.toUpperCase()}` };
-  if (letters.length > 1) return { labels: letters.map(l => 'design:' + l), text: letters.map(l => 'Design ' + l.toUpperCase()).join(' and ') };
+  if (letters.length === 2) return { labels: letters.map(l => 'design:' + l), text: letters.map(l => 'Design ' + l.toUpperCase()).join(' and ') };
+  if (letters.length > 2) return { labels: letters.map(l => 'design:' + l), text: letters.map(l => 'Design ' + l.toUpperCase()).join(', ') };
   return { labels: [], text: null };
 }
 
@@ -499,9 +500,9 @@ export async function runChecks(bundle: Bundle, cfg: Config, input: DraftInput, 
   const accepted = structure.accepted_review_verdicts.map(normalise);
   door.push({
     id: 'review_verdict',
-    name: 'The review supports the IIP',
+    name: 'Blind review meets the submission rule',
     status: verdict && accepted.includes(normalise(verdict)) ? 'pass' : 'fail',
-    detail: verdict ? `The reviewer's verdict is "${verdict}".` : 'The review has no readable verdict.',
+    detail: verdict ? `The reviewer's verdict is "${verdict}". The maintainer still decides what to accept.` : 'The review has no readable verdict.',
     fix: verdict
       ? `Only IIPs whose blind review says ${structure.accepted_review_verdicts.join(' or ')} can be submitted. A review that says "${verdict}" means the IIP did not survive its test. Revise the IIP, or drop it.`
       : 'The review must say Supported, Partly supported, Not supported or Cannot tell on its Verdict line.',
@@ -608,11 +609,12 @@ export async function runChecks(bundle: Bundle, cfg: Config, input: DraftInput, 
   const count = (s: QuoteResult['state']) => quotes.filter((q) => q.state === s).length;
   checks.push({
     id: 'quotes',
+    // Keep exact heading string until OpenIslet/automated-reviewer dual-label update is pushed via mini (BOT-19)
     name: 'Quotes match their papers',
     status: !quotes.length || count('wrong_paper') ? 'red' : count('not_checked_here') || quotesSkipped ? 'amber' : 'pass',
     detail: !quotes.length
-      ? 'No quoted sentence was found in the evidence. Copy the exact sentence from the paper, word for word, between quotation marks.'
-      : `${quotes.length} quoted ${quotes.length === 1 ? 'sentence' : 'sentences'}: ${count('matches')} matched the OpenIslet record, ${count('wrong_paper')} matched a different paper than the one cited, and ${count('not_checked_here')} cannot be checked here. Unmatched quotes require checking against the original source; this tool has not verified them.${quotesSkipped ? ` Only the first ${MAX_QUOTES} quotes were checked; ${quotesSkipped} more were left out.` : ''}`,
+      ? 'No quotation was found to compare against the OpenIslet library. The original paper still needs checking; copy the exact sentence between quotation marks where accessible.'
+      : `${quotes.length} quoted ${quotes.length === 1 ? 'sentence' : 'sentences'}: ${count('matches')} matched the OpenIslet library, ${count('wrong_paper')} matched a different paper than the one cited, and ${count('not_checked_here')} could not be checked against the stored library. Unmatched quotes require checking against the original source; this tool has not verified them.${quotesSkipped ? ` Only the first ${MAX_QUOTES} quotes were checked; ${quotesSkipped} more were left out.` : ''}`,
   });
 
   // Claim reviewed
@@ -657,6 +659,7 @@ export async function runChecks(bundle: Bundle, cfg: Config, input: DraftInput, 
       : undefined;
   checks.push({
     id: 'duplicates',
+    // Keep exact heading string until OpenIslet/automated-reviewer dual-label update is pushed via mini (BOT-20)
     name: 'Not already known',
     status: dupL || dupOpen ? 'amber' : 'pass',
     detail: dupL
@@ -665,7 +668,7 @@ export async function runChecks(bundle: Bundle, cfg: Config, input: DraftInput, 
         ? `Similar to pending submission ${dupOpen.item.record_id} (#${dupOpen.item.number}, "${clip(dupOpen.item.title, 80)}") currently waiting in the public queue. Check it so your IIP builds on or distinguishes from it instead of duplicating it.`
         : dupQ
           ? `This looks related to the open question ${dupQ.q.id} ("${clip(dupQ.q.title, 80)}"). That is welcome if your IIP helps answer it: say so.`
-          : 'Nothing similar found in the open questions, earlier contributions, or cached pending queue.',
+          : 'We found no close wording match in the project records checked. Similar ideas may still be described differently.',
     label: dupL || dupOpen ? 'possible-duplicate' : undefined,
   });
 
@@ -704,7 +707,7 @@ export async function runChecks(bundle: Bundle, cfg: Config, input: DraftInput, 
     status: odd.length || personal.length ? 'amber' : 'pass',
     detail:
       odd.length || personal.length
-        ? `${odd.length ? `Links to ${odd.slice(0, 4).join(', ')} are not DOIs, PubMed or preprint servers and will be flagged for a person to look at. ` : ''}${personal.length ? `The text seems to contain ${personal.join(' and ')}. Everything submitted is public, so remove personal details.` : ''}`.trim()
+        ? `${odd.length ? `Links to ${odd.slice(0, 4).join(', ')} are not DOIs, PubMed or preprint servers and will be flagged for a person to look at. ` : ''}${personal.length ? `The text contains patterns that may be ${personal.join(' and ')}. If this is private before submission, remove it; if already published on GitHub, use “Please remove something” at https://openislet.org/contact with the issue link.` : ''}`.trim()
         : 'Links go only to DOIs, PubMed, preprint servers and OpenIslet. No personal details found.',
   });
 

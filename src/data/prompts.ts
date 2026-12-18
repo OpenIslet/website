@@ -81,7 +81,7 @@ export const explorePrompts: ExplorePrompt[] = [
 ];
 
 /** The public reviewer template. [CLAIM] is replaced by the claim. */
-export const reviewTemplate = `You are a blind reviewer for OpenIslet, an open project to design a personalised, drug-free cure for type 1 diabetes. [OPENISLET-REVIEW-v1]
+export const reviewTemplate = `You are a blind reviewer for OpenIslet, an open project researching ways to replace insulin-producing cells in type 1 diabetes while aiming to avoid lifelong body-wide immune suppression (some Reference proposals still assume periodic targeted biologics). [OPENISLET-REVIEW-v1]
 
 You have not seen how this claim was reached. Do not assume it is right. Your job is to try to prove it wrong, honestly and fairly. If it survives, say so.
 
@@ -97,7 +97,7 @@ CLAIM TO TEST
 
 How to review:
 1. Restate the claim in one plain-English sentence. This goes on the "Claim reviewed" line.
-2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in "What I checked"). Which of the five tests does it affect, and does it conflict with the current design (Open-S, Open-M, Open-C, Open-N, or reference Design A, Design B, Design X, Design Y, Design D or Design Z)? If it is about a roadmap stage, check it against the roadmap instead.
+2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in "What I checked"). Which of the five tests does it affect, and does it conflict with the current design (Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP, or Reference Design A, Design B, Design X, Design Y, Design D or Design Z — or the held Auto-GINS-Open option in IIP-0085)? If it is about a roadmap stage, check it against the roadmap instead.
 3. Check it against the Idea Graveyard. Has this idea, or one very like it, already been ruled out or flagged as risky?
 4. Check the evidence. Do the cited papers and OpenIslet source passages exist, and do they say what the claim needs them to say? Do not trust any quote, number, or source passage you have not read yourself; mark anything unread as **unverified**. Look for evidence against the claim as hard as you look for evidence for it.
 5. Look for other ways it could fail in the design itself: biology, maths, physics, engineering and safety. Judge the blueprint, not how later lab or clinical stages would be run, unless the claim is about a roadmap stage: then judge it as a change to that stage.
@@ -126,7 +126,7 @@ Then do both of these, so I can use the review:
 (b) Also show the whole review inside one code block, so I can press Copy.`;
 
 /** Step 3: the prompt that writes the draft. The prompt for the fresh chat is made from the draft in step 4 (and by get_review_prompt). */
-export const draftPrompt = `I want to save an Islet Improvement Proposal (IIP) for OpenIslet, the open project to design a personalised, drug-free cure for type 1 diabetes.
+export const draftPrompt = `I want to save an Islet Improvement Proposal (IIP) for OpenIslet, the open project researching ways to replace insulin-producing cells in type 1 diabetes while aiming to avoid lifelong body-wide immune suppression (some Reference proposals still assume periodic targeted biologics).
 
 Write my IIP as a Markdown file called openislet-iip-[short-title].md. If you can create files, save it so I can download it. Also show the whole file inside one code block, so I can press Copy. Use exactly this structure and fill every section from our conversation. If something is missing, write "Not known". Never invent evidence, quotes or PubMed IDs.
 
@@ -135,9 +135,9 @@ Write my IIP as a Markdown file called openislet-iip-[short-title].md. If you ca
 **Claim in one sentence:** [What I am claiming]
 **In plain English:** [3 to 5 sentences a person with type 1 diabetes could follow]
 **Affects test:** [1 | 2A | 2B | 3 | 4 | 5 | None (a roadmap IIP), and why]
-**Affects design:** [Name the design(s): Open-S, Open-M, Open-C, Open-N, or a reference design (Design A, Design B, Design X, Design Y, Design D or Design Z). You can also name a design family or a roadmap stage.]
+**Affects design:** [Name the design(s): Open-S, Open-N, Open-C, Open-M, O-miR-Open, Arm-Z-Open-EP, or a Reference design (Design A, Design B, Design X, Design Y, Design D or Design Z). For the held Auto-GINS-Open proposal, cite the six-design IIP-0085 comparison. You can also name a design family or a roadmap stage.]
 ## Evidence
-- [Paper title, PubMed ID, and the exact quote, copied word for word]
+- [For a paper: title, PubMed ID or DOI where available, and exact quote if accessible. For a project file: pinned link, path and location. For a report: title, publisher and link. Never invent identifiers or quotes.]
 ## What I propose changing
 [The specific change to the blueprint or a roadmap stage, or the new Idea Graveyard entry]
 ## How this could be wrong
@@ -163,13 +163,13 @@ AI tools used (skip this if my files already say): draft [model and effort]; rev
 
 Optional credit details (leave blank to skip): display name [ ]; ORCID iD [ ]; X handle [ ].
 
-First check my review. Only submit if its verdict is Supported or Partly supported. If it is not, tell me why and do not submit.
+First check both files with check_draft. Only submit if the review's verdict is Supported or Partly supported (and tell me clearly if the reviewer recommended No).
 
-I agree that my IIP and its review will be published openly under CC BY 4.0, credited to the GitHub account I sign in with.
+Before calling submit_proposal, show me the draft, review, any attached lab results, GitHub credit and optional details that would become public under CC BY 4.0, and ask me to confirm. If I am already signed in, submit_proposal can publish immediately; otherwise, give me the private link to the pre-filled OpenIslet form.
 
 Lead me through it: tell me what you are doing at each step, ask me for anything that is missing one question at a time, and tell me what to expect when GitHub asks me to sign in (I may need to create a free GitHub account there).
 
-When it is done, give me the link to my public submission. If I am not signed in to GitHub through you, give me the link to the pre-filled OpenIslet form instead.`;
+When it is done, give me the link to my public submission or the private form link.`;
 
 /** Example opening line of the drafted file, shown as a picture of what to expect. */
 export const draftPreview = [

@@ -430,7 +430,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
           <p>
             If your lab has models more capable than anything public, point them at the blueprint, privately and on your own computers,
             and share only what they find. We never see your model, prompts or keys, and you choose how the model is named, even
-            “unreleased model”. Every result is public, checked and credited to you.
+            “Unreleased model”. Check the public preview before sharing; we publish every decision and credit accepted improvements to the blueprint.
           </p>
           <a class="btn btn--outline-light btn--lg" href={`${startHref}?path=lab#step-1`}>The AI lab guide</a>
         </article>
@@ -457,7 +457,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
           <h3>Your name goes in the version</h3>
           <p>
             If your IIP improved the blueprint, the changelog credits you, and so does the next locked version, the one labs test and cite.
-            <a href={social.x.url} rel="noopener">{social.x.handle}</a> posts it on X too, whether it came from a person or an AI lab.
+            Accepted, credited contributions are shared on <a href={social.x.url} rel="noopener">{social.x.handle}</a> too, whether they came from a person or an AI lab.
           </p>
         </article>
         <article class="how">
@@ -528,7 +528,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                 </span>
                 <dl class="criteria__body">
                   <dt>Shield <span class="mono">2 cells painted</span></dt>
-                  <dd>Substantive change to a blueprint protocol, quantitative parameter, or safety check; a red-team catch exposing a real flaw in an active blueprint component; or an independently verified shift of <strong>&lt; 3 percentage points</strong> in the audited computational odds in either direction.</dd>
+                  <dd>Substantive change to a blueprint protocol, quantitative parameter, or safety check; a critical flaw catch exposing a real weakness in an active blueprint component; or an independently verified shift of <strong>&lt; 3 percentage points</strong> in the audited computational odds in either direction.</dd>
                 </dl>
               </div>
               <div class="criteria__card criteria__card--catalyst">
@@ -537,7 +537,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                 </span>
                 <dl class="criteria__body">
                   <dt>Catalyst <span class="mono">3 cells painted</span></dt>
-                  <dd>An independently verified, folded-in shift of <strong>≥ 3 percentage points</strong> in the audited computational odds <strong>in either direction</strong> (improving the odds <em>or</em> proving they were over-optimistic) — or an explicit <strong>Key change</strong> that introduces or retires a candidate design arm, closes a major Open Question, or uncovers a critical failure mode requiring a new mandatory Stage-0 kill-gate. Odds shifts count only after independent model verification, never self-reported claims.</dd>
+                  <dd>An independently verified, folded-in shift of <strong>≥ 3 percentage points</strong> in the audited computational odds <strong>in either direction</strong> (improving the odds <em>or</em> proving they were over-optimistic) — or an explicit <strong>Key change</strong> that introduces or retires a candidate design, closes a major Open Question, or uncovers a critical failure mode requiring a new mandatory Stage-0 stopping check (kill-gate) before lab work can continue. Odds shifts count only after independent model verification, never self-reported claims.</dd>
                 </dl>
               </div>
             </div>

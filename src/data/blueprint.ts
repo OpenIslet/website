@@ -372,10 +372,10 @@ export const scenarios: Scenario[] = [...named, designX];
 const designYStaged: StagedScenario = {
   id: 'Y',
   name: 'Design Y',
-  summary: 'Active Wave-6/Mega-Wave universal build (ISLET1_DESIGN_Y_V3): 5 edited loci, SafeCell-2.0 dual switches, mini-FH complement shield and Route 3P',
-  headline: 'Design Y: hardened universal build and removable drug-free pouch',
+  summary: 'Current staged Reference universal proposal: 5 edited loci, SafeCell-2.0 dual switches, mini-FH complement shield and Route 3P / 4',
+  headline: 'Design Y: hardened universal proposal and removable drug-free pouch',
   stagedNotice:
-    'Design Y (ISLET1_DESIGN_Y_V3) is an unmeasured Wave-6/Mega-Wave Stage-0 research concept evaluated in the exact 2²⁴ six-design odds below rather than the 2,160-design grid. The archived v0.8.0 Design Y-FullStack v2 (hTMPK) FASTA under Get the data is a legacy comparator only (hTMPK retired on Wave-6+ arms by IIP-0055 / GY-033).',
+    'Design Y is an untested Stage-0 Reference research proposal evaluated in the exact 2²⁴ six-design odds below rather than the 2,160-design grid. The archived v0.8.0 Design Y-FullStack v2 (hTMPK) FASTA under Get the data is a legacy comparator only (hTMPK retired by IIP-0055 / GY-033).',
   aim: 'An off-the-shelf universal concept pairing HLA-E/CD47 and prospective viral-entry-sparing mini-FH/CD59 complement shields with SafeCell-2.0 dual safety switches on separate chromosomes and a drug-free linear polymer-brush Route 3P pouch (or Route 4).',
   risk: 'Five edited loci (four knock-ins) remain unmeasured in stem-cell islets, prospective TM-mini-FH-mono-v2 + CD59 viral-entry safety awaits Gate 0V qualification, and Route 3P/4 vascularization and ≤ 3.5 µm linear polymer-brush durability remain unmeasured.',
   rows: [
@@ -399,7 +399,7 @@ const designYStaged: StagedScenario = {
         { label: 'CD47', sub: 'macrophage shield', kind: 'cds', grow: 2.1 },
       ],
       notes: [
-        'Active Wave-6/Mega-Wave Design Y (ISLET1_DESIGN_Y_V3) replaces the earlier v0.8.0 11-unit B2M landing-pad comparator (archived legacy comparator only) with five consolidated loci across separate chromosomes.',
+        'The current Design Y proposal replaces the earlier v0.8.0 11-unit B2M landing-pad comparator (archived legacy comparator only) with five consolidated loci across separate chromosomes.',
         'The aim is to remove endogenous classical HLA class I. Parent 2021 retained HLA-A2 in one strategy. Some non-classical proteins such as CD1d can persist in other tissues. Surface levels here remain unverified (Gate 38 and GY-009).',
       ],
       pmids: ['38508139', '37156915', '28504668', '37264229', '34407395'],
@@ -434,7 +434,7 @@ const designYStaged: StagedScenario = {
       ],
       notes: [
         'Prospective viral-entry-sparing dual-axis complement shield (TM-mini-FH-mono-v2 + CD59; zero CD46_WT/CD55 overexpression; Gate 34 / IIP-0055) stays unqualified pending Stage-0 Gate 0V viral and functional assays.',
-        'Active Mega-Wave Design Y retires INS-L82I and GATE-40 local pirfenidone (IIP-0072 / DEC-154 / GY-040), pairing Route 3P instead with the drug-free ≤ 3.5 µm non-crosslinked linear zwitterionic polymer brush.',
+        'The current Design Y proposal retires INS-L82I and GATE-40 local pirfenidone (IIP-0072 / DEC-154 / GY-040), pairing Route 3P instead with the drug-free ≤ 3.5 µm non-crosslinked linear zwitterionic polymer brush.',
       ],
       pmids: ['19503104', '23616575', '37306457', '35666870', '17490628', '32923626'],
     },
@@ -466,7 +466,7 @@ const designYStaged: StagedScenario = {
       ],
       notes: [
         'Places an orthogonal dividing-cell backup switch (B2M−/− CDK1::HSV-TK) on chromosome 10, physically separate from TBP::iCasp9 on chromosome 6.',
-        'Replaces legacy v0.8.0 CLYBL hTMPK-F105Y/AZT (explicitly retired as a LEGACY_V080_COMPARATOR_ONLY archived comparator by IIP-0055 / GY-033 and forbidden on Wave-6+ arms).',
+        'Replaces legacy v0.8.0 CLYBL hTMPK-F105Y/AZT (explicitly retired as an archived comparator by IIP-0055 / GY-033 and forbidden on active six-design proposals).',
       ],
       pmids: ['30429614', '39696686'],
     },
@@ -476,10 +476,10 @@ const designYStaged: StagedScenario = {
 const designD1Staged: StagedScenario = {
   id: 'D1',
   name: 'Design D',
-  summary: 'Active Wave-6/Mega-Wave patient-derived build (ISLET1_DESIGN_D1B_LEAN_K2): native self-HLA kept, 2 edited loci (K=2, B=0) and Route 4 / Route 3P',
+  summary: 'Current staged Reference patient-derived proposal: native self-HLA kept, 2 edited loci and Route 4 / Route 3P',
   headline: 'Design D: patient-derived cells with minimal edits and omental or pouch delivery',
   stagedNotice:
-    'Design D (ISLET1_DESIGN_D1B_LEAN_K2, distinct from open-track Open-S) is an unmeasured Wave-6/Mega-Wave Stage-0 research concept evaluated in the exact 2²⁴ six-design odds below rather than the 2,160-design grid. The archived v0.8.0 Autologous D1b-Auto-C v2 (hTMPK) FASTA under Get the data is a legacy comparator only (hTMPK, ACTB::huEGFRt and INS-L82I retired).',
+    'Design D (distinct from Open-S) is an untested Stage-0 Reference research proposal evaluated in the exact 2²⁴ six-design odds below rather than the 2,160-design grid. The archived v0.8.0 Autologous D1b-Auto-C v2 (hTMPK) FASTA under Get the data is a legacy comparator only (hTMPK, ACTB::huEGFRt and INS-L82I retired).',
   aim: 'Patients with strong pre-existing donor antibodies who could reject universal donor cells: starting from the patient’s own cells preserves native self-HLA intact (K=2, B=0) while adding inflammation-triggered autoimmune shields and a single-layer safety switch.',
   risk: 'Making personalized cells for each patient is slower and harder to standardize than one off-the-shelf bank; autologous cells still face autoimmune attack without added shields, and Route 4 omental fold-back / Route 3P linear polymer-brush delivery remain unmeasured (H2 = 0.92 held fixed).',
   rows: [
@@ -500,7 +500,7 @@ const designD1Staged: StagedScenario = {
         { label: 'Self HLA-II', sub: 'patient copies kept', kind: 'keep', grow: 2.2 },
       ],
       notes: [
-        'Active Wave-6/Mega-Wave Design D (ISLET1_DESIGN_D1B_LEAN_K2) slims the autologous build to just two knock-in loci (K=2, B=0), keeping native self-HLA and autologous complement homeostasis intact rather than editing HLA-A/B/CIITA.',
+        'The current Design D proposal slims the patient-derived design to just two knock-in loci, keeping native self-HLA and natural complement protection intact rather than editing HLA-A/B/CIITA.',
         'Starting stem cells are screened by whole-genome and mitochondrial sequencing before editing, and INS-L82I is retired from active Track 1 paths under IIP-0072 / DEC-154.',
       ],
       pmids: ['35953586', '31427818', '41999746'],
@@ -534,7 +534,7 @@ const designD1Staged: StagedScenario = {
       ],
       notes: [
         'Uses a single-layer ACTB::iCasp8 safety switch (not dual-switch) subject to whole-graft 5-lineage Gate 0V qualification (GY-030) and the OQ-012 safety bound.',
-        'Replaces the retired legacy v0.8.0 Autologous D1b-Auto-C v2 architecture (hTMPK-F105Y/AZT and ACTB::huEGFRt both retired on Wave-6+ arms by IIP-0055 / GY-033; v0.8.0 FASTA archived as legacy comparator only).',
+        'Replaces the retired legacy v0.8.0 Autologous D1b-Auto-C v2 architecture (hTMPK-F105Y/AZT and ACTB::huEGFRt both retired on active six-design proposals by IIP-0055 / GY-033; v0.8.0 FASTA archived as legacy comparator only).',
       ],
       pmids: ['12031968', '22047558'],
     },

@@ -16,10 +16,16 @@ const read = (rel) => readFileSync(join(root, rel), 'utf8');
 const readJson = (rel) => JSON.parse(read(rel));
 
 const BANNED_PUBLIC_JARGON = [
+  /\bOpen80\b/i,
+  /\bWS7\b/i,
   /\bBooking A\b/i,
+  /\bMega-Wave\b/i,
   /\bDelta K\b|ΔK\s*=/i,
   /\bp_hold\b/i,
   /\bp5b\s*=/i,
+  /\bphi_inc\b/i,
+  /\bAUDIT-REF\b/,
+  /\bAstra §2\.7\b/i,
   /\bMW-C5[ab]?\b/i,
   /\bISLET1_DESIGN_/i,
   /\bT2C-3\b|\bnoFTO13\b/i,
@@ -33,6 +39,7 @@ const BANNED_PUBLIC_JARGON = [
   /\b(?:2,304|3,072|768)-state\b/i,
   /\bscripts\/verify_[a-z0-9_]+\.py\b/i,
   /\bCheck D-[12]\b/i,
+  /\bred-team\b/i,
 ];
 
 function stripTagsAndExprs(html) {
@@ -141,7 +148,7 @@ test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain En
   const astro = read('src/components/OpenTrack.astro');
   const markup = astro.slice(0, astro.indexOf('<style>'));
   assert.ok(!/\b\d{2}(?:\.\d{2})?\s*%/.test(markup), 'OpenTrack.astro must pull percentages from successProbability.ts instead of typing them inline');
-  assert.ok(!/\bpre-G48-08\b|\bc1_psc\b/.test(markup), 'OpenTrack.astro must not leak internal audit tags (pre-G48-08, c1_psc)');
+  assert.ok(!/\bpre-G48-08\b|\bc1_psc\b|\bClass[- ]0\b/i.test(markup), 'OpenTrack.astro must not leak internal audit tags (pre-G48-08, c1_psc, Class 0)');
 
   const heroTitleMatch = /<div class="ot-herotitle">[\s\S]*?<p class="ot-k">([\s\S]*?)<\/p>/.exec(markup);
   assert.ok(heroTitleMatch, 'expected .ot-herotitle .ot-k in OpenTrack.astro');
@@ -190,6 +197,38 @@ test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain En
   swapChoices.forEach((m, i) => {
     assertPlainEnglish(`openTrack.ts swap #${i + 1}`, m[1], 200);
   });
+});
+
+test('Blueprint Reference staged cards, download titles, technical sources, and badge kit stay free of banned public jargon', () => {
+  const bp = read('src/data/blueprint.ts');
+  const yBlock = bp.slice(bp.indexOf('const designYStaged'), bp.indexOf('const designZStaged'));
+  for (const re of [/\bMega-Wave\b/i, /\bWave-6\b/i, /\bISLET1_DESIGN_/i, /\bOpen80\b/i]) {
+    assert.ok(!re.test(yBlock), `src/data/blueprint.ts Design Y/D staged cards leak ${re}`);
+  }
+  const assets = readJson('src/data/assets.json');
+  const assetJargon = BANNED_PUBLIC_JARGON.filter((re) => !String(re).includes('verify_'));
+  const walkAssets = (node) => {
+    if (Array.isArray(node)) return node.forEach(walkAssets);
+    if (node && typeof node === 'object') {
+      for (const k of ['title', 'what', 'label', 'summary']) {
+        if (typeof node[k] === 'string') {
+          for (const re of assetJargon) {
+            assert.ok(!re.test(node[k]), `assets.json ${k} leaks ${re}: ${node[k]}`);
+          }
+        }
+      }
+      Object.values(node).forEach(walkAssets);
+    }
+  };
+  walkAssets(assets);
+  const techSources = readJson('src/data/technical-sources.json');
+  for (const row of techSources) {
+    for (const re of BANNED_PUBLIC_JARGON) {
+      assert.ok(!re.test(row.part), `technical-sources.json part leaks ${re}: ${row.part}`);
+    }
+  }
+  const badgeKit = read('src/data/badgeKit/kit.js');
+  assert.doesNotMatch(badgeKit, /\bred-team\b/i, 'badgeKit/kit.js must not use internal "red-team" jargon');
 });
 
 test('Open comparisons separate the central and stricter settings and identify staged follow-ons', () => {

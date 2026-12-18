@@ -129,7 +129,7 @@ const firstSentence = (s: string) => {
       <div class="grid more" style="--min: 24rem; --gap: 2rem 3rem">
         <div class="fact">
           <h2>Check a whole design against this list</h2>
-          <p>Once your AI has the blueprint, its exact rule checker tests any candidate design against all {gridRuleCount} combinatorial-grid rules (GY-001 to GY-010) at once, while the {offGridRuleCount} off-grid Stage-0 guardrails are returned for separate design-specific review. Paste this, and describe your design.</p>
+          <p>When connected via the OpenIslet MCP connector, the rule checker tests a candidate design against all {gridRuleCount} grid rules (GY-001 to GY-010) at once and returns relevant off-grid Stage-0 guardrails ({offGridRuleCount} rules) for separate design-specific review; in a plain chat without MCP, your AI checks against the pasted starter pack. Paste this prompt and describe your design.</p>
           <CopyBox label="Prompt" text={checkPrompt} />
           <a class="textlink" href={`${startHref}#step-1`}>Give your AI the blueprint first →</a>
         </div>

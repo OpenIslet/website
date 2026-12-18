@@ -53,7 +53,7 @@ try {
     old.gatekeeper_blind_review_prompt_template = promptsMod.reviewTemplate;
   }
   // GitHub is the only sign-in. The contract is docs/connector/QUEUE-API.md.
-  old.authentication_transport = 'Reading needs no sign-in. submit_proposal signed in through GitHub (OAuth 2.1 with PKCE; the token travels only in the HTTP Authorization: Bearer header, never in tool arguments) posts the Islet Improvement Proposal (IIP) straight away. Without a token it stages the checked draft and returns a one-click link to the pre-filled form at https://openislet.org/submit. GitHub is the only sign-in. ORCID iD, X handle and a display name are optional text fields, shown as typed and never as verified (docs/connector/QUEUE-API.md).';
+  old.authentication_transport = 'Reading needs no sign-in. submit_proposal signed in through GitHub (OAuth 2.1 with PKCE; the token travels only in the HTTP Authorization: Bearer header, never in tool arguments) posts the Islet Improvement Proposal (IIP) straight away. Without a token it stages the checked draft and returns a one-click link to the pre-filled form at https://openislet.org/submit. GitHub is the only sign-in. Optional display name, ORCID iD and X handle supplied through MCP are self-reported; on the web form, contributors can verify control of their ORCID record separately (docs/connector/QUEUE-API.md).';
   if (old.stage1_lab_desk_and_layer_simulation_extension_schemas && typeof old.stage1_lab_desk_and_layer_simulation_extension_schemas === 'object') {
     old.stage1_lab_desk_and_layer_simulation_extension_schemas.note = `Input contracts for the blueprint repository's layer scripts and wet-lab ingestor. The connector does not serve them; its ${old.tools.length} tools are listed above.`;
   }

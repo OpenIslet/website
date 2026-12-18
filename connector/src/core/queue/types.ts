@@ -80,6 +80,7 @@ export interface StagedOutput {
   review: string;
   ai_tools: AiTools;
   contributor: Contributor;
+  wetlab: WetlabEmpiricalReadouts | null;
   expires_at: string;
 }
 

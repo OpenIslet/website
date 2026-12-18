@@ -72,7 +72,7 @@ const reference = Astro.props.reference === true;
 >
   <PageBanner label="Stage 0" title="The Islet-1 blueprint" seed={24}>
     <Fragment slot="label"><a href="/checks">Stage 0</a> · Computer designs awaiting lab tests</Fragment>
-    A plan to replace insulin-producing cells in type 1 diabetes without anti-rejection drugs.
+    A pre-lab research blueprint for replacing insulin-producing cells in type 1 diabetes while aiming to avoid lifelong body-wide anti-rejection drugs.
     <BlueprintArt slot="art" />
     <div class="trackswitch" slot="actions">
         <nav class="trackbar" aria-label="Blueprint design families">
@@ -187,7 +187,7 @@ const reference = Astro.props.reference === true;
 
             <div class="grid" style="--min: 18.75rem; --gap: 1.5rem; margin-top: 1.75rem">
               <div class="fact">
-                <p class="kicker">Best for</p>
+                <p class="kicker">What this design aims to do</p>
                 <p class="pretty">{s.aim}</p>
               </div>
               <div class="fact fact--warn">
@@ -338,7 +338,7 @@ const reference = Astro.props.reference === true;
             {
               s.stagedNotice && (
                 <div class="stagednote">
-                  <p class="stagednote__k">{s.id === 'open-m' ? 'Regional fallback · outside both the WS7 and Open80 scores' : 'Follow-on open design · staged pending lab checks'}</p>
+                  <p class="stagednote__k">{s.id === 'open-m' ? 'Regional fallback · outside the six-design and earlier five-design odds models' : 'Follow-on Open proposal · awaiting donor or cell-bank checks'}</p>
                   <p class="pretty">{s.stagedNotice}</p>
                 </div>
               )
@@ -348,7 +348,7 @@ const reference = Astro.props.reference === true;
 
             <div class="grid" style="--min: 18.75rem; --gap: 1.5rem; margin-top: 1.75rem">
               <div class="fact">
-                <p class="kicker">Best for</p>
+                <p class="kicker">What this design aims to do</p>
                 <p class="pretty">{s.aim}</p>
                 <a class="textlink" href={`#${s.specAnchor}`} data-spec={s.specAnchor}>Read {s.shortLabel} in the specification →</a>
               </div>
@@ -776,7 +776,8 @@ npm run build</pre>
   });
 
   // Route legacy ?track=... links and track-exclusive bare hashes cleanly without ever hijacking shared #spec* anchors.
-  const REF_ONLY_HASHES = new Set(['designs', 'odds', 'edits', 'reference-comparison']);
+  // #odds stays on /blueprint (Open-first, scrolling to #open-odds) while /blueprint/reference#odds stays on Reference.
+  const REF_ONLY_HASHES = new Set(['designs', 'edits', 'reference-comparison']);
   const OPEN_ONLY_HASHES = new Set([
     'open-s', 'open-n', 'open-c', 'open-m', 'open-mir', 'open-z',
     'd-open', 'd-open-v2', 'open-self',
@@ -791,6 +792,12 @@ npm run build</pre>
     const track = url.searchParams.get('track');
     const onReference = url.pathname.replace(/\/$/, '') === '/blueprint/reference';
     const chapter = url.hash.slice(1).toLowerCase();
+    if (!onReference && chapter === 'odds') {
+      url.hash = 'open-odds';
+      history.replaceState(null, '', url.pathname + url.search + url.hash);
+      document.getElementById('open-odds')?.scrollIntoView();
+      return;
+    }
     if (track === 'open' && ['designs', 'odds', 'edits'].includes(chapter)) {
       url.hash = `open-${chapter}`;
     }

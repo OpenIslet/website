@@ -31,7 +31,8 @@ export const gates: Gate[] = [
     ask: 'Do the cells release insulin in the right amount when blood sugar rises, and stop quickly when it falls?',
     explain: [
       'A healthy pancreas gives a quick burst of insulin when sugar rises, then a steady supply, and shuts off fast when sugar drops. The new cells have to do the same, or blood sugar swings too high or too low.',
-      'That means growing the right mix of mature cells (about 60% beta, 30% alpha and 10% delta, matured in ALK5i-free Stage-7 culture with washed ZM447439 and checked on two-clock, two-pulse glucose challenges with adult-islet controls and inert-tracer alignment, with beta-rich 70:20:10 mixes gated on measured per-beta insulin output and preserved glucagon response) in small clusters, so every cell gets oxygen and can sense sugar. Insulin should stop within about 3 minutes of sugar falling.',
+      'Small clusters need several kinds of islet cells working together (about 60% beta, 30% alpha and 10% delta) so every cell gets oxygen, releases insulin when sugar rises, and shuts off within about 3 minutes of sugar falling.',
+      'Technical detail for researchers: matured in ALK5i-free Stage-7 culture with washed ZM447439 (GY-024) and checked on two-clock, two-pulse glucose challenges with adult-islet controls and inert-tracer alignment (beta-rich 70:20:10 mixes gated on measured per-beta insulin output and preserved glucagon response).',
     ],
   },
   {
@@ -64,7 +65,7 @@ export const gates: Gate[] = [
     ask: 'In the first hours, are the cells protected from natural killer cells, macrophages, and the clotting and inflammation that blood contact can trigger?',
     explain: [
       'Cells that have lost their ID flags can look suspicious. Natural killer cells check for those flags, antibodies can still flag cells for CD16+ killer immune cells even when complement is quiet, and macrophages eat cells that don’t carry a “don’t eat me” signal. Blood contact can also set off clotting and inflammation.',
-      'So the cells are designed to carry two protective signals from the very first hour: HLA-E, which calms natural killer cells, and CD47, which tells macrophages to leave them alone—to be tested in Stage 0 alongside paired intact-and-depleted serum antibody-killer checks from hour zero.',
+      'One example is Reference Design A, which proposes two protective signals from the very first hour: HLA-E (to calm natural killer cells) and CD47 (a “don’t eat me” signal for macrophages). Other designs—including the Open designs—use different approaches; all still need Stage-0 testing alongside paired intact-and-depleted serum antibody-killer checks from hour zero.',
     ],
   },
   {
@@ -75,7 +76,7 @@ export const gates: Gate[] = [
     ask: 'Can the cells survive inflammation, killer-cell toxins, insulin-making stress and low oxygen, without dying or losing their identity?',
     explain: [
       'Even when nothing attacks them directly, an inflamed graft can kill beta cells, build up toxic IAPP amyloid clumps over weeks, or make cells forget how to make insulin. Killer cells also fire a toxin, granzyme B, into their targets.',
-      'An edit at the CXCL10 gene (a gene that switches on during inflammation) is designed to make the cells switch on two protections only when inflammation appears: SERPINB9, which should block granzyme B, and PD-L1, a “back off” signal for T cells—paired with resting and inflamed RNA start-site checks (plus retained AAV-ITR RNA checks) and 72-hour, Day-28 and Day-84 amyloid checks alongside viable beta-cell mass.',
+      'As one example, Reference Design A proposes an edit at the CXCL10 gene (which switches on during inflammation) to trigger two protections only when inflammation appears: SERPINB9 (to block granzyme B) and PD-L1 (a “back off” signal for T cells). Other designs use different local calming signals; all require resting and inflamed RNA checks (plus retained AAV-ITR RNA checks) and 72-hour, Day-28 and Day-84 amyloid checks alongside viable beta-cell mass.',
     ],
   },
   {

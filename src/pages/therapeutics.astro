@@ -290,7 +290,7 @@ const byStage = [...programs].sort((a, b) => guide[a.id].order - guide[b.id].ord
           <summary>About the seven models and offline viewer</summary>
           <p>The interactive atlas runs in your browser using WebGL. For offline use, <a href="#offline-viewer">save both viewer files</a> in the same folder.</p>
           <p class="pretty">
-            Rotate the predicted binding interfaces across both <span class="nobr">Islet-SHIELD</span> cocktail components (<span class="mono">QF09_pI2</span> on <span class="mono">DQ2.5 + HIP11</span> and <span class="mono">IsletSHIELD_Comp2_T006</span> on <span class="mono">DQ8 + native InsB:9–23</span>), inspect covalent 5-sugar glycans on CD49a, and compare primary leads directly against falsified parents (<span class="mono">QF07</span>, <span class="mono">QF09</span>, and <span class="mono">t003_seq3</span>). Every status badge is derived programmatically from locked Tier-1 audit JSONs.
+            Rotate the predicted binding interfaces across both <span class="nobr">Islet-SHIELD</span> cocktail components (<span class="mono">QF09_pI2</span> on <span class="mono">DQ2.5 + HIP11</span> and <span class="mono">IsletSHIELD_Comp2_T006</span> on <span class="mono">DQ8 + native InsB:9–23</span>), inspect covalent 5-sugar glycans on CD49a, and compare current proposals with earlier versions that missed computer checks (<span class="mono">QF07</span>, <span class="mono">QF09</span>, and <span class="mono">t003_seq3</span>). These are predicted shapes; every status badge comes from the published computer test JSON files.
           </p>
         </details>
       </div>
@@ -700,7 +700,7 @@ const byStage = [...programs].sort((a, b) => guide[a.id].order - guide[b.id].ord
     <div class="container">
       <h2 class="h2">What would a lab need to check?</h2>
       <p class="lead th-lead">
-        Computational models can rule out obvious traps, but only bench assays prove whether a protein folds, binds its target, and spares healthy tissue. Each program ships with a minimal go/no-go falsification protocol any immunology or protein-engineering lab can run.
+        These computer models leave three open questions: could the proposed tools sort cells, reduce clotting, or mask an immune signal? The proposed lab checks test parts of those questions first; safety in healthy tissue and in people would still need separate later studies.
       </p>
 
       <div class="questions">

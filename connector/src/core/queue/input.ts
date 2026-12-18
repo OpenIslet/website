@@ -101,6 +101,11 @@ export function parseBegin(body: Body): Parsed<BeginInput> {
     if (typeof body.staged_id !== 'string' || body.staged_id.length > 100) return bad('"staged_id" is not valid.', 'staged_id');
     staged = body.staged_id;
   }
+  let dropWetlab: boolean | undefined;
+  if (body.drop_wetlab !== undefined && body.drop_wetlab !== null) {
+    if (typeof body.drop_wetlab !== 'boolean') return bad('"drop_wetlab" should be true or false.', 'drop_wetlab');
+    dropWetlab = body.drop_wetlab;
+  }
   return {
     ok: true,
     value: {
@@ -112,6 +117,7 @@ export function parseBegin(body: Body): Parsed<BeginInput> {
       contributor: body.contributor,
       binding_hash: hash.value,
       ...(orcidProof !== undefined ? { orcid_proof: orcidProof } : {}),
+      ...(dropWetlab !== undefined ? { drop_wetlab: dropWetlab } : {}),
     },
   };
 }

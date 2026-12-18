@@ -151,10 +151,11 @@ const topics = [
           <ul>
             <li>We use your <strong>email address</strong> only to reply. We don’t share it, and we don’t publish your message or your name without asking you first.</li>
             <li>The <strong>Start here guide</strong> saves your progress only in your browser.</li>
-            {live && <li>The optional <strong>“Check my files”</strong> button sends both files to our server to be checked. It posts nothing.</li>}
+            {live && <li>The optional <strong>“Check my files”</strong> button sends both files and any AI model details you entered to our server to be checked. It publishes nothing.</li>}
+            <li>This browser tab can temporarily restore your form text if you refresh or return via the Back button; clear the boxes or close the tab if you use a shared computer.</li>
             <li>If you <strong>submit an Islet Improvement Proposal (IIP)</strong>, the form sends it to the OpenIslet connector (mcp.openislet.org) and takes you to GitHub to sign in. Our server holds your draft for up to 24 hours while you sign in. If you don’t finish, we delete it.</li>
             <li>When you <strong>sign in with GitHub</strong>, we see only your public profile. We ask for no email address and no access to your repositories.</li>
-            <li>With your consent, <strong>everything you submit is public</strong> under CC BY 4.0, credited to your GitHub name. A name, ORCID iD or X handle is added only if you type one in, and we show it as you typed it, without checking it{orcidVerify ? ', unless you choose to verify your ORCID iD with ORCID' : ''}.</li>
+            <li>With your consent, <strong>everything you submit is public</strong> under CC BY 4.0, credited to your GitHub name. Any optional display name, ORCID iD, X handle, AI model details, or assistant-attached lab results shown in the form will be published unless you clear or remove them; we check formatting (and link valid entries), and an ORCID iD is marked verified only if you choose to verify it with ORCID.</li>
           </ul>
         </section>
       </div>

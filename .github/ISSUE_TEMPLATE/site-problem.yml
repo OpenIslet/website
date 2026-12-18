@@ -11,7 +11,7 @@ body:
     id: page
     attributes:
       label: Which page?
-      description: The address, for example https://openislet.org/start
+      description: Share the page name or a public address such as https://openislet.org/start. Remove personal details, sign-in codes, and private submission links from the address and any screenshot.
     validations:
       required: true
   - type: textarea

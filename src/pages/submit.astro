@@ -52,7 +52,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
       <fieldset id="submit-fields" class="fields" disabled>
       <section class="box" aria-labelledby="h-draft">
         <h2 id="h-draft">1. Your draft</h2>
-        <p class="hint" id="draft-hint">What your AI wrote in step 3. Paste it here (the whole reply is fine: we keep just the draft), or upload the file openislet-iip-….md.</p>
+        <p class="hint" id="draft-hint">Paste only the draft from step 3, or upload the file openislet-iip-….md. Check both boxes for extra chat text or private details before sending.</p>
         <label class="field" for="draft"><span class="sr-only">Your draft</span></label>
         <textarea id="draft" name="draft" rows="6" spellcheck="false" aria-describedby="draft-hint draft-count" autocomplete="off"></textarea>
         <div class="row2">
@@ -76,7 +76,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
 
       <section class="box" aria-labelledby="h-credit">
         <h2 id="h-credit">3. Your credit <span class="opt">All optional</span></h2>
-        <p class="hint">Your GitHub name is always shown. Anything you add here is shown exactly as you typed it. We check only its format (an ORCID iD must pass its check digit), not that it is yours{orcidVerify ? ', unless you press “Verify my ORCID iD”' : ''}.</p>
+        <p class="hint">Your GitHub name is always shown. Check any extra details already filled in and clear any you want to leave out. We check the format (an ORCID iD must pass its check digit) and link valid entries; an ORCID iD is marked verified only{orcidVerify ? ' if you press “Verify my ORCID iD”' : ' after verification'}.</p>
         <div class="grid3">
           <div>
             <label for="name">Display name</label>
@@ -109,6 +109,16 @@ const live = connectorStatus === 'live' || submissionsOpen;
         </details>
       </section>
 
+      <section class="box" id="wetlab-box" aria-labelledby="h-wetlab" hidden>
+        <h2 id="h-wetlab">Attached lab results <span class="opt">Will be published too</span></h2>
+        <p class="notice notice--warn"><strong>These lab measurements were attached by your AI assistant and will be published publicly on GitHub with your IIP.</strong> Check every value and label below, or remove them before submitting.</p>
+        <pre class="wetlab-preview" id="wetlab-preview"></pre>
+        <div class="row2">
+          <button type="button" class="btn btn--quiet" id="wetlab-remove">Remove lab results from this submission</button>
+          <span class="livenote" id="wetlab-note" aria-live="polite" hidden></span>
+        </div>
+      </section>
+
       <section class="box" aria-labelledby="h-agree">
         <h2 id="h-agree">4. Agree, then sign in</h2>
         <p class="notice notice--warn" id="public-warning">
@@ -118,7 +128,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
         </p>
         <label class="agree" for="consent">
           <input id="consent" name="consent" type="checkbox" required autocomplete="off" />
-          <span>I agree that my IIP and its review will be published openly under CC BY 4.0, credited to the GitHub account I sign in with.</span>
+          <span id="consent-label">I agree that my IIP and its review will be published openly under CC BY 4.0, credited to the GitHub account I sign in with.</span>
         </label>
 
         <ul class="ready" id="ready" aria-label="Before you press the button">
@@ -136,6 +146,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
           <button type="button" id="check-btn" class="btn btn--quiet btn--lg">Check my files (optional)</button>
           <button type="submit" id="go-btn" class="btn btn--primary btn--lg" disabled aria-disabled={submissionsOpen ? 'false' : 'true'}>Continue with GitHub &amp; Submit</button>
         </div>
+        {live && <p class="hint" id="check-transfer-note">“Check my files” sends both files and any AI model details you entered to OpenIslet for checks. It publishes nothing.</p>}
 
         <ol class="next">
           <li><strong>We check your files again</strong> on our server, in case anything changed.</li>
@@ -155,7 +166,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
 </Layout>
 
 <script>
-  import { quickCheck, draftProblems, reviewProblems, draftTitle, verdictOf, whatIsThis, tidy, callApi, explain, sha256Hex, newSecret, store, shared, orcidClean, bindingKey, stateOf, STORAGE_BLOCKED, STAGED_KEY, MAX_TEXT, sizeOf, splitFiles, remember, remembered, forgetIfPosted, keptOrcidProof, clearOrcidBindings, orcidAuthorizeOk, orcidBindingKey, ORCID_PROOF_KEY, ORCID_FRESH_KEY, FORM_STAGED_KEY, type Problem, type Saved } from '../scripts/submit';
+  import { quickCheck, draftProblems, reviewProblems, draftTitle, verdictOf, recommendationOf, whatIsThis, tidy, callApi, explain, sha256Hex, newSecret, store, shared, orcidClean, bindingKey, stateOf, STORAGE_BLOCKED, STAGED_KEY, MAX_TEXT, sizeOf, splitFiles, remember, remembered, forgetIfPosted, keptOrcidProof, clearOrcidBindings, orcidAuthorizeOk, orcidBindingKey, ORCID_PROOF_KEY, ORCID_FRESH_KEY, FORM_STAGED_KEY, type Problem, type Saved } from '../scripts/submit';
 
   const form = document.getElementById('submit-form') as HTMLFormElement;
   const steps = [...document.querySelectorAll<HTMLAnchorElement>('.form-map ol a')];
@@ -188,9 +199,42 @@ const live = connectorStatus === 'live' || submissionsOpen;
   const status = el<HTMLElement>('status');
   const checkBtn = el<HTMLButtonElement>('check-btn');
   const goBtn = el<HTMLButtonElement>('go-btn');
+  const wetlabBox = el<HTMLElement>('wetlab-box');
+  const wetlabPreview = el<HTMLElement>('wetlab-preview');
+  const wetlabRemove = el<HTMLButtonElement>('wetlab-remove');
+  const wetlabNote = el<HTMLElement>('wetlab-note');
+  const consentLabel = el<HTMLElement>('consent-label');
   const fields: Record<Exclude<Problem['field'], 'none'>, HTMLElement> = { draft, review, consent, name: nameInput, orcid, x: xhandle };
 
   let stagedId: string | null = null;
+  let stagedWetlab: Record<string, unknown> | null = null;
+  let dropWetlab = false;
+
+  const paintWetlab = () => {
+    const active = stagedWetlab !== null && !dropWetlab;
+    wetlabBox.hidden = stagedWetlab === null;
+    wetlabPreview.hidden = !active;
+    wetlabRemove.hidden = !active;
+    if (active) {
+      wetlabPreview.textContent = JSON.stringify(stagedWetlab, null, 2);
+      wetlabNote.hidden = true;
+      consentLabel.textContent = 'I agree that my IIP, its review, and the attached lab results shown above will be published openly under CC BY 4.0, credited to the GitHub account I sign in with.';
+    } else if (stagedWetlab !== null && dropWetlab) {
+      wetlabNote.hidden = false;
+      wetlabNote.className = 'livenote livenote--ok';
+      wetlabNote.textContent = 'Attached lab results removed — they will not be sent or published.';
+      consentLabel.textContent = 'I agree that my IIP and its review will be published openly under CC BY 4.0, credited to the GitHub account I sign in with.';
+    } else {
+      consentLabel.textContent = 'I agree that my IIP and its review will be published openly under CC BY 4.0, credited to the GitHub account I sign in with.';
+    }
+  };
+  wetlabRemove.addEventListener('click', () => {
+    dropWetlab = true;
+    consent.checked = false;
+    formChanged();
+    paintWetlab();
+    refresh();
+  });
 
   const say = (text: string) => {
     status.textContent = text;
@@ -239,7 +283,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
     const c = tidy(box.value, want);
     if (c.text && c.changed) {
       box.value = c.text;
-      tidied.set(box, c.picked || c.trimmed ? `We kept just the ${want} from what you pasted.` : 'We tidied its formatting so it can be read.');
+      tidied.set(box, c.picked || c.trimmed ? `We found a ${want} in what you pasted. Check the end of the box for any extra lines or private details.` : 'We tidied its formatting so it can be read.');
     } else tidied.delete(box);
   }
   for (const box of [draft, review]) {
@@ -363,11 +407,11 @@ const live = connectorStatus === 'live' || submissionsOpen;
   const draftNote = el<HTMLElement>('draft-note');
   const reviewNote = el<HTMLElement>('review-note');
   const ready = Object.fromEntries(Array.from(document.querySelectorAll<HTMLElement>('#ready [data-ready]')).map((li) => [li.dataset.ready, li]));
-  type Mood = 'todo' | 'ok' | 'bad';
+  type Mood = 'todo' | 'ok' | 'warn' | 'bad';
   const setNote = (note: HTMLElement, mood: Mood, text: string) => {
     note.hidden = mood === 'todo' || !text;
     note.className = `livenote livenote--${mood}`;
-    note.dataset.mark = mood === 'ok' ? '✓' : mood === 'bad' ? '✕' : '';
+    note.dataset.mark = mood === 'ok' ? '✓' : mood === 'warn' ? '!' : mood === 'bad' ? '✕' : '';
     if (note.textContent !== text) note.textContent = text;
   };
   const setReady = (key: string, mood: Mood, text: string) => {
@@ -375,7 +419,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
     if (!li) return;
     li.hidden = false;
     li.className = `is-${mood}`;
-    (li.querySelector('.ready__mark') as HTMLElement).textContent = mood === 'ok' ? '✓' : mood === 'bad' ? '✕' : '';
+    (li.querySelector('.ready__mark') as HTMLElement).textContent = mood === 'ok' ? '✓' : mood === 'warn' ? '!' : mood === 'bad' ? '✕' : '';
     (li.querySelector('.ready__text') as HTMLElement).textContent = text;
   };
   const verdictWords = (v: string) => v.charAt(0).toUpperCase() + v.slice(1);
@@ -405,8 +449,14 @@ const live = connectorStatus === 'live' || submissionsOpen;
         setReady('review', 'bad', 'Fix your review');
       } else {
         const verdict = verdictWords(verdictOf(review.value) ?? 'supported');
-        setNote(reviewNote, 'ok', `The verdict reads “${verdict}”. That can go forward.${tidied.get(review) ? ` ${tidied.get(review)}` : ''}`);
-        setReady('review', 'ok', `Your review says ${verdict}`);
+        const rec = recommendationOf(review.value);
+        if (rec === 'no') {
+          setNote(reviewNote, 'warn', `The verdict reads “${verdict}”, but the reviewer recommended against submitting it. Read their reasons and resolve the objection before deciding whether to submit.${tidied.get(review) ? ` ${tidied.get(review)}` : ''}`);
+          setReady('review', 'warn', `Your review says ${verdict}, but recommends No — check before submitting`);
+        } else {
+          setNote(reviewNote, 'ok', `The verdict reads “${verdict}”. That meets the submission rule.${tidied.get(review) ? ` ${tidied.get(review)}` : ''}`);
+          setReady('review', 'ok', `Your review says ${verdict}`);
+        }
       }
     }
     // the box
@@ -645,6 +695,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
         contributor: contributor(),
         binding_hash: bindingHash,
         ...(orcidProof ? { orcid_proof: orcidProof.proof } : {}),
+        ...(dropWetlab ? { drop_wetlab: true } : {}),
       });
       if (changed()) return;
 
@@ -750,7 +801,7 @@ const live = connectorStatus === 'live' || submissionsOpen;
       note.textContent = 'Your AI’s files arrived after you started typing here, so we left your text alone. Open the link again if you would rather have them.';
       return;
     }
-    const d = result.data as { draft?: string; review?: string; ai_tools?: { draft?: string; review?: string }; contributor?: { name?: string; orcid?: string; x?: string } };
+    const d = result.data as { draft?: string; review?: string; ai_tools?: { draft?: string; review?: string }; contributor?: { name?: string; orcid?: string; x?: string }; wetlab?: Record<string, unknown> | null };
     const fill = (box: HTMLInputElement | HTMLTextAreaElement, value: string) => {
       if (!touched.has(box)) box.value = value;
     };
@@ -760,6 +811,9 @@ const live = connectorStatus === 'live' || submissionsOpen;
     count(review, 'review-count');
     // The tick is agreement to publish these files, so it is asked for again whenever files arrive.
     consent.checked = false;
+    stagedWetlab = d.wetlab ?? null;
+    dropWetlab = false;
+    paintWetlab();
     fill(aiDraft, d.ai_tools?.draft ?? '');
     fill(aiReview, d.ai_tools?.review ?? '');
     fill(nameInput, d.contributor?.name ?? '');
@@ -771,7 +825,9 @@ const live = connectorStatus === 'live' || submissionsOpen;
     store.set(FORM_STAGED_KEY, wanted);
     keepSoon();
     paintOrcid();
-    note.textContent = 'Your AI filled this in for you. Read it through, tick the box, then press “Continue with GitHub & Submit”.';
+    note.textContent = stagedWetlab
+      ? 'Your AI filled this in for you and attached lab results. Read everything (including the lab results below), tick the box, then press “Continue with GitHub & Submit”.'
+      : 'Your AI filled this in for you. Read it through, tick the box, then press “Continue with GitHub & Submit”.';
   }
   void loadStaged();
   // A link pasted into this tab while the form is already open changes only the part after the #, so the page does not reload.
@@ -1017,8 +1073,22 @@ const live = connectorStatus === 'live' || submissionsOpen;
   .livenote--ok {
     color: var(--pass);
   }
+  .livenote--warn {
+    color: var(--warn, #884300);
+    font-weight: 600;
+  }
   .livenote--bad {
     color: var(--block);
+  }
+  .wetlab-preview {
+    max-height: 16rem;
+    overflow: auto;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--bg-soft, #f5f7f8);
+    border: 1px solid var(--line, #d6dde2);
+    font-size: 0.8125rem;
+    line-height: 1.45;
   }
   /* what is still to do before the button */
   .ready {
@@ -1056,6 +1126,15 @@ const live = connectorStatus === 'live' || submissionsOpen;
   .ready li.is-ok .ready__mark {
     border-color: var(--pass);
     background: var(--pass);
+    color: #fff;
+  }
+  .ready li.is-warn {
+    color: var(--warn, #884300);
+    font-weight: 600;
+  }
+  .ready li.is-warn .ready__mark {
+    border-color: var(--warn, #884300);
+    background: var(--warn, #884300);
     color: #fff;
   }
   .ready li.is-bad {

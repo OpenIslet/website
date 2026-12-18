@@ -80,7 +80,7 @@ test('public exports, odds provenance, Class 0 and retrospective clinical scope'
   const caption = rendered.split('\n').find(l => l.startsWith('*Table 4.'));
   for (const part of [receipt85Path, evidence.receiptSha256, evidence.registrySha256, 'core_3design_baseline',
     'track2_v2_ws7_43_keys_2dp', 'odds_snapshot.track1', 'editorial', '0.25', '0.50']) assert.ok(caption.includes(part), part);
-  const headline = rendered.split('\n').find(l => l.startsWith('| **Open80'));
+  const headline = rendered.split('\n').find(l => l.startsWith('| **Six-design Open'));
   assert.match(headline, /Flexible.*80\.42%.*feasible fixed 6-home counterexample 79\.31%.*80\.98% central.*79\.51% stricter/);
   assert.match(rendered, /2-Arm No-X.*FTO-14.*FTO-07.*Gate 46/);
   assert.doesNotMatch(rendered, /NaN%|Infinity%|no-pump|pending verifier hardening|10 earned core|12 published designs|rejects them unless patients|2–3× within-family|8–9-fold/);
@@ -96,7 +96,7 @@ test('public exports, odds provenance, Class 0 and retrospective clinical scope'
   assert.match(component, /no extra pump credit/);
   assert.doesNotMatch(component, /no-pump/);
   const reference = bytes('src/components/Odds.astro').toString();
-  assert.match(reference, /Wave-7 benchmark.*local pouch coatings.*drug-free coating.*periodic biologics/);
+  assert.match(reference, /local pouch coatings.*drug-free coating.*periodic targeted biologics/);
   assert.match(reference, /45% weight.*0\.93/);
   assert.match(reference, /Design D hurdle 2 fixed at 0\.92/);
   const componentRow = rendered.split('| Component | Disposition |')[1].split('*Table 5.')[0];

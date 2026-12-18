@@ -76,6 +76,18 @@ export const GET: APIRoute = () => {
     .replace('>Zoom Interface</button>', ' aria-label="Zoom to interface">Zoom</button>')
     .replace('>Reset View</button>', ' aria-label="Reset view">Reset</button>')
     .replace('>Copy Sequence</button>', ' aria-label="Copy sequence">Copy</button>')
+    .replace(
+      '~90% combined T1D HLA-DQ risk in European-ancestry cohorts',
+      'earlier population coverage estimate withdrawn — see coverage correction on /therapeutics',
+    )
+    .replace(
+      'FAIL (-2.8% ret)',
+      'FAIL (2.8 percentage points / 4.0% relative below 70.0% cutoff)',
+    )
+    .replace(
+      '2.28 A PTX match',
+      '2.32 \\u00c5 PTX match on sample 3 only — see correction notice',
+    )
     .replace('v.addLabel(lb.text, {', 'v.addLabel(lb.text, { alignment: document.getElementById("viewer-canvas").clientWidth < 480 ? "topCenter" : "topLeft",')
     .replace('    selectTab(0);', `
       // The hosted link uses a stable tab ID, independent of display order.
@@ -92,6 +104,6 @@ export const GET: APIRoute = () => {
     .replace('<body>', '<body><a class="viewer-skip" href="/therapeutics/viewer.html#viewer-canvas">Skip to the 3D model</a>')
     .replace(/<div id="lead-tablist"[^>]*><\/div>/, '<nav aria-label="Choose a structure">$&</nav>')
     .replace('<div class="brand">', '<div class="brand"><a class="viewer-return" href="/therapeutics#viewer">← Therapeutics</a>')
-    .replace(label, 'Computer model · <a href="/therapeutics#gates" style="color:inherit">Read the gate audit</a>');
+    .replace(label, 'Computer model · <a href="/therapeutics#gates" style="color:inherit">Read the computer test results</a>');
   return new Response(page, {headers:{'Content-Type':'text/html; charset=utf-8'}});
 };

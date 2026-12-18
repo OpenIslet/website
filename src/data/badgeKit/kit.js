@@ -25,7 +25,7 @@ export const TIERS = {
   },
   shield: {
     name: 'Shield', word: 'Shield', painted: 2,
-    earns: 'A red-team catch or a safety refinement that makes the blueprint stronger.',
+    earns: 'A critical flaw catch or a safety refinement that makes the blueprint stronger.',
     image: 'Two painted cells held in a hand-cut shield, between two laurel branches.',
     ground: K.pink, accent: K.ink,
     pill: { bg: K.pink, line: '#d9b0a5', text: K.ink, word: K.green, quiet: '#7a5f58' },

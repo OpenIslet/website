@@ -2,7 +2,7 @@
 
 This guide takes you from a clone to a live connector that reads the blueprint and, when you switch it on, turns each Islet Improvement Proposal (IIP) into a public GitHub issue. Nothing here needs OpenIslet's accounts: you use your own. Every address below is a placeholder: `YOUR-SITE` is where your website runs, `YOUR-CONNECTOR` is the Worker's address, and `YOUR-ORG/YOUR-QUEUE` is the repository that receives the issues.
 
-**What you create:** one GitHub App (it is both the sign-in and the bot), two Cloudflare KV stores, one R2 bucket for the data bundle, three secrets and a few settings. The Worker's answers stay "not open yet" until you switch the queue on, so you can do steps 1 to 9 at your own pace.
+**What you create:** one GitHub App (it is both the sign-in and the bot), two Cloudflare KV stores, one R2 bucket for the data bundle, three secrets and a few settings. Before deploying your own copy, change `"SUBMISSIONS_OPEN"` from `"true"` to `"false"` in `wrangler.jsonc` so the Worker answers "not open yet" while you finish steps 1 to 9.
 
 The values already in `wrangler.jsonc` (the `openislet` names, the GitHub App numbers, the store ids) belong to OpenIslet. Replace all of them with yours. The contract between the website's form and the Worker is [`../docs/connector/QUEUE-API.md`](../docs/connector/QUEUE-API.md).
 
@@ -86,7 +86,7 @@ Each KV command prints an `id`. Copy both. The bucket name must match `bucket_na
 | `PUBLIC_HOSTNAMES` | your connector's hostname alone, for example `mcp.example.org` (no `https://`). The Worker answers only on this address and on this machine, and refuses any other host with `403 host_not_allowed`. Leave it out and it answers on OpenIslet's own address instead |
 | the `routes` pattern | your connector's hostname, for example `mcp.example.org` |
 
-Leave `"SUBMISSIONS_OPEN": "false"`. The `env.staging` block is a second, private copy for a dress rehearsal (`wrangler deploy --env staging`); fill it in the same way or delete it. A deploy from your account fails while any of OpenIslet's ids is left in, because they belong to another account. Until every setting and secret is in place, the Worker answers `queue_not_configured` on every submit path and does nothing else.
+Change `"SUBMISSIONS_OPEN"` from `"true"` to `"false"` in every environment you intend to deploy (the repository's live OpenIslet config has `"true"`). Verify the queue is closed in Step 9, and enable it only in the intended environment in Step 10. The `env.staging` block is a second, private copy for a dress rehearsal (`wrangler deploy --env staging`); fill it in the same way or delete it. A deploy from your account fails while any of OpenIslet's ids is left in, because they belong to another account. Until every setting and secret is in place, the Worker answers `queue_not_configured` on every submit path and does nothing else.
 
 ## Step 8. Load the bundle, deploy (still closed) and set the secrets
 
@@ -133,7 +133,7 @@ Then check that Cloudflare's automatic request log line is off, because an addre
 
 | Name | Kind | Set with | What it is |
 | --- | --- | --- | --- |
-| `SUBMISSIONS_OPEN` | variable | `wrangler.jsonc` | The master switch. `false` until step 10 |
+| `SUBMISSIONS_OPEN` | variable | `wrangler.jsonc` | The master switch. Ships `"true"` for OpenIslet's live copy — set to `"false"` in your own copy until step 10 |
 | `ACTIVE_BUNDLE` | variable | `wrangler.jsonc` | The bundle that answers when no version is asked for |
 | `ALLOWED_ORIGINS` | variable | `wrangler.jsonc` | Web pages allowed to call `/api/*` |
 | `PUBLIC_HOSTNAMES` | variable | `wrangler.jsonc` | The connector's own address (hostname only, comma-separated if there are several). Any other host is refused |

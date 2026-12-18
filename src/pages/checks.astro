@@ -119,9 +119,8 @@ const title = 'Check-0 — Pre-lab testing for biology';
             <Timing/>
           </div>
           <div class="replay">
-            <h3>{w.replay_banner}</h3>
-            <p>We looked back at {cases.length} cases where the results were already known. We can learn from those mistakes, but we cannot count them as independent predictions.</p>
-            <p>{w.eligible_quantitative_replays} eligible quantitative replays · {cases.filter(c=>c.independent_win_permitted).length} independent wins · {w.original_misses_logged} original misses permanently logged</p>
+            <h3>What we learned from {cases.length} earlier cases · {w.replay_banner}</h3>
+            <p>The outcomes were already known when we reviewed these {cases.length} cases. We recorded {w.original_misses_logged} mistakes in how we read or represented the evidence, and none counts as an independent prediction test ({w.eligible_quantitative_replays} eligible prospective replays · {cases.filter(c=>c.independent_win_permitted).length} independent wins · {w.original_misses_logged} original misses permanently logged).</p>
           </div>
           {cases.map(rc => <Claim claim={rc.claim_card} retrospective={rc}/>)}
           <div data-context>
@@ -139,8 +138,7 @@ const title = 'Check-0 — Pre-lab testing for biology';
             </details>
             <details class="fold">
               <summary>How we would test a new prediction</summary>
-              <div class="inside"><p>We would record each prediction and how to judge it before learning the outcome. Predictions registered so far · {prospective.registered_predictions_count}.</p>
-                <p>{prospective.registration_gate_status} · {prospective.entry_criteria_for_first_registration}</p>
+              <div class="inside"><p>No predictions have been registered yet ({prospective.registered_predictions_count} registered). Before seeing a result, we would lock the prediction, how to judge it, all {prospective.required_precommitment_fields_count} required pre-commitment fields, and code/input SHA-256 digests under an independent outcome custodian with a verifiable RFC 3161 timestamp.</p>
                 <p>Outcome hidden at registration · {prospective.pre_outcome_lock_required?'Required':'Optional'} · Independent RFC 3161 timestamp · {prospective.independent_timestamp_rfc3161_required?'Required':'Optional'} · Required fields · {prospective.required_precommitment_fields_count}</p>
               </div>
             </details>

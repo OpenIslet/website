@@ -227,7 +227,7 @@ test('/blueprint visibly renders sticky .subnav, Open dot-matrix, Best for/Main 
   const visibleDotP = dom.elements.find((e) => e.classes.has('dot--p') && e.ancestorIds.has('open-designs') && !e.hasHiddenAncestor);
   assert.ok(visibleDotP, '/blueprint #open-designs must visibly render .dot--p marks');
 
-  assert.ok(html.includes('Best for'), '/blueprint must render "Best for" card');
+  assert.ok(html.includes('What this design aims to do'), '/blueprint must render "What this design aims to do" card');
   assert.ok(html.includes('Main risk'), '/blueprint must render "Main risk" card');
 
   const openEdits = dom.byId.get('open-edits');

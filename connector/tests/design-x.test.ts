@@ -48,7 +48,7 @@ describe('Published designs and Design X in the connector', () => {
       summary: 'Historical X (K4/B1) adds an INS edit to A. Wave-6 X (K5/B0) is separate and unscored here.',
     });
     expect(designs.text).toContain('Still on paper');
-    expect(designs.text).toContain('Design Y: hardened universal build');
+    expect(designs.text).toContain('Design Y: hardened universal proposal');
     expect(designs.text).toContain('Design D: patient-derived cells');
     expect(designs.text).toContain('Design Z: endoderm stem-cell universal build');
     expect(designs.text.indexOf('Open designs (shown first')).toBeLessThan(designs.text.indexOf('Reference designs — core'));

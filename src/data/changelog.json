@@ -2,20 +2,20 @@
   {
     "version": "v0.8.0",
     "date": "2026-12-14",
-    "title": "Six-design Open80 computational headline (83% modular), proofs & readout guards (IIP-0085)",
-    "summary": "Updates the staged zero-drug Open computational headline from 69.94% (~70%) to 82.91% (~83% modular at central coupling; 81.40% stricter; 80.98% / 79.51% without the stomach-derived option) while preserving core (63.71%) and Reference (73.52%) baselines (+0.00 pp lab credit).",
+    "title": "Six-design Open model comparison (about 83% flexible routes), proofs & readout guards (IIP-0085)",
+    "summary": "Updates the Open computational comparison from the earlier five-design model (69.94%) to a six-design zero-drug model (82.91% central flexible; 81.40% stricter flexible; 80.12% stricter fixed; 80.98% / 79.51% without the held stomach-cell option), while preserving the three-design core (63.71%) and Reference (73.52%) baselines (+0.00 pp lab evidence).",
     "changes": [
       {
         "kind": "added",
-        "text": "Added GATE-COMP-6x6-OPEN readout guards (DEC-169, +0.00 pp lab credit) requiring replacement ER-stress readouts for DDIT3 knockouts and an IAPP ratio guard, plus a 12-stage verifier and model-boundary caveats card."
+        "text": "Added GATE-COMP-6x6-OPEN readout guards (DEC-169, +0.00 pp lab evidence) requiring replacement ER-stress readouts for DDIT3 knockouts and an IAPP ratio guard, plus a 12-stage verifier and model-boundary caveats card."
       },
       {
         "kind": "changed",
-        "text": "The 0.90 log-risk exponent transfers 93.91% of Lead’s assumed gain. Fixed routes can score 79.31%. The 80.42% WM-PW bound needs full 6×6 routing and whole-mask product pairs. Added route checks and 10 PubMed citations."
+        "text": "The 0.90 log-risk exponent transfers 93.91% of Lead’s assumed gain. Fixed routes can score 79.31%. The 80.42% pairwise bound needs full 6×6 flexible routing and whole-mask product pairs. Added route checks and 10 PubMed citations."
       },
       {
         "kind": "changed",
-        "text": "In deterministic stress cases at stricter coupling (phi_inc = 0.50), 2/39 pass all three checks against 39/39 at phi_inc = 0.25. Holding two innate scores at 80% gives Lead 79.95% with fixed routes."
+        "text": "In the published stricter shared-failure stress suite, 2 of 39 cases pass all three 80% checks. Holding Open-N and Open-Z innate scores at 80% gives 79.95% with fixed routes."
       }
     ],
     "contribution": "IIP-0085"
@@ -196,7 +196,7 @@
       },
       {
         "kind": "added",
-        "text": "Added permanent Idea Graveyard rule GY-041 blocking five structural, gas-physics, epigenetic, and biologic failure modes (41 rules total) with zero credit for failed Wave-2 biologics, plus the WS7 v2.14.0 verifier report and receipt in Downloads."
+        "text": "Added permanent Idea Graveyard rule GY-041 blocking five structural, gas-physics, epigenetic, and biologic failure modes (41 rules total) with zero credit for failed earlier biologics, plus the five-design Open verifier report and receipt in Downloads."
       }
     ],
     "contribution": "IIP-0076"

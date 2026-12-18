@@ -12,7 +12,7 @@ async function load() {
   const result = await build({ entryPoints: [join(root, 'src/scripts/submit.ts')], bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent' });
   return import(`data:text/javascript;base64,${Buffer.from(result.outputFiles[0].text).toString('base64')}`);
 }
-const { MAX_TEXT, sizeOf, orcidOk, orcidClean, xHandleOk, verdictOf, quickCheck, draftProblems, reviewProblems, whatIsThis, tidy, sha256Hex, newSecret, stateOf, bindingKey, store, STAGED_KEY, shared, doneKey, postedElsewhere, LINGER_MS, SAVED_KEY, POSTED_KEY, remember, remembered, forgetIfPosted, splitFiles, keptOrcidProof, clearOrcidBindings, orcidAuthorizeOk, orcidBindingKey, ORCID_PROOF_KEY, FORM_STAGED_KEY } = await load();
+const { MAX_TEXT, sizeOf, orcidOk, orcidClean, xHandleOk, verdictOf, recommendationOf, quickCheck, draftProblems, reviewProblems, whatIsThis, tidy, sha256Hex, newSecret, stateOf, bindingKey, store, STAGED_KEY, shared, doneKey, postedElsewhere, LINGER_MS, SAVED_KEY, POSTED_KEY, remember, remembered, forgetIfPosted, splitFiles, keptOrcidProof, clearOrcidBindings, orcidAuthorizeOk, orcidBindingKey, ORCID_PROOF_KEY, FORM_STAGED_KEY } = await load();
 
 // Complete files, written the way the templates in src/data/prompts.ts ask (the Worker refuses anything less, so the form does too).
 const goodDraft = [
@@ -112,8 +112,11 @@ test('the problem list tells the person how to fix the verdict line', () => {
   const problems = quickCheck({ draft: goodDraft, review: unanswered, consent: true, name: '', orcid: '', x: '' });
   assert.equal(problems.length, 1);
   assert.equal(problems[0].field, 'review');
-  assert.match(problems[0].text, /could not read the verdict/);
-  assert.match(problems[0].text, /Verdict: Supported/);
+  assert.match(problems[0].text, /couldn’t read the verdict/);
+  assert.match(problems[0].text, /Supported and Partly supported/);
+  // SUBMIT-04: recommendationOf catches explicit No even alongside a Supported / Partly supported verdict
+  assert.equal(recommendationOf(goodReview), 'yes');
+  assert.equal(recommendationOf(goodReview.replace('**Submit to OpenIslet?** Yes', '**Submit to OpenIslet?** No — missing source check')), 'no');
   // a bolded, punctuated verdict is fine
   const bolded = goodReview.replace('Partly supported', '**Supported.**');
   assert.deepEqual(quickCheck({ draft: goodDraft, review: bolded, consent: true, name: '', orcid: '', x: '' }), []);

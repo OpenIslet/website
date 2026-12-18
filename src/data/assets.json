@@ -73,7 +73,7 @@
   },
   {
     "group": "read",
-    "title": "Foundry v1.3 clean-room protein biologics protocol",
+    "title": "Foundry v1.3 de novo protein biologics protocol",
     "path": "docs/FOUNDRY-V1-3-CLEANROOM-BIOLOGICS-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
@@ -104,7 +104,7 @@
     "path": "docs/GATE-33-HTMPK-AZT-CLINICAL-PK-AND-CLONOGENIC-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "RETIRED / LEGACY v0.8.0 COMPARATOR ONLY (hTMPK-F105Y/AZT retired in Wave 6 by IIP-0055 / GY-033; forbidden on Wave-6+ arms). Historical Stage-0 protocol (IIP-0051 / DEC-131 / Gate 33-HTMPK-AZT-PK) preserved only for legacy v0.8.0 comparator provenance (multi-day AZT PK, >= 10^6-cell clonogenic clearance, Marin 2012 counter-evidence, and GY-002 post-mitotic non-substitution).",
+    "what": "RETIRED / LEGACY v0.8.0 COMPARATOR ONLY (hTMPK-F105Y/AZT retired in the six-design Reference update by IIP-0055 / GY-033; forbidden on Six-design Reference+ arms). Historical Stage-0 protocol (IIP-0051 / DEC-131 / Gate 33-HTMPK-AZT-PK) preserved only for legacy v0.8.0 comparator provenance (multi-day AZT PK, >= 10^6-cell clonogenic clearance, Marin 2012 counter-evidence, and GY-002 post-mitotic non-substitution).",
     "for": "Scientists and reviewers"
   },
   {
@@ -113,7 +113,7 @@
     "path": "docs/GATE-34-V090-HYGIENE-SAFECELL-MINIFH-ORTHOGONALITY-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-6 Stage-0 protocol (IIP-0055 / DEC-136 / GY-033) removing TXNIP-KO in wetlab_endpoint_contract_v0.9.0.json, anchoring SafeCell-2.0 to OQ-012 (U95 <= 1e-8), pairing TM-mini-FH-mono-v2 / CD59 complement comparators (excluding banned CD46_WT/CD55 overexpression), and reconciling all 6 canonical arms under GY-030 5-lineage Gate 0V.",
+    "what": "Six-design Reference Stage-0 protocol (IIP-0055 / DEC-136 / GY-033) removing TXNIP-KO in wetlab_endpoint_contract_v0.9.0.json, anchoring SafeCell-2.0 to OQ-012 (U95 <= 1e-8), pairing TM-mini-FH-mono-v2 / CD59 complement comparators (excluding banned CD46_WT/CD55 overexpression), and reconciling all 6 canonical arms under GY-030 5-lineage Gate 0V.",
     "for": "Scientists and reviewers"
   },
   {
@@ -122,7 +122,7 @@
     "path": "docs/GATE-35-ROUTE4-OMENTUM-AND-EXVIVO-REST-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-6 Stage-0 protocol (IIP-0056 / DEC-137 / GY-034) staging optional Route 4 laparoscopic omental bilayer fold-back + 18–24 h ex vivo rest wired to live 336-h Layer-4 GY-026 PDE, exact Decimal loading (<= 1,500 IEQ/cm²), paired post-omentectomy extinction, and DEC-009 primate-free Pillar 1 + Pillar 2 qualification.",
+    "what": "Six-design Reference Stage-0 protocol (IIP-0056 / DEC-137 / GY-034) staging optional Route 4 laparoscopic omental bilayer fold-back + 18–24 h ex vivo rest wired to live 336-h Layer-4 GY-026 PDE, exact Decimal loading (<= 1,500 IEQ/cm²), paired post-omentectomy extinction, and DEC-009 primate-free Pillar 1 + Pillar 2 qualification.",
     "for": "Scientists and reviewers"
   },
   {
@@ -131,7 +131,7 @@
     "path": "docs/GATE-36-FOUNDRY-V2-SHIELD-INVVAX-INSL82I-CUFFV2-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-6 Stage-0 protocol (IIP-0057 / DEC-138 / GY-035) qualifying modular Foundry v2.0 H3 upgrades: SHIELD-Fc linked to live Gate 32 debris recall, InvVax separating pre-transplant vs Day-90 milestones, archived comparator PE2max INS-L82I (retired from active paths in IIP-0072 / GY-040) verified strictly on C-peptide-only ELISAs, and Cuff-v2 acellular barriers.",
+    "what": "Six-design Reference Stage-0 protocol (IIP-0057 / DEC-138 / GY-035) qualifying modular Foundry v2.0 H3 upgrades: SHIELD-Fc linked to live Gate 32 debris recall, InvVax separating pre-transplant vs Day-90 milestones, archived comparator PE2max INS-L82I (retired from active paths in IIP-0072 / GY-040) verified strictly on C-peptide-only ELISAs, and Cuff-v2 acellular barriers.",
     "for": "Scientists and reviewers"
   },
   {
@@ -140,7 +140,7 @@
     "path": "docs/GATE-37-ARMZ-ENSC-ISLETSORT-V2-AND-2P24-PORTFOLIO-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-6 Stage-0 protocol (IIP-0058 / DEC-139 / GY-036) staging 6th Arm Z-EnSC (<= 55.0 PD / P20, class-wide GY-024 ALK5i exclusion, 5-lineage Gate 0V), component-scoped Islet-SORT v2.0 (GP2 + ITGA1), and exact 2^24 6-arm portfolio verification with H1 locked at 88%.",
+    "what": "Six-design Reference Stage-0 protocol (IIP-0058 / DEC-139 / GY-036) staging 6th Arm Z-EnSC (<= 55.0 PD / P20, class-wide GY-024 ALK5i exclusion, 5-lineage Gate 0V), component-scoped Islet-SORT v2.0 (GP2 + ITGA1), and exact 2^24 6-arm portfolio verification with H1 locked at 88%.",
     "for": "Scientists and reviewers"
   },
   {
@@ -154,11 +154,11 @@
   },
   {
     "group": "read",
-    "title": "Gate 38 protocol: Five-transgene 72-h hypoxic joint coverage & Wave-6 arm scoping",
+    "title": "Gate 38 protocol: Five-transgene 72-h hypoxic joint coverage & Six-design Reference arm scoping",
     "path": "docs/GATE-38-FIVE-TRANSGENE-JOINT-COVERAGE-AND-DEPENDENCE-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Zero-LIMS-Touch Stage-0 companion protocol (IIP-0059 / DEC-140) reconciling DEC-053's 98% Fréchet remark vs p10 (90%) floors, min-lot lower95 gap, f_ISR=0.50 scrap-risk grid, empirical marginals/dependence/σ_ln, GY-018 anti-p02 guard, and exact Wave-6 arm scoping.",
+    "what": "Standalone Stage-0 companion protocol (IIP-0059 / DEC-140) reconciling DEC-053's 98% Fréchet remark vs p10 (90%) floors, min-lot lower95 gap, f_ISR=0.50 scrap-risk grid, empirical marginals/dependence/σ_ln, GY-018 anti-p02 guard, and exact Six-design Reference arm scoping.",
     "for": "Scientists and reviewers"
   },
   {
@@ -167,7 +167,7 @@
     "path": "docs/GATE-39-CUFF-HUMORAL-STRATUM-COVERAGE-AND-OMISSION-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Zero-LIMS-Touch Stage-0 companion protocol (IIP-0060 / DEC-141) enforcing cross-stratum lot reconciliation across all required human serum strata (n >= 12 baseline prevalence + >= 1,000 ng/mL anti-PEG upper tail + n >= 6 post-exposure DAY28_SA_FASL_PRIMED_SERA) and a product-bound cuff_present omission-bypass guard.",
+    "what": "Standalone Stage-0 companion protocol (IIP-0060 / DEC-141) enforcing cross-stratum lot reconciliation across all required human serum strata (n >= 12 baseline prevalence + >= 1,000 ng/mL anti-PEG upper tail + n >= 6 post-exposure DAY28_SA_FASL_PRIMED_SERA) and a product-bound cuff_present omission-bypass guard.",
     "for": "Scientists and reviewers"
   },
   {
@@ -176,7 +176,7 @@
     "path": "docs/GATE-40-PIRFENIDONE-LOCAL-ANTIFBR-H4-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "RETIRED (superseded by IIP-0072 / DEC-154 passive <= 3.5 µm non-cross-linked linear zwitterionic polymer brush Stage-0 hypothesis; archived Wave-7 pirfenidone screen retained for audit traceability after PMID:41993948 Fig. 8 sprouting inhibition and Fig. 9f Day-14 vascular-spheroid viability 73.3% Day-0 / 85.6% Day-4 vs 95.7% untreated at 1.5 mg/mL).",
+    "what": "RETIRED (superseded by IIP-0072 / DEC-154 passive <= 3.5 µm non-cross-linked linear zwitterionic polymer brush Stage-0 hypothesis; archived Local-coating Reference pirfenidone screen retained for audit traceability after PMID:41993948 Fig. 8 sprouting inhibition and Fig. 9f Day-14 vascular-spheroid viability 73.3% Day-0 / 85.6% Day-4 vs 95.7% untreated at 1.5 mg/mL).",
     "for": "Scientists and reviewers"
   },
   {
@@ -185,7 +185,7 @@
     "path": "docs/GATE-41-DEUCRAVACITINIB-LOCAL-TYK2-IBMIR-NK-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "COLD-STORAGE TRACK-1 FALLBACK ONLY (IIP-0072 / DEC-154; ISLET1_DESIGN_Y_V3 / R3P primary & ISLET1_DESIGN_B_V090 / R2 conditional; exact ordered 9-receipt live adjudicator chain B-0a..B-4; zero Track-2 / Design-A / GATE-42 co-stack exposure). Parked behind passive <= 3.5 µm linear zwitterionic brush Stage-0 qualification.",
+    "what": "COLD-STORAGE TRACK-1 FALLBACK ONLY (IIP-0072 / DEC-154; Design Y / R3P primary & Design B / R2 conditional; exact ordered 9-receipt live adjudicator chain 9-receipt live chain; zero Track-2 / Design-A / GATE-42 co-stack exposure). Parked behind passive <= 3.5 µm linear zwitterionic brush Stage-0 qualification.",
     "for": "Scientists and reviewers"
   },
   {
@@ -194,7 +194,7 @@
     "path": "docs/GATE-42-GY032-CHANNEL-C-BYSTANDER-SCREEN-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-7 Stage-0 100% drug-free protocol (IIP-0064 / DEC-145) expanding GY-032 (H3 Channel c TNF-alpha + IFN-gamma intrinsic apoptosis) transient siRNA/CRISPRi screening across BBC3, PMAIP1, JAK2, BCL2L11, and dual PMAIP1+BCL2L11 with KD provenance, GY-001 retention, soluble/amyloid IAPP checks, and Readout-2 GSIS / Gate 34 parity.",
+    "what": "Local-coating Reference Stage-0 100% drug-free protocol (IIP-0064 / DEC-145) expanding GY-032 (H3 Channel c TNF-alpha + IFN-gamma intrinsic apoptosis) transient siRNA/CRISPRi screening across BBC3, PMAIP1, JAK2, BCL2L11, and dual PMAIP1+BCL2L11 with KD provenance, GY-001 retention, soluble/amyloid IAPP checks, and Readout-2 GSIS / Gate 34 parity.",
     "for": "Scientists and reviewers"
   },
   {
@@ -203,7 +203,7 @@
     "path": "docs/GATE-43-CELLGEMMA-WARN-GUARDRAILS-AND-PILOTS-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Wave-7 Stage-0 defensive protocol (IIP-0065 / DEC-146 / GY-037; +0.0000 pp live and prospective odds) defining revocable precautionary WARN guardrails with per-item bench revocation criteria plus descriptive Stage-0 pilots (Check D-1 matched 24-h T3, Check D-2 beta challengers, Check D-3 exploratory iEC F3) carrying zero adoption or revocation authority.",
+    "what": "Local-coating Reference Stage-0 defensive protocol (IIP-0065 / DEC-146 / GY-037; +0.0000 pp live and prospective odds) defining revocable precautionary WARN guardrails with per-item bench revocation criteria plus descriptive Stage-0 pilots (maturation check matched 24-h T3, maturation check beta challengers, Check D-3 exploratory iEC F3) carrying zero adoption or revocation authority.",
     "for": "Scientists and reviewers"
   },
   {
@@ -212,7 +212,7 @@
     "path": "docs/GATE-44-PO2-EXCURSION-CADENCE-AND-TRACE-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Zero-LIMS-Touch Stage-0 companion protocol (IIP-0067 / DEC-148) wrapping Gate 31/P05 on CaO2-bearing Route 1 assemblies with <= 1.0 h max sampling gap, >= 0-72 h measured optode trace span, conservative L95 interval-union integration (<= 4.0 h sub-15 mmHg cap, >= 10.0 mmHg floor), and worst-face inner-cluster-pole coordinates.",
+    "what": "Standalone Stage-0 companion protocol (IIP-0067 / DEC-148) wrapping Gate 31/P05 on CaO2-bearing Route 1 assemblies with <= 1.0 h max sampling gap, >= 0-72 h measured optode trace span, conservative L95 interval-union integration (<= 4.0 h sub-15 mmHg cap, >= 10.0 mmHg floor), and worst-face inner-cluster-pole coordinates.",
     "for": "Scientists and reviewers"
   },
   {
@@ -221,7 +221,7 @@
     "path": "docs/GATE-45-GATE32-PARTA-STRATIFIED-PANEL-AND-GATE36-BRIDGE-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Zero-LIMS-Touch Stage-0 companion protocol (IIP-0068 / DEC-149) wrapping Gate 32 with operational per-line < 70% unblocked consistency, balanced on-target Clopper-Pearson U95 <= 0.30 adjudication, pre-enrolled donor roster binding, MHC Class II CD4+ unrelated-antigen recall, and a sealed v2_round5_unified Gate 36 bridge.",
+    "what": "Standalone Stage-0 companion protocol (IIP-0068 / DEC-149) wrapping Gate 32 with operational per-line < 70% unblocked consistency, balanced on-target Clopper-Pearson U95 <= 0.30 adjudication, pre-enrolled donor roster binding, MHC Class II CD4+ unrelated-antigen recall, and a sealed v2_round5_unified Gate 36 bridge.",
     "for": "Scientists and reviewers"
   },
   {
@@ -239,7 +239,7 @@
     "path": "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Stage-0 companion protocol (IIP-0081 / DEC-163 / GY-043 / OQ-021) requiring paired resting and IFN-gamma-primed primary human NK cytotoxicity (n >= 6 CMV-serotyped donors, <= 15.0% empirical/reported mean, <= 20.0% one-sided Student-t U95), strictly non-waivable primary human macrophage phagocytosis (n >= 3 donors, <= 10.0% mean, <= 15.0% U95), active-effector and B2M-null surface-flow controls, and mandatory NK-subset/activating-ligand stratifications on cloak-free Open-N and Arm-Z-Open-EP, alongside exact H2 x phi_inc sensitivity bounds.",
+    "what": "Stage-0 companion protocol (IIP-0081 / DEC-163 / GY-043 / OQ-021) requiring paired resting and IFN-gamma-primed primary human NK cytotoxicity (n >= 6 CMV-serotyped donors, <= 15.0% empirical/reported mean, <= 20.0% one-sided Student-t U95), strictly non-waivable primary human macrophage phagocytosis (n >= 3 donors, <= 10.0% mean, <= 15.0% U95), active-effector and B2M-null surface-flow controls, and mandatory NK-subset/activating-ligand stratifications on cloak-free Open-N and Arm-Z-Open-EP, alongside exact H2 x shared-failure coupling sensitivity bounds.",
     "for": "Scientists, QA leads and reviewers"
   },
   {
@@ -271,16 +271,16 @@
   },
   {
     "group": "read",
-    "title": "IIP-0085 dossier: Open80 Class-0 six-allele, six-route conditional Open research frontier",
+    "title": "Six Open designs and six delivery routes (IIP-0085)",
     "path": "docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Full IIP-0085 specification (DEC-169 / GATE-COMP-6x6-OPEN; +0.00 pp lab credit, published baselines unchanged) detailing the 13-step WS7->T5b->W6 research bridge, five eligibility regimes, all four blind-review refinements (93.91% vs literal 90% uplift, authoritative stage-home map, 79.31% pairwise 6-home counterexamples, GY-043 live-80% H2 sensitivity), 39 stresses, 18 outages, and patent-counsel docket.",
+    "what": "Full IIP-0085 specification (DEC-169 / GATE-COMP-6x6-OPEN; +0.00 pp lab credit, published baselines unchanged) detailing the 13-step earlier five-design model->T5b->W6 research bridge, five eligibility regimes, all four blind-review refinements (93.91% vs literal 90% uplift, authoritative stage-home map, 79.31% pairwise 6-home counterexamples, GY-043 live-80% H2 sensitivity), 39 stresses, 18 outages, and patent-counsel docket.",
     "for": "Scientists and reviewers"
   },
   {
     "group": "read",
-    "title": "IIP-0085 research protocol (GATE-COMP-6x6-OPEN): Open80 six-route compatibility & DDIT3/IAPP readout guards",
+    "title": "IIP-0085 research protocol (GATE-COMP-6x6-OPEN): six-design Open six-route compatibility & DDIT3/IAPP readout guards",
     "path": "docs/OPEN80-COMP-6X6-AND-READOUT-GUARDS-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
@@ -334,25 +334,25 @@
   },
   {
     "group": "read",
-    "title": "IIP-0071 dossier: Gate 43 Hunks 1–4 Stage-7 maturation & carryover comparators (Check D-1 / D-2)",
+    "title": "IIP-0071 dossier: Gate 43 four-part Stage-7 maturation & carryover comparators (maturation checks)",
     "path": "docs/IIP_0071_GATE43_STAGE7_MATURATION_COMPARATORS.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Additive Hunks 1–4 amendment dossier to Gate 43 (DEC-153, 0 new Gate/GY IDs, Delta K = 0) defining descriptive Check D-1 maturation comparators and Check D-2 step-down glucagon/oxygen carryover screens.",
+    "what": "Additive four-part amendment dossier to Gate 43 (DEC-153, 0 new Gate/GY IDs) defining descriptive maturation check maturation comparators and maturation check step-down glucagon/oxygen carryover screens.",
     "for": "Scientists and reviewers"
   },
   {
     "group": "read",
-    "title": "IIP-0072 dossier: Simplification (Delta K = -1), passive linear zwitterionic brush, Gate 41 cold-storage fallback & Booking A",
+    "title": "IIP-0072 dossier: Simplification (fewer edits), passive linear zwitterionic brush, Gate 41 cold-storage fallback & Reference update",
     "path": "docs/IIP_0072_SIMPLIFICATION_LINEAR_ZWIT_BRUSH_AND_DESIGN_D_IBMIR.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Full Mega-Wave Booking A dossier (DEC-154 / GY-040): INS-L82I and Gate 40 pirfenidone retirement, passive <= 3.5 µm linear zwitterionic brush biophysics, Design D H2 = 0.92 primary vs H2 = 0.93 uncalibrated conditional sensitivity, tri-state HOLD-aware 2,304-state EV sweep, and Track-1 cold-storage Gate 41 contingency.",
+    "what": "Full Drug-free pouch Reference update dossier (DEC-154 / GY-040): INS-L82I and Gate 40 pirfenidone retirement, passive <= 3.5 µm linear zwitterionic brush biophysics, Design D H2 = 0.92 primary vs H2 = 0.93 uncalibrated conditional sensitivity, tri-state HOLD-aware tri-state EV sweep, and Track-1 cold-storage Gate 41 contingency.",
     "for": "Scientists and reviewers"
   },
   {
     "group": "read",
-    "title": "Mega-Wave Website Booking A delta specification (openislet.org/blueprint#odds)",
+    "title": "Reference update Website Reference update delta specification (openislet.org/blueprint#odds)",
     "path": "docs/WEBSITE_BOOKING_A_DELTA_SPEC.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
@@ -365,7 +365,7 @@
     "path": "docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Track 2 v2 dossier with Gate 47 inline (§4; DEC-155): additive non-pumped 50 µm PDMS gas-diffusion chamber + subcutaneous Ti-6Al-4V micro-canister (64.0–65.0 µm clusters, 13.58 µm centered-monolayer B0 ceiling, nominal 80.0 µm slab, 15 tested linear ground schedules) held pending perifusion, swelled-slab/off-center checks, pressure-envelope tests, and written counsel review.",
+    "what": "Open designs (IIP-0073–0076) dossier with Gate 47 inline (§4; DEC-155): additive non-pumped 50 µm PDMS gas-diffusion chamber + subcutaneous Ti-6Al-4V micro-canister (64.0–65.0 µm clusters, 13.58 µm centered-monolayer B0 ceiling, nominal 80.0 µm slab, 15 tested linear ground schedules) held pending perifusion, swelled-slab/off-center checks, pressure-envelope tests, and written counsel review.",
     "for": "Scientists, patent counsel and reviewers"
   },
   {
@@ -374,7 +374,7 @@
     "path": "docs/IIP_0074_TRACK2_V2_OSH12_PD4_AAV6_AND_OPENSWITCH2.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Track 2 v2 dossier with Gate 48 inline (§4; DEC-156): candidate diploid safe harbors OSH-1 and OSH-2 with zero-core-CpG PD4 CTCF insulators (one 80-bp flank carries 6 total CpGs outside its zero-CpG motif core), locked 7-donor single-unit registry with complete 4-allele occupancy map, 100% human OpenSwitch-2 safety switch, pre-G48-08 allogeneic R4-Open hold, and segregated O-miR-Open follow-on donor.",
+    "what": "Open designs (IIP-0073–0076) dossier with Gate 48 inline (§4; DEC-156): candidate diploid safe harbors OSH-1 and OSH-2 with zero-core-CpG PD4 CTCF insulators (one 80-bp flank carries 6 total CpGs outside its zero-CpG motif core), locked 7-donor single-unit registry with complete 4-allele occupancy map, 100% human OpenSwitch-2 safety switch, pre-G48-08 allogeneic R4-Open hold, and segregated O-miR-Open follow-on donor.",
     "for": "Scientists and reviewers"
   },
   {
@@ -383,30 +383,30 @@
     "path": "docs/IIP_0075_TRACK2_V2_OPENFOKI_HET_V2_AND_CODA_OPEN_ZFP.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Track 2 v2 dossier with Gate 49 inline (§4; DEC-157): governed provisional US and global primary CRISPR-free editor OpenFokI-Het-v1 plus pre-selection modular 6-finger zinc-finger candidates (OpenFokI-Het-v2 US-held pending Gate 46 counsel review; strictly zero pre-Gate-49 editor odds lift).",
+    "what": "Open designs (IIP-0073–0076) dossier with Gate 49 inline (§4; DEC-157): governed provisional US and global primary CRISPR-free editor OpenFokI-Het-v1 plus pre-selection modular 6-finger zinc-finger candidates (OpenFokI-Het-v2 US-held pending Gate 46 counsel review; strictly zero pre-Gate-49 editor odds lift).",
     "for": "Scientists, patent counsel and reviewers"
   },
   {
     "group": "read",
-    "title": "IIP-0076 dossier & Gate 50: Track 2 v2 two-tier earned portfolio, Thymoglobuline downside & GY-041",
+    "title": "IIP-0076 dossier & Gate 50: Open designs (IIP-0073–0076) two-tier earned portfolio, Thymoglobuline downside & GY-041",
     "path": "docs/IIP_0076_TRACK2_V2_EARNED_PORTFOLIO_SIDE_BY_SIDE_AND_GY041.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Track 2 v2 capstone dossier with Gate 50 inline (§4; DEC-158 / GY-041): locked 3-arm core (63.71% zero-drug; 61.88% no-X fallback) and staged 5-arm follow-on (66.87%), unvalidated 1-day Thymoglobuline graft model + AE downside separated from MELD-ATG (PMID 40976248), zero credit for failed Wave-2 biologics, and GY-041.",
+    "what": "Open designs (IIP-0073–0076) capstone dossier with Gate 50 inline (§4; DEC-158 / GY-041): locked 3-arm core (63.71% zero-drug; 61.88% no-X fallback) and staged 5-arm follow-on (66.87%), unvalidated 1-day Thymoglobuline graft model + AE downside separated from MELD-ATG (PMID 40976248), zero credit for failed earlier biologics, and GY-041.",
     "for": "Scientists and reviewers"
   },
   {
     "group": "read",
-    "title": "Track 2 v2 WS7 v2.14.0 portfolio verifier report",
+    "title": "Open designs (IIP-0073–0076) earlier five-design model portfolio verifier report",
     "path": "docs/WS7_PORTFOLIO_VERIFIER_REPORT.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Human-readable WS7 v2.14.0 portfolio verification report detailing the hardware waterfall, Tier-1 locked 3-arm vs Tier-2 staged 5-arm earned models, shared-gate Gate 28-A dependence disclosure, paired Thymoglobuline AE downside stress tests, and 27/27 fail-closed self-tests.",
+    "what": "Human-readable earlier five-design model portfolio verification report detailing the hardware waterfall, Tier-1 locked 3-arm vs Tier-2 staged 5-arm earned models, shared-gate Gate 28-A dependence disclosure, paired Thymoglobuline AE downside stress tests, and 27/27 fail-closed self-tests.",
     "for": "Scientists and reviewers"
   },
   {
     "group": "read",
-    "title": "Track 2 v2 Website Earned-Only delta specification",
+    "title": "Open designs (IIP-0073–0076) Website Earned-Only delta specification",
     "path": "docs/WEBSITE_TRACK2_V2_DELTA_SPEC.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
@@ -415,7 +415,7 @@
   },
   {
     "group": "read",
-    "title": "Wave-7 technical dossiers A–D (pirfenidone, deucravacitinib, Channel c & guardrails)",
+    "title": "Local-coating Reference technical dossiers A–D (pirfenidone, deucravacitinib, Channel c & guardrails)",
     "path": "docs/IIP_DRAFT_A_PIRFENIDONE_LOCAL_ANTIFBR_IEC_H4.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
@@ -487,11 +487,11 @@
   },
   {
     "group": "check",
-    "title": "Wave-5 multi-layer portfolio & Foundry crosswalk (2²⁰)",
+    "title": "Five-design Reference multi-layer portfolio & Foundry crosswalk (2²⁰)",
     "path": "data/extracted/iip0042_master_multilayer_portfolio_crosswalk_v0.8.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Audited 2²⁰ Wave-5 computational portfolio crosswalk (IIP-0042) pairing the five designs with Mode-B CD64t + IL1RN, 65 µm bilayers, Foundry v1.3 clean-room biologics (~67% zero-drug modular), and optional Track-B reset.",
+    "what": "Audited 2²⁰ Five-design Reference computational portfolio crosswalk (IIP-0042) pairing the five designs with Mode-B CD64t + IL1RN, 65 µm bilayers, Foundry v1.3 de novo biologics (~67% zero-drug modular), and optional Track-B reset.",
     "for": "Scientists and developers"
   },
   {
@@ -505,7 +505,7 @@
   },
   {
     "group": "check",
-    "title": "Foundry v1.3 clean-room proteins (4 program leads + 3 archived comparators)",
+    "title": "Foundry v1.3 de novo proteins (4 program leads + 3 archived comparators)",
     "path": "data/constructs/openislet_cleanroom_v1_3_all_leads.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
@@ -523,20 +523,20 @@
   },
   {
     "group": "check",
-    "title": "Design Y reference DNA sequences (legacy v0.8.0 comparator; hTMPK retired in Wave 6)",
+    "title": "Design Y reference DNA sequences (legacy v0.8.0 comparator; hTMPK retired in the six-design Reference update)",
     "path": "data/constructs/islet1_design_y_fullstack_v2_v0.8.0.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "Six archived legacy v0.8.0 comparator donor sequences for Design Y-FullStack v2 (hTMPK-F105Y/AZT retired on Wave-6+ arms by IIP-0055 / GY-033; active Wave-6/Mega-Wave Design Y is ISLET1_DESIGN_Y_V3 with SafeCell-2.0 TBP::iCasp9 + CDK1::HSV-TK).",
+    "what": "Six archived legacy v0.8.0 comparator donor sequences for Design Y-FullStack v2 (hTMPK-F105Y/AZT retired on Six-design Reference+ arms by IIP-0055 / GY-033; active Six-design Reference/Reference update Design Y is Design Y with SafeCell-2.0 TBP::iCasp9 + CDK1::HSV-TK).",
     "for": "Wet-lab scientists and developers"
   },
   {
     "group": "check",
-    "title": "Design D reference DNA sequences (legacy v0.8.0 comparator; hTMPK retired in Wave 6)",
+    "title": "Design D reference DNA sequences (legacy v0.8.0 comparator; hTMPK retired in the six-design Reference update)",
     "path": "data/constructs/islet1_d1b_auto_v2_v0.8.0.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "Five archived legacy v0.8.0 single-AAV6 comparator donor sequences for Autologous D1b-Auto-C v2 (hTMPK and ACTB::huEGFRt retired in Wave 6 by IIP-0055 / GY-033; active Wave-6/Mega-Wave Design D is lean K=2, B=0 ISLET1_DESIGN_D1B_LEAN_K2).",
+    "what": "Five archived legacy v0.8.0 single-AAV6 comparator donor sequences for Autologous D1b-Auto-C v2 (hTMPK and ACTB::huEGFRt retired in the six-design Reference update by IIP-0055 / GY-033; active Six-design Reference/Reference update Design D is lean K=2, B=0 Design D).",
     "for": "Wet-lab scientists and developers"
   },
   {
@@ -559,7 +559,7 @@
   },
   {
     "group": "check",
-    "title": "Wave-6 Gate 34 verification receipt (SafeCell-2.0, mini-FH & v0.9.0 hygiene)",
+    "title": "Six-design Reference Gate 34 verification receipt (SafeCell-2.0, mini-FH & v0.9.0 hygiene)",
     "path": "data/extracted/iip0055_hygiene_safecell_minifh_orthogonality_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
@@ -568,7 +568,7 @@
   },
   {
     "group": "check",
-    "title": "Wave-6 Gate 35 verification receipt (Route 4 omentum & ex vivo rest)",
+    "title": "Six-design Reference Gate 35 verification receipt (Route 4 omentum & ex vivo rest)",
     "path": "data/extracted/iip0056_route4_omentum_and_exvivo_rest_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
@@ -577,7 +577,7 @@
   },
   {
     "group": "check",
-    "title": "Wave-6 Gate 36 verification receipt (Foundry v2.0 H3 biologics)",
+    "title": "Six-design Reference Gate 36 verification receipt (Foundry v2.0 H3 biologics)",
     "path": "data/extracted/iip0057_foundry_v2_shield_invvax_insl82i_cuffv2_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
@@ -586,11 +586,11 @@
   },
   {
     "group": "check",
-    "title": "Wave-6 6-arm 2^24 portfolio crosswalk & Gate 37 verification",
+    "title": "Six-design Reference 6-arm 2^24 portfolio crosswalk & Gate 37 verification",
     "path": "data/extracted/iip0058_armz_ensc_isletsort_v2_and_2p24_portfolio_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Exact 2^24 (16,777,216-state) Wave-6 staged computational portfolio crosswalk (71.79% 6-arm / 70.16% 5-arm central zero-drug, 63.47% 24-state average) and Gate 37 Arm Z-EnSC / Islet-SORT v2.0 verification receipt (IIP-0058 / DEC-139).",
+    "what": "Exact 2^24 (16,777,216-state) Six-design Reference staged computational portfolio crosswalk (71.79% 6-arm / 70.16% 5-arm central zero-drug, 63.47% 24-state average) and Gate 37 Arm Z-EnSC / Islet-SORT v2.0 verification receipt (IIP-0058 / DEC-139).",
     "for": "Scientists and developers"
   },
   {
@@ -599,7 +599,7 @@
     "path": "data/extracted/iip0059_five_transgene_joint_coverage_verification_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic Gate 38 receipt (IIP-0059 / DEC-140, hardened under DEC-150) tabulating the f_ISR x σ_ln Hour-0 requirement grid, equicorrelated Gaussian-copula stress table (ρ in [0, 1]), raw-count Clopper-Pearson & biological-replicate/donor validation, and Wave-6 arm-scoping verification.",
+    "what": "Deterministic Gate 38 receipt (IIP-0059 / DEC-140, hardened under DEC-150) tabulating the f_ISR x σ_ln Hour-0 requirement grid, equicorrelated Gaussian-copula stress table (ρ in [0, 1]), raw-count Clopper-Pearson & biological-replicate/donor validation, and Six-design Reference arm-scoping verification.",
     "for": "Scientists and developers"
   },
   {
@@ -613,7 +613,7 @@
   },
   {
     "group": "check",
-    "title": "Wave-7 CellGemma-Islet provenance receipt (zero-GPU, 60 verified PMIDs)",
+    "title": "CellGemma-Islet provenance receipt (zero-GPU, 60 verified PMIDs)",
     "path": "data/extracted/cellgemma_islet_v0_1_receipt.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
@@ -622,11 +622,11 @@
   },
   {
     "group": "check",
-    "title": "Wave-7 exposure-specific 2^24 portfolio crosswalk & Gates 40–43 verification",
+    "title": "Local-coating Reference exposure-specific 2^24 portfolio crosswalk & Gates 40–43 verification",
     "path": "data/extracted/wave7_cellgemma_iip0062_0065_2p24_portfolio_v0.9.0.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Audited zero-spillover 2^24 Wave-7 staged computational portfolio crosswalk (73.52% central modular / 72.42% locked / 76.73% ceiling / 64.44% exact 192-state pre-lab average; Design A strictly frozen; +0.00 pp live wet-lab credit) verified across 802/802 gate self-tests by scripts/verify_wave7_cellgemma_2p24_rebase.py.",
+    "what": "Audited zero-spillover 2^24 Local-coating Reference staged computational portfolio crosswalk (73.52% central modular / 72.42% locked / 76.73% ceiling / 64.44% exact 192-state pre-lab average; Design A strictly frozen; +0.00 pp live wet-lab credit) verified across 802/802 gate self-tests by scripts/verify_wave7_cellgemma_2p24_rebase.py.",
     "for": "Scientists and developers"
   },
   {
@@ -671,7 +671,7 @@
     "path": "data/protocols/iip0077_cd47_phagocytosis_waiver_governance_side_contract_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Machine-readable Gate 51 side contract (IIP-0077 / DEC-159) specifying non-waivable <= 5.0% primary & C3b macrophage phagocytosis rules, GY-018 4-part lot identity scope, external QA waiver ledger custody, allowlisted reason codes, mandatory hypoxic/p10 floors, and Wave-6+ product-bridge policy.",
+    "what": "Machine-readable Gate 51 side contract (IIP-0077 / DEC-159) specifying non-waivable <= 5.0% primary & C3b macrophage phagocytosis rules, GY-018 4-part lot identity scope, external QA waiver ledger custody, allowlisted reason codes, mandatory hypoxic/p10 floors, and Six-design Reference+ product-bridge policy.",
     "for": "Scientists and developers"
   },
   {
@@ -694,11 +694,11 @@
   },
   {
     "group": "check",
-    "title": "IIP-0080 verification receipt (Track 2 v2 shared PGK1_300 switch-promoter phi sensitivity & G48-02)",
+    "title": "IIP-0080 verification receipt (Open designs (IIP-0073–0076) shared PGK1_300 switch-promoter phi sensitivity & G48-02)",
     "path": "data/extracted/iip0080_shared_switch_promoter_phi_sensitivity_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt (IIP-0080 / DEC-162 / GY-042, 39/39 checks, +0.00 pp live odds) pinning direct DNA sequence-identity verification of 300-bp PGK1_300 (70.0% GC, 38 CpGs) across Track 2 v2 switches, exact phi_inc in [0, 1], maximum within-model mixing and nested H1-H3 comparisons with fixed H4 across all 10 non-AE Model 1b scenarios, and additive paired-clone G48-02 shadow self-tests.",
+    "what": "Deterministic verification receipt (IIP-0080 / DEC-162 / GY-042, 39/39 checks, +0.00 pp live odds) pinning direct DNA sequence-identity verification of 300-bp PGK1_300 (70.0% GC, 38 CpGs) across Open designs (IIP-0073–0076) switches, exact shared-failure coupling in [0, 1], maximum within-model mixing and nested H1-H3 comparisons with fixed H4 across all 10 non-AE Model 1b scenarios, and additive paired-clone G48-02 shadow self-tests.",
     "for": "Scientists and developers"
   },
   {
@@ -707,7 +707,7 @@
     "path": "data/extracted/iip0081_onull_innate_gate_and_h2_sensitivity_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Deterministic verification receipt (IIP-0081 / DEC-163 / GATE-52 / GY-043, 52/52 checks, +0.00 pp live odds) pinning 63.71%/59.28% Track 2 v2 receipt reconciliation, exact H2 in [0.80, 0.00] x phi_inc in [0.00, 1.00] sensitivity (2.85x steeper 2-Arm No-X exposure), GY-043 graveyard audit (44 rules), and fail-closed Gate 52 shadow self-tests.",
+    "what": "Deterministic verification receipt (IIP-0081 / DEC-163 / GATE-52 / GY-043, 52/52 checks, +0.00 pp live odds) pinning 63.71%/59.28% Open designs (IIP-0073–0076) receipt reconciliation, exact H2 in [0.80, 0.00] x shared-failure coupling in [0.00, 1.00] sensitivity (2.85x steeper 2-Arm No-X exposure), GY-043 graveyard audit (44 rules), and fail-closed Gate 52 shadow self-tests.",
     "for": "Scientists and developers"
   },
   {
@@ -739,16 +739,16 @@
   },
   {
     "group": "check",
-    "title": "Phase-1 Mega-Wave exact 2^24 portfolio & tri-state HOLD EV verification receipt (v1.5.0)",
+    "title": "Phase-1 Reference update exact 2^24 portfolio & tri-state HOLD EV verification receipt (v1.5.0)",
     "path": "data/extracted/phase1_megawave_receipt.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Authoritative pure-CPU exact 2^24 Mega-Wave verification receipt (IIP-0069..0072 / DEC-151..154; scripts/verify_phase1_megawave_2p24.py) pinning Booking A 73.5239% headline invariance, Design A 26.9961% / 0.000000 pp firewall, strict GATE-42 uncoated-only isolation, 2,304-state tri-state HOLD-aware EV sweeps, and Gate 28-A vs joint hypothetical sensitivity decompositions.",
+    "what": "Authoritative pure-CPU exact 2^24 Reference update verification receipt (IIP-0069..0072 / DEC-151..154; scripts/verify_phase1_megawave_2p24.py) pinning Reference update 73.5239% headline invariance, Design A 26.9961% / 0.000000 pp firewall, strict GATE-42 uncoated-only isolation, tri-state tri-state HOLD-aware EV sweeps, and Gate 28-A vs joint hypothetical sensitivity decompositions.",
     "for": "Scientists and developers"
   },
   {
     "group": "check",
-    "title": "IIP-0069..0072 deterministic Mega-Wave verification receipt (IIP-0072 Booking A & GY-040)",
+    "title": "IIP-0069..0072 deterministic Reference update verification receipt (IIP-0072 Reference update & GY-040)",
     "path": "data/extracted/receipt_iip0072.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
@@ -757,16 +757,16 @@
   },
   {
     "group": "check",
-    "title": "Track 2 v2 WS7 v2.14.0 Earned-Only portfolio verification receipt",
+    "title": "Open designs (IIP-0073–0076) earlier five-design model Earned-Only portfolio verification receipt",
     "path": "data/extracted/ws7_open80_receipt.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Sanitized pure-CPU WS7 v2.14.0 verification receipt (IIP-0073..0076 / DEC-155..158; 27/27 fail-closed self-tests PASS) pinning all 43 track2V2* scenario figures, 6-cell Gate 28-A shared-gate dependence disclosures, Design-A invariance, and zero unearned Wave-2 biologic or pre-Gate-49 editor credit.",
+    "what": "Sanitized pure-CPU earlier five-design model verification receipt (IIP-0073..0076 / DEC-155..158; 27/27 fail-closed self-tests PASS) pinning all 43 track2V2* scenario figures, 6-cell Gate 28-A shared-gate dependence disclosures, Design-A invariance, and zero unearned earlier biologic or pre-Gate-49 editor credit.",
     "for": "Scientists and developers"
   },
   {
     "group": "check",
-    "title": "Track 2 v2 WS6 v1.7.8 4A-OpenV3 3D FVM oxygen & pressure-envelope results",
+    "title": "Open designs (IIP-0073–0076) WS6 v1.7.8 4A-OpenV3 3D FVM oxygen & pressure-envelope results",
     "path": "data/extracted/ws6_4a_openv3_results.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
@@ -775,16 +775,16 @@
   },
   {
     "group": "check",
-    "title": "Track 2 v2 unified wave verification receipt (IIP-0073..0076)",
+    "title": "Open designs (IIP-0073–0076) unified wave verification receipt (IIP-0073..0076)",
     "path": "data/extracted/receipt_iip0073_0076_wave.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Unified deterministic wave verification receipt (IIP-0073..0076 / DEC-155..158 / Gates 47..50 / GY-041) cross-checking all 15 public-safe Track 2 v2 artifacts, 14 verified PMIDs, and Rule C3 compliance.",
+    "what": "Unified deterministic wave verification receipt (IIP-0073..0076 / DEC-155..158 / Gates 47..50 / GY-041) cross-checking all 15 public-safe Open designs (IIP-0073–0076) artifacts, 14 verified PMIDs, and Rule C3 compliance.",
     "for": "Scientists and developers"
   },
   {
     "group": "check",
-    "title": "Track 2 v2 public safe-harbor & OpenSwitch-2 metadata (Rule C3 sanitized)",
+    "title": "Open designs (IIP-0073–0076) public safe-harbor & OpenSwitch-2 metadata (Rule C3 sanitized)",
     "path": "data/extracted/ws3_public_section9p1_metadata.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
@@ -793,7 +793,7 @@
   },
   {
     "group": "check",
-    "title": "IIP-0085 Open80 Class-0 six-arm research frontier verification receipt",
+    "title": "IIP-0085 six-design zero-drug Open six-arm research frontier verification receipt",
     "path": "data/extracted/iip0085_open80_class0_six_arm_research_frontier_v0.9.1.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
@@ -815,16 +815,16 @@
     "path": "data/protocols/blueprint_spec_registry.json",
     "license": "CC-BY-4.0",
     "format": "JSON",
-    "what": "Canonical machine-readable specification registry indexing both the Open Designs (Track 2 v2) and Reference Designs (Track 1) blueprints, gates, constructs, and invariants.",
+    "what": "Canonical machine-readable specification registry indexing both the Open Designs (Open designs (IIP-0073–0076)) and Reference Designs (Track 1) blueprints, gates, constructs, and invariants.",
     "for": "Scientists and developers"
   },
   {
     "group": "check",
-    "title": "Wave-6 SafeCell-2.0, mini-FH & D1b-K2 reference sequences",
+    "title": "Six-design Reference SafeCell-2.0, mini-FH & D1b-K2 reference sequences",
     "path": "data/constructs/islet1_v090_repaired_safecell_minifh_d1bk2_v0.9.0.fasta",
     "license": "CC-BY-4.0",
     "format": "FASTA",
-    "what": "Reference DNA and protein sequences for Wave-6 SafeCell-2.0 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK; retiring legacy v0.8.0 hTMPK/AZT), mini-FH / CD46 dual-axis complement protection, and D1b-Lean-K2 (IIP-0055 / DEC-136).",
+    "what": "Reference DNA and protein sequences for Six-design Reference SafeCell-2.0 (TBP::iCasp9 + B2M-/- CDK1::HSV-TK; retiring legacy v0.8.0 hTMPK/AZT), mini-FH / CD46 dual-axis complement protection, and D1b-Lean-K2 (IIP-0055 / DEC-136).",
     "for": "Wet-lab scientists and developers"
   },
   {
@@ -838,20 +838,20 @@
   },
   {
     "group": "trust",
-    "title": "Track 2 v2 WS7 v2.14.0 portfolio verifier script",
+    "title": "Reproduce the earlier five-design Open calculation (IIP-0076 script)",
     "path": "scripts/verify_track2_v2_open80.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Zero-assert pure-Python verifier (27/27 fail-closed self-tests) reproducing all 43 Track 2 v2 earned portfolio figures, Design-A invariance, shared-gate Gate 28-A disclosures, and GY-041 zero-credit enforcement.",
+    "what": "Zero-assert pure-Python verifier (27/27 fail-closed self-tests) reproducing all 43 Open designs (IIP-0073–0076) earned portfolio figures, Design-A invariance, shared-gate Gate 28-A disclosures, and GY-041 zero-credit enforcement.",
     "for": "Scientists and developers"
   },
   {
     "group": "trust",
-    "title": "Track 2 v2 unified wave verifier script (IIP-0073..0076)",
+    "title": "Open designs (IIP-0073–0076) unified wave verifier script (IIP-0073..0076)",
     "path": "scripts/verify_iip0073_0076_wave.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Unified pure-Python verifier auditing all 15 public Track 2 v2 artifacts, Gate 47–50 definitions, GY-041 parity, and Rule C3 quarantine hygiene on any exported public bundle.",
+    "what": "Unified pure-Python verifier auditing all 15 public Open designs (IIP-0073–0076) artifacts, Gate 47–50 definitions, GY-041 parity, and Rule C3 quarantine hygiene on any exported public bundle.",
     "for": "Scientists and developers"
   },
   {
@@ -874,11 +874,11 @@
   },
   {
     "group": "trust",
-    "title": "IIP-0080 verifier script (Track 2 v2 shared PGK1_300 phi sensitivity & G48-02 paired-clone audit)",
+    "title": "IIP-0080 verifier script (Open designs (IIP-0073–0076) shared PGK1_300 phi sensitivity & G48-02 paired-clone audit)",
     "path": "scripts/verify_iip0080_shared_switch_promoter_phi_sensitivity.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Zero-assert pure-stdlib verifier (39/39 checks) replaying frozen scripts/verify_track2_v2_open80.py read-only across phi_inc in [0, 1] and comparing maximum within-model mixing with nested H1-H3 outcomes at fixed H4, auditing PGK1_300 / PD4 / BGH_PA sequence identity, and validating additive disaggregated per-layer paired-clone G48-02 reporting.",
+    "what": "Zero-assert pure-stdlib verifier (39/39 checks) replaying frozen scripts/verify_track2_v2_open80.py read-only across shared-failure coupling in [0, 1] and comparing maximum within-model mixing with nested H1-H3 outcomes at fixed H4, auditing PGK1_300 / PD4 / BGH_PA sequence identity, and validating additive disaggregated per-layer paired-clone G48-02 reporting.",
     "for": "Scientists and developers"
   },
   {
@@ -887,7 +887,7 @@
     "path": "scripts/verify_iip0081_onull_innate_gate_and_h2_sensitivity.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Zero-assert pure-stdlib verifier (52/52 checks) replaying frozen scripts/verify_track2_v2_open80.py read-only across H2 in [0.80, 0.00] x phi_inc in [0.00, 1.00], reconciling 63.71%/59.28% baseline parity, auditing GY-043 and Open-N/Arm-Z-Open-EP topology alignment, and adjudicating Gate 52 (GATE-46-ONULL) NK/macrophage records with exact one-sided Student-t U95 checks.",
+    "what": "Zero-assert pure-stdlib verifier (52/52 checks) replaying frozen scripts/verify_track2_v2_open80.py read-only across H2 in [0.80, 0.00] x shared-failure coupling in [0.00, 1.00], reconciling 63.71%/59.28% baseline parity, auditing GY-043 and Open-N/Arm-Z-Open-EP topology alignment, and adjudicating Gate 52 (GATE-46-ONULL) NK/macrophage records with exact one-sided Student-t U95 checks.",
     "for": "Scientists and developers"
   },
   {
@@ -896,7 +896,7 @@
     "path": "scripts/verify_iip0082_posttranslational_switch_escape_and_phospho_panel.py",
     "license": "Apache-2.0",
     "format": "Python",
-    "what": "Zero-assert pure-stdlib verifier (71/71 self-tests, 12/12 live PDB checks) translating locked safety-switch constructs, enforcing unique per-aliquot stressed kill-parity & source-resolved switch-site attribution, and running manifest-bound Rule C3 clean-room linting.",
+    "what": "Zero-assert pure-stdlib verifier (71/71 self-tests, 12/12 live PDB checks) translating locked safety-switch constructs, enforcing unique per-aliquot stressed kill-parity & source-resolved switch-site attribution, and running manifest-bound Rule C3 de novo linting.",
     "for": "Scientists and developers"
   },
   {
@@ -910,7 +910,7 @@
   },
   {
     "group": "trust",
-    "title": "IIP-0085 verifier script (12-stage Open80 Class-0 research frontier & compatibility proofs)",
+    "title": "IIP-0085 verifier script (12-stage six-design zero-drug Open research frontier & compatibility proofs)",
     "path": "scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py",
     "license": "Apache-2.0",
     "format": "Python",

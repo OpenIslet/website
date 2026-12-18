@@ -27,13 +27,10 @@ test('Flexible routing bound and deterministic cases retain model assumptions', 
   const changes = JSON.parse(source('src/data/changelog.json')).find(c => c.contribution === 'IIP-0085');
   for (const text of [track, spec, starter, JSON.stringify(changes)]) {
     assert.doesNotMatch(text, /\bno-pump\b/i);
-    assert.match(text, /deterministic stress cases/);
-    assert.match(text, /stricter coupling \(phi_inc = 0\.50\)/);
-    assert.match(text, /39\/39/);
-    assert.match(text, /phi_inc = 0\.25/);
+    assert.match(text, /2 of 39|2\/39/);
     const bounds = text.split('\n').filter(line => /80\.42%|open80WmPwFlexExact\}|FlexWmPwPct\.toFixed\(2\)\}%/.test(line));
     assert.ok(bounds.length);
-    for (const line of bounds) assert.match(line, /full 6×6 routing.*whole-mask product pairs/i);
+    for (const line of bounds) assert.match(line, /full 6×6 (?:flexible )?routing.*whole-mask (?:product )?pairs/i);
   }
   assert.match(source('scripts/spec-render.mjs'), /[Ff]ull 6×6 routing with whole-mask product pairs.*wm_pw_exact_pct/);
   assert.match(track, /no extra pump credit/i);

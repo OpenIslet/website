@@ -171,24 +171,24 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
       <div class="odds__hero">
         <div class="odds__herohead">
           <div class="odds__herotitle">
-            <p class="res__k"><strong>Six designs staged side by side</strong></p>
-            <p class="odds__herosub">Wave-7 benchmark for A, B, X, Y, D and Z with local pouch coatings. The primary plan uses a drug-free coating and retains periodic biologics on staged arms.</p>
+            <p class="res__k"><strong>Six Reference designs side by side</strong></p>
+            <p class="odds__herosub">Six Reference designs (A, B, X, Y, D and Z) with local pouch coatings. The main plan uses a drug-free coating and still assumes periodic targeted biologics on non-A designs.</p>
           </div>
-          <p class="res__big mono"><span class="res__about">about</span> {wave7SixArmCentralModularVal}% <span class="res__mod">(modular · staged · 2<sup>24</sup> base grid)</span></p>
+          <p class="res__big mono"><span class="res__about">about</span> {wave7SixArmCentralModularVal}% <span class="res__mod">(flexible routes · 2<sup>24</sup> grid)</span></p>
         </div>
         <span class="bar odds__herobar" aria-hidden="true"><span style={`width:${wave7SixArmCentralModularVal}%`}></span></span>
         <dl class="odds__stats">
           <div>
-            <dt>Wave-7 coating benchmark</dt>
-            <dd class="mono"><strong>{mwHeadlineModExact}%</strong> <span>{mwHeadlineLockExact}% locked · {mwHeadlineCeilExact}% independent cap</span></dd>
+            <dt>Local-coating comparison</dt>
+            <dd class="mono"><strong>{mwHeadlineModExact}%</strong> <span>{mwHeadlineLockExact}% fixed routes · {mwHeadlineCeilExact}% independent cap</span></dd>
           </div>
           <div>
-            <dt>Drug-free pouch primary path</dt>
-            <dd class="mono"><strong>{mwStrict92Exact}%–{mwArch192Exact}%</strong> <span>Design D hurdle 2 fixed at 0.92 · includes periodic biologics</span></dd>
+            <dt>Main drug-free coating plan</dt>
+            <dd class="mono"><strong>{mwStrict92Exact}%–{mwArch192Exact}%</strong> <span>Design D hurdle 2 fixed at 0.92 · periodic biologics retained</span></dd>
           </div>
           <div>
             <dt>Core 3 baseline</dt>
-            <dd class="mono"><strong>{sharedAxModularExact}%</strong> <span>{sharedAxLockedExact}% locked · Design A stays {designAExact}% (drug-free)</span></dd>
+            <dd class="mono"><strong>{sharedAxModularExact}%</strong> <span>{sharedAxLockedExact}% fixed routes · Design A stays {designAExact}% (drug-free)</span></dd>
           </div>
           <div>
             <dt>Pre-lab average · no fallback</dt>
@@ -234,13 +234,13 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
         </div>
       </div>
 
-      <p class="odds__rule">Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The core three share biological hurdles and the A/X route, with zero residual coupling for hurdles 2 and 3. Portfolio calculations use 2<sup>12</sup> for the core three, 2<sup>20</sup> for five arms, and a 2<sup>24</sup> six-arm base grid (16,777,216 base states plus two Wave-7 exposure-specific coating options, central coupling &phi; = 0.25) for all six designs; the {mwHeadlineCeilExact}% cap is a block-independent product of hurdle ceilings.</p>
+      <p class="odds__rule">Single-design odds = hurdle 1 × hurdle 2 × hurdle 3 × hurdle 4. The core three share biological hurdles and the A/X route, with zero residual coupling for hurdles 2 and 3. Portfolio calculations use 2<sup>12</sup> for the core three, 2<sup>20</sup> for five designs, and a 2<sup>24</sup> six-design base grid (16,777,216 base states plus two local-coating comparison options, central shared-failure coupling &phi; = 0.25) for all six designs; the {mwHeadlineCeilExact}% cap is a block-independent product of hurdle ceilings.</p>
 
       <div class="notes">
         <p><strong>What these numbers are.</strong> Our computational estimates for each design, anchored to human trials where partial proof exists (hurdles 1 and 2) and 3D physics and protein models where it does not yet (hurdles 3 and 4). None of these figures is a lab measurement or the chance of a cure.</p>
-        <p><strong>Why the scores differ.</strong> Partially independent edits and routes still share biological hurdles and the A/X route. The core three reach {sharedAxModularExact}%. Wave-7 with local pouch coatings reaches {mwHeadlineModExact}%. The primary drug-free coating gives {mwStrict92Exact}%–{mwArch192Exact}% with Design D’s second hurdle fixed at 0.92 and periodic biologics retained. The separate pre-lab average gives 45% weight to a possible rise to 0.93.</p>
-        <p><strong>Not the same as the model score.</strong> The 0 to 1 scores on the home page rank fixed-grid designs against each other. They are not percentages, and they are not these odds.</p>
-        <p><strong>Updated as designs evolve.</strong> On {longDate(draft.opens)} we estimated about {oddsLaunchThree}% across three designs and {oddsLaunchSingle}% for one. Later models reached {fiveArmModularExact}% for five designs and {wave6SixArmCentralModularExact}% for six in Wave 6. See the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>blueprint</a> and <a href="/downloads/data/extracted/phase1_megawave_receipt.json" download>receipt</a>, or compare the <a href="/blueprint#open-odds">Open designs</a>. Updated {longDate(oddsLastUpdated)}.</p>
+        <p><strong>Why the scores differ.</strong> Partially independent edits and routes still share biological hurdles and the A/X route. The core three reach {sharedAxModularExact}%. The local-coating comparison reaches {mwHeadlineModExact}%. The main drug-free coating plan gives {mwStrict92Exact}%–{mwArch192Exact}% with Design D’s second hurdle fixed at 0.92 and periodic targeted biologics retained on non-A designs. The separate pre-lab average gives 45% weight to a possible rise to 0.93.</p>
+        <p><strong>Not the same as the ranking index.</strong> The 0 to 1 scores in the design ranking compare 2,160 fixed-grid combinations against each other. They are not percentages, and they are not these odds.</p>
+        <p><strong>Updated as designs evolve.</strong> On {longDate(draft.opens)} we estimated about {oddsLaunchThree}% across three designs and {oddsLaunchSingle}% for one. Later models reached {fiveArmModularExact}% for five designs and {wave6SixArmCentralModularExact}% for six. See the <a href="/downloads/ISLET-1-BLUEPRINT.md" download>blueprint</a> and <a href="/downloads/data/extracted/phase1_megawave_receipt.json" download>receipt</a>, or compare the <a href="/blueprint#open-odds">Open designs</a>. Updated {longDate(oddsLastUpdated)}.</p>
       </div>
     </div>
   </div>

@@ -90,6 +90,15 @@ export function verdictOf(review: string): string | null {
   return v ? v.toLowerCase() : null;
 }
 
+/** Whether the review's "Submit to OpenIslet?" line explicitly recommends No or Yes, or null if blank/unanswered. */
+export function recommendationOf(review: string): 'yes' | 'no' | null {
+  const raw = parseDoc(cleanPaste(review, 'review').text).fields.get('submit to openislet')?.trim().replace(/^[*_`]+|[*_`]+$/g, '') ?? '';
+  if (!raw || /^\[.*\]$/.test(raw)) return null;
+  if (/^no\b/i.test(raw)) return 'no';
+  if (/^yes\b/i.test(raw)) return 'yes';
+  return null;
+}
+
 /** What a paste looks like: a draft, a review, the reviewer prompt meant for the fresh chat, or none of these. */
 export const whatIsThis = (raw: string) => looksLike(raw);
 
@@ -153,7 +162,7 @@ export function reviewProblems(raw: string): Problem[] {
   const verdict = verdictOf(review);
   const missing = missingParts(review, 'review').filter((m) => m !== '“Verdict”' && m !== '"Verdict"');
   if (missing.length >= 6 && !verdict) return [...out, { field: 'review', text: 'This does not look like a blind review yet. Paste the answer from your fresh chat in step 4: it starts with “Review:” and has a “Verdict” line.' }];
-  if (!verdict) out.push({ field: 'review', text: 'We could not read the verdict. Its line should say “Verdict: Supported” or “Verdict: Partly supported”, not the list of choices.' });
+  if (!verdict) out.push({ field: 'review', text: 'We couldn’t read the verdict. Paste the reviewer’s original answer with one verdict on its own line. Keep their decision unchanged. Only Supported and Partly supported qualify for submission.' });
   else if (verdict !== 'supported' && verdict !== 'partly supported')
     out.push({ field: 'review', text: `The review’s verdict is “${verdict.charAt(0).toUpperCase()}${verdict.slice(1)}”. Only IIPs whose review says Supported or Partly supported can be submitted.` });
   if (missing.length) out.push({ field: 'review', text: `Your review is missing ${listed(missing)}. Run the blind review again in a fresh chat with the message from step 4.` });
