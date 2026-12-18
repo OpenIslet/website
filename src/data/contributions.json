@@ -2423,7 +2423,7 @@
     "date": "2026-12-18",
     "decided": "2026-12-18",
     "title": "Reclassify Open-C as Reference Design C, Zero-Drug Foundation & non-cadaveric Master-Bank scaling",
-    "summary": "Moves Kyoto/CiRA-licensed Open-C (X-Open) publicly into Reference designs as Design C, sets up the four-design Zero-Drug Foundation (78.52% unchanged / 82.20% staged) alongside the 82.91% six-design baseline, clarifies zero-deceased-donor stem-cell bank scaling, and segregates Islet-COAT in an unscored appendix.",
+    "summary": "Open-C moves to Reference designs as Design C. The Zero-Drug Foundation keeps its four-design estimate of 78.52% without Design C or held Open-G. Other assumptions give 82.20% to 84.22%. The cell banks need no deceased organ donors. Islet-COAT remains unscored.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -2442,7 +2442,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Reclassified Open-C publicly as Reference Design C, established the four-design Zero-Drug Foundation (78.52% unchanged / 82.20% staged, zero deceased organ donors), separated intact Open-Z from provisional null Z, and kept Islet-COAT unscored (+0.00 pp lab evidence)."
+      "note": "The four options are Open-S, Open-N, Open-R and a provisional variant of Open-Z. The published Open-Z design is separate. The earlier six-design comparison (82.91%) includes Design C and held Open-G. Neither comparison adds lab evidence."
     }
   },
   {
@@ -2450,7 +2450,7 @@
     "date": "2026-12-18",
     "decided": "2026-12-18",
     "title": "Primary Open Pathway (zero lifelong anti-rejection drugs, 92.68% staged model) & planned-withdrawal rules",
-    "summary": "Organises Open designs around zero lifelong anti-rejection drugs by launching the Primary Open Pathway (short upfront immune calming + planned withdrawal; 92.68% staged computational model without Design C or academic licences) alongside Zero-Drug Foundation, with strict entry-fixed withdrawal rules.",
+    "summary": "The Primary Open Pathway model considers five Open designs including held Open-G (92.68%), or four designs without Open-G (92.37%). It assumes a short course of anti-rejection (immune-calming) drugs around the time of transplant, followed by planned complete withdrawal — no lifelong anti-rejection drugs.",
     "type": "Improvement",
     "status": "merged",
     "version": "v0.8.0",
@@ -2469,7 +2469,7 @@
     ],
     "outcome": {
       "kind": "changed_blueprint",
-      "note": "Established Primary Open Pathway at 92.68% staged computational odds (zero lifelong anti-rejection drugs; +0.00 pp lab evidence) alongside the unchanged zero-drug baselines (82.91% / 80.98% / 78.52%), added six entry-fixed withdrawal rules and a pure-Python verifier."
+      "note": "The model excludes Design C, Open-M and academic backups. Counting Open-G adds 0.31 percentage points. Six rules distinguish planned withdrawal from stopping because of complications. The model gives no new lab evidence or estimate of how often people could safely stop treatment."
     }
   }
 ]

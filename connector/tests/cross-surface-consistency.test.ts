@@ -58,6 +58,13 @@ describe('cross-surface propagation in the connector', () => {
     expect(odds.portfolio_scenarios?.mega_wave_primary_drug_free_strict_g28a_modular_pct).toBe(73.05);
     expect(odds.portfolio_scenarios?.mega_wave_primary_drug_free_arch1_modular_pct).toBe(73.20);
     // Exact Track 2 v2 earned-only open-track parity (all 43 keys + structured summary)
+    expect(odds.open_designs?.primary_open_pathway).toEqual({
+      five_design_including_open_g_pct: oddsFile.portfolioScenarios.primaryOpenPathwayZeroLifelongIsPct,
+      four_design_without_open_g_pct: oddsFile.portfolioScenarios.primaryOpenPathwayExOpenGPct,
+      zero_backup_pct: oddsFile.portfolioScenarios.primaryOpenPathwayZeroLifelongIsZeroBackupPct,
+      floor_adjusted_pct: oddsFile.portfolioScenarios.primaryOpenPathwayZeroLifelongIsFloorAdjustedPct,
+    });
+    expect(odds.open_designs?.zero_drug_foundation_four_design_pct).toBe(78.52);
     expect(odds.open_designs?.headline_modular_pct).toBe(63.71);
     expect(odds.open_designs?.headline_locked_pct).toBe(59.28);
     expect(odds.open_designs?.without_open_c_modular_pct).toBe(61.88);
@@ -341,6 +348,7 @@ describe('cross-surface propagation in the connector', () => {
             expect(d.open_model_designs).toEqual([...OPEN_MODEL_DESIGNS]);
             expect(d.regional_fallback).toBe(REGIONAL_FALLBACK);
             expect(g.text).toContain('Open-G · Early concept · on hold.');
+            expect(g.text).toContain('five Open designs including held Open-G (92.68%), or four designs without Open-G (92.37%)');
             if (detail === 'full') {
               expect(d.portfolio_comparison).toBeTruthy();
               expect(g.text).toContain('82.91%');
@@ -370,6 +378,9 @@ describe('cross-surface propagation in the connector', () => {
         for (const section of ['summary', 'odds'] as const) {
           const r = await client.call('get_blueprint_overview', { section, detail: 'plain' });
           expect(r.isError).toBeFalsy();
+          expect(r.text).toContain('five Open designs including held Open-G (92.68%), or four designs without Open-G (92.37%)');
+          expect(r.text).toContain('provisional null variant of Open-Z');
+          expect(r.text).toContain('around the time of transplant, followed by planned complete withdrawal');
           expect(r.text).toContain('2.88%');
           expect(r.text).not.toContain('2.87%');
           expect(r.text).toContain('One cell design must pass hurdles 1–3 together');

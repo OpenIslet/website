@@ -57,8 +57,13 @@ export function readSpecEvidence(registry, readBytes, latest, scenarios) {
     latest.version === draft.baseline_schema_version && latest.date === date &&
     latest.title.match(/\bIIP-\d+\b/)?.[0] === iip &&
     latest.changes[0].text.match(/\bDEC-\d+\b/)?.[0] === decision, 'draft identity disagrees with the changelog or receipt');
+  const primary = receipt87.staged_two_pathway_computational_scenarios;
   requireThat(
-    percentage(scenarios.primaryOpenPathwayZeroLifelongIsPct) === receipt87.staged_two_pathway_computational_scenarios.primary_open_pathway_zero_lifelong_is_headline_2dp &&
+    percentage(scenarios.primaryOpenPathwayZeroLifelongIsPct) === primary.primary_open_pathway_zero_lifelong_is_headline_2dp &&
+    percentage(scenarios.primaryOpenPathwayZeroLifelongIsZeroBackupPct) === primary.primary_open_pathway_zero_lifelong_is_zero_backup_pct &&
+    percentage(scenarios.primaryOpenPathwayZeroLifelongIsFloorAdjustedPct) === primary.primary_open_pathway_zero_lifelong_is_floor_adjusted_pct &&
+    percentage(scenarios.primaryOpenPathwayExOpenGPct) === primary.primary_open_pathway_ex_open_g_2dp &&
+    scenarios.primaryOpenPathwayExOpenGPct === Number(percentage(primary.primary_open_pathway_ex_open_g_pct).toFixed(2)) &&
     percentage(scenarios.zeroDrugFoundationFourDesignUnchangedIip85Pct) === receipt87.unchanged_iip0085_projections.central_phi_0p25.four_arm_16_passive_edges_2dp,
     'stale IIP-0086/0087 two-pathway scenario percentages',
   );

@@ -299,7 +299,7 @@ const reference = Astro.props.reference === true;
   <section class="drawing" id="drawing">
     <div class="container">
       <h2 class="h2">Open design drawings</h2>
-      <p class="drawing__lead">Explore seven proposals. Six are in the odds model. Open-M is a regional alternative.</p>
+      <p class="drawing__lead">Explore seven proposals. Five count towards the primary estimate. Design C is a reference design and Open-M is a regional alternative.</p>
       <div class="drawing__fig"><WiderAccessFigure /></div>
       <div class="explain">
         <div class="explain__item">
@@ -307,8 +307,8 @@ const reference = Astro.props.reference === true;
           <p>The drawings show where cells might come from and how a design might work. Numbered parts link to more detail where available.</p>
         </div>
         <div class="explain__item">
-          <h3>Main designs and follow-ons</h3>
-          <p>Open designs run along two pathways: the <strong>Primary Open Pathway</strong> (no lifelong anti-rejection drugs — short upfront immune calming + planned withdrawal) and the <strong>Zero-Drug Foundation</strong> (no systemic immune drugs at all, across Open-S, Open-N, Open-R and Open-Z, with Open-G on hold). Kyoto/CiRA-licensed Open-C is reclassified publicly to Reference designs as <strong>Design C</strong> (retained in the historical six-design comparison for traceability).</p>
+          <h3>Which designs count?</h3>
+          <p>The primary model includes Open-S, Open-N, Open-R, a provisional variant of Open-Z and Open-G. Open-G is on hold pending lab checks. The model also shows how the odds change without Open-G. A separate model, the Zero-Drug Foundation, uses four designs and assumes no anti-rejection drugs at any stage.</p>
         </div>
       </div>
     </div>
@@ -336,7 +336,7 @@ const reference = Astro.props.reference === true;
             {
               s.stagedNotice && (
                 <div class="stagednote">
-                  <p class="stagednote__k">{s.id === 'open-m' ? 'Regional fallback · outside the six-design and earlier five-design odds models' : 'Follow-on Open proposal · awaiting donor or cell-bank checks'}</p>
+                  <p class="stagednote__k">{s.id === 'open-m' ? 'Regional option · outside the odds models' : 'Follow-on Open proposal · awaiting donor or cell-bank checks'}</p>
                   <p class="pretty">{s.stagedNotice}</p>
                 </div>
               )
@@ -656,7 +656,10 @@ npm run build</pre>
       key: 'scen',
       buttons: 'button[data-scen]',
       panels: 'div[data-scen]',
-      onChange: (id) => figures.forEach((f) => (f.dataset.design = id)),
+      onChange: (id) => {
+        figures.forEach((f) => (f.dataset.design = id));
+        window.dispatchEvent(new CustomEvent('openislet:reference-design-select', { detail: { id } }));
+      },
     });
   }
 

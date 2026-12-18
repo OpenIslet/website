@@ -1,4 +1,5 @@
 ---
+import RouteExplorer from './RouteExplorer.astro';
 // "Realistic chance of working": four hurdles, our computational estimate for each core design (A, B, X),
 // staged Mode-B comparators (Design Y-FullStack v2, autologous D1b-Auto-C v2, and Wave-6 Arm Z-EnSC), and the multi-arm portfolios.
 // All numbers and per-hurdle wording live in src/data/success-probability.json.
@@ -162,9 +163,14 @@ const chipClass = { shown: 'chip chip--pass', partial: 'chip', unknown: 'chip ch
     </div>
 
     <div class="card odds__sum">
-      <h3 class="h3">Putting the four hurdles together</h3>
+      <h3 class="h3">How the modular approach works across six Reference designs</h3>
       <p class="odds__scope">
-        These are our computational judgements for four hurdles, each for a design still in the running. They assume this product’s cells
+        <strong>One cell design must pass the first three hurdles together.</strong> At hurdle 4, it can try a different route for oxygen.
+        Designs A, B and X can use the oxygen layer or the sheet. Designs Y, D and Z can use the pouch or the tissue fold.
+      </p>
+      <RouteExplorer reference />
+      <p class="odds__scope">
+        These pre-lab estimates assume this product’s cells
         work as designed and pass the lab safety checks before any trial, so they are not the chance of a cure.
       </p>
 

@@ -1,0 +1,490 @@
+---
+import { openRouteExample } from '../data/openTrack';
+import RouteSymbols from './RouteSymbols.astro';
+import { primaryRows } from '../data/primaryPathway';
+import { referenceRows } from '../data/referenceRoutes';
+interface Props { reference?: boolean }
+const { reference = false } = Astro.props;
+// The shared display name comes from the website. Keep the preview's model-only
+// variant distinct from the registered Open-Z drawing and Reference Design Z.
+const optionLabel = (d: { key: string, name: string }) =>
+  d.key === 'open-z' ? d.name + ' (model variant)' : d.name;
+const short = {
+ 'open-s':'Tissue fold', 'open-n':'Sheet', 'open-c':'Pouch',
+ 'open-mir':'Vessel bed', 'open-z':'Chamber', 'open-g':'Generator',
+} as const;
+const hurdles = [
+  ['sugar','Control blood sugar','Blood sugar'],
+  ['shield','Avoid rejection','Rejection'],
+  ['autoimmune','Survive the autoimmune attack','Autoimmune attack'],
+  ['oxygen','Supply enough oxygen','Oxygen'],
+];
+const approach = {
+  'open-s':'Own cells', 'open-n':'Edited donor cells', 'open-c':'Matched cells',
+  'open-mir':'Immune signals', 'open-z':'Cell bank', 'open-g':'Own cells',
+} as const;
+const designs = reference ? referenceRows : primaryRows(openRouteExample.rows).map(d => ({
+  ...d, route:short[d.key], symbol:d.key, immune:approach[d.key],
+  home:d.key, backup:undefined,
+}));
+---
+<figure class="rx" id={reference ? 'reference-hurdles' : 'try-the-designs'} data-explorer
+  data-track={reference ? 'reference' : 'open'}
+  aria-label={reference ? 'Follow six Reference designs across the four hurdles' : 'Follow five cell designs across the four hurdles'}>
+  <RouteSymbols />
+  <div class="controls">
+    <button type="button" class="btn btn--primary" data-play hidden>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 2 18 10 4 18Z"/></svg>
+      <span>Play example</span>
+    </button>
+    <div class="narration">
+      <strong>Hypothetical example</strong>
+      <p data-story aria-live="polite" aria-atomic="true">Follow the lights to see which designs find a way through.</p>
+    </div>
+    <button type="button" class="btn" data-other hidden>
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5C13 5 11 19 21 19M17 15l4 4-4 4M3 19q4 0 6-4m6-8q2-2 6-2m-4-4 4 4-4 4"/></svg>
+      Another example
+    </button>
+  </div>
+  <div class="board">
+    <svg class="lines" aria-hidden="true"></svg>
+    <table data-matrix aria-label={reference ? 'Six Reference designs and four hurdles' : 'Five designs and four hurdles'}>
+      <colgroup><col class="left"/><col span="4"/></colgroup>
+      <thead><tr>
+        <th scope="col"><span class="design-name">Cell design</span></th>
+        {hurdles.map(([,label,compact],k)=><th scope="col" data-hurdle={k+1} aria-label={'Hurdle '+(k+1)+'. '+label}>
+          <b>{k+1}</b><span class="long">{label}</span><span class="short">{k===2?<Fragment>Auto&shy;immune attack</Fragment>:compact}</span>
+        </th>)}
+      </tr></thead>
+      <tbody>
+        {designs.map((d,i)=><tr data-row={i} data-key={d.key} data-name={d.name} data-short={d.route} data-home={d.home} data-backup={d.backup}
+          data-single={d.singlePct?.toFixed(2)} data-held-option={d.held?'yes':'no'}>
+          <th scope="row">
+            <button type="button" data-design disabled aria-pressed={i===0?'true':'false'} title={'Start with '+optionLabel(d)}>
+              <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#oi-cells"/></svg>
+              <span>{d.name}{d.key==='open-z' && <small>Model variant</small>}{d.held && <small>On hold</small>}</span>
+            </button>
+          </th>
+          {['Insulin release',d.immune,reference?'Cell survival':d.key==='open-s'?'Calming signals':d.held?'Cell survival':'Local protection',d.route].map((option,k)=>
+            <td data-route={k===3?d.key:undefined}>
+              <button class="station" type="button" disabled data-criterion={k+1}
+                aria-label={optionLabel(d)+', '+hurdles[k][1]+', '+option+'. Try a blocker here.'}
+                title={optionLabel(d)+' · '+option+' · Try a blocker here'}>
+                <span class="disc">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><use href={'#oi-'+(k===3?d.symbol:hurdles[k][0])}/></svg>
+                  <i aria-hidden="true"></i>
+                </span>
+                <span class="caption">{option}{k===3 && <span class="recipients" aria-hidden="true"></span>}</span>
+              </button>
+            </td>)}
+        </tr>)}
+      </tbody>
+    </table>
+    <div class="board-foot" data-hint>One complete path through all four hurdles is enough in the model.</div>
+  </div>
+  <div class="transport" hidden>
+    <button type="button" data-reset aria-label="Reset example" title="Reset">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.6 10A8 8 0 1 1 6 17.2"/></svg>
+    </button>
+    <button type="button" data-back aria-label="Previous step" title="Previous step">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 5h2v14H5zM19 5 8 12l11 7z"/></svg>
+    </button>
+    <input type="range" min="0" value="0" step="1" data-time aria-label="Move through the example"/>
+    <button type="button" data-next aria-label="Next step" title="Next step">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg>
+    </button>
+  </div>
+  <figcaption>These outcomes are hypothetical. {reference
+    ? 'Design C joined the Reference group after this six-design comparison and is outside its estimate.'
+    : 'The animation shows five example routes from the six in the model.'} Each pairing still needs lab tests.</figcaption>
+</figure>
+<style>
+  .rx {scroll-margin-top:calc(var(--bar, 3.5rem) + .5rem);container-type:inline-size; margin:1.14rem 0 0; --yes:#64e1ac; --no:#ff8a80;}
+  .rx button {font:inherit;cursor:pointer;}
+  .controls {display:grid;grid-template-columns:1fr 4.6fr 1fr;align-items:center;gap:.85rem;background:var(--paper);padding:.78rem 1.2rem;
+    min-height:5.9rem;border:1px solid var(--line);border-bottom:0;border-radius:.64rem .64rem 0 0;}
+  .controls .btn {gap:.46rem;font-weight:600;white-space:nowrap;font-size:.925rem;padding-inline:.87rem;min-width:9.28rem;}
+  .controls svg {width:1rem;height:1rem;flex:none;}
+  .controls [data-other] {border-color:var(--line-strong);background:white;color:var(--accent-dk);}
+  .controls [data-other]:hover {background:var(--tint);}
+  .narration {text-align:center;line-height:1.28;text-wrap:balance;}
+  .narration strong {font-size:.86rem;font-weight:600;color:var(--accent-dk);}
+  .narration p {font-size:clamp(1rem,1.55cqi,1.14rem);font-weight:500;color:var(--ink);margin-top:.15rem;}
+  .board {position:relative;background:var(--ink-2);border-radius:0 0 .56rem .56rem;color:var(--dark-text);isolation:isolate;padding:0 2cqi;}
+  .lines {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible;}
+  table {table-layout:fixed;width:100%;border-spacing:0;border-collapse:separate;}
+  .left {width:17%;}
+  td,th {padding:0;border:0;text-align:center;vertical-align:middle;font-size:1rem;line-height:1.2;background:none;}
+  thead th {padding:.74rem .3rem .58rem;vertical-align:bottom;font-weight:600;font-size:clamp(.89rem,1.4cqi,1.065rem);}
+  .design-name {display:block;text-align:left;padding-left:.7rem;color:var(--dark-soft);margin-bottom:.48rem;}
+  thead b {display:inline-grid;place-items:center;background:var(--accent-lt);color:var(--ink);font:600 .865rem var(--mono);width:1.43rem;height:1.43rem;border-radius:50%;margin-bottom:.17rem;}
+  .long,.short {display:grid;align-items:center;min-height:2.4em;text-wrap:balance;}
+  .short {display:none;}
+  .board button {border:0;background:transparent;padding:0;color:inherit;}
+  .board button:focus-visible {outline:2px solid white;outline-offset:-2px;border-radius:.5rem;}
+  tbody td,tbody th {border-top:1px solid #e6edf218;position:relative;}
+  .rx[data-track="reference"] tbody tr:nth-child(4) > * {border-top:2px solid #557088;}
+  tbody tr.active > * {background:rgba(142,160,255,.107);}
+  tbody tr.active th {box-shadow:inset 3px 0 var(--threat);}
+  .board [data-design] {display:flex;align-items:center;gap:.63rem;justify-content:flex-start;text-align:left;font-size:clamp(.9rem,1.52cqi,1.13rem);
+    font-weight:600;padding:.42rem .75rem;min-height:2.8rem;position:relative;z-index:2;line-height:1.2;}
+  [data-design] svg {width:2.2rem;height:2.2rem;}
+  [data-design] small {display:block;color:#ffcd7b;font-size:.74rem;font-weight:500;}
+  .active [data-design] {color:#ffcc78;}
+  .board .station {display:grid;grid-template-rows:var(--diam) .93rem;justify-items:center;align-content:center;gap:.2rem;
+    width:100%;height:4.67rem;position:relative;z-index:2;--diam:2.84rem;}
+  .disc {width:var(--diam);height:var(--diam);position:relative;display:grid;place-items:center;
+    border-radius:50%;border:1.6px solid #658198;background:var(--dark-panel);}
+  .disc svg {display:block;width:74%;height:74%;opacity:.81;}
+  .caption {line-height:1.15;font-size:clamp(.76rem,1.15cqi,.875rem);font-weight:500;color:var(--dark-soft);visibility:hidden;}
+  .active .caption,.station[data-outcome] .caption,[data-route] .caption,.station:is(:hover,:focus-visible) .caption {visibility:visible;}
+  .board .station[data-outcome=yes] {--status:var(--yes);}
+  .board .station[data-outcome=no] {--status:var(--no);}
+  .station[data-outcome] .disc {border:2px solid var(--status);background:color-mix(in srgb,var(--status) 13%,var(--dark-panel));box-shadow:0 0 .55rem color-mix(in srgb,var(--status) 27%,transparent);}
+  .disc i {display:none;}
+  .station[data-outcome] .disc i {position:absolute;display:block;width:48%;height:48%;right:-16%;bottom:-3%;border-radius:50%;background:var(--status);box-shadow:0 0 0 2px var(--ink-2);}
+  .station[data-outcome=yes] i::after {content:'';position:absolute;left:24%;top:28%;width:54%;height:31%;border:solid var(--ink);border-width:0 0 2.7px 2.7px;transform:rotate(-45deg);}
+  .station[data-outcome=no] i::before,.station[data-outcome=no] i::after {content:'';position:absolute;background:var(--ink);width:62%;height:2.65px;top:calc(50% - 1.32px);left:19%;transform:rotate(45deg);border-radius:2px;}
+  .station[data-outcome=no] i::after {transform:rotate(-45deg);}
+  .active .disc svg,.station[data-outcome] svg,.station.hot svg {opacity:1;}
+  .active .caption,.station[data-outcome] .caption {color:var(--dark-text);}
+  .station.hot .disc {border-color:#ffcf83;box-shadow:0 0 0 .27rem #f2a93b38,0 0 1.14rem #f2a93b90;}
+  .station.sharing .disc {box-shadow:0 0 0 .24rem #899aff60,0 0 1.14rem #8ea0ff85;}
+  .station.hot .caption,.station.sharing .caption {color:#ffcf83;visibility:visible;}
+  .board-foot {min-height:3.12rem;display:grid;place-items:center;border-top:1px solid var(--dark-line);font-size:.975rem;color:var(--dark-text);text-align:center;line-height:1.3;padding:.44rem .3rem;text-wrap:balance;}
+  .transport {display:flex;align-items:center;gap:.36rem;padding:.36rem 0 .12rem;}
+  .transport button {display:grid;place-items:center;color:var(--accent);width:2.64rem;height:2.64rem;border:0;background:none;border-radius:.48rem;}
+  .transport button:hover {background:var(--tint);}
+  .transport svg {width:1.35rem;height:1.35rem;}
+  .transport input {min-width:3.4rem;width:auto;flex:1;cursor:pointer;accent-color:var(--accent);height:2.5rem;}
+  figcaption {color:var(--muted);font-size:.92rem;text-align:center;text-wrap:balance;line-height:1.4;}
+  @media (hover:hover) {
+    .station:hover .disc {border-color:white;box-shadow:0 0 0 .2rem #8ea0ff48;}
+    [data-design]:hover {text-decoration:underline;}
+  }
+  @container (max-width:58rem){
+    .controls {grid-template-columns:auto 1fr auto;padding:.72rem;gap:.4rem;}
+    .controls .btn {font-size:.87rem;min-width:7.3rem;padding:0 .7rem;}
+    .board [data-design] {gap:.28rem;padding-inline:.42rem;font-size:.88rem;}
+    [data-design] svg {width:1.72rem;}
+    .board .station {--diam:2.52rem;height:4.4rem;}
+    .caption {font-size:.74rem;}
+    .board-foot {font-size:.91rem;}
+  }
+  @container (max-width:45rem) {
+    .controls {grid-template-columns:auto auto;padding:.69rem .74rem .37rem;gap:.31rem;}
+    .controls .btn {justify-self:start;}
+    .controls [data-other] {justify-self:end;}
+    .narration {grid-row:2;grid-column:1/-1;min-height:5rem;align-content:center;}
+    .narration p {font-size:.95rem;}
+    .narration strong {font-size:.79rem;}
+    .long,[data-design] svg {display:none;}
+    .short {display:grid;min-height:3.58em;}
+    .left {width:19%;}
+    .design-name {margin-bottom:.63rem;padding-left:.2rem;}
+    .board {padding-inline:1.12cqi;}
+    thead th {font-size:clamp(.74rem,2.48cqi,.9rem);padding:.72rem .12rem .44rem;}
+    .board .station {--diam:clamp(2.13rem,9cqi,2.55rem);height:4rem;}
+    .caption {font-size:.708rem;}
+    .board [data-design] {font-size:.825rem;padding:.2rem .24rem;}
+    .board-foot {font-size:.86rem;min-height:3.68rem;}
+    figcaption {font-size:.825rem;}
+  }
+  @container (max-width:34rem) {
+    .controls {padding-inline:.48rem;}
+    .controls .btn {font-size:.81rem;padding:0 .52rem;gap:.31rem;min-width:0;}
+    .board .station {--diam:clamp(1.96rem,9.86cqi,2.64rem);grid-template-rows:var(--diam) 1.48rem;gap:.23rem;height:4.58rem;}
+    .board [data-design] {font-size:clamp(.71rem,3.5cqi,.88rem);padding-inline:.25rem 0;}
+    [data-design] small {font-size:clamp(.55rem,2.8cqi,.65rem);}
+    thead th {font-size:clamp(.653rem,3.1cqi,.79rem);hyphens:manual;padding-inline:0;}
+    .caption {font-size:clamp(.65rem,2.8cqi,.73rem);hyphens:auto;max-width:99%;text-wrap:balance;}
+    .transport {gap:0;}
+    .station[data-outcome] .disc i {width:51%;height:51%;}
+    .station[data-outcome=yes] i::after {border-width:0 0 2px 2px;}
+  }
+  @container (max-width:20rem) {
+    .controls svg {display:none;}
+    .controls .btn {font-size:.77rem;padding-inline:.38rem;}
+    .narration {min-height:5.6rem;}
+    .board .station {height:4.77rem;}
+    .board [data-design] {font-size:.65rem;}
+    thead th {font-size:.62rem;}
+    .caption {font-size:.585rem;}
+    .board-foot {font-size:.795rem;}
+  }
+  @media print {.rx{break-inside:avoid;print-color-adjust:exact;}.transport,.controls button{display:none;}}
+
+  .recipients {position:absolute;top:calc(50% - .57rem);left:calc(50% + var(--diam) / 2 + .78rem);transform:translateY(-50%);color:var(--yes);line-height:1.23;font-weight:600;white-space:pre;text-align:left;font-size:clamp(.73rem,1.1cqi,.84rem);}
+  @container (max-width:57rem) {
+    .recipients {position:static;display:block;transform:none;text-align:center;font-size:0;}
+    .recipients::after {content:attr(data-small);font-size:clamp(.59rem,2.7cqi,.69rem);}
+    .board .station {height:4.86rem;grid-template-rows:var(--diam) 1.55rem;}
+    .board-foot {min-height:4.1rem;}
+    .controls {min-height:7rem;}
+  }
+  @container (max-width:25rem) {
+    .design-name {max-width:3em;margin-left:auto;margin-right:auto;padding:0;text-align:center;}
+    .narration {min-height:5.9rem;}
+    .board-foot {min-height:4.2rem;}
+    .board .station {height:4.58rem;}
+  }
+</style>
+<script is:inline>
+(() => {
+  function init() {
+    const root = document.querySelector('[data-explorer]');
+    if (!root || root.dataset.ready) return;
+    const q = s => root.querySelector(s);
+    const all = s => Array.from(root.querySelectorAll(s));
+    const reference = root.dataset.track === 'reference';
+    const rows = all('tr[data-row]'), design = all('[data-design]'), stations = all('.station');
+    const name = i => rows[i].dataset.name;
+    const route = i => rows[i].dataset.short.toLowerCase();
+    const panel = root.closest('.ot-sum');
+    const board = q('.board'), svg = q('.lines'), story = q('[data-story]'), hint = q('[data-hint]');
+    const play = q('[data-play]'), slider = q('[data-time]'), other = q('[data-other]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const owners = all('.recipients');
+    const guides = [];
+    const labels = stations.map(el => el.getAttribute('aria-label'));
+    const stops = ['blood sugar control', 'rejection', 'the autoimmune attack'];
+    // Fictional storyboards only. 0..2 stops a row, 3 keeps its route, 4+j tries route j.
+    // A Reference switch is limited to the alternate recorded for those cells.
+    const alternate = i => Number(rows[i].dataset.backup);
+    const examples = reference
+      ? [[5,3,1,3,7,2], [3,4,0,8,3,1], [2,3,5,3,1,7]] // A B X / Y D Z
+      : [[5,3,1,6,2], [3,4,0,2,3], [2,3,5,1,7]]; // S N R provisional Z held G
+    if (reference && examples.some(plan=>plan.some((code,i)=>code>=4 && code!==4+alternate(i)))) return;
+    if (examples.some(plan=>plan.length!==rows.length || plan.some(code=>code>=4+rows.length))) return;
+    let example = 0, first = 0, t = 0, end = 0, frame = null, base = 0;
+    let cues = [], events = [], steps = [], spark, halo, pageKey, lastCue;
+    function compile(plan) {
+      let now = 200;
+      const used = new Map();
+      cues = []; events = []; steps = [0]; lastCue = null;
+      function tell(at, row, text, note) { cues.push({at, row, text, note}); }
+      function move(i, k, target, blocked) {
+        const detour = i !== target;
+        const from = k === 0 ? -i-1 : 4*i+k-1, to = target*4+k;
+        const len = detour ? 1290 : k === 0 ? 430 : 540;
+        events.push({from,to,owner:i,detour,start:now,len,blocked,shared:k===3 && used.has(target)});
+        now += len;
+        steps.push(now);
+        now += 95;
+      }
+      tell(0,first,'Follow '+name(first)+' across the four hurdles.', 'Choose a design to go first. Tap a hurdle icon to see what happens if it blocks the way.');
+      for (let n=0; n<rows.length; n++) {
+        const i = (n+first)%rows.length, status = plan[i];
+        const start = n === 0 ? 'Start with ' : 'Now try ';
+        tell(now,i,start+name(i)+'. Can it clear the first three hurdles?',
+          rows[i].dataset.key === 'open-z' ? 'This example uses the Open-Z model variant. The design in Drawings is different.' :
+          rows[i].dataset.heldOption === 'yes' ? 'The model includes Open-G even though it is on hold pending lab checks.' :
+          'All three checks must be met by the same cell design.');
+        for (let k=0; k<3; k++) {
+          move(i,k,i,status===k);
+          if (status === k) break;
+        }
+        if (status < 3) {
+          tell(now-95,i,name(i)+' stops at hurdle '+(status+1)+' — '+stops[status]+'.',
+            'Changing the delivery route can’t fix this. Another design must start at hurdle 1.');
+          if(n===rows.length-1) cues[cues.length-1].note='A different delivery route can’t fix a problem with the cells.';
+          now += 1410;
+          continue;
+        }
+        const target = status === 3 ? i : status-4;
+        move(i,3,i,target!==i);
+        if (target !== i) {
+          tell(now-95,i,'The '+route(i)+' supplies too little oxygen. Try '+name(i)+' with '+name(target)+'’s '+route(target)+'.',
+            'Keep the same cells and try another way to supply oxygen.');
+          now += 575;
+          move(i,3,target,false);
+        }
+        const prev = used.get(target);
+        tell(now-95,i,prev !== undefined ? name(prev)+' and '+name(i)+' now share the '+route(target)+'.' :
+          name(i)+' clears all four with the '+route(target)+'.',
+          prev !== undefined ? 'Both designs cleared the first three hurdles separately.' :
+          'Here we assume the route fits these cells and supplies enough oxygen.');
+        if (prev === undefined) used.set(target,i);
+        now += 1230;
+      }
+      const complete = plan.filter(code => code>=3).length;
+      const ending = plan.map((code,i)=>code>=3 ? [i,code===3 ? i : code-4] : null).filter(Boolean);
+      const pairs = Array.from(used.keys()).map(j => {
+        const group = ending.filter(pair=>pair[1]===j).map(pair=>name(pair[0]));
+        return group.join(' and ')+(group.length>1 ? ' share the ' : ' uses the ')+route(j)+'.';
+      });
+      tell(now,-1,pairs.length<=2 && pairs.join(' ').length<84 ? pairs.join(' ') : complete+' designs find a way through in this example.',
+        'Even when several paths work, the model counts this as one success.');
+      steps.push(now);
+      end = now+2450;
+      steps.push(end);
+      slider.max=String(end);
+      geometry();
+    }
+
+    function shape(tag, attrs) {
+      const node = document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for (const [k,v] of Object.entries(attrs)) node.setAttribute(k,String(v));
+      svg.appendChild(node);
+      return node;
+    }
+    function geometry() {
+      const box = board.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      svg.replaceChildren();
+      const pos = all('.disc').map(el=>{
+        const r = el.getBoundingClientRect();
+        return {x:r.left-box.left+r.width/2, y:r.top-box.top+r.height/2,r:r.width/2};
+      });
+      const origin = rows.map((row,i)=>{
+        const p = pos[4*i];
+        const x = row.querySelector('td').getBoundingClientRect().left-box.left;
+        guides[i]=shape('path',{d:'M'+x+' '+p.y+' H'+pos[4*i+3].x,stroke:'#557088','stroke-width':1.45,opacity:.57,fill:'none'});
+        return {x,y:p.y,r:0};
+      });
+      for (const e of events) {
+        const a = e.from<0 ? origin[-1-e.from] : pos[e.from], b = pos[e.to];
+        const x = a.x+a.r*.87, z = b.x-b.r*.87;
+        const mid = (x+z)/2;
+        const d = 'M'+x+' '+a.y+(e.detour ? ' C'+mid+' '+a.y+' '+mid+' '+b.y+' '+z+' '+b.y : ' H'+z);
+        e.line = shape('path',{d,stroke:e.detour?'#ffbf57':e.blocked?'#ed8984':'#90a3ff',
+          'stroke-width':box.width<580?2.4:3.3,fill:'none','stroke-linecap':'round',
+          'stroke-dasharray':'1 1',pathLength:1,opacity:0});
+        if(e.detour) e.line.dataset.switch='';
+        e.length = e.line.getTotalLength();
+      }
+      halo = shape('circle',{r:10,fill:'#ffc455',opacity:.36});
+      spark = shape('circle',{r:4,fill:'#fff6d6',stroke:'#ffb445','stroke-width':2});
+      render(t);
+    }
+    function render(value) {
+      t = Math.min(end,Math.max(0,Math.round(value)));
+      slider.value=String(t);
+      const cue = cues.findLast(c=>c.at<=t);
+      if (lastCue!==cue) {
+        lastCue=cue;
+        story.textContent=cue.text; hint.textContent=cue.note;
+        rows.forEach((el,i)=>el.classList.toggle('active',i===cue.row));
+        slider.setAttribute('aria-valuetext',cue.text);
+      }
+      const states = [], shared = new Set(), arrivals = rows.map(()=>[]);
+      let hot = -1, dot = null;
+      for(const e of events) {
+        const p = Math.min(1,Math.max(0,(t-e.start)/e.len));
+        if(e.line) {
+          e.line.setAttribute('opacity',p>0?'1':'0');
+          e.line.setAttribute('stroke-dashoffset',String(1-p));
+        }
+        if(p===1) {
+          states[e.to] = e.blocked ? 'no' : 'yes';
+          if(e.shared) shared.add(e.to);
+          if (!e.blocked && e.to%4===3) arrivals[Math.floor(e.to/4)].push(name(e.owner));
+        } else if (p>0 && e.line && !reduce.matches) {
+          dot = e.line.getPointAtLength(p*e.length);
+          hot=e.to;
+        }
+      }
+      for(const el of [spark,halo]) {
+        if (!el) continue;
+        el.setAttribute('visibility',dot?'visible':'hidden');
+        if(dot) {el.setAttribute('cx',dot.x);el.setAttribute('cy',dot.y);}
+      }
+      arrivals.forEach((list,i)=>{
+        const stopped = [0,1,2].some(k=>states[i*4+k]==='no');
+        if(guides[i]) guides[i].setAttribute('visibility',stopped?'hidden':'visible');
+        const el=owners[i], title=list.join(' and ');
+        if(el.dataset.owners===title) return;
+        el.dataset.owners=title;
+        el.textContent=list.join('\n');
+        el.dataset.small=list.length ? 'for '+list.map(s=>s.slice(-1)).join(' + ') : '';
+      });
+      stations.forEach((el,i)=>{
+        const recipients=i%4===3 ? owners[Math.floor(i/4)].dataset.owners : '';
+        if(el.dataset.outcome!==states[i] || (recipients||'')!==(el.dataset.for||'')) {
+          if(recipients) el.dataset.for=recipients; else delete el.dataset.for;
+          if(states[i]) el.dataset.outcome=states[i]; else delete el.dataset.outcome;
+          el.setAttribute('aria-label',labels[i]+(recipients ? ' Used by '+recipients+' in this example.' : states[i] ? (states[i]==='yes'?' Cleared in this example.':' Blocked in this example.'):''));
+        }
+        el.classList.toggle('hot',i===hot);
+        el.classList.toggle('sharing',shared.has(i));
+      });
+    }
+    function updateButton() {
+      const playing=frame!==null;
+      play.querySelector('span').textContent=playing?'Pause':t===0?'Play example':t>=end?'Replay': 'Resume';
+      play.querySelector('path').setAttribute('d',playing?'M4 3H8V17H4ZM12 3H16V17H12Z':'M4 2 18 10 4 18Z');
+    }
+    function stop() {
+      if(frame!==null) cancelAnimationFrame(frame);
+      frame=null;
+      updateButton();
+    }
+    function seek(value) {stop(); render(value); updateButton();}
+    function tick(clock) {
+      const elapsed=clock-base;
+      if(elapsed>=end) {seek(end); return;}
+      render(elapsed);
+      frame=requestAnimationFrame(tick);
+    }
+    function start() {
+      if(t>=end) render(0);
+      if(reduce.matches) {seek(end);return;}
+      base=performance.now()-t;
+      frame=requestAnimationFrame(tick);updateButton();
+    }
+    function select(i,excluded='',block=-1) {
+      stop();
+      first=i; t=0; root.dataset.cell=String(i);
+      design.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));
+      const set=(key,fn)=>{const el=panel?.querySelector('[data-'+key+']'); if(el)fn(el);};
+      set('held',el=>el.hidden=rows[i].dataset.heldOption!=='yes');
+      set('regional',el=>el.hidden=excluded!=='open-m');
+      set('reference',el=>el.hidden=excluded!=='open-c');
+      const focus = excluded==='open-c' ? panel.querySelector('[data-reference]') : rows[i];
+      set('one-name',el=>el.textContent=focus.dataset.key==='open-z'?focus.dataset.name+' (model variant)':focus.dataset.name);
+      set('one-score',el=>el.textContent=focus.dataset.single+'%');
+      const plan=examples[example].slice();
+      if(block>=0 && block<3) plan[i]=block;
+      if (block===3 && reference) {
+        const j=alternate(i);
+        // Show the switch and the design sharing that route. Leave the other group untouched.
+        plan.forEach((_,r)=>{
+          if (rows[r].dataset.home===rows[i].dataset.home || rows[r].dataset.home===rows[j].dataset.home)
+            plan[r] = r===i ? 4+j : r===j ? 3 : 1;
+        });
+      } else if(block===3) {
+        const dest = plan.findIndex((code,j)=>j!==i && code===3);
+        const j = dest<0 ? plan.findIndex((code,j)=>j!==i && code<3) : dest;
+        for (let r=0;r<plan.length;r++) if(plan[r]===4+i) plan[r]=4+j;
+        plan[i]=4+j;
+      }
+      compile(plan);render(0);updateButton();
+      if(block>=0)start();
+    }
+    function selectPage(key) {
+      pageKey=key;
+      const i=rows.findIndex(row=>row.dataset.key===key);
+      select(i<0?0:i,i<0?key:'');
+    }
+    design.forEach((el,i)=>{el.disabled=false;el.onclick=()=>select(i);});
+    stations.forEach((el,j)=>{el.disabled=false;el.onclick=()=>select(Math.floor(j/4),'',j%4);});
+    play.onclick=()=>frame!==null ? stop() : start();
+    q('[data-reset]').onclick=()=>{example=0;selectPage(pageKey);};
+    other.onclick=()=>{example=(example+1)%examples.length; select(first,first===0?pageKey:'');start();};
+    slider.oninput=()=>seek(Number(slider.value));
+    q('[data-next]').onclick=()=>seek(steps.find(step=>step>t)??end);
+    q('[data-back]').onclick=()=>seek(steps.findLast(step=>step<t)??0);
+    reduce.addEventListener('change',()=>{stop();render(t);});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+    window.addEventListener(reference ? 'openislet:reference-design-select' : 'openislet:open-design-select',e=>selectPage(e.detail.id));
+    play.hidden=false;other.hidden=false;q('.transport').hidden=false;
+    selectPage(reference ? (document.querySelector('button[data-scen][aria-pressed=true]')?.dataset.scen || 'A')
+      : (document.querySelector('[data-access-plates]')?.dataset.selected || 'open-s'));
+    new ResizeObserver(geometry).observe(board);
+    document.fonts.ready.then(geometry);
+    root.dataset.ready='true';
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>

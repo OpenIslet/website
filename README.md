@@ -11,7 +11,13 @@
 
 <p align="center"><a href="https://openislet.org">Website</a> · <a href="https://openislet.org/problem">The problem</a> · <a href="https://openislet.org/blueprint">Blueprint</a> · <a href="https://openislet.org/checks">Check-0</a> · <a href="https://openislet.org/start">Take part</a> · <a href="https://github.com/openislet/openislet">Blueprint repository</a></p>
 
-OpenIslet is an open effort to design a personalised cure for type 1 diabetes that aims to work **without lifelong anti-rejection drugs** — organising Open designs into the **Primary Open Pathway** (short temporary immune calming + planned complete withdrawal) and the **Zero-Drug Foundation** (strictly zero systemic drugs, zero deceased organ donors), alongside **Reference designs** (including Design C, formerly Open-C). Anyone can help with the AI tools they already have.
+OpenIslet is an open effort to design a personalised cure for type 1 diabetes. Anyone can help with the AI tools they already have.
+
+The **Primary Open Pathway** model estimates that at least one design clears all four hurdles in **92.68%** of scenarios with five Open designs including Open-G, which is on hold, or **92.37%** with four designs without Open-G. The plan assumes a short course of anti-rejection (immune-calming) drugs around the time of transplant, followed by planned complete withdrawal — **no lifelong anti-rejection drugs**.
+
+The **Zero-Drug Foundation** uses the same four options without Open-G and assumes no systemic anti-rejection drugs at any stage. Its unchanged four-design estimate is **78.52%**. The cell banks require no deceased organ donors. Reference Design C (formerly Open-C), regional fallback Open-M and academic backups are outside all three estimates.
+
+These pre-lab estimates depend on untested assumptions. They do not predict a cure rate or establish that people can safely stop treatment.
 
 **OpenIslet is a research design, not a medical product. Nothing here is medical advice.**
 

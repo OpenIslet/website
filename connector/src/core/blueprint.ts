@@ -61,7 +61,7 @@ export const OVERVIEW_DESIGN_INPUTS = [...PUBLISHED_DESIGN_INPUTS, 'Open-G', 'Au
 
 const registry = [...OPEN_DESIGNS, ...CORE_REFERENCE_DESIGNS, ...STAGED_REFERENCE_DESIGNS];
 const frontier = [...OPEN_DESIGNS.filter(id => id !== 'Open-M'), ...STAGED_OPEN_DESIGNS, 'Auto-GINS-Open'];
-export const DESIGN_SCOPE = `The current registry has ${registry.length} design families (${registry.join(', ')}), led by the primary Open designs (with Open-M as a regional fallback outside the odds models) alongside Reference designs A, B, X, Y, D and Z. Stage 0 tracks ${PUBLISHED_DESIGNS.length} options by adding Open-R (O-miR-Open) and Open-Z (Arm-Z-Open-EP). The separate six-design zero-drug Open model covers ${frontier.length} options (${OPEN_MODEL_DESIGNS.join(', ')}; Open-G [Auto-GINS-Open] is an early concept · on hold under GY-036).`;
+export const DESIGN_SCOPE = `The current registry has ${registry.length} design families (${registry.join(', ')}), led by the primary Open designs (with Open-M as a regional fallback outside the odds models) alongside Reference designs A, B, X, Y, D and Z. Stage 0 tracks ${PUBLISHED_DESIGNS.length} options by adding Open-R (O-miR-Open) and Open-Z (Arm-Z-Open-EP). The Primary Open Pathway considers five designs including held Open-G, or four without it. Reference Design C retains the Open-C lookup key and is outside both cases. The earlier six-design zero-drug Open model covers ${frontier.length} options (${OPEN_MODEL_DESIGNS.join(', ')}; Open-G [Auto-GINS-Open] is an early concept · on hold under GY-036).`;
 
 export type OpenDesignId = (typeof OPEN_DESIGNS)[number];
 export type StagedOpenDesignId = (typeof STAGED_OPEN_DESIGNS)[number];
@@ -245,11 +245,13 @@ const NO_X_SCOPE = 'The two-arm fallback excludes the Open-C HLA-C licence assum
 
 const ODDS_MODEL_SCOPE = {
   primary_track: 'open',
+  primary_open_pathway_designs: ['Open-S', 'Open-N', 'Open-R', 'Open-Z (provisional null variant)', 'Open-G (on hold)'],
+  open_model_designs_scope: 'Earlier six-design zero-drug comparison. Open-C is now Reference Design C.',
   open_model_designs: [...OPEN_MODEL_DESIGNS],
   regional_fallback: REGIONAL_FALLBACK,
   purpose: 'Computational pre-lab optimisation: use published studies, 3D simulations, and protein models to look for weak points and strengthen the blueprint before lab tests.',
-  modular_meaning: 'The six-design Open model includes three core designs (Open-S, Open-N, Open-C), two follow-ons (Open-R [O-miR-Open], Open-Z [Arm-Z-Open]), and held Open-G (Auto-GINS-Open, zero lab credit); regional fallback Open-M sits outside the calculation. One cell design must pass the first three hurdles together (controlling blood sugar, avoiding rejection without chronic drugs, and withstanding recurrent autoimmunity), while any compatible delivery route can satisfy hurdle 4 under shared ceilings and shared-failure coupling (not naive independence). Both headline figures assume all six routes are available, every pairing is compatible, and lab and patent checks pass; temporary insulin support is retained during the initial 90-day post-transplant taper.',
-  coupling_alignment: 'The six-design Open headline, the six-design Reference comparison, and the earlier five-design Open baseline share the same central coupling parameter (φ = 0.25); stricter coupling (φ = 0.50) and assigned fixed-route comparisons are reported alongside. The earlier three-Reference A/B/X modular baseline uses zero additional residual coupling on hurdles 2 and 3.',
+  modular_meaning: 'The earlier six-design Open model includes three core designs (Open-S, Open-N, Open-C), two follow-ons (Open-R [O-miR-Open], Open-Z [Arm-Z-Open]), and held Open-G (Auto-GINS-Open, zero lab credit); regional fallback Open-M sits outside the calculation. One cell design must pass the first three hurdles together (controlling blood sugar, avoiding rejection without chronic drugs, and withstanding recurrent autoimmunity), while any compatible delivery route can satisfy hurdle 4 under shared ceilings and shared-failure coupling (not naive independence). The earlier six-design estimates assume all six routes are available, every pairing is compatible, and lab and patent checks pass; temporary insulin support is retained during the initial 90-day post-transplant taper.',
+  coupling_alignment: 'The earlier six-design Open comparison, the six-design Reference comparison, and the earlier five-design Open baseline share the same central coupling parameter (φ = 0.25); stricter coupling (φ = 0.50) and assigned fixed-route comparisons are reported alongside. The earlier three-Reference A/B/X modular baseline uses zero additional residual coupling on hurdles 2 and 3.',
   separate_models: {
     layer1_grid_ranking: '0-to-1 ordinal sorting score across 2,160 fixed Reference combinations (across the 12,960 pooled paediatric gate-logit evaluations, rounded shares are 97.01% structural scaled by pw_base_scale = 0.08, 2.88% twice covariance, and 0.12% empirical gene signal, summing to 100.01% from independent rounding). Its score tells us their order—it does not enter the four-hurdle calculation.',
     four_hurdle_portfolio_odds: 'Separate multi-design hurdle-and-coupling calculation anchored to clinical/preclinical studies (Hurdles 1–2) and 3D physics/protein models (Hurdles 3–4). Does not use pw_base_scale or the Layer-1 grid formula.',
@@ -260,12 +262,14 @@ const ODDS_MODEL_SCOPE = {
 } as const;
 
 const ODDS_FRAMING_BULLETS = [
-  '**Open designs are the primary track; why we compute pre-lab odds:** Open designs aim to reduce reliance on patent licences and avoid chronic anti-rejection drugs (some proposals, such as Open-C, may still require permission), while Reference designs serve as a comparison benchmark. OpenIslet uses published studies, 3D simulations, and protein models to find weak points before lab tests—not to claim a proven cure rate.',
-  '**How the modular six-design Open estimate works:** One cell design must pass the first three hurdles together (controlling blood sugar, avoiding rejection without chronic drugs, and withstanding recurrent autoimmunity); if its original delivery route supplies too little oxygen, a different compatible route can satisfy hurdle 4 under shared ceilings and shared-failure coupling (not naive independence). The six modelled proposals are Open-S, Open-N, Open-C, Open-R (O-miR-Open), Open-Z (Arm-Z-Open), and early concept Open-G (Auto-GINS-Open, on hold, zero lab credit); Open-M is a regional fallback outside this calculation. The six-design Open headline, six-design Reference comparison, and earlier five-design Open baseline share the same central coupling (φ = 0.25); stricter coupling (φ = 0.50) and assigned fixed-route comparisons are reported alongside. Full 13-step comparison: `docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md` (`scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py`).',
+  '**Open designs are the primary track; why we compute pre-lab odds:** Open designs aim to reduce reliance on patent licences and avoid chronic anti-rejection drugs (the licence-dependent Open-C is now Reference Design C), while Reference designs serve as a comparison benchmark. OpenIslet uses published studies, 3D simulations, and protein models to find weak points before lab tests—not to claim a proven cure rate.',
+  '**How the earlier six-design Open comparison works** One cell design must pass the first three hurdles together (controlling blood sugar, avoiding rejection without chronic drugs, and withstanding recurrent autoimmunity); if its original delivery route supplies too little oxygen, a different compatible route can satisfy hurdle 4 under shared ceilings and shared-failure coupling (not naive independence). The six modelled proposals are Open-S, Open-N, Open-C, Open-R (O-miR-Open), Open-Z (Arm-Z-Open), and early concept Open-G (Auto-GINS-Open, on hold, zero lab credit); Open-M is a regional fallback outside this calculation. The earlier six-design Open comparison, six-design Reference comparison, and earlier five-design Open baseline share the same central coupling (φ = 0.25); stricter coupling (φ = 0.50) and assigned fixed-route comparisons are reported alongside. Full 13-step comparison: `docs/IIP-0085-OPEN80-CLASS0-SIX-ARM-RESEARCH-FRONTIER.md` (`scripts/verify_iip0085_open80_class0_six_arm_research_frontier.py`).',
   '**Two separate computational models:** A separate model ranks 2,160 fixed Reference combinations (`pw_base_scale = 0.08` scales engineering priors; across the 12,960 pooled paediatric gate-logit evaluations, independently rounded shares are 97.01% structural, 2.88% twice covariance, and 0.12% empirical gene signal, summing to 100.01%). Its score tells us their order and does not enter the four-hurdle calculation. The four-hurdle portfolio odds are uncalibrated pre-lab estimates; independent evidence is still needed to assess how well they predict real outcomes (0/3 eligible out-of-sample retrospective replays and 0 registered prospective predictions so far; see `https://openislet.org/checks`).',
 ];
 
 type OpenPortfolio = {
+  primary_open_pathway?: Record<string, unknown>;
+  zero_drug_foundation_four_design_pct?: unknown;
   open80?: Record<string, unknown>;
   open80_assumptions?: { baseline?: Record<string, unknown>; research?: Record<string, unknown>; frozen_c3?: Record<string, unknown> };
   track2_v2?: Record<string, unknown>;
@@ -274,6 +278,12 @@ type OpenPortfolio = {
   without_open_c_modular_pct?: unknown;
   staged_5arm_modular_pct?: unknown;
 };
+
+function primaryEstimate(od?: OpenPortfolio): string {
+  const p = od?.primary_open_pathway;
+  if (!p) return '';
+  return `Primary Open Pathway (IIP-0087) covers five Open designs including held Open-G (${pct(p.five_design_including_open_g_pct)}), or four designs without Open-G (${pct(p.four_design_without_open_g_pct)}). These are conditional pre-lab estimates. They cannot predict a cure rate.`;
+}
 
 function openHeadlines(od?: OpenPortfolio): string[] {
   if (!od) return ['Open portfolio figures unavailable.'];
@@ -286,7 +296,13 @@ function openHeadlines(od?: OpenPortfolio): string[] {
     ['c1_u', 'c2_u', 'c3_u'].map(key => finiteLabel(row?.[key], digits)).join('/');
   const t2 = od.track2_v2;
   return [
-    `Six-design zero-drug Open model (IIP-0085, modelled on a computer and awaiting lab tests). Six arms give ${pct(f?.open80Class0SixArmCentralModularPct)} modular and ${pct(f?.open80Class0SixArmCentralLockedPct)} assumed fixed routes at central shared-failure coupling (φ = 0.25); excluding held Open-G (Auto-GINS-Open) gives ${pct(f?.open80Class0FiveArmGinsWithheldCentralModularPct)} central and ${pct(f?.open80Class0FiveArmGinsWithheldModularPct)} stricter (keeping all six routes). Under stricter coupling (φ = 0.50), all six give ${pct(f?.open80Class0SixArmStrictModularPct)} modular and ${pct(f?.open80Class0SixArmIndepSixHomeLockPct)} assumed fixed routes. Both headline estimates assume all six routes are available, every pairing is compatible, and lab and patent checks pass; they cannot predict a clinical cure rate.`,
+    ...(od.primary_open_pathway ? [
+      primaryEstimate(od),
+      'The four are Open-S, Open-N, Open-R and the provisional null variant of Open-Z (Arm-Z-Open), distinct from the published Arm-Z-Open-EP. Both cases exclude Reference Design C (formerly Open-C), Open-M and academic backups.',
+      'The model assumes a short course of anti-rejection (immune-calming) drugs around the time of transplant, followed by planned complete withdrawal — no lifelong anti-rejection drugs. Safe withdrawal is unproven.',
+      `The separate Zero-Drug Foundation (IIP-0086) keeps the four-design IIP-0085 projection at ${pct(od.zero_drug_foundation_four_design_pct)} with no systemic anti-rejection drugs.`,
+    ] : []),
+    `Earlier six-design zero-drug Open model (IIP-0085, modelled on a computer and awaiting lab tests). Six arms give ${pct(f?.open80Class0SixArmCentralModularPct)} modular and ${pct(f?.open80Class0SixArmCentralLockedPct)} assumed fixed routes at central shared-failure coupling (φ = 0.25); excluding held Open-G (Auto-GINS-Open) gives ${pct(f?.open80Class0FiveArmGinsWithheldCentralModularPct)} central and ${pct(f?.open80Class0FiveArmGinsWithheldModularPct)} stricter (keeping all six routes). Under stricter coupling (φ = 0.50), all six give ${pct(f?.open80Class0SixArmStrictModularPct)} modular and ${pct(f?.open80Class0SixArmIndepSixHomeLockPct)} assumed fixed routes. Both IIP-0085 estimates assume all six routes are available, every pairing is compatible, and lab and patent checks pass; they cannot predict a clinical cure rate.`,
     'The zero-drug six-design model excludes induction, peri-transplant and chronic immunosuppression, graft-directed drugs and exogenous non-insulin biologics or enzymes. It retains background insulin and assumes an uncalibrated 90-day automated insulin delivery (AID) pump taper. The zero incremental model credit stress retains pump support.',
     `Shared c1/c2/c3 ceilings change from ${caps(old, 3)} to ${caps(next, 6)}. Both c4 ceilings stay frozen at ${finiteLabel(next?.c4_u_base, 3)}/${finiteLabel(next?.c4_u_nonO2, 3)}. With c3 frozen at ${finiteLabel(frozen?.c3_u, 3)}, the stricter check gives ${pct(frozen?.modular_pct)} modular and ${pct(frozen?.six_home_lock_pct)} locked (assumed fixed routes).`,
     `Under stricter coupling, the lower bound with full 6×6 routing and whole-mask product pairs gives ${pct(f?.open80Class0SixArmFlexWmPwPct)}. One feasible fixed-route counterexample under pairwise constraints gives ${pct(f?.open80Class0SixArmSixHomePwCounterexamplePct)} (neither a global minimum nor a typical estimate). No lab evidence or clinical prediction follows.`,
@@ -310,8 +326,9 @@ export async function blueprintOverview(
     }
     const f = overview.odds?.open_designs?.open80;
     const full = opts.detail === 'full';
-    const summary =
-      '**Open-G · Early concept · on hold.** The six-design estimate includes Open-G as a possibility. The five-design estimate shows what changes when we leave it out.';
+    const primary = overview.odds?.open_designs?.primary_open_pathway;
+    const summary = '**Open-G · Early concept · on hold.** ' + (primaryEstimate(overview.odds?.open_designs) ||
+      'The earlier six-design zero-drug estimate includes Open-G. Its five-design comparison leaves Open-G out.');
     const parts: string[] = [
       md.h(1, 'Open-G (Auto-GINS-Open) — Early concept · on hold'),
       '*Family:* Open design (early concept · overview only) · *Status:* Early concept · on hold (zero lab credit; not scored on the 2,160-design grid; no published edit or construct table yet)\n',
@@ -322,7 +339,7 @@ export async function blueprintOverview(
       parts.push(
         md.h(2, 'Portfolio context (never assigned to Open-G individually)') +
           md.bullets([
-            `**All six Open designs (including held Open-G, central φ = 0.25):** ${pct(f?.open80Class0SixArmCentralModularPct)} modular (${pct(f?.open80Class0SixArmCentralLockedPct)} assumed fixed routes).`,
+            `**Earlier six-design zero-drug model (including held Open-G, central φ = 0.25):** ${pct(f?.open80Class0SixArmCentralModularPct)} modular (${pct(f?.open80Class0SixArmCentralLockedPct)} assumed fixed routes).`,
             `**Without Open-G (five designs keeping all six routes, central φ = 0.25):** ${pct(f?.open80Class0FiveArmGinsWithheldCentralModularPct)} modular (${pct(f?.open80Class0FiveArmGinsWithheldModularPct)} under stricter φ = 0.50).`,
             'Both figures are multi-design portfolio estimates assuming all six routes are available, every pairing is compatible, and lab and patent checks pass; neither is Open-G’s standalone score or a clinical cure rate.',
           ]),
@@ -349,6 +366,7 @@ export async function blueprintOverview(
         ...(full
           ? {
               portfolio_comparison: {
+                ...(primary ? { primary_open_pathway: primary } : {}),
                 six_design_central_modular_pct: f?.open80Class0SixArmCentralModularPct ?? null,
                 five_design_without_open_g_central_modular_pct: f?.open80Class0FiveArmGinsWithheldCentralModularPct ?? null,
                 five_design_without_open_g_strict_modular_pct: f?.open80Class0FiveArmGinsWithheldModularPct ?? null,
@@ -621,7 +639,7 @@ export async function blueprintOverview(
     case 'summary': {
       const cegStudiesCount = typeof c.cegStudies === 'number' ? c.cegStudies : c.ceg_studies;
       const cegOutcomesCount = typeof c.cegOutcomes === 'number' ? c.cegOutcomes : c.ceg_outcomes;
-      summary = `${overview.in_one_sentence} The Layer-1 scoring set rests on ${c.studies.toLocaleString('en-GB')} study records and ${c.findings.toLocaleString('en-GB')} findings${typeof cegStudiesCount === 'number' && typeof cegOutcomesCount === 'number' ? `, backed by ${cegStudiesCount.toLocaleString('en-GB')} typed evidence records and ${cegOutcomesCount.toLocaleString('en-GB')} structured outcomes in the core Context–Evidence Graph` : ''}. ${DESIGN_SCOPE} One cell design must pass hurdles 1–3 together, while any compatible delivery route can satisfy hurdle 4 under shared ceilings and shared-failure coupling. Open designs lead the blueprint (Open-S, Open-N, Open-C, Open-R [O-miR-Open], Open-Z [Arm-Z-Open-EP], and held Open-G [Auto-GINS-Open, early concept · on hold, overview only], with regional fallback Open-M outside the odds model) alongside six Reference designs: three core scored designs (A, B and X) and three staged research concepts (Y, D and Z / Arm Z-EnSC).`;
+      summary = `${overview.in_one_sentence} The Layer-1 scoring set rests on ${c.studies.toLocaleString('en-GB')} study records and ${c.findings.toLocaleString('en-GB')} findings${typeof cegStudiesCount === 'number' && typeof cegOutcomesCount === 'number' ? `, backed by ${cegStudiesCount.toLocaleString('en-GB')} typed evidence records and ${cegOutcomesCount.toLocaleString('en-GB')} structured outcomes in the core Context–Evidence Graph` : ''}. ${DESIGN_SCOPE} One cell design must pass hurdles 1–3 together, while any compatible delivery route can satisfy hurdle 4 under shared ceilings and shared-failure coupling. ${primaryEstimate(overview.odds?.open_designs)} The six-design Reference benchmark keeps three core designs (A, B and X) and three staged research concepts (Y, D and Z / Arm Z-EnSC).`;
       const openBullets = openRecords.map((d: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
         const alias = d.legacy_aliases?.[0] ? `; IIP-0069 working label \`${d.legacy_aliases[0]}\`` : '';
         const distinct = d.distinct_from ? `; distinct from ${d.distinct_from}` : '';

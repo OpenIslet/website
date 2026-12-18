@@ -306,7 +306,18 @@ test('Blueprint offers seven drawings, six model cards plus separate Open-M, six
   assert.deepEqual(drawingPanels.map((e) => e.id), orderedSeven);
 
   const pickerOptions = open.elements.filter((e) => e.tag === 'button' && e.attrs.has('data-open-scen') && e.attrs.has('data-label'));
-  assert.deepEqual(pickerOptions.map((e) => e.attrs.get('data-open-scen')), orderedSeven);
+  // Preserve the drawing order for legacy links. The picker groups the five primary
+  // designs first, then the Reference and regional options outside this estimate.
+  const primaryFive = ['open-s', 'open-n', 'open-mir', 'open-z', 'open-g'];
+  assert.deepEqual(pickerOptions.map((e) => e.attrs.get('data-open-scen')), [...primaryFive, 'open-c', 'open-m']);
+  for (const [dom, track, ids] of [[open, 'open', primaryFive], [reference, 'reference', ['A','B','X','Y','D1','Z']]]) {
+    const explorers = dom.elements.filter(e => e.attrs.has('data-explorer'));
+    assert.deepEqual(explorers.map(e => e.attrs.get('data-track')), [track]);
+    const rows = dom.elements.filter(e => e.tag === 'tr' && e.attrs.has('data-row'));
+    assert.deepEqual(rows.map(e => e.attrs.get('data-key')), ids);
+    assert.equal(dom.elements.filter(e => e.attrs.has('data-criterion')).length, ids.length * 4);
+    assert.ok(!dom.elements.some(e => e.attrs.has('data-outcome')));
+  }
 
   // Seven detail containers inside #open-designs (six engineering tables + honest held Open-G explanation)
   const detailPanels = open.elements.filter((e) => e.tag === 'div' && e.attrs.has('data-open-scen') && e.ancestorIds.has('open-designs'));

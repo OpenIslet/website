@@ -2064,6 +2064,13 @@ put('blueprint/overview.json', {
         research: frontier.final_three_designs.V4_Lead_A20_CLU.effective_ceilings,
         frozen_c3: frontier.frozen_c3_0p942_lead_research_check,
       } : null,
+      primary_open_pathway: {
+        five_design_including_open_g_pct: site.oddsPortfolioScenarios.primaryOpenPathwayZeroLifelongIsPct,
+        four_design_without_open_g_pct: site.oddsPortfolioScenarios.primaryOpenPathwayExOpenGPct,
+        zero_backup_pct: site.oddsPortfolioScenarios.primaryOpenPathwayZeroLifelongIsZeroBackupPct,
+        floor_adjusted_pct: site.oddsPortfolioScenarios.primaryOpenPathwayZeroLifelongIsFloorAdjustedPct,
+      },
+      zero_drug_foundation_four_design_pct: site.oddsPortfolioScenarios.zeroDrugFoundationFourDesignUnchangedIip85Pct,
       open80: Object.fromEntries(
         Object.entries(site.oddsPortfolioScenarios).filter(([key]) => key.startsWith('open80Class0')),
       ),

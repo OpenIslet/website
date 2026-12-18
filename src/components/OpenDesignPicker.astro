@@ -1,30 +1,31 @@
 ---
 import DesignPicker from './DesignPicker.astro';
 import { openRouteExample } from '../data/openTrack';
-import { wholePercent, oddsPortfolioScenarios } from '../data/successProbability';
+import { primaryRows } from '../data/primaryPathway';
 
 const purposes = {
   'open-s': 'Patient’s own cells',
   'open-n': 'CRISPR-free universal bank',
   'open-c': 'Matched HLA-C universal bank · Kyoto/CiRA licence',
   'open-mir': 'Follow-on · microRNA and HLA-G1 universal bank',
-  'open-z': 'Follow-on · endoderm and oxygen supply',
+  'open-z': 'The odds use a provisional variant',
   'open-g': 'Patient’s own stomach lining',
 } as const;
-const estimate = wholePercent(oddsPortfolioScenarios.open80Class0SixArmCentralModularPct);
+const primary = primaryRows(openRouteExample.rows);
 ---
 <DesignPicker>
   <div role="group" aria-labelledby="model-label" class="model-group">
-    <p id="model-label">Six designs in the odds model <span>· about {estimate}%</span></p>
-    {openRouteExample.rows.map(d => (
+    <p id="model-label">Primary Open Pathway <span>· five cell designs</span></p>
+    {primary.map(d => (
       <button type="button" data-open-scen={d.key} data-label={d.name} aria-pressed={String(d.key === 'open-s')}>
         {d.name}<span>{purposes[d.key]}{d.held && <small>Early concept · on hold</small>}</span>
       </button>
     ))}
   </div>
   <div role="group" aria-labelledby="region-label" class="model-group">
-    <p id="region-label">Regional option <span>· outside the odds model</span></p>
-    <button type="button" data-open-scen="open-m" data-label="Open-M" aria-pressed="false">Open-M<span>Matched donor bank</span></button>
+    <p id="region-label">Other designs <span>· outside the primary estimate</span></p>
+    <button type="button" data-open-scen="open-c" data-label="Open-C" aria-pressed="false">Open-C<span>Reference Design C · earlier comparison</span></button>
+    <button type="button" data-open-scen="open-m" data-label="Open-M" aria-pressed="false">Open-M<span>Regional option · matched donor bank</span></button>
   </div>
 </DesignPicker>
 <style>

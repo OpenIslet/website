@@ -331,8 +331,10 @@ export interface PortfolioScenarios {
   open80Class0Literal90UpliftLockPct: number;
   /** IIP-0085 GY-043 sensitivity holding Open-N and Arm-Z H2 at live 80% six-home lock on Lead. */
   open80Class0Gy043Live80LockPct: number;
-  /** IIP-0087 Primary Open Pathway (zero lifelong anti-rejection drugs: short upfront immune calming + planned withdrawal, zero patented Design C, zero academic licences). */
+  /** IIP-0087 includes held Open-G. It assumes a short course of anti-rejection drugs around transplant with planned complete withdrawal. */
   primaryOpenPathwayZeroLifelongIsPct: number;
+  /** Same pathway and assumptions, excluding held Open-G. The remaining four include the provisional Open-Z variant. */
+  primaryOpenPathwayExOpenGPct: number;
   primaryOpenPathwayZeroLifelongIsZeroBackupPct: number;
   primaryOpenPathwayZeroLifelongIsFloorAdjustedPct: number;
   /** IIP-0086 Zero-Drug Foundation (4 zero-licence Class 0 arms, unchanged IIP-0085 hurdle law). */
@@ -527,6 +529,7 @@ export const oddsPortfolioScenarios: PortfolioScenarios = {
   open80Class0Literal90UpliftLockPct: percent(rawScenarios?.open80Class0Literal90UpliftLockPct, 'portfolioScenarios.open80Class0Literal90UpliftLockPct'),
   open80Class0Gy043Live80LockPct: percent(rawScenarios?.open80Class0Gy043Live80LockPct, 'portfolioScenarios.open80Class0Gy043Live80LockPct'),
   primaryOpenPathwayZeroLifelongIsPct: percent(rawScenarios?.primaryOpenPathwayZeroLifelongIsPct, 'portfolioScenarios.primaryOpenPathwayZeroLifelongIsPct'),
+  primaryOpenPathwayExOpenGPct: percent(rawScenarios?.primaryOpenPathwayExOpenGPct, 'portfolioScenarios.primaryOpenPathwayExOpenGPct'),
   primaryOpenPathwayZeroLifelongIsZeroBackupPct: percent(rawScenarios?.primaryOpenPathwayZeroLifelongIsZeroBackupPct, 'portfolioScenarios.primaryOpenPathwayZeroLifelongIsZeroBackupPct'),
   primaryOpenPathwayZeroLifelongIsFloorAdjustedPct: percent(rawScenarios?.primaryOpenPathwayZeroLifelongIsFloorAdjustedPct, 'portfolioScenarios.primaryOpenPathwayZeroLifelongIsFloorAdjustedPct'),
   zeroDrugFoundationFourDesignUnchangedIip85Pct: percent(rawScenarios?.zeroDrugFoundationFourDesignUnchangedIip85Pct, 'portfolioScenarios.zeroDrugFoundationFourDesignUnchangedIip85Pct'),

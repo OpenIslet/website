@@ -167,7 +167,20 @@ test('Patent-Free Track (src/data/openTrack.ts & OpenTrack.astro) stays plain En
   assert.match(front, /sensitivity[.]map/);
   assert.match(front, /Open-M is a regional fallback/);
   assert.match(front, /fixed-route stress case across all variants/);
-  assert.equal((front.match(/type="radio" name="ot-match"/g) ?? []).length, 3);
+  assert.match(front, /<RouteExplorer\b/);
+  const explorer = read('src/components/RouteExplorer.astro');
+  assert.match(explorer, /\bopenRouteExample\b/);
+  assert.match(explorer, /prefers-reduced-motion/);
+  const controls = explorer.replace(/^---[\s\S]*?^---/m, '').split(/<(?:style|script)\b/)[0];
+  for (const hook of ['data-play', 'data-matrix', 'data-route', 'data-design', 'data-criterion', 'data-hurdle', 'data-reset']) {
+    assert.ok(controls.includes(hook), 'Missing route explorer control ' + hook);
+  }
+  // Ignore SVG geometry (e.g. width="100%"), but check text inside the drawing too.
+  const copy = controls.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.doesNotMatch(copy, /\b\d+(?:\.\d+)?\s*%/, 'Use model data for any percentages');
+  assert.doesNotMatch(copy, /[✓✔✗✘❌✅]|\b(?:passed|fails?|failed|unavailable|too little oxygen)\b/i,
+    'The starting illustration must not imply a measured outcome');
+  for (const re of BANNED_PUBLIC_JARGON) assert.doesNotMatch(copy, re);
   assert.doesNotMatch(front.slice(front.indexOf('<div class="card ot-sum">')), /coreArms|stagedArms|open80ModStrictExact|openStagedPhi/);
   for (const hook of ['GY-039', 'GY-041', 'FTO-14', 'FTO-07', 'Gate 46', 'MELD-ATG', '90-day', '2 of 39', 'open80WmPwFlexExact', 'open80SixHomePwCeExact', 'openStagedPhi025Exact', 'openStagedPhi050Exact', 'mainHeadlineExact', 'openNoXPhi050Exact', 'showScenarioIndices && gridScore']) {
     assert.ok(details.includes(hook), hook);

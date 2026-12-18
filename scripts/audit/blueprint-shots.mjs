@@ -85,12 +85,15 @@ try {
     ['13b_open_odds_sum', '.ot-sum'],
     ['13_open_odds', '#open-odds'],
   ]) {
+    // The earlier hurdle evidence is collapsed on first view. Restore the default after its screenshot.
+    if (sel === '.ot-hurdles') await page.click('#hurdle-evidence > summary');
     const el = await page.$(sel);
     if (!el) throw new Error(`Missing required /blueprint selector "${sel}" (${name})`);
     const file = path.join(out, `${name}.png`);
     await el.screenshot({ path: file });
     const box = await el.boundingBox();
     console.log(`${name}.png  ${Math.round(box.width)}x${Math.round(box.height)}px`);
+    if (sel === '.ot-hurdles') await page.click('#hurdle-evidence > summary');
   }
   const openSpecSummary = await page.$('#spec > summary');
   if (!openSpecSummary) throw new Error('Missing #spec > summary on /blueprint');

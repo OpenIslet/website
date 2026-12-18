@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { fixedHomeWitness, pct2, readSpecEvidence, receipt85Path, receipt81Path, renderStageHomes, validateCitationYears } from '../scripts/spec-evidence.mjs';
+import { fixedHomeWitness, pct2, readSpecEvidence, receipt87Path, receipt85Path, receipt81Path, renderStageHomes, validateCitationYears } from '../scripts/spec-evidence.mjs';
 import { renderSpecFromTemplate } from '../scripts/spec-render.mjs';
 import { openTrackArmOdds, openTrackDesignDetails, openTrackDesigns, openTrackHurdles, openTrackStagedFollowOns } from '../src/data/openTrack.ts';
 
@@ -46,10 +46,14 @@ test('draft revision, receipt hashes, self-tests and individual Regime 1 values 
     else stale[key] = 'IIP-0083';
     assert.throws(() => readSpecEvidence(registry, source, stale, scenarios));
   }
-  for (const path of [receipt81Path, receipt85Path]) {
+  for (const path of [receipt81Path, receipt85Path, receipt87Path]) {
     for (const b of [undefined, Buffer.from('{}')]) {
       assert.throws(() => readSpecEvidence(registry, p => p === path ? b : source(p), latest, scenarios));
     }
+  }
+  assert.equal(scenarios.primaryOpenPathwayExOpenGPct, 92.37);
+  for (const bad of [undefined, null, true, '92.37', 92.68, 78.52, 80.98]) {
+    assert.throws(() => readSpecEvidence(registry, source, latest, { ...scenarios, primaryOpenPathwayExOpenGPct: bad }));
   }
   const field = 'open80Class0FiveArmGinsWithheldCentralModularPct';
   for (const bad of [undefined, null, true, NaN, '80.98', 69.94, 79.51]) {
