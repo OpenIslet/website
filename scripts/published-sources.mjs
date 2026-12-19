@@ -9,6 +9,7 @@ const read = (name) => JSON.parse(readFileSync(new URL(name, data), 'utf8'));
 const sources = read('technical-sources.json');
 const paths = [
   ...new Set([
+    'README.md',
     'ISLET-1-BLUEPRINT.md',
     'docs/IIP_0069_OPEN_TRACK_FTO_CLEAN_CURE_ARCHITECTURE.md',
     'docs/IIP_0073_TRACK2_V2_4A_OPENV3_ACTIVE_O2_AND_2026_FTO.md',

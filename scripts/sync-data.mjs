@@ -9,7 +9,7 @@
 // first with --soft. Public checkouts use the packaged data. Release checks always need the full source.
 // Pass --check to verify every generated/synced file matches disk byte-for-byte without writing (exits 1 on drift).
 // Override the location with OPENISLET_REPO=/path/to/OpenIslet.
-import { buildLibraryData } from './build-ceg-library.mjs';
+import { buildLibraryData, scoringInGraph } from './build-ceg-library.mjs';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { renderSpecFromTemplate } from './spec-render.mjs';
 import { readSpecEvidence, validateCitationYears } from './spec-evidence.mjs';
@@ -379,6 +379,7 @@ const release = {
     studies: manifest.counts.extracted_studies_total,
     arms: manifest.counts.extracted_arms_total,
     findings: manifest.counts.extracted_atomic_effects_total,
+    scoringInGraph: scoringInGraph(manifest.artifacts, manifest.counts.extracted_studies_total, libraryRows),
     cegRecords: measured.studies,
     cegContexts: measured.arms,
     cegEndpoints: measured.outcomes,

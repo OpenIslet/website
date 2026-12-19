@@ -115,14 +115,14 @@ test('built starter pack word count and blueprint changelog credits stay in sync
   if (existsSync(packPath)) {
     const pack = readFileSync(packPath, 'utf8');
     const actualWords = pack.trim().split(/\s+/).length;
-    const startAstro = read('src/pages/start.astro');
-    const m = /About ([\d,]+) words/.exec(startAstro);
-    assert.ok(m, 'expected "About X,000 words" in src/pages/start.astro');
+    const startPage = read('dist/start/index.html');
+    const m = /About ([\d,]+) words/.exec(startPage);
+    assert.ok(m, 'expected "About X,000 words" in dist/start/index.html');
     const statedWords = Number(m[1].replace(/,/g, ''));
     const relDiff = Math.abs(actualWords - statedWords) / actualWords;
     assert.ok(
-      relDiff <= 0.2,
-      `src/pages/start.astro states ~${statedWords} words, but dist/openislet-starter-pack.md has ${actualWords} words`,
+      relDiff <= 0.2 && Math.round(actualWords / 1000) * 1000 === statedWords,
+      `dist/start/index.html states ~${statedWords} words, but dist/openislet-starter-pack.md has ${actualWords} words`,
     );
     assert.match(pack, /Four-hurdle computational odds/, 'starter pack should include the four-hurdle computational odds section');
     for (const target of ['/blueprint#open-odds', '/blueprint/reference#odds']) {

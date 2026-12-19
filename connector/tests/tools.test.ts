@@ -3,6 +3,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Finding } from '../src/core/types';
 import { findings, shownQuote } from './fixtures';
 import { connect, readJson } from './helpers';
+import siteRelease from '../../src/data/release.json';
+import odds from '../../src/data/success-probability.json';
+// @ts-expect-error Shared with the JavaScript live smoke check.
+import { checkOverview } from '../scripts/check-overview.mjs';
 
 type Session = Awaited<ReturnType<typeof connect>>;
 let s: Session;
@@ -79,12 +83,24 @@ describe('get_blueprint_overview', () => {
     expect(r.text).not.toMatch(/by 20\d{2}/);
     expect(r.structuredContent?.goal?.year).toBeNull();
     expect(r.text).toContain('requiring evidence and safety checks before each clinical step');
-    expect(r.text).toContain('Nothing in it has been tested in the lab');
+    expect(r.text).toContain('The combined designs still need laboratory testing.');
     expect(r.structuredContent?.counts?.studies).toBe(release.counts.studies);
     expect(r.structuredContent?.counts?.findings).toBe(release.counts.findings);
     expect(r.structuredContent?.counts?.cegStudies).toBe(1289);
     expect(r.structuredContent?.counts?.cegOutcomes).toBe(14458);
     expect(r.structuredContent?.counts?.designs).toBe(release.counts.designs);
+  });
+
+  it('checks a real MCP reply against the website and catches stale versions and counts', async () => {
+    const r = await s.call('get_blueprint_overview');
+    const check = (reply: typeof r) => checkOverview(reply, s.client.getInstructions(), siteRelease, odds, readJson('meta.json'));
+    check(r);
+    const data = r.structuredContent!;
+    expect(() => check({ ...r, structuredContent: { ...data, version: { ...data.version, generation: 'old' } } })).toThrow(/generation/);
+    expect(() => check({ ...r, structuredContent: { ...data, counts: { ...data.counts, cegRecords: -1 } } })).toThrow(/cegRecords/);
+    expect(() => check({ ...r, content: [{ type: 'text', text: 'Outdated' }] })).toThrow();
+    const c = await s.call('get_blueprint_overview', { design: 'Open-C' });
+    expect(c.structuredContent?.summary).toContain('outside the Primary Open Pathway');
   });
 
   it('gives all nine sections, and the technical text on request without truncation', async () => {

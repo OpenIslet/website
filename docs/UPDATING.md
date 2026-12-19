@@ -2,6 +2,16 @@
 
 The website's numbers, design scores, downloads, and unified specification tables come from data files via `npm run sync-data` (and are verified fail-closed via `npm run sync-data -- --check`), so no metric or design registry entry is typed twice. Plain-English blueprint explanations, per-edit notes, odds and open questions live in the hand-written files listed in Step 3 and in the table below.
 
+## Keep project facts current on every release
+
+Someone arriving from a search should be able to check what a number counts, when it was current and where it came from. Keep the homepage about the goal, the blueprint about the designs and Start here about contributing. Link to [project facts](https://openislet.org/facts) for figures and sources. Its [plain text edition](https://openislet.org/llms.txt) uses the same data.
+
+1. **Review the meaning.** Check the draft revision and its date, the research stage, the Open designs in the primary model, which are on hold and which assumptions change the results. Distinguish the Reference ranking from the Open pathway. A model estimate describes a scenario and cannot predict a patient's outcome. Keep library sources, graph records and ranking records separate. Their overlaps prevent adding them up.
+2. **Refresh the sources.** After updating the science registry and its manifest, run `npm run facts:readme` in the website checkout. It updates only the dated count sentence in the science README. Review the prose and model figures by hand. Regenerate the science manifest if the README changed. Run the sync, export and bundle steps below, even for changes confined to the contributor prompts or connector. Use the same checked public science export for the bundle and the public repository.
+3. **Check the release.** When the public bundle changes, publish its verified generation and run `node scripts/published-sources.mjs --write` before building the live site. Run `npm run build:live`, `npm run check:live` and `CI_REQUIRE_DIST=1 npm test`. The live build check includes `npm run check:facts`. It compares the release, pinned sources, README, connector bundle, facts pages, starter pack and copy buttons. Resolve differences at their source and repeat the affected steps.
+4. **Try both routes.** On desktop and mobile, check the one-line link and full pack in step 1 of [Start here](https://openislet.org/start), then copy a sample proposal for a fresh chat in step 4. The browser checks the pack against the page digest. A mismatch should ask for a refresh. Check the connector route separately. Keep the review independent and never submit a test proposal.
+5. **Verify what readers receive.** Once the public README, website and connector are live, run `npm run check:facts:live` from the checkout used for the build. It compares the served pages, text, pack, pinned README and public GitHub README to the build and checks the live MCP overview. Stop on a mismatch, check the active generation and rebuild or roll back the affected surface. Record the generation and both public commits with the result.
+
 ## When the blueprint changes (a new version or merged IIP)
 
 1. Update the blueprint and regenerate `data/protocols/blueprint_spec_registry.json` (`PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/build_blueprint_spec_registry.py`) in the OpenIslet repository (`../OpenIslet`) as usual.
@@ -37,7 +47,7 @@ The website's numbers, design scores, downloads, and unified specification table
    npm --prefix connector test          # checks that every number the connector gives equals the site's
    ```
 
-6. Check the site: `npm test`, `npm run build:live`, `npm run check:live`.
+6. Complete the release and live checks under [Keep project facts current](#keep-project-facts-current-on-every-release).
 
 ## Where each thing lives
 
@@ -48,10 +58,11 @@ The website's numbers, design scores, downloads, and unified specification table
 | The changelog (empty until the open draft opens on 1 November 2026) | `npm run changelog`, or `src/data/changelog.json`. The entries from before release are kept privately in `private/` |
 | Who has contributed, and what each IIP changed | `src/data/contributions.json` (one record per IIP, with its outcome in words and any follow-ups. The outcomes and their wording are in `src/data/contributions.ts`. There are no scores) |
 | Idea Graveyard entries | `src/data/graveyard.json` |
+| Shared facts and their evidence links | `src/data/projectFacts.ts` feeds `src/pages/facts.astro` and `src/pages/llms.txt.ts`. Check the opening of `connector/src/core/blueprint.ts` and the connector instructions in `connector/src/server.ts` too. |
 | Copy-paste prompts in the Start here guide (connector route and copy-and-paste route) | `src/data/prompts.ts`. Each explore prompt has `text` (with the connector) and `pasteText` (with the starter pack) |
 | The copy-and-paste starter pack | `src/pages/openislet-starter-pack.md.ts` (it reads the specification, the Idea Graveyard rules and `connector/data/open-questions.json`) |
 | The web form for sending an IIP, and where GitHub sends people back | `src/pages/submit.astro`, `src/pages/submit/finish.astro`, `src/scripts/submit.ts`. The contract with the Worker is `docs/connector/QUEUE-API.md` |
-| Open designs (`Open-S`, `Open-N`, `Open-C`, `Open-M`) and Reference designs (`A`, `B`, `X`, `Y`, `D`, `Z`) | `src/data/openTrack.ts` & `src/components/OpenDesignBlueprint.astro` (Open track), `src/data/blueprint.ts` (Reference edits, notes and Design X proposals), `src/components/BlueprintFigure.astro` (Reference drawing), `src/components/designs/DesignScene.astro`, `src/components/Designs.astro`. Scores and registry tables come from `npm run sync-data` |
+| Open designs (see `src/data/primaryPathway.ts` for the current model subset) and Reference designs (including Design C, formerly Open-C) | `src/data/openTrack.ts` & `src/components/OpenDesignBlueprint.astro` (Open track), `src/data/blueprint.ts` (Reference edits, notes and Design X proposals), `src/components/BlueprintFigure.astro` (Reference drawing), `src/components/designs/DesignScene.astro`, `src/components/Designs.astro`. Scores and registry tables come from `npm run sync-data` |
 | How to connect each AI assistant, and the date its steps were last checked (`checkedOn`, shown on Start here). An assistant can have a second way, folded away (`alt`: the command line, or a browser) | `src/data/connect.ts` |
 | The company marks on the assistant buttons | `src/data/assistantMarks.ts` (read the note at the top first: where each file came from, each company's rules, and the Anthropic check before launch) |
 | The five tests, in plain English | `src/data/gates.ts` |
@@ -78,7 +89,7 @@ The long blueprint download (`ISLET-1-BLUEPRINT.md`) comes from the science repo
 
 ## The Blueprint drawing
 
-`src/components/BlueprintFigure.astro` draws the cell, the DNA strip and the graft for all six Reference designs (`A`, `B`, `X`, active Wave-6/Mega-Wave `Y` [`ISLET1_DESIGN_Y_V3`], autologous `D` [`ISLET1_DESIGN_D1B_LEAN_K2`], and `Z` [`Arm Z-EnSC`]) on one sheet, and shows the design the buttons choose. It is built so that it cannot drift from the rest of the site:
+`src/components/BlueprintFigure.astro` draws the cell, the DNA strip and the graft for the original six Reference designs (`A`, `B`, `X`, active Wave-6/Mega-Wave `Y` [`ISLET1_DESIGN_Y_V3`], autologous `D` [`ISLET1_DESIGN_D1B_LEAN_K2`], and `Z` [`Arm Z-EnSC`]) on one sheet, and shows the design the buttons choose. It is built so that it cannot drift from the rest of the site:
 
 - **The DNA strip** is made from `src/data/blueprint.ts`: each box is one element of the locus the edit-by-edit diagrams show (protein-coding, control region, linker, insulator, switched off, kept, single-letter change), with the same widths. Change a locus there and the strip changes. The key under the strip lists only the kinds this design uses.
 - **The cell** is placed with a few numbers at the top of the file (`C`, `R`, the angles in `flags`, `balls` and `hex`, and the `pins` table). Surface proteins sit on stalks around the membrane; what is inside (SERPINB9, iCasp9, TYK2, the INS mark) has a fixed slot.

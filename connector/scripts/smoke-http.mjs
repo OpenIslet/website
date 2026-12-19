@@ -4,6 +4,7 @@
 //   npm run smoke                          the local Worker (npm run dev)
 //   npm run smoke -- https://example/mcp   any deployment
 import fs from 'node:fs';
+import { checkOverview } from './check-overview.mjs';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
 
 const url = new URL(process.argv[2] ?? 'http://localhost:8787/mcp');
@@ -26,7 +27,11 @@ const { tools } = await client.listTools();
 expect(tools.length === 20, `lists 20 tools (${tools.map((t) => t.name).join(', ')})`);
 
 let r = await client.callTool({ name: 'get_blueprint_overview', arguments: {} });
-expect(!r.isError && text(r).includes('Islet-1') && r.structuredContent?.counts?.studies === 642 && r.structuredContent?.counts?.ceg_studies === 1289 && text(r).includes('typed evidence records'), 'get_blueprint_overview answers in plain English');
+const read = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'));
+const localMeta = read('../bundle/islet-1-draft/meta.json');
+checkOverview(r, client.getInstructions(), read('../../src/data/release.json'),
+  read('../../src/data/success-probability.json'), localMeta);
+console.log('ok   MCP facts match the website and local bundle', localMeta.generation);
 
 r = await client.callTool({ name: 'search_literature', arguments: { pmid: '22996144' } });
 expect(!r.isError && r.structuredContent?.total === 1 && r.structuredContent?.results?.[0]?.outcomes?.length === 4 &&
@@ -56,9 +61,7 @@ expect(!r.isError && r.structuredContent?.package_id === 'IIP-0084' && r.structu
 r = await client.callTool({ name: 'list_versions', arguments: {} });
 expect(!r.isError && firstLockText !== '' && text(r).includes(firstLockText), 'list_versions shows the first planned lock');
 
-r = await client.callTool({ name: 'submit_proposal', arguments: { draft: 'short', review: 'short', consent: true } });
-expect(r.isError && r.structuredContent.reason === 'basic_rules', 'submit_proposal applies the basic rules');
-
+// Keep this check read-only. Submission negatives run against the offline test server.
 await client.close();
 console.log(failures.length ? `\n${failures.length} check(s) failed.` : '\nAll checks passed.');
 process.exit(failures.length ? 1 : 0);

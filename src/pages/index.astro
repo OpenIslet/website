@@ -40,7 +40,7 @@ const pillars = [
 
 <Layout
   title="OpenIslet"
-  description="Help develop an open blueprint for a personalised type 1 diabetes cure. Explore the design and help test the ideas behind it."
+  description="OpenIslet is an open-source project using AI to pursue a cure for type 1 diabetes (T1D). Explore the Islet-1 blueprint, its evidence and what still needs lab testing."
   current="home"
 >
   <!-- First on the page, so after the film the keyboard carries on from the top of the page, not from the footer. -->
@@ -68,6 +68,7 @@ const pillars = [
     <div class="container">
       <p class="eyebrow">Open research</p>
       <h2 class="h2 head">How OpenIslet works</h2>
+      <p class="facts-intro">Our research library lists {count(release.counts.cegBibliography)} sources. <a href="/facts">See current figures and what they mean →</a></p>
       <div class="pillar-grid">
         {
           pillars.map((p, i) => {
@@ -164,6 +165,7 @@ const pillars = [
     max-width: 48.75rem;
   }
 
+  .facts-intro { margin-top: .7rem; color: var(--body); }
   /* pillars */
   .pillars {
     padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 8vw, 6.5rem);

@@ -7,7 +7,7 @@ import test from 'node:test';
 import { openRouteExample, openTrackArmOdds, openTrackDesigns, openTrackDesignDetails, openTrackHurdles } from '../src/data/openTrack.ts';
 import { gates } from '../src/data/gates.ts';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -314,6 +314,7 @@ test('Built public pages and accessible labels stay clean of leaked internal tas
     'dist/start/index.html',
     'dist/roadmap/index.html',
     'dist/checks/index.html',
+    'dist/facts/index.html',
   ];
   if (!process.env.CI_REQUIRE_DIST && !existsSync(join(root, pages[0]))) {
     return t.skip('Build the site first');

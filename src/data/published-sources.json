@@ -1,10 +1,14 @@
 {
-  "generation": "gen-50bc2fa3b0be7d1d",
+  "generation": "gen-f9b51f8085edc274",
   "blueprintRelease": "v0.8.0",
   "total": 1073,
   "shippedInR2": 422,
   "readable": 275,
   "entries": [
+    {
+      "path": "README.md",
+      "slug": "readme"
+    },
     {
       "path": "ISLET-1-BLUEPRINT.md",
       "slug": "islet-1-blueprint"

@@ -24,6 +24,23 @@ function fields(record, names, arrays) {
   }
 }
 
+// Count scoring publications once by PubMed ID, even if they report many findings.
+export function scoringInGraph(artifacts, expectedCount, library) {
+  const scoring = new Set(Object.keys(artifacts)
+    .map(path => /^data\/extracted\/([1-9][0-9]*)\.json$/.exec(path)?.[1]).filter(Boolean));
+  check(scoring.size === expectedCount && expectedCount > 0, 'scoring publication inventory changed');
+  let linked = 0;
+  const seen = new Set();
+  for (const row of library) {
+    if (!scoring.has(row.pmid)) continue;
+    check(!seen.has(row.pmid), 'ambiguous scoring publication in bibliography');
+    seen.add(row.pmid);
+    if (row.graph_key) linked++;
+  }
+  check(seen.size === expectedCount, 'missing scoring publication in bibliography');
+  return linked;
+}
+
 // The browser reads data only from this file. Keep its bytes deterministic for the sync check.
 export function buildLibraryData(graph) {
   const rows = Array.isArray(graph) ? graph : graph?.literature?.records;

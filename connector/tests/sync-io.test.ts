@@ -99,10 +99,11 @@ describe('One-snapshot website sync', () => {
     const core='data/extracted/context_evidence_graph_v1.json';
     const study={queue_id:'S1'};
     const citation={
-      key:'S1',title:'Example',pmid:'',doi:'',year:'',journal:'',authors:'',url:'https://example.org/',pmc_url:'',additional_url:'',doi_url:'',
+      key:'S1',title:'Example',pmid:'12345',doi:'',year:'',journal:'',authors:'',url:'https://example.org/',pmc_url:'',additional_url:'',doi_url:'',
       graph_key:'S1',status:'core',caution:'',family_pmid:'',source_depth:'',design_tags:[],hurdle_tags:[],keywords:[],paper_reference:'',outcomes:[],
     };
     const example={studies:{S1:study},arms:{},outcomes:{},edges:[]};
+    payloads['data/extracted/12345.json']=JSON.stringify({pmid:'12345'});
     payloads[core]=JSON.stringify(example);
     payloads[expandedPath]=JSON.stringify({...example,core_scope:{sha256:sha(payloads[core])},literature:{records:[citation]}});
     const expanded_ceg={path:expandedPath,studies:1,arms:0,outcomes:0,edges:0,publications:1,reports:0,findings:0,restricted:0};
@@ -122,6 +123,7 @@ describe('One-snapshot website sync', () => {
     const synced=JSON.parse(fs.readFileSync(path.join(w,'src/data/release.json'),'utf8'));
     expect(synced.counts.designs).toBe(1620);
     expect(synced.counts.cegRecords).toBe(1);
+    expect(synced.counts.scoringInGraph).toBe(1);
     expect(synced.source_expanded_ceg_sha256).toBe(sha(payloads[expandedPath]));
     expect(fs.readFileSync(path.join(w,'public/ceg/library-data.js'),'utf8')).toContain('Example');
   });

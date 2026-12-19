@@ -1545,7 +1545,7 @@ const marksToTests = (marks) => {
 };
 const scoreCaveat =
   `These scores are model estimates on a 0 to 1 scale, not predictions and not chances of success. Across the ${(release.counts.designs * 6).toLocaleString('en-GB')} underlying pediatric gate-logit evaluations (six gates across ${release.counts.designs.toLocaleString('en-GB')} designs—describing the latent pediatric gate-logit scale, not the 0 to 1 composite index directly), ${specTokens.assumptions}% of the logit variance comes from starting assumptions, ${specTokens.overlap}% from twice the covariance between assumptions and empirical gene signals, and ${specTokens.findingsShare}% from empirical gene signals (published literature and omics). ` +
-  'They are Prior-Anchored Scenario Outputs: a structured way to compare designs and to see where the weak points are. Nothing in the blueprint has been tested in the lab yet.';
+  'They are Prior-Anchored Scenario Outputs: a structured way to compare designs and to see where the weak points are. The combined designs still need laboratory testing.';
 const specRegistry = exists('data/protocols/blueprint_spec_registry.json') ? readJson('data/protocols/blueprint_spec_registry.json') : null;
 const draftRevision = specRegistry?.versioning?.draft_revision ?? release.draftRevision ?? null;
 const registryLastUpdated = specRegistry?.versioning?.last_updated ?? release.lastUpdated ?? release.date;
@@ -1873,7 +1873,7 @@ const heldOpenDesigns = heldOpenGSource
 put('blueprint/overview.json', {
   title: 'Islet-1: an open blueprint for a personalised, drug-free cell therapy for type 1 diabetes',
   in_one_sentence:
-    'Islet-1 is an open research blueprint for stem-cell-derived islets, with gene edits intended to reduce immune attack, proposed oxygen support and a safety switch requiring qualification. Nothing in it has been tested in the lab yet.',
+    'Islet-1 is an open research blueprint for stem-cell-derived islets, with gene edits intended to reduce immune attack, proposed oxygen support and a safety switch requiring qualification. The combined designs still need laboratory testing.',
   goal: {
     year: null,
     text: `Our goal is to accelerate research into a cure for type 1 diabetes by combining AI, robotics and a co-ordinated global effort. The project is open: anyone can take the blueprint up, test it or adapt it, and we ask only that the OpenIslet community is credited. The aim is to accelerate development while requiring evidence and safety checks before each clinical step.`,

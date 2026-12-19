@@ -61,7 +61,7 @@ const followOns = ['O-miR-Open', 'Arm-Z-Open-EP'] as const;
 const registry = [...publicOpen, ...reference];
 const topology = [...registry, ...followOns];
 const frontier = [...publicOpen.filter(id => id !== 'Open-M'), ...followOns, 'Auto-GINS-Open'];
-export const designScope = `The registry lists ${registry.length} design families. The Open group includes ${publicOpen.join(', ')}, with Open-M as a regional fallback outside the odds models. The Reference group includes ${reference.join(', ')}, with Y, D and Z still staged. Stage 0 tracks ${topology.length} options by adding Open-R (${followOns[0]}) and Open-Z (${followOns[1]}). The separate six-design zero-drug Open model covers ${frontier.length} options (Open-S, Open-N, Open-C, Open-R [${followOns[0]}], Open-Z [${followOns[1]}], and held Open-G [Auto-GINS-Open]).`;
+export const designScope = `The registry lists ${registry.length} design families. Its older Open keys are ${publicOpen.join(', ')}. The public list now includes Reference Design C (formerly Open-C) alongside ${reference.join(', ')}. Stage 0 tracks ${topology.length} options by adding Open-R (${followOns[0]}) and Open-Z (${followOns[1]}). The primary model counts Open-S, Open-N, Open-R, a provisional null variant of Open-Z and held Open-G (Auto-GINS-Open). The earlier zero-drug comparison counted ${frontier.length} options including Open-C. Open-M remains a regional fallback outside both models.`;
 
 /** What the names mean, in plain English. */
 export const explainer = {

@@ -282,7 +282,7 @@ type OpenPortfolio = {
 function primaryEstimate(od?: OpenPortfolio): string {
   const p = od?.primary_open_pathway;
   if (!p) return '';
-  return `Primary Open Pathway (IIP-0087) covers five Open designs including held Open-G (${pct(p.five_design_including_open_g_pct)}), or four designs without Open-G (${pct(p.four_design_without_open_g_pct)}). These are conditional pre-lab estimates. They cannot predict a cure rate.`;
+  return `Primary Open Pathway (IIP-0087) covers five Open designs including held Open-G (${pct(p.five_design_including_open_g_pct)}), or four designs without Open-G (${pct(p.four_design_without_open_g_pct)}). These conditional pre-lab estimates assume a short course of anti-rejection drugs around the time of transplant, followed by planned complete withdrawal. Safe withdrawal is unproven. They cannot predict a cure rate.`;
 }
 
 function openHeadlines(od?: OpenPortfolio): string[] {
@@ -299,7 +299,6 @@ function openHeadlines(od?: OpenPortfolio): string[] {
     ...(od.primary_open_pathway ? [
       primaryEstimate(od),
       'The four are Open-S, Open-N, Open-R and the provisional null variant of Open-Z (Arm-Z-Open), distinct from the published Arm-Z-Open-EP. Both cases exclude Reference Design C (formerly Open-C), Open-M and academic backups.',
-      'The model assumes a short course of anti-rejection (immune-calming) drugs around the time of transplant, followed by planned complete withdrawal — no lifelong anti-rejection drugs. Safe withdrawal is unproven.',
       `The separate Zero-Drug Foundation (IIP-0086) keeps the four-design IIP-0085 projection at ${pct(od.zero_drug_foundation_four_design_pct)} with no systemic anti-rejection drugs.`,
     ] : []),
     `Earlier six-design zero-drug Open model (IIP-0085, modelled on a computer and awaiting lab tests). Six arms give ${pct(f?.open80Class0SixArmCentralModularPct)} modular and ${pct(f?.open80Class0SixArmCentralLockedPct)} assumed fixed routes at central shared-failure coupling (φ = 0.25); excluding held Open-G (Auto-GINS-Open) gives ${pct(f?.open80Class0FiveArmGinsWithheldCentralModularPct)} central and ${pct(f?.open80Class0FiveArmGinsWithheldModularPct)} stricter (keeping all six routes). Under stricter coupling (φ = 0.50), all six give ${pct(f?.open80Class0SixArmStrictModularPct)} modular and ${pct(f?.open80Class0SixArmIndepSixHomeLockPct)} assumed fixed routes. Both IIP-0085 estimates assume all six routes are available, every pairing is compatible, and lab and patent checks pass; they cannot predict a clinical cure rate.`,
@@ -382,7 +381,7 @@ export async function blueprintOverview(
   }
   if (opts.design !== undefined && !PUBLISHED_DESIGNS.includes(resolvedDesign as PublishedDesignId)) {
     return problem(`Unknown design "${String(opts.design)}".`, [
-      `Open designs in the six-design model: ${OPEN_MODEL_DESIGNS.join(', ')} (Open-G / Auto-GINS-Open is on hold · overview only; Open-R maps to O-miR-Open; Open-Z maps to Arm-Z-Open-EP; regional fallback ${REGIONAL_FALLBACK} sits outside the odds model).`,
+      `Earlier six-design Open comparison: ${OPEN_MODEL_DESIGNS.join(', ')} (Open-G / Auto-GINS-Open is on hold · overview only; Open-R maps to O-miR-Open; Open-Z maps to Arm-Z-Open-EP; regional fallback ${REGIONAL_FALLBACK} sits outside the odds model).`,
       `Published reference designs: ${CORE_REFERENCE_DESIGNS.join(', ')} (core) and ${STAGED_REFERENCE_DESIGNS.join(', ')} (staged; aliases D1 and Arm Z-EnSC also resolve).`,
     ]);
   }
@@ -456,8 +455,11 @@ export async function blueprintOverview(
         ? ` ${headingName} is distinct from ${d.distinct_from}.`
         : '';
       const isRegionalFallback = d.id === REGIONAL_FALLBACK;
-      const summary = isOpenStaged
-        ? `${headingName} (${d.subtitle.toLowerCase()}) is an open follow-on design aiming to reduce reliance on patent licences (modelled on a computer and awaiting lab tests; not scored on the 2,160-design grid; included in the six-design modular Open model).${legacy ? ` Earlier short label: ${legacy}.` : ''}${distinctSentence}`
+      const referenceC = d.id === 'Open-C' && overview.odds?.open_designs?.primary_open_pathway;
+      const summary = referenceC
+        ? `Reference Design C (${headingName}) retains the Open-C lookup key. It is outside the Primary Open Pathway. ${d.subtitle}. ${d.role}.${distinctSentence}`
+        : isOpenStaged
+        ? `${headingName} (${d.subtitle.toLowerCase()}) is an open follow-on design aiming to reduce reliance on patent licences (modelled on a computer and awaiting lab tests; not scored on the 2,160-design grid; included in the earlier six-design modular Open model).${legacy ? ` Earlier short label: ${legacy}.` : ''}${distinctSentence}`
         : isRegionalFallback
           ? `${headingName} (${d.subtitle.toLowerCase()}) is a regional matched donor-bank fallback aiming to reduce reliance on patent licences (modelled on a computer and awaiting lab tests; sits outside the six-design modular odds model and outside the 2,160-design grid).${legacy ? ` Listed as ${legacy} in the IIP-0069 dossier.` : ''}${distinctSentence}`
           : `${headingName} (${d.subtitle.toLowerCase()}) is an open design aiming to reduce reliance on patent licences (${d.role.toLowerCase()}; modelled on a computer and awaiting lab tests; not scored on the 2,160-design grid).${legacy ? ` Listed as ${legacy} in the IIP-0069 dossier.` : ''}${distinctSentence}`;
@@ -474,7 +476,7 @@ export async function blueprintOverview(
       ];
       const parts: string[] = [
         md.h(1, `${headingName} — ${d.subtitle}`),
-        `*Family:* Open design (${isOpenStaged ? 'follow-on proposal in the six-design model' : isRegionalFallback ? 'regional fallback outside the odds model' : 'core proposal aiming to reduce reliance on patent licences'}) · *Role:* ${d.role} · *Status:* Modelled on a computer and awaiting lab tests (not scored on the 2,160-design grid)` +
+        `*Family:* ${referenceC ? 'Reference Design C' : 'Open design'} (${referenceC ? 'legacy Open-C lookup key' : isOpenStaged ? 'follow-on proposal in the earlier six-design model' : isRegionalFallback ? 'regional fallback outside the odds model' : 'core proposal aiming to reduce reliance on patent licences'}) · *Role:* ${d.role} · *Status:* Modelled on a computer and awaiting lab tests (not scored on the 2,160-design grid)` +
           (legacy ? ` · *${isOpenStaged ? 'Earlier label' : 'IIP-0069 working label'}:* \`${legacy}\`` : '') +
           (d.distinct_from ? ` · *Distinct from:* ${d.distinct_from}` : '') +
           '\n',
@@ -544,7 +546,7 @@ export async function blueprintOverview(
           sources: d.sources ?? null,
         },
         notes: [
-          'Nothing in the open designs has been tested in the lab yet. Open designs aim to reduce reliance on patent licences; some proposals may require permission, including the Kyoto/CiRA assumption for Open-C, and patent status awaits written patent-attorney review under Gate 46.',
+          'The combined Open designs still need lab testing. Open designs aim to reduce reliance on patent licences; some proposals may require permission, including the Kyoto/CiRA assumption for Open-C, and patent status awaits written patent-attorney review under Gate 46.',
           ...(!full ? ['Ask for detail "full" to add the edit-by-edit DNA cassette notes, open-track component swaps, and earlier baseline breakdown, or use find_repo_sources(iip="IIP-0085") to read the full six-design dossier.'] : []),
         ],
       };
@@ -637,9 +639,22 @@ export async function blueprintOverview(
 
   switch (section) {
     case 'summary': {
-      const cegStudiesCount = typeof c.cegStudies === 'number' ? c.cegStudies : c.ceg_studies;
-      const cegOutcomesCount = typeof c.cegOutcomes === 'number' ? c.cegOutcomes : c.ceg_outcomes;
-      summary = `${overview.in_one_sentence} The Layer-1 scoring set rests on ${c.studies.toLocaleString('en-GB')} study records and ${c.findings.toLocaleString('en-GB')} findings${typeof cegStudiesCount === 'number' && typeof cegOutcomesCount === 'number' ? `, backed by ${cegStudiesCount.toLocaleString('en-GB')} typed evidence records and ${cegOutcomesCount.toLocaleString('en-GB')} structured outcomes in the core Context–Evidence Graph` : ''}. ${DESIGN_SCOPE} One cell design must pass hurdles 1–3 together, while any compatible delivery route can satisfy hurdle 4 under shared ceilings and shared-failure coupling. ${primaryEstimate(overview.odds?.open_designs)} The six-design Reference benchmark keeps three core designs (A, B and X) and three staged research concepts (Y, D and Z / Arm Z-EnSC).`;
+      const updated = [meta.draft_revision, meta.last_updated].filter(Boolean).join(' · ');
+      const library = c.expandedCEG?.publications;
+      const graph = c.expandedCEG?.studies;
+      const evidenceScope = typeof library === 'number' && typeof graph === 'number'
+        ? `The library has ${count(library)} sources. The evidence graph links ${count(graph)} study and report records. The separate ranking dataset contains ${count(c.studies)} study records. These collections overlap and cannot give a unique study count.`
+        : '';
+      const match = typeof c.scoringInGraph === 'number'
+        ? `All ${count(c.studies)} scoring records are in the library. Of these, ${count(c.scoringInGraph)} have a matching PubMed ID in the graph and ${count(c.studies - c.scoringInGraph)} do not.`
+        : '';
+      summary = [
+        updated && `Blueprint · ${updated}.`,
+        overview.in_one_sentence, evidenceScope, match,
+        primaryEstimate(overview.odds?.open_designs),
+        'One cell design must pass hurdles 1–3 together. A compatible delivery route must pass hurdle 4. The model assumes lab, safety and patent checks pass.',
+        'Latest public overview and sources: https://openislet.org/facts · https://openislet.org/llms.txt',
+      ].filter(Boolean).join(' ');
       const openBullets = openRecords.map((d: any) => { // eslint-disable-line @typescript-eslint/no-explicit-any
         const alias = d.legacy_aliases?.[0] ? `; IIP-0069 working label \`${d.legacy_aliases[0]}\`` : '';
         const distinct = d.distinct_from ? `; distinct from ${d.distinct_from}` : '';
@@ -650,7 +665,7 @@ export async function blueprintOverview(
         const pub = displayNameOf(d.id);
         const alias = d.legacy_aliases?.[0] ? `; earlier label \`${d.legacy_aliases[0]}\`` : '';
         const distinct = d.distinct_from ? `; distinct from ${d.distinct_from}` : '';
-        return `**${pub}** (\`${d.id}\`) — ${d.subtitle} *(follow-on in the six-design Open model${alias}${distinct})*: ${d.summary} ${d.how_it_works}`;
+        return `**${pub}** (\`${d.id}\`) — ${d.subtitle} *(follow-on in the earlier six-design Open model${alias}${distinct})*: ${d.summary} ${d.how_it_works}`;
       });
       const heldOpenG = overview.held_open_designs?.['Auto-GINS-Open'] ?? null;
       const heldOpenBullet = heldOpenG
@@ -698,7 +713,7 @@ export async function blueprintOverview(
       })();
       body =
         md.h(1, 'Islet-1') +
-        `\n${overview.in_one_sentence}\n\n**${overview.goal.text}**\n\n` +
+        `\n**${overview.goal.text}**\n\n${DESIGN_SCOPE}\n\n` +
         md.h(2, 'The five tests a design must pass') +
         md.numbered(overview.tests.map((t: any) => `**${t.short}.** ${t.question}`)) + // eslint-disable-line @typescript-eslint/no-explicit-any
         '\n' +
@@ -708,7 +723,7 @@ export async function blueprintOverview(
           : 'Source: https://openislet.org/blueprint (IIP-0069, IIP-0076, IIP-0085, Gates 46–50).\n\n') +
         md.bullets(openBullets) +
         (stagedOpenBullets.length || heldOpenBullet
-          ? '\n**Follow-on and held Open proposals in the six-design model:**\n' +
+          ? '\n**Follow-on and held Open proposals in the earlier six-design model:**\n' +
             md.bullets([...stagedOpenBullets, ...(heldOpenBullet ? [heldOpenBullet] : [])])
           : '') +
         '\n' +
@@ -817,7 +832,7 @@ export async function blueprintOverview(
           parts.push(`- **${d.id}** (${d.subtitle}): ${d.summary} ${d.how_it_works} *Status:* ${d.main_risk}`);
         }
         if (stagedOpenRecords.length) {
-          parts.push('\n' + md.h(3, 'Open designs — follow-on proposals in the six-design model'));
+          parts.push('\n' + md.h(3, 'Open designs — follow-on proposals in the earlier six-design model'));
           parts.push(
             md.table(
               ['Public name (canonical ID)', 'Earlier label', 'Role', 'Delivery & switch', 'Earlier 5-design single-route estimate'],

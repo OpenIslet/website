@@ -11,15 +11,15 @@
 export type Route = 'mcp' | 'paste';
 
 export const checkPrompt =
-  'Using the OpenIslet MCP tools, tell me in two sentences what the OpenIslet blueprint is, then list its five tests in plain English.';
+  'Use get_blueprint_overview for the open draft. Give the revision and date you actually read, explain the blueprint in two sentences, then list its five tests in plain English. Flag anything you cannot verify.';
 
 /** Step 1, the one-line way: pasted into a chat, the AI reads the starter pack on the website itself. */
-export const packLine =
-  'Read all of https://openislet.org/openislet-starter-pack.md (the OpenIslet starter pack), then help me with the OpenIslet blueprint.';
+export const packLine = (revision: string) =>
+  `Read https://openislet.org/openislet-starter-pack.md (${revision}). Check its date against https://openislet.org/llms.txt before helping me. If the pack is incomplete, unreadable or out of date, ask me for a fresh copy.`;
 
 /** The copy-and-paste version of the check: paste the starter pack first, then ask this. */
 export const checkPromptPaste =
-  'Using the OpenIslet starter pack I pasted at the start of this chat, tell me in two sentences what the OpenIslet blueprint is, then list its five tests in plain English.';
+  'Read the starter pack I pasted or attached. Give its revision, date and source bundle ID. If any part is missing, say so. Explain the blueprint in two sentences and list its five tests in plain English.';
 
 export interface ExplorePrompt {
   id: string;
@@ -41,42 +41,42 @@ export const explorePrompts: ExplorePrompt[] = [
     title: 'Find a weak spot',
     why: 'Ask your AI to play the sceptic.',
     text: `Read the OpenIslet blueprint using the OpenIslet MCP tools. Act as a sceptical scientist. Start with Open-S or another open design. Compare it with one reference design. What is the weakest assumption they share, and why? Check it against the studies, and tell me which papers support or contradict your view. Explain it in plain English first, then give the detail. ${scope}`,
-    pasteText: `Read the OpenIslet starter pack I pasted at the start of this chat. Act as a sceptical scientist. Start with Open-S or another open design. Compare it with one reference design. What is the weakest assumption they share, and why? Check it against the Idea Graveyard in the pack, and tell me which papers support or contradict your view. Explain it in plain English first, then give the detail. ${scope} ${packNote}`,
+    pasteText: `Read the OpenIslet starter pack I pasted or attached. Act as a sceptical scientist. Start with Open-S or another open design. Compare it with one reference design. What is the weakest assumption they share, and why? Check it against the Idea Graveyard in the pack, and tell me which papers support or contradict your view. Explain it in plain English first, then give the detail. ${scope} ${packNote}`,
   },
   {
     id: 'improve',
     title: 'Look for an improvement',
     why: 'Ask for one specific change that would help.',
     text: `Look for one specific way to improve the OpenIslet blueprint in a named open or reference design. Tell me which of the five tests it helps, check it against the Idea Graveyard to make sure it has not already been tried and failed, and show the evidence for it. ${scope}`,
-    pasteText: `Using the OpenIslet starter pack I pasted at the start of this chat, look for one specific way to improve the blueprint in a named open or reference design. Tell me which of the five tests it helps, check it against the Idea Graveyard in the pack to make sure it has not already been tried and failed, and show the evidence for it. ${scope} ${packNote}`,
+    pasteText: `Using the OpenIslet starter pack I pasted or attached, look for one specific way to improve the blueprint in a named open or reference design. Tell me which of the five tests it helps, check it against the Idea Graveyard in the pack to make sure it has not already been tried and failed, and show the evidence for it. ${scope} ${packNote}`,
   },
   {
     id: 'idea',
     title: 'Test my own idea',
     why: 'Have an idea? Ask your AI to test it honestly.',
     text: 'I have an idea to improve the OpenIslet blueprint (for example, Open-S or a reference design). I think [describe your idea in your own words]. Can you test it? Check it against the studies and the Idea Graveyard, and tell me honestly whether it holds up. Do not just agree with me.',
-    pasteText: `I have an idea to improve the OpenIslet blueprint (for example, Open-S or a reference design). I think [describe your idea in your own words]. Using the OpenIslet starter pack I pasted at the start of this chat, can you test it? Check it against the Idea Graveyard in the pack, and tell me honestly whether it holds up. Do not just agree with me. ${packNote}`,
+    pasteText: `I have an idea to improve the OpenIslet blueprint (for example, Open-S or a reference design). I think [describe your idea in your own words]. Using the OpenIslet starter pack I pasted or attached, can you test it? Check it against the Idea Graveyard in the pack, and tell me honestly whether it holds up. Do not just agree with me. ${packNote}`,
   },
   {
     id: 'paper',
     title: 'Find a paper we missed',
     why: 'Works best if your AI can search the web.',
     text: 'Look for published research that could change one of the five tests. Use search_literature to check whether the paper is already indexed and how the blueprint uses it. Give the title, authors and PubMed ID where available. Explain what you verified and what remains uncertain.',
-    pasteText: 'If you can search the web, look for published research that the OpenIslet blueprint (the starter pack I pasted at the start of this chat) may have missed and that could change one of the five tests. Give me the title, authors and PubMed ID, and explain in plain English what it would change.',
+    pasteText: 'If you can search the web, look for published research that the OpenIslet blueprint (the starter pack I pasted or attached) may have missed and that could change one of the five tests. Give me the title, authors and PubMed ID, and explain in plain English what it would change.',
   },
   {
     id: 'evidence',
     title: 'Check the evidence',
     why: 'Spot-check the sources behind the claims.',
     text: 'Use search_literature to select five papers with findings in the OpenIslet Context–Evidence Graph. For core studies, use search_studies and get_study to inspect the structured evidence. Follow each source link and check the group, time point, numbers and direction. Report discrepancies, shared participants and any details you could not verify.',
-    pasteText: 'Pick five papers cited in the OpenIslet starter pack I pasted at the start of this chat. For each one, check that the paper exists (give its PubMed ID) and that it really says what the blueprint relies on. Tell me about any that do not match. If you cannot look a paper up, say so instead of guessing.',
+    pasteText: 'Pick five papers cited in the OpenIslet starter pack I pasted or attached. For each one, check that the paper exists (give its PubMed ID) and that it really says what the blueprint relies on. Tell me about any that do not match. If you cannot look a paper up, say so instead of guessing.',
   },
   {
     id: 'roadmap',
     title: 'Improve the roadmap',
     why: 'Spot a missing step between the blueprint and the first human trial.',
     text: `Read the OpenIslet roadmap with the OpenIslet MCP tools, then find one concrete gap or improvement in Stages 1 to 6, backed by published evidence. For each claim, give a PubMed ID, or the document's title, publisher and link, and quote the exact sentence. Never invent a source or a quote. Explain it in plain English first, then help me prepare it as an IIP.`,
-    pasteText: `Using the OpenIslet starter pack I pasted at the start of this chat, read the roadmap (Part 4), then find one concrete gap or improvement in Stages 1 to 6, backed by published evidence. For each claim, give a PubMed ID, or the document's title, publisher and link, and quote the exact sentence. Explain it in plain English first, then help me prepare it as an IIP. ${packNote}`,
+    pasteText: `Using the OpenIslet starter pack I pasted or attached, read the roadmap (Part 4), then find one concrete gap or improvement in Stages 1 to 6, backed by published evidence. For each claim, give a PubMed ID, or the document's title, publisher and link, and quote the exact sentence. Explain it in plain English first, then help me prepare it as an IIP. ${packNote}`,
   },
 ];
 
@@ -85,7 +85,7 @@ export const reviewTemplate = `You are a blind reviewer for OpenIslet, an open p
 
 You have not seen how this claim was reached. Do not assume it is right. Your job is to try to prove it wrong, honestly and fairly. If it survives, say so.
 
-Use the OpenIslet blueprint and its underlying release sources to check the claim:
+Use the OpenIslet blueprint and its underlying release sources to check the claim. Check the revision and date on the sources you read. Flag mismatches and keep historical figures separate from current ones.
 - If you have OpenIslet MCP tools, check the blueprint, studies, exact repository files (\`find_repo_sources\`, \`search_repo_docs\`, \`search_in_file\`, \`read_repo_file\`, \`search_literature\`, \`search_studies\`, \`get_study\`), and currently waiting IIPs (\`list_open_submissions\`).
 - Otherwise use the OpenIslet starter pack pasted into this chat together with its release-pinned first-party URLs (\`openislet.org/files/<generation>/...\` and \`openislet.org/files/queue/open.json\` if you can fetch web pages, or ask the person for one short \`openislet.org/source/<generation>/<slug>\` or \`openislet.org/source/queue\` page using "Copy" or "Download as text").
 - If you have neither the connector nor the starter pack, say so at the top of your review, state that you could not check the claim against the blueprint, and review from your own knowledge.
@@ -97,7 +97,7 @@ CLAIM TO TEST
 
 How to review:
 1. Restate the claim in one plain-English sentence. This goes on the "Claim reviewed" line.
-2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the release version/generation and source path or locator in "What I checked"). Which of the five tests does it affect, and does it conflict with the current design (Open-S, Open-N, Open-C, Open-R [O-miR-Open], Open-Z [Arm-Z-Open-EP], held Open-G [Auto-GINS-Open], regional fallback Open-M, or Reference Design A, Design B, Design X, Design Y, Design D or Design Z)? If it is about a roadmap stage, check it against the roadmap instead.
+2. Check it against the OpenIslet blueprint and any underlying source file it touches (record the draft revision, source bundle ID and source path or locator in "What I checked"). Which of the five tests does it affect, and does it conflict with the current design (Open-S, Open-N, Open-R [O-miR-Open], Open-Z [Arm-Z-Open-EP], held Open-G [Auto-GINS-Open], regional fallback Open-M, or Reference Design A, Design B, Design C (formerly Open-C), Design X, Design Y, Design D or Design Z)? If it is about a roadmap stage, check it against the roadmap instead.
 3. Check it against the Idea Graveyard. Has this idea, or one very like it, already been ruled out or flagged as risky?
 4. Check the evidence. Do the cited papers and OpenIslet source passages exist, and do they say what the claim needs them to say? Do not trust any quote, number, or source passage you have not read yourself; mark anything unread as **unverified**. Look for evidence against the claim as hard as you look for evidence for it.
 5. Look for other ways it could fail in the design itself: biology, maths, physics, engineering and safety. Judge the blueprint, not how later lab or clinical stages would be run, unless the claim is about a roadmap stage: then judge it as a change to that stage.
@@ -135,7 +135,7 @@ Write my IIP as a Markdown file called openislet-iip-[short-title].md. If you ca
 **Claim in one sentence:** [What I am claiming]
 **In plain English:** [3 to 5 sentences a person with type 1 diabetes could follow]
 **Affects test:** [1 | 2A | 2B | 3 | 4 | 5 | None (a roadmap IIP), and why]
-**Affects design:** [Name the design(s): Open-S, Open-N, Open-C, Open-R (O-miR-Open), Open-Z (Arm-Z-Open-EP), held Open-G (Auto-GINS-Open), regional fallback Open-M, or a Reference design (Design A, Design B, Design X, Design Y, Design D or Design Z). You can also name a design family or a roadmap stage.]
+**Affects design:** [Name the design(s): Open-S, Open-N, Open-R (O-miR-Open), Open-Z (Arm-Z-Open-EP), held Open-G (Auto-GINS-Open), regional fallback Open-M, or a Reference design (Design A, Design B, Design C (formerly Open-C), Design X, Design Y, Design D or Design Z). You can also name a design family or a roadmap stage.]
 ## Evidence
 - [For a paper: title, PubMed ID or DOI where available, and exact quote if accessible. For a project file: pinned link, path and location. For a report: title, publisher and link. Never invent identifiers or quotes.]
 ## What I propose changing

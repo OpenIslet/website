@@ -1,5 +1,5 @@
 {
-  "source_manifest_sha256": "66fd4c57d85547fd16e05e69292c499c64b90976accc3b134c47722fa627b481",
+  "source_manifest_sha256": "0656d6f9f72d1ae5ceaae66c22d9a2766641c90483f4287f9710471ab89ef8d6",
   "source_ranking_sha256": "69880db0410f0a5d5a59a67814ccc7b6ba8b863b531535ff36b55f1d39c3dee5",
   "source_ceg_sha256": "c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3",
   "source_expanded_ceg_sha256": "027e4b70e069919e5ca5c8676e1a5be5282aef93849722c0ebab4cdd0893183a",
@@ -266,6 +266,7 @@
     "studies": 642,
     "arms": 783,
     "findings": 3220,
+    "scoringInGraph": 484,
     "cegRecords": 2878,
     "cegContexts": 9612,
     "cegEndpoints": 18776,
