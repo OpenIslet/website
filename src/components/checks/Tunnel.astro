@@ -4,7 +4,7 @@ import { studyDenominators, unresolvedLiveConcerns, whereModelsMiss } from '../.
 
 const chambers = [
   ['Idea', 'What should the cells do?', 'The aim is to replace the insulin-making cells lost in type 1 diabetes. They need to respond when blood sugar rises and ease off when it falls.', 'Explore the designs', '#design-families'],
-  ['Evidence', 'What did the studies actually measure?', 'Our evidence graph links ' + studyDenominators.ceg_studies.toLocaleString('en-US') + ' research records. We check who was studied and whether the results apply to this design.', 'Explore the evidence graph', '/ceg'],
+  ['Evidence', 'What did the studies actually measure?', 'At the time of this audit, the evidence graph held ' + studyDenominators.ceg_studies.toLocaleString('en-US') + ' records. We checked who was studied and whether the results applied to this design. The graph has grown since then.', 'Explore the current graph', '/ceg'],
   ['Screening', 'Which ideas need a closer look?', 'A design can look promising on paper and still rely on missing evidence. We flag those gaps before anyone draws a conclusion.', 'See the missing evidence', '#missing-withheld'],
   ['DNA', 'Could both safety switches fail together?', 'The switches share a stretch of DNA that controls when they turn on. A single fault there could affect both.', 'See the shared risk', '#clm-s4-p0-4-pgk1-shared-promoter'],
   ['Proteins', 'Would a protein work as intended?', 'A computer can suggest how a protein might fold. A predicted shape alone cannot tell us whether it will do its job in a cell.', 'See what is still missing', '#missing-withheld'],
@@ -22,7 +22,7 @@ const tissue = chambers.findIndex(([name]) => name === 'Tissue');
 // even when the first or last chamber expands at the edge of the tube.
 const annotations = [
   'First blueprint · Islet-1',
-  studyDenominators.ceg_studies.toLocaleString('en-US') + ' research records',
+  studyDenominators.ceg_studies.toLocaleString('en-US') + ' at audit time',
   'Evidence gaps',
   'Shared DNA control',
   'Predicted shape',

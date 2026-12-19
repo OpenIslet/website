@@ -86,7 +86,7 @@ function renderOpenDesignsTable(registry) {
     '| :-- | :-- | :-- | :-- | :-- | :-- |',
     ...rows,
     '',
-    '*Table 2A. Open designs aiming to reduce reliance on patent licences: three core designs (`Open-S`, `Open-N`, `Open-C`), regional donor-bank fallback (`Open-M`), and two conditional staged follow-ons (`Open-R` / `O-miR-Open`, `Open-Z` / `Arm-Z-Open-EP`). Compiled deterministically from `data/protocols/blueprint_spec_registry.json`.*',
+    '*Table 2A. Original Open registry. Open-C is now Reference Design C. The registry lists three core designs (`Open-S`, `Open-N`, `Open-C`), regional donor-bank fallback (`Open-M`), and two conditional staged follow-ons (`Open-R` / `O-miR-Open`, `Open-Z` / `Arm-Z-Open-EP`). Compiled deterministically from `data/protocols/blueprint_spec_registry.json`.*',
   ].join('\n');
 }
 

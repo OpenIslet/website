@@ -64,3 +64,18 @@ test('The library join counts PubMed records once and refuses missing or ambiguo
   assert.throws(()=>scoringInGraph(paths,2,[a,a,b]),/ambiguous scoring/);
   assert.throws(()=>scoringInGraph(paths,3,[a,b]),/inventory changed/);
 });
+
+test('Historical counts and design labels stay scoped on the pages people find via search', compiled, () => {
+  const checks = read('dist/checks/index.html');
+  const total = JSON.parse(read('src/data/checks_v1_public_snapshot.json')).study_denominators.ceg_studies;
+  assert.ok(checks.includes('the evidence graph held '+total.toLocaleString('en-US')+' records'));
+  assert.ok(read('dist/index.html').includes(release.counts.studies.toLocaleString('en-US')+' study records'));
+  for (const page of ['blueprint', 'blueprint/reference']) {
+    const body = read('dist/'+page+'/index.html');
+    assert.ok(body.includes('Open-C is now Reference Design C'),page);
+    assert.ok(body.includes('in the original registry'),page);
+  }
+  const spec = read('src/content/blueprint-spec.md');
+  assert.ok(spec.includes('outside the current primary pathway'));
+  assert.ok(spec.includes('Earlier six-design zero-drug Open comparison'));
+});
