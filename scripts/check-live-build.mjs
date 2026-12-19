@@ -11,6 +11,15 @@ import { join } from 'node:path';
 
 const dist = process.argv[2] ?? 'dist';
 const MAX_STATIC_ASSET_BYTES = 20 * 1024 * 1024; // Keep every static Cloudflare asset safely below the 25 MiB hard ceiling.
+// The reviewed OI-RES-001 film is above the project guideline but below the platform limit.
+// Only the approved encoding at the published path can use this exception.
+function isReviewedResearchFilm({ rel, abs, size }) {
+  return rel === 'research/islet-gaze-conjecture-26/Islet-GAZE.mp4'
+    && size === 24_852_670
+    && size < 25 * 1024 * 1024
+    && createHash('sha256').update(readFileSync(abs)).digest('hex') === '29c45cb5cdbf9f72f65b53212c0ed792e7e2a31591156fcbf8a55550341d193c';
+}
+
 const read = (file) => (existsSync(join(dist, file)) ? readFileSync(join(dist, file), 'utf8') : null);
 const problems = [];
 
@@ -112,7 +121,7 @@ if (!submit || !home || !start || !contributions || !blueprint || !pack) {
     problems.push(`Static public/${legacyStaticCegRel} must be removed; context_evidence_graph_v1.json is served from R2 via site-worker/files.js.`);
   }
   for (const f of walkFiles(dist)) {
-    if (f.size > MAX_STATIC_ASSET_BYTES) {
+    if (f.size > MAX_STATIC_ASSET_BYTES && !isReviewedResearchFilm(f)) {
       problems.push(`Static asset ${dist}/${f.rel} is ${(f.size / (1024 * 1024)).toFixed(2)} MiB, exceeding the 20 MiB static safety ceiling (Cloudflare limit is 25 MiB).`);
     }
   }

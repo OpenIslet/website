@@ -2471,5 +2471,63 @@
       "kind": "changed_blueprint",
       "note": "The model excludes Design C, Open-M and academic backups. Counting Open-G adds 0.31 percentage points. Six rules distinguish planned withdrawal from stopping because of complications. The model gives no new lab evidence or estimate of how often people could safely stop treatment."
     }
+  },
+  {
+    "id": "IIP-0088",
+    "date": "2026-12-19",
+    "decided": "2026-12-19",
+    "title": "OQ-013's TYK2 yield figure is under-disclosed and its panel provenance is recorded two different ways",
+    "summary": "Flags that OQ-013 stated Chandra 2022's ~32% TYK2-knockout insulin-cell drop without stage, marker, clone or null-readout context, exposed a Fig. 2i versus Fig. 2k panel mismatch between the study graph and Layer-2 atlas, noted missing GY-011 linkage, and qualified Design B2's P1104A scaffolding rationale.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Reconciled Chandra 2022's insulin-cell entry in the study graph to Fig. 2k immunostaining (-32.54%, p = 0.00469; Fig. 2i flow -26.46%, p = 0.0466) using Source Data, and added stage, clone, null-readout, GY-011, Ogishi 2022 and Howard 2026 P1104A context to OQ-013 (DEC-172; +0.00 pp; core graph unchanged)."
+    }
+  },
+  {
+    "id": "IIP-0089",
+    "date": "2026-12-19",
+    "decided": "2026-12-19",
+    "title": "The IIP-0087 receipt reports a held portfolio lock as an arm-level H2 marginal via an unpinned literal",
+    "summary": "Caught that the IIP-0086/0087 verification file hardcoded the 79.9506% portfolio-level fixed-route lock (evaluated under stricter shared failures with Open-N and provisional null Z held at 80%) inside a block labelled as single-design hurdle-2 marginals, with no cross-file check against its source.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Replaced the hardcoded 79.9506% literal with a live cross-file read from the SHA-pinned IIP-0085 receipt, moved it into a dedicated block recording both stricter coupling (0.50) and the 80% hold while retaining a source-pinned deprecated alias, and added dynamic drift tests (DEC-173; +0.00 pp; published values unchanged)."
+    }
   }
 ]

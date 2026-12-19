@@ -70,6 +70,7 @@ export const menuSections = [
     { href: '/therapeutics', label: 'Therapeutics', hint: 'Proposed protein tools' },
   ] },
   { title: 'The evidence', icon: 'graph', links: [
+    { href: '/research', label: 'Research papers', hint: 'Read OpenIslet’s own studies' },
     { href: '/ceg', label: 'Evidence graph', hint: 'See how studies fit together' },
     { href: '/ceg/library.html', label: 'Research library', hint: 'Find papers and their sources' },
     { href: '/idea-graveyard', label: 'Idea Graveyard', hint: 'Ideas ruled out or flagged as risky' },

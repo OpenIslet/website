@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 380" fill="none">
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#a6b6c2" opacity=".25"/></pattern>
+    <linearGradient id="fade"><stop stop-color="#0b1b26" /><stop offset=".5" stop-color="#13293a"/><stop offset="1" stop-color="#0b1b26"/></linearGradient>
+    <g id="track" stroke-linecap="round" stroke-width="8">
+      <path d="M0 0H106M5 0v-26m19 26v-18m19 18v-32m19 32v-19m19 19v-26m19 26v-20"/>
+    </g>
+  </defs>
+  <rect width="460" height="380" fill="url(#fade)"/>
+  <rect x="12" y="10" width="436" height="360" fill="url(#grid)"/>
+  <g stroke="#8ea0ff"><use href="#track" x="44" y="132"/><use href="#track" x="124" y="282"/></g>
+  <g stroke="#e6edf2"><use href="#track" x="310" y="132"/><use href="#track" x="230" y="282"/></g>
+  <path stroke="#f2a93b" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 15" d="M166 132h135"/>
+  <path stroke="#8ea0ff" stroke-width="2.2" d="M150 144c0 56 80 49 80 93" stroke-dasharray="4 5"/>
+  <path stroke="#e6edf2" stroke-width="2.2" d="M310 144c0 56-80 49-80 93" stroke-dasharray="4 5"/>
+  <g stroke="#f2a93b" stroke-width="2"><circle cx="230" cy="282" r="17"/><circle cx="230" cy="282" r="7" fill="#f2a93b"/></g>
+  <g font-family="monospace" font-size="19" text-anchor="middle" font-weight="bold"><text x="150" y="82" fill="#8ea0ff">UU</text><text x="286.5" y="82" fill="#e6edf2">UA</text></g>
+</svg>

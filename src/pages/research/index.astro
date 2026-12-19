@@ -1,0 +1,59 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { papers } from '../../data/research';
+import PublicationInfo from '../../components/research/PublicationInfo.astro';
+const description = 'Read OpenIslet’s studies on type 1 diabetes, with short explanations, the underlying data and the questions still open.';
+---
+<Layout title="Research" description={description}>
+  <section class="section--dark on-dark">
+    <div class="container intro">
+      <div>
+        <p class="eyebrow">OpenIslet publications</p>
+        <h1 class="h1">Research</h1>
+      </div>
+      <p class="lead">Our studies on type 1 diabetes. Start with the main finding, then explore the evidence and what still needs testing.</p>
+    </div>
+  </section>
+  <section class="container list" aria-label="Papers, newest first">
+    {papers.map(p => (
+      <article>
+        {p.artwork && <a href={p.href} class="cover" tabindex="-1" aria-hidden="true"><img src={p.href + '/' + p.artwork} alt="" /></a>}
+        <div class="copy">
+          <PublicationInfo paper={p}>
+            <h2 class="h2"><a href={p.href}>{p.title}</a></h2>
+          </PublicationInfo>
+          <p class="lead">{p.summary}</p>
+          <ul class="row" aria-label="Topics">{p.tags.map(t => <li>{t}</li>)}</ul>
+          <div class="row actions">
+            <a class="btn btn--primary" href={p.href}>Read the paper <span aria-hidden="true">→</span></a>
+            {p.video && <a class="btn btn--quiet" href={p.href + '#explainer'}>Watch the film</a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </section>
+</Layout>
+<style>
+  .intro,.list { padding-block:clamp(2.5rem,6vw,5rem); }
+  .intro,.copy { display:flex; gap:1rem; }
+  .intro { justify-content:space-between; align-items:end; flex-wrap:wrap; }
+  .intro .lead { max-width:34rem; }
+  .eyebrow { margin-bottom:.7rem; }
+  .list { display:grid; gap:2rem; }
+  article { background:var(--white); border:1px solid var(--line); border-radius:1.1rem; overflow:hidden; display:flex; }
+  .cover { display:grid; background:var(--ink); flex:0 0 37%; place-items:center; }
+  img { width:100%; display:block; }
+  .copy { flex-direction:column; padding:clamp(1.25rem,3.3vw,3.1rem); min-width:0; }
+  h2 { font-size:clamp(1.75rem,3vw,2.36rem); }
+  h2 a { color:var(--ink); text-decoration:none; }
+  h2 a:hover { color:var(--accent); }
+  .lead { max-width:62ch; }
+  ul { padding:0; list-style:none; color:var(--muted); font-size:.9rem; gap:.4rem 0; }
+  li+li::before { content:'·'; margin-inline:.68rem; }
+  .actions { margin-top:.7rem; }
+  .btn span { margin-left:.8rem; font-size:1.25rem; }
+  @media (max-width:53rem) {
+    article { flex-direction:column; }
+    .cover img { max-height:15rem; }
+  }
+</style>

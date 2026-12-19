@@ -49,11 +49,12 @@ export function readSpecEvidence(registry, readBytes, latest, scenarios) {
   const gate52 = gate52Count(load(receipt81Path).data);
   const draft = registry.versioning;
   const { latest_iip: iip, latest_decision: decision, last_updated: date } = draft;
-  requireThat(iip === 'IIP-0087' && decision === 'DEC-171' && date === '2026-12-18' &&
+  requireThat(iip === 'IIP-0089' && decision === 'DEC-173' && date === '2026-12-19' &&
     draft.baseline_schema_version === 'v0.8.0' && draft.baseline_release_date === '2026-11-01' &&
-    draft.draft_revision === 'v0.8.0-iip0087' &&
+    draft.draft_revision === 'v0.8.0-iip0089' &&
     receipt.contribution_id === 'IIP-0085' && receipt.decision_id === 'DEC-169' &&
-    receipt87.contribution_id === iip && receipt87.decision_id === decision && receipt87.date_utc === date &&
+    receipt87.contribution_id === 'IIP-0087' && receipt87.decision_id === 'DEC-171' && receipt87.date_utc === '2026-12-18' &&
+    receipt87.amended_by_contribution_id === iip && receipt87.amended_by_decision_id === decision && receipt87.amended_date_utc === date &&
     latest.version === draft.baseline_schema_version && latest.date === date &&
     latest.title.match(/\bIIP-\d+\b/)?.[0] === iip &&
     latest.changes[0].text.match(/\bDEC-\d+\b/)?.[0] === decision, 'draft identity disagrees with the changelog or receipt');

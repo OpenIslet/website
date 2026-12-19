@@ -4,8 +4,8 @@ import { menuSections, navItems, contact, repo, startHref, social } from '../dat
 
 interface Props { current?: string }
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const activePath = path === '/blueprint/reference' ? '/blueprint' : path;
-const shortcuts = ['/about','/problem','/blueprint','/checks','/roadmap','/future','/contributions','/just-diagnosed'].map(href => {
+const activePath = path.startsWith('/research/') ? '/research' : path === '/blueprint/reference' ? '/blueprint' : path;
+const shortcuts = ['/about','/problem','/blueprint','/checks','/research','/roadmap','/future','/contributions','/just-diagnosed'].map(href => {
   const link = navItems.find(item => item.href === href);
   if (!link) throw new Error('Unknown navigation shortcut ' + href);
   return link;
@@ -19,7 +19,7 @@ const shortcuts = ['/about','/problem','/blueprint','/checks','/roadmap','/futur
     <nav class="nav__links" aria-label="Primary">
       {shortcuts.map(link => (
         <a class="nav__link" href={link.href} aria-current={path === link.href ? 'page' : activePath === link.href ? 'location' : undefined}>
-          {link.href === '/checks' ? 'Checks' : link.label}
+          {link.href === '/checks' ? 'Checks' : link.href === '/research' ? 'Research' : link.label}
         </a>
       ))}
     </nav>
@@ -244,26 +244,29 @@ const shortcuts = ['/about','/problem','/blueprint','/checks','/roadmap','/futur
     .directory__panel:popover-open { animation:arrive .16s ease-out; }
     @keyframes arrive { from { opacity:.35; transform:translateY(-.375rem); } }
   }
+  @container header (max-width:84rem) {
+    .nav__link[href$="/research"] { display:none; }
+  }
   @container header (max-width:80rem) {
     .nav__cta, .menu-button { padding-inline:.78rem; }
     .nav__bar { gap:.68rem; }
     .nav__actions { gap:.4rem; }
   }
   @container header (max-width:76rem) {
-    .nav__link[href="/contributions"] { display:none; }
+    .nav__link[href$="/contributions"] { display:none; }
     .directory__columns { gap:2rem; }
     .directory__group + .directory__group::before { left:-1rem; }
     .directory__title { font-size:1.08rem; gap:.45rem; }
     .directory small { font-size:.84rem; }
   }
   @container header (max-width:69rem) {
-    .nav__link[href="/future"] { display:none; }
+    .nav__link[href$="/future"] { display:none; }
     .directory__columns { grid-template-columns:1fr 1fr; gap:1.3rem 3rem; }
     .directory__group + .directory__group::before { display:none; }
     .directory__title { border-bottom:1px solid var(--line-soft); padding-bottom:.65rem; margin-bottom:.28rem; }
   }
   @container header (max-width:63rem) {
-    .nav__link[href="/just-diagnosed"] { display:none; }
+    .nav__link[href$="/just-diagnosed"] { display:none; }
   }
   @container header (max-width:57rem) {
     .nav__bar { --bar:4rem; }

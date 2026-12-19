@@ -1,0 +1,492 @@
+1
+00:00:00,000 --> 00:00:05,833
+Could a common virus change how our immune system sees the cells that make insulin?
+
+2
+00:00:05,875 --> 00:00:11,292
+For us at OpenIslet, that question began with Claude Conjecture 26.
+
+3
+00:00:11,333 --> 00:00:14,875
+Following it led us to three potentially new findings
+
+4
+00:00:14,917 --> 00:00:19,708
+in the search for a link between viruses and type 1 diabetes.
+
+5
+00:00:19,750 --> 00:00:22,375
+Our starting point might surprise you.
+
+6
+00:00:22,417 --> 00:00:25,375
+It was a study of human lung cells.
+
+7
+00:00:25,417 --> 00:00:29,333
+Claude and Anthropic scientists had noticed something unusual
+
+8
+00:00:29,375 --> 00:00:32,250
+in the instructions inside those cells.
+
+9
+00:00:32,292 --> 00:00:35,208
+Imagine you’re following a recipe for a cake.
+
+10
+00:00:35,250 --> 00:00:40,125
+You read step one, step two, then… step seven?
+
+11
+00:00:40,167 --> 00:00:42,792
+The recipe says to put the cake in the oven.
+
+12
+00:00:42,833 --> 00:00:45,875
+But you haven’t even mixed the ingredients yet.
+
+13
+00:00:45,917 --> 00:00:48,958
+Well, your cells follow recipes too.
+
+14
+00:00:49,000 --> 00:00:53,333
+Think of your DNA as a cookbook, and each gene as a recipe.
+
+15
+00:00:53,375 --> 00:00:55,333
+There’s even one for insulin.
+
+16
+00:00:55,375 --> 00:00:58,292
+To use it, a cell makes a working copy.
+
+17
+00:00:58,333 --> 00:01:01,167
+That copy is called RNA.
+
+18
+00:01:01,208 --> 00:01:07,125
+In the lung cell data, some RNA messages jumped ahead just like that recipe.
+
+19
+00:01:07,167 --> 00:01:09,500
+And the gaps had something in common.
+
+20
+00:01:09,542 --> 00:01:16,042
+They began and ended at places where a cell’s virus-fighting scissors can cut RNA.
+
+21
+00:01:16,083 --> 00:01:19,583
+What if the cell put the two outer pieces back together,
+
+22
+00:01:19,625 --> 00:01:22,000
+leaving out the part in the middle?
+
+23
+00:01:22,042 --> 00:01:24,125
+See where the two ends meet?
+
+24
+00:01:24,167 --> 00:01:26,500
+We call that a join.
+
+25
+00:01:26,542 --> 00:01:31,500
+Claude and Anthropic scientists saw joins in the RNA itself.
+
+26
+00:01:31,542 --> 00:01:36,042
+They also found signs that the cells might be reading across some of those joins
+
+27
+00:01:36,083 --> 00:01:37,917
+to make proteins.
+
+28
+00:01:37,958 --> 00:01:41,625
+That finding in lung cells prompted us at OpenIslet
+
+29
+00:01:41,667 --> 00:01:45,125
+to look at earlier research on type 1 diabetes.
+
+30
+00:01:45,167 --> 00:01:49,042
+Could something similar happen in the cells that make insulin?
+
+31
+00:01:49,083 --> 00:01:51,625
+Meet the cells that use that recipe.
+
+32
+00:01:51,667 --> 00:01:55,333
+They’re called beta cells, and they live in your pancreas.
+
+33
+00:01:55,375 --> 00:02:00,917
+They make insulin, which helps sugar move from your blood into your cells for energy.
+
+34
+00:02:00,958 --> 00:02:04,542
+Your immune system usually protects you from germs.
+
+35
+00:02:04,583 --> 00:02:09,500
+In type 1 diabetes, it attacks your own beta cells by mistake.
+
+36
+00:02:09,542 --> 00:02:13,417
+Over time, that leaves you with too little insulin.
+
+37
+00:02:13,458 --> 00:02:17,917
+So how does an immune cell tell what’s going on inside another cell?
+
+38
+00:02:17,958 --> 00:02:20,125
+Look closely at the surface.
+
+39
+00:02:20,167 --> 00:02:21,792
+See those little beads?
+
+40
+00:02:21,833 --> 00:02:25,833
+They represent a tiny piece of protein, called a fragment.
+
+41
+00:02:25,875 --> 00:02:29,750
+Immune cells can read those fragments like little signs.
+
+42
+00:02:29,792 --> 00:02:34,125
+As we read through those earlier studies, two results stood out.
+
+43
+00:02:34,167 --> 00:02:39,583
+Some viral infections had been linked to signs of an immune attack on beta cells.
+
+44
+00:02:39,625 --> 00:02:44,500
+In a separate study, immune cells recognised an unusual protein fragment
+
+45
+00:02:44,542 --> 00:02:46,792
+made from the insulin gene.
+
+46
+00:02:46,833 --> 00:02:52,667
+We then found a study of human islets, tiny groups of cells in the pancreas.
+
+47
+00:02:52,708 --> 00:02:57,292
+The researchers who carried out this study took samples from four donors.
+
+48
+00:02:57,333 --> 00:03:01,750
+They exposed some samples to a virus called Coxsackie B3
+
+49
+00:03:01,792 --> 00:03:05,667
+and looked at which genes became more or less active.
+
+50
+00:03:05,708 --> 00:03:09,417
+We went back to their public data with a different question.
+
+51
+00:03:09,458 --> 00:03:13,375
+Could we find a missing step in a copy of the insulin message,
+
+52
+00:03:13,417 --> 00:03:18,625
+just as Claude and Anthropic scientists had in the lung cells they examined?
+
+53
+00:03:18,667 --> 00:03:20,167
+We could.
+
+54
+00:03:20,208 --> 00:03:23,000
+And that brings us to our first finding.
+
+55
+00:03:23,042 --> 00:03:27,042
+We noticed a pattern. The gaps started in two places
+
+56
+00:03:27,083 --> 00:03:29,292
+and ended in three.
+
+57
+00:03:29,333 --> 00:03:32,292
+How many ways could those ends meet?
+
+58
+00:03:32,333 --> 00:03:36,292
+From A, you can go to one, two, or three.
+
+59
+00:03:36,333 --> 00:03:39,500
+From B, you have the same three choices.
+
+60
+00:03:39,542 --> 00:03:42,625
+That gives us six possible joins.
+
+61
+00:03:42,667 --> 00:03:47,458
+How many did we actually find across the samples exposed to the virus?
+
+62
+00:03:47,500 --> 00:03:49,625
+One or two?
+
+63
+00:03:49,667 --> 00:03:51,250
+All six.
+
+64
+00:03:51,292 --> 00:03:55,667
+Every combination in that pattern turned up in the data.
+
+65
+00:03:55,708 --> 00:04:00,833
+Four of those joins appeared in beta cells with a strong sign of the virus.
+
+66
+00:04:00,875 --> 00:04:06,667
+We checked a catalogue of over 670,000 human RNA messages.
+
+67
+00:04:06,708 --> 00:04:09,292
+None matched those joins.
+
+68
+00:04:09,333 --> 00:04:11,250
+Why is that encouraging?
+
+69
+00:04:11,292 --> 00:04:15,375
+The catalogue contains the instructions on both sides of each gap,
+
+70
+00:04:15,417 --> 00:04:17,667
+with the middle still in place.
+
+71
+00:04:17,708 --> 00:04:22,167
+In our copies, those same two sides sit right next to each other.
+
+72
+00:04:22,208 --> 00:04:27,708
+We may have spotted a form of the insulin message that hasn’t been described before.
+
+73
+00:04:27,750 --> 00:04:31,417
+Were gaps more common after exposure to the virus?
+
+74
+00:04:31,458 --> 00:04:35,167
+For our second finding, we looked across many genes.
+
+75
+00:04:35,208 --> 00:04:41,125
+For one donor, we compared beta cells exposed to the virus with cells given water.
+
+76
+00:04:41,167 --> 00:04:44,917
+We allowed for how much RNA we’d read in each group.
+
+77
+00:04:44,958 --> 00:04:46,917
+The gaps were rare.
+
+78
+00:04:46,958 --> 00:04:53,000
+But after a day with the virus, the rate was nearly five times as high.
+
+79
+00:04:53,042 --> 00:04:55,083
+What about the other donors?
+
+80
+00:04:55,125 --> 00:04:59,417
+This time we looked only at samples exposed to the virus.
+
+81
+00:04:59,458 --> 00:05:05,125
+In three of the four donors, gaps were more common in beta cells with a strong viral signal
+
+82
+00:05:05,167 --> 00:05:08,000
+than in cells with no signal we could detect.
+
+83
+00:05:08,042 --> 00:05:12,750
+For donor two, we found no gaps of this kind in either group.
+
+84
+00:05:12,792 --> 00:05:14,375
+Why might that be?
+
+85
+00:05:14,417 --> 00:05:18,375
+People’s cells may respond differently to the same virus.
+
+86
+00:05:18,417 --> 00:05:21,833
+Or we may simply have missed some rare gaps.
+
+87
+00:05:21,875 --> 00:05:27,667
+Among cells with a strong viral signal, we had about 70 times as much RNA data
+
+88
+00:05:27,708 --> 00:05:30,750
+from donor four as we did from donor two.
+
+89
+00:05:30,792 --> 00:05:35,542
+With so little to go on, a rare gap is easy to miss.
+
+90
+00:05:35,583 --> 00:05:39,875
+Now, here’s why a gap in the insulin recipe could matter.
+
+91
+00:05:39,917 --> 00:05:42,792
+Imagine reading right across this join.
+
+92
+00:05:42,833 --> 00:05:47,875
+Two sets of instructions that used to be far apart now sit side by side.
+
+93
+00:05:47,917 --> 00:05:52,625
+Could that make a piece of protein the immune system hasn’t seen before?
+
+94
+00:05:52,667 --> 00:05:58,333
+Our third finding is a shortlist of tiny protein pieces, called peptides.
+
+95
+00:05:58,375 --> 00:06:01,833
+We used a computer to predict which of these pieces
+
+96
+00:06:01,875 --> 00:06:04,667
+a beta cell might show the immune system.
+
+97
+00:06:04,708 --> 00:06:07,417
+We narrowed it down to 16.
+
+98
+00:06:07,458 --> 00:06:10,375
+Six of them stretch right across a join.
+
+99
+00:06:10,417 --> 00:06:13,708
+Each has a little bit from either side.
+
+100
+00:06:13,750 --> 00:06:16,542
+Were those pieces already on record?
+
+101
+00:06:16,583 --> 00:06:21,708
+We checked their names against nearly 3 million entries in an immune database.
+
+102
+00:06:21,750 --> 00:06:24,292
+We found no exact matches.
+
+103
+00:06:24,333 --> 00:06:30,708
+The exciting part is that researchers now have 16 specific predictions to test.
+
+104
+00:06:30,750 --> 00:06:34,458
+First, we need to know where those gaps came from.
+
+105
+00:06:34,500 --> 00:06:37,625
+We read copies of the RNA made in the lab.
+
+106
+00:06:37,667 --> 00:06:42,583
+If a copier skips a line, the original recipe could still be complete.
+
+107
+00:06:42,625 --> 00:06:46,375
+We saw a gap in an insulin copy from a water sample,
+
+108
+00:06:46,417 --> 00:06:50,375
+and another in a sample given something that mimics a virus.
+
+109
+00:06:50,417 --> 00:06:54,292
+So a gap alone can’t tell us what caused it.
+
+110
+00:06:54,333 --> 00:06:59,958
+So, are the gaps there in the original messages inside living beta cells?
+
+111
+00:07:00,000 --> 00:07:03,958
+And do those cells display any of the pieces we predicted?
+
+112
+00:07:04,000 --> 00:07:08,667
+These are the questions we think researchers should investigate in the lab.
+
+113
+00:07:08,708 --> 00:07:13,500
+Claude Conjecture 26 led us from lung cells to the pancreas.
+
+114
+00:07:13,542 --> 00:07:17,583
+There, we made three potentially new findings.
+
+115
+00:07:17,625 --> 00:07:21,542
+Six joins in a pattern in copies of the insulin message.
+
+116
+00:07:21,583 --> 00:07:25,750
+A gap rate 4.8 times as high after virus exposure
+
+117
+00:07:25,792 --> 00:07:30,292
+as in water, across many genes in one donor’s beta cells.
+
+118
+00:07:30,333 --> 00:07:34,792
+And a shortlist of 16 predicted peptides.
+
+119
+00:07:34,833 --> 00:07:39,292
+We started with a question about a virus and type 1 diabetes.
+
+120
+00:07:39,333 --> 00:07:42,417
+Now we have something specific to look for.
+
+121
+00:07:42,458 --> 00:07:45,833
+Could one of those 16 tiny pieces help explain
+
+122
+00:07:45,875 --> 00:07:49,500
+why the immune system turns on beta cells?
+
+123
+00:07:49,542 --> 00:07:51,500
+Let’s find out.
+

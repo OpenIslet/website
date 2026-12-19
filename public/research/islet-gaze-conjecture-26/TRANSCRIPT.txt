@@ -1,0 +1,60 @@
+Could a common virus change how our immune system sees the cells that make insulin? For us at OpenIslet, that question began with Claude Conjecture 26. Following it led us to three potentially new findings in the search for a link between viruses and type 1 diabetes.
+
+Our starting point might surprise you. It was a study of human lung cells. Claude and Anthropic scientists had noticed something unusual in the instructions inside those cells.
+
+Imagine you’re following a recipe for a cake. You read step one, step two, then… step seven? The recipe says to put the cake in the oven. But you haven’t even mixed the ingredients yet.
+
+Well, your cells follow recipes too. Think of your DNA as a cookbook, and each gene as a recipe. There’s even one for insulin. To use it, a cell makes a working copy. That copy is called RNA.
+
+In the lung cell data, some RNA messages jumped ahead just like that recipe. And the gaps had something in common. They began and ended at places where a cell’s virus-fighting scissors can cut RNA.
+
+What if the cell put the two outer pieces back together, leaving out the part in the middle? See where the two ends meet? We call that a join.
+
+Claude and Anthropic scientists saw joins in the RNA itself. They also found signs that the cells might be reading across some of those joins to make proteins.
+
+That finding in lung cells prompted us at OpenIslet to look at earlier research on type 1 diabetes. Could something similar happen in the cells that make insulin?
+
+Meet the cells that use that recipe. They’re called beta cells, and they live in your pancreas. They make insulin, which helps sugar move from your blood into your cells for energy.
+
+Your immune system usually protects you from germs. In type 1 diabetes, it attacks your own beta cells by mistake. Over time, that leaves you with too little insulin.
+
+So how does an immune cell tell what’s going on inside another cell? Look closely at the surface. See those little beads? They represent a tiny piece of protein, called a fragment. Immune cells can read those fragments like little signs.
+
+As we read through those earlier studies, two results stood out. Some viral infections had been linked to signs of an immune attack on beta cells. In a separate study, immune cells recognised an unusual protein fragment made from the insulin gene.
+
+We then found a study of human islets, tiny groups of cells in the pancreas. The researchers who carried out this study took samples from four donors. They exposed some samples to a virus called Coxsackie B3 and looked at which genes became more or less active.
+
+We went back to their public data with a different question. Could we find a missing step in a copy of the insulin message, just as Claude and Anthropic scientists had in the lung cells they examined?
+
+We could. And that brings us to our first finding. We noticed a pattern. The gaps started in two places and ended in three.
+
+How many ways could those ends meet? From A, you can go to one, two, or three. From B, you have the same three choices. That gives us six possible joins.
+
+How many did we actually find across the samples exposed to the virus? One or two? All six. Every combination in that pattern turned up in the data.
+
+Four of those joins appeared in beta cells with a strong sign of the virus. We checked a catalogue of over 670,000 human RNA messages. None matched those joins.
+
+Why is that encouraging? The catalogue contains the instructions on both sides of each gap, with the middle still in place. In our copies, those same two sides sit right next to each other. We may have spotted a form of the insulin message that hasn’t been described before.
+
+Were gaps more common after exposure to the virus? For our second finding, we looked across many genes. For one donor, we compared beta cells exposed to the virus with cells given water. We allowed for how much RNA we’d read in each group. The gaps were rare. But after a day with the virus, the rate was nearly five times as high.
+
+What about the other donors? This time we looked only at samples exposed to the virus. In three of the four donors, gaps were more common in beta cells with a strong viral signal than in cells with no signal we could detect. For donor two, we found no gaps of this kind in either group.
+
+Why might that be? People’s cells may respond differently to the same virus. Or we may simply have missed some rare gaps. Among cells with a strong viral signal, we had about 70 times as much RNA data from donor four as we did from donor two. With so little to go on, a rare gap is easy to miss.
+
+Now, here’s why a gap in the insulin recipe could matter. Imagine reading right across this join. Two sets of instructions that used to be far apart now sit side by side. Could that make a piece of protein the immune system hasn’t seen before?
+
+Our third finding is a shortlist of tiny protein pieces, called peptides. We used a computer to predict which of these pieces a beta cell might show the immune system. We narrowed it down to 16. Six of them stretch right across a join. Each has a little bit from either side.
+
+Were those pieces already on record? We checked their names against nearly 3 million entries in an immune database. We found no exact matches. The exciting part is that researchers now have 16 specific predictions to test.
+
+First, we need to know where those gaps came from. We read copies of the RNA made in the lab. If a copier skips a line, the original recipe could still be complete.
+
+We saw a gap in an insulin copy from a water sample, and another in a sample given something that mimics a virus. So a gap alone can’t tell us what caused it.
+
+So, are the gaps there in the original messages inside living beta cells? And do those cells display any of the pieces we predicted? These are the questions we think researchers should investigate in the lab.
+
+Claude Conjecture 26 led us from lung cells to the pancreas. There, we made three potentially new findings. Six joins in a pattern in copies of the insulin message. A gap rate 4.8 times as high after virus exposure as in water, across many genes in one donor’s beta cells. And a shortlist of 16 predicted peptides.
+
+We started with a question about a virus and type 1 diabetes. Now we have something specific to look for. Could one of those 16 tiny pieces help explain why the immune system turns on beta cells? Let’s find out.
+

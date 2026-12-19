@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title3 desc3">
+<title id="title3">Coding gaps per million sampled panel tags</title>
+<desc id="desc3">Donor 4 study beta cells had a 4.84-fold 24-hour CVB3 to water rate ratio and a 6.76-fold ratio using overlapping equal-byte prefixes. Within exposed cells the high-marker rate exceeded zero-marker in donors 1, 3 and 4. Donor 2 had no target events. All matched weighted events came from donor 4.</desc>
+<rect x="0" y="0" width="1200" height="800" rx="0" fill="#ffffff"/>
+<text x="28" y="50" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#0b1b26">Coding gaps per million sampled panel tags</text>
+<text x="1172" y="47" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#2a3fd6">FIGURE  03</text>
+<path d="M28 73 L1172 73" stroke="#0b1b26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="108" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#42596a">GSE274264 · Published beta cells · UU/UA-flanked gaps across panel genes · Counts in parentheses</text>
+<text x="28" y="147" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#0b1b26">A Donor 4 by treatment, without a viral marker filter</text>
+<circle cx="805" cy="140" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="822" y="147" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#2a3fd6">280/320 MiB</text>
+<text x="940" y="185" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#42596a">Rate   (events)</text>
+<rect x="1023" y="133" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="1026.5" y="136.5" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1047" y="147" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#00736d">220 MiB</text>
+<text x="1165" y="185" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#42596a">Rate   (events)</text>
+<text x="28" y="185" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#42596a">Treatment</text>
+<text x="196.0" y="185" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">0</text>
+<path d="M196.0 195 L196.0 347" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="289.8" y="185" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">5</text>
+<path d="M289.8 195 L289.8 347" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="383.6" y="185" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">10</text>
+<path d="M383.6 195 L383.6 347" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="477.4" y="185" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">15</text>
+<path d="M477.4 195 L477.4 347" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="571.2" y="185" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">20</text>
+<path d="M571.2 195 L571.2 347" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="665.0" y="185" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">25</text>
+<path d="M665.0 195 L665.0 347" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="221.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">Water</text>
+<path d="M196 214.0 L665 214.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="286.48" cy="205.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="221.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">4.82</text>
+<text x="933" y="221.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(4)</text>
+<path d="M766 233.0 L938 233.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="246.528" y="215.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="250.028" y="219.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="221.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">3.07</text>
+<text x="1158" y="221.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(2)</text>
+<path d="M991 233.0 L1163 233.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="259.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">Poly(I:C)</text>
+<path d="M196 252.0 L665 252.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="261.037" cy="243.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="259.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">3.47</text>
+<text x="933" y="259.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(2)</text>
+<path d="M766 271.0 L938 271.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="271.886" y="253.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="275.386" y="257.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="259.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">4.42</text>
+<text x="1158" y="259.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(2)</text>
+<path d="M991 271.0 L1163 271.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="297.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">CVB3 24 h</text>
+<path d="M196 290.0 L665 290.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="633.535" cy="281.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="297.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">23.32</text>
+<text x="933" y="297.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(18)</text>
+<path d="M766 309.0 L938 309.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="578.171" y="291.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="581.671" y="295.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="297.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">20.74</text>
+<text x="1158" y="297.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(11)</text>
+<path d="M991 309.0 L1163 309.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="335.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">CVB3 48 h</text>
+<path d="M196 328.0 L665 328.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="455.715" cy="319.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="335.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">13.84</text>
+<text x="933" y="335.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(13)</text>
+<rect x="421.323" y="329.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="424.823" y="333.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="335.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">12.38</text>
+<text x="1158" y="335.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(8)</text>
+<text x="28" y="377" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0b1b26">CVB3 24 h vs water</text>
+<text x="248" y="377" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2a3fd6">4.84×</text>
+<text x="320" y="377" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">at 320 vs 280 MiB,</text>
+<text x="512" y="377" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#00736d">6.76×</text>
+<text x="585" y="377" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">at 220 MiB each. These samples overlap.</text>
+<path d="M28 398 L1172 398" stroke="#0b1b26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="433" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#0b1b26">B CVB3-exposed cells with ≥100 panel tags per cell</text>
+<circle cx="805" cy="426" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="822" y="433" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#2a3fd6">High</text>
+<text x="940" y="471" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#42596a">Rate   (events)</text>
+<rect x="1023" y="419" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="1026.5" y="422.5" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1047" y="433" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#00736d">Zero</text>
+<text x="1165" y="471" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#42596a">Rate   (events)</text>
+<text x="28" y="471" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#42596a">Donors</text>
+<text x="196.0" y="471" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">0</text>
+<path d="M196.0 481 L196.0 697" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="274.167" y="471" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">100</text>
+<path d="M274.167 481 L274.167 697" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="352.333" y="471" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">200</text>
+<path d="M352.333 481 L352.333 697" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="430.5" y="471" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">300</text>
+<path d="M430.5 481 L430.5 697" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="508.667" y="471" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">400</text>
+<path d="M508.667 481 L508.667 697" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="586.833" y="471" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">500</text>
+<path d="M586.833 481 L586.833 697" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="665.0" y="471" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">600</text>
+<path d="M665.0 481 L665.0 697" stroke="#cbd6de" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="506.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">1</text>
+<path d="M196 499.0 L665 499.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="611.338" cy="490.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="506.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">531.35</text>
+<text x="933" y="506.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(2)</text>
+<path d="M766 517.0 L938 517.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="189.0" y="500.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="192.5" y="504.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="506.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">0.00</text>
+<text x="1158" y="506.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(0)</text>
+<path d="M991 517.0 L1163 517.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="542.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">2</text>
+<path d="M196 535.0 L665 535.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="196.0" cy="526.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="542.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">0.00</text>
+<text x="933" y="542.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(0)</text>
+<path d="M766 553.0 L938 553.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="189.0" y="536.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="192.5" y="540.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="542.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">0.00</text>
+<text x="1158" y="542.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(0)</text>
+<path d="M991 553.0 L1163 553.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="578.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">3</text>
+<path d="M196 571.0 L665 571.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="610.018" cy="562.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="578.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">529.66</text>
+<text x="933" y="578.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(2)</text>
+<path d="M766 589.0 L938 589.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="210.214" y="572.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="213.714" y="576.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="578.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">27.14</text>
+<text x="1158" y="578.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(1)</text>
+<path d="M991 589.0 L1163 589.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="614.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">4</text>
+<path d="M196 607.0 L665 607.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="264.914" cy="598.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="614.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">88.16</text>
+<text x="933" y="614.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(16)</text>
+<path d="M766 625.0 L938 625.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="192.258" y="608.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="195.758" y="612.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="614.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">4.17</text>
+<text x="1158" y="614.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(4)</text>
+<path d="M991 625.0 L1163 625.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="650.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">1–3 pooled</text>
+<path d="M196 643.0 L665 643.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="504.198" cy="634.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="650.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">394.28</text>
+<text x="933" y="650.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(4)</text>
+<path d="M766 661.0 L938 661.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="198.451" y="644.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="201.951" y="648.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="650.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">12.09</text>
+<text x="1158" y="650.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(1)</text>
+<path d="M991 661.0 L1163 661.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="686.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">1–4 pooled</text>
+<path d="M196 679.0 L665 679.0" stroke="#cbd6de" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="277.583" cy="670.5" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="869" y="686.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#2a3fd6">104.37</text>
+<text x="933" y="686.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(20)</text>
+<rect x="192.749" y="680.5" width="14" height="14" rx="1" fill="#00736d"/>
+<rect x="196.249" y="684.0" width="7" height="7" rx="0" fill="#ffffff"/>
+<text x="1094" y="686.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#00736d">4.80</text>
+<text x="1158" y="686.0" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">(5)</text>
+<text x="28" y="725" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">High = ≥3 tags with an exact 51-base viral or reporter match. Zero = none detected. Scales differ.</text>
+<rect x="26" y="744" width="1148" height="46" rx="3" fill="#edf0ff"/>
+<text x="39" y="774" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2a3fd6">Exact depth matching</text>
+<text x="272" y="774" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#0b1b26">9 vs 1 weighted events, all from Donor 4 · 91,023 tags per group pooled · no 100-tag filter</text>
+</svg>

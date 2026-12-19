@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { papers } from '../data/research';
 import { stamp, purpose, status, limit, collections, countNote, sections, urlFor } from '../data/projectFacts';
 
 export const GET: APIRoute = () => {
@@ -13,6 +14,9 @@ export const GET: APIRoute = () => {
       '## ' + s.heading, ...s.paragraphs,
       s.links.map(l => `- [${l.title}](${urlFor(l.href)})`).join('\n'),
     ]),
+    '## OpenIslet research papers',
+    `[Research index](${urlFor('/research')})`,
+    ...papers.map(p => `- [${p.id} · ${p.title}](${urlFor(p.href)}) — ${p.date} · ${p.status}. ${p.summary} ${p.doi ? 'https://doi.org/' + p.doi : 'Zenodo DOI pending.'}`),
     '## Further reading',
     `- [Dated project facts](${urlFor('/facts')})\n- [Full starter pack](${urlFor('/openislet-starter-pack.md')})`,
   ].join('\n\n') + '\n';

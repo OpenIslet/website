@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title1 desc1">
+<title id="title1">Where did the gap in the insulin copy arise?</title>
+<desc id="desc1">Two possible origins for the same cDNA gap are an earlier change to cellular RNA or a copying error. The proposed enzymatic pathway and HLA class I display remain unverified.</desc>
+<rect x="0" y="0" width="1200" height="800" rx="0" fill="#ffffff"/>
+<text x="28" y="50" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#0b1b26">Where did the gap in the insulin copy arise?</text>
+<text x="1172" y="47" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#2a3fd6">FIGURE  01</text>
+<path d="M28 73 L1172 73" stroke="#0b1b26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="116" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#0b1b26">A missing line in a recipe</text>
+<text x="497" y="116" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" fill="#0b1b26">Two explanations for the same read</text>
+<path d="M457 104 L457 496" stroke="#cbd6de" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M58 151 h102 l30 30 v121 h-132 Z" stroke="#42596a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="#ffffff"/>
+<path d="M160 151 v30 h30" stroke="#42596a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#f1f5f8"/>
+<circle cx="84" cy="195" r="12" fill="#00736d" stroke="none" stroke-width="0"/>
+<text x="84" y="201" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#ffffff">1</text>
+<path d="M107 195 L170 195" stroke="#00736d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="84" cy="229" r="12" fill="#925100" stroke="none" stroke-width="0"/>
+<text x="84" y="235" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#ffffff">2</text>
+<path d="M107 229 L155 229" stroke="#925100" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="84" cy="263" r="12" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="84" y="269" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#ffffff">3</text>
+<path d="M107 263 L170 263" stroke="#2a3fd6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M278 151 h102 l30 30 v121 h-132 Z" stroke="#42596a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="#ffffff"/>
+<path d="M380 151 v30 h30" stroke="#42596a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="#f1f5f8"/>
+<circle cx="304" cy="195" r="12" fill="#00736d" stroke="none" stroke-width="0"/>
+<text x="304" y="201" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#ffffff">1</text>
+<path d="M327 195 L390 195" stroke="#00736d" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="304" cy="229" r="12" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<text x="304" y="235" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="#ffffff">3</text>
+<path d="M327 229 L390 229" stroke="#2a3fd6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="234" y="234" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#42596a">vs</text>
+<text x="124" y="337" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0b1b26">Cookbook</text>
+<text x="344" y="337" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0b1b26">Copy</text>
+<text x="32" y="388" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#42596a">A copied recipe skips step 2.</text>
+<text x="32" y="420" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#42596a">Was the line already missing on</text>
+<text x="32" y="452" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#42596a">the page the cook used, or did</text>
+<text x="32" y="484" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="400" fill="#42596a">the copier skip it?</text>
+<text x="497" y="162" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#00736d">Inside the cell</text>
+<text x="497" y="192" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#42596a">The RNA already has a gap when copied.</text>
+<text x="497" y="239" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#42596a">RNA</text>
+<rect x="561" y="218" width="85" height="27" rx="2" fill="#00736d"/>
+<rect x="649" y="218" width="85" height="27" rx="2" fill="#2a3fd6"/>
+<path d="M818 231 L872 231" stroke="#42596a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M863 224 l9 7 l-9 7" stroke="#42596a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="898" y="218" width="85" height="27" rx="2" fill="#00736d"/>
+<rect x="986" y="218" width="85" height="27" rx="2" fill="#2a3fd6"/>
+<text x="1086" y="239" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#42596a">cDNA</text>
+<text x="497" y="305" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#925100">During copying</text>
+<text x="497" y="335" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#42596a">Reverse transcription skips part of the RNA.</text>
+<text x="497" y="382" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#42596a">RNA</text>
+<rect x="561" y="361" width="85" height="27" rx="2" fill="#00736d"/>
+<rect x="649" y="361" width="64" height="27" rx="2" fill="#cc8d37"/>
+<rect x="716" y="361" width="85" height="27" rx="2" fill="#2a3fd6"/>
+<path d="M818 374 L872 374" stroke="#42596a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M863 367 l9 7 l-9 7" stroke="#42596a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="898" y="361" width="85" height="27" rx="2" fill="#00736d"/>
+<rect x="986" y="361" width="85" height="27" rx="2" fill="#2a3fd6"/>
+<text x="1086" y="382" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#42596a">cDNA</text>
+<rect x="490" y="416" width="682" height="86" rx="4" fill="#edf0ff"/>
+<text x="510" y="450" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#2a3fd6">Observed in cDNA reads</text>
+<text x="510" y="482" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="400" fill="#0b1b26">The read alone cannot tell these routes apart.</text>
+<path d="M28 540 L1172 540" stroke="#0b1b26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="582" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#0b1b26">One proposed cellular pathway</text>
+<text x="1172" y="580" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#925100">Hypothesis only</text>
+<path d="M191 649 L231 649" stroke="#42596a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path d="M222 642 l9 7 l-9 7" stroke="#42596a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="116" y="640" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">Double-stranded</text>
+<text x="116" y="668" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">RNA</text>
+<path d="M385 649 L425 649" stroke="#42596a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path d="M416 642 l9 7 l-9 7" stroke="#42596a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="310" y="640" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">OAS1</text>
+<text x="310" y="668" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">signalling</text>
+<path d="M579 649 L619 649" stroke="#42596a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path d="M610 642 l9 7 l-9 7" stroke="#42596a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="504" y="640" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">RNase L cuts</text>
+<text x="504" y="668" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">at UU or UA</text>
+<path d="M773 649 L813 649" stroke="#42596a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path d="M804 642 l9 7 l-9 7" stroke="#42596a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="698" y="640" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">RTCB rejoins</text>
+<text x="698" y="668" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">the RNA</text>
+<path d="M967 649 L1007 649" stroke="#42596a" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="6 6"/>
+<path d="M998 642 l9 7 l-9 7" stroke="#42596a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="892" y="640" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">INS frameshift</text>
+<text x="892" y="668" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">or stop loss</text>
+<text x="1086" y="640" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">HLA class I</text>
+<text x="1086" y="668" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">display</text>
+<path d="M28 710 L1172 710" stroke="#cbd6de" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="754" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#42596a">The reads cannot identify an enzyme or establish that cells made or displayed an altered peptide.</text>
+</svg>

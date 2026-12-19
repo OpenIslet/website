@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title2 desc2">
+<title id="title2">Seven gaps mapped to human preproinsulin</title>
+<desc id="desc2">The INS coding interval is [59, 392) in zero-based cDNA coordinates. Coloured line lengths show the deleted spans at a larger scale. Two of the seven joins also occur in controls. Six predicted nine-residue peptides cross a join.</desc>
+<rect x="0" y="0" width="1200" height="800" rx="0" fill="#ffffff"/>
+<text x="28" y="50" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#0b1b26">Seven gaps mapped to human preproinsulin</text>
+<text x="1172" y="47" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#2a3fd6">FIGURE  02</text>
+<path d="M28 73 L1172 73" stroke="#0b1b26" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="111" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0b1b26">INS   /   ENST00000381330.5</text>
+<text x="1172" y="111" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">Zero-based cDNA positions · [start, end) excludes the end</text>
+<rect x="42.0" y="136" width="236.757" height="44" rx="0" fill="#42596a"/>
+<text x="160.378" y="166" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">Signal peptide</text>
+<rect x="278.757" y="136" width="295.946" height="44" rx="0" fill="#2a3fd6"/>
+<text x="426.73" y="166" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">B chain</text>
+<rect x="574.703" y="136" width="19.73" height="44" rx="0" fill="#bdc9d1"/>
+<rect x="594.432" y="136" width="305.811" height="44" rx="0" fill="#00736d"/>
+<text x="747.338" y="166" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">C-peptide</text>
+<rect x="900.243" y="136" width="19.73" height="44" rx="0" fill="#bdc9d1"/>
+<rect x="919.973" y="136" width="207.162" height="44" rx="0" fill="#2a3fd6"/>
+<text x="1023.554" y="166" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#ffffff">A chain</text>
+<rect x="1127.135" y="136" width="9.865" height="44" rx="0" fill="#925100"/>
+<path d="M42.0 182 L42.0 196" stroke="#42596a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="42.0" y="219" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">59</text>
+<path d="M278.757 182 L278.757 196" stroke="#42596a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="278.757" y="219" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">131</text>
+<path d="M574.703 182 L559.703 196" stroke="#42596a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="559.703" y="219" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">221</text>
+<path d="M594.432 182 L609.432 196" stroke="#42596a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="609.432" y="219" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">227</text>
+<path d="M900.243 182 L885.243 196" stroke="#42596a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="885.243" y="219" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">320</text>
+<path d="M919.973 182 L934.973 196" stroke="#42596a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="934.973" y="219" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">326</text>
+<path d="M1127.135 182 L1112.135 196" stroke="#42596a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="1112.135" y="219" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">389</text>
+<path d="M1137.0 182 L1152.0 196" stroke="#42596a" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="1152.0" y="219" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">392</text>
+<rect x="30" y="240" width="19" height="19" rx="0" fill="#bdc9d1"/>
+<text x="61" y="257" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#42596a">Processing sites</text>
+<rect x="251" y="240" width="19" height="19" rx="0" fill="#925100"/>
+<text x="283" y="257" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#42596a">TAG stop [389, 392)</text>
+<text x="1172" y="257" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="400" fill="#42596a">Coding region [59, 392) · 110 amino acids plus stop</text>
+<path d="M28 281 L1172 281" stroke="#cbd6de" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="318" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">Gap [nt)</text>
+<text x="228" y="318" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">Deleted interval, enlarged</text>
+<text x="731" y="318" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#0b1b26">Predicted 9-mers crossing the join</text>
+<text x="228.0" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">290</text>
+<text x="317.0" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">310</text>
+<text x="406.0" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">330</text>
+<text x="495.0" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">350</text>
+<text x="584.0" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">370</text>
+<text x="673.0" y="353" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" fill="#42596a">390</text>
+<path d="M228.0 366 L228.0 406" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M317.0 366 L317.0 406" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M406.0 366 L406.0 406" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M495.0 366 L495.0 406" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M584.0 366 L584.0 406" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M673.0 366 L673.0 406" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="32" y="394" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0b1b26">[298, 348)</text>
+<path d="M263.6 386 L486.1 386" stroke="#2a3fd6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="263.6" cy="386" r="7" fill="#2a3fd6" stroke="none" stroke-width="0"/>
+<circle cx="486.1" cy="386" r="6" fill="#ffffff" stroke="#2a3fd6" stroke-width="3"/>
+<rect x="198.6" y="372" width="52" height="27" rx="0" fill="#ffffff"/>
+<text x="248.6" y="393" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#2a3fd6">50 nt</text>
+<text x="731" y="393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">SLQPFQHLL</text>
+<text x="881" y="393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">QPFQHLLPL</text>
+<text x="1031" y="393" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">FQHLLPLPA</text>
+<rect x="24" y="408" width="1150" height="40" rx="0" fill="#fff4df"/>
+<path d="M228.0 408 L228.0 448" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M317.0 408 L317.0 448" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M406.0 408 L406.0 448" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M495.0 408 L495.0 448" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M584.0 408 L584.0 448" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M673.0 408 L673.0 448" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="32" y="436" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#925100">[298, 382)</text>
+<path d="M263.6 428 L637.4 428" stroke="#925100" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="263.6" cy="428" r="7" fill="#925100" stroke="none" stroke-width="0"/>
+<circle cx="637.4" cy="428" r="6" fill="#ffffff" stroke="#925100" stroke-width="3"/>
+<rect x="198.6" y="414" width="52" height="27" rx="0" fill="#fff4df"/>
+<text x="248.6" y="435" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#925100">84 nt</text>
+<text x="731" y="435" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#42596a">—</text>
+<text x="1166" y="435" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#925100">1 Poly(I:C) read</text>
+<rect x="24" y="450" width="1150" height="40" rx="0" fill="#fff4df"/>
+<path d="M228.0 450 L228.0 490" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M317.0 450 L317.0 490" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M406.0 450 L406.0 490" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M495.0 450 L495.0 490" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M584.0 450 L584.0 490" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M673.0 450 L673.0 490" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="32" y="478" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#925100">[298, 391)</text>
+<path d="M263.6 470 L677.45 470" stroke="#925100" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="263.6" cy="470" r="7" fill="#925100" stroke="none" stroke-width="0"/>
+<circle cx="677.45" cy="470" r="6" fill="#ffffff" stroke="#925100" stroke-width="3"/>
+<rect x="198.6" y="456" width="52" height="27" rx="0" fill="#fff4df"/>
+<text x="248.6" y="477" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#925100">93 nt</text>
+<text x="731" y="477" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">SLQPLTQPA</text>
+<text x="1166" y="477" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#925100">1 water read</text>
+<path d="M228.0 492 L228.0 532" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M317.0 492 L317.0 532" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M406.0 492 L406.0 532" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M495.0 492 L495.0 532" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M584.0 492 L584.0 532" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M673.0 492 L673.0 532" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="32" y="520" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0b1b26">[332, 348)</text>
+<path d="M414.9 512 L486.1 512" stroke="#00736d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="414.9" cy="512" r="7" fill="#00736d" stroke="none" stroke-width="0"/>
+<circle cx="486.1" cy="512" r="6" fill="#ffffff" stroke="#00736d" stroke-width="3"/>
+<rect x="349.9" y="498" width="52" height="27" rx="0" fill="#ffffff"/>
+<text x="399.9" y="519" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#00736d">16 nt</text>
+<text x="731" y="519" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">QKRGIPASA</text>
+<path d="M228.0 534 L228.0 574" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M317.0 534 L317.0 574" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M406.0 534 L406.0 574" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M495.0 534 L495.0 574" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M584.0 534 L584.0 574" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M673.0 534 L673.0 574" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="32" y="562" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0b1b26">[332, 382)</text>
+<path d="M414.9 554 L637.4 554" stroke="#00736d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="414.9" cy="554" r="7" fill="#00736d" stroke="none" stroke-width="0"/>
+<circle cx="637.4" cy="554" r="6" fill="#ffffff" stroke="#00736d" stroke-width="3"/>
+<rect x="349.9" y="540" width="52" height="27" rx="0" fill="#ffffff"/>
+<text x="399.9" y="561" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#00736d">50 nt</text>
+<text x="731" y="561" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0b1b26">LQKRGILQL</text>
+<path d="M228.0 576 L228.0 616" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M317.0 576 L317.0 616" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M406.0 576 L406.0 616" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M495.0 576 L495.0 616" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M584.0 576 L584.0 616" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M673.0 576 L673.0 616" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="32" y="604" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0b1b26">[332, 391)</text>
+<path d="M414.9 596 L677.45 596" stroke="#00736d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="414.9" cy="596" r="7" fill="#00736d" stroke="none" stroke-width="0"/>
+<circle cx="677.45" cy="596" r="6" fill="#ffffff" stroke="#00736d" stroke-width="3"/>
+<rect x="349.9" y="582" width="52" height="27" rx="0" fill="#ffffff"/>
+<text x="399.9" y="603" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#00736d">59 nt</text>
+<text x="731" y="603" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#42596a">—</text>
+<path d="M28 616 L1172 616" stroke="#42596a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-dasharray="5 6"/>
+<path d="M228.0 618 L228.0 658" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M317.0 618 L317.0 658" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M406.0 618 L406.0 658" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M495.0 618 L495.0 658" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M584.0 618 L584.0 658" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M673.0 618 L673.0 658" stroke="#cbd6de" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="32" y="646" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#0b1b26">[346, 389)</text>
+<path d="M477.2 638 L668.55 638" stroke="#42596a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<circle cx="477.2" cy="638" r="7" fill="#42596a" stroke="none" stroke-width="0"/>
+<circle cx="668.55" cy="638" r="6" fill="#ffffff" stroke="#42596a" stroke-width="3"/>
+<rect x="412.2" y="624" width="52" height="27" rx="0" fill="#ffffff"/>
+<text x="462.2" y="645" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" fill="#42596a">43 nt</text>
+<text x="731" y="645" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" fill="#42596a">—</text>
+<path d="M28 674 L1172 674" stroke="#cbd6de" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<text x="28" y="707" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">The first six joins pair two UU starts with three UA ends. The last has UA/UA only after a 2-nt shift.</text>
+<text x="28" y="741" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#925100">In Donor 4, the water read was in the study beta cells. The Poly(I:C) read was outside that subset.</text>
+<text x="28" y="775" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" fill="#42596a">The six 9-mers meet the archived EL rank threshold (≤0.5%). HLA class I display remains unverified.</text>
+</svg>

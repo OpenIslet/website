@@ -64,8 +64,13 @@ export function tidy(code: string): string {
 }
 
 // A request can still point at the earlier generation during a rollout or rollback.
+const SUPPLEMENT_GRAPH_HASHES = new Set([
+  'c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3',
+  '6e005f648124da0daa5aba0d11b12307b1b70d5793cd12f6659e1caf715d6f49',
+]);
+
 export function descriptiveSupplement(graphHash: unknown): string {
-  return graphHash === 'c16cf40c04e1c0d39fbe02aaca76fd98ebfda7a6f56ecfe9a7e187d596e1e4a3'
+  return typeof graphHash === 'string' && SUPPLEMENT_GRAPH_HASHES.has(graphHash)
     ? ', including 30 descriptive studies outside the scoring set'
     : '';
 }

@@ -1,6 +1,44 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-19",
+    "title": "Pin the held portfolio lock figure in the two-pathway verification file (IIP-0089)",
+    "summary": "Replaces a hardcoded 79.9506% value in the two-pathway Open verification record with a live cross-file read from its source file, separates it from single-design rejection figures, and records both the stricter shared-failure setting and the 80% hold without changing any published estimate.",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Replaced the hardcoded 79.9506% literal (DEC-173) with a direct cross-file read and percentage rounding check against the six-design Open source file, and added automated drift tests so any future source update is caught immediately."
+      },
+      {
+        "kind": "changed",
+        "text": "Moved the held portfolio figure into its own clearly labelled section stating both the stricter shared-failure setting (0.50) and the 80% innate-immunity hold, while keeping the legacy key as a source-pinned deprecated alias for backward compatibility."
+      }
+    ],
+    "contribution": "IIP-0089"
+  },
+  {
+    "version": "v0.8.0",
+    "date": "2026-12-19",
+    "title": "Reconcile TYK2 yield provenance and expand OQ-013 caveats (IIP-0088)",
+    "summary": "Reconciles a panel-label mismatch in Chandra 2022 between the study graph and Layer-2 model against the paper's open-access Source Data, adds stage, clone and mature-function caveats plus Idea Graveyard rule GY-011 to OQ-013, and qualifies Design B2's TYK2 P1104A rationale using Howard 2026 and Ogishi 2022.",
+    "changes": [
+      {
+        "kind": "fixed",
+        "text": "Reconciled Chandra 2022 outcome R1_0217:O4 (DEC-172) in the study graph to Fig. 2k immunostaining (-32.54%, p = 0.00469; Fig. 2i flow cytometry -26.46%, p = 0.0466) directly from the paper's open-access Source Data."
+      },
+      {
+        "kind": "changed",
+        "text": "Updated OQ-013 with the full 19% to 51% yield spread, single wild-type versus two knockout clone design, two mature-function readouts with no difference demonstrated, the favorable off-target enterochromaffin cell drop, rule GY-011, and matched TYK2 protein checks."
+      },
+      {
+        "kind": "added",
+        "text": "Cited Howard 2026 (PMID 42268925, showing modest TYK2 protein reductions for P1104A alongside no IFN-alpha signal shift in HEK293T) and Ogishi 2022 (PMID 36094518) in OQ-013 while keeping the core evidence graph unchanged at 1,289 records."
+      }
+    ],
+    "contribution": "IIP-0088"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-18",
     "title": "Primary Open Pathway (92.68% staged model — zero lifelong anti-rejection drugs) & withdrawal rules (IIP-0087)",
     "summary": "The Primary Open Pathway model considers five Open designs including held Open-G (92.68%), or four designs without Open-G (92.37%). It assumes a short course of anti-rejection (immune-calming) drugs around the time of transplant, followed by planned complete withdrawal — no lifelong anti-rejection drugs.",

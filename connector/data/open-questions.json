@@ -533,8 +533,8 @@
   {
     "id": "OQ-013",
     "title": "Is switching off TYK2 worth its cost in insulin-making cells, or does TYK2 P1104A avoid it?",
-    "plain": "In Design B1, switching off TYK2 helps against inflammatory signalling in the model, but costs about a third of the insulin-making cells while they grow. Design B2 instead tests the naturally protective TYK2 P1104A variant to spare cell yield, provided it does not create a foreign peptide on kept HLA-C.",
-    "detail": "Design B1 disrupts TYK2, where Chandra 2022 (PMID 36289205) reports about 32 per cent fewer insulin-making cells during stem-cell islet differentiation. Design B2 (evaluated in the four-hurdle assessment) instead preserves wild-type TYK2 or installs the catalytic-domain protective variant TYK2 P1104A (rs34536443; Dendrou 2016, PMID 27807284; Boisson-Dupuis 2018, PMID 30578352) to dampen type-I interferon signalling while retaining TYK2 scaffolding, gated on IIP-0017's stratified HLA-C SAPTKFLEL presentation and CD8+ T-cell hold checks (OQ-004).",
+    "plain": "In Design B1, switching off TYK2 helps against inflammatory signalling in the model, but Chandra 2022 reports about a third fewer mature insulin-making cells by immunostaining (from one wild-type line versus two knockout clones), within a 19% to 51% spread across stages and markers; the same study demonstrated no clear difference in two mature-function readouts and saw about 32% fewer unwanted enterochromaffin cells. Design B2 tests the naturally protective TYK2 P1104A variant to try to spare cell yield, though recent human variant data show it also modestly lowers TYK2 protein levels and it must not create a foreign peptide on kept HLA-C.",
+    "detail": "Design B1 disrupts TYK2, based on Chandra 2022 (PMID 36289205, PMC9606380; one non-edited wild-type HEL46.11 clone versus two exon-3 knockout clones). Chandra 2022's Results text omits inline p-values for Figs. 2h, 2i and 2k (so OpenIslet's text-extracted graph records show unavailable statistics for those panels), whereas the open-access Source Data (MOESM4_ESM.xlsx) reports stage-and-marker-specific figures and two-tailed unpaired t-test p-values across a 19% to 51% spread: Stage-5 NEUROG3+ immunohistochemistry (Fig. 2c, n = 11 images, 3 experiments) 28.81% to 15.45% (-46.37%, p = 0.00022); Stage-5 PDX1+NKX6-1+ flow cytometry (Fig. 2d, n = 5) -19 +/- 4% (p = 0.0040); Stage-6 normalized total insulin content (Fig. 2h, n = 5) -51.49% (p = 0.00087); Stage-6 beta-like cell fraction by scRNA-seq (Fig. 4e) 15% knockout vs 31.1% wild type (no p-value); Stage-7 monohormonal INS+ flow cytometry (Fig. 2i, n = 5) 29.78% to 21.90% (-26.46%, p = 0.0466; GCG+ n = 4, p = 0.546); Stage-7 INS+ immunohistochemistry (Fig. 2k quantifying Fig. 2j, n = 14 wild-type and 11 knockout images, 2 experiments) 23.73% to 16.01% (-32.54%, p = 0.00469); and off-target enterochromaffin-like SC-EC (SLC18A1+) immunohistochemistry (Fig. 2k) 9.89% to 6.75% (-31.77%, p = 0.0293, scored as favorable). Two mature-function readouts showed no clear difference demonstrated — not disproof of a functional effect — namely Stage-7 dynamic insulin secretion (Fig. 2m, n = 5, all 18 timepoints p >= 0.106, undigitized in the text record) and 2-month circulating human C-peptide in immunodeficient NSG mouse grafts (n not stated in packet). Design B2 (evaluated in the four-hurdle assessment) instead preserves wild-type TYK2 or installs the catalytic-domain protective variant TYK2 P1104A (rs34536443; Dendrou 2016, PMID 27807284; Boisson-Dupuis 2018, PMID 30578352; Ogishi 2022, PMID 36094518, a human mixed/context-dependent TYK2 record) to dampen inflammatory signalling while largely preserving TYK2 scaffolding. That scaffolding rationale is qualified by Howard 2026 (PMID 42268925, PMC13252953, Fig. 4), where P1104A showed no significant effect in an engineered HEK293T IFN-alpha deep mutational scan (FDR > 0.01) alongside modest but significant reductions in TYK2 protein abundance (~25% by Western blot in single-copy untagged HEK293T, p = 0.0202; ~10% in CRISPR endogenous homozygous P1104A Kit225 human T cells, p = 0.0464) and reduced plasma IFNAR1 and IL12RB1 levels in UK Biobank pQTLs (p < 5e-8), while remaining gated on IIP-0017's stratified HLA-C SAPTKFLEL presentation and CD8+ T-cell hold checks (OQ-004, GY-011).",
     "tests": [
       "1",
       "2A",
@@ -544,14 +544,18 @@
     "designs": [
       "B"
     ],
-    "rules": [],
+    "rules": [
+      "GY-011"
+    ],
     "pmids": [
       "36289205",
       "27807284",
-      "30578352"
+      "30578352",
+      "42268925",
+      "36094518"
     ],
-    "settle": "Compare wild-type TYK2, TYK2 knockout (B1) and TYK2 P1104A (B2) head to head in the Design B chassis for Stage-7 beta-cell yield, interferon protection and HLA-C SAPTKFLEL antigenicity.",
-    "source": "Concise specification section 4.5; OQ-004; IIP-0011 and IIP-0017",
+    "settle": "Compare wild-type TYK2, TYK2 knockout (B1) and TYK2 P1104A (B2) head to head in the Design B chassis across >= 2 independent clones per genotype (n >= 5) for Stage-7 monohormonal INS+ yield with prespecified statistical tests, interferon protection, HLA-C SAPTKFLEL antigenicity, and a matched TYK2 immunoblot on the same lysates to separate protein abundance from scaffolding retention directly.",
+    "source": "Concise specification section 4.5; OQ-004; rule GY-011; IIP-0011, IIP-0017 and IIP-0088",
     "status": "open",
     "added": "2026-10-24",
     "since": "v0.8.0"
