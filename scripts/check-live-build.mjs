@@ -208,6 +208,27 @@ if (!submit || !home || !start || !contributions || !blueprint || !pack) {
   if (contributions.includes('IIP-EXAMPLE')) problems.push('The Contributions page shows the labelled example rows. They must be off for the live site.');
 }
 
+// A direct video src overrides child sources. Static MP4s work in local preview
+// but the production static host ignores Range requests and breaks seeking.
+for (const [slug, filename, key] of [
+  ['islet-gaze-conjecture-26', 'Islet-GAZE.mp4', 'islet-gaze'],
+  ['islet-gaze-conjecture-26-follow-up', 'Islet-GAZE-002-narrated.mp4', 'islet-gaze-002'],
+]) {
+  const folder = 'research/' + slug;
+  const film = join(dist, folder, filename);
+  const player = read(folder + '/index.html')?.match(/<video\b([^>]*)>([\s\S]*?)<\/video>/i);
+  if (!existsSync(film) || !player) {
+    problems.push('Missing research film or player in ' + folder);
+    continue;
+  }
+  const hash = createHash('sha256').update(readFileSync(film)).digest('hex').slice(0, 12);
+  const sources = Array.from(player[2].matchAll(/<source\b[^>]*\ssrc="([^"]+)"/gi), match => match[1]);
+  if (/\ssrc\s*=/i.test(player[1]) || sources[0] !== '/media/' + key + '-' + hash + '.mp4'
+      || sources[1] !== '/' + folder + '/' + filename) {
+    problems.push('Expected a seekable /media/ source followed by the static fallback in ' + folder);
+  }
+}
+
 if (problems.length) {
   console.error(`NOT a live build (${dist}):\n- ${problems.join('\n- ')}`);
   process.exit(1);

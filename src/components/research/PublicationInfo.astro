@@ -12,7 +12,7 @@ const credit = p.sourceCredit;
   {p.doi ? <a class="doi" href={'https://doi.org/' + p.doi}>Zenodo · {p.doi}</a> : <span class="doi">Zenodo DOI pending</span>}
 </div>
 <slot />
-{credit && <p class="source-credit">{credit.leadIn} <a href={credit.href} rel="noreferrer" referrerpolicy="no-referrer">{credit.label}</a>.{article && credit.note && ' ' + credit.note}</p>}
+{credit && <p class="source-credit">{credit.leadIn} <a href={credit.href} rel="noreferrer" referrerpolicy="no-referrer">{credit.label}</a>{p.id==='OI-RES-002' ? <> and follows <a href="https://doi.org/10.5281/zenodo.25407666" rel="noreferrer">our first preprint</a>.</> : <>.{article && credit.note && ' ' + credit.note}</>}</p>}
 <style>
   .source-credit { margin-block:-.35rem; color:var(--body); font-size:1rem; line-height:1.5; text-wrap:pretty; }
   .source-credit a { display:inline-block; max-width:100%; color:var(--accent-dk); font-weight:600; text-decoration:underline; text-underline-offset:.15em; overflow-wrap:anywhere; }

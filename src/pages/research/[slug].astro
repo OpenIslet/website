@@ -17,7 +17,13 @@ const streamFilm = import.meta.env.PUBLIC_INDEXABLE === 'true' && p.id === 'OI-R
   && video?.file === 'Islet-GAZE.mp4'
   && createHash('sha256').update(readFileSync('public' + asset(video.file))).digest('hex')
     === '29c45cb5cdbf9f72f65b53212c0ed792e7e2a31591156fcbf8a55550341d193c';
+const followupFile = 'Islet-GAZE-002-narrated.mp4';
+const streamFollowup = import.meta.env.PUBLIC_INDEXABLE === 'true' && p.id === 'OI-RES-002'
+  && createHash('sha256').update(readFileSync('public' + asset(followupFile))).digest('hex')
+    === 'e7cc230fb18843c9b1c99773b6910e649e6aa3aca6f0b133f34f7c33c37608e5';
 const transcript = video && readFileSync('public' + asset(video.transcript), 'utf8').trim();
+const filmHeadings: Record<number, string> = {"0": "01 · The question that started it", "1": "02 · The missing step and Claude Conjecture 26", "3": "03 · The discoveries we made using real human data", "8": "04 · What the evidence suggests", "11": "05 · What this means for type 1 diabetes", "13": "06 · Targeted prevention and protecting replacement cells", "15": "07 · Three lab checks and keeping it open for humanity"};
+const followupScript = p.id === 'OI-RES-002' ? readFileSync('public' + asset('Islet-GAZE-002-narrated.txt'), 'utf8').trim().split('\n\n') : [];
 const sections = p.content.getHeadings().filter(h => h.depth === 2);
 let count = 0;
 // Markdown tables keep their native semantics. Shared site scripts add keyboard scrolling and edge fades.
@@ -27,7 +33,7 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
 }).replace(/<\/table>/g, '</table></div>').replace(/<th( |>)/g, '<th scope="col"$1');
 ---
 <Layout title={p.title} description={p.summary} current="/research">
-  <article class="paper">
+  <article class:list={["paper",{ followup: p.id === "OI-RES-002" }]}>
     <header class="paper-hero">
       <div class="container">
         <a class="back" href="/research"><span aria-hidden="true">←</span> All research</a>
@@ -73,7 +79,24 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
                 </li>)}
               </ol>
             </details>}
-          </section> : p.artwork && <img class="artwork" src={asset(p.artwork)} alt="" />}
+          </section> : p.artwork && <div class="illustration">
+              {p.id==='OI-RES-002' ? <>
+              <video class="artwork" controls playsinline preload="none" aria-label="What's missing from the insulin recipe? Narrated film with open captions" poster={asset(p.artwork)}>
+                {streamFollowup && <source src="/media/islet-gaze-002-e7cc230fb188.mp4" type="video/mp4" />}
+                <source src={asset(followupFile)} type="video/mp4" />
+                <a href={asset(followupFile)}>Open the narrated film</a>
+              </video>
+              <div class="film-legend"><span>9:56 · Narrated with captions</span>
+                <details><summary>Read transcript</summary>
+                <section tabindex="0" aria-label="Film transcript">{followupScript.map((para,i)=><>{filmHeadings[i] && <h3>{filmHeadings[i]}</h3>}<p>{para}</p></>)}</section></details>
+              </div></> : <img class="artwork" src={asset(p.artwork)} alt="" />}
+              {p.id==='OI-RES-002' && <nav hidden data-chapter-bar aria-label="Skip to a film chapter" class="film-links">
+                {[[0, "0:00", "The question"], [43.25, "0:43", "The recipe"], [105.3, "1:45", "What we found"], [272.3, "4:32", "The evidence"], [338.0, "5:38", "Type 1 diabetes"], [438.7, "7:18", "Prevention"], [515.8, "8:35", "Three checks"]].map(([time,label,title])=><button type="button" data-start={time} aria-label={'Play '+title+' at '+label}><span class="mono">{label}</span> {title}</button>)}
+              </nav>}
+              {p.id==='OI-RES-002' && <nav class="jump" aria-label="Read by evidence level">
+                {[[2,'What we observed'],[9,'Strongly supported'],[11,'What it could mean'],[14,'What still needs proof']].map(([idx, txt],k)=> <a href={'#'+sections[Number(idx)-1].slug}><span class="mono">0{k+1}</span>{txt}</a>)}
+              </nav>}
+            </div>}
         </div>
       </div>
     </header>
@@ -88,17 +111,25 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
       <div class="column">
         <div class="boundary" id="overview">
           <section>
-            <h2>What this paper shows</h2>
+            <h2>{p.id==='OI-RES-002' ? 'What we found' : 'What this paper shows'}</h2>
             <p>{p.shows}</p>
           </section>
           <section>
-            <h2>What it does not show</h2>
+            <h2>{p.id==='OI-RES-002' ? 'What still needs proof' : 'What it does not show'}</h2>
             <p>{p.limits}</p>
           </section>
         </div>
         <div class="byline">
           <p class="label">OpenIslet Contributors</p>
           <p class="h3">{p.paperTitle}</p>
+          {p.id==='OI-RES-002' && <div class="record-files">
+            <nav aria-label="Companion files">
+              <a href={asset('OI-RES-002-data.zip')} download>Data and guide (ZIP)</a>
+              <a href={asset('OI-RES-002-disclosure.pdf')} download>Defensive disclosure (PDF)</a>
+              <a class="annex" href="https://zenodo.org/records/25443645/files/OI-RES-002-Enabling-Sequence-Annex.pdf?download=1" rel="noreferrer">Enabling Sequence Annex (PDF on Zenodo)</a>
+            </nav>
+            <p>OI-RES-002 · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noreferrer">CC0 1.0 Universal</a> applies to the original material OpenIslet Contributors control. Other sources retain their own terms.</p>
+          </div>}
         </div>
         <div class="prose" set:html={body} />
         <section id="cite" class="cite on-dark">
@@ -117,6 +148,19 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
 
 <script>
   import { revealInRow } from '../../scripts/sidescroll';
+  const followupFilm = document.querySelector<HTMLVideoElement>('.followup video.artwork');
+  const chapters = document.querySelector<HTMLElement>('[data-chapter-bar]');
+  if (followupFilm && chapters) {
+    chapters.hidden = false;
+    chapters.querySelectorAll<HTMLButtonElement>('button[data-start]').forEach(control => {
+      control.addEventListener('click', () => {
+        followupFilm.currentTime = Number(control.dataset.start);
+        followupFilm.focus({ preventScroll:true });
+        followupFilm.scrollIntoView({ block:'nearest' });
+        followupFilm.play().catch(() => followupFilm.focus({ preventScroll:true }));
+      });
+    });
+  }
   const film = document.querySelector<HTMLVideoElement>('#paper-film');
   const guide = document.querySelector<HTMLElement>('.film-questions');
   if (film && guide) {
@@ -248,4 +292,29 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
     .back { margin-bottom:1.1rem; }
     .prose :global(td:first-child),.prose :global(th:first-child) { position:static; }
   }
+
+  .followup .illustration { min-width:0; }
+  .record-files { margin-top:1rem; font-size:.96rem; line-height:1.55; }
+  .record-files nav { display:flex; flex-wrap:wrap; column-gap:1.2rem; row-gap:.6rem; font-weight:600; }
+  .record-files a { color:var(--accent-dk); text-decoration:underline; text-underline-offset:.2em; overflow-wrap:anywhere; }
+  .record-files p { margin-top:.75rem; font-size:.92rem; }
+  @media (prefers-color-scheme: dark) { .record-files a { color:var(--link, #a8b5ff); } }
+  .film-legend { font-size: .92rem; padding: .65rem 0 .1rem; display:flex; gap:.24rem .75rem; flex-wrap:wrap; align-items:baseline; justify-content:space-between; }
+  .film-legend details { font-size:inherit; margin:0; padding:0; border:0; }
+  .film-legend summary { cursor:pointer; color:#2639c8; font-weight:600; padding:.25rem 0; }
+  .film-legend section { line-height:1.6; padding-top:.5rem; max-height:24rem; overflow:auto; padding-right:.6rem; } .film-legend h3 { font-size:1.1rem; margin:0 0 .5rem; }
+  .film-legend p { margin-bottom: .9rem; }
+  .film-legend details[open] { flex-basis:100%; }
+  @media (prefers-color-scheme: dark) { .film-legend summary { color:var(--link, #8493ff); } }
+  .film-links:not([hidden]) {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 .6rem; margin-top:.25rem;}
+  .film-links button {text-align:left;font:inherit;font-size:.86rem; background:transparent;color:var(--ink);padding:.32rem 0;border:0; cursor:pointer; min-height:2rem;}
+  .film-links .mono {font-size:.82rem;color:var(--link,#2639c8);font-weight:600;}
+  .film-links button:hover {text-decoration:underline;text-underline-offset:.22em}
+  @media(max-width:640px){.film-links:not([hidden]){display:grid;grid-template-columns:1fr 1fr;}.film-links button{text-align:left}} @media(max-width:380px){.film-links:not([hidden]){grid-template-columns:1fr;}}
+  .jump { display:grid;grid-template-columns:1fr 1fr; margin-top:1.15rem;gap:.2rem 1rem;}
+  .jump a {display:flex; align-items:center; gap:.6rem; min-height:3rem; padding-block:.58rem; font-size:clamp(.9rem,1.14vw,1rem); line-height:1.32; color:var(--accent-dk); text-decoration:none; font-weight:600; border-top:1px solid var(--line-strong);}
+  .jump .mono { font-size:.85em; font-weight:500; color:var(--muted); }
+  .jump a:hover{text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:500px){.jump{gap:0 .85rem}.jump a{min-height:3.6rem;align-items:baseline;gap:.31rem}}
+  @media(min-width:1000px){.followup .toc a{padding-block:.4rem;font-size:.88rem;line-height:1.35}}
 </style>

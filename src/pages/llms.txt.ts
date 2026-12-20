@@ -15,8 +15,10 @@ export const GET: APIRoute = () => {
       s.links.map(l => `- [${l.title}](${urlFor(l.href)})`).join('\n'),
     ]),
     '## OpenIslet research papers',
-    `[Research index](${urlFor('/research')})`,
-    ...papers.map(p => `- [${p.id} · ${p.title}](${urlFor(p.href)}) — ${p.date} · ${p.status}. ${p.summary} ${p.doi ? 'https://doi.org/' + p.doi : 'Zenodo DOI pending.'}`),
+    [
+      `- [Research index](${urlFor('/research')})`,
+      ...papers.map(p => `- [${p.id} · ${p.title}](${urlFor(p.href)}) — ${p.date} · ${p.status}${p.doi ? ' · https://doi.org/' + p.doi : ' · Zenodo DOI pending'}`),
+    ].join('\n'),
     '## Further reading',
     `- [Dated project facts](${urlFor('/facts')})\n- [Full starter pack](${urlFor('/openislet-starter-pack.md')})`,
   ].join('\n\n') + '\n';

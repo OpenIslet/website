@@ -1,0 +1,17 @@
+.prose .gaze-q {margin: 1rem 0; background:var(--paper,#f5f7f8); border:1px solid var(--line,#dbe1e6);border-radius: .8rem;overflow:clip;}
+.prose .gaze-q summary {padding:1rem 1.25rem;color:var(--accent,#2b3ed8);cursor:pointer;line-height:1.4;}
+.prose .gaze-q summary strong {color:inherit;font-weight:600;}
+.prose .gaze-q summary:hover,.prose .gaze-q[open] summary{background:var(--tint,#e8ecfd);color:#1b2ba3;}
+.prose .gaze-q summary:focus-visible {outline:3px solid #2b3ed8;outline-offset:-4px;border-radius:.8rem}
+.prose .gaze-q p {margin:0;padding:1rem 1.25rem 1.25rem}
+.prose a.gaze-data {font-weight:600;display:inline-block;margin:.5rem 0;}
+@media print {.prose .gaze-q {break-inside:avoid;}}
+
+
+.prose p.level,.sheet .story p.level{display:block;width:fit-content;color:#2034a3;background:#e8edff;border-left:4px solid currentColor;font-size:.83em;font-weight:600;letter-spacing:.01em;padding:.42em .86em;line-height:1.45;margin:.2em 0 1.08em}
+.prose p.lv2,.sheet .story p.lv2{color:#075c56;background:#dcf5f0}
+.prose p.lv3,.sheet .story p.lv3{color:#7c4704;background:#fff2d8}
+.prose p.lv4,.sheet .story p.lv4{color:#5e3988;background:#f0eafa}
+
+.prose .scope-tag {display:block; margin:1.1em 0; padding:.75em 1em; font-size:.8em; font-weight:600; color:#754200;background:#fff2d8; border-radius:6px;line-height:1.4;}
+.prose .scope-download {font-weight:600;}

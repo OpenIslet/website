@@ -1,0 +1,663 @@
+1
+00:00:00,000 --> 00:00:04,650
+In type 1 diabetes, the immune system
+destroys the beta cells
+
+2
+00:00:04,650 --> 00:00:07,700
+in the pancreas, the cells that make insulin.
+
+3
+00:00:07,700 --> 00:00:09,950
+For decades, doctors have seen a link
+
+4
+00:00:09,950 --> 00:00:14,100
+between common childhood
+enteroviruses and type 1 diabetes.
+
+5
+00:00:14,100 --> 00:00:19,050
+But how could fighting a virus trigger
+an attack on insulin-making cells?
+
+6
+00:00:19,050 --> 00:00:24,950
+At OpenIslet, we followed a surprising clue
+from Anthropic’s Claude Conjecture 26.
+
+7
+00:00:24,950 --> 00:00:30,100
+We scanned over one and a half billion human
+sequencing records to see where it led.
+
+8
+00:00:30,100 --> 00:00:35,250
+We found the same six gaps in copies
+of the insulin message in two studies.
+
+9
+00:00:35,250 --> 00:00:38,350
+Here’s how we proved that pattern repeats in the data,
+
+10
+00:00:38,350 --> 00:00:43,250
+what our findings mean for type 1 diabetes,
+and what’s left to test.
+
+11
+00:00:43,250 --> 00:00:48,200
+Imagine baking a lemon cake,
+following a recipe card line by line.
+
+12
+00:00:48,200 --> 00:00:49,950
+Crack two eggs.
+
+13
+00:00:49,950 --> 00:00:51,350
+Add the flour.
+
+14
+00:00:51,350 --> 00:00:53,600
+Put the cake in the oven.
+
+15
+00:00:54,600 --> 00:00:57,600
+Hang on. When did we mix the batter?
+
+16
+00:00:57,600 --> 00:01:02,550
+Cells follow working recipe
+cards too. They’re called RNA.
+
+17
+00:01:02,550 --> 00:01:06,000
+In human lung cells, Claude and Anthropic scientists
+
+18
+00:01:06,000 --> 00:01:09,050
+spotted something just like that missing step.
+
+19
+00:01:09,050 --> 00:01:12,800
+They published the idea as Claude Conjecture 26.
+
+20
+00:01:12,800 --> 00:01:15,200
+When a cell’s viral alarm goes off,
+
+21
+00:01:15,200 --> 00:01:22,400
+antiviral scissors called RNase L snip the cell’s
+own RNA after specific pairs of letters.
+
+22
+00:01:22,400 --> 00:01:26,700
+The surprising idea was that
+a repair enzyme, like sticky tape,
+
+23
+00:01:26,700 --> 00:01:31,000
+might glue the outer ends back together
+with a middle chunk missing.
+
+24
+00:01:31,000 --> 00:01:35,350
+In our first OpenIslet paper,
+we spotted six missing-middle joins
+
+25
+00:01:35,350 --> 00:01:41,750
+right inside copies of human insulin’s own
+RNA after exposure to Coxsackievirus B3.
+
+26
+00:01:41,750 --> 00:01:45,300
+So we went back in to try to break our own result.
+
+27
+00:01:45,300 --> 00:01:49,900
+First, here are the discoveries we made
+using real human data.
+
+28
+00:01:49,900 --> 00:01:53,300
+Number one. We saw missing-middle messages directly
+
+29
+00:01:53,300 --> 00:01:56,650
+on original RNA strands in human lung cells.
+
+30
+00:01:56,650 --> 00:01:59,900
+We counted three gaps of one kind in controls,
+
+31
+00:01:59,900 --> 00:02:03,700
+and 83 after scientists switched on RNase L.
+
+32
+00:02:03,700 --> 00:02:06,950
+Even better, twenty positions lined up exactly
+
+33
+00:02:06,950 --> 00:02:11,800
+with gaps in copies from human islets,
+tiny cell clusters in the pancreas.
+
+34
+00:02:11,800 --> 00:02:14,800
+All twenty were outside insulin.
+
+35
+00:02:14,800 --> 00:02:19,750
+Seven turned up in samples rich in ribosomes,
+the cell’s protein-making machines.
+
+36
+00:02:19,750 --> 00:02:25,600
+Our folding model places the ends closer
+together than expected, often in open loops.
+
+37
+00:02:25,600 --> 00:02:29,500
+Number two. We checked our findings in a second study.
+
+38
+00:02:29,500 --> 00:02:32,600
+First, we marked where each of the six gaps began
+
+39
+00:02:32,600 --> 00:02:36,400
+and ended in insulin copies after B3 exposure.
+
+40
+00:02:36,400 --> 00:02:40,500
+Then we looked for those same joins
+in another human islet study,
+
+41
+00:02:40,500 --> 00:02:43,550
+this time using Coxsackievirus B4.
+
+42
+00:02:43,550 --> 00:02:48,300
+All six matched, right down
+to the letters on either side of each gap.
+
+43
+00:02:48,300 --> 00:02:51,550
+In one B4 sample, the gap rate after one day
+
+44
+00:02:51,550 --> 00:02:54,800
+was about three and a half times the control rate.
+
+45
+00:02:54,800 --> 00:02:59,150
+We also looked across 75 genes
+that help build ribosomes.
+
+46
+00:02:59,150 --> 00:03:02,850
+Researchers collected cell material in tiny droplets.
+
+47
+00:03:02,850 --> 00:03:07,550
+In both studies, the two patterns appeared
+together more often than expected.
+
+48
+00:03:07,550 --> 00:03:14,050
+In B4, 17 of 48 droplets with insulin
+gaps also had ribosomal gaps.
+
+49
+00:03:14,050 --> 00:03:19,750
+In the full sample from one B3 donor,
+it was 79 out of a hundred and eighty-four.
+
+50
+00:03:19,750 --> 00:03:23,000
+That’s roughly four in ten in each study.
+
+51
+00:03:23,000 --> 00:03:25,100
+We checked three more donors.
+
+52
+00:03:25,100 --> 00:03:29,300
+Each donor’s exposed and control
+samples were processed together.
+
+53
+00:03:29,300 --> 00:03:32,650
+Twelve insulin gap tags appeared across four droplets
+
+54
+00:03:32,650 --> 00:03:37,350
+in two donors after exposure,
+versus zero in water controls.
+
+55
+00:03:37,350 --> 00:03:42,650
+Another donor showed a two-and-a-half-fold
+rise in ribosomal gaps in the first batch.
+
+56
+00:03:42,650 --> 00:03:47,500
+Number three. A chemical that
+mimics a virus is like a fire drill.
+
+57
+00:03:47,500 --> 00:03:50,200
+The alarm rings, with no real fire.
+
+58
+00:03:50,200 --> 00:03:53,600
+In one donor, the insulin gap rate with the real virus
+
+59
+00:03:53,600 --> 00:03:57,150
+was twenty times as high as with that fire drill.
+
+60
+00:03:57,150 --> 00:04:00,850
+We checked 21 sets of readings
+from three more studies.
+
+61
+00:04:00,850 --> 00:04:03,500
+In samples from people without diabetes,
+
+62
+00:04:03,500 --> 00:04:08,550
+over 285,000 intact insulin readings covered one spot.
+
+63
+00:04:08,550 --> 00:04:14,100
+A different kind of skip, linked
+to copying errors, appeared 893 times.
+
+64
+00:04:14,100 --> 00:04:19,100
+The strict search found none of our six
+insulin joins or the three we added later.
+
+65
+00:04:19,100 --> 00:04:22,000
+Eighteen shorter matches remain uncertain.
+
+66
+00:04:22,000 --> 00:04:26,150
+So a copying glitch that happens
+everywhere looks less convincing.
+
+67
+00:04:26,150 --> 00:04:29,450
+And all six joins appeared
+with the ordinary human letter
+
+68
+00:04:29,450 --> 00:04:32,300
+at the one genetic site we checked.
+
+69
+00:04:32,300 --> 00:04:35,100
+Second, what’s looking more likely?
+
+70
+00:04:35,100 --> 00:04:39,350
+The insulin gaps travel with a wider
+pattern of gaps in other messages.
+
+71
+00:04:39,350 --> 00:04:43,550
+Twenty of those positions also
+show up on original lung RNA.
+
+72
+00:04:43,550 --> 00:04:48,300
+We saw the pattern after one day, even
+in groups with fewer signs of damage.
+
+73
+00:04:48,300 --> 00:04:52,900
+That strengthens the case for a link
+to the cell’s antiviral response.
+
+74
+00:04:52,900 --> 00:04:56,950
+Now, for the two findings
+we still need more evidence for.
+
+75
+00:04:56,950 --> 00:05:00,900
+First, a living beta cell might
+make a shorter message.
+
+76
+00:05:00,900 --> 00:05:05,550
+But a machine copying cut RNA
+could jump between the broken pieces.
+
+77
+00:05:05,550 --> 00:05:08,500
+More cuts could mean more chances to skip.
+
+78
+00:05:08,500 --> 00:05:14,800
+We still need to read the original insulin
+RNA directly in virus-exposed human islets.
+
+79
+00:05:14,800 --> 00:05:19,600
+Second, we searched all five protein
+files from a human beta-cell line,
+
+80
+00:05:19,600 --> 00:05:22,150
+six hours after virus exposure.
+
+81
+00:05:22,150 --> 00:05:26,050
+Two searches of those files
+found ordinary insulin pieces.
+
+82
+00:05:26,050 --> 00:05:29,550
+Neither found a convincing match
+to our altered predictions.
+
+83
+00:05:29,550 --> 00:05:34,650
+That tells us what those early scans could see,
+and points to the next time to look.
+
+84
+00:05:34,650 --> 00:05:38,000
+One day in, when the gaps stood out.
+
+85
+00:05:38,000 --> 00:05:41,800
+Third, what does this mean for type 1 diabetes?
+
+86
+00:05:41,800 --> 00:05:46,950
+We now know exactly where those six gaps
+recur in copies of the insulin message.
+
+87
+00:05:46,950 --> 00:05:49,550
+On a computer, we read across the joins
+
+88
+00:05:49,550 --> 00:05:53,050
+to predict which protein pieces
+a beta cell might make.
+
+89
+00:05:53,050 --> 00:05:57,900
+That gives diabetes researchers
+a shortlist of specific targets to look for.
+
+90
+00:05:57,900 --> 00:06:01,000
+It also gives us two ideas to explore.
+
+91
+00:06:01,000 --> 00:06:06,150
+First, a way to explain why the same
+virus might affect people differently.
+
+92
+00:06:06,150 --> 00:06:09,550
+Picture the alarm that switches
+on those tiny scissors.
+
+93
+00:06:09,550 --> 00:06:12,750
+One key is how ready the cell is to respond.
+
+94
+00:06:12,750 --> 00:06:16,100
+In a lab model, one version of a virus-sensing gene
+
+95
+00:06:16,100 --> 00:06:19,400
+came with higher levels of messages
+for the alarm system.
+
+96
+00:06:19,400 --> 00:06:22,750
+The second key is a signal that a virus can supply.
+
+97
+00:06:22,750 --> 00:06:26,500
+Together, those keys could set the scissors to work.
+
+98
+00:06:26,500 --> 00:06:29,600
+Second, it gives us a way that fighting a virus
+
+99
+00:06:29,600 --> 00:06:33,500
+could turn the immune system
+against insulin-making cells.
+
+100
+00:06:33,500 --> 00:06:37,550
+Living beta cells display tiny
+protein pieces on their surface,
+
+101
+00:06:37,550 --> 00:06:40,100
+like messages on an immune billboard.
+
+102
+00:06:40,100 --> 00:06:44,300
+One recurring gap changes how the cell
+would read the insulin recipe.
+
+103
+00:06:44,300 --> 00:06:46,650
+The predicted fragment looks like part of
+
+104
+00:06:46,650 --> 00:06:50,600
+a known target in type 1 diabetes, called INS-DRiP.
+
+105
+00:06:50,600 --> 00:06:53,000
+Picture a string of nine beads.
+
+106
+00:06:53,000 --> 00:06:55,400
+The last six match exactly.
+
+107
+00:06:55,400 --> 00:06:58,100
+If the same immune cells, called T cells,
+
+108
+00:06:58,100 --> 00:07:01,750
+recognised both, they might attack the beta cell.
+
+109
+00:07:01,750 --> 00:07:07,800
+Another gap removes 69 letters, dropping
+three anchors that help the protein fold.
+
+110
+00:07:07,800 --> 00:07:12,400
+A misfolded protein could be broken
+down into fresh billboard fragments.
+
+111
+00:07:12,400 --> 00:07:15,750
+Some scored especially well in computer predictions.
+
+112
+00:07:15,750 --> 00:07:18,700
+Now we know which pieces to look for.
+
+113
+00:07:18,700 --> 00:07:24,150
+If lab tests confirm this pathway,
+two huge doors could open for families.
+
+114
+00:07:24,150 --> 00:07:28,150
+First, targeted prevention before beta cells are lost.
+
+115
+00:07:28,150 --> 00:07:33,450
+Researchers could study enterovirus
+vaccines or antivirals to stop the trigger.
+
+116
+00:07:33,450 --> 00:07:36,850
+They could track early immune
+reactions to these fragments.
+
+117
+00:07:36,850 --> 00:07:40,750
+Or they could test ways to teach
+the immune system to ignore them,
+
+118
+00:07:40,750 --> 00:07:46,200
+using inverse vaccines or regulatory T cells,
+the immune system’s brakes.
+
+119
+00:07:46,200 --> 00:07:49,750
+Second, protecting replacement beta cells.
+
+120
+00:07:49,750 --> 00:07:55,450
+OpenIslet’s Islet One aims to replace
+them without lifelong anti-rejection drugs.
+
+121
+00:07:55,450 --> 00:07:57,550
+Even after a successful transplant,
+
+122
+00:07:57,550 --> 00:08:01,300
+an infection might restart
+the original autoimmune attack.
+
+123
+00:08:01,300 --> 00:08:06,300
+We want to protect replacement cells
+while keeping their antiviral defences.
+
+124
+00:08:06,300 --> 00:08:09,850
+Two ideas are changing what’s on the immune billboard,
+
+125
+00:08:09,850 --> 00:08:13,200
+and studying naturally calmer virus sensors.
+
+126
+00:08:13,200 --> 00:08:17,200
+And here’s a third. Think of two
+spellings of the same word.
+
+127
+00:08:17,200 --> 00:08:20,700
+On a computer, we changed
+the spelling of the insulin recipe
+
+128
+00:08:20,700 --> 00:08:24,150
+while keeping the instructions
+for exactly the same protein.
+
+129
+00:08:24,150 --> 00:08:26,500
+We hope that reduces gaps.
+
+130
+00:08:26,500 --> 00:08:29,250
+It couldn’t guarantee a transplant would last.
+
+131
+00:08:29,250 --> 00:08:35,800
+Medical care today and OpenIslet’s published
+estimates for Islet One stay unchanged.
+
+132
+00:08:35,800 --> 00:08:41,250
+The two studies already show us that
+the same six gaps appear in insulin copies.
+
+133
+00:08:41,250 --> 00:08:46,750
+Three lab checks could tell us whether
+those gaps play a part in the immune attack.
+
+134
+00:08:46,750 --> 00:08:54,150
+One. Read original insulin RNA directly
+in human islets a day after virus exposure.
+
+135
+00:08:54,150 --> 00:09:00,250
+Two. Look for predicted protein pieces
+on the immune billboard at that same time.
+
+136
+00:09:00,250 --> 00:09:04,500
+Three. Test whether T cells
+from people with type 1 diabetes
+
+137
+00:09:04,500 --> 00:09:08,850
+react to those pieces, especially
+whether they recognise both targets.
+
+138
+00:09:08,850 --> 00:09:13,500
+And test whether the new spelling
+protects replacement cells from gaps.
+
+139
+00:09:13,500 --> 00:09:17,450
+We want anyone to be able
+to check this work and build on it.
+
+140
+00:09:17,450 --> 00:09:23,800
+We are sharing all twenty-nine gap positions,
+1,927 predicted fragments,
+
+141
+00:09:23,800 --> 00:09:29,200
+and our research ideas under CC Zero,
+a public domain dedication.
+
+142
+00:09:29,200 --> 00:09:35,650
+Every sequence, every design —
+free, forever, for anyone who needs it.
+
+143
+00:09:35,650 --> 00:09:37,950
+Remember the missing step in the recipe?
+
+144
+00:09:37,950 --> 00:09:41,900
+We found the same six missing steps in two studies.
+
+145
+00:09:41,900 --> 00:09:45,300
+Now we know which pieces to look for, and how to test
+
+146
+00:09:45,300 --> 00:09:50,000
+whether they could turn the immune system
+against the cells that make insulin.
