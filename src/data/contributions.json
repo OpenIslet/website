@@ -2529,5 +2529,33 @@
       "badge": "signal",
       "note": "Replaced the hardcoded 79.9506% literal with a live cross-file read from the SHA-pinned IIP-0085 receipt, moved it into a dedicated block recording both stricter coupling (0.50) and the 80% hold while retaining a source-pinned deprecated alias, and added dynamic drift tests (DEC-173; +0.00 pp; published values unchanged)."
     }
+  },
+  {
+    "id": "IIP-0090",
+    "date": "2026-12-19",
+    "decided": "2026-12-20",
+    "title": "45 of 324 Stage-0 arm-gate pairs are undeclared, with no explicit completeness check",
+    "summary": "Points out that 45 of 324 cells across the 12 designs and 27 Stage-0 gates are neither required nor explicitly forbidden, and proposes partitioning those cells into explicit not-applicable and research-pilot buckets with a matching verification check.",
+    "type": "Problem found",
+    "status": "reviewed",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "later",
+      "note": "Needs the separately versioned Stage-0 topology update planned under DEC-170. Runtime checks confirmed undeclared cells fail closed, /checks already lists all 45/324 unlisted cells, and Gate 43 is a non-release research pilot; explicit cell partitioning and mirrored counts are queued for that update."
+    }
   }
 ]
