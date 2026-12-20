@@ -78,6 +78,19 @@ function makeFixtureCopy() {
     `one two three four five six seven ${gen} /files/${gen}/catalog.json /source`,
   );
 
+  // The standalone fixture also needs the two players when there is no local connector bundle.
+  for (const [slug, filename, key] of [
+    ['islet-gaze-conjecture-26', 'Islet-GAZE.mp4', 'islet-gaze'],
+    ['islet-gaze-conjecture-26-follow-up', 'Islet-GAZE-002-narrated.mp4', 'islet-gaze-002'],
+  ]) {
+    const film = Buffer.from(`test video for ${slug}`);
+    const hash = createHash('sha256').update(film).digest('hex').slice(0, 12);
+    const folder = join(dir, 'dist', 'research', slug);
+    writeWithDir(join(folder, filename), film);
+    writeWithDir(join(folder, 'index.html'),
+      `<video controls><source src="/media/${key}-${hash}.mp4"><source src="/research/${slug}/${filename}"></video>`);
+  }
+
   const relCopy = { ...release, source_ceg_sha256: syntheticSha };
   writeFileSync(join(dir, 'src', 'data', 'release.json'), JSON.stringify(relCopy, null, 2));
   const dlCopy = JSON.parse(readFileSync(join(dir, 'src', 'data', 'downloads.json'), 'utf8'));
@@ -122,6 +135,21 @@ describe('check-live-build.mjs R2-backed CEG byte-hash, static cap, and release 
       const res = runCheck(dir);
       assert.equal(res.status, 0, `expected exit 0, got stderr:\n${res.stderr}`);
       assert.match(res.stdout, /Live build: OK/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects a static video src overriding the seekable follow-up source', () => {
+    const dir = makeFixtureCopy();
+    try {
+      const slug = 'islet-gaze-conjecture-26-follow-up';
+      const page = join(dir, 'dist', 'research', slug, 'index.html');
+      const html = readFileSync(page, 'utf8');
+      writeFileSync(page, html.replace('<video ', `<video src="/research/${slug}/Islet-GAZE-002-narrated.mp4" `));
+      const res = runCheck(dir);
+      assert.notEqual(res.status, 0);
+      assert.match(res.stderr, /Expected a seekable .*islet-gaze-conjecture-26-follow-up/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
