@@ -1,6 +1,27 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-21",
+    "title": "Document Gate 52's macrophage bound and add a complement phagocytosis diagnostic (IIP-0091)",
+    "summary": "Explains why Gate 52 keeps its revisable 10% / 15% pre-lab macrophage bound on cloak-free Open-N, enforces macrophage plate and wild-type comparator pairing, adds a serum-qualified complement-coated phagocytosis plus surface C3b/iC3b graded-hold diagnostic on the same plate, and reconciles Arm-Z-Open-EP's Tier-2 description (live odds unchanged at +0.00 pp).",
+    "changes": [
+      {
+        "kind": "changed",
+        "text": "Documented Gate 52's 10% mean / 15% upper-bound macrophage limit (DEC-174) as a stated, revisable pre-lab engineering choice rather than an immutable constraint, noting per-donor Student-t (n >= 3) versus Gate 51 aggregate estimand differences and empirical recalibration."
+      },
+      {
+        "kind": "added",
+        "text": "Extended Gate 52 and the master topology check to bind macrophage phagocytosis to its own assay plate and wild-type comparator, and added a serum-qualified (CH50, AH50, anti-HLA, non-HLA, heat-inactivated control) complement phagocytosis and surface C3b/iC3b graded-hold diagnostic."
+      },
+      {
+        "kind": "fixed",
+        "text": "Reconciled stale Tier-2 wording on Arm-Z-Open-EP across GY-043, OQ-021, and the Stage-0 playbook so every surface reflects its held identity status, and updated Gate 52's internal verification suite to 110 checks while keeping live computational odds unchanged (+0.00 pp)."
+      }
+    ],
+    "contribution": "IIP-0091"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-19",
     "title": "Pin the held portfolio lock figure in the two-pathway verification file (IIP-0089)",
     "summary": "Replaces a hardcoded 79.9506% value in the two-pathway Open verification record with a live cross-file read from its source file, separates it from single-design rejection figures, and records both the stricter shared-failure setting and the 80% hold without changing any published estimate.",

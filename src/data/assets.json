@@ -266,7 +266,7 @@
     "path": "docs/GATE-52-ONULL-INNATE-NK-MACROPHAGE-PROTOCOL.md",
     "license": "CC-BY-4.0",
     "format": "Text (Markdown)",
-    "what": "Stage-0 companion protocol (IIP-0081 / DEC-163 / GY-043 / OQ-021) requiring paired resting and IFN-gamma-primed primary human NK cytotoxicity (n >= 6 CMV-serotyped donors, <= 15.0% empirical/reported mean, <= 20.0% one-sided Student-t U95), strictly non-waivable primary human macrophage phagocytosis (n >= 3 donors, <= 10.0% mean, <= 15.0% U95), active-effector and B2M-null surface-flow controls, and mandatory NK-subset/activating-ligand stratifications on cloak-free Open-N and Arm-Z-Open-EP, alongside exact H2 x shared-failure coupling sensitivity bounds.",
+    "what": "Stage-0 companion protocol (IIP-0081 / DEC-163; amended IIP-0091 / DEC-174; GY-043 / OQ-021) requiring paired resting and IFN-gamma-primed primary human NK cytotoxicity (n >= 6 CMV-serotyped donors, <= 15.0% empirical/reported mean, <= 20.0% one-sided Student-t U95), strictly non-waivable primary human macrophage phagocytosis on a dedicated same-lot macrophage plate (n >= 3 donors, <= 10.0% mean, <= 15.0% U95; stated revisable pre-lab choice), a paired serum-qualified complement-opsonized phagocytosis and surface C3b/iC3b graded-hold diagnostic, active-effector and surface-HLA flow controls, and mandatory NK-subset/activating-ligand stratifications on cloak-free Open-N and identity-held Arm-Z-Open-EP, alongside exact H2 x shared-failure coupling sensitivity bounds.",
     "for": "Scientists, QA leads and reviewers"
   },
   {

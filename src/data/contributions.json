@@ -2557,5 +2557,34 @@
       "kind": "later",
       "note": "Needs the separately versioned Stage-0 topology update planned under DEC-170. Runtime checks confirmed undeclared cells fail closed, /checks already lists all 45/324 unlisted cells, and Gate 43 is a non-release research pilot; explicit cell partitioning and mirrored counts are queued for that update."
     }
+  },
+  {
+    "id": "IIP-0091",
+    "date": "2026-12-21",
+    "decided": "2026-12-21",
+    "title": "Gate 52's macrophage bound is twice Gate 51's and lacks a complement check on cloak-free Open-N",
+    "summary": "Points out that Gate 52 allows twice Gate 51's macrophage phagocytosis rate (10% vs 5%) on cloak-free Open-N without documenting why, omits any complement-coated macrophage test, and leaves macrophage plate pairing unenforced.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Documented Gate 52's 10%/15% macrophage bound as a revisable pre-lab choice (per-donor n>=3 Student-t vs Gate 51's aggregate check), enforced macrophage plate binding, added a serum-qualified complement phagocytosis plus C3b/iC3b graded-HOLD diagnostic, and reconciled Arm-Z-Open-EP's Tier-2 scope (DEC-174; +0.00 pp)."
+    }
   }
 ]
