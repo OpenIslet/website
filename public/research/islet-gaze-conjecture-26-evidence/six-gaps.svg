@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="heading description">
+<title id="heading">Six gaps in copies of insulin RNA</title>
+<desc id="description">Each gap starts at 298 or 332 and ends at 348, 382 or 391. Blue sections on either side meet in the copy. Gaps span 50, 84, 93, 16, 50 and 59 letters.</desc>
+<defs>
+<linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b1b26"/><stop offset="1" stop-color="#13293a"/></linearGradient>
+</defs>
+<rect width="960" height="540" fill="url(#night)"/>
+<g font-family="Arial, sans-serif">
+<text x="55" y="65" font-size="37" font-weight="bold" fill="white">Six gaps in insulin RNA copies</text>
+<g font-size="25" fill="#c5d1da">
+<text x="56" y="108">Positions</text><text x="510" y="108" text-anchor="middle">Missing stretch</text><text x="890" y="108" text-anchor="end">Letters</text>
+</g>
+<path stroke="#385367" stroke-width="2" d="M52 301H907"/>
+<g font-size="31" font-family="'IBM Plex Mono', Consolas, monospace"><g transform="translate(0 151)">
+<text x="56" y="10" fill="#e6edf2">298–348</text>
+<path stroke="#8ea0ff" stroke-width="15" stroke-linecap="round" d="M233 0H312 M542 0H788"/>
+<path stroke="#a6b6c2" stroke-width="2" stroke-dasharray="4 8" d="M318 0H536"/>
+<path stroke="#f2a93b" stroke-linecap="round" stroke-width="5" d="M312 -12v24 M542 -12v24"/>
+<text x="890" y="10" text-anchor="end" fill="#fff">50</text></g>
+<g transform="translate(0 207)">
+<text x="56" y="10" fill="#e6edf2">298–382</text>
+<path stroke="#8ea0ff" stroke-width="15" stroke-linecap="round" d="M233 0H312 M699 0H788"/>
+<path stroke="#a6b6c2" stroke-width="2" stroke-dasharray="4 8" d="M318 0H693"/>
+<path stroke="#f2a93b" stroke-linecap="round" stroke-width="5" d="M312 -12v24 M699 -12v24"/>
+<text x="890" y="10" text-anchor="end" fill="#fff">84</text></g>
+<g transform="translate(0 263)">
+<text x="56" y="10" fill="#e6edf2">298–391</text>
+<path stroke="#8ea0ff" stroke-width="15" stroke-linecap="round" d="M233 0H312 M740 0H788"/>
+<path stroke="#a6b6c2" stroke-width="2" stroke-dasharray="4 8" d="M318 0H734"/>
+<path stroke="#f2a93b" stroke-linecap="round" stroke-width="5" d="M312 -12v24 M740 -12v24"/>
+<text x="890" y="10" text-anchor="end" fill="#fff">93</text></g>
+<g transform="translate(0 342)">
+<text x="56" y="10" fill="#e6edf2">332–348</text>
+<path stroke="#8ea0ff" stroke-width="15" stroke-linecap="round" d="M233 0H469 M542 0H788"/>
+<path stroke="#a6b6c2" stroke-width="2" stroke-dasharray="4 8" d="M475 0H536"/>
+<path stroke="#f2a93b" stroke-linecap="round" stroke-width="5" d="M469 -12v24 M542 -12v24"/>
+<text x="890" y="10" text-anchor="end" fill="#fff">16</text></g>
+<g transform="translate(0 398)">
+<text x="56" y="10" fill="#e6edf2">332–382</text>
+<path stroke="#8ea0ff" stroke-width="15" stroke-linecap="round" d="M233 0H469 M699 0H788"/>
+<path stroke="#a6b6c2" stroke-width="2" stroke-dasharray="4 8" d="M475 0H693"/>
+<path stroke="#f2a93b" stroke-linecap="round" stroke-width="5" d="M469 -12v24 M699 -12v24"/>
+<text x="890" y="10" text-anchor="end" fill="#fff">50</text></g>
+<g transform="translate(0 454)">
+<text x="56" y="10" fill="#e6edf2">332–391</text>
+<path stroke="#8ea0ff" stroke-width="15" stroke-linecap="round" d="M233 0H469 M740 0H788"/>
+<path stroke="#a6b6c2" stroke-width="2" stroke-dasharray="4 8" d="M475 0H734"/>
+<path stroke="#f2a93b" stroke-linecap="round" stroke-width="5" d="M469 -12v24 M740 -12v24"/>
+<text x="890" y="10" text-anchor="end" fill="#fff">59</text></g></g>
+<path stroke="#8ea0ff" stroke-linecap="round" stroke-width="14" d="M65 503h49"/>
+<text x="138" y="512" fill="#e6edf2" font-size="27">Kept in the copy</text>
+<path stroke="#f2a93b" stroke-linecap="round" stroke-width="5" d="M472 491v24M511 491v24"/>
+<text x="536" y="512" fill="#e6edf2" font-size="27">Edges of the gap</text>
+</g>
+</svg>

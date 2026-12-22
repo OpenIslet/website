@@ -11,9 +11,14 @@ import { join } from 'node:path';
 
 const dist = process.argv[2] ?? 'dist';
 const MAX_STATIC_ASSET_BYTES = 20 * 1024 * 1024; // Keep every static Cloudflare asset safely below the 25 MiB hard ceiling.
-// The reviewed OI-RES-001 film is above the project guideline but below the platform limit.
-// Only the approved encoding at the published path can use this exception.
+// Only the two approved research encodings can exceed the general 20 MiB ceiling.
+// Each must match its reviewed path, length and digest and remain below 25 MiB.
 function isReviewedResearchFilm({ rel, abs, size }) {
+  if (rel === 'research/islet-gaze-conjecture-26-evidence/Islet-GAZE-003.mp4') {
+    return size === 24_005_563
+      && size < 25 * 1024 * 1024
+      && createHash('sha256').update(readFileSync(abs)).digest('hex') === '5b4c5df2a4932e5e0e4060f3165b7d37f3c7e9409559152c4165c54a1aad95b6';
+  }
   return rel === 'research/islet-gaze-conjecture-26/Islet-GAZE.mp4'
     && size === 24_852_670
     && size < 25 * 1024 * 1024
@@ -213,6 +218,7 @@ if (!submit || !home || !start || !contributions || !blueprint || !pack) {
 for (const [slug, filename, key] of [
   ['islet-gaze-conjecture-26', 'Islet-GAZE.mp4', 'islet-gaze'],
   ['islet-gaze-conjecture-26-follow-up', 'Islet-GAZE-002-narrated.mp4', 'islet-gaze-002'],
+  ['islet-gaze-conjecture-26-evidence', 'Islet-GAZE-003.mp4', 'islet-gaze-003'],
 ]) {
   const folder = 'research/' + slug;
   const film = join(dist, folder, filename);

@@ -1,0 +1,568 @@
+{
+  "files": {
+    "Islet-GAZE-003.mp4": "5b4c5df2a4932e5e0e4060f3165b7d37f3c7e9409559152c4165c54a1aad95b6",
+    "Islet-GAZE-003.vtt": "cca71c6cee10dd1775b3600152d6e31b7336d383be14beb53ddb3da48d541a1c",
+    "Islet-GAZE-003.txt": "f8e6bba6fdd88bb5bc785b5cd5dc428a80b5cdb0f2afacfb32c27d7932beec05",
+    "chapters.vtt": "b63baece44be181c01833ed49bb03c845179cf8ef43dd8e947755a7d34bda20b",
+    "Islet-GAZE-003.srt": "a9e44f244abd12ee44b51a78f02e636bb1ceb82b520e8308f243a9f515f79696",
+    "Islet-GAZE-003.jpg": "3255b459f67eec738ea0c5f7bb8e1482c8bb44487efed4986316308633151f4c"
+  },
+  "chapters": [
+    {
+      "start": 0.0,
+      "title": "Six gaps, two studies",
+      "section": "1",
+      "sources": [
+        {
+          "label": "GSE274264",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274264"
+        },
+        {
+          "label": "GSE247806",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247806"
+        },
+        {
+          "label": "NIDDK explanation of type 1 diabetes",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes"
+        }
+      ]
+    },
+    {
+      "start": 28.1,
+      "title": "A line goes missing",
+      "section": "1",
+      "sources": [
+        {
+          "label": "study of copying artefacts",
+          "url": "https://doi.org/10.1186/s13059-021-02411-1"
+        }
+      ]
+    },
+    {
+      "start": 59.75,
+      "title": "From lungs to islets",
+      "section": "2",
+      "sources": [
+        {
+          "label": "Gamble et al., BMJ 1969",
+          "url": "https://doi.org/10.1136/bmj.3.5671.627"
+        },
+        {
+          "label": "Veronese-Paniagua and Millman, Frontiers in Endocrinology 2025",
+          "url": "https://doi.org/10.3389/fendo.2025.1734431"
+        },
+        {
+          "label": "Kracht et al., Nature Medicine 2017",
+          "url": "https://doi.org/10.1038/nm.4289"
+        },
+        {
+          "label": "Claude Conjecture 26",
+          "url": "https://conjectures.claude.com/genome-gazing/26"
+        },
+        {
+          "label": "OI-RES-001",
+          "url": "https://doi.org/10.5281/zenodo.25407666"
+        },
+        {
+          "label": "Veronese-Paniagua et al., Cell Reports 2025",
+          "url": "https://doi.org/10.1016/j.celrep.2025.116211"
+        },
+        {
+          "label": "GSE274264",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274264"
+        },
+        {
+          "label": "OI-RES-002, section 2",
+          "url": "https://doi.org/10.5281/zenodo.25443645"
+        },
+        {
+          "label": "D’Oliveira Albanus et al., Cell Reports 2025",
+          "url": "https://doi.org/10.1016/j.celrep.2025.116065"
+        },
+        {
+          "label": "GSE335464",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE335464"
+        }
+      ]
+    },
+    {
+      "start": 118.3,
+      "title": "Two links to confirm",
+      "section": "3",
+      "sources": [
+        {
+          "label": "Claude Conjecture 26",
+          "url": "https://conjectures.claude.com/genome-gazing/26"
+        }
+      ]
+    },
+    {
+      "start": 168.55,
+      "title": "Inherited differences",
+      "section": "3",
+      "sources": [
+        {
+          "label": "Chiou et al., Nature 2021",
+          "url": "https://doi.org/10.1038/s41586-021-03552-w"
+        },
+        {
+          "label": "GCST90014023",
+          "url": "https://www.ebi.ac.uk/gwas/studies/GCST90014023"
+        },
+        {
+          "label": "McGrail et al., Nature Genetics 2026",
+          "url": "https://doi.org/10.1038/s41588-026-02578-y"
+        },
+        {
+          "label": "GCST90824163",
+          "url": "https://www.ebi.ac.uk/gwas/studies/GCST90824163"
+        },
+        {
+          "label": "Veronese-Paniagua et al., iScience 2026",
+          "url": "https://doi.org/10.1016/j.isci.2026.117560"
+        },
+        {
+          "label": "GSE318038",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE318038"
+        },
+        {
+          "label": "Noble et al., Diabetes 2010",
+          "url": "https://doi.org/10.2337/db10-0699"
+        }
+      ]
+    },
+    {
+      "start": 230.65,
+      "title": "The alarm",
+      "section": "3",
+      "sources": [
+        {
+          "label": "Vehik et al., Nature Medicine 2019",
+          "url": "https://doi.org/10.1038/s41591-019-0667-0"
+        }
+      ]
+    },
+    {
+      "start": 257.95,
+      "title": "The scissors",
+      "section": "3",
+      "sources": [
+        {
+          "label": "Karasik et al., Cell Reports 2024",
+          "url": "https://doi.org/10.1016/j.celrep.2024.114287"
+        },
+        {
+          "label": "GSE244125",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244125"
+        }
+      ]
+    },
+    {
+      "start": 290.15,
+      "title": "Reading the original",
+      "section": "4",
+      "sources": [
+        {
+          "label": "Karasik et al., RNA 2026",
+          "url": "https://doi.org/10.1261/rna.080699.125"
+        },
+        {
+          "label": "PRJNA1269731",
+          "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1269731"
+        },
+        {
+          "label": "GSE274264",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274264"
+        },
+        {
+          "label": "GSE247806",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247806"
+        }
+      ]
+    },
+    {
+      "start": 335.95,
+      "title": "A check in other cells",
+      "section": "4",
+      "sources": [
+        {
+          "label": "Giambruno et al., Molecular Therapy – Nucleic Acids 2023",
+          "url": "https://doi.org/10.1016/j.omtn.2023.102052"
+        },
+        {
+          "label": "ERP138297",
+          "url": "https://www.ebi.ac.uk/ena/browser/view/ERP138297"
+        },
+        {
+          "label": "Liao et al., Emerging Microbes & Infections 2025",
+          "url": "https://doi.org/10.1080/22221751.2025.2572761"
+        },
+        {
+          "label": "GSE308596",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308596"
+        }
+      ]
+    },
+    {
+      "start": 366.15,
+      "title": "The missing middle",
+      "section": "5",
+      "sources": [
+        {
+          "label": "Karasik et al., Cell Reports 2024",
+          "url": "https://doi.org/10.1016/j.celrep.2024.114287"
+        },
+        {
+          "label": "GSE244125",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244125"
+        },
+        {
+          "label": "Pan and Chen, GEO 2024",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE283221"
+        },
+        {
+          "label": "Liu et al., Cell 2019",
+          "url": "https://doi.org/10.1016/j.cell.2019.03.046"
+        },
+        {
+          "label": "GSE122967",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122967"
+        },
+        {
+          "label": "Ensembl 113",
+          "url": "https://ftp.ensembl.org/pub/release-113/fasta/homo_sapiens/cdna/"
+        },
+        {
+          "label": "GENCODE 50",
+          "url": "https://www.gencodegenes.org/human/release_50.html"
+        },
+        {
+          "label": "GRCh38.p14",
+          "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/p14/"
+        },
+        {
+          "label": "T2T-CHM13v2.0",
+          "url": "https://hgdownload.soe.ucsc.edu/goldenPath/hs1/bigZips/"
+        },
+        {
+          "label": "Guidance on circular RNA evidence",
+          "url": "https://doi.org/10.1038/s41592-022-01487-2"
+        }
+      ]
+    },
+    {
+      "start": 449.25,
+      "title": "The protein makers",
+      "section": "6",
+      "sources": [
+        {
+          "label": "Karasik et al., RNA 2026",
+          "url": "https://doi.org/10.1261/rna.080699.125"
+        },
+        {
+          "label": "PRJNA1269731",
+          "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1269731"
+        },
+        {
+          "label": "GSE158044",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE158044"
+        },
+        {
+          "label": "GSE244176",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244176"
+        }
+      ]
+    },
+    {
+      "start": 474.1,
+      "title": "Where they stop",
+      "section": "6",
+      "sources": [
+        {
+          "label": "Karasik et al., Nucleic Acids Research 2021",
+          "url": "https://doi.org/10.1093/nar/gkab036"
+        },
+        {
+          "label": "GSE158044",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE158044"
+        },
+        {
+          "label": "Karasik et al., Cell Reports 2024",
+          "url": "https://doi.org/10.1016/j.celrep.2024.114287"
+        },
+        {
+          "label": "GSE244176",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244176"
+        },
+        {
+          "label": "OI-RES-002, section 2",
+          "url": "https://doi.org/10.5281/zenodo.25443645"
+        }
+      ]
+    },
+    {
+      "start": 509.1,
+      "title": "Back to insulin",
+      "section": "7",
+      "sources": [
+        {
+          "label": "GSE274264",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274264"
+        },
+        {
+          "label": "D’Oliveira Albanus et al., Cell Reports 2025",
+          "url": "https://doi.org/10.1016/j.celrep.2025.116065"
+        },
+        {
+          "label": "GSE335464",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE335464"
+        },
+        {
+          "label": "Yang et al., Cell Stem Cell 2024",
+          "url": "https://doi.org/10.1016/j.stem.2024.08.007"
+        },
+        {
+          "label": "GSE247806",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247806"
+        },
+        {
+          "label": "B3 library",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/SRR30167886"
+        },
+        {
+          "label": "water comparison",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/SRR30167872"
+        },
+        {
+          "label": "24-hour B4 sample",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7901020"
+        },
+        {
+          "label": "mock sample",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7901019"
+        }
+      ]
+    },
+    {
+      "start": 569.95,
+      "title": "One count per droplet",
+      "section": "7",
+      "sources": [
+        {
+          "label": "GSE274264",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274264"
+        },
+        {
+          "label": "24-hour B3 sample",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/SRR30167874"
+        },
+        {
+          "label": "48 hours",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/SRR30167873"
+        },
+        {
+          "label": "Yang et al., Cell Stem Cell 2024",
+          "url": "https://doi.org/10.1016/j.stem.2024.08.007"
+        },
+        {
+          "label": "GSE247806",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247806"
+        },
+        {
+          "label": "24-hour B4 comparison",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/SRR26836513"
+        }
+      ]
+    },
+    {
+      "start": 616.25,
+      "title": "More copies in fewer places",
+      "section": "8",
+      "sources": [
+        {
+          "label": "GSE274264",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274264"
+        },
+        {
+          "label": "48 hours",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/SRR30167873"
+        },
+        {
+          "label": "water comparison",
+          "url": "https://www.ncbi.nlm.nih.gov/sra/SRR30167872"
+        }
+      ]
+    },
+    {
+      "start": 661.3,
+      "title": "Beyond insulin",
+      "section": "9",
+      "sources": [
+        {
+          "label": "Bone et al., Diabetes 2020",
+          "url": "https://doi.org/10.2337/db20-0636"
+        },
+        {
+          "label": "GSE152615",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152615"
+        },
+        {
+          "label": "Sokolowski et al., Cell Metabolism 2024",
+          "url": "https://doi.org/10.1016/j.cmet.2024.09.006"
+        },
+        {
+          "label": "GSE251911",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251911"
+        },
+        {
+          "label": "Colli et al., Nature Communications 2020",
+          "url": "https://doi.org/10.1038/s41467-020-16327-0"
+        },
+        {
+          "label": "GSE148058",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE148058"
+        },
+        {
+          "label": "Lalani et al., Frontiers in Immunology 2024",
+          "url": "https://doi.org/10.3389/fimmu.2024.1414894"
+        },
+        {
+          "label": "GSE278756",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE278756"
+        },
+        {
+          "label": "Mentxaka-Salgado et al., Diabetologia 2026",
+          "url": "https://doi.org/10.1007/s00125-026-06941-w"
+        },
+        {
+          "label": "SRP646980",
+          "url": "https://www.ebi.ac.uk/ena/browser/view/SRP646980"
+        },
+        {
+          "label": "GSE335464",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE335464"
+        }
+      ]
+    },
+    {
+      "start": 748.3,
+      "title": "What a T cell might see",
+      "section": "10",
+      "sources": [
+        {
+          "label": "Skowera et al., Journal of Clinical Investigation 2008",
+          "url": "https://doi.org/10.1172/JCI35449"
+        },
+        {
+          "label": "OI-RES-001",
+          "url": "https://doi.org/10.5281/zenodo.25407666"
+        }
+      ]
+    },
+    {
+      "start": 775.65,
+      "title": "The search for pieces",
+      "section": "10",
+      "sources": [
+        {
+          "label": "Carré et al., Nature Communications 2025",
+          "url": "https://doi.org/10.1038/s41467-025-55908-9"
+        },
+        {
+          "label": "PXD045265",
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD045265"
+        },
+        {
+          "label": "Weingarten-Gabbay et al., Cell 2021",
+          "url": "https://doi.org/10.1016/j.cell.2021.05.046"
+        },
+        {
+          "label": "MSV000087225",
+          "url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?accession=MSV000087225"
+        },
+        {
+          "label": "Nagler et al., Cell Reports 2021",
+          "url": "https://doi.org/10.1016/j.celrep.2021.109305"
+        },
+        {
+          "label": "PXD025499",
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD025499"
+        },
+        {
+          "label": "Roulstone et al., Nature Communications 2025",
+          "url": "https://doi.org/10.1038/s41467-025-60133-5"
+        },
+        {
+          "label": "PXD036559",
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD036559"
+        },
+        {
+          "label": "Vecchio et al., Science Advances 2024",
+          "url": "https://doi.org/10.1126/sciadv.adl1122"
+        },
+        {
+          "label": "PXD042711",
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD042711"
+        },
+        {
+          "label": "Walters et al., Diabetes 2025",
+          "url": "https://doi.org/10.2337/db24-0527"
+        },
+        {
+          "label": "PXD055862",
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD055862"
+        },
+        {
+          "label": "PXD056070",
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD056070"
+        }
+      ]
+    },
+    {
+      "start": 851.65,
+      "title": "Three checks in the lab",
+      "section": "11",
+      "sources": [
+        {
+          "label": "Veronese-Paniagua et al., iScience 2026",
+          "url": "https://doi.org/10.1016/j.isci.2026.117560"
+        },
+        {
+          "label": "GSE318038",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE318038"
+        },
+        {
+          "label": "Guidance on circular RNA evidence",
+          "url": "https://doi.org/10.1038/s41592-022-01487-2"
+        }
+      ]
+    },
+    {
+      "start": 915.85,
+      "title": "Six places to look",
+      "section": "11",
+      "sources": [
+        {
+          "label": "NIDDK overview of islet transplantation",
+          "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/insulin-medicines-treatments/pancreatic-islet-transplantation"
+        },
+        {
+          "label": "OpenIslet’s Islet-1 mission",
+          "url": "https://openislet.org/"
+        },
+        {
+          "label": "GSE318038",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE318038"
+        },
+        {
+          "label": "GSE274264",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE274264"
+        },
+        {
+          "label": "GSE247806",
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247806"
+        }
+      ]
+    }
+  ]
+}

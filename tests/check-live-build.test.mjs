@@ -78,10 +78,11 @@ function makeFixtureCopy() {
     `one two three four five six seven ${gen} /files/${gen}/catalog.json /source`,
   );
 
-  // The standalone fixture also needs the two players when there is no local connector bundle.
+  // The standalone fixture needs all three players when there is no local connector bundle.
   for (const [slug, filename, key] of [
     ['islet-gaze-conjecture-26', 'Islet-GAZE.mp4', 'islet-gaze'],
     ['islet-gaze-conjecture-26-follow-up', 'Islet-GAZE-002-narrated.mp4', 'islet-gaze-002'],
+    ['islet-gaze-conjecture-26-evidence', 'Islet-GAZE-003.mp4', 'islet-gaze-003'],
   ]) {
     const film = Buffer.from(`test video for ${slug}`);
     const hash = createHash('sha256').update(film).digest('hex').slice(0, 12);
@@ -150,6 +151,29 @@ describe('check-live-build.mjs R2-backed CEG byte-hash, static cap, and release 
       const res = runCheck(dir);
       assert.notEqual(res.status, 0);
       assert.match(res.stderr, /Expected a seekable .*islet-gaze-conjecture-26-follow-up/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('rejects overriding the third research film and substituting unapproved oversize bytes', () => {
+    const dir = makeFixtureCopy();
+    try {
+      const folder = join(dir, 'dist', 'research', 'islet-gaze-conjecture-26-evidence');
+      const page = join(folder, 'index.html');
+      const html = readFileSync(page, 'utf8');
+      writeFileSync(page, html.replace('<video ', '<video src="Islet-GAZE-003.mp4" '));
+      const direct = runCheck(dir);
+      assert.notEqual(direct.status, 0);
+      assert.match(direct.stderr, /Expected a seekable .*islet-gaze-conjecture-26-evidence/);
+      const wrong = Buffer.alloc(20 * 1024 * 1024 + 17);
+      const key = createHash('sha256').update(wrong).digest('hex').slice(0, 12);
+      writeFileSync(join(folder, 'Islet-GAZE-003.mp4'), wrong);
+      writeFileSync(page, html.replace(/islet-gaze-003-[a-f0-9]{12}/g, 'islet-gaze-003-' + key));
+      const oversized = runCheck(dir);
+      assert.notEqual(oversized.status, 0);
+      assert.match(oversized.stderr, /Static asset .*Islet-GAZE-003[.]mp4 .*20 MiB static safety ceiling/);
+      assert.doesNotMatch(oversized.stderr, /Expected a seekable/);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

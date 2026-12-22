@@ -1,0 +1,227 @@
+OpenIslet  /  Islet-GAZE  /  OI-RES-003
+
+01  Six gaps, two studies
+
+Why does the immune system attack the cells that make insulin in type 1 diabetes?
+
+At OpenIslet, we looked at two human studies. In both, we found the same six gaps in lab copies of the insulin instructions. They were more common where signs of a virus were strong.
+
+If a cell follows those shorter instructions, it might make an unfamiliar piece of protein. That could make the cell a target.
+
+02  A line goes missing
+
+Think of a recipe for a lemon cake. On your copy, the line about adding flour runs straight into the line about putting the tin in the oven.
+
+The step where you mix the batter has gone. Two lines that used to be apart now sit together. We call that a join.
+
+Cells use working recipes called RNA. Scientists often read a DNA copy of the recipe. And a copier can skip a line.
+
+That’s why it matters where we find the join.
+
+03  From lungs to islets
+
+Researchers have linked certain viruses to type 1 diabetes for decades. A review in twenty twenty-five asked how infection and inherited risk might come together.
+
+Scientists already knew immune cells could recognise an unusual protein piece made from the insulin gene.
+
+Then Claude and scientists at Anthropic spotted gaps on RNA strands from human lung cells. The cells even seemed to be reading across some of those joins. Their idea, that the cell could stitch a cut message back together and read it, is Claude Conjecture 26.
+
+We followed that idea to human islets, tiny clusters in the pancreas where the insulin makers, called beta cells, live.
+
+Our first paper found six joins in insulin copies after exposure to a virus called Coxsackie B3. Our second found all six again with a related virus, B4.
+
+Now we’ve checked the evidence for each link, including where the missing middle might go.
+
+04  Two links to confirm
+
+Finding the same six joins in both studies gives us six precise places to look in the insulin message. And that gives us a way to test how fighting a virus could make a beta cell a target in type 1 diabetes.
+
+To complete that picture, there are two key links we still need to confirm.
+
+First, we need to see one of those joins in the original insulin message inside a living beta cell.
+
+Second, we need to find out if the cell makes and displays a new piece of protein that immune cells recognise.
+
+Let’s step inside a beta cell and bring the idea to life. Follow the six steps across the top. Each label rates the evidence for that part. A dotted line marks an idea we’re still checking.
+
+05  Inherited differences
+
+In type 1 diabetes, immune cells attack our beta cells. The genes we inherit can affect our chance of that happening.
+
+We looked at large studies comparing people with and without the condition. Of thirteen regions of DNA we checked, two stood out. One contains the insulin gene. The other carries instructions for a virus sensor.
+
+We compared two versions of that sensor in islets grown from one donor’s stem cells. In all sixteen comparisons, three messages for the cell’s antiviral alarm stood out. With the higher-risk version, each made up a larger share of the RNA we counted. Even in cells with no infection. For one part of the alarm, that share was typically about eight times as large.
+
+That’s one model. It shows how an inherited difference might matter before an infection even starts. The study couldn’t tell us whether the sensor affected the gaps.
+
+Other genes help decide which protein pieces our immune cells can see.
+
+06  The alarm
+
+Imagine a common virus called an enterovirus entering our beta cell. As it makes copies of itself, it can set off the cell’s alarm.
+
+One study followed children at higher genetic risk. Children with lasting signs of enterovirus B were more likely to show an early immune reaction against islets.
+
+That still leaves a missing piece. How could a cell fighting a virus draw the immune system’s attention to insulin?
+
+07  The scissors
+
+The alarm can switch on tiny scissors called RNase L. They can cut the cell’s own RNA, favouring certain pairs of letters.
+
+We checked human lung cells grown in a lab. With the scissors switched on, we found thousands of gaps in copies with the expected letters at both ends.
+
+In cells without those scissors, gaps with both telltale ends were rare. Other gaps were still there. So the particular pattern gave us a way to follow what the scissors might have done.
+
+08  Reading the original
+
+Remember the copier? It could jump from one cut piece to another.
+
+We checked a study used in Claude Conjecture 26, where the machine read the RNA strand itself. We searched nearly twenty thousand genes in a human lung cell model.
+
+For the same amount of intact material, gaps with those telltale ends were about fifteen times as common with the alarm on. In a second comparison in the same study, the rate rose about twenty-eightfold.
+
+That’s very strong evidence for shorter messages in these lung cells. A copier can’t explain a gap the machine sees on the original strand. The cell may have joined the outer pieces together. For insulin, we’ve seen the six gaps in copies.
+
+09  A check in other cells
+
+We tried counting gaps with different letters at the ends. Their rate barely changed in that lung cell comparison.
+
+Then we checked other labs’ data. In human intestinal cells, we found nine matches to an earlier list of joins in the sample with more viral material. In the sample with less, we found none.
+
+In a flu study, we saw more matches later in the infection. Results varied, but the pattern turned up on RNA in several settings.
+
+10  The missing middle
+
+Now for a surprise. Bend the missing strip round until the end meets the beginning. The last few letters now come before the first few.
+
+We looked for backwards joins with both telltale ends in twenty-seven lung cell samples. All nine with the scissors switched on had higher rates than any of the other eighteen. We even checked two samples where researchers had used a different kind of RNA scissors. Neither had this backwards pattern.
+
+Some of those joins turned up in a second study. We found fourteen of the same joins again.
+
+In another human cell model, researchers sorted RNA into two groups. With the scissors on, we counted four hundred and eleven readings with that kind of backwards join in one group. The other had none, yet plenty of forward joins. That split fits the idea that the middle and the rest of the message can go different ways.
+
+We also checked over fourteen hundred entries for these and other joins against two catalogues of human RNA and two versions of the human genome. None matched exactly. That makes a simple mix-up with a known sequence less likely.
+
+It could be a loop. To find out, we need to see whether the middle really forms a ring, and what joined the ends.
+
+11  The protein makers
+
+Even a shorter message could end up in the cell’s rubbish bin.
+
+Back in lung cells, we found messages with gaps alongside groups of ribosomes, the tiny machines that read RNA to build proteins.
+
+Here’s how we checked for reading. A ribosome covers a stretch of the message as it goes. That leaves a footprint. We found footprints stretching right across joins.
+
+12  Where they stop
+
+A ribosome reads three letters at a time. Some groups of three mean stop.
+
+If the machine followed the shorter recipe, we’d expect its footprint to line up with that stop sign.
+
+In lung cells, about eight in ten of the different footprints we checked lined up. When the letters only spelt stop in a shifted group, about one in four did.
+
+All twelve samples we could compare pointed the same way. That’s strong evidence of reading. None of our six insulin gaps makes that particular stop sign at the join.
+
+13  Back to insulin
+
+Back to insulin. The gaps began in two places and ended in three. Across the B3 samples, we found all six combinations. In the B4 study, one exposed sample had all six, right down to the letters on either side.
+
+In one sample from the B3 study, we saw two spellings of the message. The longest gap showed up about equally with each. A shorter gap favoured one spelling. We saw it fifty-six times with one, and thirteen times with the other. The copier could still be involved, so we want to see if that split turns up again.
+
+Then we checked the whole water sample, where the researchers hadn’t added the virus. All six were there too.
+
+So frequency matters. A day after exposure, all six were more common in the sample we checked from each study than in its comparison sample, even after allowing for how much insulin RNA we could read.
+
+14  One count per droplet
+
+Perhaps we’d counted the same few cells over and over.
+
+Researchers collected cell material in tiny droplets. We looked at droplets linked to beta cells. Each got one vote, even with seventeen signs of a gap.
+
+In one donor’s sample after a day with B3, about eighteen in a hundred droplets with a strong virus signal had a gap. With a weak signal, about one in a hundred.
+
+On day two, it was ten against one. The B4 study showed the same pattern on day one.
+
+With longer readings of the B3 copies, the difference shrank. The strong-signal group still stood out. So the way we counted changed the size of the difference, but the pattern held.
+
+15  More copies in fewer places
+
+The B3 water sample was marked day two. So we compared both whole samples on day two.
+
+Allowing for how much insulin message we could read, the combined gap rate was still nearly twice as high after exposure.
+
+Among the beta cell droplets, we found more repeat signals in fewer places. Most droplets had a weaker virus signal. A strong pattern in a small group can hide in the average.
+
+Nineteen of the twenty strong-signal droplets with a gap also carried other insulin gaps. When we matched droplets for those other gaps, much of the difference faded. Our six could be part of a wider change in the cell, or in how its RNA gets copied.
+
+16  Beyond insulin
+
+We also checked fourteen sets of human islet samples from three studies. These researchers put cells under four kinds of stress without a virus.
+
+The cells responded strongly. In one study, we counted nearly fifty times as many copies of a message used to fight viruses. Yet across all thirty-six samples, the six insulin gaps stayed rare. Two signals in stressed samples, eight in the comparison group.
+
+So turning up part of the alarm alone didn’t bring the same surge in these studies. The numbers are small, and the test was better at picking up one spelling of insulin.
+
+The pattern also reaches beyond insulin. Beta cells store insulin in tiny packets. We checked thirteen genes linked to beta cells and those packets.
+
+In lab-grown beta cells, a wider pattern of gaps appeared in all six samples exposed to B4 and none of three controls. Even after we left out insulin and removed repeats.
+
+In the full set, four positions matched a study using a virus mimic. One also turned up in islets with inflammatory signals alone.
+
+And in the virus mimic study, we found our longest insulin gap among messages collected with ribosomes. Ninety-three letters missing. Two readings of the same short piece agreed. So we know which message to follow as we look for signs of a ribosome reading across the join.
+
+17  What a T cell might see
+
+Now picture the shorter insulin recipe being read. We’re following a possibility here.
+
+A beta cell normally shows tiny pieces of protein on its surface. Little holders called HLA class one give passing immune cells, called T cells, a glimpse inside.
+
+Our first paper predicted sixteen pieces the cell might show. Six stretch right across a join.
+
+If a T cell recognised one of those unfamiliar pieces, it might attack.
+
+18  The search for pieces
+
+We searched sixty-three files from human studies for pieces a T cell might see. Thirty-nine came from beta cells or islets.
+
+In one study of lab-grown beta cells, we picked up a signal for the same unusual piece in fourteen out of sixteen files, covering eight samples. A cell could make that piece by reading an unbroken message a different way. So this search could pick up an unusual piece.
+
+We found no convincing match for a piece crossing a join. A rare piece can slip through a broad search.
+
+But look at what’s come together. The cell’s antiviral scissors leave a distinctive pattern in the data. In lung cells we can see gaps on the original RNA. We see signs of the protein makers reading across joins. And in two human islet studies, the very same six gaps keep turning up in insulin copies, especially where the virus signal is strong.
+
+Those findings point to the same possibility. A cell’s own response to a virus could change what its insulin instructions say. We can now point to six exact places where a change in the insulin message could give the immune system something new to see.
+
+19  Three checks in the lab
+
+So what are the final gaps we need to close, and why? We can test those two links, and follow the missing piece as well.
+
+First, the original insulin message. If we confirm the same join in the original insulin RNA from human beta cells exposed to a virus, we’ll know with certainty that it was there before anyone made a copy. We could also compare the two versions of the virus sensor in islets grown from stem cells.
+
+Then there’s the missing piece. If its ends join up, it could form a tiny ring. We’d want to know which enzyme, one of the cell’s tools, joined those ends. A ring that lasts could leave a trace of what happened.
+
+And finally, what the immune system sees. We’d look for the exact protein piece on a beta cell, then find out whether T cells from people with type 1 diabetes recognise it.
+
+That would let researchers investigate whether the reaction actually helps drive the attack.
+
+20  Six places to look
+
+Picture what that could mean for a family.
+
+If the lab tests confirm the links we’ve described, there are three possibilities worth pursuing.
+
+First, an earlier warning. If the missing pieces form stable rings in beta cells, they might leave a trace even after the original message has gone. If we could find those rings in blood and trace them back to beta cells, we might spot signs of stress while someone still has plenty of cells making insulin.
+
+Second, a chance to prevent the attack. If an enterovirus starts this process in some people, researchers could study whether a vaccine, or an antiviral given at the right time, helps protect their beta cells.
+
+And if one particular protein piece draws the attack, we could explore teaching the immune system to leave that piece alone while it keeps fighting infections.
+
+Third, think of someone who’s already lost most of their beta cells. A transplant could give them cells that make insulin again. We’d want those new cells to stay safe when the next virus comes along.
+
+Remember those cells grown from stem cells? With one version of the virus sensor, those three alarm messages made up a smaller share of the RNA, even before infection. That gives us a place to start.
+
+Could we engineer replacement beta cells that resist this kind of rewriting when a virus strikes, while keeping their ability to fight infection?
+
+That would tackle one possible route back to an immune attack. Other causes of rejection would still matter.
+
+We started with six gaps in copies of a recipe. Now we know exactly where to look, and what to test next in the lab.

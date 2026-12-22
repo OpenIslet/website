@@ -1,6 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import film003 from '../../data/research003.json';
 import Layout from '../../layouts/Layout.astro';
 import { papers, citation, type Paper } from '../../data/research';
 import PublicationInfo from '../../components/research/PublicationInfo.astro';
@@ -12,6 +13,26 @@ interface Props { paper: Paper }
 const { paper: p } = Astro.props;
 const asset = (name: string) => p.href + '/' + name;
 const video = p.video;
+const evidence = p.id === 'OI-RES-003';
+if (evidence) {
+  if (p.slug !== 'islet-gaze-conjecture-26-evidence' || video?.file !== 'Islet-GAZE-003.mp4'
+      || video.captions !== 'Islet-GAZE-003.vtt' || video.transcript !== 'Islet-GAZE-003.txt'
+      || video.poster !== 'Islet-GAZE-003.jpg'
+      || p.questions.length !== film003.chapters.length || p.questions.some((q, i) => {
+        const chapter = film003.chapters[i];
+        return q.seconds !== chapter.start || q.question !== chapter.title || q.section !== chapter.section;
+      })) {
+    throw new Error('Research film chapter mismatch');
+  }
+  for (const [file, expected] of Object.entries(film003.files)) {
+    if (!/^[A-Za-z0-9_-]+\.[a-z0-9]+$/.test(file)
+        || createHash('sha256').update(readFileSync('public' + asset(file))).digest('hex') !== expected) {
+      throw new Error('Research film file mismatch');
+    }
+  }
+}
+const streamEvidence = evidence && import.meta.env.PUBLIC_INDEXABLE === 'true';
+const evidenceMedia = '/media/islet-gaze-003-' + film003.files['Islet-GAZE-003.mp4'].slice(0, 12) + '.mp4';
 // The media route supports byte ranges for chapter jumps. Keep the original URL as a fallback.
 const streamFilm = import.meta.env.PUBLIC_INDEXABLE === 'true' && p.id === 'OI-RES-001'
   && video?.file === 'Islet-GAZE.mp4'
@@ -31,6 +52,11 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
   const label = 'Table ' + (++count);
   return `<div class="tablewrap" data-label="${label}" id="table-${count}"><table><caption>${label}</caption>`;
 }).replace(/<\/table>/g, '</table></div>').replace(/<th( |>)/g, '<th scope="col"$1');
+// Keep the single authored key beside the player, including when scripting is disabled.
+const labelPattern = /<p id="film-labels">([^]*?)<\/p>/g;
+const filmLabels = evidence ? [...body.matchAll(labelPattern)] : [];
+if (evidence && filmLabels.length !== 1) throw new Error('One film key is required');
+const articleBody = evidence ? body.replace(labelPattern, '') : body;
 ---
 <Layout title={p.title} description={p.summary} current="/research">
   <article class:list={["paper",{ followup: p.id === "OI-RES-002" }]}>
@@ -46,36 +72,55 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
             <div class="row">
               {p.pdf && <a class="btn btn--primary" href={asset(p.pdf)} download>
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4" /></svg>
-                Download PDF
+                {evidence ? 'Download reader PDF' : 'Download PDF'}
               </a>}
               <a class="btn btn--quiet" href="#cite">Cite this paper</a>
             </div>
           </div>
           {video ? <section id="explainer" aria-label="Companion film">
-            <video id="paper-film" controls playsinline preload="none" poster={asset(video.poster)} aria-label={p.title}>
+            <video id="paper-film" controls playsinline preload={evidence ? 'metadata' : 'none'}
+              aria-describedby={evidence ? 'film-labels' : undefined} poster={asset(video.poster)} aria-label={p.title}>
               {streamFilm && <source src="/media/islet-gaze-29c45cb5cdbf.mp4" type="video/mp4" />}
+              {streamEvidence && <source src={evidenceMedia} type="video/mp4" />}
               <source src={asset(video.file)} type="video/mp4" />
-              <track kind="captions" label="English" srclang="en" src={asset(video.captions)} />
+              <track default={evidence} kind="captions" label="English" srclang="en" src={asset(video.captions)} />
+              {evidence && <track kind="chapters" label="Chapters" srclang="en" src={asset('chapters.vtt')} />}
               <a href={asset(video.file)}>Download the film</a>
             </video>
+            {evidence && <>
+              <p id="film-labels" set:html={filmLabels[0][1]} />
+              <p class="film-note">English captions on by default</p>
+            </>}
             <details>
-              <summary>Read the film transcript</summary>
-              <div class="transcript" tabindex="0">{transcript}</div>
-              <a href={asset(video.transcript)} download>Download transcript</a>
+              <summary>{evidence ? 'Film transcript and downloads' : 'Read the film transcript'}</summary>
+              <div class="transcript" tabindex="0" role={evidence ? 'region' : undefined}
+                aria-label={evidence ? 'Film transcript' : undefined}>{transcript}</div>
+              {evidence ? <div class="film-downloads">
+                <a href={asset(video.transcript)} download>Transcript (TXT)</a>
+                <a href={asset(video.captions)} download>Captions (VTT)</a>
+                <a href={asset('Islet-GAZE-003.srt')} download>Captions (SRT)</a>
+                <a href={asset(video.file)} download>Film (MP4)</a>
+              </div> : <a href={asset(video.transcript)} download>Download transcript</a>}
             </details>
-            {p.questions.length > 0 && <details class="film-questions">
-              <summary>Explore the science behind the film</summary>
-              <p class="play-hint" hidden>Choose a question to play that part of the film.</p>
+            {p.questions.length > 0 && <details class="film-questions" id={evidence ? 'film-guide' : undefined}>
+              <summary>{evidence ? '20 chapters and study sources' : 'Explore the science behind the film'}</summary>
+              <p class="play-hint" hidden>{evidence ? 'Choose a chapter to start playing. Open Sources to find the studies behind it.' : 'Choose a question to play that part of the film.'}</p>
               <p role="status" class="film-status"></p>
-              <ol>
-                {p.questions.map(q => <li>
+              <ol aria-label={evidence ? 'Film chapters and study sources' : undefined} tabindex={evidence ? 0 : undefined}>
+                {p.questions.map((q, i) => <li>
                   <button type="button" hidden data-seek={q.seconds} aria-controls="paper-film">
                     <span class="mono"><span class="sr-only">Play from </span>{q.clock}</span>
                     <span>{q.question}</span>
                   </button>
-                  <strong class="question-text">{q.question}</strong>
+                  <strong class="question-text">{evidence && q.clock + ' · '}{q.question}</strong>
                   <p>{q.answer}</p>
-                  <a href={q.target}>Read section {q.section}</a>
+                  {evidence ? <>
+                    <a class="read-evidence" href={q.target}>Read section {q.section}<span class="sr-only"> for {q.question}</span></a>
+                    <details class="chapter-sources">
+                      <summary>Sources<span class="sr-only"> for {q.question}</span></summary>
+                      <div>{film003.chapters[i].sources.map(source => <a href={source.url} rel="noreferrer">{source.label}</a>)}</div>
+                    </details>
+                  </> : <a href={q.target}>Read section {q.section}</a>}
                 </li>)}
               </ol>
             </details>}
@@ -111,11 +156,11 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
       <div class="column">
         <div class="boundary" id="overview">
           <section>
-            <h2>{p.id==='OI-RES-002' ? 'What we found' : 'What this paper shows'}</h2>
+            <h2>{p.id==='OI-RES-002' || evidence ? 'What we found' : 'What this paper shows'}</h2>
             <p>{p.shows}</p>
           </section>
           <section>
-            <h2>{p.id==='OI-RES-002' ? 'What still needs proof' : 'What it does not show'}</h2>
+            <h2>{p.id==='OI-RES-002' || evidence ? 'What still needs proof' : 'What it does not show'}</h2>
             <p>{p.limits}</p>
           </section>
         </div>
@@ -131,7 +176,7 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
             <p>OI-RES-002 · <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noreferrer">CC0 1.0 Universal</a> applies to the original material OpenIslet Contributors control. Other sources retain their own terms.</p>
           </div>}
         </div>
-        <div class="prose" set:html={body} />
+        <div class="prose" set:html={articleBody} />
         <section id="cite" class="cite on-dark">
           <h2 class="h2">Cite this paper</h2>
           {p.doi ? <a href={'https://doi.org/' + p.doi}>Zenodo DOI · {p.doi}</a> : <p>Zenodo DOI pending. This citation identifies the draft by its article ID.</p>}
@@ -167,7 +212,8 @@ const body = (await p.content.compiledContent()).replace(/<table>/g, () => {
     const status = guide.querySelector<HTMLElement>('.film-status')!;
     guide.querySelector<HTMLElement>('.play-hint')!.hidden = false;
     const jump = (seconds: number) => {
-      film.currentTime = seconds;
+      // Enter the first frame away from a shared caption boundary.
+      film.currentTime = guide.id === 'film-guide' && seconds > 0 ? seconds + 0.01 : seconds;
       film.focus({ preventScroll: true });
       film.scrollIntoView({ block: 'nearest' });
       film.play().catch(() => {
