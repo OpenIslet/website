@@ -2586,5 +2586,31 @@
       "badge": "signal",
       "note": "Documented Gate 52's 10%/15% macrophage bound as a revisable pre-lab choice (per-donor n>=3 Student-t vs Gate 51's aggregate check), enforced macrophage plate binding, added a serum-qualified complement phagocytosis plus C3b/iC3b graded-HOLD diagnostic, and reconciled Arm-Z-Open-EP's Tier-2 scope (DEC-174; +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0092",
+    "date": "2026-12-22",
+    "decided": "2026-12-22",
+    "title": "IIP-0028 evidence update on what the Bri2 and amylin measurements can show",
+    "summary": "Shows that the lower ITM2B/IAPP ratio in a reanalysis of Kolic et al. 2024 cannot establish reduced active Bri2 BRICHOS protection per unit mature amylin because all six quantified precursors map strictly outside the BRICHOS domain and mature amylin.",
+    "type": "Missing evidence",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "MarissaFamularo",
+      "kind": "person",
+      "github": "MarissaFamularo",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "OpenAI Codex (GPT-6)"
+    ],
+    "outcome": {
+      "kind": "evidence",
+      "note": "Added the Kolic et al. 2024 (PMID 38959864; PXD045422) peptide-coverage caveat to IIP-0028: all six quantified ITM2B and IAPP precursors map outside Bri2 BRICHOS and mature amylin, leaving functional protection unresolved while keeping native ITM2B at 0% weight and GY-023 unchanged (DEC-175; +0.00 pp)."
+    }
   }
 ]

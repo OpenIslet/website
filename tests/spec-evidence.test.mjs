@@ -112,14 +112,14 @@ test('all citation occurrences match the catalog, including a later appearance o
   const catalog = json('src/data/references.json');
   validateCitationYears(rendered, catalog);
   const anchors = rendered.match(/#ref-\d+/g);
-  assert.equal(anchors.length, 344);
+  assert.equal(anchors.length, 345);
   // Removing the unsupported case attribution drops one unique PMID. Parent 2021 also appears in the HLA discussion.
   const ids = anchors.map(link => link.slice(5));
-  assert.equal(new Set(ids).size, 273);
+  assert.equal(new Set(ids).size, 274);
   assert.deepEqual([...new Set(ids)].sort(), Object.keys(catalog).sort());
   assert.equal(ids.filter(id => id === '34407395').length, 2);
   assert.ok(!ids.includes('10655528'));
-  assert.equal(hash(ids.sort().join('\n')), 'cb632fbe308bb56199359ef3c15cc6e6647d074046d9971765cca875b2812a60');
+  assert.equal(hash(ids.sort().join('\n')), '29b33fe0ad668ab3323e73a0fce06bdcddb38ea2c3805a3938b4de0ddb97753c');
   assert.throws(() => validateCitationYears(rendered + '\n[Kato 2025](#ref-41870990)', catalog));
   delete catalog['41870990'];
   assert.throws(() => validateCitationYears(rendered, catalog));

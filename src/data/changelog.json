@@ -1,6 +1,27 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-22",
+    "title": "Add Kolic 2024 Bri2 and amylin peptide-coverage caveat (IIP-0092)",
+    "summary": "Adds a verified proteomics measurement caveat to the IIP-0028 evidence record showing that Kolic et al. 2024's lower ITM2B/IAPP signal ratio in stem cell-derived islets reflects cytoplasmic-tail Bri2 and flanking pro-amylin fragments rather than active BRICHOS or mature amylin, leaving native ITM2B at 0% weight and all designs, gates and odds unchanged (+0.00 pp).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added the verified Kolic et al. 2024 (PMID 38959864; PXD045422) measurement caveat (DEC-175) to the IIP-0028 evidence record: all six DIA-NN precursors and the DDA spectral library cover zero residues of Bri2 BRICHOS (137–231) or mature amylin (34–70)."
+      },
+      {
+        "kind": "changed",
+        "text": "Recorded the Data S1 geometric-mean ratios (0.504 sorted, n=11; 0.553 unsorted, n=22/24 vs 114 adult nondiabetic islets, with 10 shared stems and Table S3 reconciliation) as an unresolved descriptive lead while excluding unverified PXD022177 Sage counts."
+      },
+      {
+        "kind": "changed",
+        "text": "Kept native ITM2B at 0% active weight behind GY-023 and the chronic IAPP injury gate, noted Cen et al. (PMID 41212211) online 2025 versus print 2026 dating, and left all Open and Reference designs and live odds unchanged (+0.00 pp)."
+      }
+    ],
+    "contribution": "IIP-0092"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-21",
     "title": "Document Gate 52's macrophage bound and add a complement phagocytosis diagnostic (IIP-0091)",
     "summary": "Explains why Gate 52 keeps its revisable 10% / 15% pre-lab macrophage bound on cloak-free Open-N, enforces macrophage plate and wild-type comparator pairing, adds a serum-qualified complement-coated phagocytosis plus surface C3b/iC3b graded-hold diagnostic on the same plate, and reconciles Arm-Z-Open-EP's Tier-2 description (live odds unchanged at +0.00 pp).",
