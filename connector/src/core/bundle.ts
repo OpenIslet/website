@@ -1,6 +1,8 @@
 // A request-scoped bundle snapshot. Metadata is pinned once; every payload is verified against it.
 // Parsed views are reused only inside this snapshot, never indefinitely by a mutable draft ID.
-import MiniSearch from 'minisearch';
+import type MiniSearch from 'minisearch';
+import type { Options } from 'minisearch';
+import { loadPackedIndex } from './packed-index';
 import searchConfig from './search-config.json';
 import type { BundleStore } from './store';
 import type {
@@ -373,25 +375,18 @@ export class Bundle {
 
   /** The full-text search index over studies and findings, loaded from the bundle (built by the bundle script). */
   search(): Promise<MiniSearch> {
-    return this.onceShared('search', async () => {
-      // MiniSearch 7 loads the terms in a single pass. Drop each input row as
-      // it builds the map to avoid keeping two full indexes on a cold Worker.
-      const raw = JSON.parse(await this.text('search/index.json'));
-      const rows = raw.index;
-      if (!Array.isArray(rows)) throw new BundleError('Invalid search postings.');
-      raw.index = (function* () {
-        for (let i = 0; i < rows.length; i++) {
-          const row = rows[i];
-          rows[i] = null;
-          yield row;
-        }
-      })();
-      const index = MiniSearch.loadJS(raw, { fields: searchConfig.fields, idField: searchConfig.idField });
-      if (index.termCount !== rows.length || index.documentCount !== raw.documentCount) {
-        throw new BundleError('Incomplete search index.');
-      }
-      return index;
-    });
+    return this.onceShared('search', () =>
+      this.loadIndex('search/index.json', { fields: searchConfig.fields, idField: searchConfig.idField }),
+    );
+  }
+
+  private async loadIndex(file: string, options: Options): Promise<MiniSearch> {
+    const text = await this.text(file);
+    try {
+      return loadPackedIndex(text, options);
+    } catch {
+      throw new BundleError('Invalid search index.');
+    }
   }
 
   /** One study's full record (by PMID, NCT, DOI, SPL set id, queue_id, or shard key), or null if absent. */
@@ -451,8 +446,8 @@ export class Bundle {
   repoSearch(includeScripts = false): Promise<MiniSearch> {
     const key = includeScripts ? 'repoScriptsSearch' : 'repoDocsSearch';
     const file = includeScripts ? 'repo/scripts-index.json' : 'repo/search-index.json';
-    return this.onceShared(key, async () =>
-      MiniSearch.loadJSON(await this.text(file), {
+    return this.onceShared(key, () =>
+      this.loadIndex(file, {
         fields: ['title', 'path', 'locator', 'tags', 'body'],
         storeFields: ['slug', 'path', 'kind', 'title', 'locator', 'chunk', 'total_chunks', 'snippet'],
       }),
