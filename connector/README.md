@@ -23,7 +23,7 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 
 | Tool | What it does |
 | --- | --- |
-| `get_origins_proposal_template` | Read the fields and rules for an Origins Candidate Proposal |
+| `get_origins_proposal_template` | Read the proposal form, cited step summaries, claims, findings and methods for T1D Origins |
 | `prepare_origins_proposal` | With permission, make a 30-minute link to the filled-in Origins form. Anyone with the link can read it. The contributor confirms public posting in their browser. |
 | `get_blueprint_overview` | The blueprint in plain English. Sections: summary, tests, designs, edits, environment, odds, roadmap, versions, help. Direct `design` lookup covers all 12 published designs (accepting public names like `Open-R`, `Open-Z` and legacy aliases) plus the overview-only held concept (**`Open-G`**, `Auto-GINS-Open`, early concept · on hold; rejected outside `get_blueprint_overview`). `detail: "full"` adds the technical text |
 | `list_versions` | The open draft, locked versions (frozen, citable) and the planned lock dates |
@@ -47,6 +47,22 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 | `submit_proposal` | Sends an IIP to the public queue. Signed in with GitHub, it opens the public issue at once; not signed in, it saves the checked files for a day and returns a link to the web form with them filled in. When `SUBMISSIONS_OPEN` is `false`, it runs the same checks and reports that submissions are closed |
 
 13 tools select a data bundle using `version` (`draft`, `latest` or a locked name such as `islet-1.0`). This includes `get_prelab_checks`, which reports checks unavailable if the selected bundle lacks them. There is no fixed-snapshot fallback. For `get_contributions`, version only filters the list. Eight tools take no version argument. The list includes list_versions, list_open_submissions, get_submission_status, get_review_prompt, check_draft, submit_proposal, get_origins_proposal_template and prepare_origins_proposal. Every answer starts with a plain-English summary, ends with the version it came from, and comes with `structuredContent` for programs. Three prompts (`draft_a_proposal`, `blind_review`, `submit_my_proposal`) and six resources (the blueprint, the Idea Graveyard, versions, the review template, open questions and each study) are published too.
+
+## Reading T1D Origins
+
+Call `get_origins_proposal_template` with `{}` for the form and six-step index. The evidence is read-only, including when draft links are disabled. Readers weigh the findings themselves.
+
+| Arguments | Result |
+| --- | --- |
+| `{"step":2,"view":"summary"}` | Cited summary, context, open question and a list of claim links |
+| `{"step":2}` | One complete claim per page. Follow `evidence.next` through the last record, which covers the wider step. |
+| `{"claim":"2.1"}` | All findings for and against claim 2.1, plus context, limits, gaps, sources and full wording where available |
+| `{"claim":"2"}` | Findings about step 2 as a whole |
+| `{"finding":"E2.1a"}` | The cited finding with its full claim and comparison. A finding keeps its original number when it moves to another claim. |
+| `{"step":2,"view":"methods"}` | Data, methods and publication links |
+| `{"point":"2.1"}` or `{"step":2,"view":"points"}` | Legacy source rows, with links to the present claims. Two entries in one source row can concern different claims. |
+
+A claim may have several findings on either side. An empty side means there is no listed finding there. Missing tests and shared samples appear separately. New proposals can follow this structure in the steps field. Only the author can confirm public posting.
 
 ## Reading the evidence
 

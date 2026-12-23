@@ -21,7 +21,10 @@ class Field {
     return found.concat(this.childNodes.flatMap(n=>typeof n==='string'?[]:n.all(name)));
   }
   querySelector(tag) { return this.all(tag)[0]; }
-  reset() {} add() {} addEventListener() {} setCustomValidity() {}
+  reset() {} add() {} focus() {} setSelectionRange() {}
+  addEventListener(key,handler) { this[key]=handler; }
+  setCustomValidity(value) { this.error=value; }
+  reportValidity() { return !field('rd-body').error && !field('rd-subject').error; }
 }
 const fields=new Map();
 const field=id=>{
@@ -111,4 +114,56 @@ test('the visible preview calls out each added line and clears them when uncheck
   editor.preview();
   assert.equal(footer.textContent,'');
   assert.doesNotMatch(box.textContent,/ORCID|CC-BY/);
+});
+
+test('a step-specific issue needs no fix or supporting link, and keeps its target through preview and recovery',()=>{
+  const locator='ORIGINS-001 · Step 2 · Example';
+  const {editor,box}=setup({},'ORIGINS-001');
+  editor.open(undefined,undefined,locator,'issue');
+  assert.equal(field('rd-kind').value,'issue');
+  assert.equal(field('rd-writing').textContent,'Report an issue');
+  assert.match(field('rd-tip').textContent,/don’t need to propose a fix/);
+  field('rd-outline').onclick();
+  assert.deepEqual(field('rd-body').value.trim().split(/\n+/),['## Where I spotted the issue','## What seems wrong']);
+  field('rd-subject').value='Source link';
+  field('rd-body').value='The link returns a 404.';
+  field('rd-form').input({target:field('rd-body')});
+  assert.equal(editor.validate(),true);
+  const saved=editor.restore();
+  editor.open(saved);
+  const draft=editor.note(), text='## Source link\n\nIssue found · '+locator+'\n\nThe link returns a 404.';
+  assert.equal(draft.kind,'issue');
+  assert.deepEqual(draft.links,[]);
+  assert.equal(prepareComment(draft,'',false),text);
+  assert.equal(prepareComment(draft,'',true),text+'\n\n/openislet share CC-BY-4.0 ORIGINS-001');
+  editor.preview();
+  assert.equal(box.all('rd-body')[0].textContent,'Source linkIssue found · '+locator+'The link returns a 404.');
+  editor.open(undefined,undefined,locator);
+  assert.equal(field('rd-kind').value,'context');
+});
+
+test('switching from a suggestion removes only the automatic suggestion label',()=>{
+  const {editor}=setup({},'ORIGINS-001');
+  const kind=field('rd-kind');
+  const choose=value=>{kind.value=value; field('rd-form').input({target:kind});};
+  editor.open(undefined,undefined,'ORIGINS-001 · Suggested change');
+  assert.equal(kind.value,'correction');
+  choose('issue');
+  assert.equal(editor.note().locator,'ORIGINS-001');
+  assert.match(prepareComment(editor.note(),'',false),/Issue found · ORIGINS-001/);
+  choose('correction');
+  assert.equal(editor.note().locator,'ORIGINS-001 · Suggested change');
+  field('rd-locator').value='Figure 6';
+  choose('general');
+  assert.equal(editor.note().locator,'Figure 6');
+  assert.match(prepareComment(editor.note(),'',false),/General comment · Figure 6/);
+});
+
+test('general comments work on paper pages and replies omit the contribution type',()=>{
+  const {editor,box}=setup({kind:'general',refs:[],body:'I can help check the figures.'});
+  assert.equal(editor.note().kind,'general');
+  assert.match(box.textContent,/General commentI can help check the figures\./);
+  const reply=prepareComment({...editor.note(),parent:'root'},'',true);
+  assert.doesNotMatch(reply,/General comment/);
+  assert.ok(reply.endsWith('/openislet share CC-BY-4.0'));
 });

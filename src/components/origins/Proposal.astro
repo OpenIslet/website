@@ -58,6 +58,20 @@ const fields = [
                 <span class="op-meter" id={'op-'+key+'-meter'}>0 / {limit.toLocaleString('en')}</span>
               </div>
               {hint && <p id={'op-'+key+'-hint'} class="op-hint">{hint}</p>}
+              {key==='steps' && <details class="op-structure">
+                <summary>How to organise the evidence</summary>
+                <p>State one claim per number. List every relevant finding for or against that claim, with its source. Leave either side blank if there’s no evidence for it.</p>
+                <dl>
+                  <dt>Step 1</dt><dd>What do you think happens? Keep evidence about the whole step here.</dd>
+                  <dt>Claim 1.1</dt><dd>Which specific part of that idea are you assessing?</dd>
+                  <dt>1.1 For</dt><dd>What did researchers observe? Was it direct or indirect? Cite a source below by number.</dd>
+                  <dt>1.1 Against</dt><dd>Which result or alternative explanation weakens the claim? Cite its source. Keep limits and missing tests separate.</dd>
+                  <dt>Limits and gaps</dt><dd>What remains uncertain or untested?</dd>
+                  <dt>Shared data</dt><dd>Which studies used the same samples?</dd>
+                  <dt>Open question</dt><dd>What finding would change your view?</dd>
+                </dl>
+                <p>Add 1.2 for the next claim, then 2.1 for the next step. Give the strongest evidence most weight, regardless of how many points appear on either side.</p>
+              </details>}
               {rows
                 ? <textarea rows={rows} required id={'op-'+key} data-limit={limit}
                             aria-describedby={'op-'+key+'-hint op-'+key+'-meter'}></textarea>

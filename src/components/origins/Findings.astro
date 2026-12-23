@@ -1,0 +1,48 @@
+---
+import Point from './Point.astro';
+import { counter, findingsByStep } from '../../data/origins-findings';
+interface Props { number: number; primary: number[] }
+const {number} = Astro.props;
+const topics = findingsByStep[number-1];
+if (!topics?.length) throw new Error('Missing research notes for Origins step '+number);
+const seen=new Set(Astro.props.primary);
+for (const topic of topics) {
+  for (const row of topic.rows) {
+    if (seen.has(row.point)) throw new Error('Repeated evidence reference '+number+'.'+row.point);
+    seen.add(row.point);
+  }
+  if (!topic.title.trim() || !topic.rows.length || topic.rows.some(row=>
+    !row.left.trim() || !row.kind.trim() || !row.right.trim() || !row.refs.length ||
+    row.refs.some(ref=>!Number.isInteger(ref) || !topic.sources[ref]?.label.trim() ||
+      !/^(?:https:\/\/[^\s]+|\/research\/[a-z0-9-]+#[a-z0-9-]+)$/.test(topic.sources[ref].href)))) {
+    throw new Error('Check the paired findings and sources for step '+number);
+  }
+}
+---
+<details class="og-more og-reading">
+  <summary>More findings in plain English <span class="og-total">{topics.length} topics</span><span class="og-visually-hidden"> for step {number}</span></summary>
+  <div class="og-reading-tools">
+    <p>For and Against show the direction of the evidence. A limit or missing test leaves the question open.</p>
+    <button type="button" class="og-mode" data-topics hidden>Expand all topics</button>
+  </div>
+  {topics.map((topic,index)=><details class="og-record" open={index===0}>
+    <summary><span class="og-range">{number}.{topic.rows[0].point}{topic.rows.length>1?'–'+number+'.'+topic.rows[topic.rows.length-1].point:''}</span>{topic.title}</summary>
+    {topic.rows.map(row=><div class="og-observation">
+      <div class="og-pair">
+        <div class="og-side">
+          <Point step={number} point={row.point} position={row.position} topic={topic.title}/>
+          <p>{row.left}</p>
+        </div>
+        <div class="og-side">
+          <Point step={number} point={row.point} position={counter(row.kind,row.position)} topic={topic.title}
+            heading={row.kind==='Alternative explanation' || row.kind==='Uncertainty' ? row.kind : undefined}/>
+          <p>{row.right}</p>
+        </div>
+      </div>
+      <ul class="og-source-list" aria-label={'Sources for '+topic.title}>
+        {row.refs.map(ref=>topic.sources[ref]).map(source=>
+          <li><a href={source.href} rel="noopener noreferrer">{source.label}</a></li>)}
+      </ul>
+    </div>)}
+  </details>)}
+</details>

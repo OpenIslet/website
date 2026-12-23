@@ -96,7 +96,7 @@ function confirmDecision(entry:Entry, decision:Decision, ctx:Context) {
     reason.id=label.htmlFor='rd-reason';
     reason.rows=3;
     reason.maxLength=500;
-    const privacy=el('p','rd-fine',document.getElementById('rd-private')!.textContent!);
+    const privacy=el('p','rd-fine',document.getElementById('rd-safety')!.textContent!);
     privacy.id='rd-reason-privacy';
     reason.setAttribute('aria-describedby',privacy.id);
     dialog.append(privacy,label,reason);

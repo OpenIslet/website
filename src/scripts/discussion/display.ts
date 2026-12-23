@@ -1,3 +1,4 @@
+import {originsTarget} from '../../data/origins-reference.ts';
 // One safe renderer for previews, public notes and the private queue. Author text
 // always becomes text nodes. Never trust HTML, user-supplied link targets or image tags.
 export const kinds = {
@@ -6,7 +7,9 @@ export const kinds = {
   verification: 'Replication check',
   alternative: 'Alternative explanation',
   question: 'Research question',
+  issue: 'Issue found',
   correction: 'Correction',
+  general: 'General comment',
 } as const;
 export const sourceTypes = { paper:'Paper', note:'Research note', data:'Data', code:'Code', other:'Other' } as const;
 export type Source = {type: keyof typeof sourceTypes; label: string};
@@ -180,8 +183,8 @@ export function content(entry: Pick<Entry, 'githubOrigin'|'paper'|'title'|'body'
       context.append(path ? link(label,path+'#'+encodeURIComponent(entry.section)) : el('span','',label));
     }
     if (entry.locator) {
-      const step=entry.paper==='OI-RES-003' && /^ORIGINS-001 · Step ([1-6]) · /.exec(entry.locator);
-      if (step) context.append(link(entry.locator, '/t1d-origins#ORIGINS-001-step-'+step[1]));
+      const target=entry.paper==='OI-RES-003' && originsTarget(entry.locator);
+      if (target) context.append(link(entry.locator, '/t1d-origins#'+target));
       else context.append(el('span','',entry.locator));
     }
     out.append(context);

@@ -790,17 +790,20 @@ export function startDiscussion(root:HTMLElement) {
     get('delete').onclick=()=>{dialog.close(); onRemove();};
     dialog.showModal();
   }
-  function write(parent?:Entry,section?:string) {
+  function write(parent?:Entry,section?:string,preset?:'issue') {
     const saved=editor.restore();
     if (board && !parent && !saved?.parent) return;
-    if (saved && (parent?.id && saved.parent!==parent.id || section && (saved.parent || (surface?saved.locator:saved.section)!==section))) {
+    const differentTarget=saved && (parent?.id && saved.parent!==parent.id ||
+      section && (saved.parent || (surface?saved.locator:saved.section)!==section) ||
+      preset && saved.kind!==preset);
+    if (differentTarget) {
       confirmClear('Replace your saved draft?', 'Resume draft', 'Start new draft',
-        ()=>{discard();write(parent,section);}, ()=>write());
+        ()=>{discard();write(parent,section,preset);}, ()=>write());
       return;
     }
     changeHash('#reader-discussion');
     screen('write');
-    editor.open(saved,parent,section);
+    editor.open(saved,parent,section,preset);
     publication();
     focus(get('writing'));
   }
@@ -1000,7 +1003,7 @@ export function startDiscussion(root:HTMLElement) {
       button.disabled=true;
       try {
         await start();
-        if (loaded) write(undefined,button.dataset.discussStep);
+        if (loaded) write(undefined,button.dataset.discussStep,button.dataset.discussKind==='issue'?'issue':undefined);
         else focus(problem);
       } finally {button.disabled=false;}
     };

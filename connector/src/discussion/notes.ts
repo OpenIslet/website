@@ -12,7 +12,7 @@ import type { Actor, Result } from './types';
 
 const paperSections = new Map<string, Set<string>>(papers.map(({ id, sections }) => [id, new Set(sections)]));
 paperSections.set(OCP_BOARD, new Set());
-const kinds = new Set(['verification', 'finding', 'alternative', 'correction', 'question', 'context']);
+const kinds = new Set(['verification', 'finding', 'alternative', 'correction', 'question', 'context', 'issue', 'general']);
 const sourceTypes = new Set(['paper', 'note', 'data', 'code', 'other']);
 type Source = { type: string; label: string };
 const HOUR = 3_600_000;

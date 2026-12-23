@@ -268,3 +268,23 @@ describe('one GitHub discussion', () => {
     expect(get(original.id)).toEqual(get(original.id, origins));
   });
 });
+
+describe('issue reports and general comments on GitHub', () => {
+  it.each(['Issue found', 'General comment'])('keeps %s and the step in the reviewed copy and honours opt-in', async label => {
+    const { add, poll } = simulation();
+    const body = label + ' · ORIGINS-001 · Step 2 · Example\n\nThe link returns a 404.';
+    const text = '## Source link\n\n' + body;
+    add(text);
+    await poll();
+    expect(queue()).toEqual([]);
+    const source = add(text + bothCommand);
+    await poll();
+    expect(queue()).toMatchObject([{ title: 'Source link', body, githubUrl: source.url, placement: 'both' }]);
+    expect(list()).toEqual([]);
+    expect(list(origins)).toEqual([]);
+    const [pending] = queue();
+    publish(pending);
+    expect(get(pending.id, origins)).toMatchObject({ title: 'Source link', body, githubUrl: source.url });
+    expect(get(pending.id)).toEqual(get(pending.id, origins));
+  });
+});

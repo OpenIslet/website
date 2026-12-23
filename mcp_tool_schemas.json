@@ -11,10 +11,51 @@
     {
       "name": "get_origins_proposal_template",
       "category": "read_only_anonymous",
-      "description": "Read the fields and contribution rules for a new Origins Candidate Proposal (OCP). No account or draft required.",
+      "description": "Read the Origins Candidate Proposal (OCP) form and optional evidence outline. For ORIGINS-001, use step with view=\"summary\", \"claims\" or \"methods\", or use claim=\"2.1\", claim=\"2\" (wider step) or finding=\"E2.1a\" alone. Point numbers are legacy source references. No account or draft required.",
       "inputSchema": {
         "type": "object",
-        "properties": {},
+        "properties": {
+          "step": {
+            "description": "ORIGINS-001 step. Omit all fields for the proposal form and six-step index.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "claim": {
+            "description": "Use alone for a complete claim, e.g. \"2.1\". Use \"2\" for findings that address the wider step.",
+            "type": "string",
+            "maxLength": 6,
+            "pattern": "^[1-6](?:\\.[1-9][0-9]{0,3})?$"
+          },
+          "finding": {
+            "description": "Use alone for a finding and the complete claim it bears on, e.g. \"E2.1a\".",
+            "type": "string",
+            "maxLength": 8,
+            "pattern": "^E[1-6]\\.[1-9][0-9]{0,3}[ab]$"
+          },
+          "point": {
+            "description": "Legacy source number, e.g. \"2.1\". Retrieves the original references, which may concern different claims.",
+            "type": "string",
+            "maxLength": 6,
+            "pattern": "^[1-6]\\.[1-9][0-9]{0,3}$"
+          },
+          "view": {
+            "description": "With step, use claims (default) for one complete claim per page, summary for a cited overview, methods for data and methods, or points for legacy source numbers.",
+            "type": "string",
+            "enum": [
+              "claims",
+              "summary",
+              "points",
+              "methods"
+            ]
+          },
+          "page": {
+            "description": "With step, read one claim or six legacy source rows per page. Starts at 1. Omit for summary or methods.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9999
+          }
+        },
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "additionalProperties": false
       }

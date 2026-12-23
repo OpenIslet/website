@@ -1,0 +1,20 @@
+---
+import {originsTarget, type Position} from '../../data/origins-reference';
+import {discussionOpen} from '../../data/site';
+interface Props {
+  step: number; point: number; position: Position; topic: string; heading?: string;
+}
+const {step,point,position,topic,heading}=Astro.props;
+const label=step+'.'+point+' '+position;
+const locator='ORIGINS-001 · '+label+' · '+topic;
+const id=originsTarget(locator);
+if (!id || locator.length>160) throw new Error('Check the Origins reference for '+label);
+---
+<div class="og-point" id={id} data-position={position} tabindex="-1">
+  <span class="og-ref-fallback">{label}</span>
+  <button class="og-ref" type="button" data-copy={id} hidden
+    aria-label={'Copy link to '+label+' · '+topic} title={'Copy link to '+label}>{label}</button>
+  {heading && <span class="og-point-title">{heading}</span>}
+  {discussionOpen && <button type="button" class="og-comment" data-discuss-step={locator}
+    aria-label={'Discuss '+label+' · '+topic}>Discuss</button>}
+</div>

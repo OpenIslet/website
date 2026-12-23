@@ -98,7 +98,7 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
           <button id="rd-outline" class="rd-text" type="button">Use an outline</button>
         </div>
         <p class="rd-hint" id="rd-tip"></p>
-        <p class="rd-privacy" id="rd-private"><strong>Important privacy notice:</strong> This is a scientific research forum. Do not post personal medical records, CGM data, lab results, or identifiable patient information. Nothing on this page is medical advice.</p>
+        <p class="rd-privacy" id="rd-private"><strong>Your post will be public on GitHub.</strong> <span id="rd-safety">Do not post personal medical records, CGM data, lab results, or identifiable patient information. Nothing on this page is medical advice.</span></p>
         <textarea id="rd-body"  rows="9" required aria-describedby="rd-tip rd-count rd-private"></textarea>
         <div class="rd-between rd-progress">
           <span class="rd-fine" id="rd-count">0 words · 0 / 20,000 characters</span>
@@ -116,7 +116,7 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
             <option value="">The whole paper</option>
             {headings.map(h => <option value={h.slug}>{h.depth===3?'↳ ':''}{h.text}</option>)}
           </select>
-          <label for="rd-locator">{surface ? 'Step, figure or short quote' : 'Figure, table or short quote'} <span class="rd-fine">Optional</span></label>
+          <label for="rd-locator">{surface ? 'Evidence point, step or short quote' : 'Figure, table or short quote'} <span class="rd-fine">Optional</span></label>
           <input id="rd-locator" placeholder="e.g. Table 2, last row" maxlength="160" />
         </details>
         <div id="rd-evidence">

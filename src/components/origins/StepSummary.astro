@@ -1,0 +1,28 @@
+---
+import { summaries, evidenceHref } from '../../data/origins-summaries';
+import { claims } from '../../data/origins-claims';
+import type {EvidenceStep} from '../../data/origins-dossier';
+interface Props {step:EvidenceStep}
+const {step}=Astro.props;
+const n=step.step, current=summaries[n-1];
+const base='ORIGINS-001-step-'+n;
+const titles=new Map(claims.flatMap(c=>[...c.for,...c.against,...c.notes].map(f=>['E'+f.ref, f.heading] as const)));
+const citation=(ref:string)=>({
+  href:evidenceHref(ref,n),
+  title:titles.get(ref),
+  'aria-label':ref==='methods'?'Data and methods for step '+n:'Evidence '+ref+' · '+titles.get(ref),
+});
+---
+<div class="od-summary">
+  <div class="od-narrative">
+    {current.paragraphs.map(p=><p>{p.text}{' '}<span class="od-links">{p.refs.map(r=><a {...citation(r)}>{r==='methods'?'Methods':r}</a>)}</span></p>)}
+  </div>
+  <aside class="og-weigh" aria-label={'Scope of step '+n}>
+    <h5>Scope of the evidence</h5>
+    <p>{current.context.text}</p>
+    <div class="od-links">{current.context.refs.map(r=><a {...citation(r)}>{r==='methods'?'Methods':r}</a>)}</div>
+    <h5>Open question</h5>
+    <p>{step.gap}</p>
+    <a class="od-method" href={'#'+base+'-methods'}>Data and methods ↓</a>
+  </aside>
+</div>

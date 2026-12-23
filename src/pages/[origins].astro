@@ -2,14 +2,19 @@
 import PageBanner from '../components/PageBanner.astro';
 import Layout from '../layouts/Layout.astro';
 import { discussionOpen, indexable, showOrigins } from '../data/site';
-import { candidates, originsIntro, originsPreview, validateOrigins } from '../data/origins';
+import { academicPaper, publications, candidates, originsIntro, originsPreview, validateOrigins } from '../data/origins';
 import { papers } from '../data/research';
 import Discussion from '../components/research/Discussion.astro';
 import Inline from '../components/origins/Inline.astro';
+import StepSummary from '../components/origins/StepSummary.astro';
+import Claims from '../components/origins/Claims.astro';
+import EvidenceNotes from '../components/origins/EvidenceNotes.astro';
 import Trace from '../components/origins/Trace.astro';
 import AssistantDraft from '../components/origins/AssistantDraft.astro';
 import Proposal from '../components/origins/Proposal.astro';
 import '../styles/origins.css';
+import '../styles/origins-claims.css';
+import '../styles/origins-step-summary.css';
 
 export function getStaticPaths() {
   if (!showOrigins && discussionOpen) {
@@ -23,6 +28,7 @@ validateOrigins(candidates, originsPreview);
 const candidate = candidates[0];
 const paper = papers.find(p=>p.id===candidate.paper);
 if (!paper) throw new Error('The registered T1D Origins paper is missing.');
+const locator=(i:number)=>candidate.id+' · Step '+(i+1)+' · '+candidate.steps[i].label;
 const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
 ---
 <Layout title="T1D Origins" current="/t1d-origins" description={originsIntro} noindex={originsPreview}>
@@ -51,9 +57,9 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
     <nav aria-label="T1D Origins" class="og-nav">
       <div class="container">
         <a href={'#'+candidate.id}>Candidates <span>{candidates.length}</span></a>
-        <a href="#evidence">Evidence chain</a>
-        <a href="#deciding-test">Deciding test</a>
-        <a class="og-nav-guide" href="#how-it-works">How it works</a>
+        <a href="#evidence">Evidence by step</a>
+        <a href="#deciding-test">Proposed tests</a>
+        <a class="og-nav-guide" href="#how-it-works">How to contribute</a>
         {discussionOpen && <a class="og-nav-proposals" href="/t1d-origins/proposals">Proposals</a>}
         {discussionOpen && <a href="#reader-discussion" class="og-comments">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 1-2Z"/><path d="M8 8h9M8 12h5"/></svg>
@@ -66,15 +72,9 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
       <details class="og-intro">
         <summary>About T1D Origins</summary>
         <div>
-          <p>Type 1 diabetes destroys insulin-producing beta cells, yet <strong>we still do not know the exact molecular trigger that makes a person’s own immune system suddenly see healthy beta cells as foreign.</strong> Solving that mystery could unlock earlier detection, genuine prevention, and better protection for replaced beta cells.</p>
-          <p><strong>OpenIslet T1D Origins</strong> puts that question out in the open as a shared scientific challenge. Every entry here is a <strong>living conjecture</strong> — not a proven fact, not a treatment claim, and strictly separate from our <code>Islet-1</code> beta-cell replacement blueprint (<code>0.0 pp</code> impact on <code>#odds</code>). Each candidate tracks:</p>
-          <ul>
-            <li><strong>The proposed chain of events</strong> (in plain English and technical detail),</li>
-            <li><strong>What evidence currently holds up</strong> and <strong>exactly which links are weak or challenged</strong>,</li>
-            <li><strong>The cheapest, cleanest bench test that could falsify it</strong>, and</li>
-            <li><strong>Open public discussion on GitHub</strong>, with optional website copies shown here after maintainer approval.</li>
-          </ul>
-          <p>When an independent critic pokes a real hole in a candidate, we update the scorecard transparently and credit them. When a decisive lab test falsifies a candidate, we close it cleanly and move on. <strong>Proving what <em>doesn’t</em> cause T1D is progress too.</strong></p>
+          <p>In type 1 diabetes, the immune system attacks the beta cells that make insulin. We want to understand how that attack begins.</p>
+          <p>Each candidate is a hypothesis. We show what the evidence supports, where it falls short and what would change our assessment. We credit contributions and record negative results.</p>
+          <p>This research is separate from the <a href="/blueprint">Islet-1 blueprint</a> and does not change its estimates. These proposals are not medical advice.</p>
         </div>
       </details>
       <article id={candidate.id} aria-labelledby="og-candidate-name">
@@ -90,18 +90,33 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
             : <span data-origin-proposer>{candidate.proposer}</span>}</p>
           <div class="og-overview">
             <div>
-              <h3>The Idea (Plain English):</h3>
-              <p><Inline text={candidate.summary}/></p>
+              <h3>The hypothesis</h3>
+              <p>Could a cell’s defence against a virus change the instructions for making insulin? If a beta cell reads the altered message, it might make an unfamiliar protein fragment. The immune system might then attack the cell.</p>
+              <p class="og-key">Two studies show the <a href={paper.href+'#comparing-whole-samples'}>same six gaps in copies of insulin RNA</a>. Were those gaps already there inside living cells?</p>
+              <details class="og-more">
+                <summary>Scientific background</summary>
+                <p><Inline text={candidate.summary}/></p>
+                <p>{candidate.confidence}</p>
+                <ul class="og-source-list" aria-label="Background reading">
+                  {candidate.references.map(ref=><li><a href={ref.href} rel="noopener noreferrer">{ref.label}</a></li>)}
+                </ul>
+              </details>
             </div>
-            <div class="og-context">
-              <h3>Confidence Tier</h3>
-              <p>{candidate.confidence}</p>
-              <h3>Linked Research</h3>
+            <aside class="og-context" aria-label="OpenIslet papers">
+              <h3>OpenIslet research</h3>
               <ul>
                 <li><a href={paper.href}>{candidate.paperTitle}</a></li>
-                {candidate.references.map(ref=><li><a href={ref.href} rel="noopener noreferrer">{ref.label}</a></li>)}
+                <li><a href={academicPaper}>Academic preprint <span>v2.6</span></a></li>
+                <li><a href={paper.href+'#post-publication-stress-test-update'}>Evidence update <span>23 Dec 2026</span></a></li>
               </ul>
-            </div>
+              <details class="og-more">
+                <summary>Earlier exploratory papers</summary>
+                <ul>
+                  {['OI-RES-001','OI-RES-002'].map(id=>papers.find(item=>item.id===id)).map(earlier=>
+                    earlier && <li><a href={earlier.href}>{earlier.title}</a></li>)}
+                </ul>
+              </details>
+            </aside>
           </div>
           <div class="og-tools">
             <a href="#history">Revision history</a>
@@ -111,60 +126,76 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
         <section id="evidence" aria-labelledby="og-chain">
           <div class="og-row">
             <div><h3 id="og-chain">{candidate.chainHeading}</h3>
-              <p class="og-hint">Choose a step to see the evidence or suggest a change.</p>
+              <p class="og-hint">Select a step to read the summary, then open a claim to compare the evidence for and against it.</p>
             </div>
             <button type="button" class="og-mode" data-layout aria-pressed="false" hidden>Expand all steps</button>
           </div>
+          <details class="og-gaps og-more">
+            <summary>Compare the open questions</summary>
+            <ol>{candidate.steps.map((step,i)=><li>
+              <a href={'#'+stepId(i)}>{i+1}. {step.name}</a>
+              <span>{step.gap}</span>
+            </li>)}</ol>
+          </details>
           <div class="og-chain">
             {candidate.steps.map((step,i)=><div class="og-step" data-tone={step.tone} id={stepId(i)}>
               <button type="button" class="og-selector" id={stepId(i)+'-button'} aria-controls={stepId(i)+'-detail'} aria-expanded="true">
                 <span class="og-index"><span class="og-visually-hidden">Step </span>{i+1}</span>
-                <span class="og-name">{step.label}</span>
+                <span class="og-name">{step.name}</span>
                 <span class="og-status">{step.status}</span>
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
               </button>
               <section class="og-detail" id={stepId(i)+'-detail'} aria-labelledby={stepId(i)+'-title'}>
                 <div class="og-detail-head">
-                  <span class="og-id">Step {i+1} of {candidate.steps.length}</span>
+                  <span class="og-id">Step {i+1} of {candidate.steps.length} · Evidence summary</span>
                   <button type="button" hidden data-copy={stepId(i)} aria-label={'Copy link to step '+(i+1)}>Copy link</button>
                 </div>
-                <h4 id={stepId(i)+'-title'}>{step.label}:</h4>
-                {!step.statusDetail && <span class="og-status">{step.status}</span>}
-                <div class="og-explain">
-                  {step.statusDetail && <p><strong><Inline text={step.statusDetail}/></strong></p>}
-                  {step.paragraphs && <p><Inline text={step.paragraphs[0]}/></p>}
-                  {((step.paragraphs?.length ?? 0)>1 || step.evidence) && <details>
-                    <summary>Evidence and limitations<span class="og-visually-hidden"> for step {i+1}</span></summary>
-                    {step.paragraphs?.slice(1).map(text=><p><Inline text={text}/></p>)}
-                    {step.evidence && <ul>
-                      {step.evidence.map(entry=><li>
-                        <Inline text={entry.text}/>
-                        {entry.subitems && <ul>{entry.subitems.map(text=><li><Inline text={text}/></li>)}</ul>}
-                      </li>)}
-                    </ul>}
-                  </details>}
+                <h4 id={stepId(i)+'-title'}>{step.shortQuestion}</h4>
+                <StepSummary step={step}/>
+                <div class="og-findings" id={stepId(i)+'-comparison'}>
+                  <div class="og-full og-full-lead">
+                    <p class="og-review"><strong>Scope note.</strong> {step.review}</p>
+                    <p><strong>{step.question}</strong> <Inline text={step.summary}/></p>
+                  </div>
+                  <Claims number={i+1}/>
                 </div>
-                {discussionOpen && <button class="btn btn--quiet og-discuss" type="button" data-discuss-step={candidate.id+' · Step '+(i+1)+' · '+step.label}>
-                  Discuss step {i+1} <span aria-hidden="true">→</span>
-                </button>}
+                <EvidenceNotes step={step} number={i+1}/>
+                {discussionOpen && <div class="og-step-actions">
+                  <button class="btn btn--quiet og-discuss" type="button" data-discuss-step={locator(i)}>
+                    Discuss step {i+1} <span aria-hidden="true">→</span>
+                  </button>
+                  <button type="button" class="og-issue" data-discuss-kind="issue" data-discuss-step={locator(i)}>
+                    Report an issue<span class="og-visually-hidden"> with step {i+1}</span>
+                  </button>
+                </div>}
               </section>
             </div>)}
           </div>
+          <details class="og-biblio og-more">
+            <summary>OpenIslet papers and data</summary>
+            <ul class="og-source-list">{publications.map(ref=><li><a href={ref.href} rel="noopener noreferrer">{ref.label}</a></li>)}</ul>
+          </details>
+          <p class="og-source-note">The three exploratory papers and the academic preprint draw on overlapping data. The <a href={paper.href+'#post-publication-stress-test-update'}>later evidence update</a> explains which conclusions changed.</p>
           <p id="og-copy-result" role="status" aria-live="polite"></p>
         </section>
 
         <section id="deciding-test" aria-labelledby="og-test-heading">
           <h3 id="og-test-heading">{candidate.testHeading}</h3>
+          <p>We propose two checks to find out when the gaps form. We estimate 2–4 weeks of lab work. No results have been reported.</p>
           <ol class="og-rules" role="list">
             {candidate.checks.map((check,i)=><li>
               <span class="og-check-number" aria-hidden="true">{i+1}</span>
-              <h4><Inline text={check.label}/></h4>
-              <p><Inline text={check.text}/></p>
+              <div>
+                <h4>{check.question}</h4>
+                <p>{check.text}</p>
+                <span class="og-estimate">{check.label} · {check.estimate}</span>
+              </div>
             </li>)}
           </ol>
-          <p class="og-stop"><Inline text={candidate.stop}/></p>
+          <p class="og-stop"><strong>When we would stop</strong> <Inline text={candidate.stop}/></p>
+          <a class="og-plan" href={paper.href+'#post-publication-stress-test-update'}>Read the proposed checks and stopping rule</a>
         </section>
-        <section id="history" aria-labelledby="og-history">
+        <section id="history" class:list={{'og-empty':!candidate.revisions?.length}} aria-labelledby="og-history">
           <h3 id="og-history">Revision history</h3>
           {candidate.revisions?.length ? <ol class="og-revisions">{candidate.revisions.map(rev=><li data-origin-revision>
             <time datetime={rev.date}>{rev.date}</time>
@@ -172,30 +203,38 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
             <p data-revision-reason>{rev.reason}</p>
             <div>Contributed by <span data-revision-credit>{rev.contributors.join(', ')}</span></div>
             <a data-revision-source href={rev.href} rel="noopener noreferrer nofollow">View suggestion</a>
-          </li>)}</ol> : <p>No revisions published. Each change will record what changed, why and who contributed.</p>}
+          </li>)}</ol> : <p>No revisions to this candidate yet.</p>}
         </section>
       </article>
       <section id="how-it-works" aria-labelledby="og-guide">
-        <h2 id="og-guide">Submit an Origins Candidate Proposal (OCP) or Challenge an Existing Candidate</h2>
-        <p>Anyone — researchers, clinicians, bioinformaticians, or community scientists — can participate using two distinct routes:</p>
+        <h2 id="og-guide">How to contribute</h2>
+        <p>Anyone can read your post on GitHub immediately. You choose whether to offer a copy for OpenIslet. A maintainer reviews every copy before it appears here.</p>
         <div class="og-guide-grid">
           <div>
-            <h3>Discuss or suggest a change to an existing candidate:</h3>
-            <p>Draft here or go straight to GitHub. You publish the comment yourself on GitHub, where it is public immediately. To offer a copy for review here, choose both this candidate and the linked paper. You can also share with the paper alone. Replies follow the opening comment’s destinations. Each website copy needs maintainer approval.</p>
-            {discussionOpen && <button type="button" data-discuss-step="ORIGINS-001 · Suggested change">Suggest a change <span aria-hidden="true">→</span></button>}
+            <h3>Discuss this candidate</h3>
+            <p>Share evidence, ask a question or report an issue. Choose a step above to link your comment to it. You can post from this page with GitHub sign-in or go directly to GitHub.</p>
+            {discussionOpen && <div class="og-tools">
+              <button type="button" data-discuss-step="ORIGINS-001 · Suggested change">Suggest a change <span aria-hidden="true">→</span></button>
+              <a href="#reader-discussion">Reader comments</a>
+            </div>}
+            <details class="og-more"><summary>Where comments appear</summary>
+              <p>Choose this candidate and its linked paper to offer a copy for both pages. You can also choose the paper alone. Replies follow the opening comment’s destinations.</p>
+            </details>
           </div>
           <div>
-            <h3>Submit an Origins Candidate Proposal (OCP):</h3>
-            <p>An Origins Candidate Proposal (OCP) suggests a different explanation. Preview your draft and sign in with GitHub. You can verify your ORCID iD for credit. When you post, anyone can read it on GitHub immediately. You can include a sharing line to request review on OpenIslet.</p>
-            <p>When we import your proposal for review, we give it a permanent number such as <code>OCP-0001</code>. Approved copies appear on the proposal board. Adding a candidate to the ledger with an <code>ORIGINS</code> number is a separate decision.</p>
+            <h3 id="propose">Propose a new candidate</h3>
+            <p>An Origins Candidate Proposal (OCP) puts forward a different explanation. Preview your draft, sign in with GitHub and optionally verify your ORCID iD for credit.</p>
             {discussionOpen && <div class="og-tools">
               <button type="button" data-propose aria-haspopup="dialog">Submit an OCP <span aria-hidden="true">→</span></button>
               <a href="/t1d-origins/proposals">Browse proposals</a>
             </div>}
+            <details class="og-more"><summary>How proposals are reviewed</summary>
+              <p>Include the sharing line to request review on OpenIslet. We assign a permanent number such as <code>OCP-0001</code> when we import your proposal for review. Approved copies appear on the proposal board. Adding a candidate to the ledger with an <code>ORIGINS</code> number is a separate decision.</p>
+            </details>
             {discussionOpen && <AssistantDraft />}
           </div>
         </div>
-        <p class="og-privacy"><strong>Important privacy notice:</strong> This is a scientific research forum. <strong>Do not post personal medical records, CGM data, lab results, or identifiable patient information.</strong> Nothing on this page is medical advice.</p>
+        <p class="og-privacy"><strong>Do not post personal medical records, CGM data, lab results, or identifiable patient information.</strong> Nothing on this page is medical advice.</p>
         <div class="og-tools"><a href="/submit">Propose an Islet-1 change instead <span aria-hidden="true">→</span></a></div>
       </section>
       {discussionOpen && <div class="og-discussion"><Discussion paper={paper} surface="ORIGINS-001"/></div>}

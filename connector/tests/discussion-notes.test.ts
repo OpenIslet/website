@@ -188,7 +188,7 @@ describe('discussion input and evidence links', () => {
     const root = published();
     for (const parent of [undefined, root]) {
       for (const title of [undefined, '', '  ', '\u200b']) {
-        for (const kind of ['verification', 'finding', 'alternative', 'correction', 'question', 'context']) {
+        for (const kind of ['verification', 'finding', 'alternative', 'correction', 'question', 'context', 'issue', 'general']) {
           expect(call('submit', viewer, payload(viewer, { parent, kind, title })).status).toBe(400);
         }
       }
@@ -197,11 +197,11 @@ describe('discussion input and evidence links', () => {
     expect(mine(viewer)).toEqual([]);
   });
 
-  it('accepts exactly the field limits and all six note kinds, retaining plain text and normalising line endings', () => {
+  it('accepts exactly the field limits and all eight note kinds, retaining plain text and normalising line endings', () => {
     const link = 'https://example.test/'.padEnd(500, 'x');
     const max = { title: 'A'.repeat(120), body: '字'.repeat(20_000), links: Array(8).fill(link) };
     expect(submit(max)).toMatchObject(max);
-    for (const kind of ['verification', 'finding', 'alternative', 'correction', 'question', 'context']) {
+    for (const kind of ['verification', 'finding', 'alternative', 'correction', 'question', 'context', 'issue', 'general']) {
       expect(submit({ kind, body: '  **β** < 3\r\n- 🔬  ' })).toMatchObject({ kind, body: '**β** < 3\n- 🔬', verified: false });
     }
     const links = ['https://example.test:8443/notes?q=a%20b#id', 'HTTPS://example.test/me@host'];

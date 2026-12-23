@@ -1,3 +1,4 @@
+import {originsTarget} from '../../data/origins-reference.ts';
 import { bodyLimit, words, type Entry, type Kind, type User, content, kinds, el, link, action, githubLink } from './display';
 import { draftsPrefix } from './account';
 import { prepareComment } from './handoff';
@@ -9,6 +10,8 @@ const prompts: Record<Kind,string> = {
   finding:'What did you observe, how did you check it, and what remains uncertain?',
   verification:'Which result did you check? Describe the data, your method and what matched or differed.',
   alternative:'What else could explain the result? What evidence could tell the explanations apart?',
+  issue:'Where did you spot the problem? Describe what looks wrong, such as a broken link, a missing citation or a claim that goes beyond the evidence. You don’t need to propose a fix.',
+  general:'Share a comment about the research or offer a way to help. Leave out personal details.',
   correction:'Which detail needs a change? Give the proposed wording or value and your evidence.',
 };
 const outlines:Record<Kind,string[]>={
@@ -16,6 +19,8 @@ const outlines:Record<Kind,string[]>={
   finding:['What I found','How I checked it','What remains uncertain'],
   verification:['Result I checked','Data and method','What matched or differed','Limitations'],
   alternative:['Another explanation','Why it fits','How to tell the difference'],
+  issue:['Where I spotted the issue','What seems wrong'],
+  general:['My comment','Why it matters'],
   correction:['Current wording or value','Suggested change','Evidence'],
   context:['Connection to this paper','Evidence','What this adds'],
 };
@@ -153,13 +158,15 @@ export function composer(paper:string, surface?:string) {
   function updateStepContext() {
     if (!origins || parent) return;
     const ref=locator.value.trim();
-    const match=Array.from(document.querySelectorAll<HTMLButtonElement>('[data-discuss-step]'))
-      .find(button=>button.dataset.discussStep===ref)?.closest('.og-step');
+    // A saved draft can predate an editorial rename. Preserve the original
+    // quotation while linking it by the same stable step ID as a published note.
+    const target=originsTarget(ref);
+    const match=target && document.getElementById(target);
     for (const id of ['context','preview-context']) {
       const box=get(id);
       if (match) {
-        const a=link(ref,'#'+match.id);
-        a.title='Return to this step';
+        const a=link(ref,'#'+target);
+        a.title='Return to this evidence';
         box.replaceChildren('Discussing ',a);
       } else if (suggesting()) {
         box.replaceChildren('Approved suggestions appear on both pages. We credit adopted changes in ',link('Revision history','#history'),'.');
@@ -170,13 +177,17 @@ export function composer(paper:string, surface?:string) {
     updateStepContext();
     get('outline').hidden=!!body.value.trim();
     sizeBody();
-    get('writing').textContent=parent?'Write a response':suggesting()?'Suggest a change':'Start a thread';
-    get('preview').textContent=parent?'Preview response':suggesting()?'Preview suggestion':'Preview note';
-    get('body-label').textContent=parent?'Your response':suggesting()?'Your suggested change':'Your note';
+    const [heading,button,label]=parent?['Write a response','Preview response','Your response']
+      :kind.value==='issue'?['Report an issue','Preview issue','Your issue report']
+      :suggesting()?['Suggest a change','Preview suggestion','Your suggested change']
+      :['Start a thread','Preview note','Your note'];
+    get('writing').textContent=heading;
+    get('preview').textContent=button;
+    get('body-label').textContent=label;
     get('locate').textContent=section.value || locator.value ? (origins?'Reference · ':'In this paper · ')+(section.value?section.selectedOptions[0].text.replace(/^↳ /,''):locator.value) : origins?'Point to a step, figure or quote':'Point to a section, figure or quote';
     get('tip').textContent=parent?'Address the opening note. Explain what your evidence adds or challenges so the response makes sense on its own.'
       :suggesting()?'Which step would you change and why? Add sources below.'
-      :origins && kind.value==='context'?'Which step are you responding to? Explain what your sources add and what could change your view.':prompts[kind.value as Kind];
+      :origins && kind.value==='context'?(originsTarget(locator.value.trim())?'Explain how your source supports or challenges this point and what could change your view.':'Which point are you responding to? Explain what your sources add and what could change your view.'):prompts[kind.value as Kind];
     const n=words(body.value);
     const over=body.value.length>bodyLimit;
     const count=get('count');
@@ -189,7 +200,15 @@ export function composer(paper:string, surface?:string) {
     title.setCustomValidity(''); body.setCustomValidity('');
     guidance(); save();
   }
-  form.addEventListener('input',change);
+  form.addEventListener('input',event=>{
+    // A reader can start with “Suggest a change” and then choose another type.
+    // Never describe their issue as a suggestion or overwrite a custom locator.
+    if (event.target===kind && origins && !parent && locator.value===suggestedLocator &&
+        (suggestedLocator===suggestion || suggestedLocator===surface)) {
+      locator.value=suggestedLocator=suggesting()?suggestion:'ORIGINS-001';
+    }
+    change();
+  });
   function restore() {
     if (cached!==undefined) return cached ?? undefined;
     try {
@@ -198,7 +217,7 @@ export function composer(paper:string, surface?:string) {
     } catch { /* Text input still works without storage. */ }
     return undefined;
   }
-  function open(saved?:Draft, thread?:Entry, focus?:string) {
+  function open(saved?:Draft, thread?:Entry, focus?:string, preset?:'issue') {
     form.reset();
     key=saved?.key||crypto.randomUUID();
     parent=saved?.parent||thread?.id;
@@ -220,13 +239,13 @@ export function composer(paper:string, surface?:string) {
     }
     title.value=saved?.title||'';
     body.value=saved?.body||'';
-    kind.value=saved?.kind||thread?.kind||(origins && focus===suggestion?'correction':'context');
+    kind.value=saved?.kind||thread?.kind||preset||(origins && focus===suggestion?'correction':'context');
     section.value=saved?.section||(!origins?focus:'')||thread?.section||'';
     if (section.selectedIndex===-1) section.value='';
     suggestedLocator=saved?saved.suggestedLocator:origins?focus:undefined;
     locator.value=saved?.locator??suggestedLocator??'';
     get('kind-field').hidden=!!parent;
-    get<HTMLDetailsElement>('location').open=!parent && (!!section.value || !!locator.value && locator.value!==suggestion);
+    get<HTMLDetailsElement>('location').open=!parent && (!!section.value || !!locator.value && locator.value!==suggestion && !(origins && originsTarget(locator.value)));
     get<HTMLDetailsElement>('format').open=false;
     sources.restore(saved?.refs||[]);
     consent.checked=false;

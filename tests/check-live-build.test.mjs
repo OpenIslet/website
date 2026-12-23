@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { candidates } from '../src/data/origins.ts';
 import { privateReview } from '../scripts/private-review-files.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -22,7 +23,7 @@ const originsSource = 'src/data/origins.ts';
 const suggestion = 'https://github.com/example/example/discussions/1#discussioncomment-2';
 const revision = { date: '2026-01-01', label: 'Update', reason: 'Explanation', contributors: ['Author'], href: suggestion };
 function setOrigins(dir, preview, revisions = []) {
-  const candidate = {id: 'ORIGINS-001', paper: 'OI-RES-003', proposer: 'Group', revisions};
+  const candidate = {...candidates[0], proposer: 'Group', revisions};
   writeWithDir(join(dir, originsSource),
     'export {validateOrigins} from ' + JSON.stringify(new URL('../' + originsSource, import.meta.url).href) + ';\n' +
     'export const originsPreview = ' + preview + ';\nexport const candidates = ' + JSON.stringify([candidate]) + ';');
@@ -63,6 +64,7 @@ function makeFixtureCopy({ open = true, synthetic = true } = {}) {
     localPackText.includes(snapshot.generation) && localPackText.includes('## Open designs');
 
   if (!synthetic && localReady) {
+    cpSync(join(root,'src/data/origins-dossier.ts'),join(dir,'src/data/origins-dossier.ts'));
     cpSync(join(root, originsSource), join(dir, originsSource));
     if (open) cpSync(join(root, registry), join(dir, registry));
     writeWithDir(join(dir, snapshotPath), JSON.stringify(snapshot));

@@ -134,3 +134,10 @@ html:has(#op-dialog[open]) { overflow: hidden; }
   #op-dialog { overflow-y: auto; overscroll-behavior: contain; }
   #op-dialog .op-scroll { overflow-y: visible; }
 }
+
+#op-dialog .op-structure {margin:.45rem 0 .75rem;font-size:.93rem;line-height:1.5}
+#op-dialog .op-structure summary {cursor:pointer;font-weight:500;color:#2438bd;padding:.3rem 0}
+#op-dialog .op-structure dl {display:grid;grid-template-columns:minmax(7rem,auto) 1fr;gap:.38rem 1rem;margin:.65rem 0;padding:.9rem;background:#f3f7fa}
+#op-dialog .op-structure dt {font-weight:600}
+#op-dialog .op-structure dd {margin:0}
+@media(max-width:36rem){#op-dialog .op-structure dl {display:block} #op-dialog .op-structure dt:not(:first-child) {margin-top:.5rem}}

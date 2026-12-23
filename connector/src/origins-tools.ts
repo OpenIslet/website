@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import type { Answer } from './core/answer';
 import type { OriginsDraft } from './origins-handoff';
+import { originsEvidence, originsIndex, originsLookupSchema } from './origins-evidence';
 
 export const originsSchema=z.strictObject({
   title:z.string().min(1).max(120).describe('One line. Omit any OCP number.'),
@@ -13,18 +14,46 @@ export const originsSchema=z.strictObject({
   consent_to_stage:z.boolean().describe('True only after the author agrees to make a 30-minute draft link. Anyone with the link can read it.'),
 });
 
-export function originsTemplate(site:string, enabled:boolean):Answer {
+// Optional guidance only. The proposal format, field limits and confirmation
+// checks are identical whether the author uses this outline or ordinary prose.
+const stepOutline = {
+  optional:true,
+  field:'steps',
+  repeat:'Use as many steps as your explanation needs. Number specific claims within each step. A finding about the entire step belongs in a separate step-level record.',
+  claim:'What specific claim could someone test?',
+  comparison:{
+    reference:'Step number and claim number, for example 1.1.',
+    support:'List each result supporting this claim. Distinguish direct and indirect evidence.',
+    challenge:'List each result that challenges this exact claim. Either side can have none, one or many findings. Never invent a match.',
+    notes:'Keep context, limits, missing tests and other open questions in separate notes. Missing evidence alone does not count against a claim.',
+    sources:'Cite each finding using the source numbers in your list of one to four public links or DOIs.',
+    independence:'Identify shared samples and repeat analyses. Do not count points as votes or assign unsupported scores.',
+  },
+  gap:'What remains unknown? What observation would settle this step?',
+};
+
+export function originsTemplate(site:string, enabled:boolean, input:z.infer<typeof originsLookupSchema>={}):Answer {
+  if (Object.values(input).some(value=>value!==undefined)) {
+    return originsEvidence(site,input);
+  }
+  const index=originsIndex(site);
   return {
     summary:'An Origins Candidate Proposal (OCP) puts forward a different explanation for T1D Origins.',
     body:[
       'For a change to an existing candidate, use Suggest a change on the Origins page.',
       'For a new proposal, collect a short title, a plain-English summary, the proposed explanation, one to four public source links and a result that would rule it out.',
-      'Keep identifying information and personal health data out. Leave out account details, ORCID, numbers and sharing commands.',
+      'Keep identifying information and personal health data out. Leave out account details, ORCID, OCP numbers and sharing commands.',
       enabled?'Show the author the draft. Ask before preparing a 30-minute link. Anyone with the link can read the draft.':'Open the website form to continue. Draft links are currently unavailable.',
       'The author signs in with GitHub and can verify an ORCID iD on the form. Only the author confirms public posting. An optional website copy requires human approval.',
       site+'/t1d-origins#propose',
+      'Optional outline for the proposed explanation. '+stepOutline.repeat,
+      [stepOutline.claim,'1.1 For — '+stepOutline.comparison.support,
+        '1.1 Against — '+stepOutline.comparison.challenge,'1.1 Notes — '+stepOutline.comparison.notes,stepOutline.comparison.sources,
+        stepOutline.comparison.independence,stepOutline.gap].join('\n\n'),
+      index.body,
     ].join('\n\n'),
     data:{form:site+'/t1d-origins#propose',board:site+'/t1d-origins/proposals',draft_links_enabled:enabled,
+      step_outline:stepOutline,evidence:index.data,
       fields:{title:120,summary:1500,steps:6000,links:{min:1,max:4,each:500},test:3000}},
   };
 }

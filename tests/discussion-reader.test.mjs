@@ -168,3 +168,21 @@ test('quotes, numbered lists, and fenced code use readable semantic blocks witho
     assert.equal(content({...note,title:'',body:threshold}).textContent,threshold);
   }
 });
+
+test('the moderation reason includes the medical warning without the GitHub posting prompt',()=>{
+  const original=document.getElementById;
+  const root=new Part('section');
+  try {
+    document.getElementById=id=>{
+      if (id==='reader-discussion') return root;
+      const p=new Part('p');
+      p.textContent=id==='rd-safety'?'Medical warning':'Your post will be public on GitHub.';
+      return p;
+    };
+    const card=entryCard({...note,status:'pending',githubOrigin:true},queued);
+    card.all('button').find(button=>button.textContent==='Decline').click();
+    const text=root.all('dialog')[0].textContent;
+    assert.match(text,/Medical warning/);
+    assert.doesNotMatch(text,/Your post will be public on GitHub/);
+  } finally { document.getElementById=original; }
+});
