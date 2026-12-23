@@ -356,7 +356,7 @@ test('rendered claims retain the exact findings, sources, scope notes and method
 
 test('claims and evidence links round-trip from public comments, including every original point alias', {
   skip: !process.env.CI_REQUIRE_DIST && !existsSync(new URL('../dist/t1d-origins/index.html',import.meta.url))
-},()=>{
+},async()=>{
   assert.equal(originsTarget('ORIGINS-001 · Step 2 · Old title'),'ORIGINS-001-step-2');
   assert.equal(originsTarget('ORIGINS-001 · 2.1 For · Lung cells'),'ORIGINS-001-point-2-1-for');
   assert.equal(originsTarget('ORIGINS-001 · 2.1 Against · Lung cells'),'ORIGINS-001-point-2-1-against');
@@ -364,7 +364,21 @@ test('claims and evidence links round-trip from public comments, including every
     'E2.0a','E0.2a','E7.1b','E2.1','E2.1c','E2.1a#','Claim 7','Claim 1.0','Claim 1.1#']){
     assert.equal(originsTarget('ORIGINS-001 · '+invalid+' · title'),undefined,invalid);
   }
-  const doc=parse(read('dist/t1d-origins/index.html'));
+  const built=parse(read('dist/t1d-origins/index.html'));
+  const hasDiscussion=all(built,'#reader-discussion').length===1;
+  if (process.env.PUBLIC_DISCUSSION_OPEN!==undefined) {
+    assert.equal(hasDiscussion,process.env.PUBLIC_DISCUSSION_OPEN==='true');
+  }
+  checkReferenceLinks(built,hasDiscussion);
+  // The static build can run with discussions disabled. Exercise both versions
+  // in every CI job, including every public comment locator in the open one.
+  for (const open of [false,true]) {
+    const page=await isolatedPage({live:true,preview:false,open});
+    checkReferenceLinks(parse(await page.render()),open);
+  }
+});
+
+function checkReferenceLinks(doc,open){
   const ids=all(doc,'[id]').map(node=>node.attributes.id).filter(id=>id.startsWith('ORIGINS-001-'));
   assert.equal(new Set(ids).size,ids.length,'Repeated candidate anchor');
   const points=all(doc,'.og-point');
@@ -375,10 +389,13 @@ test('claims and evidence links round-trip from public comments, including every
     const id=claimId(c.id), group=groups.get(id);
     const action=one(group,'.oc-actions');
     assert.equal(one(action,'button[data-copy]').attributes['data-copy'],id);
-    const label=decode(one(action,'button[data-discuss-step]').attributes['data-discuss-step']);
-    assert.equal(label,'ORIGINS-001 · Claim '+c.id+' · '+c.claim);
-    assert.ok(label.length<=160,label);
-    assert.equal(originsTarget(label),id,label);
+    assert.equal(all(action,'button[data-discuss-step]').length,open?1:0);
+    if (open) {
+      const label=decode(one(action,'button[data-discuss-step]').attributes['data-discuss-step']);
+      assert.equal(label,'ORIGINS-001 · Claim '+c.id+' · '+c.claim);
+      assert.ok(label.length<=160,label);
+      assert.equal(originsTarget(label),id,label);
+    }
     for(const f of allFindings(c)){
       const point=byId.get(f.anchor);
       assert.ok(point,f.anchor);
@@ -386,13 +403,16 @@ test('claims and evidence links round-trip from public comments, including every
       assert.equal(point.attributes['data-position'],f.position);
       assert.equal(one(point,'span.oc-alias').attributes.id,f.original);
       assert.equal(one(point,'button[data-copy]').attributes['data-copy'],f.anchor);
-      const label=decode(one(point,'button[data-discuss-step]').attributes['data-discuss-step']);
-      assert.ok(label.startsWith('ORIGINS-001 · E'+f.ref+' · ') && label.length<=160,label);
-      assert.ok(label.includes(' · Claim '+c.id+' · '+f.heading),label);
-      assert.equal(originsTarget(label),f.anchor,label);
+      assert.equal(all(point,'button[data-discuss-step]').length,open?1:0);
+      if (open) {
+        const label=decode(one(point,'button[data-discuss-step]').attributes['data-discuss-step']);
+        assert.ok(label.startsWith('ORIGINS-001 · E'+f.ref+' · ') && label.length<=160,label);
+        assert.ok(label.includes(' · Claim '+c.id+' · '+f.heading),label);
+        assert.equal(originsTarget(label),f.anchor,label);
+      }
     }
   }
-});
+}
 
 function checkHumanEvidence(doc){
   const panel=one(doc,'#evidence');
