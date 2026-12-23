@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { release, heroPhoto, repo, startHref, social, contact } from '../data/site';
+import { release, heroPhoto, repo, startHref, social, contact, showOrigins } from '../data/site';
 ---
 
 <footer class="footer on-dark">
@@ -34,6 +34,7 @@ import { release, heroPhoto, repo, startHref, social, contact } from '../data/si
           <a href="/checks">Check-0</a>
           <a href="/therapeutics">Therapeutics</a>
           <a href="/research">Research papers</a>
+          {showOrigins && <a href="/t1d-origins">T1D Origins</a>}
           <a href="/ceg">Evidence graph</a>
           <a href="/ceg/library.html">Research library</a>
         </div>

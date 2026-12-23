@@ -1,0 +1,232 @@
+---
+import { queueApi } from '../../data/site';
+import { papers, type Paper } from '../../data/research';
+import { kinds } from '../../scripts/discussion/display';
+import '../../styles/discussion.css';
+import '../../styles/discussion-focus.css';
+
+import '../../styles/discussion-placement.css';
+type Props = { paper: Paper; surface?: 'ORIGINS-001'; board?: false } | { board: true };
+const proposals = { id: 'OCP-BOARD', href: '/t1d-origins/proposals', title: 'Origins Candidate Proposals' };
+const props = Astro.props;
+const board = props.board === true;
+const paper = props.board ? proposals : props.paper;
+const surface = props.board ? undefined : props.surface;
+const articles = [...papers.map(({id,href,title}) => ({id,href,title})), proposals];
+const linked = paper.id === 'OI-RES-003';
+const headings = props.board ? [] : props.paper.content.getHeadings().filter(h => h.depth===2 || h.depth===3);
+const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
+---
+<section id="reader-discussion" aria-labelledby="discussion-heading" data-paper={paper.id} data-surface={surface} data-api={queueApi}
+  data-articles={JSON.stringify(articles)}>
+  <header class="rd-head">
+    <div class="rd-heading">
+      <div class="rd-title">
+        <svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M15 18h21a5 5 0 0 1 5 5v17l-8-5H18a5 5 0 0 1-5-5V20Z" fill="var(--accent-lt)"/>
+          <path d="M8 4h18a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H11l-9 6V10a6 6 0 0 1 6-6Z" fill="var(--accent)"/>
+          <path d="M10 12h14M10 18h9" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <h2 class="h2" id="discussion-heading" tabindex="-1">{board ? 'Reviewed proposals' : 'Reader comments'}</h2>
+      </div>
+      <p class="rd-intro" id="rd-intro">{board
+        ? 'We review each proposal, response and edit before showing it here.'
+        : 'Comments start on GitHub. We review every note and response before publication here.'}</p>
+    </div>
+    <button class="btn" id="rd-add" hidden>Start a thread</button>
+  </header>
+  <template id="rd-shortcut">
+    <button type="button" class="rd-shortcut" title="Discuss this section">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2Z"/><path d="M8 11h8m-4-4v8"/>
+      </svg>
+    </button>
+  </template>
+  <noscript><p>Turn on JavaScript to read or contribute to this discussion.</p></noscript>
+
+  <div id="rd-app" hidden>
+    <div id="rd-nav" class="rd-nav" hidden>
+      <nav aria-label={board ? 'Reviewed proposals' : 'Reader comments'}>
+        <button id="rd-public" aria-current="true">{board ? 'All proposals' : 'All threads'}</button>
+        <button id="rd-mine" hidden>My notes</button>
+        <button id="rd-review" hidden>Review queue</button>
+      </nav>
+      <button class="rd-text" id="rd-login" hidden>Sign in</button>
+      <button class="rd-text" id="rd-account" hidden></button>
+    </div>
+    <div id="rd-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+    <div id="rd-problem" role="alert" tabindex="-1" hidden></div>
+
+    <div id="rd-list"></div>
+    <dialog id="rd-clear" class="rd-confirm-dialog" aria-labelledby="rd-clear-title">
+      <h3 class="h3" id="rd-clear-title">Discard this draft?</h3>
+      <p>Your unsent text and links will be cleared from this tab.</p>
+      <div class="rd-buttons"><button id="rd-keep" autofocus class="btn btn--quiet">Keep writing</button><button id="rd-delete" class="btn rd-danger">Discard draft</button></div>
+    </dialog>
+
+    <section id="rd-write" class="rd-panel" aria-labelledby="rd-writing" hidden>
+      <div class="rd-between">
+        <h3 class="h3" id="rd-writing" tabindex="-1">Start a thread</h3>
+        <button class="rd-text" id="rd-close">Save &amp; close</button>
+      </div>
+      <p id="rd-context" class="rd-context"></p>
+      <p id="rd-destination" class="rd-fine" hidden></p>
+      <form id="rd-form" novalidate autocomplete="off">
+        {linked && <div id="rd-placement">
+          <label class="rd-check"><input type="checkbox" id="rd-crosspost" aria-describedby="rd-shared-hint" />
+            <span>{surface ? 'Also show this thread on the linked paper (OI-RES-003)' : 'Include T1D Origins if I offer this thread for review'}</span>
+          </label>
+          <p id="rd-shared-hint" class="rd-fine">Each response needs its own review and follows the opening note to both pages if shared.</p>
+        </div>}
+        <div id="rd-fields">
+          <div id="rd-kind-field">
+            <label for="rd-kind">Contribution type</label>
+            <select id="rd-kind" required>
+              {Object.entries(kinds).map(([key,label]) => <option value={key}>{surface && key==='correction'?'Suggested change':label}</option>)}
+            </select>
+          </div>
+          <div id="rd-title-field">
+            <label for="rd-subject">Title</label>
+            <input id="rd-subject" required maxlength="120" placeholder="Give readers the main point in one line" />
+          </div>
+        </div>
+        <div class="rd-between rd-writing-tools">
+          <label for="rd-body" id="rd-body-label">Your note</label>
+          <button id="rd-outline" class="rd-text" type="button">Use an outline</button>
+        </div>
+        <p class="rd-hint" id="rd-tip"></p>
+        <p class="rd-privacy" id="rd-private"><strong>Important privacy notice:</strong> This is a scientific research forum. Do not post personal medical records, CGM data, lab results, or identifiable patient information. Nothing on this page is medical advice.</p>
+        <textarea id="rd-body"  rows="9" required aria-describedby="rd-tip rd-count rd-private"></textarea>
+        <div class="rd-between rd-progress">
+          <span class="rd-fine" id="rd-count">0 words · 0 / 20,000 characters</span>
+          <span class="rd-fine" id="rd-saved"></span>
+          <button type="button" class="rd-text" id="rd-expand">Expand editor</button>
+        </div>
+        <details class="rd-help" id="rd-format">
+          <summary>Formatting tips</summary>
+          <p>Start a heading with <code>## </code> or a list item with <code>- </code>. Leave a blank line between paragraphs. Use <code>**bold**</code>, <code>*italics*</code> or <code>`code`</code>. An asterisk inside a word or number, such as <code>3*4</code>, stays as you typed it. Use <code>&gt; </code> for a quote and <code>1. </code> for a numbered list. Add sources below.</p>
+        </details>
+        <details class="rd-help" id="rd-location" hidden={board}>
+          <summary id="rd-locate">Point to a section, figure or quote</summary>
+          <label for="rd-section">{surface ? 'Section of the linked paper' : 'Section of this paper'}</label>
+          <select id="rd-section">
+            <option value="">The whole paper</option>
+            {headings.map(h => <option value={h.slug}>{h.depth===3?'↳ ':''}{h.text}</option>)}
+          </select>
+          <label for="rd-locator">{surface ? 'Step, figure or short quote' : 'Figure, table or short quote'} <span class="rd-fine">Optional</span></label>
+          <input id="rd-locator" placeholder="e.g. Table 2, last row" maxlength="160" />
+        </details>
+        <div id="rd-evidence">
+          <div class="rd-between">
+            <h4>Supporting links <span class="rd-fine">Optional</span></h4>
+            <button id="rd-new-source" class="btn btn--quiet" type="button">+ Add link</button>
+          </div>
+          <p class="rd-fine">Add up to eight public links or DOIs. Cite them in your text with [1], [2] and so on.</p>
+          <div id="rd-sources"></div>
+        </div>
+        <div class="rd-buttons">
+          <button class="btn btn--primary" type="submit" id="rd-preview">Preview note</button>
+          <button class="rd-text" type="button" id="rd-discard">Discard draft</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="rd-confirm" class="rd-panel" aria-labelledby="rd-preview-heading" hidden>
+      <div class="rd-between">
+        <h3 id="rd-preview-heading" class="h3" tabindex="-1">Preview</h3>
+        <button class="rd-text" id="rd-edit">Back to editing</button>
+      </div>
+      <p class="rd-context" id="rd-preview-context"></p>
+      <p id="rd-preview-destination" class="rd-fine" hidden></p>
+      <div id="rd-example"></div>
+      <div id="rd-credit">
+        <h4 class="h4">Finish on GitHub</h4>
+        <p class="rd-fine">Only you can post this. Your comment will be public on GitHub as soon as you post it. Anyone following the discussion may be notified.</p>
+        <p class="rd-fine">The maintainer may ask an AI assistant to recommend a decision on a public comment. The maintainer decides whether it appears here.</p>
+        <label class="rd-check"><input type="checkbox" id="rd-consent" autocomplete="off" aria-describedby="rd-preview-destination" /><span>Offer this for review on OpenIslet (<span id="rd-publication"></span>). I have permission to share it under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer nofollow" target="_blank">CC BY 4.0</a> with my GitHub name.</span></label>
+        <div id="rd-ai-option" hidden></div>
+        <template id="rd-ai-template">
+          <label class="rd-check">
+            <input id="rd-ai" type="checkbox" autocomplete="off" aria-describedby="rd-ai-help rd-ai-policy" />
+            <span><strong>Allow AI shadow review of this comment</strong> (optional)</span>
+          </label>
+          <p id="rd-ai-help">I agree to share my title, text and links with OpenAI, Anthropic and Google Gemini to compare their recommendations. Keep personal information out of the comment.</p>
+          <p id="rd-ai-policy"></p>
+        </template>
+        <p id="rd-transfer-help" class="rd-fine"></p>
+        <div class="rd-buttons">
+          <button type="button" class="btn btn--primary" id="rd-send">Copy comment</button>
+          <a class="btn btn--quiet" id="rd-post-github" target="_blank" rel="noopener noreferrer nofollow" hidden>Open GitHub ↗</a>
+        </div>
+        <p class="rd-fine" id="rd-copy-result" role="status" aria-live="polite"></p>
+        <details class="rd-help" id="rd-raw">
+          <summary>See the exact text to paste</summary>
+          <label for="rd-transfer">GitHub text</label>
+          <textarea rows="7" readonly id="rd-transfer"></textarea>
+        </details>
+        <div class="rd-buttons">
+          <button type="button" id="rd-posted" class="btn btn--quiet" aria-describedby="rd-posted-help" hidden>I’ve posted it</button>
+          <span id="rd-posted-help" class="rd-fine" hidden>Clears this draft from the tab.</span>
+        </div>
+        <div class="rd-buttons"><button type="button" id="rd-return" class="rd-text">Save draft and close</button>
+          <button type="button" id="rd-finish" class="rd-text">Discard draft</button></div>
+      </div>
+    </section>
+
+    <div id="rd-access" class="rd-panel" hidden>
+      <div class="rd-between">
+        <h3 id="rd-access-title" class="h3" tabindex="-1">Sign in to OpenIslet</h3>
+        <button class="rd-text" id="rd-cancel">Back to discussion</button>
+      </div>
+      <p>Use the same GitHub account to see review decisions and manage your contributions. OpenIslet doesn’t ask for your email address or password.</p>
+      <label class="rd-check"><input type="checkbox" id="rd-remember" /> Keep me signed in for 7 days on this device</label>
+      <button class="btn btn--dark" id="rd-github">Continue with GitHub</button>
+    </div>
+
+    <div id="rd-profile" class="rd-panel" hidden>
+      <div class="rd-between">
+        <h3 class="h3" id="rd-profile-name" tabindex="-1">Your account</h3>
+        <button class="rd-text" id="rd-back">Back to discussion</button>
+      </div>
+      <p id="rd-expiry"></p>
+      {orcid && <>
+        <p id="rd-linked"></p>
+        <button class="rd-text" id="rd-link-change">Connect ORCID iD</button>
+      </>}
+      <div class="rd-buttons"><button class="btn btn--quiet" id="rd-signout">Sign out</button>
+        <span class="rd-fine">Signing out clears discussion and candidate drafts in this tab.</span>
+      </div>
+    </div>
+    <div id="rd-bridge" hidden>
+      <a id="rd-github-discussion" target="_blank" rel="noopener noreferrer nofollow">Open GitHub discussion ↗</a>
+      <button type="button" id="rd-share-help" aria-controls="rd-share-guide" aria-expanded="false">{board ? 'How to share a proposal or reply here' : 'How to share a GitHub comment here'}</button>
+      <div id="rd-share-guide" hidden>
+        {board && <p>Start a new comment in the GitHub discussion for each proposal. To respond to a proposal, use Reply beneath it.</p>}
+        <p>GitHub comments are public there immediately. To offer yours for review here, add the following line on its own at the end of your comment.</p>
+        <div class="rd-share-line">
+          <code id="rd-share-command">{surface ? '/openislet share CC-BY-4.0 ORIGINS-001' : '/openislet share CC-BY-4.0'}</code>
+          <button type="button" id="rd-copy-command" aria-live="polite">Copy line</button>
+        </div>
+        {linked && <p>{surface
+          ? 'This shares an opening note with both ORIGINS-001 and OI-RES-003. For a response, omit ORIGINS-001.'
+          : <>To include a new thread on T1D Origins too, add a space and <code>ORIGINS-001</code> at the end.</>} Responses follow the opening note’s destinations. To change the destinations, start a new thread. Changing the sharing line on an opening note withdraws its website text.</p>}
+        <p>That line gives permission to publish your contribution on OpenIslet under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer nofollow">CC BY 4.0</a> with your GitHub name. Only share material you have permission to publish.</p>
+        <p id="rd-ai-guide" hidden></p>
+        <p>Sign in here with the same account and open My notes to check the outcome. If it hasn’t arrived, check the sharing line and allow time for the next sync. If you edit it on GitHub, the last approved version stays here during review. Remove the line on GitHub to withdraw the website copy at the next successful sync.</p>
+      </div>
+    </div>
+    <details class="rd-help rd-policy">
+      <summary>How review and credit work</summary>
+      <p>We review contributions for relevance, privacy and respectful language. While one maintainer runs the queue, they may also review responses in their threads and publish their own contributions. We label contributions they approve themselves. We welcome disagreements and negative results. The “Result checked by OpenIslet” label requires a separate scientific check.</p>
+      <p id="rd-review-policy" hidden></p>
+      <p>{board ? 'Each thread opens with a proposal. Publishing a copy here leaves the candidate ledger unchanged.' : 'Each thread opens with a research note. Each contribution has its own link, credits its author and stays separate from the paper.'} Responses follow in publication order. Send proposed changes to the Islet-1 blueprint through the <a href="/submit">IIP form</a>.</p>
+      <p>Read our <a href="/contact#discussion-privacy">privacy information</a>.</p>
+    </details>
+  </div>
+</section>
+
+<script>
+  import { startDiscussion } from '../../scripts/discussion/controller';
+  const discussion = document.querySelector<HTMLElement>('#reader-discussion[data-paper]');
+  if (discussion) startDiscussion(discussion);
+</script>

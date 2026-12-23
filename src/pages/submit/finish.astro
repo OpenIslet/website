@@ -10,10 +10,10 @@ import { queueApi, issuesUrl } from '../../data/site';
 <Layout title="Finishing your submission" description="Finishing your OpenIslet submission after you sign in with GitHub." current="start" noindex>
   <section class="fin">
     <div class="container fin__inner">
-      <p class="eyebrow">Submit an IIP <span aria-hidden="true"> / </span>GitHub sign-in</p>
+      <p class="eyebrow">OpenIslet <span aria-hidden="true"> / </span>GitHub sign-in</p>
       <div id="result" data-api={queueApi} data-issues={issuesUrl} aria-live="polite">
-        <h1 class="h2">Finishing your submission…</h1>
-        <p class="lead">One moment while we finish signing you in and post your IIP.</p>
+        <h1 class="h2">Checking your sign-in…</h1>
+        <p class="lead">One moment while we check your GitHub sign-in.</p>
       </div>
       <noscript><p class="lead">This page needs JavaScript to finish your submission. Please turn it on and try again from the <a href="/submit">form</a>.</p></noscript>
       <aside class="fin__help" aria-label="More help">
@@ -25,6 +25,7 @@ import { queueApi, issuesUrl } from '../../data/site';
 </Layout>
 
 <script>
+  import { completeResearch, researchState } from '../../scripts/discussion/account';
   import { callApi, explain, store, shared, bindingKey, doneKey, STORAGE_BLOCKED, STAGED_KEY, SAVED_KEY, POSTED_KEY, ORCID_PROOF_KEY, ORCID_FRESH_KEY, FORM_STAGED_KEY } from '../../scripts/submit';
 
   const box = document.getElementById('result') as HTMLElement;
@@ -117,7 +118,7 @@ import { queueApi, issuesUrl } from '../../data/site';
       return;
     }
 
-    show('Finishing your submission…', ['One moment while we finish signing you in and post your IIP.']);
+    show('Finishing your submission…', ['One moment while we check your GitHub sign-in.']);
     const result = await callApi(api, '/api/complete', { code, state, binding });
     // No answer, or one cut off or unreadable: the post may or may not have happened. Keep this tab's secret, so trying again
     // finishes this same sign-in (the server answers a repeat with the first result and never opens a second issue).
@@ -186,7 +187,8 @@ import { queueApi, issuesUrl } from '../../data/site';
         show('We could not post your IIP', [explain(result)], retry);
     }
   }
-  void finish();
+  if (researchState(state)) void completeResearch(api, box, params);
+  else void finish();
 </script>
 
 <style>

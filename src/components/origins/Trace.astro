@@ -1,0 +1,43 @@
+---
+/* Three sets of paths intersect. An abstract illustration, never measured data. */
+const curves = Array.from({length:29},(_,i)=>{
+  const f=(i-14)/14;
+  const curve = (x:number)=>Math.round(x);
+  return {
+    d:'M-25 '+curve(249+f*68)+' C110 '+curve(267-f*88)+' 144 '+curve(40-f*97)+' 288 '+curve(137+f*30)+' S470 '+curve(352+f*90)+' 683 '+curve(16+f*142),
+    e:'M-30 '+curve(114-f*50)+' C114 '+curve(28+f*88)+' 187 '+curve(318+f*90)+' 355 '+curve(173+f*6)+' S537 '+curve(-31+f*66)+' 682 '+curve(143+f*118),
+  };
+});
+---
+<svg class="origins-trace" width="658" height="342" viewBox="0 0 658 342" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="o-dots" patternUnits="userSpaceOnUse" width="19" height="19">
+      <circle cx="3" cy="3" r=".88" fill="#ADDCE9" opacity=".36"/>
+    </pattern>
+    <linearGradient id="o-a" x1="0%" x2="100%">
+      <stop stop-color="#698AFF" stop-opacity="0"/><stop offset=".42" stop-color="#6889ff"/><stop offset=".72" stop-color="#9dacff"/><stop offset="1" stop-color="#688aff" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="o-b" x1="0%" x2="100%">
+      <stop stop-color="#5AFECF" stop-opacity="0"/><stop offset=".32" stop-color="#55E3DC"/><stop offset=".65" stop-color="#6AFFCA"/><stop offset="1" stop-color="#65f2da" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="o-glow"><stop stop-color="#78F4DC" stop-opacity=".25"/><stop offset="1" stop-color="#78F4DC" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path d="M62 0h596v342H62z" fill="url(#o-dots)"/>
+  <circle cx="355" cy="173" r="132" fill="url(#o-glow)"/>
+  <g stroke="#C1EFFF" opacity=".29" stroke-width=".85">
+    <circle cx="355" cy="173" r="129" stroke-dasharray="2 5"/>
+    <circle cx="355" cy="173" r="91"/><circle cx="355" cy="173" r="67"/>
+    <path d="M355 12v322M128 173h466" stroke-dasharray="3 5"/>
+    <path d="M345 44h20M345 302h20M226 163v20M484 163v20"/>
+  </g>
+  {curves.map(({d,e},i)=><>
+    <path d={d} stroke="url(#o-a)" stroke-width={i===14?2:1} opacity={i===14?1:.69}/>
+    <path d={e} stroke="url(#o-b)" stroke-width={i===14?2:1} opacity={i===14?1:.62}/>
+  </>)}
+  <g stroke="#EAFBFF">
+    <circle cx="355" cy="173" r="26" stroke-width=".9"/>
+    <circle cx="355" cy="173" r="13" fill="#102A3B" stroke-width="1.5"/>
+    <circle cx="355" cy="173" r="5" fill="#7EFFD1" stroke="none"/>
+    {[[276,102],[443,196],[464,104],[241,233]].map(([x,y])=><circle cx={x} cy={y} r="4" fill="#112C40" stroke-width="1.3"/>)}
+  </g>
+</svg>

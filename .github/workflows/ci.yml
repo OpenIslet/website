@@ -11,6 +11,8 @@ permissions:
 jobs:
   website:
     runs-on: ubuntu-latest
+    env:
+      PUBLIC_DISCUSSION_OPEN: 'false'
     strategy:
       matrix:
         node: ['22', '24']
@@ -28,6 +30,8 @@ jobs:
 
   connector:
     runs-on: ubuntu-latest
+    env:
+      PUBLIC_DISCUSSION_OPEN: 'false'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,6 +70,9 @@ jobs:
         working-directory: website
         env:
           PYTHONDONTWRITEBYTECODE: '1'
+      # Check the private layout and generated registry without publishing either.
+      - run: npm run build:discussion-staging && git diff --exit-code -- connector/src/discussion/papers.json
+        working-directory: website
       - run: npm run bundle --prefix connector
         working-directory: website
       - run: npm run typecheck --prefix connector
@@ -78,6 +85,15 @@ jobs:
         working-directory: website
         env:
           CI_REQUIRE_DIST: '1'
+      - name: Check the joint launch layout after Origins approval
+        run: |
+          preview=$(node --input-type=module -e "import { originsPreview } from './src/data/origins.ts'; console.log(originsPreview)")
+          if [ "$preview" = false ]; then
+            npm run build:live && npm run check:live
+          fi
+        working-directory: website
+        env:
+          PUBLIC_DISCUSSION_OPEN: 'true'
       - run: npm run check:iips
         working-directory: website
         env:

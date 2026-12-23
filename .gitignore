@@ -1,6 +1,9 @@
 node_modules/
 dist/
 dist-staging/
+dist-*/
+review/
+*-review*/
 .astro/
 .wrangler/
 .env

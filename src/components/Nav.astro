@@ -1,11 +1,11 @@
 ---
 import Logo from './Logo.astro';
-import { menuSections, navItems, contact, repo, startHref, social } from '../data/site';
+import { menuSections, navItems, showOrigins, contact, repo, startHref, social } from '../data/site';
 
 interface Props { current?: string }
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const activePath = path.startsWith('/research/') ? '/research' : path === '/blueprint/reference' ? '/blueprint' : path;
-const shortcuts = ['/about','/problem','/blueprint','/checks','/research','/roadmap','/future','/contributions','/just-diagnosed'].map(href => {
+const shortcuts = ['/about','/problem','/blueprint','/checks','/research','/roadmap','/future','/contributions',showOrigins ? '/t1d-origins' : '/just-diagnosed'].map(href => {
   const link = navItems.find(item => item.href === href);
   if (!link) throw new Error('Unknown navigation shortcut ' + href);
   return link;
@@ -266,7 +266,7 @@ const shortcuts = ['/about','/problem','/blueprint','/checks','/research','/road
     .directory__title { border-bottom:1px solid var(--line-soft); padding-bottom:.65rem; margin-bottom:.28rem; }
   }
   @container header (max-width:63rem) {
-    .nav__link[href$="/just-diagnosed"] { display:none; }
+    .nav__link[href$="/t1d-origins"], .nav__link[href$="/just-diagnosed"] { display:none; }
   }
   @container header (max-width:57rem) {
     .nav__bar { --bar:4rem; }

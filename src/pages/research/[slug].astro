@@ -4,9 +4,13 @@ import { readFileSync } from 'node:fs';
 import film003 from '../../data/research003.json';
 import Layout from '../../layouts/Layout.astro';
 import { papers, citation, type Paper } from '../../data/research';
+import { updatePapers } from '../../../scripts/discussion-papers.mjs';
+import Discussion from '../../components/research/Discussion.astro';
+import { discussionOpen } from '../../data/site';
 import PublicationInfo from '../../components/research/PublicationInfo.astro';
 
 export function getStaticPaths() {
+  if (discussionOpen) updatePapers(papers);
   return papers.map(paper => ({ params: { slug: paper.slug }, props: { paper } }));
 }
 interface Props { paper: Paper }
@@ -75,9 +79,23 @@ const articleBody = evidence ? body.replace(labelPattern, '') : body;
                 {evidence ? 'Download reader PDF' : 'Download PDF'}
               </a>}
               <a class="btn btn--quiet" href="#cite">Cite this paper</a>
+              {discussionOpen && <a class="btn discuss-link" href="#reader-discussion">
+                <svg width="23" height="23" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                  <path d="M15 18h21a5 5 0 0 1 5 5v17l-8-5H18a5 5 0 0 1-5-5V20Z" fill="var(--accent-lt)"/>
+                  <path d="M8 4h18a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H11l-9 6V10a6 6 0 0 1 6-6Z" fill="var(--accent)"/>
+                  <path d="M10 12h14M10 18h9" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <span>
+                  <strong>Reader comments</strong>
+                  <span id="rd-jump-detail">Read or contribute</span>
+                </span>
+              </a>}
             </div>
           </div>
           {video ? <section id="explainer" aria-label="Companion film">
+            {evidence && <aside id="film-update" aria-label="Film update">
+              <strong>Update (23 December 2026):</strong> Read the <a href="#post-publication-stress-test-update">Post-Publication Stress-Test Update</a> below alongside this film. Following an independent critique and a blind two-model re-audit across more than 1.9 billion sequencing reads and read pairs (a mixed total of single-end reads and paired spots across cell-free, viral, mixed-species, and human islet libraries), it adds cell-free laboratory controls and further human islet checks, explains why copied insulin RNA cannot date when joins formed, and clarifies our wording on lung-cell translation and reverse-order RNA junctions.
+            </aside>}
             <video id="paper-film" controls playsinline preload={evidence ? 'metadata' : 'none'}
               aria-describedby={evidence ? 'film-labels' : undefined} poster={asset(video.poster)} aria-label={p.title}>
               {streamFilm && <source src="/media/islet-gaze-29c45cb5cdbf.mp4" type="video/mp4" />}
@@ -151,6 +169,7 @@ const articleBody = evidence ? body.replace(labelPattern, '') : body;
         <strong>In this paper</strong>
         <a href="#overview" aria-current="location">At a glance</a>
         {sections.map(h => <a href={'#' + h.slug}>{h.text.replace(/^\d+\.\s*/, '').split(/ & |, /)[0]}</a>)}
+        {discussionOpen && <a href="#reader-discussion">Reader comments</a>}
         <a href="#cite">Citation</a>
       </nav>
       <div class="column">
@@ -177,6 +196,7 @@ const articleBody = evidence ? body.replace(labelPattern, '') : body;
           </div>}
         </div>
         <div class="prose" set:html={articleBody} />
+        {discussionOpen && <Discussion paper={p} />}
         <section id="cite" class="cite on-dark">
           <h2 class="h2">Cite this paper</h2>
           {p.doi ? <a href={'https://doi.org/' + p.doi}>Zenodo DOI · {p.doi}</a> : <p>Zenodo DOI pending. This citation identifies the draft by its article ID.</p>}
@@ -267,6 +287,29 @@ const articleBody = evidence ? body.replace(labelPattern, '') : body;
   .paper-hero { background:var(--paper); border-bottom:1px solid var(--line); padding-block:1.7rem clamp(2.1rem,4vw,4rem); }
   .back { display:inline-flex; align-items:center; gap:.48rem; font-weight:500; text-decoration:none; margin-bottom:1.65rem; }
   .back:hover { text-decoration:underline; }
+  .intro:has(.discuss-link) { container:paper-intro / inline-size; }
+  .intro .row:has(.discuss-link) { flex-wrap:nowrap; align-items:stretch; }
+  .discuss-link {
+    padding:.18rem .95rem; background:var(--tint); border-color:var(--accent-lt);
+    color:var(--accent-dk); line-height:1.18; overflow-wrap:anywhere;
+  }
+  .discuss-link svg { flex:none; }
+  .discuss-link > span { min-width:0; }
+  .discuss-link strong { font-weight:600; }
+  #rd-jump-detail { display:block; text-wrap:balance; font-size:.8rem; color:var(--muted); font-weight:400; }
+  .discuss-link:is(:hover,:focus-visible) { border-color:var(--accent); }
+  .discuss-link:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:.12em; }
+  @container paper-intro (max-width:36rem) {
+    .row .btn { padding-inline:.65rem; }
+  }
+  @container paper-intro (max-width:34rem) {
+    .intro .row { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
+    .row .btn--primary { grid-column:1/-1; }
+  }
+  @container paper-intro (max-width:21rem) {
+    .row .btn { padding-inline:.35rem; }
+    .discuss-link svg { display:none; }
+  }
   .opening { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,28rem),1fr)); align-items:center; gap:clamp(1.5rem,4vw,4rem); }
   .intro { display:grid; gap:1.25rem; }
   .h1 { font-size:clamp(2.2rem,3.6vw,3.35rem); }
@@ -276,6 +319,23 @@ const articleBody = evidence ? body.replace(labelPattern, '') : body;
   summary { margin-top:.35rem; padding-block:.6rem; font-weight:500; color:var(--accent); cursor:pointer; }
   details[open] { padding-bottom:.7rem; }
   .opening:has(details[open]) { align-items:start; }
+  .opening:has(#film-update) { align-items:start; }
+  #film-update {
+    margin-bottom:1rem; padding:.9rem 1.1rem; background:var(--tint);
+    border-inline-start:.22rem solid var(--accent); border-radius:0 .65rem .65rem 0;
+    color:var(--ink-2); font-size:.97rem; line-height:1.55; text-wrap:pretty;
+  }
+  #film-update a { color:var(--accent-dk); font-weight:600; text-underline-offset:.16em; }
+  .prose :global(.publication-update) {
+    max-width:76ch; margin-block:2rem; padding-block:1.5rem;
+    border-top:3px solid var(--accent); border-bottom:1px solid var(--line);
+  }
+  .prose :global(.publication-update h2) { margin:0 0 .35rem; color:var(--accent-dk); }
+  .prose :global(.publication-update time) { display:block; margin-bottom:1rem; color:var(--muted); font-size:1rem; }
+  .prose :global(.publication-update li::marker) { color:var(--accent-dk); font-weight:600; }
+  .prose :global(.publication-update :is(ul,ol)) { padding-inline-start:clamp(1.25rem,3vw,1.75rem); }
+  .prose :global(.publication-update li > ul) { margin-top:.9rem; }
+  .prose :global(.publication-update > p:last-child) { margin-block:1.5rem 0; font-size:.97rem; color:var(--muted); }
   .film-questions { color:var(--body); border-top:1px solid var(--line); }
   .film-questions summary { margin:0; }
   .film-questions ol { list-style:none; padding:0; }

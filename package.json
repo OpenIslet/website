@@ -19,7 +19,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "build:live": "PUBLIC_INDEXABLE=true PUBLIC_CONNECTOR_STATUS=live PUBLIC_MCP_ENDPOINT=https://mcp.openislet.org/mcp PUBLIC_SUBMISSIONS_OPEN=true PUBLIC_ORCID_VERIFY=true PUBLIC_SHOW_BADGES=true astro build",
+    "build:discussion-staging": "PUBLIC_INDEXABLE=false PUBLIC_DISCUSSION_OPEN=true PUBLIC_CONNECTOR_STATUS=live PUBLIC_SITE_ORIGIN=https://staging.openislet.org PUBLIC_MCP_ENDPOINT=https://mcp-staging.openislet.org/mcp PUBLIC_QUEUE_API=https://mcp-staging.openislet.org PUBLIC_SUBMISSIONS_OPEN=true PUBLIC_ORCID_VERIFY=false astro build --site https://staging.openislet.org --outDir dist-staging && node scripts/check-live-build.mjs --discussion-staging",
+    "build:live": "node scripts/check-live-build.mjs --require-discussion-mode && PUBLIC_INDEXABLE=true PUBLIC_CONNECTOR_STATUS=live PUBLIC_MCP_ENDPOINT=https://mcp.openislet.org/mcp PUBLIC_SUBMISSIONS_OPEN=true PUBLIC_ORCID_VERIFY=true PUBLIC_SHOW_BADGES=true astro build",
     "check:live": "node scripts/check-live-build.mjs && npm run check:facts",
     "facts:readme": "node scripts/check-project-facts.mjs --refresh-readme",
     "check:facts": "node scripts/check-project-facts.mjs",

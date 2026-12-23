@@ -1,0 +1,54 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { discussionOpen, showOrigins } from '../../data/site';
+import { originsPreview } from '../../data/origins';
+import Proposal from '../../components/origins/Proposal.astro';
+import Discussion from '../../components/research/Discussion.astro';
+import '../../styles/origins.css';
+
+export function getStaticPaths() {
+  return discussionOpen && showOrigins ? [{ params: { board: 'proposals' } }] : [];
+}
+---
+<Layout title="Origins Candidate Proposals" current="/t1d-origins" noindex={originsPreview}
+  description="Browse reviewed proposals for T1D Origins, follow the public discussion on GitHub and share a different explanation.">
+  <div class="origins">
+    <div class="container ocp-page">
+      <header class="ocp-intro">
+        <a class="ocp-back" href="/t1d-origins"><span aria-hidden="true">←</span> T1D Origins</a>
+        <h1>Origins Candidate Proposals</h1>
+        <p id="ocp-public">Have a different explanation? Draft an Origins Candidate Proposal (OCP) here, then post it as a new comment on GitHub. <strong>Anyone can read it immediately.</strong></p>
+        <div class="ocp-actions">
+          <button class="btn btn--primary" type="button" data-propose aria-haspopup="dialog" aria-describedby="ocp-public">Submit an OCP</button>
+          <a href="#reader-discussion">Read reviewed proposals <span aria-hidden="true">↓</span></a>
+          <a id="ocp-github" target="_blank" rel="noopener noreferrer nofollow" hidden>All proposals on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <details>
+          <summary>How numbering and review work</summary>
+          <p>Include the sharing line to offer a copy for OpenIslet. Each proposal we import for review gets a number such as <code>OCP-0001</code>. Edits keep that number. After the next GitHub check, sign in and look in <strong>My notes</strong> to see your number and review status.</p>
+          <p>Only approved copies appear below, so you may see gaps between numbers. Adding a new candidate to the <a href="/t1d-origins">T1D Origins ledger</a> is a separate decision.</p>
+          <p>To respond, reply under the original proposal on GitHub. Include your own sharing line if you want your response reviewed here.</p>
+        </details>
+      </header>
+      <Discussion board />
+    </div>
+    <Proposal/>
+  </div>
+</Layout>
+<style>
+  .ocp-page { max-width:calc(62rem + 2 * var(--gutter)); padding-block:clamp(1rem,3vw,2rem) 4rem; }
+  .ocp-intro h1 { margin-block:1rem; font-size:clamp(2.1rem,4.25vw,3.65rem); line-height:1.06; font-weight:600; letter-spacing:-.04em; text-wrap:balance; }
+  .ocp-intro p { max-width:68ch; line-height:1.6; color:var(--body); text-wrap:pretty; }
+  #ocp-public { font-size:clamp(1.05rem,1.6vw,1.2rem); }
+  #ocp-public strong { color:var(--ink); }
+  .ocp-actions, .ocp-back, .ocp-actions a, .ocp-intro summary { min-height:2.75rem; align-items:center; gap:.5rem; font-weight:500; text-underline-offset:.22em; }
+  .ocp-actions { display:flex; flex-wrap:wrap; gap:.25rem 1.65rem; margin-block:1.35rem .85rem; }
+  .ocp-back, .ocp-actions a:not([hidden]) { display:inline-flex; }
+  .ocp-intro summary { cursor:pointer; color:var(--accent); padding-block:.56rem; }
+  .ocp-intro details p { margin-top:.6rem; }
+  .ocp-page :global(#reader-discussion) { margin-top:1.45rem; }
+  @media(max-width:35rem) {
+    .ocp-actions { flex-direction:column; align-items:stretch; gap:0; margin-bottom:0; }
+    .ocp-actions button { margin-bottom:.45rem; }
+  }
+</style>

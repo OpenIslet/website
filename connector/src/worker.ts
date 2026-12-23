@@ -3,6 +3,7 @@
 //   /mcp        the MCP server, over the bundle in R2. Open to everyone for reading. A request with no Authorization header is
 //               served exactly as it always was. A request with a valid connector token is served the same way and also tells
 //               `submit_proposal` who is signed in. A bad or expired token is answered 401 with a pointer to the sign-in.
+//   /api/discussion/*  the separately gated research discussion.
 //   /api/*      the submission queue's web API, used by the openislet.org form (see docs/connector/QUEUE-API.md).
 //   /authorize, /callback, /token, /register and the two /.well-known documents
 //               the connector's sign-in for AI apps (GitHub is the login behind it). Switched on only while submissions are open.
@@ -21,15 +22,17 @@ import type { Identity, SubmitContext } from './core/queue/types';
 import { type BundleStore, R2Store } from './core/store';
 import { type OAuthStack, createOAuthStack, handleAuthorize, handleCallback, signedOut, smallSignInBody } from './connector-oauth';
 import { PAGE_HEADERS, messagePage } from './oauth-pages';
+import { type DiscussionEnv, handleDiscussion, PREFIX as DISCUSSION_PREFIX } from './discussion/http';
 import { callerOf, handleApi } from './queue-http';
 import { limitsFor } from './queue-limits';
 import { type ReviewerTickEnv, maybeTriggerReviewerTick } from './reviewer-tick';
 import { createConnectorServer } from './server';
 
 // The Durable Object class behind QUEUE_LIMITS must be exported from the Worker's main module.
+export { DiscussionRoom } from './discussion/room';
 export { QueueLimits } from './queue-limits';
 
-export interface Env extends QueueEnv, ReviewerTickEnv {
+export interface Env extends QueueEnv, ReviewerTickEnv, DiscussionEnv {
   BUNDLE: R2Bucket;
   /** Staged submissions, sign-in state, retry records and the per-address rate counters. */
   QUEUE_KV?: QueueKV;
@@ -331,6 +334,10 @@ export default {
       return home(url, config.submissionsOpen);
     }
     if (path === '/mcp') return mcpRoute(request, env, ctx);
+    if (path === '/api/discussion' || path.startsWith(DISCUSSION_PREFIX)) {
+      if (!trustedOrigin(request, env) || request.headers.get('host')?.toLowerCase() !== url.host) return hostRefused(env);
+      return handleDiscussion(request, env);
+    }
     if (path.startsWith('/api/')) {
       if (!hostAllowed(request, env)) return hostRefused(env);
       const { service, settings } = queueFor(env, ctx);

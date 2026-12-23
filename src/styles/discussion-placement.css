@@ -1,0 +1,65 @@
+/* Keep shared links alongside attribution, out of the writer's prose. */
+#reader-discussion .rd-shared {
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  min-height:2rem;
+  color:var(--accent-dk);
+  font-size:.9rem;
+  font-weight:500;
+  line-height:1.4;
+  text-decoration:underline;
+}
+.rd-byline .rd-shared {margin-inline-start:auto}
+#reader-discussion .rd-actions .rd-shared {min-height:2.75rem}
+.rd-placement {
+  display:flex;
+  gap:.15rem .4rem;
+  align-items:center;
+  flex-wrap:wrap;
+  font-size:.94rem;
+  color:var(--body);
+  padding:.38rem .7rem;
+  border-left:3px solid var(--accent-lt);
+  background:var(--paper);
+  margin-bottom:.85rem;
+}
+.rd-placement a {
+  display:inline-flex;
+  align-items:center;
+  min-height:2rem;
+  font-weight:600;
+  color:var(--accent-dk);
+}
+@container (max-width:38rem) {
+  .rd-byline .rd-shared {margin-inline-start:0;min-height:2.5rem}
+}
+
+/* Keep the text readable in an indented response and in the private queue. */
+.rd-body :is(ol,blockquote,pre), .rd-body :is(ol,blockquote,pre)+:is(p,ul) {margin-block-start:.83rem}
+.rd-body blockquote {
+  color:var(--body);
+  margin-inline:0;
+  margin-block-end:0;
+  padding-inline-start:1rem;
+  border-inline-start:3px solid var(--accent-lt);
+}
+.rd-body ol {padding-inline-start:2.3em}
+.rd-body pre {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:.4rem;
+  padding:.75rem;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.45;
+  tab-size:2;
+}
+#reader-discussion .rd-body pre code {background:none;padding:0;white-space:inherit}
+.rd-body .rd-address {overflow-wrap:anywhere}
+.rd-body .rd-citation, .rd-source-number {font-weight:600;color:var(--accent-dk);font-variant-numeric:tabular-nums}
+.rd-body .rd-citation {white-space:nowrap}
+.rd-owner-reviewed {font-weight:500;color:var(--ink-2)}
+.rd-expiry {margin-block-start:.4rem}
+.rd-expiry time {font-weight:500}
+.rd-previous p, .rd-changes :is(ins,del) {white-space:pre-wrap;overflow-wrap:anywhere}

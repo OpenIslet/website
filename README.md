@@ -55,9 +55,12 @@ Open <http://localhost:4321>. The launch film streams from Cloudflare on the [li
 To build the site and run the tests against its generated pages, use a second terminal in the same folder. These commands do not deploy anything.
 
 ```bash
+export PUBLIC_DISCUSSION_OPEN=false
 npm run build:live
 CI_REQUIRE_DIST=1 npm test
 ```
+
+Use `npm run build:discussion-staging` to check the non-indexable preview in `dist-staging`. It points to the staging connector. For the joint release after approval, set `PUBLIC_DISCUSSION_OPEN=true` for both the build and `npm run check:live`. The connector has separate switches for website discussion and read-only GitHub imports. Authors post comments on GitHub. OpenIslet displays only contributions explicitly offered and approved for publication.
 
 ## Find your way around
 

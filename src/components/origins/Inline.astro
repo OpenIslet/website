@@ -1,0 +1,10 @@
+---
+/** Editorial spans only. The Astro renderer escapes all values as text. */
+interface Props { text: string }
+const { text } = Astro.props;
+const spans = text.split(/(\x60[^\x60]+\x60|\*\*.+?\*\*|\*[^*]+\*)/g);
+---
+{spans.map(span => span.startsWith('`') ? <code>{span.slice(1,-1)}</code>
+  : span.startsWith('**') ? <strong><Astro.self text={span.slice(2,-2)} /></strong>
+  : span.startsWith('*') ? <em>{span.slice(1,-1)}</em>
+  : span)}

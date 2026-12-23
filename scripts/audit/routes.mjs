@@ -10,6 +10,7 @@ export const AUDIT_ROUTES = [
   '/idea-graveyard',
   '/roadmap',
   '/future',
+  '/t1d-origins',
   '/ceg',
   '/therapeutics',
   '/launch-film-transcript',

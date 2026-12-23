@@ -14,9 +14,12 @@ Build first so the tests can inspect the generated pages. Run the following from
 
 ```bash
 npm ci
+export PUBLIC_DISCUSSION_OPEN=false
 npm run build:live
 CI_REQUIRE_DIST=1 npm test
 ```
+
+To test the discussion layout, run `npm run build:discussion-staging` and check the generated `connector/src/discussion/papers.json` before testing the connector. This local build writes to `dist-staging`. The connector controls actual access.
 
 For a visible change, check a narrow phone screen and a desktop screen. Try the controls with a keyboard and include screenshots that show what changed.
 

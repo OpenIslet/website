@@ -1,6 +1,7 @@
 // Site-wide constants. The version, counts and scores come from release.json, which
 // `npm run sync-data` writes from the OpenIslet repository, so nothing here goes out of date.
 import releaseData from './release.json';
+import { originsPreview } from './origins';
 
 export const release = releaseData;
 
@@ -57,6 +58,10 @@ export const contact = {
   href: '/contact',
 };
 
+/** Indexable builds omit the preview route and its links, including the sitemap. */
+export const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
+export const showOrigins = !indexable || !originsPreview;
+
 /** Main destinations only. Individual views, the film transcript and submission form stay with their parent pages. */
 export const menuSections = [
   { title: 'The project', icon: 'dawn', links: [
@@ -68,6 +73,7 @@ export const menuSections = [
     { href: '/blueprint', label: 'Blueprint', hint: 'Explore the Islet-1 designs' },
     { href: '/checks', label: 'Check-0', hint: 'Pre-lab testing for biology' },
     { href: '/therapeutics', label: 'Therapeutics', hint: 'Proposed protein tools' },
+    ...(showOrigins ? [{ href: '/t1d-origins', label: 'T1D Origins', hint: 'What could trigger type 1 diabetes?' }] : []),
   ] },
   { title: 'The evidence', icon: 'graph', links: [
     { href: '/research', label: 'Research papers', hint: 'Read OpenIslet’s own studies' },
@@ -103,6 +109,9 @@ export const connectorStatus: 'planned' | 'live' =
  */
 export const submissionsOpen = import.meta.env.PUBLIC_SUBMISSIONS_OPEN === 'true';
 
+/** Discussions have a separate private review queue. */
+export const discussionOpen = import.meta.env.PUBLIC_DISCUSSION_OPEN === 'true';
+
 /** Whether the form offers "Verify my ORCID iD". Set PUBLIC_ORCID_VERIFY=true once the connector has its ORCID client id and secret. */
 export const orcidVerify = submissionsOpen && import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
 
@@ -124,12 +133,6 @@ export const heroPhoto: { src: string; credit: string; href: string } | null =
  * prior-dominance disclosure. Set PUBLIC_SHOW_SCENARIO_INDICES=false in .env to hide them everywhere.
  */
 export const showScenarioIndices = import.meta.env.PUBLIC_SHOW_SCENARIO_INDICES !== 'false';
-
-/**
- * Whether search engines may list the site. It stays off until the site is public: the pages say "noindex" and
- * robots.txt turns every crawler away. Set PUBLIC_INDEXABLE=true in .env when the site goes live.
- */
-export const indexable = import.meta.env.PUBLIC_INDEXABLE === 'true';
 
 /**
  * The picture shown when a link to the site is shared (built by social/x-profile-pack/tools/render.sh). A new look gets a new file

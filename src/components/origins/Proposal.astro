@@ -1,0 +1,110 @@
+---
+import { queueApi } from '../../data/site';
+import '../../styles/origins-proposal.css';
+
+const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
+const fields = [
+  { key: 'title', label: 'Title', limit: 120, rows: 0, hint: '' },
+  { key: 'summary', label: 'Plain-English summary', limit: 1500, rows: 3, hint: 'Explain the idea to someone outside your field.' },
+  { key: 'steps', label: 'Proposed mechanism', limit: 6000, rows: 5, hint: 'Describe the steps in order. Mark which ones are still uncertain.' },
+  { key: 'test', label: 'Falsifiable bench test', limit: 3000, rows: 4, hint: 'What could someone test? What result would rule out the idea?' },
+];
+---
+<dialog id="op-dialog" data-api={queueApi} aria-labelledby="op-heading">
+  <header class="op-head">
+    <div>
+      <p>T1D Origins</p>
+      <h2 id="op-heading" tabindex="-1" autofocus>Origins Candidate Proposal (OCP)</h2>
+    </div>
+    <button class="op-close" id="op-close" aria-label="Close proposal editor" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="m6 6 12 12M6 18 18 6"/>
+      </svg>
+    </button>
+  </header>
+  <div class="op-scroll" id="op-scroll">
+    <div class="op-content">
+      <p role="alert" tabindex="-1" class="op-msg" id="op-error" hidden></p>
+      <div id="op-panels">
+        <form autocomplete="off" id="op-form">
+          <div class="op-topline">
+            <p>All fields required.</p>
+            <span id="op-draft">Draft in this tab</span>
+          </div>
+          <p class="op-hint">Write and preview here, then copy your proposal and post it on GitHub yourself.</p>
+          <p class="op-privacy"><strong>Anyone can read your proposal immediately on GitHub.</strong> GitHub may notify followers. <strong>Do not post personal medical records, CGM data, lab results, or identifiable patient information.</strong> Nothing on this page is medical advice.</p>
+          {fields.map(({ key,label,limit,rows,hint }) => <>
+            {key==='test' && <fieldset class="op-field" id="op-sources">
+              <legend>Supporting citations or datasets</legend>
+              <p class="op-hint" id="op-links-hint">Add 1–4 public HTTPS links or DOIs. Each link can have up to 500 characters.</p>
+              <div id="op-links"></div>
+              <button id="op-add" type="button" class="op-link">+ Add another source</button>
+            </fieldset>}
+            <div class="op-field">
+              <div class="op-line">
+                <label for={'op-'+key}>{label}</label>
+                <span class="op-meter" id={'op-'+key+'-meter'}>0 / {limit.toLocaleString('en')}</span>
+              </div>
+              {hint && <p id={'op-'+key+'-hint'} class="op-hint">{hint}</p>}
+              {rows
+                ? <textarea rows={rows} required id={'op-'+key} data-limit={limit}
+                            aria-describedby={'op-'+key+'-hint op-'+key+'-meter'}></textarea>
+                : <input type="text" required id="op-title" data-limit={limit} aria-describedby="op-title-meter" />}
+            </div>
+          </>)}
+          <div class="op-actions">
+            <button class="btn btn--primary" type="submit" id="op-preview">Preview proposal</button>
+            <button class="op-link" type="button" id="op-discard">Discard draft</button>
+          </div>
+          <div class="op-actions" id="op-discard-choice" hidden>
+            <p>Delete this draft from this tab?</p>
+            <button class="btn btn--quiet" type="button" id="op-keep">Keep writing</button>
+            <button class="op-link op-danger" type="button" id="op-clear">Delete draft</button>
+          </div>
+        </form>
+
+        <section id="op-preview-panel" hidden aria-label="Review your proposal">
+          <div class="op-topline">
+            <p>Check your text and sources.</p>
+            <button class="op-link" id="op-edit" type="button">Back to editing</button>
+          </div>
+          <div class="op-preview" id="op-example"></div>
+          <div id="op-confirm">
+            <h3 id="op-permission">Post on GitHub</h3>
+            <p id="op-public"><strong>Anyone can read your post immediately.</strong> GitHub shows the account you post from and may notify followers. Leave out personal and identifying information.</p>
+            {orcid && <label class="op-check" id="op-byline" hidden>
+              <input type="checkbox" id="op-orcid" autocomplete="off" />
+              <span>Include my ORCID iD <span id="op-identifier"></span> in the public text.</span>
+            </label>}
+            <label class="op-check">
+              <input id="op-consent" type="checkbox" autocomplete="off" disabled aria-describedby="op-offer" />
+              <span>I have permission to share this proposal and offer a copy for OpenIslet to publish under
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer">CC BY 4.0</a>
+                with my GitHub name.</span>
+            </label>
+            <p id="op-offer" class="op-hint" tabindex="-1" aria-live="polite"></p>
+            <p class="op-hint">OpenIslet assigns an OCP number when it receives an eligible offer. A moderator reviews every copy and edit before it appears on the <a href="/t1d-origins/proposals" target="_blank" rel="noopener noreferrer">proposal board</a>. Adding a candidate is a separate decision.</p>
+            <details id="op-raw">
+              <summary>Exact text to paste</summary>
+              <textarea id="op-transfer" aria-label="Proposal text for GitHub" rows="8" readonly spellcheck="false"></textarea>
+            </details>
+            <p id="op-instructions">Copy the text. In the GitHub discussion, paste it as a <strong>new top-level comment</strong>, check the preview and post it yourself.</p>
+            <div class="op-actions">
+              <button id="op-send" type="button" class="btn btn--primary" aria-describedby="op-public op-offer">Copy proposal</button>
+              <a id="op-github" class="btn btn--quiet" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" aria-describedby="op-instructions" hidden>Open GitHub ↗</a>
+              <button id="op-retry" type="button" class="op-link" hidden>Retry GitHub link</button>
+            </div>
+            <p id="op-status" role="status"></p>
+            <button type="button" id="op-revise" class="op-link">Back to editing</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { startProposals } from '../../scripts/origins/proposal';
+  const dialog = document.querySelector<HTMLDialogElement>('#op-dialog');
+  if (dialog) startProposals(dialog);
+</script>

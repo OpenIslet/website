@@ -36,10 +36,19 @@ const visibleIn = (page, sel, boxSel) => page.evaluate((sel, boxSel) => {
   return r.left >= b.left - 1 && r.right <= b.right + 1 ? 'yes' : `no (${Math.round(r.left)}-${Math.round(r.right)} in ${Math.round(b.left)}-${Math.round(b.right)})`;
 }, sel, boxSel);
 
-// The menu row: is this page's own link fully on screen?
-for (const [path, label] of [['/', null], ['/blueprint', 'Blueprint'], ['/idea-graveyard', 'Idea Graveyard'], ['/roadmap', 'Roadmap'], ['/contributions', 'Contributions'], ['/about', 'About'], ['/just-diagnosed', 'Just diagnosed?'], ['/contact', null], ['/start', null]]) {
+// At phone widths, destinations live in the popover rather than the desktop shortcuts.
+for (const [path, label] of [['/', null], ['/blueprint', 'Blueprint'], ['/idea-graveyard', 'Idea Graveyard'], ['/roadmap', 'Roadmap'], ['/contributions', 'Contributions'], ['/about', 'About'], ['/t1d-origins', 'T1D Origins'], ['/just-diagnosed', 'Just diagnosed?'], ['/contact', null], ['/start', null]]) {
   const page = await open(path);
-  if (label) ok(`menu row shows the current page (${label})`, (await visibleIn(page, '.nav__link[aria-current="page"]', '.nav__links')) === 'yes', await visibleIn(page, '.nav__link[aria-current="page"]', '.nav__links'));
+  if (label) {
+    await tap(page, '.menu-button');
+    const current = `#page-directory a[href="${path}"][aria-current="page"]`;
+    const position = await visibleIn(page, current, '#page-directory');
+    const present = await page.evaluate(selector => {
+      const link = document.querySelector(selector);
+      return link?.getBoundingClientRect().width > 0 && link.querySelector('span')?.textContent;
+    }, current);
+    ok(`menu shows the current page (${label})`, position === 'yes' && present === label, position);
+  }
   const more = await page.evaluate(() => { const n = document.querySelector('.nav__links'); return n.scrollWidth - n.clientWidth; });
   if (path === '/') ok('menu row: links off screen to the right', true, `${more}px hidden`);
   ok(`no script errors on ${path}`, page._errors.length === 0, page._errors.slice(0, 2).join(' | '));

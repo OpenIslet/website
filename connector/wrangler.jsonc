@@ -18,11 +18,24 @@
     { "binding": "OAUTH_KV", "id": "9b76659df32648b38bfa8cfbe35ec01a" }
   ],
 
-  // The exact posting limits (src/queue-limits.ts): one small Durable Object, created by the first deploy (the migration below).
-  "durable_objects": { "bindings": [{ "name": "QUEUE_LIMITS", "class_name": "QueueLimits" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QueueLimits"] }],
+  // Separate SQLite Durable Objects for proposal limits (v1) and moderated research discussion (v2).
+  "durable_objects": { "bindings": [
+    { "name": "QUEUE_LIMITS", "class_name": "QueueLimits" },
+    { "name": "DISCUSSION", "class_name": "DiscussionRoom" }
+  ] },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["QueueLimits"] },
+    { "tag": "v2", "new_sqlite_classes": ["DiscussionRoom"] }
+  ],
 
   "vars": {
+    // Independent of IIP submissions. Set moderator GitHub numeric IDs (comma separated) before opening.
+    "DISCUSSION_OPEN": "false",
+    "DISCUSSION_GITHUB_OPEN": "false",
+    "DISCUSSION_MODERATORS": "",
+    "DISCUSSION_MAX_AGE_MINUTES": "360",
+    "DISCUSSION_DECISION_DAYS": "365",
+    "DISCUSSION_CLOSE_DAYS": "30",
     // Which bundle answers by default.
     "ACTIVE_BUNDLE": "islet-1-draft",
     // Open since the launch on 1 November 2026. To close every submit path in seconds: set "false" and run `wrangler deploy`
@@ -51,9 +64,8 @@
     // "Verify my ORCID iD": the "OpenIslet" public API app on orcid.org (registered 4 Nov 2026). Not secret: ORCID shows it on its
     // sign-in page. ORCID_BASE is left unset, so this is the real ORCID (the practice site is refused for the live site).
     "ORCID_CLIENT_ID": "APP-ZOVTCMZ4R9TM8PKR",
-    // Reliable 10-minute clock tick for OpenIslet/automated-reviewer (GitHub Actions drops most hourly crons).
-    // Fails closed / no-ops whenever secret REVIEWER_DISPATCH_TOKEN is unset.
-    "REVIEWER_DISPATCH_REPO": "OpenIslet/automated-reviewer",
+    // IIP automation is paused. Discussion checks use the DiscussionRoom alarm.
+    "REVIEWER_DISPATCH_REPO": "",
     "REVIEWER_DISPATCH_EVENT": "clock_tick"
     // Secrets are not kept here. Set them with `wrangler secret put` (connector/DEPLOY.md, step 8):
     //   GITHUB_CLIENT_SECRET, GITHUB_APP_PRIVATE_KEY, STATE_SIGNING_KEY, ORCID_CLIENT_SECRET,
@@ -61,7 +73,7 @@
   },
 
   "triggers": {
-    "crons": ["*/10 * * * *"]
+    "crons": []
   },
 
   // Cloudflare's automatic request log line carries the whole address, and the sign-in code and a staged draft's id are in
@@ -93,9 +105,19 @@
         { "binding": "QUEUE_KV", "id": "37a35703514042788200a43b1b2129f4" },
         { "binding": "OAUTH_KV", "id": "df9e1c8b36e649b79d1205a57e847f3c" }
       ],
-      "durable_objects": { "bindings": [{ "name": "QUEUE_LIMITS", "class_name": "QueueLimits" }] },
-      "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QueueLimits"] }],
+      "durable_objects": { "bindings": [
+        { "name": "QUEUE_LIMITS", "class_name": "QueueLimits" },
+        { "name": "DISCUSSION", "class_name": "DiscussionRoom" }
+      ] },
+      "migrations": [
+        { "tag": "v1", "new_sqlite_classes": ["QueueLimits"] },
+        { "tag": "v2", "new_sqlite_classes": ["DiscussionRoom"] }
+      ],
       "vars": {
+        // Independent of IIP submissions. Set moderator GitHub numeric IDs (comma separated) before opening.
+        "DISCUSSION_OPEN": "false",
+        "DISCUSSION_GITHUB_OPEN": "false",
+        "DISCUSSION_MODERATORS": "",
         "ACTIVE_BUNDLE": "islet-1-draft",
         "SUBMISSIONS_OPEN": "true",
         "UNFREEZE_SCENARIO_SCORES": "true",

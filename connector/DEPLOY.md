@@ -6,6 +6,8 @@ This guide takes you from a clone to a live connector that reads the blueprint a
 
 The values already in `wrangler.jsonc` (the `openislet` names, the GitHub App numbers, the store ids) belong to OpenIslet. Replace all of them with yours. The contract between the website's form and the Worker is [`../docs/connector/QUEUE-API.md`](../docs/connector/QUEUE-API.md).
 
+Steps 0–10 cover the IIP queue. Research comments and Origins Candidate Proposals (OCPs) use a [separate read-only GitHub App](DISCUSSION.md#read-only-github-discussions-connection). Keep IIP posting permissions separate. Authors post publicly on GitHub themselves. A sharing line offers a copy to OpenIslet. A human reviews each original, reply and revision before the website shows it. For that deployment, follow [Upgrading an existing connector](#upgrading-an-existing-connector).
+
 ## Before you start
 
 - Node.js as in the root `package.json` (`engines`), and `npm ci` done in this folder. Every command below runs from `connector/`.
@@ -90,6 +92,8 @@ Change `"SUBMISSIONS_OPEN"` from `"true"` to `"false"` in every environment you 
 
 ## Step 8. Load the bundle, deploy (still closed) and set the secrets
 
+**Check the storage migration first.** The configuration includes `v2` for reader comments, even when comments are closed. If this Worker already exists, follow [Upgrading an existing connector](#upgrading-an-existing-connector) before deploying. Keep both discussion switches off for a first install.
+
 ```bash
 npm run export          # copies the public blueprint files out of the blueprint repository (see README.md)
 npm run bundle          # builds bundle/islet-1-draft/
@@ -127,9 +131,82 @@ Then check that Cloudflare's automatic request log line is off, because an addre
 
 **To close it in a hurry:** set `"SUBMISSIONS_OPEN": "false"` and deploy. Within seconds every submit path answers "not open yet" and nothing is saved or posted. Reading is not affected, and issues already opened stay on GitHub.
 
-**To roll back a bad deploy:** `npx wrangler rollback` returns the Worker to its previous version. Secrets and stores are not touched.
+**Recovery depends on the storage migration.** Choose a known compatible version as described below. Avoid a blind rollback to the previous version.
+
+## Upgrading an existing connector
+
+The IIP queue and reader comments share this Worker. Migration `v1` created `QueueLimits` on `QUEUE_LIMITS`. Migration `v2` adds the separate SQLite Durable Object `DiscussionRoom` on `DISCUSSION`. Treat the first deployment of `v2` as a rollback boundary. Plan to recover with a version that already supports `v2`. Closing comments cannot undo this migration.
+
+### Local build and simulator
+
+Run these commands from the website root after the usual dependency and data setup. The first command builds local files. It never deploys or signs in.
+
+```bash
+npm run build:discussion-staging
+npm run bundle --prefix connector
+npm run typecheck --prefix connector
+npm test --prefix connector
+npm test
+```
+
+The first command writes `dist-staging/` for `https://staging.openislet.org`. It disables indexing and checks the rendered forms, callbacks, comments, proposal board and connection policy against `https://mcp-staging.openislet.org`. Inspect the generated `connector/src/discussion/papers.json` before bundling the Worker. Rebuild it whenever article IDs, routes or headings change. A closed build leaves it untouched. The connector registers `OCP-BOARD` separately as a virtual paper.
+
+#### Offline rehearsal for all four Discussions
+
+Use local fixtures, fictional accounts and invented text. Keep AI off. For the proposed release settings, test `DISCUSSION_MAX_AGE_MINUTES="360"` and `DISCUSSION_DECISION_DAYS="365"` in the rehearsal environment. Verify each step before requesting an online test.
+
+1. Use distinct synthetic topic bindings for `OI-RES-001`, `OI-RES-002`, `OI-RES-003` and `OCP-BOARD`. Check that a complete successful read pins each destination. A missing or conflicting board binding must never point the composer at a paper Discussion.
+2. Rehearse a new proposal from `/t1d-origins/proposals`. Check the preview, the optional public ORCID URL and the copied text. Only a deliberate sharing choice adds `/openislet share CC-BY-4.0`. No text goes in the link. There is no website submission. Verify the [retired routes](DISCUSSION.md#request-limits-and-reading) return 404 and no discussion code writes to GitHub.
+3. Simulate an author posting the text as a top-level GitHub comment on the fourth Discussion. The source is already public. Without the sharing line, no website offer enters review. With the line, the first eligible import on an empty board receives `OCP-0001`. Check the reference in the author view and moderator queue. Public website reads must omit the proposal until human approval.
+4. Verify duplicate polls, a revised offer, an independently shared reply and withdrawal. A reply requires review and gets no new OCP number. The same GitHub opener keeps its number. Other openers get fresh numbers. Test that withdrawing the website opener preserves published replies under a placeholder and leaves GitHub unchanged. Test normal paper comments and the shared `OI-RES-003` and `ORIGINS-001` thread separately.
+5. Simulate failed and interrupted reads, then advance the test clock. Verify that a six-hour lapse hides public copies for the affected topic and that a complete successful read restores eligible copies. Verify pending expiry at 60 days, cleanup of declined or withdrawn records after 30 days and decision expiry at 365 days. Check that matching and numbering survive cleanup. See [retention details](DISCUSSION.md#sessions-storage-and-retention) for placeholder and suppression rules.
+
+### Isolated staging with separate approval
+
+1. Use a separate access-controlled site, Worker, Durable Objects, KV, R2, signing key, provider registrations and private IIP queue. The example staging block shares the live R2 bucket and GitHub client. Replace those settings before any rehearsal. Verify the effective routes, origin restrictions and log redaction. Disable unrelated dispatches. The staging site must require access control even with indexing disabled.
+2. Record the current staging Worker version, site artifact, binding names and IDs, migration tags, switches and callback addresses privately. Record where secrets are managed without copying their values. Preserve the IIP signing key, queue App, `QUEUE_LIMITS`, both KV namespaces and `SUBMISSIONS_OPEN`. Test IIPs against the private staging queue with prior permission. Check a draft, sign-in, a single issue and a duplicate retry producing no second issue. Keep another test draft across the upgrade.
+3. Deploy the storage change separately from opening comments. Retain existing IIP code and configuration and add the `v2` migration, class export, binding and closed discussion handler with both discussion switches set to `"false"`. Confirm the applied migration tag and save this **closed v2** version ID. Verify `GET /api/discussion/session` with the exact site `Origin` returns `503 discussion_closed`. Complete the earlier draft, check retries and repeat the IIP baseline. Stop if any check fails.
+4. Test the full connector with explicit numeric moderator IDs on the isolated Worker. Keep `DISCUSSION_GITHUB_OPEN=false` for this private test. Check the access-controlled staging site, same-browser return in another tab, access controls, the board’s unavailable state without a verified topic and withdrawal of any existing test copies. Confirm that no GitHub link targets an unverified Discussion and that no fallback submission form appears. ORCID is off in the staging command. To test it separately, provision dedicated staging credentials and an approved callback, then repeat that command with only `PUBLIC_ORCID_VERIFY` changed to `true`. Do not use real sign-ins without approval.
+5. Rehearse shutdown and recovery below. Record the version IDs, times, checks and outcomes without user data.
+
+### Public GitHub integration requires separate approval
+
+A deployed importer calls `https://api.github.com` and requires a **public** discussion. It cannot use a private IIP repository or a simulated endpoint. Leave imports disabled and mark this test outstanding until the operator expressly approves a dedicated throwaway public repository and synthetic posts. No such repository is needed for the isolated checks above.
+
+If authorised, follow [read-only importer setup](DISCUSSION.md#read-only-github-discussions-connection). Use the staged connector, a distinct read-only app and invented content in the approved public topics. Map three paper Discussions and a fourth dedicated to `OCP-BOARD`. Verify all four bindings with complete reads and compare the returned links with the intended destinations. Check the alarm, provider errors, recovery, sharing commands, authorship, review, edits, withdrawals and moderation conflicts. Verify that a reviewer checks each proposal against its current GitHub source, that approval displays it on the board and that any permitted owner self-review carries the disclosure. Removing the website copy must leave the GitHub original untouched. Treat GitHub write permission on the importer as a release blocker.
+
+### Production build and recovery layout
+
+Prepare a closed recovery layout from the website root. This excludes discussion controls, the OCP board route, links to it and its sitemap entry while preserving IIP submissions. The main Origins page has its own content release setting.
+
+```bash
+export PUBLIC_DISCUSSION_OPEN=false
+npm run build:live
+npm run check:live
+CI_REQUIRE_DIST=1 npm test
+```
+
+For the joint release, confirm the Origins content and credits, privacy notice and operator approval. Repeat the commands with `PUBLIC_DISCUSSION_OPEN=true` in a separate clean workspace. Verify that `/t1d-origins` links to `/t1d-origins/proposals` and that the board uses `OCP-BOARD`. Verify the paper registry and run the connector bundle, type checks and tests above before `npm run check:live`. Save the checked closed layout separately. Never release `dist-staging`, a preview, a simulator or a review folder.
+
+Static checks cannot inspect Worker settings. `PUBLIC_DISCUSSION_OPEN` controls the site, `DISCUSSION_OPEN` controls the Worker and `DISCUSSION_GITHUB_OPEN` enables scheduled imports. After explicit production approval, record the production baseline, repeat the closed migration and verify IIP continuity with read-only probes. Check `DISCUSSION_MAX_AGE_MINUTES="360"`, `DISCUSSION_DECISION_DAYS="365"` and AI off in the effective Worker environment. Confirm all four pinned links, healthy snapshots and approved moderation settings before exposing the matching site. A check of `GET /api/discussion/bridge?paper=OCP-BOARD` with the exact site `Origin` should return the dedicated Discussion URL. Confirm anonymous board reads contain only approved copies. Any real post requires separate approval.
+
+### Shutdown and recovery
+
+1. If only GitHub is affected, pause imports with `DISCUSSION_GITHUB_OPEN="false"`. Scheduled checks for **withdrawals and edits** pause too. Track unresolved changes privately. While the website service remains open, authors can withdraw existing website copies directly. If stale copies cannot safely stay public, close both Worker switches and serve the checked closed site. Verify the effective settings, closed response and normal IIP reads. Leave the IIP switch and signing key alone.
+2. If code recovery is needed, select the recorded closed version with the same applied migrations and compatible data layout. If unavailable, deploy a forward fix based on the last working IIP code that retains all applied migrations, class exports and bindings. Preserve all four topic pins, the OCP numbering and GitHub matching tables. Never drop an object or remove a migration to roll back. A code rollback does not reverse storage changes, GitHub posts or notifications.
+3. Repeat the baseline and inspect pending imports and removals. Confirm that the scheduled reader completes a full snapshot and reconciles changed permissions before restoring the site. Keep the closed page available if checks fail.
+
+### When a GitHub discussion approaches capacity
+
+The reader caps a complete snapshot at **500 entries** including replies, **20 query pages** and **8 MiB**. Monitor all three limits, repeated deferrals and `too_large` for each linked paper and the proposal board. Treat incomplete reads as unknown. A successful single-comment approval check cannot establish whether other authors have withdrawn permission.
+
+The implementation pins one topic per paper and one for the OCP board after successful reads. **Changing a topic ID in configuration cannot migrate it.** Before the limit, pause new sharing for the affected destination under the approved shutdown plan. Keep a private inventory of pending imports, approvals and withdrawals by ID. Do not delete authors’ comments to make space.
+
+A successor topic requires a separately reviewed migration that preserves historical mappings and the ability to detect removals on the original topic. Keep existing consent confined to that topic. Obtain fresh permission for a new destination. Rehearse with synthetic IDs on isolated storage. Verify both targets, duplicates, unresolved withdrawals and recovery before switching. Until then, keep affected sharing paused and track outstanding removals privately.
 
 ## Every setting in one place
+
+For comments and OCPs see [discussion settings](DISCUSSION.md#access-and-shutdown) and [GitHub topic configuration](DISCUSSION.md#read-only-github-discussions-connection).
 
 | Name | Kind | Set with | What it is |
 | --- | --- | --- | --- |

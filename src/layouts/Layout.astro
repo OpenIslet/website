@@ -29,6 +29,7 @@ const hidden = noindex || !indexable;
 // The canonical address has no trailing slash, except for the home page.
 const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
 const canonical = new URL(path, Astro.site).href;
+const isCallback = path === '/submit/finish' || path === '/submit/orcid';
 const image = new URL(card.src, Astro.site).href;
 // Search engines read the site's name and logo from the home page.
 const home = new URL('/', Astro.site).href;
@@ -45,6 +46,8 @@ const siteSchema = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    {/* OAuth values can still be in the URL while the browser fetches fonts and scripts. */}
+    {isCallback && <meta name="referrer" content="no-referrer" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {/* Phones: do not turn numbers such as ORCID iDs and DNA positions into phone-number links, and colour the browser bar. */}
     <meta name="format-detection" content="telephone=no" />

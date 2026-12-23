@@ -10,7 +10,7 @@ import { queueApi } from '../../data/site';
 <Layout title="Checking your ORCID iD" description="Checking your ORCID iD for your OpenIslet submission." current="start" noindex>
   <section class="fin">
     <div class="container fin__inner">
-      <p class="eyebrow">Submit an IIP <span aria-hidden="true"> / </span>ORCID verification</p>
+      <p class="eyebrow">OpenIslet <span aria-hidden="true"> / </span>ORCID verification</p>
       <div id="result" data-api={queueApi} aria-live="polite">
         <h1 class="h2">Checking your ORCID iD…</h1>
         <p class="lead">One moment, then you go back to the form.</p>
@@ -25,6 +25,7 @@ import { queueApi } from '../../data/site';
 </Layout>
 
 <script>
+  import { completeResearch, researchState } from '../../scripts/discussion/account';
   import { callApi, explain, store, orcidBindingKey, orcidOk, STORAGE_BLOCKED, ORCID_PROOF_KEY, ORCID_FRESH_KEY } from '../../scripts/submit';
 
   const box = document.getElementById('result') as HTMLElement;
@@ -78,7 +79,8 @@ import { queueApi } from '../../data/site';
     store.set(ORCID_FRESH_KEY, '1');
     location.replace('/submit');
   }
-  void finish();
+  if (researchState(state)) void completeResearch(api, box, params);
+  else void finish();
 </script>
 
 <style>
