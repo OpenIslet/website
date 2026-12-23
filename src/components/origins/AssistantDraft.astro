@@ -1,0 +1,24 @@
+---
+import { mcpEndpoint } from '../../data/site';
+---
+{import.meta.env.PUBLIC_ORIGINS_MCP==='true' && (
+  <details class="ocp-assistant">
+    <summary>Draft with your AI assistant (MCP)</summary>
+    <div>
+      <p>Already connected to OpenIslet? Give your assistant this prompt.</p>
+      <blockquote>Help me draft a T1D Origins proposal using the OpenIslet template. Show me the draft and ask before creating a review link.</blockquote>
+      <p>Anyone with the link can read the draft for 30 minutes. Open it to check the text and choose whether to post. Your assistant can’t publish through this tool.</p>
+      <a href="/start?route=mcp#step-1">Connect your assistant</a>
+      <code>{mcpEndpoint}</code>
+    </div>
+  </details>
+)}
+<style>
+  details.ocp-assistant { margin: .5rem 0 .75rem; padding:0; border:0; font-size:1rem; color:inherit; }
+  .ocp-assistant summary { cursor:pointer; color:var(--link, #2438bd); font-weight:600; padding:.55rem 0; line-height:1.45; }
+  .ocp-assistant summary:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  .ocp-assistant div {max-width:62ch; padding:.2rem 0 .5rem;}
+  .ocp-assistant div p {margin:.35rem 0 .65rem; font-size:1rem; line-height:1.55;}
+  .ocp-assistant div blockquote {border-left:3px solid #198774; margin:.7rem 0; padding:.4rem .9rem; font-weight:500; line-height:1.5;}
+  .ocp-assistant div code {display:block; overflow-wrap:anywhere; font-size:.91rem; margin-top:.4rem;}
+</style>

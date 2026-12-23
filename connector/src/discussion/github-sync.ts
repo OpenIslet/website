@@ -1,7 +1,7 @@
 // A scheduled, authoritative read replaces a public webhook endpoint. Only
 // complete snapshots of one pinned discussion can change local state.
 import {sha256Hex} from '../core/queue/crypto';
-import {aiConsent, setAIConsent, shortTitle, binding, cancelEdits, discussionURL, mapping, OCP_BOARD, PAUSED, pinState, pinTarget, type Mapping} from './github-store';
+import {aiConsent, creditDigest, creditMatches, setCredit, setAIConsent, shortTitle, binding, cancelEdits, discussionURL, mapping, normalizeGitHubLines, OCP_BOARD, PAUSED, pinState, pinTarget, type Mapping} from './github-store';
 import {SyncProblem, type Remote, type RemoteComment, type Target} from './github-types';
 import {clean,expireNotes,ORIGINS_PAPER,ORIGINS_SURFACE,placementOf,submit} from './notes';
 
@@ -13,10 +13,10 @@ export {aiConsent} from './github-store';
 type Report=(issue:OfferIssue)=>void;
 const consent='/openislet share CC-BY-4.0';
 const originsConsent=consent+' '+ORIGINS_SURFACE;
-type Parsed={title:string;otherTitle:string;body:string;fingerprint:string;otherFingerprint:string;crossPost:boolean;ai:boolean};
+type Parsed={credit?:{digest:string;orcid:string;expires:number};title:string;otherTitle:string;body:string;fingerprint:string;otherFingerprint:string;crossPost:boolean;ai:boolean};
 type Storage=Pick<DurableObjectStorage,'sql'|'transactionSync'>;
-type Status={status:string; author:number; parent:string|null; login:string};
-const getNote=(sql:SqlStorage,id:string) => sql.exec<Status>('SELECT status,author,parent,login FROM discussion_notes WHERE id=?',id).toArray()[0] as Status|undefined;
+type Status={orcid:string|null;status:string; author:number; parent:string|null; login:string};
+const getNote=(sql:SqlStorage,id:string) => sql.exec<Status>('SELECT status,author,parent,login,orcid FROM discussion_notes WHERE id=?',id).toArray()[0] as Status|undefined;
 const current=(sql:SqlStorage,remote:string) => sql.exec<Mapping>(
   'SELECT * FROM discussion_github WHERE remote=? AND canonical=note',remote).toArray()[0] as Mapping|undefined;
 
@@ -24,7 +24,7 @@ const current=(sql:SqlStorage,remote:string) => sql.exec<Mapping>(
 // multiple directives and ambiguous changes of destination are not grants.
 function permission(c:RemoteComment,t:Target,report?:Report) {
   if (c.hidden || c.bot || !Number.isSafeInteger(c.authorId) || c.authorId<=0) return;
-  const lines=c.body.replace(/\r\n?/g,'\n').split('\n');
+  const lines=normalizeGitHubLines(c.body).split('\n');
   while (lines.length && !lines[lines.length-1].trim()) lines.pop();
   let match:{crossPost:boolean; final:boolean;ai:boolean}|undefined;
   let fence='';
@@ -68,8 +68,10 @@ async function parse(c:RemoteComment,t:Target,report?:Report):Promise<Parsed|nul
   const command=permission(c,t,report);
   if (!command || !/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,38}$/.test(c.login)) return null;
   if (!command.final) { report?.('position'); return null; }
-  const raw=clean(c.body,20200,true);
-  if (!raw || !raw.includes('\n')) { report?.(c.body.length>20200?'length':'body'); return null; }
+  // Apply the same length limit to the same text on either side of GitHub.
+  const text=normalizeGitHubLines(c.body);
+  const raw=clean(text,20200,true);
+  if (!raw || !raw.includes('\n')) { report?.(text.length>20200?'length':'body'); return null; }
   let body=raw.slice(0,raw.lastIndexOf('\n')).trim();
   const heading=/^#{1,3}[ \t]+([^\n]+)\n+/.exec(body);
   if (heading) body=body.slice(heading[0].length).trim();
@@ -86,7 +88,11 @@ async function parse(c:RemoteComment,t:Target,report?:Report):Promise<Parsed|nul
     sha256Hex(JSON.stringify([ordinaryTitle,body,c.authorId,c.login])),
     sha256Hex(JSON.stringify([automatedTitle,body,c.authorId,c.login,true])),
   ]);
-  return {title:command.ai?automatedTitle:ordinaryTitle,otherTitle:command.ai?ordinaryTitle:automatedTitle,
+  // A matching-looking byline is text only. The writer must independently
+  // confirm this exact post before any ORCID credit can be offered for review.
+  const byline=/^ORCID iD · https:\/\/orcid\.org\/(\d{4}-\d{4}-\d{4}-\d{3}[\dX])$/m.exec(body);
+  const credit=byline?{orcid:byline[1],expires:0,digest:await creditDigest(t,c.authorId,c.login,c.parent,c.url,c.body)}:undefined;
+  return {credit,title:command.ai?automatedTitle:ordinaryTitle,otherTitle:command.ai?ordinaryTitle:automatedTitle,
     body,crossPost:command.crossPost,ai:command.ai,
     fingerprint:command.ai?automatic:human,otherFingerprint:command.ai?human:automatic};
 }
@@ -107,7 +113,8 @@ export async function verifyOffer(sql:SqlStorage,t:Target,remote:Remote,id:strin
   const m=mapping(sql,id), n=getNote(sql,id), source=current(sql,c.id);
   if (!n || n.status!=='pending' || n.author!==c.authorId || n.login!==c.login ||
       !source?.native || source.note!==candidate.canonical || source.target!==candidate.target ||
-      !m || m.revision!==revision || m.fingerprint!==candidate.fingerprint) return false;
+      !m || m.revision!==revision || m.fingerprint!==candidate.fingerprint ||
+      (n.orcid && (n.orcid!==offered.credit?.orcid || !creditMatches(sql,id,offered.credit.digest,n.orcid)))) return false;
   const placement=placementOf(sql,id);
   if (placement!==placementOf(sql,source.note)) return false;
   if (!n.parent) return !c.parent && placement===(offered.crossPost?'both':undefined);
@@ -134,7 +141,8 @@ function retract(sql:SqlStorage,id:string,now:number) {
 }
 
 function receive(sql:SqlStorage, t:Target, c:RemoteComment, parsed:Parsed, now:number, mods:number[],report:Report) {
-  const {title,body,fingerprint}=parsed;
+  const {title,body,fingerprint,credit}=parsed;
+  const orcid=credit && credit.expires>now?credit.orcid:undefined;
   const target=binding(t);
   const parent=c.parent ? current(sql,c.parent) : undefined;
   if (c.parent && (!parent?.native || parent.target!==target || parent.paper!==t.paper)) return report('parent');
@@ -168,9 +176,10 @@ function receive(sql:SqlStorage, t:Target, c:RemoteComment, parsed:Parsed, now:n
   }
   // A returned version lives in a pending edit while its canonical mapping
   // stays PAUSED. Identical polls must preserve the review ID and expiry.
-  if (prior && paused && sql.exec(`SELECT 1 FROM discussion_github g JOIN discussion_notes n ON n.id=g.note
-      WHERE g.canonical=? AND g.note<>g.canonical AND g.fingerprint=? AND n.status='pending'`,
-      prior.note,fingerprint).toArray().length) return;
+  const pendingEdit=prior && (paused || credit) ? sql.exec<{note:string}>(`SELECT g.note FROM discussion_github g
+      JOIN discussion_notes n ON n.id=g.note WHERE g.canonical=? AND g.note<>g.canonical
+      AND g.fingerprint=? AND n.status='pending'`,prior.note,fingerprint).toArray()[0] : undefined;
+  if (paused && pendingEdit && creditMatches(sql,pendingEdit.note,credit?.digest,orcid)) return;
   if (state && !retry) {
     if (state.state==='retried' && !sql.exec(`SELECT 1 FROM discussion_github g JOIN discussion_notes n ON n.id=g.note
       WHERE g.remote=? AND g.fingerprint=? AND n.status='pending'`,c.id,fingerprint).toArray().length)
@@ -186,13 +195,17 @@ function receive(sql:SqlStorage, t:Target, c:RemoteComment, parsed:Parsed, now:n
   }
   if (prior) {
     if (!old || (paused ? old.status!=='withdrawn' : !['pending','published'].includes(old.status))) return;
-    if (prior.fingerprint===fingerprint && !retry) return;
+    // Normal content fingerprints deliberately ignore formatting and the
+    // share line. A verified byline must also match the untrimmed source.
+    if (prior.fingerprint===fingerprint && !retry &&
+        (!credit || creditMatches(sql,pendingEdit?.note??prior.note,credit.digest,orcid))) return;
     const expected=old.parent ? mapping(sql,old.parent)?.remote : null;
     if (c.parent!==expected) { retract(sql,prior.note,now); return; }
     if (old.status==='pending') {
       // Change the decision token even when editing the first draft in place.
-      sql.exec("UPDATE discussion_notes SET title=?,body=?,login=?,moderator=? WHERE id=? AND status='pending'",
-        title,body,c.login,Number(mods.includes(c.authorId)),prior.note);
+      sql.exec("UPDATE discussion_notes SET title=?,body=?,login=?,moderator=?,orcid=? WHERE id=? AND status='pending'",
+        title,body,c.login,Number(mods.includes(c.authorId)),orcid??null,prior.note);
+      setCredit(sql,prior.note,orcid?credit?.digest:undefined);
       const revision=crypto.randomUUID();
       sql.exec('UPDATE discussion_github SET fingerprint=?,revision=? WHERE note=?',fingerprint,revision,prior.note);
       setAIConsent(sql,prior.note,revision,parsed.ai);
@@ -203,16 +216,16 @@ function receive(sql:SqlStorage, t:Target, c:RemoteComment, parsed:Parsed, now:n
     if (!paused) sql.exec('UPDATE discussion_github SET fingerprint=NULL WHERE note=?',prior.note);
     const same=!paused && sql.exec('SELECT id FROM discussion_notes WHERE id=? AND title IN (?,?) AND body=? AND login=?',
       prior.note,title,parsed.otherTitle,body,c.login).toArray().length;
-    if (same) {
+    if (same && creditMatches(sql,prior.note,credit?.digest,orcid)) {
       sql.exec('UPDATE discussion_github SET fingerprint=? WHERE note=?',fingerprint,prior.note);
       return;
     }
   }
   // New replies cannot attach to a pending or unapproved opener. The next
   // snapshot can import them after the opener is accepted.
-  const actor={id:c.authorId,login:c.login,moderator:mods.includes(c.authorId),remembered:false};
+  const actor={id:c.authorId,login:c.login,orcid,moderator:mods.includes(c.authorId),remembered:false};
   const result=submit(sql,actor,t.paper,{
-    kind:'context',title,body,links:[],key:crypto.randomUUID(),showOrcid:false,
+    kind:'context',title,body,links:[],key:crypto.randomUUID(),showOrcid:!!orcid,expectedOrcid:orcid,
     expectedLogin:c.login,consent:true,
     ...(parent ? {parent:parent.note} : parsed.crossPost ? {placement:'both'} : {}),
   },now,!!prior && !paused,'github');
@@ -227,6 +240,7 @@ function receive(sql:SqlStorage, t:Target, c:RemoteComment, parsed:Parsed, now:n
     return report('body');
   }
   const id=(result.body.note as {id:string}).id;
+  if (orcid) setCredit(sql,id,credit?.digest);
   // Only a successfully imported board opener consumes a serial. Keep the
   // original mapping on replacement, expiry or restoration. Do not let
   // repeated offers consume numbers through AUTOINCREMENT conflict handling.
@@ -252,7 +266,8 @@ function receive(sql:SqlStorage, t:Target, c:RemoteComment, parsed:Parsed, now:n
   if (prior && paused) sql.exec("UPDATE discussion_notes SET resolved=? WHERE id=? AND status='withdrawn'",now,prior.note);
 }
 
-export async function syncPaper(storage:Storage,t:Target,remote:Remote,mods:number[],clock:()=>number) {
+export async function syncPaper(storage:Storage,t:Target,remote:Remote,mods:number[],clock:()=>number,
+  creditExpiry?:(url:string,digest:string)=>Promise<number>) {
   const {sql}=storage, target=binding(t);
   if (pinState(sql,t)==='conflict') return 'pin_conflict';
   storage.transactionSync(()=>expireNotes(sql,clock()));
@@ -269,6 +284,7 @@ export async function syncPaper(storage:Storage,t:Target,remote:Remote,mods:numb
        !/^[1-9]\d*$/.test(c.url.split('#discussioncomment-')[1])) throw new Error('Ambiguous remote comment');
     snapshot.set(c.id,c);
     const parsed=await parse(c,t,code=>problems.set(c.id,code));
+    if (parsed?.credit && creditExpiry) parsed.credit.expires=await creditExpiry(c.url,parsed.credit.digest);
     if(parsed) wanted.set(c.id,parsed);
   }
   for(const c of rows) if(c.parent && snapshot.get(c.parent)?.parent!==null) throw new Error('Invalid discussion parent');

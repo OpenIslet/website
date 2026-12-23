@@ -51,8 +51,11 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
         <button id="rd-mine" hidden>My notes</button>
         <button id="rd-review" hidden>Review queue</button>
       </nav>
-      <button class="rd-text" id="rd-login" hidden>Sign in</button>
-      <button class="rd-text" id="rd-account" hidden></button>
+      <div class="rd-session">
+        <button class="rd-text" id="rd-login" hidden>Sign in</button>
+        <button class="rd-text" id="rd-account" hidden></button>
+        <button class="rd-text" type="button" id="rd-quick-signout" hidden>Sign out</button>
+      </div>
     </div>
     <div id="rd-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
     <div id="rd-problem" role="alert" tabindex="-1" hidden></div>
@@ -140,10 +143,27 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
       <p id="rd-preview-destination" class="rd-fine" hidden></p>
       <div id="rd-example"></div>
       <div id="rd-credit">
-        <h4 class="h4">Finish on GitHub</h4>
-        <p class="rd-fine">Only you can post this. Your comment will be public on GitHub as soon as you post it. Anyone following the discussion may be notified.</p>
+        <h4 class="h4" id="rd-credit-title">Finish on GitHub</h4>
+        <p id="rd-public-warning"><strong>Anyone can read your comment immediately on GitHub.</strong> GitHub may notify followers and people you mention.</p>
         <p class="rd-fine">The maintainer may ask an AI assistant to recommend a decision on a public comment. The maintainer decides whether it appears here.</p>
-        <label class="rd-check"><input type="checkbox" id="rd-consent" autocomplete="off" aria-describedby="rd-preview-destination" /><span>Offer this for review on OpenIslet (<span id="rd-publication"></span>). I have permission to share it under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer nofollow" target="_blank">CC BY 4.0</a> with my GitHub name.</span></label>
+        <p id="rd-author-message" class="rd-fine" role="status" tabindex="-1" hidden></p>
+        <div id="rd-author" hidden>
+          <p id="rd-author-account"></p>
+          <button type="button" class="btn btn--quiet" id="rd-account-continue" hidden>Confirm account</button>
+          <button class="btn btn--dark" type="button" id="rd-author-login" aria-describedby="rd-author-account" hidden>Continue with GitHub</button>
+          {orcid && <>
+            <button type="button" class="rd-text" id="rd-author-orcid" hidden>Verify my ORCID iD</button>
+            <label class="rd-check" id="rd-author-byline" hidden>
+              <input type="checkbox" id="rd-author-credit" autocomplete="off" />
+              <span>Include my ORCID iD <span id="rd-author-id"></span> in the public post.
+                <span class="rd-fine rd-explainer">Editing the post later or losing GitHub’s confirmation can remove verified credit on OpenIslet. Copying by hand adds a link only.</span>
+              </span>
+            </label>
+          </>}
+        </div>
+        <label class="rd-check"><input type="checkbox" id="rd-consent" autocomplete="off" aria-describedby="rd-preview-destination" /><span><strong>Offer a copy to OpenIslet for review (optional)</strong>
+            <span class="rd-fine rd-explainer">I have permission to share it on <span id="rd-publication"></span> under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer nofollow" target="_blank">CC BY 4.0</a> with my GitHub name.</span>
+          </span></label>
         <div id="rd-ai-option" hidden></div>
         <template id="rd-ai-template">
           <label class="rd-check">
@@ -153,20 +173,35 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
           <p id="rd-ai-help">I agree to share my title, text and links with OpenAI, Anthropic and Google Gemini to compare their recommendations. Keep personal information out of the comment.</p>
           <p id="rd-ai-policy"></p>
         </template>
-        <p id="rd-transfer-help" class="rd-fine"></p>
-        <div class="rd-buttons">
-          <button type="button" class="btn btn--primary" id="rd-send">Copy comment</button>
-          <a class="btn btn--quiet" id="rd-post-github" target="_blank" rel="noopener noreferrer nofollow" hidden>Open GitHub ↗</a>
-        </div>
-        <p class="rd-fine" id="rd-copy-result" role="status" aria-live="polite"></p>
-        <details class="rd-help" id="rd-raw">
-          <summary>See the exact text to paste</summary>
+        <details class="rd-help" id="rd-raw" open>
+          <summary>Exact text for GitHub</summary>
           <label for="rd-transfer">GitHub text</label>
           <textarea rows="7" readonly id="rd-transfer"></textarea>
         </details>
-        <div class="rd-buttons">
-          <button type="button" id="rd-posted" class="btn btn--quiet" aria-describedby="rd-posted-help" hidden>I’ve posted it</button>
-          <span id="rd-posted-help" class="rd-fine" hidden>Clears this draft from the tab.</span>
+        <div id="rd-added" class="rd-additions" aria-live="polite" aria-atomic="true"></div>
+        <p class="rd-warning" role="alert" id="rd-author-error" tabindex="-1" hidden></p>
+        <div id="rd-author-warning" tabindex="-1" role="alert" hidden>
+          <p><strong>GitHub may already have received your post.</strong> <a id="rd-author-target" rel="noopener noreferrer nofollow" target="_blank">Check on GitHub ↗</a></p>
+          <p>To prevent duplicates, posting this draft from OpenIslet is paused for 24 hours. If your post is missing, tick below to copy it and post on GitHub yourself. A lost confirmation can prevent verified ORCID credit.</p>
+          <label class="rd-check"><input type="checkbox" id="rd-author-check" autocomplete="off" /><span>I checked the discussion and my post is missing.</span></label>
+        </div>
+        <p id="rd-author-mentions" role="status" hidden></p>
+        <p id="rd-author-destination" hidden></p>
+        <div class="rd-buttons" id="rd-author-buttons" hidden>
+          <button type="button" id="rd-author-send" class="btn btn--primary" aria-describedby="rd-author-destination rd-public-warning rd-author-mentions rd-preview-destination" hidden>Post publicly on GitHub</button>
+          <button type="button" class="rd-text" id="rd-author-manual" aria-expanded="false" aria-controls="rd-manual">Copy and post on GitHub instead</button>
+        </div>
+        <div id="rd-manual">
+          <p id="rd-transfer-help" class="rd-fine"></p>
+          <div class="rd-buttons">
+            <button type="button" class="btn btn--primary" id="rd-send">Copy comment</button>
+            <a class="btn btn--quiet" id="rd-post-github" target="_blank" rel="noopener noreferrer nofollow" hidden>Open GitHub ↗</a>
+          </div>
+          <p class="rd-fine" id="rd-copy-result" role="status" aria-live="polite"></p>
+          <div class="rd-buttons">
+            <button type="button" id="rd-posted" class="btn btn--quiet" aria-describedby="rd-posted-help" hidden>I’ve posted it</button>
+            <span id="rd-posted-help" class="rd-fine" hidden>Clears this draft from the tab.</span>
+          </div>
         </div>
         <div class="rd-buttons"><button type="button" id="rd-return" class="rd-text">Save draft and close</button>
           <button type="button" id="rd-finish" class="rd-text">Discard draft</button></div>

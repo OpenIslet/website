@@ -92,6 +92,12 @@ function schema(sql: SqlStorage) {
     status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','published','declined','withdrawn')),
     reason TEXT, verified INTEGER NOT NULL DEFAULT 0, UNIQUE(author, request_key)
   )`);
+  sql.exec(`CREATE TRIGGER IF NOT EXISTS discussion_forget_credit AFTER DELETE ON discussion_notes
+    BEGIN DELETE FROM discussion_github_credit WHERE note=OLD.id; END`);
+  sql.exec(`CREATE TRIGGER IF NOT EXISTS discussion_retract_credit AFTER UPDATE OF status ON discussion_notes
+    WHEN NEW.status IN ('withdrawn','declined') AND EXISTS(SELECT 1 FROM discussion_github_credit WHERE note=OLD.id)
+    BEGIN DELETE FROM discussion_github_credit WHERE note=OLD.id;
+    UPDATE discussion_notes SET orcid=NULL WHERE id=OLD.id; END`);
   sql.exec(`CREATE TABLE IF NOT EXISTS discussion_origins (
     note TEXT NOT NULL PRIMARY KEY, placement TEXT NOT NULL CHECK (placement IN ('origins','both'))
   )`);

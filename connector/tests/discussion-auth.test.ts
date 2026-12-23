@@ -36,9 +36,9 @@ function call(path: string, body?: unknown, cookie = '', extra: Record<string, s
   }));
 }
 
-async function start(route: 'login' | 'orcid', cookie = '', remember = false) {
+async function start(route: 'login' | 'orcid', cookie = '', remember = false, author = false) {
   const nonce = binding();
-  const res = await call(route, { bindingHash: hash(nonce), ...(route === 'login' ? { remember } : {}) }, cookie);
+  const res = await call(route, { bindingHash: hash(nonce), ...(route === 'login' ? { remember, ...(author ? { author } : {}) } : {}) }, cookie);
   expect(res.status).toBe(200);
   const url = new URL(((await res.json()) as { url: string }).url);
   return { url, proof: { binding: nonce, state: url.searchParams.get('state')!, code: route === 'login' ? 'researcher' : 'orcid' } };
@@ -268,6 +268,39 @@ describe('bound GitHub sign-in and session lifetime', () => {
     expect((await call('unlink', {}, long)).status).toBe(401);
   });
 
+  for (const remembered of [true, false]) {
+    it('rotates the cookie for one post without changing the original deadline or remember choice ('+remembered+')', async () => {
+      const first = await login('researcher', remembered);
+      const lifetime = (remembered ? 7 * 24 : 12) * HOUR;
+      const startAt = app.now();
+      app.advance(2 * HOUR + 250);
+      Object.assign(app.env, {
+        DISCUSSION_AUTHOR_OPEN: 'true', DISCUSSION_AUTHOR_CLIENT_ID: 'writer-client', DISCUSSION_AUTHOR_CLIENT_SECRET: 'writer-test',
+        DISCUSSION_GITHUB_OPEN: 'true', DISCUSSION_GITHUB_APP_ID: '21', DISCUSSION_GITHUB_INSTALLATION_ID: '34',
+        DISCUSSION_GITHUB_PRIVATE_KEY: 'in-memory-fixture',
+        DISCUSSION_GITHUB_TARGETS: JSON.stringify([{ owner:'example', repo:'sample', repositoryId:43, discussionId:'D_board',
+          number:5, botLogin:'reader[bot]', paper:'OCP-BOARD' }]),
+      });
+      // A writer consent screen has no "remember me" control. Even a changed
+      // preference in the request must not replace the existing session policy.
+      const { proof } = await start('login', first, !remembered, true);
+      const res = await call('finish', proof, first);
+      expect(res.status).toBe(200);
+      expect(await res.json()).toMatchObject({ user:{ ...reader, remembered, canPost:true } });
+      const header = res.headers.get('set-cookie')!;
+      if (remembered) expect(header).toMatch(/; Max-Age=597599$/);
+      else expect(header).not.toContain('Max-Age');
+      const next = header.split(';')[0];
+      expect(next).not.toBe(first);
+      expect(await (await call('session', undefined, first)).json()).toMatchObject({user:null});
+      expect(app.db.prepare('SELECT expires FROM discussion_sessions').all()).toEqual([{ expires:startAt+lifetime }]);
+      app.advance(600_000);
+      expect(await (await call('session', undefined, next)).json()).toMatchObject({user:{remembered,canPost:false}});
+      app.advance(startAt+lifetime-app.now());
+      expect(await (await call('session', undefined, next)).json()).toMatchObject({user:null});
+    });
+  }
+
   it('says when nobody else can review, without revealing who the moderators are', async () => {
     const own = await login('moderator'), other = await login('researcher');
     const user = async (cookie: string) => (await (await call('session', undefined, cookie)).json() as { user: object }).user;
@@ -496,7 +529,17 @@ describe('roles, abuse limits and retention', () => {
       for (let i = 0; i < 20; i++) expect((await begin(ip)).status).toBe(200);
       expect((await begin(ip)).status).toBe(429);
     }
-    expect((await begin(11)).status).toBe(429);
+    const warning = vi.spyOn(console,'warn').mockImplementation(()=>{});
+    try {
+      const blocked = await begin(11);
+      expect(blocked.status).toBe(429);
+      const retryAt = new Date((Math.floor(app.now()/HOUR)+1)*HOUR).toISOString().slice(11,16);
+      expect(await blocked.json()).toMatchObject({ error:'rate_limited', message:expect.stringContaining(retryAt+' UTC') });
+      expect((await begin(12)).status).toBe(429);
+      expect(warning.mock.calls).toEqual([['discussion_sign_in_limit']]);
+    } finally {
+      warning.mockRestore();
+    }
     app.advance(HOUR);
     expect((await begin(1)).status).toBe(200);
     expect(app.calls).toHaveLength(0);

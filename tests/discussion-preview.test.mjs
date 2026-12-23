@@ -68,8 +68,8 @@ test('the preview uses the imported text, section, numbered sources and safe Git
   for (const a of rendered.all('a')) assert.equal(a.rel,'noopener noreferrer nofollow');
   const imported=content({paper:draft.paper,title:'A new idea',body:text.split('\n').slice(1).join('\n').trim(),links:[],githubOrigin:true},'/sample','h3');
   assert.equal(rendered.textContent,imported.textContent);
-  assert.match(box.textContent,/if approved/i);
-  assert.match(box.textContent,/GitHub name/i);
+  assert.match(box.textContent,/Your GitHub post/i);
+  assert.doesNotMatch(box.textContent,/if approved|sharing line|Added to your post/i);
   assert.equal(editor.consent.checked,false);
 });
 
@@ -94,4 +94,21 @@ test('a reserved line clears an older preview and leaves editing available',()=>
   assert.equal(box.all('rd-body').length,0);
   assert.doesNotMatch(box.textContent,/A new idea/);
   assert.equal(editor.note().body,field('rd-body').value);
+});
+
+test('the visible preview calls out each added line and clears them when unchecked',()=>{
+  const {editor,box}=setup({},'ORIGINS-001');
+  editor.preview(null,'0000-0000-0000-0000',true,true);
+  const footer=field('rd-added');
+  assert.match(footer.textContent,/Added to your post/);
+  assert.doesNotMatch(box.textContent,/Added to your post|CC-BY|ORCID/);
+  assert.deepEqual(footer.all('code').map(c=>c.textContent),[
+    'ORCID iD · https://orcid.org/0000-0000-0000-0000','/openislet share CC-BY-4.0 ORIGINS-001 AI',
+  ]);
+  assert.doesNotMatch(box.all('rd-body')[0].textContent,/ORCID|CC-BY/);
+  editor.preview(null,undefined,true,false);
+  assert.deepEqual(footer.all('code').map(c=>c.textContent),['/openislet share CC-BY-4.0 ORIGINS-001']);
+  editor.preview();
+  assert.equal(footer.textContent,'');
+  assert.doesNotMatch(box.textContent,/ORCID|CC-BY/);
 });

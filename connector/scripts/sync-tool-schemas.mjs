@@ -46,6 +46,7 @@ try {
   const target = path.resolve(connector, '../mcp_tool_schemas.json');
   const old = JSON.parse(fs.readFileSync(target,'utf8'));
   const categories = Object.fromEntries(old.tools.map((t)=>[t.name,t.category]));
+  categories.prepare_origins_proposal = 'origins_draft_review_link';
   categories.submit_proposal = 'submission_github_signed_in_or_form_link';
   old.tools = tools.map((tool)=>({name:tool.name,category:categories[tool.name]??'read_only_anonymous',description:tool.description,inputSchema:tool.inputSchema}));
   // Sync the canonical blind-review prompt template (with [CLAIM] slot and required structured review format).
@@ -54,6 +55,7 @@ try {
   }
   // GitHub is the only sign-in. The contract is docs/connector/QUEUE-API.md.
   old.authentication_transport = 'Reading needs no sign-in. submit_proposal signed in through GitHub (OAuth 2.1 with PKCE; the token travels only in the HTTP Authorization: Bearer header, never in tool arguments) posts the Islet Improvement Proposal (IIP) straight away. Without a token it stages the checked draft and returns a one-click link to the pre-filled form at https://openislet.org/submit. GitHub is the only sign-in. Optional display name, ORCID iD and X handle supplied through MCP are self-reported; on the web form, contributors can verify control of their ORCID record separately (docs/connector/QUEUE-API.md).';
+  old.authentication_transport += ' prepare_origins_proposal only creates a 30-minute review link. The contributor confirms public posting using their own GitHub account on the website. ORCID verification is optional.';
   if (old.stage1_lab_desk_and_layer_simulation_extension_schemas && typeof old.stage1_lab_desk_and_layer_simulation_extension_schemas === 'object') {
     old.stage1_lab_desk_and_layer_simulation_extension_schemas.note = `Input contracts for the blueprint repository's layer scripts and wet-lab ingestor. The connector does not serve them; its ${old.tools.length} tools are listed above.`;
   }

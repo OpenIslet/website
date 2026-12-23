@@ -11,9 +11,9 @@ export function notifyOtherTabs() {
     channel.close();
   } catch { /* Returning tabs also check their session. */ }
 }
-export type ReturnView = 'preview'|'profile'|'mine'|'public';
+export type ReturnView = 'preview'|'profile'|'mine'|'public'|'proposal'|'posting';
 export class RequestError extends Error {
-  constructor(public status:number, message:string) { super(message); }
+  constructor(public status:number, message:string, public code?:string) { super(message); }
 }
 export async function request<T>(api:string, route:string, body?:object):Promise<T> {
   const timer = new AbortController();
@@ -25,7 +25,7 @@ export async function request<T>(api:string, route:string, body?:object):Promise
       ...(body ? {headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {}),
     });
     const data = await response.json();
-    if (!response.ok) throw new RequestError(response.status, data.message || 'Please try again in a moment.');
+    if (!response.ok) throw new RequestError(response.status, data.message || 'Please try again in a moment.', data.error);
     return data as T;
   } catch (e) {
     if (e instanceof RequestError) throw e;
@@ -87,15 +87,15 @@ function takeOrigin(state:string) {
   const origins=/^\/t1d-origins(?:\/proposals)?\/?$/.test(grant.path);
   if (!origins && !/^\/research\/[a-z0-9-]+\/?$/.test(grant.path)) throw new Error(storageFailure);
   if (raw!==null && (!tab || tab.until!==grant.until ||
-      !['preview','profile','mine'].includes(tab.view)))
+      !['preview','profile','mine','proposal','posting'].includes(tab.view) || (tab.view==='proposal' && !origins)))
     throw new Error(storageFailure);
   return {path:grant.path as string,binding:grant.binding as string,view:(tab ? tab.view : 'public') as ReturnView};
 }
 
-export async function connect(api:string, provider:'login'|'orcid', view:ReturnView, remember=false) {
+export async function connect(api:string, provider:'login'|'orcid', view:ReturnView, remember=false, author=false) {
   const binding = Array.from(crypto.getRandomValues(new Uint8Array(32)), b=>b.toString(16).padStart(2,'0')).join('');
   const bindingHash=await sha256Hex(binding);
-  const reply=await request<{url:string}>(api,provider,{bindingHash,...(provider==='login'?{remember}:{})});
+  const reply=await request<{url:string}>(api,provider,{bindingHash,...(provider==='login'?{remember,...(author?{author:true}:{})}:{})});
   const url=new URL(reply.url);
   const state=url.searchParams.get('state');
   const github=provider==='login';
@@ -139,8 +139,13 @@ export async function completeResearch(api:string, box:HTMLElement, params:URLSe
     const code=params.get('code');
     let message='';
     let connected=false;
-    if (params.has('error') || !code) message=github?'Sign-in cancelled. Nothing was submitted.':'ORCID was not connected. Nothing was submitted.';
-    else {
+    if (params.has('error') || !code) {
+      // Never echo the provider's error description or infer a cancellation
+      // from a setup problem, a missing code or a conflicting callback.
+      const denied=params.getAll('error').length===1 && params.get('error')==='access_denied' && !params.has('code');
+      if (!github) message='ORCID was not connected. Nothing was submitted.';
+      else message=denied?'Sign-in cancelled. Nothing was submitted.':'GitHub could not sign you in. Nothing was submitted. Please try again.';
+    } else {
       try {
         await request(api,github?'finish':'verify',{code,state,binding:rec.binding});
         connected=true;
@@ -153,8 +158,16 @@ export async function completeResearch(api:string, box:HTMLElement, params:URLSe
       if (!message) message=github?'You’re signed in.':'Your ORCID iD is connected.';
       message+=' If you started a draft, return to the original tab to continue writing.';
     }
-    sessionStorage.setItem(resumeKey,JSON.stringify({path,view:rec.view,message,connected}));
-    location.replace(path+'#reader-discussion');
+    // Keep author returns separate from the lazily loaded comments controller.
+    // A redirect can only reopen a preview. It cannot carry an offer or publish.
+    if (rec.view==='proposal' || rec.view==='posting') {
+      sessionStorage.setItem(authorKey,JSON.stringify({path,view:rec.view,until:Date.now()+120000,
+        message:message || (github?'You’re signed in. Check your draft before posting.':'Your ORCID iD is verified. Choose whether to include it.')}));
+      location.replace(path+(rec.view==='proposal'?'#propose':'#reader-discussion'));
+    } else {
+      sessionStorage.setItem(resumeKey,JSON.stringify({path,view:rec.view,message,connected}));
+      location.replace(path+'#reader-discussion');
+    }
   } catch {
     heading.textContent='Please return to the previous page';
     text.textContent=storageFailure+' Nothing was submitted. Return to the original tab and try again.';
@@ -164,4 +177,15 @@ export async function completeResearch(api:string, box:HTMLElement, params:URLSe
     a.textContent='Back to research';
     box.append(a);
   }
+}
+
+const authorKey=key+'author-return';
+export function consumeAuthorReturn(view:'posting'|'proposal'):string|undefined {
+  try {
+    const record=JSON.parse(sessionStorage.getItem(authorKey)||'null');
+    if (!record || record.view!==view) return;
+    sessionStorage.removeItem(authorKey);
+    if (record.path===location.pathname && current(record.until,Date.now()) &&
+        typeof record.message==='string' && record.message.length<=500) return record.message;
+  } catch { /* The form still works when tab storage is unavailable. */ }
 }

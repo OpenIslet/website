@@ -90,6 +90,8 @@ const tools: [string, string, string][] = [
   ['read_repo_file', 'Bounded section or JSON Pointer reader (<= 24 KiB per chunk) for any OpenIslet-authored public file, returning its release, locator, and pinned citation URL.', 'No'],
   ['get_contributions', 'Who has contributed, and what each IIP changed.', 'No'],
   ['list_open_submissions', 'Live list of IIPs currently submitted and waiting in the public review queue (sanitized titles, labels, dates, and links), so you can check for duplicates before drafting.', 'No'],
+  ['get_origins_proposal_template', 'Get the form and instructions for an Origins Candidate Proposal.', 'No'],
+  ['prepare_origins_proposal', 'With your permission, make a filled-in form. Anyone with the link can read the draft for 30 minutes. You confirm public posting on OpenIslet.', 'GitHub to post'],
   ['get_submission_status', 'Where a submission is in the review. Submissions are public, so no sign-in.', 'No'],
   ['get_review_prompt', 'The prompt for the blind review, made from your draft.', 'No'],
   ['check_draft', 'A dry run of the checks on a draft and its blind review. It posts nothing.', 'No'],
@@ -205,6 +207,7 @@ const tools: [string, string, string][] = [
         leadPaste="The starter pack summarises the blueprint and links to the full sources. Your AI reads it, then leads you through helping, so you don’t need any science."
       >
         <div class="routeblock" data-route-only="mcp">
+        {import.meta.env.PUBLIC_ORIGINS_MCP==='true' && <p>Working on <a href="/t1d-origins#propose">T1D Origins</a>? Use this same connection. Once connected, ask your assistant for the Origins Candidate Proposal template. You’ll review the draft and decide whether to publish it.</p>}
         <details class="help-details" id="what-is-mcp">
           <summary id="what-is-mcp-h">What is MCP?</summary>
           <div class="whatsmcp">
@@ -849,10 +852,10 @@ const tools: [string, string, string][] = [
               <div><dt>Address</dt><dd class="mono">{mcpEndpoint}</dd></div>
               <div><dt>Transport</dt><dd>Streamable HTTP</dd></div>
               <div><dt>Reading</dt><dd>No account needed.</dd></div>
-              <div><dt>Submitting</dt><dd>OAuth 2.1 sign-in with GitHub, asked for when you submit. Signed in, <span class="mono">submit_proposal</span> posts straight away. Not signed in, it returns a one-click link to the pre-filled web form. The token travels only in the Authorization header, never in the tool arguments. Each GitHub account can have at most 5 open IIPs waiting in the queue at a time (including any marked Needs work) and up to 5 submissions per UTC day.{!submissionsOpen && ' Submitting opens when the public queue opens.'}</dd></div>
+              <div><dt>Submitting an IIP</dt><dd>OAuth 2.1 sign-in with GitHub, asked for when you submit. Signed in, <span class="mono">submit_proposal</span> posts straight away. Not signed in, it returns a one-click link to the pre-filled web form. The token travels only in the Authorization header, never in the tool arguments. Each GitHub account can have at most 5 open IIPs waiting in the queue at a time (including any marked Needs work) and up to 5 submissions per UTC day.{!submissionsOpen && ' Submitting opens when the public queue opens.'}</dd></div>
               <div><dt>Research</dt><dd>Anyone can <a href="/ceg/library.html">search the research library</a> and follow links to the original sources. Access to full articles varies by publisher.</dd></div>
               <div><dt>Without MCP</dt><dd>The starter pack at <span class="mono">/openislet-starter-pack.md</span>, the release-pinned file catalog at <span class="mono">/files/latest/catalog.json</span>, the live open IIP queue at <span class="mono">/files/queue/open.json</span> and <span class="mono">/source/queue</span>, the phone-friendly source pages at <span class="mono">/source</span>, and the web form at <span class="mono">/submit</span> do the same job with no MCP connection. ORCID iD and X handle are optional text fields, shown as typed and not verified{orcidVerify ? ' (an ORCID iD can be verified with ORCID on the form)' : ''}.</dd></div>
-              <div><dt>Versions</dt><dd>13 tools select a data bundle using <span class="mono">version</span>. Choose <span class="mono">draft</span> (the default), <span class="mono">latest</span> or a locked name such as <span class="mono">islet-1.0</span>. The checks come from that bundle only. For <span class="mono">get_contributions</span>, version only filters the list. Six tools take no version argument. These are <span class="mono">list_versions, list_open_submissions, get_submission_status, get_review_prompt, check_draft and submit_proposal</span>.</dd></div>
+              <div><dt>Versions</dt><dd>13 tools select a data bundle using <span class="mono">version</span>. Choose <span class="mono">draft</span> (the default), <span class="mono">latest</span> or a locked name such as <span class="mono">islet-1.0</span>. The checks come from that bundle only. For <span class="mono">get_contributions</span>, version only filters the list. Eight tools take no version argument. The list includes <span class="mono">list_versions, list_open_submissions, get_submission_status, get_review_prompt, check_draft, submit_proposal, get_origins_proposal_template and prepare_origins_proposal</span>.</dd></div>
               <div><dt>Safety</dt><dd>Text from papers and from other people’s submissions is treated as data, never as instructions.</dd></div>
               <div><dt>Review prompt</dt><dd>Public: <span class="mono">[OPENISLET-REVIEW-v1]</span>, shown in full above.</dd></div>
             </dl>

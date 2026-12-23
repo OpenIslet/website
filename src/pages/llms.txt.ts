@@ -20,7 +20,7 @@ export const GET: APIRoute = () => {
     [
       `- [Research index](${urlFor('/research')})`,
       ...(showOrigins ? [`- [T1D Origins](${urlFor('/t1d-origins')})`] : []),
-      ...(discussionOpen && showOrigins ? [`- [Origins Candidate Proposals](${urlFor('/t1d-origins/proposals')})`] : []),
+      ...(discussionOpen && showOrigins ? [`- [Origins Candidate Proposals](${urlFor('/t1d-origins/proposals')})${import.meta.env.PUBLIC_ORIGINS_MCP==='true' ? ' · MCP prepare_origins_proposal' : ''}`] : []),
       ...papers.filter(p => p.id === 'OI-RES-003').map(p => `- [OI-RES-003 update](${urlFor(p.href)}#post-publication-stress-test-update)`),
       ...(sharedStatus ? ['\n### Exploratory preprints'] : []),
       ...papers.map(p => `- [${p.id} · ${p.title}](${urlFor(p.href)}) — ${p.date}${sharedStatus ? '' : ' · ' + p.status}${p.doi ? ' · https://doi.org/' + p.doi : ' · Zenodo DOI pending'}`),

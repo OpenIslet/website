@@ -46,8 +46,9 @@ function browser(blocked=false,{origin=api,connector=api,authUrl}={}) {
     runInNewContext(code,context);
     return {
       session,location,box,
-      async start(view='preview',provider='login') {
-        await context.account.connect(connector,provider,view,true);
+      consume:view=>context.account.consumeAuthorReturn(view),
+      async start(view='preview',provider='login',author=false) {
+        await context.account.connect(connector,provider,view,true,author);
         return new URL(location.assigned).searchParams.get('state');
       },
       async finish(state,params='code=simulated') {
@@ -189,6 +190,28 @@ test('cancel consumes the proof, while unrelated and ambiguous callbacks do not'
   assert.equal(b.calls.length,2);
 });
 
+test('GitHub sign-in distinguishes cancellation from errors without displaying provider details',async()=>{
+  for (const [params,cancelled] of [
+    ['error=access_denied',true],
+    ['error=redirect_uri_mismatch&error_description=untrusted-detail',false],
+    ['error=access_denied&error=other',false],
+    ['error=access_denied&code=ignored',false],
+    ['',false],
+  ]) {
+    const b=browser(), author=b.tab(board);
+    const state=await author.start('proposal','login',true);
+    const callback=b.tab('/submit/finish',author.session);
+    await callback.finish(state,params);
+    assert.equal(callback.location.replaced,board+'#propose');
+    const message=author.consume('proposal');
+    assert.match(message,cancelled?/Sign-in cancelled/:/GitHub could not sign you in/);
+    assert.match(message,/Nothing was submitted/);
+    assert.doesNotMatch(message,/untrusted-detail|ignored|access_denied|redirect_uri_mismatch/);
+    assert.equal(b.calls.length,1);
+    assert.equal(b.shared[prefix+state],undefined);
+  }
+});
+
 test('expired grants are refused in every tab, including session-only fallback',async()=>{
   for (const [blocked,sameTab] of [[true,true],[false,true],[false,false]]) {
     const b=browser(blocked), original=b.tab(paper);
@@ -229,7 +252,7 @@ test('bad records never redirect or reach the callback service',async()=>{
   }
   for (const path of [paper,portal,board]) {
     const b=browser(), original=b.tab(path);
-    const state=await original.start('proposal');
+    const state=await original.start(path===paper?'proposal':'unknown-view');
     const returned=b.tab('/submit/finish',original.session);
     await returned.finish(state);
     assert.equal(b.calls.length,1);
@@ -244,3 +267,20 @@ test('blocked tab storage halts sign-in before navigating or sharing a proof',as
   assert.equal(source.location.assigned,undefined);
   assert.deepEqual(Object.keys(b.shared),[]);
 });
+
+for (const [path,view] of [[portal,'proposal'],[board,'proposal'],[paper,'posting'],[board,'posting']]) {
+  test('author login and ORCID return to '+view+' on '+path+' without posting',async()=>{
+    for (const provider of ['login','orcid']) {
+      const b=browser(), tab=b.tab(path);
+      const state=await tab.start(view,provider,provider==='login');
+      assert.equal(b.calls[0].author,provider==='login'?true:undefined);
+      const callback=b.tab(provider==='login'?'/submit/finish':'/submit/orcid',tab.session);
+      await callback.finish(state);
+      assert.deepEqual(b.calls.map(c=>c.route),[provider,provider==='login'?'finish':'verify']);
+      assert.equal(callback.location.replaced,path+(view==='proposal'?'#propose':'#reader-discussion'));
+      assert.equal(tab.consume(view==='posting'?'proposal':'posting'),undefined);
+      assert.match(tab.consume(view),/signed in|verified/);
+      assert.equal(tab.consume(view),undefined);
+    }
+  });
+}

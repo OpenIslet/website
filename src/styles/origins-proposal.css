@@ -62,7 +62,7 @@ html:has(#op-dialog[open]) { overflow: hidden; }
 .op-privacy, .op-msg { padding: .85rem 1rem; font-size: .94rem; background: #e9f6f3; color: #193b3a; border-left: .2rem solid #268371; }
 .op-privacy { margin: .9rem 0 1.35rem; }
 .op-msg { margin-bottom: 1rem; }
-#op-error { color: var(--block); background: var(--block-bg); border-color: var(--block); }
+#op-error, #op-post-error { color: var(--block); background: var(--block-bg); border-color: var(--block); }
 #op-dialog .op-danger { color: var(--block); }
 .op-field { display: block; border: none; padding: 0; margin: 0 0 1.35rem; min-width: 0; }
 .op-line label, .op-field legend { font-size: 1.06rem; font-weight: 600; padding: 0; }
@@ -94,10 +94,31 @@ html:has(#op-dialog[open]) { overflow: hidden; }
 .op-preview { border: 1px solid var(--line-strong); border-radius: .6rem; margin-top: .85rem; }
 .op-preview { padding: 1.2rem; }
 .op-preview > .rd-body { margin-top: 0; }
-#op-raw { width: 100%; }
-#op-raw summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+#op-raw, #op-manual { width: 100%; }
+#op-raw summary, #op-manual summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+#op-manual { border-top: 1px solid var(--line); padding-top: .85rem; }
+#op-instructions { margin-block: .65rem; color: var(--muted); font-size: .95rem; }
+#op-identity { background: var(--paper); width: 100%; border-radius: .6rem; padding: .9rem 1rem; }
+#op-account { font-weight: 500; color: var(--ink-2); }
+#op-login, #op-confirm-account, #op-connect { margin-top: .75rem; }
+#op-connect { text-align: left; }
+#op-post-error, #op-warning { margin: 0; }
+#op-warning > * + * { margin-top: .6rem; }
+.op-caution {
+  padding: .8rem 1rem;
+  color: #633909;
+  background: #fff5d8;
+  border-left: .2rem solid #ae6a0a;
+  font-size: .96rem;
+}
+#op-form .op-caution { margin-block: .75rem; }
+#op-added { white-space: pre-wrap; color: var(--ink-2); }
+#op-limit, .op-check .op-hint { display: block; margin-top: .3rem; }
+#op-receipt { font-size: 1.1rem; }
+#op-dialog button:disabled { cursor: default; opacity: .7; }
+#op-panels[aria-busy="true"] button:disabled { cursor: wait; }
 #op-transfer { font: .92rem/1.5 var(--mono); }
-#op-status { color: var(--pass); font-weight: 500; }
+#op-status { color: var(--ink-2); font-weight: 500; }
 #op-status:empty { display: none; }
 #op-offer { color: var(--ink-2); }
 #op-offer[data-warning] { color: var(--block); }
@@ -105,7 +126,7 @@ html:has(#op-dialog[open]) { overflow: hidden; }
 @media (max-width: 34rem) {
   #op-dialog { max-width: 100%; width: 100%; max-height: 100vh; max-height: 100dvh; height: 100dvh; border-radius: 0; }
   .op-head { padding-block: .8rem; }
-  .op-actions .btn { width: 100%; }
+  .op-actions .btn, #op-post, #op-login, #op-confirm-account { width: 100%; }
   #op-discard { margin-left: 0; }
   .op-preview { padding: .9rem; }
 }

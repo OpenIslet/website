@@ -12,7 +12,7 @@ export const sourceTypes = { paper:'Paper', note:'Research note', data:'Data', c
 export type Source = {type: keyof typeof sourceTypes; label: string};
 export type Kind = keyof typeof kinds;
 export type View = 'public'|'mine'|'review';
-export interface User {login:string; orcid?:string; moderator:boolean; remembered:boolean; unreviewable?:boolean; ownerReview?:boolean; waitingNotes?:number; waitingProposals?:number}
+export interface User {login:string; canPost?:boolean; orcid?:string; moderator:boolean; remembered:boolean; unreviewable?:boolean; ownerReview?:boolean; waitingNotes?:number; waitingProposals?:number}
 export interface Entry {
   id: string; paper: string; kind: Kind; title: string; body: string; links: string[];
   placement?:'both'|'origins';
@@ -292,8 +292,9 @@ export function credit(login:string, moderator:boolean, orcid?:string, date?:str
     row.append(avatar,name);
     if (moderator) row.append(el('span','rd-team','OpenIslet moderator'));
     if (orcid) {
-      const id=link('ORCID iD','https://orcid.org/'+encodeURIComponent(orcid),true);
+      const id=link('Verified ORCID iD','https://orcid.org/'+encodeURIComponent(orcid),true);
       id.title=orcid;
+      id.setAttribute('aria-label','Verified ORCID iD '+orcid);
       id.className='rd-identifier';
       row.append(id);
     }

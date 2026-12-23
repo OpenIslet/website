@@ -1,10 +1,12 @@
-import {prepareComment, discussionTarget} from './handoff';
+import {discussionTarget} from './handoff';
 import { action, el, githubLink, link, type User, type Entry, type Article, type View } from './display';
-import { connect, request, RequestError, resumeKey, notifyOtherTabs, sessionChannel, type ReturnView } from './account';
-import { composer } from './composer';
+import { connect, consumeAuthorReturn, request, RequestError, resumeKey, notifyOtherTabs, sessionChannel, type ReturnView } from './account';
+import { authorText, composer } from './composer';
+import { AuthorPostError, availableAuthor, mentionNotice, postAsAuthor } from './author';
 import { backLink, summaryCard, threadView, entryCard, type Decision } from './threads';
 
 type Panel = 'list'|'access'|'profile'|'write'|'confirm';
+type Session={user:User|null;authorEnabled?:boolean};
 type ReviewMode='off'|'shadow';
 type Automation={mode:ReviewMode;maximum:ReviewMode;generation:number;remaining:number;limit:number;owner:boolean};
 type Health={paper:string;lastSuccess:number|null;failure:string|null;count:number|null;warning:boolean;hidden:boolean};
@@ -112,6 +114,36 @@ export function modeControls(state:Automation,save:(button:HTMLButtonElement,mod
   return box;
 }
 
+// One saved note or reply per paper/surface in this tab. An edit changes
+// its version key, so track a missing receipt independently of the text.
+// Never persist an account, the text or the checked-missing decision.
+export function pendingPost(scope:string) {
+  const key='openislet.discussion.inflight.'+scope;
+  let until=0, volatile=false;
+  const day=24*60*60*1000;
+  function mark(value:boolean) {
+    until=value?Date.now()+day:0;
+    try {
+      if (until) sessionStorage.setItem(key,String(until));
+      else sessionStorage.removeItem(key);
+      volatile=false;
+    } catch { volatile=value; } // Storage may be blocked or full.
+  }
+  function restore() {
+    try {
+      const saved=sessionStorage.getItem(key);
+      if (saved && !/^\d{13}$/.test(saved)) mark(true); // Older draft version marker.
+      else if (!volatile) until=Math.min(Number(saved),Date.now()+day);
+    } catch { /* Retain the guard in memory. */ }
+  }
+  restore();
+  function uncertain() {
+    if (until && until<=Date.now()) mark(false);
+    return until>0;
+  }
+  return {mark,uncertain,restore};
+}
+
 export function startDiscussion(root:HTMLElement) {
   const paper=root.dataset.paper!, api=root.dataset.api!, articles:Article[]=JSON.parse(root.dataset.articles!);
   const surface=root.dataset.surface;
@@ -123,6 +155,7 @@ export function startDiscussion(root:HTMLElement) {
   const add=get('add'), heading=document.getElementById('discussion-heading')!;
   let user:User|null=null, view:View='public', panel:Panel='list';
   let loaded=false, operation=false, changeId=0;
+  let authorEnabled=false;
   const views:View[]=['public','mine','review'];
   get('app').hidden=false;
   // The top of a paper only needs published totals. Never send a cookie or
@@ -196,12 +229,238 @@ export function startDiscussion(root:HTMLElement) {
     }
     window.setTimeout(()=>copy.textContent='Copy line',2400);
   };
+  const authorLogin=get<HTMLButtonElement>('author-login'), publish=get<HTMLButtonElement>('author-send');
+  const connectId=get<HTMLButtonElement>('author-orcid'), includeId=get<HTMLInputElement>('author-credit');
+  const manualSwitch=get<HTMLButtonElement>('author-manual'), checked=get<HTMLInputElement>('author-check');
+  const authorMessage=get('author-message'), authorError=get('author-error');
+  let manual=false, rendered:Parameters<typeof postAsAuthor>[1]|undefined;
+  const pending=pendingPost(surface||paper);
+  const accountContinue=get<HTMLButtonElement>('account-continue');
+  let reviewedLogin:string|undefined;
+  let earlier:{login:string;key:string;message:string;url:string}|undefined;
+  let postingUnavailable='';
+  const needsConfirmation=()=>!!user && !!reviewedLogin && reviewedLogin!==user.login;
+  function discard() {
+    pending.mark(false);
+    reviewedLogin=undefined;
+    earlier=undefined;
+    editor.reset();
+  }
+  const sharingReset='We reset your sharing choice. Tick the box again to offer a copy for review.';
+  const creditCaveat=' Editing the post, including adding a sharing line later, can remove verified ORCID credit.';
+  function clearPosting() {
+    rendered=undefined;
+    manual=false;
+    checked.checked=false;
+    if (includeId) includeId.checked=false;
+    message(authorMessage);
+    message(authorError);
+    get('author-account').replaceChildren();
+    message(get('author-mentions'));
+    message(get('author-destination'));
+    get('author-id')?.replaceChildren();
+    get('author-warning').hidden=true;
+    get('author').hidden=get('author-buttons').hidden=true;
+  }
+  function chosenId() {
+    return includeId?.checked && authorEnabled && user?.canPost ? user.orcid : undefined;
+  }
+  function drawPosting(target:string|undefined) {
+    rendered=undefined;
+    const uncertain=pending.uncertain();
+    const active=authorEnabled && !!target && !uncertain;
+    const ready=active && !!user?.canPost;
+    if (!active) manual=false;
+    if (active && user && !reviewedLogin) reviewedLogin=user.login;
+    const switched=ready && needsConfirmation();
+    const hold=uncertain && !checked.checked;
+    get('author-warning').hidden=!uncertain;
+    const source=get<HTMLAnchorElement>('author-target');
+    source.hidden=!target;
+    if (target) source.href=target;
+    else source.removeAttribute('href');
+    get('author').hidden=!active;
+    get('author-buttons').hidden=!active;
+    get('manual').hidden=hold || (active && !manual);
+    get('credit-title').textContent=uncertain?'Check your previous post':active?'Post on GitHub':'Finish on GitHub';
+    authorLogin.hidden=!active || ready || manual;
+    authorLogin.textContent=user?'Allow posting with GitHub':'Continue with GitHub';
+    publish.hidden=!ready || manual || switched;
+    accountContinue.hidden=!switched || manual;
+    accountContinue.textContent=switched?'Continue as @'+user!.login:'Confirm account';
+    manualSwitch.textContent=manual?'Post from OpenIslet':'Copy and post on GitHub instead';
+    manualSwitch.setAttribute('aria-expanded',String(manual));
+    get('author-account').textContent=!active?'':manual?'You choose which GitHub account to post from.':
+      switched?'Your GitHub account changed. Confirm the current account before posting.':
+      ready?'Posting as @'+user!.login+'. Permission lasts up to ten minutes for one attempt.':
+        (user?'Signed in as @'+user.login+'. ':'')+'Allow one posting attempt within ten minutes. You’ll return here to confirm. Signing in won’t publish anything.';
+    if (includeId) {
+      connectId.hidden=!ready || manual || switched || !!user?.orcid;
+      get('author-byline').hidden=!ready || switched || !user?.orcid;
+      get('author-id').textContent=ready && !switched?user?.orcid||'':'';
+      if (!ready || switched || !user?.orcid) includeId.checked=false;
+    }
+    const draft=editor.note();
+    // Rechecking a spent grant can redraw the preview before an author
+    // has read a refusal or followed the earlier receipt.
+    if (postingUnavailable) message(authorError,postingUnavailable);
+    else if (earlier && earlier.key===draft.key && earlier.login===user?.login) {
+      message(authorError,earlier.message);
+      authorError.append(' ',link('Check your earlier post ↗',earlier.url,true));
+    }
+    const destination=get('author-destination');
+    message(get('author-mentions'),mentionNotice(transfer.value));
+    message(destination);
+    if (target) {
+      const topic=editor.replyTitle || (board?'Origins Candidate Proposals':paper+' discussion');
+      destination.hidden=false;
+      destination.append(ready && !manual && !switched?'Posting as @'+user!.login+' · ':'',
+        'parent' in draft?'Replying to ':'Posting in ',link(topic+' ↗',target,true));
+    }
+    get<HTMLButtonElement>('send').disabled=hold || !transfer.value;
+    authorLogin.disabled=uncertain || !transfer.value;
+    manualSwitch.disabled=uncertain;
+    if (connectId) connectId.disabled=uncertain;
+    publish.disabled=uncertain || !transfer.value || publish.hidden;
+    if (!publish.disabled && target && user) {
+      const orcid=chosenId();
+      rendered={paper,text:transfer.value,target,expectedLogin:user.login,
+        ...('parent' in draft?{parent:draft.parent}:{}),...(orcid?{orcid}:{})};
+    }
+  }
+  accountContinue.onclick=()=>{
+    if (operation || panel!=='confirm' || accountContinue.hidden || !user?.canPost || !needsConfirmation() || pending.uncertain()) return;
+    reviewedLogin=user.login;
+    preview(false);
+    message(authorMessage,'Posting as @'+user.login+'. Check your public text and choices before posting. '+sharingReset);
+    focus(authorMessage);
+  };
+  function beginAuthor(provider:'login'|'orcid',button:HTMLButtonElement) {
+    if (!authorEnabled || button.hidden || button.disabled || panel!=='confirm' || manual || operation || pending.uncertain()) return;
+    return once(button,async()=>{
+      if (!editor.save()) throw Error('This tab cannot save drafts. Copy your writing before signing in.');
+      if (provider==='login') await connect(api,'login','posting',false,true);
+      else await connect(api,'orcid','posting');
+    });
+  }
+  authorLogin.onclick=()=>beginAuthor('login',authorLogin);
+  if (connectId) connectId.onclick=()=>beginAuthor('orcid',connectId);
+  // Adding or removing a linked byline leaves the independent offer intact.
+  if (includeId) includeId.onchange=publication;
+  manualSwitch.onclick=()=>{
+    if (operation || manualSwitch.disabled || panel!=='confirm') return;
+    manual=!manual;
+    publication();
+  };
+  checked.onchange=publication;
+  let authorRevision=0;
+  async function readSession() {
+    const before=authorRevision;
+    const session=await request<Session>(api,'session');
+    session.user=availableAuthor(session.user);
+    // A session check started before a post cannot restore its spent grant.
+    if (postingUnavailable) session.authorEnabled=false;
+    if ((postingUnavailable || before!==authorRevision) && session.user) session.user.canPost=false;
+    return session;
+  }
+  function revokePosting() {
+    ++authorRevision;
+    if (user?.canPost) user={...user,canPost:false};
+  }
+  window.addEventListener('oi-ocp-author-used',()=>{
+    revokePosting();
+    if (user && !availableAuthor(user)) switchAccount(null);
+    if (panel==='confirm') {
+      preview(false);
+      message(authorMessage,'Your posting permission ended. Allow posting again to continue. '+sharingReset);
+    }
+  });
+  function finishAuthorSession() {
+    // One permission authorises a single attempt, including a lost response.
+    revokePosting();
+    sessionChanged();
+    notifyOtherTabs();
+  }
+  publish.onclick=async()=>{
+    const data=rendered;
+    if (!data || panel!=='confirm' || operation || document.hidden || root.hasAttribute('data-checking') ||
+        publish.hidden || publish.disabled || !authorEnabled || !user?.canPost || manual ||
+        needsConfirmation() || pending.uncertain()) return;
+    const draft=editor.note();
+    const offered=editor.consent.checked;
+    const parent='parent' in draft?draft.parent:undefined;
+    const target=discussionTarget(bridgeURL,!!parent,editor.replyURL);
+    let current='';
+    try {
+      current=authorText(draft,editor.sectionTitle,offered,allowsAI(offered),chosenId());
+    } catch { /* Reopen the preview below. */ }
+    if (!target || data.text!==current || data.target!==target || data.parent!==parent || data.expectedLogin!==user.login ||
+        data.orcid!==chosenId() || data.text!==transfer.value) {
+      preview(false);
+      message(authorError,'The account or preview changed. Review your choices before posting.');
+      focus(authorError);
+      return;
+    }
+    await once(publish,async()=>{
+      rendered=undefined;
+      publish.disabled=true;
+      earlier=undefined;
+      pending.mark(true);
+      checked.checked=false;
+      message(authorError);
+      message(authorMessage,'Posting on GitHub…');
+      let url:string;
+      try {
+        url=await postAsAuthor(api,data);
+      } catch (e) {
+        const known=e instanceof AuthorPostError;
+        if (known && !e.ambiguous) pending.mark(false);
+        if (known && e.reconnect) {
+          ++revision;
+          delete root.dataset.checking;
+          if (e.code!=='author_reconnect') clearAccount();
+        }
+        if (known && (e.code==='posting_disabled' || e.code==='discussion_closed')) {
+          // A stale session response must not reactivate posting after a
+          // definitive failure. Reloading the page checks availability again.
+          postingUnavailable=e.message;
+          authorEnabled=false;
+        }
+        if (known && e.earlierUrl) earlier={login:data.expectedLogin,key:draft.key,message:e.message,url:e.earlierUrl};
+        finishAuthorSession();
+        preview(false);
+        if (known && !e.ambiguous) {
+          if (!e.earlierUrl) message(authorError,e.message);
+          if (offered) message(authorMessage,sharingReset);
+        }
+        return;
+      }
+      finishAuthorSession();
+      discard();
+      void show('public',false);
+      message(status,'Posted publicly on GitHub as @'+data.expectedLogin+'. ');
+      status.append(link('Read your post ↗',url,true),offered?
+        ' After the next GitHub check, look in My notes for the review decision.':
+        ' You can offer it for website review later by adding the sharing line.',data.orcid?creditCaveat:'');
+    });
+    if (panel==='confirm') {
+      if (!get('author-warning').hidden) focus(get('author-warning'));
+      else if (!authorError.hidden) focus(authorError);
+    }
+  };
   function publication() {
-    message(get('destination'),'Local draft. You post it on GitHub.');
+    const uncertain=pending.uncertain();
+    get('destination').classList.toggle('rd-recheck-draft',uncertain);
+    message(get('destination'),uncertain?
+      'GitHub may already have received your post. Preview this draft to check before posting again.':
+      authorEnabled?'Draft in this tab. Preview it before you post on GitHub from here or copy it yourself.':
+      'Draft in this tab. Copy it and post it on GitHub yourself.');
     if (panel!=='confirm') return;
     const draft=editor.note(), reply='parent' in draft;
+    if (!transfer.value) message(authorError);
     const url=discussionTarget(bridgeURL,reply,editor.replyURL);
     const offer=editor.consent.checked && !!url;
+    if (!url && includeId) includeId.checked=false;
     const ai=allowsAI(offer);
     get('publication').textContent=editor.destination;
     copyResult.textContent=posted.hidden?'':'Your choices changed. Copy the updated comment before posting.';
@@ -220,7 +479,8 @@ export function startDiscussion(root:HTMLElement) {
       'Copy your response, open the thread and paste it as a reply to the original comment.':
       'Copy your comment, open GitHub and paste it as a new comment in the discussion.';
     try {
-      transfer.value=prepareComment(draft,editor.sectionTitle,offer,ai);
+      editor.preview(user,chosenId(),offer,ai);
+      transfer.value=authorText(draft,editor.sectionTitle,offer,ai,chosenId());
       get<HTMLButtonElement>('send').disabled=false;
       get('raw').hidden=false;
     } catch (error) {
@@ -229,6 +489,8 @@ export function startDiscussion(root:HTMLElement) {
       post.hidden=get('raw').hidden=true;
       copyResult.textContent=error instanceof Error?error.message:'Check your draft and try again.';
     }
+    drawPosting(url);
+    if (!transfer.value && get('manual').hidden) message(authorError,copyResult.textContent||'Check your draft.');
   }
   // Never reuse permission from a previous draft, placement, tab or review mode.
   editor.consent.onchange=()=>{clearAI();publication();};
@@ -249,7 +511,9 @@ export function startDiscussion(root:HTMLElement) {
       }
     } catch { /* Keep the draft local while disconnected. */ }
     if (version!==bridgeVersion || next===bridgeURL && mode===bridgeMode) return;
+    if (panel==='confirm' && editor.consent.checked) message(authorMessage,'The discussion settings changed. '+sharingReset);
     editor.consent.checked=false;
+    if (includeId) includeId.checked=false;
     clearAI();
     bridgeURL=next;
     bridgeMode=mode;
@@ -325,7 +589,7 @@ export function startDiscussion(root:HTMLElement) {
     if (!before?.moderator) return;
     const ticket=++queueVersion;
     try {
-      const current=(await request<{user:User|null}>(api,'session')).user;
+      const current=(await readSession()).user;
       if (user!==before || ticket!==queueVersion) return;
       if (!current?.moderator || current.login!==before.login) return switchAccount(current);
       before.waitingNotes=current.waitingNotes;
@@ -342,7 +606,7 @@ export function startDiscussion(root:HTMLElement) {
     for (const id of ['list','write','confirm','profile','access']) get(id).hidden=id!==panel;
     get('nav').hidden=add.hidden=!loaded || panel!=='list';
     get('login').hidden=!loaded || !!user;
-    get('account').hidden=get('mine').hidden=!user;
+    get('account').hidden=get('quick-signout').hidden=get('mine').hidden=!user;
     get('account').textContent=user?'@'+user.login:'';
     get('review').hidden=!user?.moderator;
     queueLabel();
@@ -354,12 +618,14 @@ export function startDiscussion(root:HTMLElement) {
     for (const id of views) get(id).setAttribute('aria-current',String(view===id));
     if (panel!=='list') list.replaceChildren();
     clearAI();
+    clearPosting();
     showPosted(false);
     if (panel!=='confirm') {
       transfer.value='';
       post.removeAttribute('href');
       editor.consent.checked=false;
       get('example').replaceChildren();
+      get('added').replaceChildren();
     }
   }
   // A shared URL can load before its article exists in the DOM. Mark the
@@ -529,7 +795,7 @@ export function startDiscussion(root:HTMLElement) {
     if (board && !parent && !saved?.parent) return;
     if (saved && (parent?.id && saved.parent!==parent.id || section && (saved.parent || (surface?saved.locator:saved.section)!==section))) {
       confirmClear('Replace your saved draft?', 'Resume draft', 'Start new draft',
-        ()=>{editor.reset();write(parent,section);}, ()=>write());
+        ()=>{discard();write(parent,section);}, ()=>write());
       return;
     }
     changeHash('#reader-discussion');
@@ -546,8 +812,7 @@ export function startDiscussion(root:HTMLElement) {
   }
   function preview(scroll=true) {
     screen('confirm');
-    editor.preview(user);
-    get<HTMLDetailsElement>('raw').open=false;
+    get<HTMLDetailsElement>('raw').open=true;
     editor.consent.checked=false;
     publication();
     if (scroll) focus(get('preview-heading'));
@@ -558,7 +823,7 @@ export function startDiscussion(root:HTMLElement) {
     get('profile-name').textContent='@'+user.login;
     get('expiry').textContent=user.remembered?'Signed in for up to seven days on this device.':'This sign-in ends when the browser session closes or after 12 hours.';
     if (get('linked')) {
-      get('linked').textContent=user.orcid?'ORCID iD · '+user.orcid+'. Disconnecting leaves existing credit unchanged.':'You can link an ORCID iD to credit your candidate proposals.';
+      get('linked').textContent=user.orcid?'ORCID iD · '+user.orcid+'. Disconnecting leaves existing credit unchanged.':'You can link an ORCID iD and choose whether to include it in each public post.';
       get('link-change').textContent=user.orcid?'Disconnect ORCID iD':'Connect ORCID iD';
     }
     focus(get('profile-name'));
@@ -580,30 +845,35 @@ export function startDiscussion(root:HTMLElement) {
     get('link-change').onclick=()=>{
       if (!user?.orcid) return signIn('orcid','profile',get('link-change'));
       return once(get('link-change'),async()=>{
-        user=(await request<{user:User}>(api,'unlink',{})).user;
+        user=availableAuthor((await request<{user:User}>(api,'unlink',{})).user);
         sessionChanged();
         notifyOtherTabs();
         profile();
       });
     };
   }
-  const signOut=()=>once(get('signout'),async()=>{
+  const signOut=(button:HTMLElement)=>once(button,async()=>{
     await request(api,'logout',{});
     clearAccount();
     editor.forgetAll();
+    pending.mark(false);
+    reviewedLogin=undefined;
+    earlier=undefined;
     sessionChanged(true);
     notifyOtherTabs();
     await show('public');
     message(status,'You’ve signed out.');
   });
-  get('signout').onclick=()=>{
-    if (!editor.unsent()) return void signOut();
-    confirmClear('Sign out and delete your draft?', 'Stay signed in', 'Sign out', signOut, undefined, true);
-  };
+  for (const button of [get('signout'),get('quick-signout')]) {
+    button.onclick=()=>{
+      if (!editor.unsent()) return void signOut(button);
+      confirmClear('Sign out and delete your draft?', 'Stay signed in', 'Sign out', ()=>signOut(button), undefined, true);
+    };
+  }
 
   add.onclick=()=>write();
   get('discard').onclick=()=>{
-    confirmClear('Discard this draft?', 'Keep writing', 'Discard draft', ()=>{editor.reset();void show('public');});
+    confirmClear('Discard this draft?', 'Keep writing', 'Discard draft', ()=>{discard();void show('public');});
   };
   get('edit').onclick=()=>{screen('write'); focus(get('writing'));};
   get('close').onclick=()=>{
@@ -620,7 +890,7 @@ export function startDiscussion(root:HTMLElement) {
   posted.onclick=async()=>{
     if (panel!=='confirm' || posted.hidden || operation) return;
     const offered=editor.consent.checked;
-    editor.reset();
+    discard();
     await show('public',false);
     if (view!=='public' || list.hidden) return;
     message(status,offered?
@@ -634,11 +904,12 @@ export function startDiscussion(root:HTMLElement) {
     copyResult.textContent='Copied '+what+'. Paste it on GitHub and post when ready.';
     showPosted(true);
   }
-  transfer.oncopy=()=>{
+  transfer.oncopy=event=>{
+    if (pending.uncertain() && !checked.checked) { event.preventDefault(); focus(get('author-warning')); return; }
     if (transfer.selectionStart===0 && transfer.selectionEnd===transfer.value.length && transfer.value) copied();
   };
   get('send').onclick=async()=>{
-    if (panel!=='confirm' || !transfer.value) return;
+    if (panel!=='confirm' || !transfer.value || operation || get('manual').hidden || get<HTMLButtonElement>('send').disabled) return;
     const text=transfer.value;
     try {
       await navigator.clipboard.writeText(text);
@@ -661,7 +932,9 @@ export function startDiscussion(root:HTMLElement) {
     let resume:{path:string;view:ReturnView;message:string;connected?:boolean}|null=null;
     list.textContent='Loading discussion…';
     try {
-      user=(await request<{user:User|null}>(api,'session')).user;
+      const session=await readSession();
+      user=session.user;
+      authorEnabled=session.authorEnabled===true;
       loaded=true;
     } catch (e) {
       loaded=false;
@@ -671,6 +944,21 @@ export function startDiscussion(root:HTMLElement) {
       list.replaceChildren();
       announceError(e,!!directId() || location.hash==='#reader-discussion');
       problem.append(action('Try again',()=>{message(problem);void start();}));
+      return;
+    }
+    const returning=consumeAuthorReturn('posting');
+    if (returning!==undefined) {
+      const draft=editor.restore();
+      if (draft && (!board || draft.parent)) {
+        editor.open(draft);
+        preview();
+        message(authorMessage,(returning || 'Check your account. Nothing has been posted.')+' '+sharingReset);
+        focus(authorMessage);
+      } else {
+        await show('public');
+        message(problem,'There’s no saved draft in this tab. Nothing was posted.');
+        focus(problem);
+      }
       return;
     }
     try {resume=JSON.parse(sessionStorage.getItem(resumeKey)||'null');sessionStorage.removeItem(resumeKey);} catch {}
@@ -766,14 +1054,20 @@ export function startDiscussion(root:HTMLElement) {
     void refreshBridge();
     hidePrivatePanels();
     try {
-      const {user:current}=await request<{user:User|null}>(api,'session');
+      const session=await readSession();
       if (id!==revision) return;
-      if (current?.login!==user?.login || current?.moderator!==user?.moderator || current?.ownerReview!==user?.ownerReview || current?.orcid!==user?.orcid) {
+      const current=session.user;
+      const changed=authorEnabled!==(session.authorEnabled===true);
+      authorEnabled=session.authorEnabled===true;
+      if (changed || current?.canPost!==user?.canPost || current?.login!==user?.login || current?.moderator!==user?.moderator || current?.ownerReview!==user?.ownerReview || current?.orcid!==user?.orcid) {
         const before=user;
         switchAccount(current);
         if (panel==='write' || panel==='confirm') {
-          if (before && !current) message(problem,'Your sign-in has ended. Your draft is still here. Check which account you use on GitHub before posting.');
-          else if (current && before?.login!==current.login) message(problem,'You’re now signed in as @'+current.login+'. Your draft is still here. Check your GitHub account before posting.');
+          if (before && !current) message(problem,'Your sign-in has ended. Your draft is still here. '+sharingReset);
+          else if (current && before?.login!==current.login) message(problem,'You’re now signed in as @'+current.login+'. Your draft is still here. '+sharingReset);
+          else if (changed && !authorEnabled) message(problem,'Posting from OpenIslet is unavailable. You can copy your draft and post on GitHub yourself. '+sharingReset);
+          else if (before?.canPost && !current?.canPost) message(problem,'Your posting permission ended. Allow posting again to continue. '+sharingReset);
+          else if (panel==='confirm') message(authorMessage,'Check your account and choices. '+sharingReset);
         }
       }
       if (user?.moderator && current?.login===user.login) {user.waitingNotes=current.waitingNotes;user.waitingProposals=current.waitingProposals;queueLabel();}
@@ -782,7 +1076,7 @@ export function startDiscussion(root:HTMLElement) {
         // Forget private views on a failed check. Reloading here would lose
         // memory-only drafts and could replace the whole paper with an error.
         switchAccount(null);
-        if (panel==='write' || panel==='confirm') message(problem,'We couldn’t check your sign-in. Your draft is still here. Check your connection before continuing.');
+        if (panel==='write' || panel==='confirm') message(problem,'We couldn’t check your sign-in. Your draft is still here. Check your connection before continuing. '+sharingReset);
       }
     }
     if (id===revision) delete root.dataset.checking;
@@ -800,8 +1094,14 @@ export function startDiscussion(root:HTMLElement) {
   window.addEventListener('pagehide',()=>{if (user) root.dataset.checking='';});
   window.addEventListener('pageshow',e=>{
     if (e.persisted && loaded) {
-      if (editor.memoryOnly) void recheck();
-      else location.reload(); // Same-tab navigation can have changed the stored draft.
+      if (editor.memoryOnly) {
+        // Another document in this tab may have attempted a post while
+        // this unsaved editor lived in the back-forward cache.
+        pending.restore();
+        checked.checked=false;
+        if (panel==='confirm' || panel==='write') publication();
+        void recheck();
+      } else location.reload(); // Same-tab navigation can have changed the stored draft.
     }
   });
 }

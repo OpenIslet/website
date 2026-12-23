@@ -154,16 +154,21 @@ const topics = [
             {live && <li>The optional <strong>“Check my files”</strong> button sends both files and any AI model details you entered to our server to be checked. It publishes nothing.</li>}
             <li>This browser tab can temporarily restore your form text if you refresh or return via the Back button; clear the boxes or close the tab if you use a shared computer.</li>
             <li>If you <strong>submit an Islet Improvement Proposal (IIP)</strong>, the form sends it to the OpenIslet connector (mcp.openislet.org) and takes you to GitHub to sign in. Our server holds your draft for up to 24 hours while you sign in. If you don’t finish, we delete it.</li>
-            <li>When you <strong>sign in with GitHub</strong>, we see only your public profile. We ask for no email address and no access to your repositories.</li>
+            <li>When you <strong>sign in with GitHub for an IIP</strong>, we see only your public profile. We ask for no email address and no access to your repositories.</li>
             <li>With your consent, <strong>your IIP and its review are public</strong> under CC BY 4.0, credited to your GitHub name. Any optional display name, ORCID iD, X handle, AI model details, or assistant-attached lab results shown in the form will be published unless you clear or remove them; we check formatting (and link valid entries), and an ORCID iD is marked verified only if you choose to verify it with ORCID.</li>
             {discussionOpen && <>
               <li id="discussion-privacy"><strong>Research discussions and T1D Origins</strong>
                 <p>You can read without signing in. We don’t ask you for an email address or send email notifications. Sign in with GitHub to track website copies in My notes.</p>
-                <p>You post and edit comments, replies and Origins Candidate Proposals on GitHub. Anyone can read them immediately. GitHub may notify followers. OpenIslet reads the linked discussions and never posts or edits for you.</p>
+                <p>Comments, replies and Origins Candidate Proposals are public on GitHub. Anyone can read them immediately. GitHub shows your account name and may notify followers and people you mention.</p>
                 <p>Leave personal information, medical records and identifying details out of your text and links. Others can copy public posts.</p>
               </li>
+              <li><strong>Posting under your GitHub name</strong>
+                <p>You can copy your draft and post it yourself on GitHub. If posting from this site is available, you can authorise OpenIslet to post for you in the selected GitHub discussion. Signing in alone publishes nothing. This posting step uses no AI.</p>
+                <p>Check your account, the destination and the exact text. Only choose <strong>Post publicly on GitHub</strong> when you’re ready for anyone to read it. To edit or delete your post, go to GitHub.</p>
+                <p>For this option we keep temporary permission in memory for up to ten minutes or one posting attempt, whichever comes first. To help prevent duplicate posts, we keep codes derived from the request and text, plus the GitHub link if available, for 24 hours. If the result is unclear, we pause direct posting of that draft. Check the discussion first. If the post is missing, you can copy it and post it yourself on GitHub. You can revoke the app in GitHub Settings under Applications → Authorized GitHub Apps.</p>
+              </li>
               <li><strong>Sharing a copy on OpenIslet</strong>
-                <p>To offer a website copy, put the sharing line for that discussion on its own at the end of your GitHub post. This lets us publish your words here under CC BY 4.0 with your public GitHub name. Linked work keeps its own licence. Without the line, your post stays on GitHub.</p>
+                <p>Sharing a copy here is a separate choice for each post. Selecting it adds a sharing line at the end. You can also add that line yourself on GitHub. It lets us publish your words here under CC BY 4.0 with your GitHub name. Linked work keeps its own licence. Without the line, your post stays on GitHub.</p>
                 <p>The maintainer reviews every comment, proposal, reply and edit before it appears here. You can offer an opening comment for both a paper and its linked candidate. Each reply needs its author’s permission and follows the opening comment to the same pages.</p>
                 <p>The maintainer can approve their own comments and review replies in their threads. We label self-reviewed comments. Authors cannot mark their own results as independently checked.</p>
                 <p>The maintainer may ask an OpenAI or Google assistant to summarise public contributions, recommend a decision and carry out an action the maintainer explicitly approves. We exclude moderation feedback. Automated review is off.</p>
@@ -173,9 +178,14 @@ const topics = [
                 <p>To permanently withdraw a website copy, withdraw the original in My notes. You’ll need a new GitHub comment to offer it again. Withdrawing a pending edit leaves a currently published version in place. Withdrawing an opening comment leaves a placeholder and its published replies. The original stays on GitHub unless you remove it there.</p>
               </li>
               <li><strong>Your profile and drafts</strong>
-                <p>We store your GitHub account ID and public name when you sign in. You can link a verified ORCID iD and choose to include it in your proposal. If you post it, anyone can see it. Disconnecting your iD leaves existing credits unchanged.</p>
+                <p>We store your GitHub account ID and public name when you sign in. You can link an ORCID iD and choose whether to include its public link in your post. Anyone can see it if you include it. We mark your iD as verified on a website copy only when the account and exact post match our record of your choice. A link typed into a comment does not verify an iD. To verify your iD, we need to import your post within 24 hours of posting. Website review can happen later. If GitHub’s confirmation is lost or you edit the post later, including to add a sharing line, the website copy may lose verified credit. Disconnecting your iD leaves existing credits unchanged.</p>
                 <p>Your sign-in cookie lasts up to 12 hours, or seven days if you choose to stay signed in. To finish sign-in in another tab, your browser may store the return path and a one-time proof valid for ten minutes. We clear expired proofs on a later sign-in.</p>
-                <p>Drafts stay in this browser tab and can outlast sign-in. Copying a draft puts it on your clipboard. Clear your drafts before leaving a shared device.</p>
+                <p>Signing out in this tab clears your discussion and proposal drafts here. Drafts can remain if your session expires or you sign out in another tab. Copying puts text on your clipboard. Clear drafts and the clipboard before leaving a shared device.</p>
+              </li>
+              <li><strong>Bringing a proposal from an assistant</strong>
+                <p>You can ask an assistant connected to OpenIslet for a template. Where draft links are available, the assistant must ask before creating one. Anyone with the full link can read the draft.</p>
+                <p>If you agree, we store the draft in encrypted form for 30 minutes. The link contains the key. Only share it with people you want to see the draft. The link can appear in your chat or browser history, and copies can outlast it.</p>
+                <p>Opening the link lets you review the proposal here. It carries no sign-in or permission to publish. Even a signed-in assistant cannot post it through the connector.</p>
               </li>
               <li><strong>Public proposals</strong>
                 <p>Post a new proposal as a top-level comment in the Origins Candidate Proposals discussion on GitHub. You can reply there to discuss an existing proposal.</p>

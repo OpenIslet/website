@@ -19,10 +19,12 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 
 `npm run export` reads the blueprint repository at `../../OpenIslet` (or `OPENISLET_REPO`) and writes nothing there. A plain clone of the public repository already is the export, so it is checked and copied as it is, without its `.git` folder and Python caches. Exporting it again would change its manifest, and the website's numbers would stop matching it. The full working repository is exported with its own allowlist instead (`export_public_bundle()`). Either way the result is verified before `npm run bundle` uses it.
 
-## The twenty tools
+## The twenty-two tools
 
 | Tool | What it does |
 | --- | --- |
+| `get_origins_proposal_template` | Read the fields and rules for an Origins Candidate Proposal |
+| `prepare_origins_proposal` | With permission, make a 30-minute link to the filled-in Origins form. Anyone with the link can read it. The contributor confirms public posting in their browser. |
 | `get_blueprint_overview` | The blueprint in plain English. Sections: summary, tests, designs, edits, environment, odds, roadmap, versions, help. Direct `design` lookup covers all 12 published designs (accepting public names like `Open-R`, `Open-Z` and legacy aliases) plus the overview-only held concept (**`Open-G`**, `Auto-GINS-Open`, early concept · on hold; rejected outside `get_blueprint_overview`). `detail: "full"` adds the technical text |
 | `list_versions` | The open draft, locked versions (frozen, citable) and the planned lock dates |
 | `search_literature` | Find sources across the graph and wider bibliography, with descriptive findings, restrictions and source links |
@@ -44,7 +46,7 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 | `check_draft` | A dry run of the submission checks. It posts nothing |
 | `submit_proposal` | Sends an IIP to the public queue. Signed in with GitHub, it opens the public issue at once; not signed in, it saves the checked files for a day and returns a link to the web form with them filled in. When `SUBMISSIONS_OPEN` is `false`, it runs the same checks and reports that submissions are closed |
 
-13 tools select a data bundle using `version` (`draft`, `latest` or a locked name such as `islet-1.0`). This includes `get_prelab_checks`, which reports checks unavailable if the selected bundle lacks them. There is no fixed-snapshot fallback. For `get_contributions`, version only filters the list. Six tools take no version argument. These are list_versions, list_open_submissions, get_submission_status, get_review_prompt, check_draft and submit_proposal. Every answer starts with a plain-English summary, ends with the version it came from, and comes with `structuredContent` for programs. Three prompts (`draft_a_proposal`, `blind_review`, `submit_my_proposal`) and six resources (the blueprint, the Idea Graveyard, versions, the review template, open questions and each study) are published too.
+13 tools select a data bundle using `version` (`draft`, `latest` or a locked name such as `islet-1.0`). This includes `get_prelab_checks`, which reports checks unavailable if the selected bundle lacks them. There is no fixed-snapshot fallback. For `get_contributions`, version only filters the list. Eight tools take no version argument. The list includes list_versions, list_open_submissions, get_submission_status, get_review_prompt, check_draft, submit_proposal, get_origins_proposal_template and prepare_origins_proposal. Every answer starts with a plain-English summary, ends with the version it came from, and comes with `structuredContent` for programs. Three prompts (`draft_a_proposal`, `blind_review`, `submit_my_proposal`) and six resources (the blueprint, the Idea Graveyard, versions, the review template, open questions and each study) are published too.
 
 ## Reading the evidence
 

@@ -1,7 +1,8 @@
 import {type SimulatedPanel, comparison, modeStatus, screenOne, setMode} from './automation';
 // A single SQLite Durable Object serialises decisions about a note, session or
-// OAuth state. No network call runs inside a transaction. No queue KV, MCP grant,
-// proposal-writing operation or contributor token is used by the separate discussion app.
+// OAuth state. No network call runs inside a transaction. No queue KV, MCP grant
+// or installation credential is used to publish a GitHub author comment.
+import { AuthorPosts, authorChanged, authorSettings, postingDisabled } from './author-post';
 import { base64url, hmacHex, randomToken, sha256Hex, timingSafeEqual, utf8 } from '../core/queue/crypto';
 import { GitHubClient, GitHubError } from '../core/queue/github';
 import { OrcidClient, OrcidError } from '../core/queue/orcid';
@@ -28,7 +29,7 @@ const readOnly = new Set(['session', 'bridge', 'counts', 'mine', 'notes', 'revie
 type PendingCheck = { target: Target; id: string; revision: string; reviewer: number };
 type Reply = Result & { cookie?: string };
 type Grant = { binding: string; prior: string; remember: number; expires: number };
-type Proof = { code: string; state: string; prior: string; remember: boolean; expires: number };
+type Proof = { authorClient?: string; code: string; state: string; prior: string; remember: boolean; expires: number };
 
 const fail = (status: number, error: string, message: string): Reply => ({ status, body: { error, message } });
 const unavailable = () => fail(503, 'discussion_unavailable', 'Discussion is unavailable. Please try again later.');
@@ -36,7 +37,10 @@ const changed = () => fail(409, 'status_changed', 'This contribution changed or 
 const noSource = () => fail(503, 'source_unavailable', 'We could not confirm sharing permission on GitHub. Please try again later.');
 const signedOut = () => fail(401, 'sign_in_required', 'Sign in with GitHub to continue.');
 const stale = () => fail(400, 'invalid_state', 'Start sign-in again in the same browser tab.');
-const limited = () => fail(429, 'rate_limited', 'Too many requests. Please wait before trying again.');
+const limited = (now: number, window: number) => {
+  const retryAt = new Date((Math.floor(now / window) + 1) * window).toISOString().slice(11,16);
+  return fail(429, 'rate_limited', 'Too many requests. Try again at ' + retryAt + ' UTC.');
+};
 const cookie = (value: string, seconds?: number) =>
   COOKIE + '=' + value + '; Path=' + PREFIX + '; HttpOnly; Secure; SameSite=Strict' +
   (seconds === undefined ? '' : '; Max-Age=' + seconds);
@@ -50,18 +54,19 @@ function waiting(sql: SqlStorage) {
   ).toArray()[0];
 }
 
-function sessionReply(actor: Actor | null, sql: SqlStorage, now: number): Reply {
+function sessionReply(actor: Actor | null, sql: SqlStorage, now: number,flags?:{canPost:boolean;authorEnabled:boolean}): Reply {
   if (actor?.moderator) {
     expireNotes(sql, now);
   }
   const user = actor && {
+    ...(flags ? {canPost:flags.canPost} : {}),
     login: actor.login, moderator: actor.moderator, remembered: actor.remembered,
     ...(actor.orcid ? { orcid: actor.orcid } : {}),
     ...(actor.unreviewable ? { unreviewable: true } : {}),
     ...(actor.moderator ? waiting(sql) : {}),
     ...(actor.owner ? { ownerReview: true } : {}),
   };
-  return { status: 200, body: { user } };
+  return { status: 200, body: { user,...(flags?{authorEnabled:true}:{}) } };
 }
 
 // A counter expires at the clock boundary. Reuse each row across windows.
@@ -73,14 +78,30 @@ function within(sql: SqlStorage, bucket: string, now: number, window: number, li
     WHERE expires != excluded.expires OR used < ? RETURNING used`, bucket, expires, limit).toArray().length === 1;
 }
 
-function allowed(sql: SqlStorage, caller: string, actor: Actor | null, route: string, now: number): boolean {
-  if (route === 'logout') return true;
-  if (readOnly.has(route)) return within(sql, 'read:' + caller, now, MINUTE, 180);
-  if (!within(sql, 'write:' + caller, now, MINUTE, 60)) return false;
-  if (actor && !within(sql, 'account:' + actor.id, now, MINUTE, 60)) return false;
+function requestLimit(sql: SqlStorage, caller: string, actor: Actor | null, route: string, now: number): Reply | undefined {
+  if (route === 'logout') return;
+  if (readOnly.has(route)) return within(sql, 'read:' + caller, now, MINUTE, 180) ? undefined : limited(now, MINUTE);
+  if (!within(sql, 'write:' + caller, now, MINUTE, 60)) return limited(now, MINUTE);
+  if (actor && !within(sql, 'account:' + actor.id, now, MINUTE, 60)) return limited(now, MINUTE);
   // Exchanges also require a single-use grant, so the start caps bound provider calls.
-  return (route !== 'login' && route !== 'orcid') ||
-    (within(sql, 'auth:' + caller, now, HOUR, 20) && within(sql, 'auth:all', now, HOUR, 200));
+  if (route !== 'login' && route !== 'orcid') return;
+  if (!within(sql, 'auth:' + caller, now, HOUR, 20)) return limited(now, HOUR);
+  if (!within(sql, 'auth:all', now, HOUR, 200)) {
+    // One anonymous signal per hour, regardless of how many requests are blocked.
+    if (within(sql, 'auth:warning', now, HOUR, 1)) console.warn('discussion_sign_in_limit');
+    return limited(now, HOUR);
+  }
+}
+
+// Called within the receipt transaction. Rejections must not spend a slot
+// from the other quota, especially when the shared hourly budget is full.
+function reserveAuthorPost(sql: SqlStorage, id: number, now: number): 'day' | 'hour' | undefined {
+  const key = 'author:day:' + id;
+  const daily = 10;
+  if (sql.exec('SELECT 1 FROM discussion_limits WHERE bucket = ? AND expires > ? AND used >= ?', key, now, daily).toArray().length)
+    return 'day';
+  if (!within(sql, 'author:all', now, HOUR, 100)) return 'hour';
+  within(sql, key, now, DAY, daily);
 }
 
 function configured(s: QueueSettings, orcid: boolean): Reply | undefined {
@@ -121,6 +142,7 @@ async function authorize(s: QueueSettings, state: string, orcid: boolean): Promi
 }
 
 export class DiscussionRoom {
+  private readonly authors:AuthorPosts;
   constructor(private readonly state: DurableObjectState, private readonly env: DiscussionEnv) {
     const { sql } = state.storage;
     sql.exec(`CREATE TABLE IF NOT EXISTS discussion_sessions(
@@ -129,6 +151,13 @@ export class DiscussionRoom {
     sql.exec(`CREATE TABLE IF NOT EXISTS discussion_grants(
       state TEXT PRIMARY KEY, binding TEXT NOT NULL, prior TEXT NOT NULL, remember INTEGER NOT NULL, expires INTEGER NOT NULL)`);
     sql.exec('CREATE INDEX IF NOT EXISTS discussion_prior ON discussion_grants(prior)');
+    // Existing OAuth states retain their original meaning across deployment.
+    sql.exec('CREATE TABLE IF NOT EXISTS discussion_author_states(state TEXT PRIMARY KEY, client TEXT NOT NULL)');
+    sql.exec(`CREATE TRIGGER IF NOT EXISTS discussion_clear_author_state AFTER DELETE ON discussion_grants
+      BEGIN DELETE FROM discussion_author_states WHERE state=OLD.state; END`);
+    this.authors=new AuthorPosts(state,env,(key,now)=>this.actor(key,now),()=>this.now(),
+      (input,init)=>this.providerFetch(input,init),
+      (id,now)=>reserveAuthorPost(sql,id,now));
     sql.exec('CREATE TABLE IF NOT EXISTS discussion_limits(bucket TEXT PRIMARY KEY, used INTEGER NOT NULL, expires INTEGER NOT NULL)');
   }
 
@@ -155,6 +184,7 @@ export class DiscussionRoom {
       storage.sql.exec('DELETE FROM discussion_limits WHERE expires <= ?', now);
       storage.sql.exec('DELETE FROM discussion_sessions WHERE expires <= ?', now);
       storage.sql.exec('DELETE FROM discussion_grants WHERE expires <= ?', now);
+      this.authors.expire(now);
       expireNotes(storage.sql, now);
       // Rehearsal databases may have an older inbox. Let its deadlines
       // run out without creating that inbox or importing it on the board.
@@ -187,7 +217,7 @@ export class DiscussionRoom {
         count=rows.length;
         if (count>500) throw new SyncProblem('too_large');
         return rows;
-      }},moderatorIds(this.env),()=>this.now());
+      }},moderatorIds(this.env),()=>this.now(),(url,digest)=>this.authors.creditExpiry(url,digest));
       recordHealth(storage.sql,topic,this.now(),problem??null,count);
       if (problem) console.warn('Research discussion sync stopped',topic.paper,problem);
       else if (count!==undefined) await this.screenNewOffers(topic,remote);
@@ -238,50 +268,63 @@ export class DiscussionRoom {
   private revoke(digest: string): void {
     if (!digest) return;
     const { sql } = this.state.storage;
+    this.authors.forget(digest);
     sql.exec('DELETE FROM discussion_grants WHERE prior = ?', digest);
     sql.exec('DELETE FROM discussion_sessions WHERE digest = ?', digest);
   }
 
-  private decide(call: DiscussionRequest, s: QueueSettings, now: number): Reply | Proof | PendingCheck | { start: string } {
+  private decide(call: DiscussionRequest, s: QueueSettings, now: number): Reply | Proof | PendingCheck | { start: string; settings: QueueSettings } | {post:true} {
     const { route, body, session, caller } = call;
     const { sql } = this.state.storage;
     const actor = this.actor(session, now);
-    if (!allowed(sql, caller, actor, route, now)) return limited();
-    if (route === 'session') return sessionReply(actor, sql, now);
+    const limit = requestLimit(sql, caller, actor, route, now);
+    if (limit) return limit;
+    if (route === 'post') return {post:true};
+    if (route === 'session') return sessionReply(actor, sql, now,this.authors.flags(session,actor,now));
     if (route === 'review-mode') return setMode(sql,this.panelEnv(),actor,body,now);
     if (route === 'logout') {
       this.revoke(session);
-      return { ...sessionReply(null, sql, now), cookie: cookie('', 0) };
+      return { ...sessionReply(null, sql, now,this.authors.flags('',null,now)), cookie: cookie('', 0) };
     }
     if (route === 'unlink') {
       if (!actor) return signedOut();
       sql.exec('UPDATE discussion_sessions SET orcid = NULL, linking = NULL WHERE digest = ?', session);
       sql.exec("DELETE FROM discussion_grants WHERE prior = ? AND substr(state, 1, 4) = 'rdo_'", session);
-      return sessionReply({ ...actor, orcid: undefined }, sql, now);
+      return sessionReply({ ...actor, orcid: undefined }, sql, now,this.authors.flags(session,actor,now));
     }
     const orcid = route === 'orcid' || route === 'verify';
     if (orcid && !actor) return signedOut();
     if (orcid || route === 'login' || route === 'finish') {
-      const error = configured(s, orcid);
-      if (error) return error;
       if (route === 'login' || route === 'orcid') {
+        if (body.author!==undefined && (orcid || typeof body.author!=='boolean')) return stale();
+        const writer=body.author===true;
+        const settings=writer?authorSettings(this.env,s):s;
+        if (!settings) return postingDisabled();
+        const error=configured(settings,orcid);
+        if (error) return error;
         if (typeof body.bindingHash !== 'string' || !HEX.test(body.bindingHash) ||
             (!orcid && typeof body.remember !== 'boolean')) return stale();
         const state = (orcid ? 'rdo_' : 'rdg_') + randomToken(32);
         sql.exec('INSERT INTO discussion_grants(state, binding, prior, remember, expires) VALUES(?, ?, ?, ?, ?)',
           state, body.bindingHash, actor ? session : '', body.remember === true ? 1 : 0, now + 10 * MINUTE);
         if (orcid) sql.exec('UPDATE discussion_sessions SET linking = ? WHERE digest = ?', state, session);
-        return { start: state };
+        if (writer) sql.exec('INSERT INTO discussion_author_states(state,client) VALUES(?,?)',state,settings.clientId!);
+        return { start: state, settings };
       }
       const { state, code, binding } = body;
       const shape = orcid ? /^rdo_[a-zA-Z0-9_-]{43}$/ : /^rdg_[a-zA-Z0-9_-]{43}$/;
       if (typeof state !== 'string' || !shape.test(state) || typeof code !== 'string' ||
           !/^[!-~]{1,1024}$/.test(code) || typeof binding !== 'string' || !HEX.test(binding)) return stale();
       // Claim before any provider call, including concurrent or retried callbacks.
+      const authorClient=sql.exec<{client:string}>('SELECT client FROM discussion_author_states WHERE state=?',state).toArray()[0]?.client;
       const grant = sql.exec<Grant>('DELETE FROM discussion_grants WHERE state = ? RETURNING binding, prior, remember, expires', state).toArray()[0];
       if (!grant || grant.expires <= now || grant.prior !== (actor ? session : '') ||
           !timingSafeEqual(grant.binding, binding)) return stale();
-      return { code, state, prior: grant.prior, remember: grant.remember === 1, expires: grant.expires };
+      const settings=authorClient?authorSettings(this.env,s):s;
+      if (!settings || (authorClient && settings.clientId!==authorClient)) return postingDisabled();
+      const error=configured(settings,orcid);
+      if (error) return error;
+      return { code, state, authorClient, prior: grant.prior, remember: grant.remember === 1, expires: grant.expires };
     }
     const targets = this.targets();
     if (route === 'moderate' && body.action === 'publish' && actor?.moderator && typeof body.id === 'string') {
@@ -359,27 +402,57 @@ export class DiscussionRoom {
           if (expires <= now) return stale();
           const updated = storage.sql.exec(`UPDATE discussion_sessions SET orcid = ?, linking = NULL
             WHERE digest = ? AND linking = ? AND expires > ? RETURNING account`, verified.orcid, prior, state, now);
-          return updated.toArray().length ? sessionReply(this.actor(prior, now), storage.sql, now) : stale();
+          const actor=this.actor(prior,now);
+          return updated.toArray().length ? sessionReply(actor, storage.sql, now,this.authors.flags(prior,actor,now)) : stale();
         });
       }
 
-      // Sign-in only. Even a mistaken call to the bot methods has no installation credentials.
+      // Author access uses its own OAuth client, never an installation token.
+      const settings=proof.authorClient?authorSettings(this.env,s):s;
+      if (!settings || (proof.authorClient && proof.authorClient!==settings.clientId)) return postingDisabled();
       const client = new GitHubClient({
-        webBase: s.githubWebBase, apiBase: s.githubApiBase, clientId: s.clientId!, clientSecret: s.clientSecret!,
+        webBase: settings.githubWebBase, apiBase: settings.githubApiBase,
+        clientId: settings.clientId!, clientSecret: settings.clientSecret!,
         appId: '', installationId: '', privateKey: '', owner: '', repo: '',
       }, {}, this.providerFetch);
-      const access = await client.exchangeCode({ code, redirectUri, codeVerifier: await verifierFor(s, state) });
-      const user = await client.getUser(access).finally(() => client.revokeUserToken(access));
-      const token = randomToken(32);
-      const digest = await sha256Hex(token);
-      return storage.transactionSync(() => {
-        const now = this.now();
-        if (expires <= now || (prior && !this.actor(prior, now))) return stale();
-        this.revoke(prior);
-        storage.sql.exec('INSERT INTO discussion_sessions(digest, account, login, remember, expires) VALUES(?, ?, ?, ?, ?)',
-          digest, user.id, user.login, remember ? 1 : 0, now + (remember ? REMEMBER : 12 * HOUR));
-        return { ...sessionReply(this.actor(digest, now), storage.sql, now), cookie: cookie(token, remember ? REMEMBER / 1000 : undefined) };
-      });
+      const access = await client.exchangeCode({ code, redirectUri, codeVerifier: await verifierFor(settings, state) });
+      let retained=false;
+      try {
+        const user=await client.getUser(access);
+        const token=randomToken(32), digest=await sha256Hex(token);
+        const result = storage.transactionSync(() => {
+          const now=this.now(), previous=this.actor(prior,now);
+          if (expires<=now || (prior && !previous)) return stale();
+          if (proof.authorClient) {
+            if (authorSettings(this.env)?.clientId!==proof.authorClient) return postingDisabled();
+            if (previous && user.id!==previous.id) return authorChanged();
+          }
+          const orcid=previous?.id===user.id?previous.orcid??null:null;
+          // An author grant rotates the session but never changes the existing
+          // account's persistence choice or restarts its absolute lifetime.
+          let persistent=remember, until=now+(remember ? REMEMBER : 12*HOUR);
+          if (proof.authorClient && previous) {
+            const [session]=storage.sql.exec<{expires:number}>('SELECT expires FROM discussion_sessions WHERE digest=?',prior).toArray();
+            if (!session || session.expires<=now) return stale();
+            persistent=previous.remembered;
+            until=session.expires;
+          }
+          this.revoke(prior);
+          storage.sql.exec('INSERT INTO discussion_sessions(digest, account, login, remember, expires, orcid) VALUES(?, ?, ?, ?, ?, ?)',
+            digest, user.id, user.login, persistent ? 1 : 0, until, orcid);
+          const actor=this.actor(digest,now);
+          const flags=this.authors.flags(digest,actor,now);
+          if (flags && proof.authorClient) flags.canPost=true;
+          return { ...sessionReply(actor, storage.sql, now,flags), cookie: cookie(token, persistent ? Math.floor((until-now)/1000) : undefined) };
+        });
+        if (proof.authorClient && result.status===200) {
+          this.authors.allow(digest,user,access,proof.authorClient,client);
+          retained=true;
+        }
+        return result;
+      } finally {
+        if (!retained) await client.revokeUserToken(access);
+      }
     } catch (err) {
       const refused = (err instanceof GitHubError || err instanceof OrcidError) && err.kind === 'refused';
       return refused ? fail(400, 'code_refused', 'The code was not accepted. Start sign-in again.') :
@@ -409,7 +482,12 @@ export class DiscussionRoom {
       }
       const decision = storage.transactionSync(() => this.decide(call, s, this.now()));
       if ('target' in decision) return send(await this.publish(call, decision));
-      if ('start' in decision) return send(await authorize(s, decision.start, call.route === 'orcid'));
+      if ('post' in decision) {
+        const work=this.authors.send(call);
+        this.state.waitUntil(work.then(()=>undefined,()=>undefined));
+        return send(await work);
+      }
+      if ('start' in decision) return send(await authorize(decision.settings, decision.start, call.route === 'orcid'));
       if ('code' in decision) {
         const work = this.exchange(decision, s, call.route === 'verify');
         this.state.waitUntil(work.then(() => undefined, () => undefined));

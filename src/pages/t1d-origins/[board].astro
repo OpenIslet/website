@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { discussionOpen, showOrigins } from '../../data/site';
 import { originsPreview } from '../../data/origins';
+import AssistantDraft from '../../components/origins/AssistantDraft.astro';
 import Proposal from '../../components/origins/Proposal.astro';
 import Discussion from '../../components/research/Discussion.astro';
 import '../../styles/origins.css';
@@ -23,6 +24,7 @@ export function getStaticPaths() {
           <a href="#reader-discussion">Read reviewed proposals <span aria-hidden="true">↓</span></a>
           <a id="ocp-github" target="_blank" rel="noopener noreferrer nofollow" hidden>All proposals on GitHub <span aria-hidden="true">↗</span></a>
         </div>
+        <AssistantDraft />
         <details>
           <summary>How numbering and review work</summary>
           <p>Include the sharing line to offer a copy for OpenIslet. Each proposal we import for review gets a number such as <code>OCP-0001</code>. Edits keep that number. After the next GitHub check, sign in and look in <strong>My notes</strong> to see your number and review status.</p>

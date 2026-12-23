@@ -27,6 +27,7 @@ import { callerOf, handleApi } from './queue-http';
 import { limitsFor } from './queue-limits';
 import { type ReviewerTickEnv, maybeTriggerReviewerTick } from './reviewer-tick';
 import { createConnectorServer } from './server';
+import { fetchOriginsDraft, originsDraftReady, stageOriginsDraft, type OriginsDraft } from './origins-handoff';
 
 // The Durable Object class behind QUEUE_LIMITS must be exported from the Worker's main module.
 export { DiscussionRoom } from './discussion/room';
@@ -42,6 +43,7 @@ export interface Env extends QueueEnv, ReviewerTickEnv, DiscussionEnv {
   OAUTH_KV?: KVNamespace;
   ACTIVE_BUNDLE?: string;
   SUBMISSIONS_OPEN?: string;
+  ORIGINS_MCP_OPEN?: string;
   UNFREEZE_SCENARIO_SCORES?: string;
   SHOW_SIMULATED_SURVIVAL?: string;
   /** The connector's own public addresses, hostnames only, comma-separated (for example `mcp.example.org`). Unset: OpenIslet's own two. */
@@ -233,7 +235,10 @@ async function serveMcp(incoming: Request, env: Env, ctx: ExecutionContext, iden
   if (request instanceof Response) return request;
   const config = configFromEnv(env as unknown as Record<string, string | undefined>);
   const submit: SubmitContext = { queue: queueFor(env, ctx).service, identity, caller: { ...callerOf(request), shared: true } };
-  const handler = createMcpHandler(() => createConnectorServer({ store: storeFor(env), config, submit }), {
+  const stageOrigins = originsDraftReady(env) &&
+    trustedOrigin(request,env) && request.headers.get('host')?.toLowerCase()===new URL(request.url).host
+    ? (draft:OriginsDraft)=>stageOriginsDraft(env,request,draft) : undefined;
+  const handler = createMcpHandler(() => createConnectorServer({ store: storeFor(env), config, submit, stageOrigins }), {
     route: '/mcp',
     allowedHostnames: allowedHostnames(env),
   });
@@ -334,6 +339,10 @@ export default {
       return home(url, config.submissionsOpen);
     }
     if (path === '/mcp') return mcpRoute(request, env, ctx);
+    if (path === '/api/origins/draft') {
+      if (!trustedOrigin(request,env) || request.headers.get('host')?.toLowerCase() !== url.host) return hostRefused(env);
+      return fetchOriginsDraft(env, request);
+    }
     if (path === '/api/discussion' || path.startsWith(DISCUSSION_PREFIX)) {
       if (!trustedOrigin(request, env) || request.headers.get('host')?.toLowerCase() !== url.host) return hostRefused(env);
       return handleDiscussion(request, env);

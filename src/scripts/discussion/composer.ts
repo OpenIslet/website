@@ -33,6 +33,9 @@ function hasWriting(draft?:Draft|null) {
     draft.refs.some(ref=>ref.url?.trim() || ref.label?.trim()));
 }
 const get = <T extends HTMLElement=HTMLElement>(id:string) => document.getElementById('rd-'+id) as T;
+// Keep both editors on the same byline placement and total-length checks.
+export const authorText=prepareComment;
+
 export function composer(paper:string, surface?:string) {
   const form=get<HTMLFormElement>('form');
   const storageKey=draftsPrefix+(surface||paper);
@@ -246,22 +249,30 @@ export function composer(paper:string, surface?:string) {
     };
   }
   const sectionTitle=()=>section.value?section.selectedOptions[0].text.replace(/^↳ /,''):'';
-  function preview(_user:User|null=null) {
+  function preview(_user:User|null=null, orcid?:string, offer=false, ai=false) {
     const n=note();
-    const box=get('example');
-    // Match the importer's title/body split. GitHub carries the context and
-    // source list as prose, with no website-only citation or section fields.
+    const box=get('example'),footer=get('added');
+    footer.replaceChildren();
+    // The final sharing command is part of the public text. Keep it
+    // visible, separately labelled, alongside optional author credit.
     let text:string;
-    try { text=prepareComment(n,sectionTitle(),false).replace(/\r\n?/g,'\n'); }
+    try { text=authorText(n,sectionTitle(),offer,ai,orcid).replace(/\r\n?/g,'\n'); }
     catch {
       // The transfer panel explains the validation error. Never leave the
       // previous version showing while the new draft cannot be prepared.
       box.replaceChildren();
       return;
     }
-    const imported={paper:n.paper,title:n.title,body:text.slice(text.indexOf('\n')+1).trim(),links:[],githubOrigin:true};
-    const label=el('p','rd-fine','If approved, this is how your '+(parent?'response':'note')+' would appear on OpenIslet under your GitHub name.');
-    box.replaceChildren(label,content(imported));
+    const paragraphs=text.slice(text.indexOf('\n')+1).split('\n\n');
+    const additions:string[]=[];
+    if (offer) additions.unshift(paragraphs.pop()!);
+    if (orcid) additions.unshift(paragraphs.pop()!);
+    const imported={paper:n.paper,title:n.title,body:paragraphs.join('\n\n').trim(),links:[],githubOrigin:true};
+    box.replaceChildren(el('h4','h4','Your GitHub post'),content(imported));
+    if (offer || orcid) {
+      footer.append(el('strong','','Added to your post'));
+      for (const line of additions) footer.append(el('code','',line));
+    }
   }
   function reset() {
     form.reset();
@@ -271,7 +282,7 @@ export function composer(paper:string, surface?:string) {
     replyURL=undefined;
     parentShared=false;
     suggestedLocator=undefined;
-    for (const id of ['saved','example','context','preview-context','locate']) get(id)?.replaceChildren();
+    for (const id of ['saved','example','added','context','preview-context','locate']) get(id)?.replaceChildren();
     cached=null;
     protectUnsaved(false);
     try { sessionStorage.removeItem(storageKey); } catch {}
@@ -291,6 +302,7 @@ export function composer(paper:string, surface?:string) {
   return {form,save,open,validate,restore,reset,preview,note,unsent,forgetAll,consent,
     get destination() { return paper==='OCP-BOARD'?'the proposal board':shared()?'OI-RES-003 and ORIGINS-001':surface||paper; },
     get replyURL() { return replyURL; },
+    get replyTitle() { return parentTitle; },
     get sectionTitle() { return sectionTitle(); },
     get memoryOnly() { return memoryOnly; }};
 }

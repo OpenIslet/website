@@ -7,6 +7,7 @@ import { papers } from '../data/research';
 import Discussion from '../components/research/Discussion.astro';
 import Inline from '../components/origins/Inline.astro';
 import Trace from '../components/origins/Trace.astro';
+import AssistantDraft from '../components/origins/AssistantDraft.astro';
 import Proposal from '../components/origins/Proposal.astro';
 import '../styles/origins.css';
 
@@ -185,12 +186,13 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
           </div>
           <div>
             <h3>Submit an Origins Candidate Proposal (OCP):</h3>
-            <p>An Origins Candidate Proposal (OCP) suggests a different explanation. Draft yours here, then post it as a new comment in the GitHub proposals discussion. Anyone can read it immediately. Include the sharing line to request review on OpenIslet.</p>
+            <p>An Origins Candidate Proposal (OCP) suggests a different explanation. Preview your draft and sign in with GitHub. You can verify your ORCID iD for credit. When you post, anyone can read it on GitHub immediately. You can include a sharing line to request review on OpenIslet.</p>
             <p>When we import your proposal for review, we give it a permanent number such as <code>OCP-0001</code>. Approved copies appear on the proposal board. Adding a candidate to the ledger with an <code>ORIGINS</code> number is a separate decision.</p>
             {discussionOpen && <div class="og-tools">
               <button type="button" data-propose aria-haspopup="dialog">Submit an OCP <span aria-hidden="true">→</span></button>
               <a href="/t1d-origins/proposals">Browse proposals</a>
             </div>}
+            {discussionOpen && <AssistantDraft />}
           </div>
         </div>
         <p class="og-privacy"><strong>Important privacy notice:</strong> This is a scientific research forum. <strong>Do not post personal medical records, CGM data, lab results, or identifiable patient information.</strong> Nothing on this page is medical advice.</p>

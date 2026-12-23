@@ -7,6 +7,9 @@ import { readCapped } from '../queue-http';
 import type { BridgeEnv } from './github-types';
 import type { PanelEnv } from './panel-providers';
 export interface DiscussionEnv extends QueueEnv, BridgeEnv, PanelEnv {
+  DISCUSSION_AUTHOR_OPEN?: string;
+  DISCUSSION_AUTHOR_CLIENT_ID?: string;
+  DISCUSSION_AUTHOR_CLIENT_SECRET?: string;
   DISCUSSION_MAX_AGE_MINUTES?: string;
   DISCUSSION_CLOSE_DAYS?: string;
   DISCUSSION_DECISION_DAYS?: string;
@@ -35,13 +38,14 @@ const reads = new Map([
 ]);
 const writes = new Map([
   ['review-mode', ['mode','generation']],
-  ['login', ['remember', 'bindingHash']], ['finish', ['code', 'state', 'binding']],
+  ['post', ['paper','text','parent','expectedLogin','confirmed','requestId','orcid']],
+  ['login', ['remember', 'bindingHash','author']], ['finish', ['code', 'state', 'binding']],
   ['logout', []], ['orcid', ['bindingHash']], ['verify', ['code', 'state', 'binding']], ['unlink', []],
   ['withdraw', ['id', 'revision']], ['moderate', ['id', 'action', 'reason', 'revision']],
 ]);
 
-// Both HTTP and the room use this closed set. Website note authoring has
-// no route, even when handed a direct room envelope or a stale browser bundle.
+// Both HTTP and the room use this closed set. An explicit post can only
+// create a GitHub comment. There is no route to create a website note.
 export const discussionOperation = (route: string) => reads.has(route) || writes.has(route);
 
 /** Reject the entire list on a typo, including a name, a wildcard, or a rounded number. */
@@ -114,8 +118,8 @@ export async function handleDiscussion(request: Request, env: DiscussionEnv): Pr
       if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
         return fail(415, 'json_required', 'Use a JSON request.');
       }
-      // Authors publish all discussion text on GitHub. This API accepts controls only.
-      const bytes = await readCapped(request, 4096);
+      // A public GitHub post may contain 20,200 escaped UTF-16 code units.
+      const bytes = await readCapped(request, route==='post'?128*1024:4096);
       if (!bytes) return fail(413, 'too_large', 'This request is too large.');
       try {
         body = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: false }).decode(bytes));

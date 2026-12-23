@@ -24,7 +24,7 @@ const expect = (ok, what) => {
 const text = (r) => r.content.map((c) => c.text).join('\n');
 
 const { tools } = await client.listTools();
-expect(tools.length === 20, `lists 20 tools (${tools.map((t) => t.name).join(', ')})`);
+expect(tools.length === 22, `lists 22 tools (${tools.map((t) => t.name).join(', ')})`);
 
 let r = await client.callTool({ name: 'get_blueprint_overview', arguments: {} });
 const read = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'));

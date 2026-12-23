@@ -59,7 +59,7 @@ test('The same scoped comparison serves both routes', () => problemScope(read('s
 test('Every connector tool appears on Start and in the guide with its version semantics', () => {
   const guide = read('connector/README.md');
   const names = tools.map(t => t.name).sort();
-  assert.equal(new Set(names).size, 20);
+  assert.equal(new Set(names).size, 22);
   const rows = start.split('const tools:')[1].split('\n];')[0];
   assert.deepEqual([...rows.matchAll(/\[\s*'([a-z_]+)',/g)].map(m => m[1]).sort(), names);
   assert.deepEqual([...guide.matchAll(/^\| `([a-z_]+)` \|/gm)].map(m => m[1]).filter(x => names.includes(x)).sort(), names);
@@ -68,11 +68,11 @@ test('Every connector tool appears on Start and in the guide with its version se
   for (const tool of versioned) assert.match(tool.body, /serve\(version,/, tool.name);
   assert.match(tools.find(t => t.name === 'get_contributions').body, /serve\(undefined,[\s\S]*getContributions/);
   const noVersion = tools.filter(t => !versioned.includes(t) && t.name !== 'get_contributions');
-  assert.equal(noVersion.length, 6);
+  assert.equal(noVersion.length, 8);
   for (const body of [start, guide]) {
     assert.match(body, /13 tools select a data bundle/);
     assert.match(body, /version only filters the list/);
-    const list = body.split('Six tools take no version argument.')[1].split('.')[0];
+    const list = body.split('Eight tools take no version argument.')[1].split('.')[0];
     for (const { name } of noVersion) assert.ok(list.includes(name), name);
     assert.doesNotMatch(body, /Every read tool takes/);
   }

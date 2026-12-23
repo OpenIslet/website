@@ -1,6 +1,7 @@
 // This table relates a local contribution to one immutable, operator-selected
 // discussion. No GitHub author tokens or additional copies of note text here.
 import papers from './papers.json';
+import {sha256Hex} from '../core/queue/crypto';
 import { issueSchema } from './offer-issues';
 import type { BridgeEnv, Target } from './github-types';
 import type { Result } from './types';
@@ -11,6 +12,16 @@ const known = new Set([...papers.map(p => p.id), OCP_BOARD]);
 const positive = (n: unknown) => typeof n === 'number' && Number.isSafeInteger(n) && n > 0;
 export const discussionURL = (t: Target) => 'https://github.com/'+t.owner+'/'+t.repo+'/discussions/'+t.number;
 export const binding = (t: Target) => JSON.stringify([t.paper, discussionURL(t), t.repositoryId, t.discussionId, t.botLogin]);
+
+// GitHub may return a different newline convention. Only line breaks are
+// interchangeable. Keep every space, including those on the sharing line.
+export const normalizeGitHubLines = (text:string) => text.replace(/\r\n?/g,'\n');
+
+// Bind optional verified credit to one post, including the untrimmed text,
+// the sharing command, and the immutable reply parent on GitHub.
+export function creditDigest(t:Target,account:number,login:string,parent:string|null,url:string,text:string) {
+  return sha256Hex(JSON.stringify(['discussion-credit',binding(t),account,login,parent,url,normalizeGitHubLines(text)]));
+}
 
 export function githubTargets(env: BridgeEnv): Target[] {
   if (env.DISCUSSION_GITHUB_OPEN !== 'true' || !env.DISCUSSION_GITHUB_PRIVATE_KEY ||
@@ -41,6 +52,7 @@ export type Mapping = {
 
 export function githubSchema(sql: SqlStorage) {
   issueSchema(sql);
+  sql.exec('CREATE TABLE IF NOT EXISTS discussion_github_credit(note TEXT PRIMARY KEY,digest TEXT NOT NULL)');
   sql.exec('CREATE TABLE IF NOT EXISTS discussion_github_ai (note TEXT PRIMARY KEY, revision TEXT NOT NULL)');
 
   sql.exec('CREATE TABLE IF NOT EXISTS discussion_github_targets ('+
@@ -209,19 +221,37 @@ export function cancelEdits(sql:SqlStorage, id:string) {
     "AND NOT EXISTS(SELECT 1 FROM discussion_notes WHERE id=discussion_github.note)",id);
 }
 
+// Preserve the same verified byline on an unchanged imported version after
+// receipt expiry. Never extend that proof to a new version or restored post.
+export function creditMatches(sql:SqlStorage,note:string,digest?:string,newCredit?:string) {
+  const [saved]=sql.exec<{digest:string}>('SELECT digest FROM discussion_github_credit WHERE note=?',note).toArray();
+  return saved ? saved.digest===digest : !newCredit;
+}
+
+export function setCredit(sql:SqlStorage,note:string,digest?:string) {
+  if (!digest) {
+    sql.exec('DELETE FROM discussion_github_credit WHERE note=?',note);
+    return;
+  }
+  sql.exec('INSERT OR REPLACE INTO discussion_github_credit(note,digest) VALUES(?,?)',note,digest);
+}
+
 export function applyEdit(sql:SqlStorage, m:Mapping, now:number) {
   // The moderator just approved this exact revision in the same transaction.
   // Keep the original permalink, replies and publication order. Revoke any old check.
-  const [edit]=sql.exec<{title:string;body:string;login:string;author:number;parent:string|null;moderator:number}>(
-    "SELECT title,body,login,author,parent,moderator FROM discussion_notes WHERE id=? AND paper=? AND status='published'",m.note,m.paper).toArray();
+  const [edit]=sql.exec<{title:string;body:string;login:string;author:number;parent:string|null;moderator:number;orcid:string|null}>(
+    "SELECT title,body,login,author,parent,moderator,orcid FROM discussion_notes WHERE id=? AND paper=? AND status='published'",m.note,m.paper).toArray();
   const root=mapping(sql,m.canonical);
   if (!edit || !root?.native || root.target!==m.target || root.paper!==m.paper || root.remote!==m.remote ||
       !revisable(sql,m.canonical) ||
-      !sql.exec("UPDATE discussion_notes SET title=?,body=?,login=?,moderator=?,verified=0,status='published',"+
+      !sql.exec("UPDATE discussion_notes SET title=?,body=?,login=?,moderator=?,orcid=?,verified=0,status='published',"+
         "published=coalesce(published,?),resolved=NULL,reason=NULL WHERE id=? AND author=? "+
         "AND paper=? AND parent IS ? RETURNING id",edit.title,edit.body,edit.login,
-        edit.moderator,now,m.canonical,edit.author,m.paper,edit.parent).toArray().length)
+        edit.moderator,edit.orcid,now,m.canonical,edit.author,m.paper,edit.parent).toArray().length)
     throw new Error('Stale discussion revision');
+  const [credit]=sql.exec<{digest:string}>('SELECT digest FROM discussion_github_credit WHERE note=?',m.note).toArray();
+  if (!!edit.orcid!==!!credit) throw new Error('Unconfirmed author credit');
+  setCredit(sql,m.canonical,credit?.digest);
   sql.exec('UPDATE discussion_github SET revision=?,fingerprint=? WHERE note=?',m.revision,m.fingerprint,m.canonical);
   sql.exec('INSERT INTO discussion_github_approvals(note,revision,decided) VALUES(?,?,?)',m.canonical,m.note,now);
   sql.exec('DELETE FROM discussion_notes WHERE id=?',m.note);
