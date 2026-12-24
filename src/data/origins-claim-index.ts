@@ -103,7 +103,7 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
   },
   {
     "id": "1.6",
-    "claim": "In one islet sample, stronger viral signals were associated with insulin gaps ending just after UA.",
+    "claim": "In one B4 islet sample, the share of insulin cDNA ends just after UA rose with the viral signal.",
     "for": [
       "1.13L"
     ],
@@ -187,7 +187,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "2.19",
       "2.20",
       "2.21",
-      "2.22"
+      "2.22",
+      "2.23"
     ]
   },
   {
@@ -195,7 +196,6 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "claim": "Activating the antiviral response increased gaps with the expected ends in lung-cell RNA.",
     "for": [
       "2.1L",
-      "2.7L",
       "2.7R",
       "2.8L",
       "2.9L",
@@ -207,6 +207,7 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     ],
     "against": [],
     "notes": [
+      "2.7L",
       "2.8R",
       "2.9R",
       "2.10L",
@@ -233,8 +234,7 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "2.26L",
       "2.27L",
       "2.28L",
-      "2.29L",
-      "2.32L"
+      "2.29L"
     ],
     "against": [],
     "notes": [
@@ -250,7 +250,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "2.24R",
       "2.26R",
       "2.27R",
+      "2.28R",
       "2.29R",
+      "2.32L",
       "2.32R"
     ],
     "related": [
@@ -282,11 +284,12 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "id": "2.4",
     "claim": "Insulin gaps occur alongside a wider pattern of gaps in beta-cell RNA copies.",
     "for": [
-      "2.4L",
-      "2.28R"
+      "2.4L"
     ],
     "against": [],
-    "notes": [],
+    "notes": [
+      "2.4R"
+    ],
     "related": [
       "1.7",
       "2.17"
@@ -308,7 +311,7 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
   },
   {
     "id": "2.6",
-    "claim": "Beta cells have an enzyme called RTCB that could rejoin the ends left by RNase L.",
+    "claim": "Stem-cell-derived beta-like cells express RNA for RTCB, an enzyme that can rejoin ends of the kind RNase L leaves.",
     "for": [
       "2.6L"
     ],
@@ -322,11 +325,12 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "id": "2.7",
     "claim": "Some gaps found in lung cells also occur in cell-free samples.",
     "for": [
-      "2.1R",
-      "2.17L"
+      "2.1R"
     ],
     "against": [],
-    "notes": [],
+    "notes": [
+      "2.17L"
+    ],
     "related": [
       "2.1",
       "2.22"
@@ -336,13 +340,13 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "id": "2.8",
     "claim": "In one donor’s beta cells, gap rates across genes were higher after B3 exposure than with water or a virus mimic.",
     "for": [
-      "2.25L",
       "2.30L",
       "2.31L",
       "2.33L"
     ],
     "against": [],
     "notes": [
+      "2.25L",
       "2.25R",
       "2.30R",
       "2.31R",
@@ -381,8 +385,7 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "notes": [
       "2.37L",
       "2.37R",
-      "2.38L",
-      "2.4R"
+      "2.38L"
     ],
     "related": [
       "2.11",
@@ -396,15 +399,15 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "2.39L",
       "2.40L",
       "2.41L",
-      "2.41R",
       "2.42L"
     ],
     "against": [
-      "2.39R",
-      "2.42R"
+      "2.39R"
     ],
     "notes": [
-      "2.40R"
+      "2.40R",
+      "2.41R",
+      "2.42R"
     ],
     "related": [
       "2.10",
@@ -415,24 +418,24 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "id": "2.12",
     "claim": "Increases in insulin gaps were consistent across islet donors in the B3 and B4 studies.",
     "for": [
-      "2.46L"
+      "2.44L"
     ],
     "against": [
-      "2.47L",
-      "2.44R"
+      "2.47L"
     ],
     "notes": [
+      "2.44R",
       "2.45L",
       "2.45R",
-      "2.46R",
+      "2.46L",
       "2.47R",
       "2.48L",
       "2.48R",
       "2.49L",
+      "2.46R",
       "2.49R",
       "2.43L",
-      "2.43R",
-      "2.44L"
+      "2.43R"
     ],
     "related": [
       "2.2",
@@ -452,8 +455,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "2.50R",
       "2.51R",
       "2.52R",
-      "2.53R",
-      "2.53L"
+      "2.53L",
+      "2.53R"
     ],
     "related": []
   },
@@ -475,12 +478,12 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "id": "2.15",
     "claim": "One RNA variant was more common with the 59-letter gap than with the 93-letter gap in one sample.",
     "for": [
-      "2.57L",
-      "2.58L"
+      "2.57L"
     ],
     "against": [],
     "notes": [
       "2.57R",
+      "2.58L",
       "2.58R",
       "2.60L",
       "2.60R",
@@ -514,13 +517,13 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "2.64L",
       "2.65L",
       "2.66L",
-      "2.66R",
       "2.67L"
     ],
     "against": [],
     "notes": [
       "2.64R",
       "2.65R",
+      "2.66R",
       "2.67R"
     ],
     "related": [
@@ -566,12 +569,12 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "claim": "Direct RNA readings in the intestinal and flu studies matched a preselected list of joins.",
     "for": [
       "2.73L",
-      "2.74L",
-      "2.74R"
+      "2.74L"
     ],
     "against": [],
     "notes": [
-      "2.73R"
+      "2.73R",
+      "2.74R"
     ],
     "related": []
   },
@@ -602,6 +605,18 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "related": [
       "2.7"
     ]
+  },
+  {
+    "id": "2.23",
+    "claim": "Mammals evolved a dedicated pathway to rejoin RNA after RNase L cuts it.",
+    "for": [],
+    "against": [
+      "6.4R"
+    ],
+    "notes": [
+      "6.4L"
+    ],
+    "related": []
   },
   {
     "id": "3",
@@ -685,7 +700,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "notes": [
       "3.4L"
     ],
-    "related": []
+    "related": [
+      "3.1"
+    ]
   },
   {
     "id": "3.5",
@@ -697,7 +714,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "notes": [
       "3.5L"
     ],
-    "related": []
+    "related": [
+      "3.1"
+    ]
   },
   {
     "id": "3.6",
@@ -709,7 +728,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "notes": [
       "3.13L"
     ],
-    "related": []
+    "related": [
+      "3.1"
+    ]
   },
   {
     "id": "3.7",
@@ -722,7 +743,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "notes": [
       "3.14L"
     ],
-    "related": []
+    "related": [
+      "3.3"
+    ]
   },
   {
     "id": "4",
@@ -732,6 +755,7 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "4.4R"
     ],
     "notes": [
+      "4.2R",
       "4.4L",
       "4.5R",
       "4.9L",
@@ -824,7 +848,6 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "claim": "The early-stop test used in lung cells can assess whether ribosomes read across the six insulin joins.",
     "for": [],
     "against": [
-      "4.2R",
       "4.19R"
     ],
     "notes": [
@@ -932,13 +955,12 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
   {
     "id": "5.5",
     "claim": "Some matches in the 84 human searches are genuine fragments crossing RNA joins.",
-    "for": [
-      "5.12L",
-      "5.14L"
-    ],
+    "for": [],
     "against": [
       "5.1R",
+      "5.12L",
       "5.12R",
+      "5.14L",
       "5.14R"
     ],
     "notes": [
@@ -965,7 +987,10 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "5.16L",
       "5.16R"
     ],
-    "related": []
+    "related": [
+      "5.4",
+      "5.5"
+    ]
   },
   {
     "id": "6",
@@ -986,19 +1011,18 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "6.2",
       "6.3",
       "6.4",
-      "6.5",
-      "6.6"
+      "6.5"
     ]
   },
   {
     "id": "6.1",
     "claim": "Human T cells can recognise unusual insulin products made by other routes.",
     "for": [
-      "6.1L",
-      "6.5L"
+      "6.1L"
     ],
     "against": [],
     "notes": [
+      "6.5L",
       "6.5R"
     ],
     "related": [
@@ -1061,18 +1085,6 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "against": [],
     "notes": [
       "6.11R"
-    ],
-    "related": []
-  },
-  {
-    "id": "6.6",
-    "claim": "Mammals evolved a dedicated pathway to rejoin RNA after RNase L cuts it.",
-    "for": [],
-    "against": [
-      "6.4R"
-    ],
-    "notes": [
-      "6.4L"
     ],
     "related": []
   }

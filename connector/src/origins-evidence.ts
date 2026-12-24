@@ -1,12 +1,15 @@
 // Read only the curated candidate data used by the website. There is no
 // draft, submission, account or queue dependency in these lookups.
 import { z } from 'zod';
+import { repeatLookup, repeatReview } from './origins-repeat';
 import { md, problem, type Answer } from './core/answer';
 import { evidence, publications } from './origins-evidence-data';
+import { canonicalClaimId, methodNumber } from '../../src/data/origins-reference';
 import { claims } from '../../src/data/origins-claims';
 import { summaries, claimNotes, evidenceHref } from '../../src/data/origins-summaries';
 
 export const originsLookupSchema = z.strictObject({
+  review: repeatLookup.optional(),
   step: z.number().int().min(1).max(6).optional().describe('ORIGINS-001 step. Omit all fields for the proposal form and six-step index.'),
   claim: z.string().max(6).regex(/^[1-6](?:\.[1-9][0-9]{0,3})?$/).optional().describe('Use alone for a complete claim, e.g. "2.1". Use "2" for findings that address the wider step.'),
   finding: z.string().max(8).regex(/^E[1-6]\.[1-9][0-9]{0,3}[ab]$/).optional().describe('Use alone for a finding and the complete claim it bears on, e.g. "E2.1a".'),
@@ -32,13 +35,19 @@ type Side = (typeof evidence)[number]['points'][number]['left'];
 const citations = (sources: Source[]) => sources.map(s => md.link(s.label,s.href)).join(' · ');
 
 export function originsEvidence(site: string, input: z.infer<typeof originsLookupSchema>): Answer {
+  if (input.review!==undefined) {
+    if (Object.entries(input).some(([key,value])=>key!=='review' && value!==undefined)) {
+      return problem('Use review on its own.', ['Keep review lookups separate from evidence requests.']);
+    }
+    return repeatReview(site,input.review);
+  }
   const pageUrl = site + '/t1d-origins';
   const claimUrl = (id:string) => pageUrl+'#'+candidate+'-claim-'+id.replace('.','-');
   const url = (step: number) => pageUrl + '#' + candidate + '-step-' + step;
   const source = ({label,href}: Source) => ({label, href: href.startsWith('#') ? pageUrl+href : href.startsWith('/') ? site+href : href});
   const {step,claim,point,finding,page,view} = input;
   const match = finding ? locationByRef.get(finding) : undefined;
-  const requestedClaim = match?.id ?? claim;
+  const requestedClaim = match?.id ?? (claim ? canonicalClaimId(claim) : undefined);
   const n = step ?? Number((requestedClaim ?? point)?.split('.')[0]);
   const entry = evidence.find(e => e.step === n);
   const invalid = () => problem('Choose an available ORIGINS-001 claim, legacy source or step.', [
@@ -84,7 +93,7 @@ export function originsEvidence(site: string, input: z.infer<typeof originsLooku
   if (view==='methods') {
     const papers = publications.map(source);
     const methodsUrl = overview.url+'-methods';
-    const methodUrls = entry.methods.map((_,i)=>methodsUrl+'-'+(i+1));
+    const methodUrls = entry.methods.map((_,i)=>methodsUrl+'-'+methodNumber(entry.step,i));
     const sections = entry.methods.map((m,i)=>[md.h(3,md.link(m.title,methodUrls[i])),m.text,md.bullets(m.items)].filter(Boolean).join('\n'));
     return {
       summary: candidate+' · '+entry.name+' · Data and methods',

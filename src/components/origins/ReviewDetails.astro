@@ -1,0 +1,103 @@
+---
+import { reviewNote } from '../../data/origins-review-notes';
+import { activeImpactSha256 } from '../../data/origins-repro-active';
+import { reviewerLabel } from '../../data/origins-reviewer-label';
+import { claims } from '../../data/origins-claims';
+import { describeMark, type QuestionAnalysis as OptionalQuestion, type ActivatedRound as OptionalRound } from '../../data/origins-optional';
+import type { QuestionAnalysis as RequiredQuestion, ActivatedRound as RequiredRound } from '../../data/origins-repro';
+import { optionalImpactSha256 } from '../../data/origins-optional-active';
+type QuestionAnalysis=OptionalQuestion|RequiredQuestion;
+type ActivatedRound=OptionalRound|RequiredRound;
+interface Props { result:QuestionAnalysis; round:ActivatedRound; base:string }
+const {result,round,base}=Astro.props;
+const {manifest}=round;
+const optional='centreCount' in result;
+const rankSha=optional?optionalImpactSha256:activeImpactSha256;
+const refs=new Map(claims.flatMap(c=>[...c.for,...c.against,...c.notes].map(f=>['E'+f.ref,f] as const)));
+function citation(id:string){
+  const source=refs.get(id);
+  if(!source)throw Error('Unknown repeat review citation '+id);
+  return {id,href:'#'+source.anchor,title:source.heading};
+}
+const stamp=(value:string)=>new Date(value).toISOString();
+const modelId=(i:number)=>base+'-model-'+(i+1);
+const runId=(i:number,r:number)=>modelId(i)+'-run-'+r;
+const numberOfRuns=result.models.reduce((n,m)=>n+m.runs.length,0);
+---
+<details class="od-explain">
+  <summary>Compare models and inspect all {numberOfRuns} reviews</summary>
+  <p class="od-meta">{optional?'“Same group” counts reviews matching the model median’s side or middle.':'“Same side” counts reviews that match the direction of that model’s median.'} “Exact” also requires the same strength. Select a review to see its reasoning and sources.</p>
+  <div class="od-review-grid">
+    {result.models.map((model,i)=><section class="od-review" id={modelId(i)} tabindex="-1" aria-labelledby={modelId(i)+'-title'}>
+      <h6 id={modelId(i)+'-title'}>{model.modelKey==='astra'&&model.modelId==='gpt-6.3-astra'?'Astra · '+model.effort+' effort':reviewerLabel(model)}</h6>
+      {<p class="od-model">Model ID · <code>{model.modelId}</code></p>}
+      <div class="od-metrics">
+        <div><span>Median</span><strong class="od-rating" data-mark={model.median}>{describeMark(model.median)}</strong></div>
+        <div><span>{optional?'Same group':'Same side'}</span><strong>{model.directionCount}/{model.runs.length}</strong></div>
+        <div><span>Exact</span><strong>{model.exactCount}/{model.runs.length}</strong></div>
+        {'centreCount' in model?<div><span>Middle</span><strong>{model.centreCount}/{model.runs.length}</strong></div>:<div><span>Forced</span><strong>{model.forcedCount}/{model.runs.length}</strong></div>}
+      </div>
+      <div class="od-repeats" aria-label="Individual reviews in run order" role="group">
+        {model.runs.map(r=><a href={'#'+runId(i,r.repeat)} data-mark={r.mark}
+          aria-label={'Run '+r.repeat+' · '+describeMark(r.mark)+('middleReason' in r?(r.middleReason?' · '+r.middleReason:''):r.forcedChoice?' · forced choice':'')}
+          title={'Run '+r.repeat+' · '+describeMark(r.mark)+('middleReason' in r?(r.middleReason?' · '+r.middleReason:''):r.forcedChoice?' · forced choice':'')}>
+          <span>{r.mark===0?'Middle':r.mark>0?'For':'Against'}</span>
+          <span class="od-strength" aria-hidden="true">{[1,2,3].map(n=><i class:list={{filled:n<=Math.abs(r.mark)}}></i>)}</span>
+        </a>)}
+      </div>
+      <p class="od-meta">Run range · {model.range[0]===model.range[1]?'All '+describeMark(model.median).toLowerCase():describeMark(model.range[1])+' to '+describeMark(model.range[0]).toLowerCase()}</p>
+      {model.runs.map(run=><details class="od-run" id={runId(i,run.repeat)} data-repeat={run.repeat}>
+        <summary>Run {run.repeat} · <span class="od-rating" data-mark={run.mark}>{describeMark(run.mark)}</span>{'middleReason' in run?(run.middleReason?' · '+run.middleReason:''):run.forcedChoice&&' · Forced choice'}</summary>
+        <div class="od-run-body">
+          <p class="od-run-summary">{run.summary}</p>
+          {[reviewNote(round.roundSha256,result.id,model.modelKey,run.repeat)].map(note=>note&&
+            <div class="od-scope"><strong>Editorial clarification</strong><p>{note.text}</p>
+              <div class="od-links">{note.refs.map(citation).map(ref=><a href={ref.href}>{ref.id}</a>)}</div>
+            </div>)}
+          
+          {[
+            {title:'Supporting evidence',body:run.support,ids:run.forRefs},
+            {title:'Counterevidence and limits',body:run.challenge,ids:run.againstRefs}
+          ].map(side=><div>
+            <strong>{side.title}</strong>
+            <p>{side.body}</p>
+            <div class="od-links">
+              {side.ids.map(citation).map(c=><a href={c.href} title={c.title} aria-label={'Evidence '+c.id+' · '+c.title}>{c.id}</a>)}
+            </div>
+          </div>)}
+          <strong>What mattered most</strong>
+          <p>{run.weight}</p>
+          <strong>Uncertainty</strong>
+          <p class="od-uncertainty">{run.uncertainty}</p>
+          <p class="od-meta"><time datetime={stamp(run.reviewedAt)}>{stamp(run.reviewedAt)}</time> · Blind review</p>
+          <p class="od-meta">Run ID · <code>{run.runId}</code></p>
+          <button type="button" class="og-mode" data-copy={runId(i,run.repeat)} hidden>Copy link to run {run.repeat}</button>
+        </div>
+      </details>)}
+      <details class="od-model-record">
+        <summary>Model and settings</summary>
+        <dl>
+          <dt>Model ID</dt><dd>{model.modelId}</dd>
+          <dt>Effort</dt><dd>{model.effort}</dd>
+          <dt>Settings SHA-256</dt><dd><code>{model.settingsSha256}</code></dd>
+        </dl>
+      </details>
+    </section>)}
+  </div>
+  <details class="od-record">
+    <summary>Review method and frozen inputs</summary>
+    <p>Each model reviewed this question in {manifest.repeats} separate blind runs with the same evidence, instructions and settings. {optional?'Each reviewer could choose a side and strength, or the middle with a reason. A middle median requires at least one middle vote.':'Every run chose a side and a strength.'} We take the middle rating for each model, then the middle of those ratings, giving each model equal weight. If the two middle ratings differ, the chart shows both.</p>
+    <p>Each overall review used the entire evidence record without access to step scores. Repeated agreement measures the consistency of these judgements. It cannot establish how often the proposed mechanism occurs or whether a study has been replicated.</p>
+    <dl>
+      <dt>Round</dt><dd>{manifest.roundId}</dd>
+      <dt>Evidence version</dt><dd>{round.evidenceVersion}</dd>
+      <dt>Results SHA-256</dt><dd><code>{round.roundSha256}</code></dd>
+      {rankSha&&<><dt>Rankings SHA-256</dt><dd><code>{rankSha}</code></dd></>}
+      <dt>Frozen at</dt><dd><time datetime={stamp(manifest.frozenAt)}>{stamp(manifest.frozenAt)}</time></dd>
+      {[
+        ['Evidence',manifest.evidenceSha256],['Questions',manifest.questionsSha256],
+        ['Instructions',manifest.promptSha256],['Scoring rules',manifest.rubricSha256]
+      ].map(([name,digest])=><><dt>{name} SHA-256</dt><dd><code>{digest}</code></dd></>)}
+    </dl>
+  </details>
+</details>

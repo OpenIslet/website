@@ -1,0 +1,42 @@
+---
+import { describeMark, type Mark, type QuestionAnalysis as Optional } from '../../data/origins-optional';
+import type { QuestionAnalysis as Required } from '../../data/origins-repro';
+import MiddleCounts from './MiddleCounts.astro';
+type QuestionAnalysis=Required|Optional;
+interface Props { result:QuestionAnalysis }
+const {result}=Astro.props;
+const {middle,range,models}=result;
+const optional='centreCount' in result;
+const runs=models.reduce((n,m)=>n+m.runs.length,0);
+const ticks:Mark[]=optional?[3,2,1,0,-1,-2,-3]:[3,2,1,-1,-2,-3];
+const position=(mark:Mark)=>(3-mark)*100/6;
+const [low,high]=range;
+const grouped=middle.length===1;
+const direction=grouped?(middle[0]===0?'middle':middle[0]>0?'for':'against'):'split';
+const positive=models.reduce((n,m)=>n+m.forCount,0);
+const negative=models.reduce((n,m)=>n+m.againstCount,0);
+const agreementText=positive&&negative?positive+' for · '+negative+' against':
+  runs+' of '+runs+(positive?' for':' against');
+const reasons=optional?[...new Set(result.models.flatMap(m=>m.runs).filter(r=>r.mark===0).map(r=>r.middleReason))]:[];
+const centreLabel=reasons.length===1?(reasons[0]==='unresolved'?'Unresolved':'Balanced'):'Middle';
+const varied=high!==low;
+const spanLabel=varied?'Run range from '+describeMark(high).toLowerCase()+' to '+describeMark(low).toLowerCase():'All runs gave the same rating';
+---
+<div class="od-plot">
+  <div class="od-line" data-direction={direction} data-mark={middle.join(',')} data-reviews={models.length} data-runs={runs}>
+    <div aria-hidden="true" title={spanLabel}>
+      <div class="od-scale"><span>For</span><span>Against</span></div>
+      <div class="od-track" data-range={range.join(',')}>
+        {varied && <span class="od-range" style={'left:'+position(high)+'%;width:'+((high-low)*100/6)+'%'}></span>}
+        {ticks.map(n=><span data-tick={n} style={'left:'+position(n)+'%'} class:list={['od-notch',{'od-dot':middle.includes(n)}]}></span>)}
+      </div>
+    </div>
+    <div class="od-direction">
+      <span class="og-visually-hidden">{grouped?'Median judgement':'Model medians'} · </span>
+      {middle.map((mark,i)=><span class="od-label" data-mark={mark}>{i>0&&<span class="og-visually-hidden"> and </span>}{mark===0?centreLabel:describeMark(mark)}</span>)}
+      {optional?<MiddleCounts result={result}/>:<Fragment>{result.agreement==="opposed"&&<small>Models · {result.forCount} for · {result.againstCount} against</small>}<small>{result.agreement==="opposed"?"Reviews · ":""}{agreementText}</small>
+      <small class="od-forced">{result.forcedCount} of {runs} forced</small></Fragment>}
+      <span class="og-visually-hidden">{spanLabel}</span>
+    </div>
+  </div>
+</div>

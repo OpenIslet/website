@@ -1,18 +1,21 @@
 ---
 import { discussionOpen } from '../../data/site';
 import { originsTarget } from '../../data/origins-reference';
-import type { Finding } from '../../data/origins-claims';
+import { previousPointAnchors, type Finding } from '../../data/origins-claims';
+import type { ImpactRow } from '../../data/origins-impact';
+import ImpactRank from './ImpactRank.astro';
 import Inline from './Inline.astro';
-interface Props { item:Finding; claim:string; companion?:Finding }
-const {item,claim,companion}=Astro.props;
+interface Props { item:Finding; claim:string; companion?:Finding; rank?:{row:ImpactRow;order:number;total:number} }
+const {item,claim,companion,rank}=Astro.props;
 const label='E'+item.ref;
 const kind=({Limit:'Limitation',Untested:'Missing test',Context:'Context',For:'For',Against:'Against'})[item.position];
 const locator='ORIGINS-001 · '+label+' · '+kind+' · Claim '+claim+' · '+item.heading;
 if (originsTarget(locator)!==item.anchor || locator.length>160) throw Error('Check citation locator '+locator);
 ---
-<div class="og-finding">
+<div class="og-finding" data-impact-order={rank?.order}>
   <div class="og-point" id={item.anchor} data-position={item.position} tabindex="-1">
     <span id={item.original} class="oc-alias" aria-hidden="true"></span>
+    {previousPointAnchors[item.ref] && <span id={previousPointAnchors[item.ref]} aria-hidden="true" hidden></span>}
     <span class="og-ref-fallback">{label}</span>
     <button class="og-ref" type="button" data-copy={item.anchor} hidden
       aria-label={'Copy link to '+label+' · '+kind} title={'Copy link to '+label}>{label}</button>
@@ -22,6 +25,7 @@ if (originsTarget(locator)!==item.anchor || locator.length>160) throw Error('Che
     {discussionOpen && <button type="button" class="og-comment" data-discuss-step={locator}
       aria-label={'Discuss '+label+' · '+item.heading}>Discuss</button>}
   </div>
+  {rank && <ImpactRank row={rank.row} total={rank.total}/>}
   <p class="og-short">{item.text}</p>
   {item.full && <p class="og-full og-exact"><Inline text={item.full}/></p>}
   <ul class="og-source-list" aria-label={'Sources for '+label}>

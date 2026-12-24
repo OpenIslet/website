@@ -114,6 +114,8 @@ const suggestion = /^https:\/\/github\.com\/[a-zA-Z0-9-]+\/[a-zA-Z0-9_.-]+\/disc
 function validSource({label,href}:Source) {
   if (!visibleText(label) || !visibleText(href) || /[\\\s<>"]/.test(href)) return false;
   if (/^\/research\/[a-z0-9-]+(?:#[a-z0-9-]+)?$/.test(href)) return true;
+  // Only the cited SQUINT dataset snapshot is in scope on this host.
+  if (href==='https://huggingface.co/datasets/sergeilkp/squint-toga2/tree/b8fc82e9c9582ddede15e9fa80d1e77f42f36478') return true;
   if (!href.startsWith('https://')) return false;
   try {
     const u=new URL(href);
@@ -139,7 +141,7 @@ export function validateOrigins(entries: readonly Candidate[] = candidates, prev
       const error = () => new Error('Check the evidence and sources for step ' + (index + 1));
       if (step.step!==index+1 || ![step.label, step.name, step.status, step.question, step.answer,
           step.summary, step.shortQuestion, step.review, step.basis, step.gap, step.reuse].every(visibleText) ||
-          step.points.length!==[5,6,5,4,3,4][index] || step.methods.length!==[4,4,4,4,3,4][index]) throw error();
+          step.points.length!==[5,6,5,4,3,4][index] || step.methods.length!==[4,5,4,4,3,3][index]) throw error();
       const ids=new Set<number>();
       for (const pair of step.points) {
         if (!Number.isSafeInteger(pair.point) || pair.point<1 || pair.point>step.points.length ||

@@ -1,0 +1,26 @@
+---
+import type { ActivatedRound } from '../../data/origins-repro';
+import { sensitivity, sensitivityText } from '../../data/origins-sensitivity';
+interface Props { round:ActivatedRound }
+const {round}=Astro.props;
+const models=round.manifest.models;
+const rows=round.questions.map(q=>({question:q,check:sensitivity(q)}));
+---
+<details id="choice-check" class="oc-sensitivity">
+  <summary>What remains if we set forced choices aside?</summary>
+  <p>Each review had to choose a side. Reviewers flagged a forced choice when the evidence was tied or very sparse. The chart keeps all reviews. This additional check shows only the directions reviewers chose without a tie-break.</p>
+  <p>Models may use that flag differently. If only one model remains, the two models can no longer be compared. The counts below describe the original reviews. Allowing a middle rating asks a different question. The separate round includes fresh reviews of all the evidence.</p>
+  <div class="ocs-grid" style={'--columns:'+models.length}>
+    <div class="ocs-head" aria-hidden="true">
+      <span>Question</span>{models.map(m=><span>{m.reviewer}</span>)}<span>Reviews left</span>
+    </div>
+    {rows.map(({question:q,check:c})=><div class="ocs-row" data-question={q.id}>
+      <a href={'#'+round.manifest.candidateId+(q.id==='overall'?'-overall':'-claim-'+q.id.slice(5)+'-review')}>{q.id==='overall'?'Overall':'Step '+q.id.slice(5)}</a>
+      {c.by_model.map(m=><div data-key={m.key} data-kept={m.remaining}>
+        <span class="ocs-name">{m.reviewer}</span>
+        <strong class:list={{'ocs-for':m.for>0&&!m.against,'ocs-against':m.against>0&&!m.for}}>{sensitivityText(m)}</strong>
+      </div>)}
+      <div><span class="ocs-name">Reviews left</span><strong>{c.remaining} of {c.of}</strong>{c.models_remaining===1&&models.length>1&&<small>One model only</small>}</div>
+    </div>)}
+  </div>
+</details>

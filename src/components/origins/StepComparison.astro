@@ -1,0 +1,59 @@
+---
+import type { ActivatedRound as RequiredRound } from '../../data/origins-repro';
+import type { ActivatedRound as OptionalRound } from '../../data/origins-optional';
+type ActivatedRound=RequiredRound|OptionalRound;
+import ChoiceCheck from './ChoiceCheck.astro';
+import OverallReview from './OverallReview.astro';
+import DirectionLine from './DirectionLine.astro';
+import ReviewSwitch from './ReviewSwitch.astro';
+interface Props { title:string; round:ActivatedRound; paired?:boolean }
+const {title,round,paired}=Astro.props;
+const optional=round.manifest.version==='origins-optional-middle-v1';
+const {models,repeats,candidateId}=round.manifest;
+const steps=round.questions.filter(q=>q.id!=='overall');
+const all=round.questions.flatMap(q=>q.models.flatMap(m=>m.runs));
+const centre=all.filter(r=>r.mark===0);
+const unresolved=centre.filter(r=>'middleReason' in r&&r.middleReason==='unresolved').length;
+
+const sameRating=steps.filter(q=>q.agreement==='exact').length;
+---
+<details open={paired} id="step-assessments" class="od-all" data-review-round={round.manifest.roundId}>
+  <summary>Compare all six steps and the overall judgement</summary>
+  <div class="od-compare">
+    <div class="od-heading">
+      <h4>Which way does the evidence lean?</h4>
+      <span>{models.length} models · {repeats} blind reviews per model for each question</span>
+    </div>
+    {paired&&<ReviewSwitch optional={optional} target="step-assessments"/>}
+    {paired&&optional&&<noscript><p class="od-meta">You are reading Middle allowed. Enable JavaScript to switch to Direction required.</p></noscript>}
+    {optional?<p><strong>{centre.length} of {all.length} reviews chose the middle.</strong> {unresolved===centre.length&&centre.length>0?'All of them judged the question unresolved. None found the evidence evenly balanced.':unresolved+' were unresolved and '+(centre.length-unresolved)+' were balanced.'}</p>:
+      <p><strong>Every review had to choose a side.</strong> {all.filter(r=>'forcedChoice' in r&&r.forcedChoice).length} of {all.length} reviews needed a tie-break.</p>}
+    {paired&&<p class="od-meta">Both rounds used the same evidence and questions. Fresh reviewers can differ even under the same rules. Switch rounds to compare the ratings and impact rankings.</p>}
+    <div class="od-legend">
+      <span><i class="od-key-dot" aria-hidden="true"></i>Model median{optional&&" · ◆ Middle"}</span>
+      <span><i class="od-key-range" aria-hidden="true"></i>Range of individual ratings</span>
+      <details class="od-key">
+        <summary>How to read the chart</summary>
+        <p>Each model supplied five blind reviews per question. The two medians match exactly on {sameRating} of {steps.length} steps. Reviewers judged the overall question separately.</p>
+        {optional&&<p><strong>Unresolved</strong> means the observations could not distinguish the explanations. <strong>Balanced</strong> means informative evidence on both sides carried similar weight. A middle choice leaves the question open.</p>}
+        <p>The three ticks on each side mean slight, moderate and strong, moving out from the centre.</p>
+        <p>We use the middle of each model’s five ratings. One marker means the medians match. Two markers show where they differ. The line covers the full range of ratings across both models. It measures variation between reviews of the same evidence and has no statistical confidence level.</p>
+      </details>
+    </div>
+    <div class="od-table">
+      {steps.map(result=>{
+        const n=Number(result.id.slice(5));
+        return <div class="od-result">
+          <a href={'#'+candidateId+'-claim-'+n+'-review'}>
+            <span class="od-num">{n}</span>
+            <span>{result.text}{n===4&&<small>Lung-cell evidence only</small>}{n===3&&<small>Optional branch</small>}</span>
+          </a>
+          <DirectionLine result={result}/>
+        </div>;
+      })}
+    </div>
+    <OverallReview paired={paired} title={title} round={round}/>
+    {!optional&&<ChoiceCheck round={round as RequiredRound}/>}
+    <p class="od-meta">Select a step to check the reviews and cited findings. Agreement measures consistency on the same evidence. It cannot establish independent replication.</p>
+  </div>
+</details>

@@ -1,3 +1,8 @@
+import { optionalRound } from '../src/data/origins-optional-active.ts';
+import { activeRound } from '../src/data/origins-repro-active.ts';
+import { selectRound } from '../src/data/origins-repro.ts';
+import { dossier, publications } from '../src/data/origins-dossier.ts';
+import { mappedSyntheticRound, syntheticRelease, testDisplayRelease } from './fixtures/origins-repro.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
@@ -15,6 +20,21 @@ import { originsTarget } from '../src/data/origins-reference.ts';
 import { candidates, originsPreview, validateOrigins } from '../src/data/origins.ts';
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const fixtureFor = round => testDisplayRelease({dossier,publications,claims,claimNotes},round);
+// Give the second synthetic round its own ID and seven-point ballot schema.
+// A comparison is valid only for matching questions, evidence and models.
+function asOptional(round) {
+  const copy=structuredClone(round);
+  copy.manifest.version='origins-optional-middle-v1';
+  copy.manifest.roundId='synthetic-middle';
+  for(const r of copy.runs){
+    r.roundId=copy.manifest.roundId;
+    delete r.forcedChoice;
+    r.middleReason=null;
+  }
+  return copy;
+}
+
 const portal = 'src/pages/[origins].astro';
 const board = 'src/pages/t1d-origins/[board].astro';
 const revision = {
@@ -26,7 +46,7 @@ const entry = {...candidates[0], proposer:'Example team', revisions:[revision]};
 
 // Render just this page in memory. Keep the real site flags and page behaviour,
 // replacing surrounding components and editorial text with inert fixtures.
-async function isolatedPage({ live = false, open = true, preview = true, candidate = entry, filename = portal } = {}) {
+async function isolatedPage({ live = false, open = true, preview = true, candidate = entry, filename = portal, fixture, optionalFixture = null } = {}) {
   function compile(source) {
     const { code, diagnostics } = transform(source, {filename, internalURL:'@astrojs/runtime/server', resolvePath:s=>s});
     assert.deepEqual(diagnostics, []);
@@ -38,11 +58,20 @@ async function isolatedPage({ live = false, open = true, preview = true, candida
     define:{'import.meta.env':JSON.stringify({PUBLIC_INDEXABLE:String(live),PUBLIC_DISCUSSION_OPEN:String(open)})},
     plugins:[{ name:'isolated-origins', setup(builder) {
       builder.onResolve({filter:/^@astrojs\/runtime\/server$/},({path})=>({path:import.meta.resolve(path),external:true}));
+      // Synthetic ballots enter this in-memory render only. The real page has
+      // no flags, query parameters or production fallback to the fixture.
+      if(fixture!==undefined) builder.onLoad({filter:/\/data\/origins-(?:repro|optional)-active\.ts$/},({path})=>({
+        loader:'ts',
+        contents:readFileSync(path,'utf8').replace(
+          /,\s*approvedRelease\s*\);/,
+          ()=>','+JSON.stringify(path.endsWith('optional-active.ts') ? optionalFixture : fixture)+');'
+        )
+      }));
       // Exercise the editorial components and their real discussion flags in isolation too.
       builder.onLoad({filter:/\/components\/origins\/[^/]+\.astro$/,namespace:'file'},
         ({path})=>({contents:compile(readFileSync(path,'utf8'))}));
       builder.onResolve({filter:/\.astro$|\.css$|\/data\/research$/},({path})=>{
-        if (/\/(?:Claims|Finding|EvidenceNotes|Inline|StepSummary)\.astro$/.test(path)) return;
+        if (/\/(?:Claims|Finding|ImpactRank|EvidenceNotes|Inline|StepSummary|StepReview|StepComparison|ReviewSwitch|MiddleCounts|ChoiceCheck|OverallReview|DirectionLine|ReviewDetails)\.astro$/.test(path)) return;
         return {path, namespace:'fixture'};
       });
       builder.onLoad({filter:/.*/,namespace:'fixture'},({path})=>{
@@ -160,14 +189,15 @@ test('the founding candidate credits the same GitHub handle and Founder label as
 
 test('every step distinguishes the observation from a challenge or open question and credits both',async()=>{
   const html=await (await isolatedPage({preview:false})).render();
-  const doc=parse(html);
-  assert.equal(all(doc,'details.oc-claim').length,61);
-  assert.equal(all(doc,'.og-finding').length,314);
-  assert.equal((html.match(/data-discuss-kind="issue"/g)??[]).length,6);
+  for(const doc of reviewPanels(parse(html))){
+    assert.equal(all(doc,'details.oc-claim').length,61);
+    assert.equal(all(doc,'.og-finding').length,314);
+    assert.equal(all(doc,'[data-discuss-kind="issue"]').length,6);
+    assert.equal(all(doc,'.og-exact').length,51);
+    assert.equal(all(doc,'.og-weigh').length,6);
+    assert.equal(all(doc,'[data-wording]').length,6);
+  }
   assert.doesNotMatch(html,/Post-Pond Stress Test|No revisions published\.|searched beta-cell datasets lacked/);
-  assert.equal((html.match(/class="og-exact"|class="og-full og-exact"/g)??[]).length,51);
-  assert.equal((html.match(/class="og-weigh"/g)??[]).length,6);
-  assert.equal((html.match(/data-wording /g)??[]).length,6);
   for (const change of [
     step=>step.points.pop(),
     step=>step.points[0].right.sources.length=0,
@@ -210,7 +240,7 @@ test('each original observation has one claim, its original text and sources, an
       add(p.point,'R',p.right);
     }
     const topics=findingsByStep[i];
-    assert.equal(topics.length,[6,16,4,6,5,4][i]);
+    assert.equal(topics.length,[6,17,4,6,5,4][i]);
     for(const topic of topics){
       assert.ok(topic.title.trim() && topic.rows.length);
       for(const row of topic.rows){
@@ -231,14 +261,14 @@ test('each original observation has one claim, its original text and sources, an
     // The record number follows the original source even when its claim moves to another step.
     const rows=claims.flatMap(allFindings).filter(row=>row.key.startsWith(step.step+'.'));
     assert.equal(rows.length,[36,152,30,40,32,24][i]);
-    assert.equal(rows.flatMap(r=>r.sources).length,[75,271,56,69,73,67][i]);
+    assert.equal(rows.flatMap(r=>r.sources).length,[110,333,94,116,115,110][i]);
     const primary=rows.filter(row=>Number(row.key.slice(2,-1))<=step.points.length);
     assert.equal(primary.length,[10,12,10,8,6,8][i]);
-    assert.equal(primary.flatMap(r=>r.sources).length,[35,41,22,25,29,36][i]);
+    assert.equal(primary.flatMap(r=>r.sources).length,[56,61,38,43,49,63][i]);
     assert.equal(primary.filter(r=>r.full).length,[10,12,8,8,6,7][i]);
   }
   assert.equal(records.size,314);
-  assert.deepEqual(kinds.map(kind=>claims.flatMap(c=>c[kind]).length),[100,38,176]);
+  assert.deepEqual(kinds.map(kind=>claims.flatMap(c=>c[kind]).length),[88,37,189]);
   const ids=new Set(claims.map(c=>c.id));
   assert.equal(ids.size,61);
   assert.deepEqual(claims.map(c=>c.id),claimIndex.map(c=>c.id));
@@ -256,7 +286,7 @@ test('each original observation has one claim, its original text and sources, an
         const {position:previous,...source}=records.get(key);
         records.delete(key);
         assert.deepEqual(record,source,key);
-        const note=['Limit','Untested'].includes(previous)?previous:'Context';
+        const note=["1.16b","3.1b","3.12b","5.3a","5.13a","5.13b","6.3b","6.9b","6.12b"].includes(ref)?'Limit':['Limit','Untested'].includes(previous)?previous:'Context';
         assert.equal(position,kind==='for'?'For':kind==='against'?'Against':note,key);
         assert.equal(ref,key.slice(0,-1)+(key.endsWith('L')?'a':'b'));
         assert.equal(anchor,'ORIGINS-001-finding-'+ref.replace('.','-'));
@@ -285,6 +315,28 @@ function one(node,selector){
   return matches[0];
 }
 
+// ultrahtml traverses inert template contents. Check each switch state in
+// isolation so duplicated anchors across states cannot mask a missing target.
+function reviewPanels(doc){
+  const primary=one(doc,'div[data-review-panel="optional"]');
+  const alternate=one(doc,'template[data-review-panel="required"]');
+  assert.equal(all(doc,'[data-review-panel]').length,2);
+  for(const panel of [primary,alternate]){
+    const ids=all(panel,'[id]').map(node=>node.attributes.id);
+    assert.equal(new Set(ids).size,ids.length);
+    assert.equal(all(panel,'.orr-switch').length,8);
+    for(const nav of all(panel,'.orr-switch')){
+      const links=all(nav,'a');
+      assert.deepEqual(links.map(text),['Middle allowed','Direction required']);
+      const fragment=links[0].attributes.href.split('#')[1];
+      assert.ok(ids.includes(fragment));
+      assert.deepEqual(links.map(a=>a.attributes.href),['?round=optional#'+fragment,'?round=required#'+fragment]);
+      assert.equal(one(nav,'a[aria-current="page"]'),links[panel===primary?0:1]);
+    }
+  }
+  return [primary,alternate];
+}
+
 function checkFinding(node,finding){
   const {ref,full,sources}=finding;
   assert.equal(text(one(node,'p.og-short')),plain(finding.text),ref);
@@ -303,8 +355,21 @@ test('rendered claims retain the exact findings, sources, scope notes and method
 },()=>{
   const html=read('dist/t1d-origins/index.html');
   assert.match(html,/An inconclusive result would leave the question open/);
-  const doc=parse(html);
-  checkHumanEvidence(doc);
+  const panels=reviewPanels(parse(html));
+  for(const [index,round] of [optionalRound,activeRound].entries()){
+    assert.ok(round);
+    checkHumanEvidence(panels[index],round);
+    checkRenderedSteps(panels[index]);
+  }
+  for (const [,path,anchor] of html.matchAll(/href="(\/research\/[^"#]+)#([^"]+)"/g)){
+    assert.ok(read('dist'+path+'/index.html').includes('id="'+anchor+'"'),path+'#'+anchor);
+  }
+  assert.match(html,/Pond Critique §3/);
+  assert.match(html,/Pond Critique §5/);
+  for(const value of ['12.22×','23.50×','10.33×','1.93×','2.79%','2.77%','782.5×','199 of 241','84 searches','63 distinct','10.5281/zenodo.25509820']) assert.ok(html.includes(value),value);
+});
+
+function checkRenderedSteps(doc){
   const steps=all(doc,'.og-step');
   assert.equal(steps.length,6);
   for(const [i,section] of steps.entries()) {
@@ -325,7 +390,9 @@ test('rendered claims retain the exact findings, sources, scope notes and method
       assert.deepEqual(all(part,'p').map(text),m.text?[inline(m.text)]:[]);
       assert.deepEqual(all(part,'li').map(text),m.items.map(inline));
     }
-    const groups=byStep(i);
+    const scoped=byStep(i);
+    const groups=[...scoped.filter(c=>c.id.includes('.')),scoped.find(c=>c.id===String(i+1))];
+    assert.equal(one(section,'.oc-whole-link').attributes.href,'#'+claimId(String(i+1)));
     const rendered=all(section,'details.oc-claim');
     assert.deepEqual(rendered.map(el=>el.attributes.id),groups.map(c=>claimId(c.id)));
     assert.equal(all(section,'.og-finding').length,groups.flatMap(allFindings).length);
@@ -333,26 +400,25 @@ test('rendered claims retain the exact findings, sources, scope notes and method
       const claim=rendered[j];
       const summary=one(claim,'summary');
       assert.ok(text(summary).includes(c.claim),c.id);
-      const tally=one(summary,'.oc-tally').children.filter(el=>el.name==='span').map(text);
-      assert.deepEqual(tally,kinds.map(kind=>kind[0].toUpperCase()+kind.slice(1)+' '+(c[kind].length || 'None listed')),c.id);
+      if(c.id.includes('.')){
+        const tally=one(summary,'.oc-tally').children.filter(el=>el.name==='span').map(text);
+        assert.deepEqual(tally,kinds.map(kind=>kind[0].toUpperCase()+kind.slice(1)+' '+(c[kind].length || 'None listed')),c.id);
+      }else{
+        assert.deepEqual(all(summary,'.oc-wide-counts span').map(text),kinds.filter(k=>c[k].length)
+          .map(k=>c[k].length+' '+(k==='notes'&&c[k].length===1?'note':k)),c.id);
+      }
       const related=c.id.includes('.')?[String(step.step),...c.related]:c.related;
       assert.deepEqual(all(one(claim,'.oc-links'),'a').map(a=>a.attributes.href),related.map(id=>'#'+claimId(id)),c.id);
       for(const kind of kinds){
         const regions=all(claim,kind==='notes'?'.oc-notes':'.oc-side[data-kind="'+kind+'"]');
-        assert.equal(regions.length,kind==='notes'&&!c.notes.length?0:1,c.id+' '+kind);
+        assert.equal(regions.length,Number(kind==='notes'?c.notes.length>0:c.for.length+c.against.length>0),c.id+' '+kind);
         const findings=regions.flatMap(side=>all(side,'.og-finding'));
         assert.equal(findings.length,c[kind].length,c.id+' '+kind);
         for(const [n,finding] of c[kind].entries()) checkFinding(findings[n],finding);
       }
     }
   }
-  for (const [,path,anchor] of html.matchAll(/href="(\/research\/[^"#]+)#([^"]+)"/g)){
-    assert.ok(read('dist'+path+'/index.html').includes('id="'+anchor+'"'),path+'#'+anchor);
-  }
-  assert.match(html,/Pond Critique §§3–4/);
-  assert.match(html,/Pond Critique §5/);
-  for(const value of ['12.22×','23.50×','10.33×','1.93×','2.79%','2.77%','782.5×','199 of 241','84 searches','63 distinct','10.5281/zenodo.25509820']) assert.ok(html.includes(value),value);
-});
+}
 
 test('claims and evidence links round-trip from public comments, including every original point alias', {
   skip: !process.env.CI_REQUIRE_DIST && !existsSync(new URL('../dist/t1d-origins/index.html',import.meta.url))
@@ -369,12 +435,12 @@ test('claims and evidence links round-trip from public comments, including every
   if (process.env.PUBLIC_DISCUSSION_OPEN!==undefined) {
     assert.equal(hasDiscussion,process.env.PUBLIC_DISCUSSION_OPEN==='true');
   }
-  checkReferenceLinks(built,hasDiscussion);
+  for(const panel of reviewPanels(built)) checkReferenceLinks(panel,hasDiscussion);
   // The static build can run with discussions disabled. Exercise both versions
   // in every CI job, including every public comment locator in the open one.
   for (const open of [false,true]) {
     const page=await isolatedPage({live:true,preview:false,open});
-    checkReferenceLinks(parse(await page.render()),open);
+    for(const panel of reviewPanels(parse(await page.render()))) checkReferenceLinks(panel,open);
   }
 });
 
@@ -414,16 +480,58 @@ function checkReferenceLinks(doc,open){
   }
 }
 
-function checkHumanEvidence(doc){
-  const panel=one(doc,'#evidence');
+function checkApprovedReview(panel,round){
+  assert.ok(round.manifest.models.length>=2);
+  const overview=one(panel,'#step-assessments');
+  assert.equal(overview.attributes['data-review-round'],round.manifest.roundId);
+  assert.equal(all(panel,'.od-judgements').length,6);
+  assert.equal(all(panel,'.od-line').length,13);
+  assert.equal(all(panel,'.od-run').length,round.manifest.models.length*7*5);
+  for(const [i,q] of round.questions.entries()){
+    const section=one(panel,q.id==='overall'?'#ORIGINS-001-overall':'#ORIGINS-001-claim-'+(i+1)+'-review');
+    const line=one(section,'.od-line');
+    assert.equal(line.attributes['data-mark'],q.middle.join(','));
+    assert.equal(one(line,'.od-track').attributes['data-range'],q.range.join(','));
+    if('centreCount' in q){
+      const runs=q.models.flatMap(m=>m.runs);
+      assert.deepEqual(all(line,'.orr-reasons span').map(text),[
+        runs.filter(r=>r.mark>0).length+' for',q.centreCount+' middle',runs.filter(r=>r.mark<0).length+' against'
+      ]);
+      assert.equal(all(line,'.od-forced').length,0);
+      assert.deepEqual(all(line,'.od-notch').map(n=>n.attributes['data-tick']),['3','2','1','0','-1','-2','-3']);
+    }else{
+      assert.equal(text(one(line,'.od-forced')),q.forcedCount+' of '+(q.models.length*5)+' forced');
+      assert.equal(all(line,'.orr-reasons').length,0);
+    }
+    const pins=text(one(section,'.od-record'));
+    assert.ok(pins.includes(round.roundSha256) && pins.includes(round.manifest.evidenceSha256));
+    const models=all(section,'.od-review');
+    assert.equal(models.length,q.models.length);
+    for(const [j,model] of q.models.entries()){
+      const card=models[j];
+      assert.ok(text(card).includes(model.modelId));
+      assert.ok(text(card).includes(model.settingsSha256));
+      assert.deepEqual(all(card,'.od-run .od-rating').map(el=>Number(el.attributes['data-mark'])),model.runs.map(r=>r.mark));
+      assert.deepEqual(all(card,'.od-run-summary').map(text),model.runs.map(r=>plain(r.summary)));
+    }
+  }
+}
+
+function checkWithheldReview(doc,panel){
   // Removing the scores must also remove the hidden controls, scores in attributes
   // and links to retired assessments. A display:none rule would still leak them.
   for (const selector of ['[data-ai-toggle]','[data-hide-ai]','[data-grade]','.oc-ai','.oc-reason',
     '.oc-grade','.oc-assessor','.oc-plot','.od-judgements','.od-all','.od-review','.od-plot',
-    '#step-assessments','#ORIGINS-001-overall']) {
+    '#step-assessments','#ORIGINS-001-overall','#choice-check','[data-impact-id]','[data-impact-sort]']) {
     assert.equal(all(doc,selector).length,0,selector);
   }
   assert.doesNotMatch(text(panel),/\b(?:AI|D1|D2)\b|judgements?|forced choice|models? agree|(?:slightly|moderately|strongly) (?:for|against)|no lean/i);
+}
+
+function checkHumanEvidence(doc,round=null){
+  const panel=one(doc,'#evidence');
+  if(round) checkApprovedReview(panel,round);
+  else checkWithheldReview(doc,panel);
   const ids=new Set(all(panel,'[id]').map(el=>el.attributes.id));
   for (const a of all(panel,'a')) {
     const href=decode(a.attributes.href);
@@ -465,7 +573,8 @@ function checkHumanEvidence(doc){
   assert.match(text(one(timed,'.oc-side[data-kind="against"] #ORIGINS-001-finding-2-38b')),/48 hours/);
   const matchClaim=one(panel,'#ORIGINS-001-claim-5-5');
   for(const number of [12,14]){
-    one(matchClaim,'.oc-side[data-kind="for"] #ORIGINS-001-finding-5-'+number+'a');
+    assert.equal(all(matchClaim,'.oc-side[data-kind="for"] .og-finding').length,0);
+    one(matchClaim,'.oc-side[data-kind="against"] #ORIGINS-001-finding-5-'+number+'a');
     one(matchClaim,'.oc-side[data-kind="against"] #ORIGINS-001-finding-5-'+number+'b');
   }
   for (const c of claims) {
@@ -473,6 +582,11 @@ function checkHumanEvidence(doc){
     const explanations=all(group,'.oc-explain');
     assert.deepEqual(explanations.map(text),note?[plain(note.text)]:[],c.id);
     if (note) assert.deepEqual(all(explanations[0],'a').map(a=>decode(a.attributes.href)),note.refs.map(r=>r.href),c.id);
+    if(!c.for.length&&!c.against.length){
+      assert.ok(c.notes.length>0);
+      assert.equal(all(group,'.oc-compare,.oc-side').length,0,c.id+' shows only notes');
+      continue;
+    }
     for (const kind of ['for','against']) {
       const side=one(group,'.oc-side[data-kind="'+kind+'"]');
       assert.equal(all(side,'.og-finding').length,c[kind].length,c.id+' '+kind);
@@ -483,10 +597,213 @@ function checkHumanEvidence(doc){
 
 test('human evidence includes all sources, scope and open questions without any judgement controls',async()=>{
   for(const open of [true,false]){
-    const html=await (await isolatedPage({live:true,preview:false,open})).render();
+    const html=await (await isolatedPage({live:true,preview:false,open,fixture:null})).render();
     const doc=parse(html);
     checkHumanEvidence(doc);
     assert.equal(all(doc,'.og-step-actions [data-discuss-kind="issue"]').length,open?6:0);
     assert.equal(all(doc,'.oc-actions [data-discuss-step]').length,open?61:0);
   }
+});
+
+test('the page withholds every assessment for unapproved, incomplete and stale rounds',async()=>{
+  const draft=mappedSyntheticRound(claims);
+  const incomplete=structuredClone(draft);
+  incomplete.runs.pop();
+  const stale=structuredClone(draft);
+  stale.manifest.questions[5].text='Earlier synthetic question';
+  const single=structuredClone(draft);
+  single.manifest.models.pop();
+  single.runs=single.runs.filter(run=>run.modelKey===single.manifest.models[0].modelKey);
+  const changed=structuredClone(claims);
+  const sample=changed.find(c=>c.for.length).for[0];
+  sample.text='Superseded synthetic wording';
+  const required=fixtureFor(draft);
+  const optional=fixtureFor(asOptional(draft));
+  for(const primary of [true,false]){
+    const generate=round=>primary?asOptional(round):round;
+    const submitted=primary?optional:required;
+    for(const invalid of [
+      {...submitted,release_authorized:false},
+      {...submitted,impactBytes:undefined},
+      {...submitted,impactSha256:'0'.repeat(64)},
+      {...submitted,impactBytes:submitted.impactBytes+' '},
+      {...submitted,mode:'judgements-only'},
+      {...submitted,roundJson:submitted.roundJson.replace('Synthetic finding','Synthetic edit')},
+      {...submitted,roundSha256:'0'.repeat(64)},
+      fixtureFor(generate(single)),
+      fixtureFor(generate(incomplete)),
+      fixtureFor(generate(stale)),
+      {...syntheticRelease({dossier,publications,claims:changed,claimNotes},generate(draft)),mode:'judgements-only'}
+    ]){
+      const args=primary?{fixture:required,optionalFixture:invalid}:{fixture:invalid,optionalFixture:optional};
+      const html=await (await isolatedPage(args)).render();
+      assert.doesNotMatch(html,/template data-review-panel|class="orr-switch"|synthetic-1/);
+      const doc=parse(html);
+      assert.equal(all(doc,'.og-finding').length,314);
+      if(primary){
+        // If the default fails validation, never silently replace it with the directional round.
+        assert.doesNotMatch(html,/data-review-round|synthetic-middle|Synthetic finding|od-judgements|data-ai-toggle|step-assessments/);
+      }else{
+        // An invalid alternate cannot hide an intact primary or supply stale rankings.
+        assert.equal(one(doc,'#step-assessments').attributes['data-review-round'],'synthetic-middle');
+        assert.equal(all(doc,'.od-run').length,70);
+        assert.equal(all(doc,'[data-impact-id]').length,369);
+      }
+    }
+  }
+});
+
+test('repeat assessment plots use model medians, spread of all runs and a separate overall question',async()=>{
+  const round=mappedSyntheticRound(claims);
+  round.runs[0].summary='<b>Escaped reviewer text</b>';
+  const fixture=fixtureFor(round);
+  const optionalFixture=fixtureFor(asOptional(round));
+  const html=await (await isolatedPage({fixture,optionalFixture})).render();
+  const [,doc]=reviewPanels(parse(html));
+  const approved=selectRound({dossier,publications,claims,claimNotes},fixture);
+  assert.ok(approved);
+  checkHumanEvidence(doc,approved);
+  const overview=one(doc,'#step-assessments');
+  assert.equal(overview.attributes['data-review-round'],round.manifest.roundId);
+  assert.equal(all(overview,'.od-result').length,6);
+  assert.equal(all(doc,'.od-judgements').length,6);
+  assert.equal(all(doc,'[data-ai-toggle]').length,6);
+  assert.equal(all(doc,'.od-line').length,13);
+  assert.equal(all(doc,'.od-review').length,14);
+  assert.equal(all(doc,'.od-run').length,70);
+  assert.equal(all(doc,'.od-repeats a').length,70);
+  assert.equal(all(doc,'[data-impact-sort="impact"]').length,6);
+  const ranks=all(doc,'[data-impact-id]').map(el=>el.attributes['data-impact-id']);
+  const expected=claims.flatMap(c=>[...(c.id.includes('.')?[c.id]:[]),...[...c.for,...c.against,...c.notes].map(f=>'E'+f.ref)]);
+  assert.equal(ranks.length,369);
+  assert.deepEqual(ranks.sort(),expected.sort());
+  assert.equal(all(doc,'.og-finding').length,314);
+  assert.doesNotMatch(text(overview),/\b(?:D1|D2|balanced|no lean)\b/i);
+  assert.doesNotMatch(html,/<b>Escaped reviewer text/);
+  assert.ok(text(overview).includes('full range'));
+  const ids=all(doc,'[id]').map(el=>el.attributes.id);
+  assert.equal(ids.length,new Set(ids).size);
+  const anchors=new Set(ids);
+  const rows=all(overview,'.od-result');
+  for(const [i,row] of rows.entries()){
+    const href=one(row,'a').attributes.href;
+    assert.equal(href,'#ORIGINS-001-claim-'+(i+1)+'-review');
+    assert.equal(text(one(row,'.od-line')),text(one(doc,href+' .od-line')));
+  }
+  for(const line of all(doc,'.od-line')){
+    assert.deepEqual(all(line,'.od-notch').map(el=>el.attributes['data-tick']),['3','2','1','-1','-2','-3']);
+    assert.equal(line.attributes['data-reviews'],'2');
+    assert.equal(line.attributes['data-runs'],'10');
+  }
+  const checks=all(doc,'#choice-check .ocs-row');
+  assert.equal(checks.length,7);
+  for(const [i,q] of approved.questions.entries()) {
+    assert.equal(checks[i].attributes['data-question'],q.id);
+    const cells=all(checks[i],'[data-kept]');
+    assert.deepEqual(cells.map(c=>Number(c.attributes['data-kept'])),q.models.map(m=>m.runs.filter(r=>!r.forcedChoice).length));
+  }
+  const dots=el=>all(el,'.od-dot').map(dot=>dot.attributes['data-tick']);
+  assert.deepEqual(dots(rows[0]),['1']);
+  assert.equal(all(rows[0],'.od-range').length,0);
+  assert.deepEqual(dots(rows[1]),['1','-1']);
+  assert.equal(one(rows[1],'.od-track').attributes['data-range'],'-2,1');
+  assert.match(text(rows[1]),/1 for · 1 against/);
+  assert.deepEqual(dots(rows[2]),['2','1']);
+  assert.equal(one(rows[2],'.od-track').attributes['data-range'],'1,3');
+  assert.deepEqual(dots(one(doc,'#ORIGINS-001-overall')),['-2']);
+  assert.equal(text(one(doc,'#ORIGINS-001-overall .od-question')),round.manifest.questions.at(-1).text);
+  assert.equal(text(one(doc,'#ORIGINS-001-overall .od-scope')),round.manifest.questions.at(-1).scopeNote);
+  for(const group of [...all(doc,'.od-judgements'),one(doc,'.od-overall')]){
+    const id=group.attributes.id;
+    assert.equal(one(group,'.od-actions [data-copy]').attributes['data-copy'],id);
+    const locator=decode(one(group,'.od-actions [data-discuss-step]').attributes['data-discuss-step']);
+    assert.ok(locator.length<=160);
+    assert.equal(originsTarget(locator,round.manifest.roundId),id);
+    assert.equal(originsTarget(locator,'older-round'),undefined);
+    assert.equal(originsTarget(locator),undefined);
+    const record=one(group,'.od-record');
+    assert.ok(text(record).includes(fixture.evidenceVersion));
+    assert.ok(text(record).includes(fixture.roundSha256));
+    const inputManifest=JSON.parse(fixture.roundJson).manifest;
+    for(const name of ['evidenceSha256','questionsSha256','promptSha256','rubricSha256']){
+      assert.ok(text(record).includes(inputManifest[name]));
+    }
+    for(const [i,model] of all(group,'.od-review').entries()){
+      const identity=round.manifest.models[i];
+      assert.equal(model.attributes.id,id+'-model-'+(i+1));
+      for(const field of ['reviewer','modelId','effort','settingsSha256'])assert.ok(text(model).includes(identity[field]));
+      const runs=all(model,'.od-run');
+      assert.equal(runs.length,5);
+      for(const [j,run] of runs.entries()){
+        assert.equal(run.attributes.id,model.attributes.id+'-run-'+(j+1));
+        assert.equal(one(run,'[data-copy]').attributes['data-copy'],run.attributes.id);
+        const question=id.endsWith('overall')?'overall':'step-'+id.split('-').at(-2);
+        const input=round.runs.find(r=>r.repeat===j+1 && r.modelKey===identity.modelKey && r.questionId===question);
+        for(const value of [input.runId,input.summary,input.support,input.challenge,input.weight,input.uncertainty]){
+          assert.ok(text(run).includes(value),value);
+        }
+        assert.equal(text(one(run,'summary')).includes('Forced choice'),input.forcedChoice);
+        const links=all(run,'.od-links a');
+        assert.deepEqual(links.map(text),[...input.forRefs,...input.againstRefs]);
+        for(const link of links)assert.ok(anchors.has(link.attributes.href.slice(1)));
+      }
+    }
+  }
+  const model=one(doc,'#ORIGINS-001-claim-2-review-model-1');
+  assert.deepEqual(all(model,'.od-metrics strong').map(text),['Slightly for','3/5','3/5','1/5']);
+  assert.match(text(one(doc,'#ORIGINS-001-claim-2-review-model-1-run-3')),/Slightly against/);
+});
+
+test('each additional model contributes one median even if the majority of runs went the other way',async()=>{
+  const round=mappedSyntheticRound(claims);
+  const model={...round.manifest.models[1],modelKey:'model-C',modelId:'synthetic-C',reviewer:'Test C'};
+  round.manifest.models.push(model);
+  round.runs.push(...round.runs.filter(r=>r.modelKey==='model-A').map(run=>({
+    ...run,runId:'test-c.'+run.runId,modelKey:model.modelKey,modelId:model.modelId,
+    settingsSha256:model.settingsSha256,mark:run.repeat<=3?1:-1,forcedChoice:false
+  })));
+  const source={dossier,publications,claims,claimNotes};
+  const required=selectRound(source,syntheticRelease(source,round));
+  assert.deepEqual(required.questions[1].middle,[1]);
+  assert.equal(required.questions[1].forCount,2);
+  assert.equal(required.questions[1].againstCount,1);
+  const optionalFixture={...syntheticRelease(source,asOptional(round)),mode:'judgements-only'};
+  const doc=parse(await (await isolatedPage({fixture:null,optionalFixture,open:false})).render());
+  const step=one(doc,'#ORIGINS-001-claim-2-review');
+  assert.equal(all(step,'.od-review').length,3);
+  assert.equal(all(doc,'.od-run').length,105);
+  assert.equal(round.runs.filter(r=>r.questionId==='step-2' && r.mark<0).length,9);
+  assert.equal(text(one(step,'.od-label')),'Slightly for');
+  assert.deepEqual(all(step,'.od-review').map(m=>one(m,'.od-metrics .od-rating').attributes['data-mark']),['1','-1','1']);
+  assert.deepEqual(all(step,'.orr-reasons span').map(text),['6 for','0 middle','9 against']);
+  assert.equal(one(step,'.od-dot').attributes['data-tick'],'1');
+  assert.equal(one(step,'.od-line').attributes['data-runs'],'15');
+  assert.equal(all(doc,'.od-actions [data-discuss-step]').length,0);
+});
+
+test('the source reconciliation keeps the two viral studies, exclusions and uncertain matches distinct',()=>{
+  const get=(claim,kind,ref)=>{
+    const f=claims.find(c=>c.id===claim)?.[kind].find(f=>f.ref===ref);
+    assert.ok(f,ref);
+    return f;
+  };
+  assert.match(get('1.6','for','1.13a').text,/B4.*24 hours/);
+  assert.match(get('2.10','against','2.38b').text,/48 hours/);
+  assert.match(get('2.12','notes','2.46a').text,/cannot establish/);
+  assert.equal(get('2.2','notes','2.28b').position,'Limit');
+  assert.equal(get('2.4','notes','2.4b').position,'Limit');
+  assert.equal(get('2.17','notes','2.66b').position,'Limit');
+  assert.equal(get('3','notes','3.1b').position,'Limit');
+  for(const ref of ['5.12a','5.14a'])assert.equal(get('5.5','against',ref).position,'Against');
+  assert.equal(get('6.2','notes','6.7b').position,'Untested');
+});
+
+test('the evolutionary comparison belongs to the RNA repair claim with its original source IDs',()=>{
+  const move=claims.find(c=>c.id==='2.23');
+  assert.deepEqual(move.against.map(f=>f.ref),['6.4b']);
+  assert.deepEqual(move.notes.map(f=>f.ref),['6.4a']);
+  assert.equal(claims.some(c=>c.id==='6.6'||c.related.includes('6.6')),false);
+  assert.equal(dossier[1].methods[4].title,'Evolutionary comparison');
+  assert.equal(dossier[5].methods[2].title,'Conditions for interpreting a future T-cell test');
+  assert.deepEqual(claims.find(c=>c.id==='2.13').notes.slice(-2).map(f=>f.ref),['2.53a','2.53b']);
 });

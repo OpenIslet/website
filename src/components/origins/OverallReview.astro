@@ -1,0 +1,42 @@
+---
+import { discussionOpen } from '../../data/site';
+import type { ActivatedRound as RequiredRound } from '../../data/origins-repro';
+import type { ActivatedRound as OptionalRound } from '../../data/origins-optional';
+type ActivatedRound=RequiredRound|OptionalRound;
+import DirectionLine from './DirectionLine.astro';
+import ReviewDetails from './ReviewDetails.astro';
+import ReviewSwitch from './ReviewSwitch.astro';
+interface Props { title:string; round:ActivatedRound; paired?:boolean }
+const {title,round,paired}=Astro.props;
+const optional=round.manifest.version==='origins-optional-middle-v1';
+const {manifest}=round;
+const result=round.questions.find(q=>q.id==='overall')!;
+const base=manifest.candidateId+'-overall';
+const checked=round.roundSha256===(optional?'222bedb62d7688b223a1cc10f8664be78f2ead90de35215754ca56ff6a2db555':'97f28ac827764f11911f3954a76a06795a292eab911d34112612534b77281f24');
+const locator=manifest.candidateId+' · Overall assessment · '+manifest.roundId;
+---
+<section class="od-overall" id={base} tabindex="-1" aria-labelledby={base+'-title'}>
+  {paired&&<ReviewSwitch optional={optional} target={base}/>}
+  <div class="od-results">
+    <div class="od-evaluated">
+      <span>Overall research question</span>
+      <h5 id={base+'-title'}>{title}</h5>
+    </div>
+    <DirectionLine result={result}/>
+  </div>
+  {checked?<Fragment>
+    <p class="od-question"><strong>{optional?'Six reviews judged the question unresolved. Four leaned slightly against.':'All ten reviews leaned slightly against. Five needed a tie-break.'}</strong>
+      The reviewers assessed whether human beta cells display a peptide made from rejoined insulin RNA on HLA class I. They judged T-cell recognition separately.</p>
+    <p class="od-question">In two islet studies, the same six gaps appeared more often in insulin RNA copies after viral exposure. The clearest increases came from one donor per study. Similar gaps can appear after cells are broken open. No search confirmed a peptide spanning a join. The exposed beta-cell study sampled at six hours and could have missed rare peptides.{' '}
+      <span class="od-links">{['2.2a','2.2b','2.1b','5.1b','5.9a','5.9b'].map(id=><a href={'#ORIGINS-001-finding-'+id.replace('.','-')}>E{id}</a>)}</span>
+    </p>
+    <details class="od-scope"><summary>Exact question and scope</summary>
+      <p>{result.text}</p>{result.scopeNote&&<p>{result.scopeNote}</p>}
+    </details>
+  </Fragment>:<Fragment><p class="od-question">{result.text}</p>{result.scopeNote&&<p class="od-scope">{result.scopeNote}</p>}</Fragment>}
+  <ReviewDetails result={result} round={round} base={base}/>
+  <div class="od-actions">
+    <button type="button" class="og-mode" data-copy={base} hidden>Copy assessment link</button>
+    {discussionOpen&&<button type="button" class="og-mode" data-discuss-step={locator}>Discuss this assessment →</button>}
+  </div>
+</section>

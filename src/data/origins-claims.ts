@@ -23,6 +23,36 @@ for(const s of dossier){
     add(s.step+'.'+r.point+'R',{...shared,position:counter(r.kind,r.position),text:r.right,sources:right});
   }
 }
+// Retain legacy point URLs when an older label no longer describes the evidence.
+export const previousPointAnchors:Readonly<Record<string,string>> = {
+  "2.56b": "ORIGINS-001-point-2-56-against",
+  "2.68b": "ORIGINS-001-point-2-68-against",
+  "2.8b": "ORIGINS-001-point-2-8-against",
+  "2.15b": "ORIGINS-001-point-2-15-against",
+  "2.2b": "ORIGINS-001-point-2-2-against",
+  "2.20b": "ORIGINS-001-point-2-20-against",
+  "2.21b": "ORIGINS-001-point-2-21-against",
+  "2.22b": "ORIGINS-001-point-2-22-against",
+  "2.28b": "ORIGINS-001-point-2-28-against",
+  "2.29b": "ORIGINS-001-point-2-29-against",
+  "2.4b": "ORIGINS-001-point-2-4-against",
+  "2.5b": "ORIGINS-001-point-2-5-against",
+  "2.48b": "ORIGINS-001-point-2-48-against",
+  "2.43b": "ORIGINS-001-point-2-43-against"
+};
+
+// Current notes may describe limitations even if originally listed as background.
+const noteKinds:Readonly<Record<string,'Limit'|'Untested'|'Context'>> = {
+  "1.16b": "Limit",
+  "3.1b": "Limit",
+  "3.12b": "Limit",
+  "5.3a": "Limit",
+  "5.13a": "Limit",
+  "5.13b": "Limit",
+  "6.3b": "Limit",
+  "6.9b": "Limit",
+  "6.12b": "Limit"
+};
 const seen=new Set<string>();
 export const claims:Claim[]=claimIndex.map(g=>{
   if(!/^[1-6](?:\.[1-9]\d?)?$/.test(g.id)||seen.has(g.id)||!g.claim.trim())throw Error('Check claim '+g.id);
@@ -35,7 +65,8 @@ export const claims:Claim[]=claimIndex.map(g=>{
     const stem=key.slice(0,-1).replace('.','-');
     const original='ORIGINS-001-point-'+stem+'-'+v.position.toLowerCase();
     const ref=key.slice(0,-1)+(key.endsWith('L')?'a':'b');
-    return {...v,key,original,ref,anchor:'ORIGINS-001-finding-'+ref.replace('.','-'),position};
+    const current=kind==='notes' ? (noteKinds[ref] ?? position) : position;
+    return {...v,key,original,ref,anchor:'ORIGINS-001-finding-'+ref.replace('.','-'),position:current};
   });
   return {...g,for:read('for'),against:read('against'),notes:read('notes')};
 });

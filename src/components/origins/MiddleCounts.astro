@@ -1,0 +1,14 @@
+---
+import type { QuestionAnalysis } from '../../data/origins-optional';
+interface Props { result:QuestionAnalysis }
+const {result}=Astro.props;
+const runs=result.models.flatMap(m=>m.runs);
+const balanced=runs.filter(r=>r.middleReason==='balanced').length;
+const unresolved=runs.filter(r=>r.middleReason==='unresolved').length;
+---
+<div class="orr-reasons">
+  <span>{runs.filter(r=>r.mark>0).length} for</span>
+  <span>{balanced+unresolved} middle</span>
+  <span>{runs.filter(r=>r.mark<0).length} against</span>
+</div>
+{balanced>0&&unresolved>0&&<small class="orr-detail">{balanced} balanced · {unresolved} unresolved</small>}

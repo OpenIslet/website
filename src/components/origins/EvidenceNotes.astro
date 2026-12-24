@@ -1,4 +1,5 @@
 ---
+import { methodNumber } from '../../data/origins-reference';
 import Inline from './Inline.astro';
 import type { EvidenceStep } from '../../data/origins-dossier';
 interface Props { step: EvidenceStep; number: number }
@@ -8,7 +9,8 @@ const id='ORIGINS-001-step-'+number+'-methods';
 <details class="og-more og-notes" id={id}>
   <summary>Data and methods<span class="og-visually-hidden"> for step {number}</span></summary>
   <p class="og-review"><strong>Scope note.</strong> {step.review}</p>
-  {step.methods.map((entry,i)=><div class="og-record" id={id+"-"+(i+1)} tabindex="-1">
+  {step.methods.map((entry,i)=><div class="og-record" id={id+"-"+methodNumber(number,i)} tabindex="-1">
+    {number===2 && i===4 && <span hidden id="ORIGINS-001-step-6-methods-3"></span>}
     <h5><Inline text={entry.title}/></h5>
     {entry.text && <p><Inline text={entry.text}/></p>}
     {entry.items.length>0 && <ul>{entry.items.map(text=><li><Inline text={text}/></li>)}</ul>}

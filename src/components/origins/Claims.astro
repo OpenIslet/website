@@ -1,62 +1,102 @@
 ---
 import { claims, type Claim } from '../../data/origins-claims';
 import { claimNotes, claimNoteParts } from '../../data/origins-summaries';
+import { activeImpact } from '../../data/origins-repro-active';
+import type { ImpactRow } from '../../data/origins-impact';
 import { originsTarget } from '../../data/origins-reference';
 import { discussionOpen } from '../../data/site';
 import Finding from './Finding.astro';
-interface Props { number:number }
-const {number}=Astro.props;
+import ImpactRank from './ImpactRank.astro';
+import '../../styles/origins-impact.css';
+interface Props { number:number; impactView?:typeof activeImpact }
+const {number,impactView=activeImpact}=Astro.props;
 const entries=claims.filter(c=>Number(c.id.split('.')[0])===number);
 const idOf=(id:string)=>'ORIGINS-001-claim-'+id.replace('.','-');
 const locator=(c:Claim)=>'ORIGINS-001 · Claim '+c.id+' · '+c.claim;
 for (const c of entries) {
   if(locator(c).length>160 || originsTarget(locator(c))!==idOf(c.id)) throw Error('Check claim link '+c.id);
 }
-const rows=entries.map(c=>({c,wide:!c.id.includes('.')}));
+const numbered=entries.filter(c=>c.id.includes('.'));
+const whole=entries.find(c=>c.id===String(number))!;
+const impact=impactView?.steps.find(step=>step.question==='step-'+number);
+// Keep the validated ordering separate from the two displayed positions.
+const index=(items:ImpactRow[]=[])=>new Map(items.map((row,order)=>[row.id,{row,order,total:items.length}] as const));
+const ranked=index(impact?.claims);
+const rows=[...numbered,whole].map(c=>({
+  c, wide:c===whole, hasComparison:c.for.length>0 || c.against.length>0,
+  rank:ranked.get(c.id), findings:index(impact?.findings[c.id]),
+}));
 ---
-<div class="oc-register" id={'ORIGINS-001-register-'+number}>
+<div class="oc-register" id={'ORIGINS-001-register-'+number} data-impact={impact?.question}>
   <div class="oc-top">
-    <div><h5>Evidence by claim</h5><p>Counts show findings for each claim. Several can come from one study. A blank means no finding is listed on that side.</p></div>
+    <div>
+      <h5>Evidence by claim</h5>
+      <p>Open a claim to compare findings. A blank means no finding is listed on that side.</p>
+      <a class="oc-whole-link" href={'#'+idOf(whole.id)}>{whole.for.length || whole.against.length ? 'Evidence and notes' : 'Notes'} for the whole step ↓</a>
+    </div>
     <div class="oc-controls">
       <button type="button" data-wording hidden aria-pressed="false" aria-controls={'ORIGINS-001-step-'+number+'-comparison'}>Show full wording</button>
       <button type="button" data-all-claims aria-pressed="false" hidden>Open all claims</button>
     </div>
   </div>
+  {impact && <div class="oi-guide">
+    <div>
+      <p><strong>AI impact</strong> · #1 mattered most to the reviewers, for or against. Ranks compare the {numbered.length} claims in this step. Inside each claim, findings and notes share a separate ranking.</p>
+      <details>
+        <summary>How to read the ranks</summary>
+        <p>Two AI models each reviewed the evidence five times. Each mark shows a model’s middle position, from first on the left to last on the right. If the positions match, you see one mark. If they differ, you see both.</p>
+        <p>The counts show how many reviews ranked the item and how often it tied with another item. “Unranked” means at least one model ranked it fewer than three times.</p>
+        <p>By impact puts lower rank numbers first and unranked items last. For pairs, it compares the larger number first, then the smaller. Findings stay in their own sections. By number restores the original order.</p>
+      </details>
+    </div>
+    <div class="oi-sort" role="group" aria-label={'Order claims and findings in step '+number} hidden>
+      <button type="button" data-impact-sort="number" aria-pressed="true">By number</button>
+      <button type="button" data-impact-sort="impact" aria-pressed="false">By impact</button>
+    </div>
+  </div>}
   <div class="oc-head oc-grid" aria-hidden="true">
     <span class="oc-title">Claim</span>
+    {impact && <span class="oi-heading">AI impact</span>}
     <span class="oc-tally"><span>For</span><span>Against</span><span>Notes</span></span>
   </div>
-  {rows.map(({c,wide})=><details class="oc-claim" id={idOf(c.id)} data-scope={wide?'step':'claim'}>
+  {rows.map(({c,wide,hasComparison,rank,findings})=><details class="oc-claim" id={idOf(c.id)} data-scope={wide?'step':'claim'} data-impact-order={rank?.order}>
     <summary class="oc-grid">
       <span class="oc-main">
         <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg>
         <span class="oc-number">{wide?'Step '+c.id:c.id}</span>
         <span>{c.claim}</span>
       </span>
-      <span class="oc-tally">
+      {rank && <ImpactRank row={rank.row} total={rank.total}/>}
+      {wide ? <span class="oc-wide-counts">
+        {c.for.length>0 && <span class="oc-pro">{c.for.length} for</span>}
+        {c.against.length>0 && <span class="oc-con">{c.against.length} against</span>}
+        {c.notes.length>0 && <span>{c.notes.length} {c.notes.length===1?'note':'notes'}</span>}
+      </span> : <span class="oc-tally">
         {(['for','against','notes'] as const).map(k=><span>
           <span class="oc-mini">{k==='for'?'For':k==='against'?'Against':'Notes'}</span>
           {c[k].length || <span class="og-visually-hidden">None listed</span>}
         </span>)}
-      </span>
+      </span>}
     </summary>
     <div class="oc-body">
+      {c.id==='2.23' && <span hidden id="ORIGINS-001-claim-6-6"></span>}
       <div class="oc-actions">
-        <span>{wide?'Evidence about the whole step':'Claim '+c.id}</span>
-        {c.notes.length>0 && <a href={'#'+idOf(c.id)+'-notes'}>Notes</a>}
+        <span>{wide?(hasComparison?'Evidence for the whole step':'Notes for the whole step'):'Claim '+c.id}</span>
+        {hasComparison && c.notes.length>0 && <a href={'#'+idOf(c.id)+'-notes'}>Notes</a>}
         <button data-copy={idOf(c.id)} hidden type="button">Copy link</button>
         {discussionOpen && <button type="button" data-discuss-step={locator(c)}>Discuss {wide?'this step':'claim '+c.id}</button>}
       </div>
       {claimNotes[c.id] && <p class="oc-explain">{claimNoteParts(c.id).map(p=>p.href ? <a href={p.href}>{p.text}</a> : p.text)}</p>}
-      <div class="oc-compare">
+      {hasComparison && <div class="oc-compare">
         {(['for','against'] as const).map(kind=><div class="oc-side" data-kind={kind}>
           <h6>{kind==='for'?'For':'Against'}<span class="og-visually-hidden">{c[kind].length?'':' · no findings listed'}</span></h6>
-          {c[kind].map(item=><Finding item={item} claim={c.id}/>)}
+          {c[kind].map(item=><Finding item={item} claim={c.id} rank={findings.get('E'+item.ref)}/>)}
         </div>)}
-      </div>
+      </div>}
       {c.notes.length>0 && <div class="oc-notes" id={idOf(c.id)+'-notes'} tabindex="-1">
+        {c.id==='2.23' && <span hidden id="ORIGINS-001-claim-6-6-notes"></span>}
         <h6>Context, limits and gaps</h6>
-        {c.notes.map(item=><Finding item={item} claim={c.id} companion={[...c.for,...c.against].find(v=>v.ref.slice(0,-1)===item.ref.slice(0,-1))}/>)}
+        {c.notes.map(item=><Finding item={item} claim={c.id} rank={findings.get('E'+item.ref)} companion={[...c.for,...c.against].find(v=>v.ref.slice(0,-1)===item.ref.slice(0,-1))}/>)}
       </div>}
       <div class="oc-end">
         <div class="oc-links">
@@ -70,6 +110,6 @@ const rows=entries.map(c=>({c,wide:!c.id.includes('.')}));
     </div>
   </details>)}
   <div class="oc-foot">
-    <p>Notes include limits and missing tests. Each E number links to one entry in the source record.</p>
+    <p>Several findings can come from one study. Notes include limits and missing tests. Each E number links to one entry in the source record.</p>
   </div>
 </div>

@@ -1,0 +1,22 @@
+---
+import type { ImpactRow } from '../../data/origins-impact';
+interface Props { row:ImpactRow; total:number }
+const {row,total}=Astro.props;
+const {middle,ranked,of,tied}=row;
+const positions=middle ? [...new Set(middle)] : [];
+const scope=total+' '+(row.side?'finding':'claim')+(total===1?'':'s');
+const description=middle
+  ? 'AI impact '+(positions.length===1?'rank ':'ranks ')+positions.join(' and ')+' among '+scope
+  : 'AI impact unranked. At least one model ranked this item fewer than three times';
+const label=description+'. '+ranked+' of '+of+' reviews ranked this item. Tied in '+tied+' '+(tied===1?'review':'reviews')+'.';
+---
+<span class="oi-rank" role="img" aria-label={label} title={label} data-impact-id={row.id}>
+  <span class="oi-value">
+    <span class="oi-prefix">Impact</span>
+    <strong>{middle ? positions.map(n=>'#'+n).join(' / ') : 'Unranked'}</strong>
+    {middle && total>1 && <span class="oi-track">
+      {positions.map(n=><span data-place={n} style={'left:'+((n-1)*100/(total-1))+'%'}></span>)}
+    </span>}
+  </span>
+  <span class="oi-coverage">{ranked} of {of} ranked · {tied} {tied===1?'tie':'ties'}</span>
+</span>

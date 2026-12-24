@@ -1,0 +1,8 @@
+---
+interface Props { optional:boolean; target:string }
+const {optional,target}=Astro.props;
+---
+<nav hidden class="orr-switch" aria-label="Compare review instructions">
+  <a href={'?round=optional#'+target} aria-current={optional?'page':undefined}>Middle allowed</a>
+  <a href={'?round=required#'+target} aria-current={!optional?'page':undefined}>Direction required</a>
+</nav>

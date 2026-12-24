@@ -1,0 +1,37 @@
+---
+import { discussionOpen } from '../../data/site';
+import type { ActivatedRound as RequiredRound } from '../../data/origins-repro';
+import type { ActivatedRound as OptionalRound } from '../../data/origins-optional';
+type ActivatedRound=RequiredRound|OptionalRound;
+import DirectionLine from './DirectionLine.astro';
+import ReviewDetails from './ReviewDetails.astro';
+import ReviewSwitch from './ReviewSwitch.astro';
+interface Props { round:ActivatedRound; number:number; paired?:boolean }
+const {round,number,paired}=Astro.props;
+const optional=round.manifest.version==='origins-optional-middle-v1';
+const {manifest}=round;
+const result=round.questions.find(q=>q.id==='step-'+number)!;
+const base=manifest.candidateId+'-claim-'+number+'-review';
+const locator=manifest.candidateId+' · Claim '+number+' · AI judgement · '+manifest.roundId;
+---
+<section class="od-judgements" tabindex="-1" id={base} aria-labelledby={base+'-title'}>
+  <div class="od-bar">
+    <h5 id={base+'-title'}>Pooled AI judgement · Step {number}</h5>
+    <a href="#step-assessments">Compare all six steps</a>
+  </div>
+  {paired&&<ReviewSwitch optional={optional} target={base}/>}
+  <div class="od-results">
+    <div class="od-evaluated"><p>{result.text}</p>
+      {number===3&&<small>Optional branch</small>}
+      {number===4&&<small>Lung-cell evidence only</small>}
+    </div>
+    <DirectionLine result={result}/>
+  </div>
+  <p class="od-meta">Each marker shows a model’s median across {manifest.repeats} blind reviews. Matching markers overlap. The line spans all ratings. {optional?'A middle rating records evenly balanced evidence or an unresolved question.':'A forced choice means the reviewer needed a tie-break.'}</p>
+  {!optional&&<a class="ocs-check-link" href="#choice-check">See the counts without forced choices</a>}
+  <ReviewDetails result={result} round={round} base={base}/>
+  <div class="od-actions">
+    <button type="button" hidden class="og-mode" data-copy={base}>Copy assessment link</button>
+    {discussionOpen&&<button type="button" class="og-mode" data-discuss-step={locator}>Discuss this assessment →</button>}
+  </div>
+</section>

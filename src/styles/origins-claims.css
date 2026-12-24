@@ -37,7 +37,13 @@
 .oc-claim>summary:hover {background:#f6f8fe}
 .oc-claim>summary:focus-visible {outline-offset:-3px}
 .oc-claim[data-scope=step]>summary {background:#f2f6fa;font-weight:600}
-.oc-claim[data-scope=step] {border-bottom:1px solid #bdcdd6}
+.oc-claim[data-scope=step] {margin-top:1.25rem;border-block:1px solid #bdcdd6}
+.oc-claim[data-scope=step]>summary {grid-template-columns:minmax(0,1fr) auto}
+.oc-wide-counts {display:flex;flex-wrap:wrap;gap:.35rem .95rem;align-items:center;font:500 .9rem/1.4 var(--sans);color:var(--quiet)}
+.oc-wide-counts span {white-space:nowrap}
+.oc-wide-counts .oc-pro {color:var(--pro)}
+.oc-wide-counts .oc-con {color:var(--con)}
+.oc-whole-link {display:inline-block;margin-top:.24rem;font:500 .87rem/1.45 var(--sans)}
 .oc-claim[open]>summary {background:#edf1ff;box-shadow:inset .21rem 0 var(--accent)}
 .oc-main {display:grid;grid-template-columns:1rem 3.2rem minmax(0,1fr);gap:.64rem;align-items:baseline;line-height:1.4;color:var(--ink);padding:.87rem 0;font-size:.98rem;text-wrap:pretty}
 .oc-main svg {align-self:center;color:var(--quiet)}
@@ -85,6 +91,7 @@
   .oc-top {padding-bottom:.55rem}
   .oc-register .oc-main {width:100%;padding:0;grid-template-columns:.95rem 1fr;column-gap:.45rem;row-gap:.22rem;font-size:.98rem}
   .oc-main>:last-child {grid-column:2}
+  .oc-wide-counts {margin-left:1.4rem}
   .oc-tally {width:11rem;max-width:100%;margin-left:1.28rem}
   .oc-tally>span {min-height:2.5rem;flex-direction:column;justify-content:flex-start}
   .oc-mini {position:static;width:auto;height:auto;clip-path:none;margin-bottom:.22rem;font:500 .77rem/1.32 var(--sans)}
@@ -107,11 +114,7 @@
 .oc-actions a {font-size:.88rem;text-decoration:none;padding:.2rem 0}
 .oc-actions a:hover {text-decoration:underline}
 .oc-notes {scroll-margin-top:6rem}
-.oc-claim[open] .oc-tally>span {flex-direction:column;gap:.06rem}
-.oc-claim[open] .oc-mini {position:static;clip-path:none;width:auto;height:auto;font:500 .74rem/1.3 var(--sans)}
-.oc-claim[open] .oc-main {min-height:3.5rem}
 @container claims (max-width:44rem) {
-  .oc-claim[open] .oc-main {min-height:auto}
   .oc-body>.oc-actions {gap:.2rem 1rem;padding-block:.6rem}
   .oc-body>.oc-actions :first-child {display:none}
 }

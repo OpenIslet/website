@@ -11,10 +11,84 @@
     {
       "name": "get_origins_proposal_template",
       "category": "read_only_anonymous",
-      "description": "Read the Origins Candidate Proposal (OCP) form and optional evidence outline. For ORIGINS-001, use step with view=\"summary\", \"claims\" or \"methods\", or use claim=\"2.1\", claim=\"2\" (wider step) or finding=\"E2.1a\" alone. Point numbers are legacy source references. No account or draft required.",
+      "description": "Read the Origins Candidate Proposal (OCP) form and optional evidence outline. For ORIGINS-001, use step with view=\"summary\", \"claims\" or \"methods\", or use claim=\"2.1\", claim=\"2\" (wider step) or finding=\"E2.1a\" alone. Point numbers are legacy source references. Use review={} alone for the default Middle allowed round (D3). Omitted review.round always means \"optional\". Choose review.round=\"required\" for Direction required (D2). Keep the same round in every follow-up. For example, use review={\"round\":\"optional\",\"question\":\"step-6\"} for models and runs, review={\"round\":\"optional\",\"impact\":{\"step\":2}} for claims or review={\"round\":\"optional\",\"impact\":{\"claim\":\"2.1\"}} for findings. This tool never runs a review. No account or draft required.",
       "inputSchema": {
         "type": "object",
         "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "round": {
+                "description": "Default \"optional\" reads Middle allowed (D3). Choose \"required\" for Direction required (D2). Keep this selector for all review details and ranks.",
+                "type": "string",
+                "enum": [
+                  "optional",
+                  "required"
+                ]
+              },
+              "question": {
+                "description": "One step or the independently reviewed overall question. Omit for the comparison.",
+                "type": "string",
+                "enum": [
+                  "step-1",
+                  "step-2",
+                  "step-3",
+                  "step-4",
+                  "step-5",
+                  "step-6",
+                  "overall"
+                ]
+              },
+              "model": {
+                "description": "With question, use a model key from that question to see its five repeats.",
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 160,
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$"
+              },
+              "run": {
+                "description": "With question and model, select one repeat including its reasons and evidence links.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "impact": {
+                "description": "Use inside review, with only round if specified. Give {\"step\":2} for impact ranks of numbered claims, {\"claim\":\"2.1\"} for its findings or {\"claim\":\"2\"} for wider-step findings.",
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "step": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 6
+                      }
+                    },
+                    "required": [
+                      "step"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "claim": {
+                        "type": "string",
+                        "maxLength": 6,
+                        "pattern": "^[1-6](?:\\.[1-9][0-9]{0,3})?$"
+                      }
+                    },
+                    "required": [
+                      "claim"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Use review alone to read published AI reviews of ORIGINS-001. Use {} for the Middle allowed comparison, question for detail or impact for ordinal ranks. Omitted round always selects \"optional\". This never requests or creates a judgement."
+          },
           "step": {
             "description": "ORIGINS-001 step. Omit all fields for the proposal form and six-step index.",
             "type": "integer",

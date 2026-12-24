@@ -1,0 +1,34 @@
+.orr-switch[hidden] {display:none}
+.orr-switch {display:inline-flex;align-self:flex-start;gap:3px;margin-block:.45rem;padding:3px;border-radius:.42rem;border:1px solid #afbbcb;background:white;max-width:100%}
+.orr-switch a {display:grid;flex:1 1 auto;place-items:center;padding:.5rem .85rem;color:#214263;font:600 .9rem/1.25 var(--sans);border-radius:.3rem;text-align:center;text-decoration:none}
+.orr-switch [aria-current] {background:#2739a2;color:white}
+.orr-switch a:not([aria-current]):hover {background:#ecf0ff}
+.od-review h6 {overflow-wrap:anywhere}
+.od-dot[data-tick="0"] {color:#495773}
+.od-dot[data-tick="0"]::after {transform:translate(-50%,-50%) rotate(45deg);width:.62rem;height:.62rem;border-radius:.06rem}
+.od-label[data-mark="0"],.od-rating[data-mark="0"] {color:#495773}
+.od-repeats a[data-mark="0"] {color:#374766;background:#edf0f8}
+.orr-reasons {font:500 .81rem/1.4 var(--sans);color:#41566b;display:flex;flex-wrap:wrap;gap:0 .38rem}
+.orr-reasons span {white-space:nowrap}
+.orr-reasons span+span:before {content:"· ";color:#77818e}
+.orr-detail {font-weight:500}
+.orr-optional .od-line {grid-template-columns:minmax(0,1fr) 12.2rem}
+
+.orr-optional .od-scale {position:relative}
+
+.orr-optional .od-direction {min-width:0}
+.orr-reasons {font-variant-numeric:tabular-nums;margin-top:.13rem}
+.od-overall>.orr-switch {margin:.75rem .25rem 0}
+.orr-optional .od-label[data-mark="0"],.orr-optional .od-rating[data-mark="0"] {color:#455775}
+.orr-optional .od-dot[data-tick="0"]::after {border-radius:.06rem;width:.62rem;height:.62rem;background:#455775;border-color:#455775}
+.od-overall .od-links {display:inline-flex;flex-wrap:wrap;gap:.45rem;font:500 .82rem/1.36 var(--mono)}
+.od-overall .od-links a {text-decoration:underline;text-underline-offset:.14rem}
+.orr-optional .od-overall .od-links {display:inline-flex}
+.orr-optional .od-direction .od-label+.od-label {margin-top:.06rem}
+.od-overall .od-question {margin-top:.3rem}
+.od-overall>.od-scope {margin-left:.25rem}
+.orr-optional .od-meta {text-wrap:pretty}
+@media(max-width:48rem) {
+  .orr-optional .od-line {grid-template-columns:minmax(0,1fr);gap:.2rem}.orr-optional .od-label {display:inline-block;margin-right:.65rem}
+  .orr-switch a {font-size:.85rem;padding:.55rem}
+}

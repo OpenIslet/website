@@ -23,7 +23,7 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 
 | Tool | What it does |
 | --- | --- |
-| `get_origins_proposal_template` | Read the proposal form, cited step summaries, claims, findings and methods for T1D Origins |
+| `get_origins_proposal_template` | Read the proposal form, cited step summaries, claims, findings and methods for T1D Origins. Request published AI reviews and impact ranks separately. |
 | `prepare_origins_proposal` | With permission, make a 30-minute link to the filled-in Origins form. Anyone with the link can read it. The contributor confirms public posting in their browser. |
 | `get_blueprint_overview` | The blueprint in plain English. Sections: summary, tests, designs, edits, environment, odds, roadmap, versions, help. Direct `design` lookup covers all 12 published designs (accepting public names like `Open-R`, `Open-Z` and legacy aliases) plus the overview-only held concept (**`Open-G`**, `Auto-GINS-Open`, early concept · on hold; rejected outside `get_blueprint_overview`). `detail: "full"` adds the technical text |
 | `list_versions` | The open draft, locked versions (frozen, citable) and the planned lock dates |
@@ -63,6 +63,31 @@ Call `get_origins_proposal_template` with `{}` for the form and six-step index. 
 | `{"point":"2.1"}` or `{"step":2,"view":"points"}` | Legacy source rows, with links to the present claims. Two entries in one source row can concern different claims. |
 
 A claim may have several findings on either side. An empty side means there is no listed finding there. Missing tests and shared samples appear separately. New proposals can follow this structure in the steps field. Only the author can confirm public posting.
+
+### Checking AI repeatability
+
+Use `review` on its own with the same read-only tool, `get_origins_proposal_template`. It reads the website’s approved round. It cannot run an assessment, accept a ballot or publish anything. Publication requires an exact match to the current evidence, the authorised result digest and five complete blind reviews per question from each of at least two verified models. Until these checks pass, every valid lookup returns `review.status="unavailable"` and a link to the evidence. The connector never falls back to a previous round.
+
+**Middle allowed (D3) is the default for every review lookup.** Use `"round":"optional"` to select it explicitly. Choose `"round":"required"` for Direction required (D2). Keep the selected round on each follow-up, including impact rankings. An omitted selector always opens D3, even after a D2 request. Each review link includes `?round=optional` or `?round=required`. Standalone evidence lookups such as `{"finding":"E2.1a"}` are independent of either round.
+
+| Arguments | Result when published |
+| --- | --- |
+| `{"review":{}}` or `{"review":{"round":"optional"}}` | Middle allowed. Summaries for all six steps and the separately judged overall question, with round ID, evidence version and SHA-256 digests of the authorised results, evidence, questions, rubric and prompt |
+| `{"review":{"round":"required"}}` | Direction required. The same seven questions with forced-choice counts and results excluding tie-breaks. |
+| `{"review":{"round":"optional","question":"step-6"}}` or `{"review":{"round":"required","question":"overall"}}` | Per-model medians, ranges, agreement, middle or forced-choice counts, model keys, IDs, effort and settings digests |
+| `{"review":{"round":"required","question":"overall","model":"MODEL_KEY"}}` | Five repeats with marks, dates and links. Substitute the key returned by the question lookup. |
+| `{"review":{"round":"required","question":"overall","model":"MODEL_KEY","run":3}}` | One review with reasons, uncertainty and links to the findings cited on both sides |
+| `{"review":{"round":"optional","impact":{"step":2}}}` | Numbered claims in step 2 ordered by impact, with a separate link to wider-step findings |
+| `{"review":{"round":"optional","impact":{"claim":"2.1"}}}` | Findings ranked within claim 2.1. Each row links to its current evidence record and identifies its role. |
+| `{"review":{"round":"optional","impact":{"claim":"2"}}}` | Findings about the wider step only |
+
+Only D3 permits a middle mark of zero. A reviewer can mark the evidence balanced or the question unresolved. Opposing model medians remain separate. Never count them as a zero or pool reviews across rounds. In D2 a forced choice flags a slight preference when the evidence was too close to decide reliably. Excluding these choices does not change the original medians.
+
+Each model contributes one median of five blind repeats. A split between the two central model medians stays visible. The range spans the observed repeat marks. Agreement describes consistency on the same evidence and gives no independent experimental confirmation. Review results have no effect on Islet-1 odds.
+
+The comparison shows the middle marks in brackets on a scale from −3 (strongly against) to +3 (strongly for). Programs can use `review.direction_scale`, each question’s `middle` and `direction_plot`, and its optional `impact_lookup` for the next call.
+
+Impact ranks require a separately authorised projection bound to the same round and evidence. Without it an impact request returns `review.status="unavailable"`. Use only `round` and `impact` inside `review` for rankings. In `review.impact.rows`, `middle` preserves both model medians, including equal values. A null pair means at least one model ranked the item in fewer than three of its five reviews. `ranked` counts reviews out of ten and `tied` counts reviews that assigned a shared rank. Rank 1 means greatest impact within that list. List position is never a substitute for a missing rank. Ranks cannot establish support, probability or effect size. Follow a row’s `lookup` to compare findings or read the full evidence.
 
 ## Reading the evidence
 

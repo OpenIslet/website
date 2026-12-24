@@ -6,6 +6,11 @@ import { academicPaper, publications, candidates, originsIntro, originsPreview, 
 import { papers } from '../data/research';
 import Discussion from '../components/research/Discussion.astro';
 import Inline from '../components/origins/Inline.astro';
+import '../styles/origins-optional.css';
+import { optionalRound, optionalImpact } from '../data/origins-optional-active';
+import { activeRound, activeImpact } from '../data/origins-repro-active';
+import StepReview from '../components/origins/StepReview.astro';
+import StepComparison from '../components/origins/StepComparison.astro';
 import StepSummary from '../components/origins/StepSummary.astro';
 import Claims from '../components/origins/Claims.astro';
 import EvidenceNotes from '../components/origins/EvidenceNotes.astro';
@@ -15,6 +20,7 @@ import Proposal from '../components/origins/Proposal.astro';
 import '../styles/origins.css';
 import '../styles/origins-claims.css';
 import '../styles/origins-step-summary.css';
+import '../styles/origins-step-review.css';
 
 export function getStaticPaths() {
   if (!showOrigins && discussionOpen) {
@@ -26,6 +32,19 @@ export function getStaticPaths() {
 if (indexable && originsPreview) throw new Error('T1D Origins has unapproved preview content.');
 validateOrigins(candidates, originsPreview);
 const candidate = candidates[0];
+// The middle-allowed assessment is the initial HTML, including before JS runs.
+// Each assessment travels with the impact ranking from the same ballot set.
+const primary=optionalRound?.manifest.candidateId===candidate.id?optionalRound:null;
+const paired=!!(primary && optionalImpact && activeRound && activeImpact
+  && activeRound.manifest.candidateId===candidate.id
+  && primary.manifest.evidenceSha256===activeRound.manifest.evidenceSha256
+  && primary.manifest.questionsSha256===activeRound.manifest.questionsSha256
+  && primary.manifest.roundId!==activeRound.manifest.roundId
+  && JSON.stringify(primary.manifest.models)===JSON.stringify(activeRound.manifest.models));
+const panels=[
+  {key:'optional',round:primary,impact:primary?optionalImpact:null},
+  ...(paired?[{key:'required',round:activeRound,impact:activeImpact}]:[]),
+];
 const paper = papers.find(p=>p.id===candidate.paper);
 if (!paper) throw new Error('The registered T1D Origins paper is missing.');
 const locator=(i:number)=>candidate.id+' · Step '+(i+1)+' · '+candidate.steps[i].label;
@@ -123,13 +142,17 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
             <button type="button" data-copy={candidate.id} hidden>Copy candidate link</button>
           </div>
         </header>
-        <section id="evidence" aria-labelledby="og-chain">
+        {panels.map(({key,round,impact},index)=>{
+          const Container=index===1?'template':'div';
+          return <Container data-review-panel={key}>
+        <section id="evidence" class:list={{'orr-optional':key==='optional'}} aria-labelledby="og-chain">
           <div class="og-row">
             <div><h3 id="og-chain">{candidate.chainHeading}</h3>
               <p class="og-hint">Select a step to read the summary, then open a claim to compare the evidence for and against it.</p>
             </div>
             <button type="button" class="og-mode" data-layout aria-pressed="false" hidden>Expand all steps</button>
           </div>
+          {round&&<StepComparison paired={paired} title={candidate.title} round={round}/>}
           <details class="og-gaps og-more">
             <summary>Compare the open questions</summary>
             <ol>{candidate.steps.map((step,i)=><li>
@@ -148,16 +171,18 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
               <section class="og-detail" id={stepId(i)+'-detail'} aria-labelledby={stepId(i)+'-title'}>
                 <div class="og-detail-head">
                   <span class="og-id">Step {i+1} of {candidate.steps.length} · Evidence summary</span>
+                  {round&&<button type="button" data-ai-toggle aria-pressed="false" hidden>Hide AI</button>}
                   <button type="button" hidden data-copy={stepId(i)} aria-label={'Copy link to step '+(i+1)}>Copy link</button>
                 </div>
                 <h4 id={stepId(i)+'-title'}>{step.shortQuestion}</h4>
                 <StepSummary step={step}/>
+                {round&&<StepReview paired={paired} number={i+1} round={round}/>}
                 <div class="og-findings" id={stepId(i)+'-comparison'}>
                   <div class="og-full og-full-lead">
                     <p class="og-review"><strong>Scope note.</strong> {step.review}</p>
                     <p><strong>{step.question}</strong> <Inline text={step.summary}/></p>
                   </div>
-                  <Claims number={i+1}/>
+                  <Claims number={i+1} impactView={impact}/>
                 </div>
                 <EvidenceNotes step={step} number={i+1}/>
                 {discussionOpen && <div class="og-step-actions">
@@ -179,6 +204,20 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
           <p id="og-copy-result" role="status" aria-live="polite"></p>
         </section>
 
+        </Container>})}
+        {paired&&<script is:inline>
+          (() => {
+            const copy=document.querySelector('template[data-review-panel="required"]');
+            if (!copy) return;
+            const view=document.querySelector('div[data-review-panel="optional"]');
+            if (view && new URLSearchParams(location.search).get('round')==='required') {
+              view.replaceChildren(copy.content);
+              view.dataset.reviewPanel='required';
+            }
+            copy.remove();
+            view?.querySelectorAll('.orr-switch').forEach(nav=>nav.hidden=false);
+          })();
+        </script>}
         <section id="deciding-test" aria-labelledby="og-test-heading">
           <h3 id="og-test-heading">{candidate.testHeading}</h3>
           <p>We propose two checks to find out when the gaps form. We estimate 2–4 weeks of lab work. No results have been reported.</p>
@@ -244,5 +283,6 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
 </Layout>
 <script>
   import { initEvidence } from '../scripts/origins/evidence';
+  import '../scripts/origins-impact';
   initEvidence();
 </script>
