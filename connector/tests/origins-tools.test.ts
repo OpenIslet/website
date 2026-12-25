@@ -180,6 +180,9 @@ describe('read-only evidence in the Origins proposal template',()=>{
       expect(data.methods_url).toBe(base+'step-'+step.step+'-methods');
       expect(data.method_urls).toEqual(step.methods.map((_,n)=>data.methods_url+'-'+(step.step===6&&n===2?4:n+1)));
       for (const href of data.method_urls) expect(result!.content[0].text).toContain(href);
+      expect(data.publications).toContainEqual({
+        label:'Research repository',href:'https://github.com/OpenIslet/t1d-origins'
+      });
       expect(data.publications.map((s:{href:string})=>s.href)).toEqual(publications.map(s=>new URL(s.href,origin).href));
       expect(result!.content[0].text).toContain(step.review);
       expect(result!.content[0].text).not.toContain('[Cut here');

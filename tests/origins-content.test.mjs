@@ -373,6 +373,19 @@ function checkFinding(node,finding){
   }),sources.map(s=>({label:inline(s.label),href:s.href})),ref);
 }
 
+test('current repository links leave both frozen Origins reviews intact', {
+  skip: !process.env.CI_REQUIRE_DIST && !existsSync(new URL('../dist/t1d-origins/index.html',import.meta.url))
+},()=>{
+  assert.ok(activeRound && optionalRound);
+  assert.equal(publications.find(p=>p.label==='Research repository')?.href,
+    'https://github.com/OpenIslet/islet-gaze-rnase-l-t1d');
+  for(const file of ['t1d-origins','research/islet-gaze-conjecture-26-evidence']) {
+    const page=read('dist/'+file+'/index.html');
+    assert.ok(page.includes('href="https://github.com/OpenIslet/t1d-origins"'));
+    assert.ok(!page.includes('href="https://github.com/OpenIslet/islet-gaze-rnase-l-t1d"'));
+  }
+});
+
 test('rendered claims retain the exact findings, sources, scope notes and methods for each step', {
   skip: !process.env.CI_REQUIRE_DIST && !existsSync(new URL('../dist/t1d-origins/index.html',import.meta.url))
 },()=>{

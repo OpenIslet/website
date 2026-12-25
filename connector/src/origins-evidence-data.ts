@@ -2,7 +2,7 @@
 // source, a discussion or a draft while answering a read-only evidence request.
 import { dossier, type EvidenceStep } from '../../src/data/origins-dossier';
 import { findingsByStep, counter } from '../../src/data/origins-findings';
-export { publications } from '../../src/data/origins-dossier';
+export { publications } from '../../src/data/origins-publications';
 
 export const evidence: EvidenceStep[] = dossier.map((step,index) => ({
   ...step,
