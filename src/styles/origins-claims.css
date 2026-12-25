@@ -3,26 +3,39 @@
   --tallies:clamp(13rem, 24%, 19rem);
   scroll-margin-top:6rem; container-name:claims; container-type:inline-size;
 }
-.oc-top,.oc-controls,.oc-actions,.oc-links,.oc-end {
+.oc-actions,.oc-links,.oc-end {
   display:flex;align-items:center;flex-wrap:wrap;gap:.32rem 1rem;
 }
-.oc-top,.oc-end {justify-content:space-between}
-.oc-top {padding:1rem 0 .92rem;border-top:1px solid var(--og-rule)}
-.oc-top h5 {font:600 1.3rem/1.3 var(--sans);letter-spacing:-.02em;margin:0 0 .15rem}
-.oc-top p,.oc-foot p,.oc-explain {color:var(--quiet);font:400 .89rem/1.5 var(--sans)}
+.oc-end {justify-content:space-between}
+.oc-foot p,.oc-explain {color:var(--quiet);font:400 .89rem/1.5 var(--sans)}
 .oc-controls button,.oc-actions button,.oc-end button {
   border:0;background:none;min-height:2rem;cursor:pointer;color:var(--accent-dk);
   padding:0;font:500 .88rem/1.28 var(--sans)
 }
-.oc-controls button {min-height:2.24rem}
-.oc-controls [data-all-claims] {border:1px solid #b5c4ea;padding:.37rem .76rem;border-radius:.46rem}
 .oc-register button:hover {text-decoration:underline;text-underline-offset:.2em}
 .oc-grid {
   display:grid;grid-template-columns:minmax(0,1fr) var(--tallies);
   column-gap:1.1rem;align-items:stretch;padding-inline:.84rem;line-height:1.4;
 }
-.oc-head {background:#f1f5f7;border-block:1px solid var(--og-rule);font:600 .84rem/1.32 var(--sans);color:var(--quiet)}
-.oc-title {padding:.78rem 0 .78rem 1.68rem}
+/* The controls share the claim column. The other headers follow the same
+   tracks as the counts, including when an impact column is present. */
+.oc-head {background:#edf2f5;font:600 .84rem/1.32 var(--sans);color:var(--quiet);align-items:center}
+.oc-caption {min-width:0;container:caption / inline-size}
+.oc-tools,.oc-controls {display:flex;align-items:center;gap:.9rem}
+.oc-tools {min-height:2.55rem;padding-inline:.82rem .46rem}
+.oc-title {margin:0 auto 0 0;white-space:nowrap;font:600 .89rem/1.3 var(--sans);color:var(--ink-2)}
+.oc-title span {font:400 .8rem/1.3 var(--mono);color:var(--quiet)}
+.oc-tools :is(button,.oi-sort) {font:500 .81rem/1.3 var(--sans);color:var(--accent-dk);white-space:nowrap}
+.oc-tools .oi-sort {field-sizing:content;padding-left:0}
+@container caption (max-width:24rem) {
+  .oc-tools,.oc-controls {gap:.65rem}
+  .oc-tools {padding-inline:.24rem}
+  .oc-tools :is(button,.oi-sort) {font-size:.79rem}
+}
+@container caption (max-width:20rem) {
+  .oc-tools {flex-wrap:wrap;row-gap:0}
+  .oc-controls {width:100%;order:1;justify-content:space-between}
+}
 .oc-tally {display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:stretch;text-align:center}
 .oc-tally>span {display:flex;align-items:center;justify-content:center}
 .oc-tally>span:first-child {color:var(--pro)}
@@ -84,11 +97,11 @@
 }
 @container claims (max-width:44rem) {
   .oc-register .og-source-list a {min-height:30px;padding-block:.24rem}
-  .oc-head {display:none}
+  .oc-head {display:block;padding-inline:.36rem}
+  .oc-head :is(.oc-tally,.oi-heading) {display:none}
   .oc-register .oc-claim>summary {
     display:flex;flex-wrap:wrap;align-items:center;gap:.74rem 1.3rem;padding:.8rem .62rem;
   }
-  .oc-top {padding-bottom:.55rem}
   .oc-register .oc-main {width:100%;padding:0;grid-template-columns:.95rem 1fr;column-gap:.45rem;row-gap:.22rem;font-size:.98rem}
   .oc-main>:last-child {grid-column:2}
   .oc-wide-counts {margin-left:1.4rem}
@@ -101,7 +114,6 @@
   .oc-register .og-finding,.oc-body h6,.oc-end,.oc-body>.oc-actions {padding-inline:.72rem}
   .oc-actions {gap:.22rem .9rem}
   .oc-actions>:first-child {flex-basis:100%}
-  .oc-controls {width:100%;justify-content:space-between}
 }
 @media print {
   .oc-register {container-type:normal}

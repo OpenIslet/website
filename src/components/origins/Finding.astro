@@ -28,7 +28,8 @@ if (originsTarget(locator)!==item.anchor || locator.length>160) throw Error('Che
   {rank && <ImpactRank row={rank.row} total={rank.total}/>}
   <p class="og-short">{item.text}</p>
   {item.full && <p class="og-full og-exact"><Inline text={item.full}/></p>}
-  <ul class="og-source-list" aria-label={'Sources for '+label}>
+  <button type="button" class="or-sources" hidden aria-expanded="false" aria-controls={item.anchor+'-sources'}>Sources ({item.sources.length})</button>
+  <ul id={item.anchor+'-sources'} class="og-source-list" aria-label={'Sources for '+label}>
     {item.sources.map(source=><li><a href={source.href} rel="noopener noreferrer"><Inline text={source.label}/></a></li>)}
   </ul>
 </div>

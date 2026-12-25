@@ -12,8 +12,7 @@ function sortable(parent:HTMLElement) {
 
 for (const register of document.querySelectorAll<HTMLElement>('.oc-register[data-impact]')) {
   const chain=register.closest('.og-chain')!;
-  const control=register.querySelector<HTMLElement>('.oi-sort')!;
-  const buttons=control.querySelectorAll<HTMLButtonElement>('[data-impact-sort]');
+  const control=register.querySelector<HTMLSelectElement>('.oi-sort')!;
   // Only siblings within each section move. The whole-step row has no order.
   const sections=register.querySelectorAll<HTMLElement>('.oc-side,.oc-notes');
   const groups=[register,...sections].flatMap(sortable);
@@ -22,13 +21,10 @@ for (const register of document.querySelectorAll<HTMLElement>('.oc-register[data
     if (impact===sorted) return;
     sorted=impact;
     for (const update of groups) update(impact);
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed',String((button.dataset.impactSort==='impact')===impact));
-    }
+    register.closest('.og-step')!.toggleAttribute('data-ranked',impact);
+    control.value=impact?'impact':'number';
   }
-  for (const button of buttons) {
-    button.addEventListener('click',()=>order(button.dataset.impactSort==='impact'));
-  }
+  control.addEventListener('change',()=>order(control.value==='impact'));
   control.hidden=false;
   new MutationObserver(()=>{
     if (chain.hasAttribute('data-hide-ai')) order(false);

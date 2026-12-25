@@ -1,5 +1,5 @@
 /* Only the optional, validated repeat reviews use these components. */
-.og-chain[data-hide-ai] .od-judgements,#evidence:has(.og-chain[data-hide-ai]) .od-all {display:none}
+.og-chain[data-hide-ai] .od-judgements {display:none}
 .od-all,.od-judgements,.od-overall,.od-review,.od-run {scroll-margin-top:5.25rem;overflow-wrap:anywhere}
 :is(.od-all,.od-judgements) summary {font:500 .92rem/1.45 var(--sans);padding:.6rem 0;min-height:2.55rem;cursor:pointer;color:var(--accent-dk)}
 :is(.od-all,.od-judgements) summary:hover {text-decoration:underline;text-underline-offset:.21em}

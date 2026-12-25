@@ -16,20 +16,24 @@ const checked=round.roundSha256===(optional?'222bedb62d7688b223a1cc10f8664be78f2
 const locator=manifest.candidateId+' · Overall assessment · '+manifest.roundId;
 ---
 <section class="od-overall" id={base} tabindex="-1" aria-labelledby={base+'-title'}>
-  {paired&&<ReviewSwitch optional={optional} target={base}/>}
   <div class="od-results">
     <div class="od-evaluated">
       <span>Overall research question</span>
-      <h5 id={base+'-title'}>{title}</h5>
+      <h5 id={base+'-title'}>{checked?'Do human beta cells display a peptide from rejoined insulin RNA on HLA class I?':title}</h5>
     </div>
     <DirectionLine result={result}/>
   </div>
-  {checked?<Fragment>
+  <details class="or-reasoning">
+    <summary>Overall review details</summary>
+    {paired&&<ReviewSwitch optional={optional} target={base}/>}
+    {checked?<Fragment>
     <p class="od-question"><strong>{optional?'Six reviews judged the question unresolved. Four leaned slightly against.':'All ten reviews leaned slightly against. Five needed a tie-break.'}</strong>
-      The reviewers assessed whether human beta cells display a peptide made from rejoined insulin RNA on HLA class I. They judged T-cell recognition separately.</p>
-    <p class="od-question">In two islet studies, the same six gaps appeared more often in insulin RNA copies after viral exposure. The clearest increases came from one donor per study. Similar gaps can appear after cells are broken open. No search confirmed a peptide spanning a join. The exposed beta-cell study sampled at six hours and could have missed rare peptides.{' '}
+      The reviewers judged T-cell recognition separately.</p>
+    <details class="od-scope"><summary>Evidence behind this assessment</summary>
+      <p class="od-question">In two islet studies, the same six gaps appeared more often in insulin RNA copies after viral exposure. The clearest increases came from one donor per study. Similar gaps can appear after cells are broken open. No search confirmed a peptide spanning a join. The exposed beta-cell study sampled at six hours and could have missed rare peptides.{' '}
       <span class="od-links">{['2.2a','2.2b','2.1b','5.1b','5.9a','5.9b'].map(id=><a href={'#ORIGINS-001-finding-'+id.replace('.','-')}>E{id}</a>)}</span>
-    </p>
+      </p>
+    </details>
     <details class="od-scope"><summary>Exact question and scope</summary>
       <p>{result.text}</p>{result.scopeNote&&<p>{result.scopeNote}</p>}
     </details>
@@ -39,4 +43,5 @@ const locator=manifest.candidateId+' · Overall assessment · '+manifest.roundId
     <button type="button" class="og-mode" data-copy={base} hidden>Copy assessment link</button>
     {discussionOpen&&<button type="button" class="og-mode" data-discuss-step={locator}>Discuss this assessment →</button>}
   </div>
+  </details>
 </section>

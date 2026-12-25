@@ -1,5 +1,4 @@
 ---
-import PageBanner from '../components/PageBanner.astro';
 import Layout from '../layouts/Layout.astro';
 import { discussionOpen, indexable, showOrigins } from '../data/site';
 import { academicPaper, publications, candidates, originsIntro, originsPreview, validateOrigins } from '../data/origins';
@@ -14,13 +13,13 @@ import StepComparison from '../components/origins/StepComparison.astro';
 import StepSummary from '../components/origins/StepSummary.astro';
 import Claims from '../components/origins/Claims.astro';
 import EvidenceNotes from '../components/origins/EvidenceNotes.astro';
-import Trace from '../components/origins/Trace.astro';
 import AssistantDraft from '../components/origins/AssistantDraft.astro';
 import Proposal from '../components/origins/Proposal.astro';
 import '../styles/origins.css';
 import '../styles/origins-claims.css';
 import '../styles/origins-step-summary.css';
 import '../styles/origins-step-review.css';
+import '../styles/origins-reader.css';
 
 export function getStaticPaths() {
   if (!showOrigins && discussionOpen) {
@@ -52,58 +51,42 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
 ---
 <Layout title="T1D Origins" current="/t1d-origins" description={originsIntro} noindex={originsPreview}>
   <div class="origins">
-    <div class="og-hero">
-      <PageBanner title="T1D Origins" label="OpenIslet" seed={24}>
-        {originsIntro}
-        <Fragment slot="actions">
-          {discussionOpen ? <>
-            <div class="og-actions">
-              <button class="btn" type="button" data-discuss-step="ORIGINS-001 · Suggested change" aria-describedby="og-public">
-                Suggest a change
-              </button>
-              <button type="button" data-propose aria-haspopup="dialog" aria-describedby="og-public">
-                Submit an OCP
-              </button>
-            </div>
-            <p id="og-public">You post on GitHub. Anyone can read it immediately.</p>
-          </> : <div class="og-shortcuts">
-            <a href="#evidence">Explore evidence <span aria-hidden="true">↓</span></a>
-          </div>}
-        </Fragment>
-        <Trace slot="art"/>
-      </PageBanner>
-    </div>
-    <nav aria-label="T1D Origins" class="og-nav">
-      <div class="container">
-        <a href={'#'+candidate.id}>Candidates <span>{candidates.length}</span></a>
-        <a href="#evidence">Evidence by step</a>
-        <a href="#deciding-test">Proposed tests</a>
-        <a class="og-nav-guide" href="#how-it-works">How to contribute</a>
-        {discussionOpen && <a class="og-nav-proposals" href="/t1d-origins/proposals">Proposals</a>}
-        {discussionOpen && <a href="#reader-discussion" class="og-comments">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 1-2Z"/><path d="M8 8h9M8 12h5"/></svg>
-          Reader comments <span id="rd-jump-detail">Reviewed before publication</span>
-        </a>}
-      </div>
-    </nav>
-
     <div class="container og-page">
-      <details class="og-intro">
-        <summary>About T1D Origins</summary>
-        <div>
-          <p>In type 1 diabetes, the immune system attacks the beta cells that make insulin. We want to understand how that attack begins.</p>
-          <p>Each candidate is a hypothesis. We show what the evidence supports, where it falls short and what would change our assessment. We credit contributions and record negative results.</p>
-          <p>This research is separate from the <a href="/blueprint">Islet-1 blueprint</a> and does not change its estimates. These proposals are not medical advice.</p>
-        </div>
-      </details>
       <article id={candidate.id} aria-labelledby="og-candidate-name">
-        <header class="og-candidate">
-          <div class="og-meta">
+        <header class="banner or-header">
+          <div class="or-bar">
+            <p class="eyebrow og-visually-hidden">OpenIslet</p>
+            <h1 class="h1">T1D Origins</h1>
             <span class="og-id">{candidate.id}</span>
-            <span class="og-state">{candidate.status}</span>
+            <span class="og-state" title={candidate.status}>Open hypothesis</span>
             {originsPreview && <span class="og-draft">Preview</span>}
+            <nav aria-label="T1D Origins" class="or-tools">
+              <a href="#background" aria-controls="background" aria-expanded="false">Scientific background</a>
+              <a href="#deciding-test">Proposed tests</a>
+              <a href="#papers">Papers</a>
+              {discussionOpen && <a class="og-nav-proposals" href="/t1d-origins/proposals">Proposals</a>}
+              {discussionOpen ? <details class="or-contribute">
+                <summary>Contribute</summary>
+                <div>
+                  <a class="og-nav-guide" href="#how-it-works">How to contribute</a>
+                  <a href="#reader-discussion">Reader comments <span id="rd-jump-detail">Reviewed before publication</span></a>
+                  <button type="button" data-discuss-step="ORIGINS-001 · Suggested change" aria-describedby="og-public">Suggest a change</button>
+                  <button type="button" data-propose aria-haspopup="dialog" aria-describedby="og-public">Submit an OCP</button>
+                  <p id="og-public">You post on GitHub. Anyone can read it immediately.</p>
+                </div>
+              </details> : <a class="og-nav-guide" href="#how-it-works">How to contribute</a>}
+            </nav>
           </div>
-          <h2 id="og-candidate-name">{candidate.title}</h2>
+          <div class="or-lead">
+            <h2 id="og-candidate-name">Could a cell’s response to a virus change the insulin message?</h2>
+            <p>Two studies found the same six gaps in copies of insulin RNA. Did they form inside living cells?</p>
+            <img class="or-rna" src="/origins/rna.webp" width="970" height="323" alt=""/>
+          </div>
+          <details class="or-background" id="background">
+            <summary>Scientific background</summary>
+            <div class="og-candidate">
+              <h3>{candidate.title}</h3>
+              <p>{candidate.status}</p>
           <p class="og-byline">Proposed by {candidate.proposer === '@agent-kev'
             ? <><a href="https://github.com/agent-kev" rel="noopener"><span data-origin-proposer>{candidate.proposer}</span></a> <span class="chip chip--ink">Founder</span></>
             : <span data-origin-proposer>{candidate.proposer}</span>}</p>
@@ -112,14 +95,13 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
               <h3>The hypothesis</h3>
               <p>Could a cell’s defence against a virus change the instructions for making insulin? If a beta cell reads the altered message, it might make an unfamiliar protein fragment. The immune system might then attack the cell.</p>
               <p class="og-key">Two studies show the <a href={paper.href+'#comparing-whole-samples'}>same six gaps in copies of insulin RNA</a>. Were those gaps already there inside living cells?</p>
-              <details class="og-more">
-                <summary>Scientific background</summary>
+              <div class="og-more">
                 <p><Inline text={candidate.summary}/></p>
                 <p>{candidate.confidence}</p>
                 <ul class="og-source-list" aria-label="Background reading">
                   {candidate.references.map(ref=><li><a href={ref.href} rel="noopener noreferrer">{ref.label}</a></li>)}
                 </ul>
-              </details>
+              </div>
             </div>
             <aside class="og-context" aria-label="OpenIslet papers">
               <h3>OpenIslet research</h3>
@@ -137,45 +119,67 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
               </details>
             </aside>
           </div>
-          <div class="og-tools">
-            <a href="#history">Revision history</a>
-            <button type="button" data-copy={candidate.id} hidden>Copy candidate link</button>
-          </div>
+      <details class="og-intro">
+        <summary>About T1D Origins</summary>
+        <div>
+          <p>In type 1 diabetes, the immune system attacks the beta cells that make insulin. We want to understand how that attack begins.</p>
+          <p>Each candidate is a hypothesis. We show what the evidence supports, where it falls short and what would change our assessment. We credit contributions and record negative results.</p>
+          <p>This research is separate from the <a href="/blueprint">Islet-1 blueprint</a> and does not change its estimates. These proposals are not medical advice.</p>
+        </div>
+      </details>
+              <div class="og-tools">
+                <button type="button" data-copy={candidate.id} hidden>Copy candidate link</button>
+                <a href="#evidence">Return to evidence</a>
+              </div>
+            </div>
+          </details>
         </header>
         {panels.map(({key,round,impact},index)=>{
           const Container=index===1?'template':'div';
           return <Container data-review-panel={key}>
         <section id="evidence" class:list={{'orr-optional':key==='optional'}} aria-labelledby="og-chain">
-          <div class="og-row">
-            <div><h3 id="og-chain">{candidate.chainHeading}</h3>
-              <p class="og-hint">Select a step to read the summary, then open a claim to compare the evidence for and against it.</p>
-            </div>
-            <button type="button" class="og-mode" data-layout aria-pressed="false" hidden>Expand all steps</button>
-          </div>
-          {round&&<StepComparison paired={paired} title={candidate.title} round={round}/>}
-          <details class="og-gaps og-more">
-            <summary>Compare the open questions</summary>
-            <ol>{candidate.steps.map((step,i)=><li>
-              <a href={'#'+stepId(i)}>{i+1}. {step.name}</a>
-              <span>{step.gap}</span>
-            </li>)}</ol>
-          </details>
-          <div class="og-chain">
+          <h3 class="og-visually-hidden" id="og-chain" tabindex="-1">{candidate.chainHeading}</h3>
+          <div class="og-chain" id="all-steps">
+            <nav class="or-index" aria-label="Evidence steps">
+              <strong>Evidence by step</strong>
+              <div class="or-slots">
+                {candidate.steps.map((step,i)=><a href={'#'+stepId(i)} data-step={i+1}>
+                  <span class="or-num">{i+1}</span>
+                  <span>{step.name}<small>{i===2?'Optional branch':i===3?'Lung cells only':step.status}</small></span>
+                </a>)}
+              </div>
+              <select aria-label="Choose evidence step" hidden>
+                {candidate.steps.map((step,i)=><option value={stepId(i)}>Step {i+1} of {candidate.steps.length} · {step.name}</option>)}
+              </select>
+              <button type="button" class="og-mode" data-layout aria-pressed="false" hidden>Expand all steps</button>
+            </nav>
             {candidate.steps.map((step,i)=><div class="og-step" data-tone={step.tone} id={stepId(i)}>
-              <button type="button" class="og-selector" id={stepId(i)+'-button'} aria-controls={stepId(i)+'-detail'} aria-expanded="true">
-                <span class="og-index"><span class="og-visually-hidden">Step </span>{i+1}</span>
-                <span class="og-name">{step.name}</span>
-                <span class="og-status">{step.status}</span>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-              </button>
               <section class="og-detail" id={stepId(i)+'-detail'} aria-labelledby={stepId(i)+'-title'}>
-                <div class="og-detail-head">
-                  <span class="og-id">Step {i+1} of {candidate.steps.length} · Evidence summary</span>
-                  {round&&<button type="button" data-ai-toggle aria-pressed="false" hidden>Hide AI</button>}
-                  <button type="button" hidden data-copy={stepId(i)} aria-label={'Copy link to step '+(i+1)}>Copy link</button>
+                <div class="or-question">
+                  <img class="or-figure" src={'/origins/step-'+(i+1)+'.webp'} alt="" width="221" height="87"/>
+                  <div class="og-detail-head">
+                    <span class="og-id">Step {i+1} of {candidate.steps.length} <span>/</span> {step.name}</span>
+                    <button type="button" hidden data-copy={stepId(i)} aria-label={'Copy link to step '+(i+1)}>Copy link</button>
+                    <a class="or-to-step" href={'#'+stepId(i)+'-title'}>Summary</a>
+                    <a class="or-to-step" href={'#'+stepId(i)+'-methods'}>Methods</a>
+                    {round && <a class="or-to-step" href={'#'+candidate.id+'-claim-'+(i+1)+'-review'}>AI reviews</a>}
+                    <div class="or-pager">
+                      {i>0 && <a aria-label={'Previous step · '+candidate.steps[i-1].name} href={'#'+stepId(i-1)}><img src="/origins/icons/arrow-left.svg" width="18" height="18" alt=""/></a>}
+                      {i+1<candidate.steps.length && <a aria-label={'Next step · '+candidate.steps[i+1].name} href={'#'+stepId(i+1)}><img src="/origins/icons/arrow-right.svg" width="18" height="18" alt=""/></a>}
+                    </div>
+                  </div>
+                  <h4 id={stepId(i)+'-title'} tabindex="-1">{step.shortQuestion}</h4>
                 </div>
-                <h4 id={stepId(i)+'-title'}>{step.shortQuestion}</h4>
-                <StepSummary step={step}/>
+                <p class="or-answer">{step.answer}</p>
+                <div class="or-details">
+                  <details class="or-full">
+                    <summary>Full summary</summary>
+                    <StepSummary step={step}/>
+                  </details>
+                  <a href={'#'+stepId(i)+'-methods'}>Methods</a>
+                  <a href="/t1d-origins#deciding-test">Proposed tests</a>
+                  {round && <button type="button" data-ai-toggle aria-controls={candidate.id+'-claim-'+(i+1)+'-review'} aria-expanded="false" hidden>Step reviews</button>}
+                </div>
                 {round&&<StepReview paired={paired} number={i+1} round={round}/>}
                 <div class="og-findings" id={stepId(i)+'-comparison'}>
                   <div class="og-full og-full-lead">
@@ -183,6 +187,14 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
                     <p><strong>{step.question}</strong> <Inline text={step.summary}/></p>
                   </div>
                   <Claims number={i+1} impactView={impact}/>
+                  <section class="or-reader" aria-labelledby={stepId(i)+'-reading'} hidden>
+                    <div class="or-reader-bar">
+                      <span class="og-id">Step {i+1} / <a href={'#'+stepId(i)} data-reading></a></span>
+                      <button type="button" data-next><span>Next</span> <img src="/origins/icons/chevron-right.svg" width="12" height="12" alt=""/></button>
+                      <button type="button" data-dismiss><img src="/origins/icons/x-lg.svg" width="13" height="13" alt=""/> Close</button>
+                    </div>
+                    <h5 id={stepId(i)+'-reading'} tabindex="-1"></h5>
+                  </section>
                 </div>
                 <EvidenceNotes step={step} number={i+1}/>
                 {discussionOpen && <div class="og-step-actions">
@@ -195,12 +207,12 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
                 </div>}
               </section>
             </div>)}
+            {round && <StepComparison paired={paired} title={candidate.title} names={candidate.steps.map(s=>s.name)} round={round}/>}
           </div>
-          <details class="og-biblio og-more">
-            <summary>OpenIslet papers and data</summary>
-            <ul class="og-source-list">{publications.map(ref=><li><a href={ref.href} rel="noopener noreferrer">{ref.label}</a></li>)}</ul>
-          </details>
-          <p class="og-source-note">The three exploratory papers and the academic preprint draw on overlapping data. The <a href={paper.href+'#post-publication-stress-test-update'}>later evidence update</a> explains which conclusions changed.</p>
+          <div class="or-actions">
+            <button type="button" class="og-mode" data-layout aria-pressed="false" hidden>Expand all steps</button>
+            <a class="or-return" href="#evidence">Back to step</a>
+          </div>
           <p id="og-copy-result" role="status" aria-live="polite"></p>
         </section>
 
@@ -219,31 +231,46 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
           })();
         </script>}
         <section id="deciding-test" aria-labelledby="og-test-heading">
-          <h3 id="og-test-heading">{candidate.testHeading}</h3>
-          <p>We propose two checks to find out when the gaps form. We estimate 2–4 weeks of lab work. No results have been reported.</p>
-          <ol class="og-rules" role="list">
-            {candidate.checks.map((check,i)=><li>
-              <span class="og-check-number" aria-hidden="true">{i+1}</span>
-              <div>
-                <h4>{check.question}</h4>
-                <p>{check.text}</p>
-                <span class="og-estimate">{check.label} · {check.estimate}</span>
-              </div>
-            </li>)}
-          </ol>
-          <p class="og-stop"><strong>When we would stop</strong> <Inline text={candidate.stop}/></p>
-          <a class="og-plan" href={paper.href+'#post-publication-stress-test-update'}>Read the proposed checks and stopping rule</a>
+          <div class="or-test-intro">
+            <h3 id="og-test-heading">{candidate.testHeading}</h3>
+            <p>Two proposed checks · 2–4 weeks of lab work · No results reported</p>
+          </div>
+          <div class="or-plan">
+            <ol class="og-rules" role="list">
+              {candidate.checks.map((check,i)=><li>
+                <span class="og-check-number" aria-hidden="true">{i+1}</span>
+                <div>
+                  <h4>{check.question}</h4>
+                  <p>{check.text}</p>
+                  <span class="og-estimate">{check.label} · {check.estimate}</span>
+                </div>
+              </li>)}
+            </ol>
+            <div class="og-stop">
+              <h4>When we would stop</h4>
+              <p><Inline text={candidate.stop}/></p>
+              <a class="og-plan" href={paper.href+'#post-publication-stress-test-update'}>Read the checks and stopping rule <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </section>
-        <section id="history" class:list={{'og-empty':!candidate.revisions?.length}} aria-labelledby="og-history">
-          <h3 id="og-history">Revision history</h3>
-          {candidate.revisions?.length ? <ol class="og-revisions">{candidate.revisions.map(rev=><li data-origin-revision>
-            <time datetime={rev.date}>{rev.date}</time>
-            <h4>{rev.label}</h4>
-            <p data-revision-reason>{rev.reason}</p>
-            <div>Contributed by <span data-revision-credit>{rev.contributors.join(', ')}</span></div>
-            <a data-revision-source href={rev.href} rel="noopener noreferrer nofollow">View suggestion</a>
-          </li>)}</ol> : <p>No revisions to this candidate yet.</p>}
-        </section>
+        <div class="or-references">
+          <details class="og-biblio og-more" id="papers">
+            <summary>OpenIslet papers and data</summary>
+            <p class="og-source-note">The three exploratory papers and the academic preprint draw on overlapping data. The <a href={paper.href+'#post-publication-stress-test-update'}>later evidence update</a> explains which conclusions changed.</p>
+            <ul class="og-source-list">{publications.map(ref=><li><a href={ref.href} rel="noopener noreferrer">{ref.label}</a></li>)}</ul>
+          </details>
+          <a href={academicPaper}>Academic preprint <span aria-hidden="true">↗</span></a>
+          <section id="history" class:list={{'og-empty':!candidate.revisions?.length}} aria-labelledby="og-history">
+            <h3 id="og-history">Revision history</h3>
+            {candidate.revisions?.length ? <ol class="og-revisions">{candidate.revisions.map(rev=><li data-origin-revision>
+              <time datetime={rev.date}>{rev.date}</time>
+              <h4>{rev.label}</h4>
+              <p data-revision-reason>{rev.reason}</p>
+              <div>Contributed by <span data-revision-credit>{rev.contributors.join(', ')}</span></div>
+              <a data-revision-source href={rev.href} rel="noopener noreferrer nofollow">View suggestion</a>
+            </li>)}</ol> : <p>No revisions to this candidate yet.</p>}
+          </section>
+        </div>
       </article>
       <section id="how-it-works" aria-labelledby="og-guide">
         <h2 id="og-guide">How to contribute</h2>

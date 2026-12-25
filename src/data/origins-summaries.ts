@@ -67,8 +67,8 @@ export const summaries: Summary[] = [
     step: 3,
     paragraphs: [
       {
-        text: "A ring can produce an RNA reading in which the end of a fragment appears before its beginning. Across 81 genes, nine lung-cell samples with active RNase L yielded 2,269 such readings with the expected letters at both ends. The 18 comparison samples yielded nine. The rate per intact read pair was higher in every active sample than in any comparison sample.",
-        refs: ["E3.1a", "E3.6a"],
+        text: "A ring can produce an RNA reading in which the end of a fragment appears before its beginning. A straight molecule with a repeated segment could also explain that pattern. Across 81 genes, nine lung-cell samples with active RNase L yielded 2,269 such readings with the expected letters at both ends. The 18 comparison samples yielded nine. The rate per intact read pair was higher in every active sample than in any comparison sample.",
+        refs: ["E3.1a", "E3.1b", "E3.6a"],
       },
       {
         text: "If the two outer pieces rejoin, a matching forward gap may also appear. A smaller screen found no match in the same sample at any of 35 sites spanning longer fragments. The full study allowed mixed ends (AA+AB) and found matches in 25 sample and site combinations across 24 distinct sites. Separate read pairs carried the two signals, so the study could not trace them to the same molecule.",
@@ -126,7 +126,7 @@ export const summaries: Summary[] = [
       },
       {
         text: "The virus-exposed beta-cell study detected ordinary insulin fragments at six hours, but recovered few fragments overall. Deeper beta-cell and islet studies lacked viral exposure. Searches in infected intestinal and lung cells did not confirm a fragment crossing a join. A rare fragment in beta cells or one appearing later could have escaped detection.",
-        refs: ["E5.9a", "E5.3a", "E5.3b", "E5.2b"],
+        refs: ["E5.9a", "E5.9b", "E5.3a", "E5.3b", "E5.2b"],
       },
     ],
     context: {

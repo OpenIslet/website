@@ -14,11 +14,6 @@
 .od-summary .og-weigh .od-links {margin-top:.22rem}
 .od-method {display:inline-block;margin-top:.8rem;font:500 .88rem/1.45 var(--sans);color:var(--accent-dk);text-underline-offset:.2em}
 .og-detail .og-findings {margin-top:1.6rem}
-@media(min-width:54.001rem) {
-  .og-chain[data-mode=single] .og-selector {grid-template-columns:auto 1fr;align-items:center;align-content:center;gap:.6rem}
-  .og-chain[data-mode=single] .og-name {font-size:clamp(.88rem,1.11vw,1rem)}
-  .og-chain[data-mode=single] .og-selector .og-status {display:none}
-}
 @media(max-width:60rem) {
   .od-summary {grid-template-columns:1fr}
   .od-summary .og-weigh {display:grid;grid-template-columns:1fr 1fr;gap:.22rem 1.6rem}
