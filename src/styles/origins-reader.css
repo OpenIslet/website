@@ -41,7 +41,7 @@ html:has(.origins) {scroll-behavior:auto}
 .or-background .og-candidate {padding:1rem 1.25rem;background:white}
 .or-background .og-candidate>p {font-size:.9rem;margin-top:.35rem}
 .or-background .og-overview {margin-top:.85rem}
-.or-answer,.or-to-step,.or-index,.origins[data-view] .or-background:not([open]) {display:none}
+.or-answer,.or-to-step,.or-index,.origins[data-screen] .or-background:not([open]) {display:none}
 .or-actions {display:none;gap:1.3rem;flex-wrap:wrap;justify-content:space-between}
 .or-actions a,.or-actions .og-mode,.or-index .og-mode {font:500 .87rem/1.4 var(--sans)}
 [data-view=all] .or-actions {display:flex}
@@ -190,7 +190,7 @@ html:has(.origins) {scroll-behavior:auto}
 /* The two proposed checks and their shared stopping rule are read together. */
 .origins #deciding-test {margin-top:0;padding:1.25rem 0 1.5rem;border-top:1px solid var(--line-strong)}
 .or-test-intro {display:flex;align-items:baseline;flex-wrap:wrap;gap:.32rem 1.3rem}
-#deciding-test .or-test-intro h3,#how-it-works #og-guide {font-size:1.4rem}
+#deciding-test .or-test-intro h3 {font-size:1.4rem}
 #deciding-test .or-test-intro p {font-size:.9rem;color:var(--og-quiet)}
 .or-plan {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.45rem;margin-top:.98rem}
 .or-plan .og-rules {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.45rem;margin:0}
@@ -211,12 +211,6 @@ html:has(.origins) {scroll-behavior:auto}
 .or-references #history {width:100%;margin:0;border:0;padding:0}
 .or-references #history.og-empty {width:auto;margin:0 0 0 auto;padding:0;gap:.28rem .7rem}
 .or-references #history.og-empty :is(h3,p) {font-size:.87rem}
-.origins #how-it-works {padding-top:1.38rem;border:0;margin:0}
-.origins #how-it-works>p {max-width:100%;font-size:.94rem;margin-top:.38rem}
-.origins .og-guide-grid {gap:1.7rem;margin:1rem 0;font-size:.95rem}
-.origins .og-guide-grid h3 {font-size:1.04rem}
-.origins .og-guide-grid p {margin-bottom:.2rem}
-.origins .og-guide-grid .og-more summary {min-height:2.3rem;padding:.38rem 0}
 
 /* A claim keeps its numbered place in the register as the evidence opens. */
 .oc-register .oc-main {padding-block:.68rem;grid-template-columns:1rem 2.4rem 1fr;gap:.6rem;font-size:.94rem}
@@ -468,7 +462,6 @@ html:has(.origins) {scroll-behavior:auto}
   .or-test-intro {gap:.42rem}
   .or-references {gap:.42rem 1.2rem}
   .or-references #history.og-empty {padding:.3rem 0}
-  .origins .og-guide-grid {gap:1rem}
   .origins:not([data-view=step]) .od-result>a {grid-template-columns:1fr}
   .or-reader>h5 {font-size:1.28rem}
   .or-reader .oc-actions {gap:.26rem .8rem}
@@ -504,7 +497,7 @@ html:has(.origins) {scroll-behavior:auto}
   .og-detail-head .og-id span {padding-inline:.08rem}
 }
 @media(max-width:23rem) {
-  .or-tools .og-nav-proposals {display:none}
+  .or-tools .or-evidence-link span {display:none}
   [data-view=step] .od-result .od-marks {max-width:8.8rem}
   [data-view=step] .od-overall .od-line {grid-template-columns:34% minmax(0,1fr)}
   .or-bar .h1 {font-size:.86rem}
@@ -522,4 +515,25 @@ html:has(.origins) {scroll-behavior:auto}
     display:block!important;content-visibility:visible;position:static;overflow:visible;max-height:none
   }
   .origins .or-index,.or-tools,.or-reader,.or-actions,.or-pager,.or-sources,.or-rna {display:none!important}
+}
+
+/* The directory is the default. Preserve direct citations even without script. */
+.origins[data-screen=directory] .og-page,
+.origins:is([data-screen=candidate],[data-screen=discussion]) .origins-directory,
+.origins:not([data-screen]):has(.og-page :target) .origins-directory,
+.origins:not([data-screen]):not(:has(.og-page :target)) .og-page,
+.origins[data-screen=discussion] .og-page > article > :not(.or-header),
+.origins[data-screen=discussion] .or-comment-link,
+.origins:not([data-screen=discussion]) .or-evidence-link {display:none}
+.origins[data-screen=discussion] #reader-discussion {margin-top:1.65rem}
+.or-bar h1 a {color:var(--accent-dk);text-decoration:none}
+.or-bar h1 a:hover {text-decoration:underline;text-underline-offset:.17em}
+.or-tools .or-short {display:none}
+@media(max-width:30rem) {
+  .or-tools .or-long {display:none}
+  .or-tools .or-short {display:inline}
+  .or-tools {column-gap:.7rem}
+}
+@media(max-width:23rem) {
+  .or-tools {column-gap:.52rem;font-size:.8rem}
 }

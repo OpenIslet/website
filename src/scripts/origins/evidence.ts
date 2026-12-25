@@ -1,6 +1,9 @@
 // Keep real, stable fragment links. Without script the full record remains readable.
 export function initEvidence() {
   const root=document.querySelector<HTMLElement>('.origins')!;
+  const record=root.querySelector<HTMLElement>('.og-page > article')!;
+  const directory=root.querySelector<HTMLElement>('.origins-directory')!;
+  const discussion=root.querySelector<HTMLElement>('#reader-discussion');
   const evidence=root.querySelector<HTMLElement>('#evidence')!;
   const chain=evidence.querySelector<HTMLElement>('.og-chain')!;
   const steps=[...chain.querySelectorAll<HTMLElement>('.og-step')];
@@ -113,17 +116,42 @@ export function initEvidence() {
     putBack();
     linked?.removeAttribute('data-linked');
     const target=document.getElementById(location.hash.slice(1));
+    // The directory and the approved record share a URL so existing citations,
+    // author returns and per-step links still land on their original targets.
+    const thread=discussion && (discussion.contains(target) || /^#(?:review-comments$|note-[a-f0-9-]{36}$)/.test(location.hash));
+    if (contribute) contribute.open=false;
+    if (!record.contains(target)) {
+      root.dataset.screen=thread?'discussion':'directory';
+      delete root.dataset.view;
+      background.open=false;
+      if (thread) {
+        // The discussion controller restores the active note or review queue.
+        if (target===discussion) {
+          atTop();
+          if (!initial) document.getElementById('discussion-heading')?.focus({preventScroll:true});
+        }
+      } else if (target && directory.contains(target)) {
+        if (target.id==='candidates') {
+          atTop();
+          target.focus({preventScroll:true});
+        } else reveal(target);
+      } else if (!location.hash && !initial) {
+        atTop();
+        directory.querySelector('h1')!.focus({preventScroll:true});
+      }
+      return;
+    }
+    root.dataset.screen='candidate';
     const step=target?.closest<HTMLElement>('.og-step');
     const claim=target?.closest<HTMLDetailsElement>('.oc-claim');
     const reviews=!!target?.closest('#step-assessments');
     const expanded=target===chain;
-    // A bare URL starts at step one. Shared controls (papers, round, tests)
+    // The candidate link starts at step one. Shared controls (papers, round, tests)
     // belong to the current step and should never blank the evidence column.
     const ratingStep=target?.hasAttribute('data-rating') ? steps[Number(target.dataset.rating)-1] : undefined;
-    const current=step ?? ratingStep ?? (location.hash ? steps.find(el=>el.id===root.dataset.step) : undefined) ?? steps[0];
+    const current=step ?? ratingStep ?? (target!==record ? steps.find(el=>el.id===root.dataset.step) : undefined) ?? steps[0];
     const view=expanded?'all':claim?'claim':'step';
     root.dataset.view=view;
-    if (contribute) contribute.open=false;
     background.open=target===background;
     if (comparison) {
       if (reviews || expanded || !compact.matches) comparison.open=true;
@@ -223,7 +251,7 @@ export function initEvidence() {
       }
       return;
     }
-    if (!target || target===evidence || target===chain || target===root.querySelector('article')) {
+    if (!target || target===evidence || target===chain || target===record) {
       if (!initial || location.hash) {
         if (target===chain) reveal(chain);
         else {
@@ -337,6 +365,8 @@ export function initEvidence() {
     // Explicit round changes need a page load. Same-page links such as
     // /t1d-origins#deciding-test must keep the user's existing round.
     if (link.closest('.orr-switch') || (link.search && link.search!==location.search)) return;
+    // Native fragment navigation also notifies the discussion controller.
+    if (link.hash==='#reader-discussion' || link.hash.startsWith('#note-')) return;
     if (link.target || !document.getElementById(link.hash.slice(1))) return;
     event.preventDefault();
     if (link.hasAttribute('data-step') && active && link.hash==='#'+active.closest('.og-step')!.id) go(link.hash.slice(1)+'-title');
@@ -353,6 +383,7 @@ export function initEvidence() {
   document.addEventListener('click',event=>{
     if (contribute?.open && event.target instanceof Node && !contribute.contains(event.target)) contribute.open=false;
   });
+  window.addEventListener('oi-open-profile',()=>go('reader-discussion'),{capture:true});
   window.addEventListener('hashchange',()=>locate());
   locate(true);
   // A shared URL can load before fonts and diagrams have settled.

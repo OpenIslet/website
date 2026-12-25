@@ -1,0 +1,210 @@
+---
+import { Image } from 'astro:assets';
+import artwork from '../../assets/origins/t1d-origins.png';
+import { discussionOpen } from '../../data/site';
+import AssistantDraft from './AssistantDraft.astro';
+
+interface Props {
+  id: string;
+  question: string;
+  status: string;
+  paperHref: string;
+  preview: boolean;
+}
+const { id, question, status, paperHref, preview } = Astro.props;
+---
+<div class="origins-directory">
+  <header class="origin-intro">
+    <div class="container">
+      <div class="fingerprint" aria-hidden="true">
+        <Image src={artwork} alt="" widths={[768, 1280, 1920]} sizes="(max-width: 600px) 420px, 920px"
+          format="webp" quality={85} loading="eager" fetchpriority="high"/>
+      </div>
+      <div class="intro-copy">
+        <h1 tabindex="-1">T1D <span>Origins</span></h1>
+        <p class="question">What causes type 1 diabetes — and how?</p>
+        <p class="mission">We’re investigating what triggers the immune attack on insulin-producing cells. Each candidate is a possible explanation anyone can test, challenge or improve.</p>
+        {discussionOpen && <div class="intro-actions">
+          <button class="btn" type="button" data-propose aria-haspopup="dialog" aria-describedby="posting">
+            <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+              <path d="M15 5l4 4m-2-6a2.8 2.8 0 0 1 4 4L8 20l-5 1 1-5z"/>
+            </svg>
+            Propose a candidate
+          </button>
+          <a href="/t1d-origins/proposals">Browse proposals <span aria-hidden="true">→</span></a>
+        </div>}
+      </div>
+    </div>
+  </header>
+  <div class="container">
+    <section aria-labelledby="candidates" class="catalogue">
+      <h2 id="candidates" tabindex="-1">Origin candidates</h2>
+      <ul role="list">
+        <li class="candidate">
+          <img src="/origins/step-6.webp" width="221" height="87" alt=""/>
+          <div class="record">
+            <div class="metadata">
+              <span class="og-id">{id}</span>
+              <span class="og-state" title={status}>Open hypothesis</span>
+              {preview && <span class="og-draft">Preview</span>}
+            </div>
+            <h3><a href={'#'+id}>{question}</a></h3>
+            <p>Two studies found the same six gaps in copies of insulin RNA. Could sample preparation explain them?
+              <a href={paperHref+'#post-publication-stress-test-update'}>Evidence update</a>
+            </p>
+          </div>
+          <div class="candidate-actions">
+            <a href={'#'+id} aria-label={'View evidence for '+id}>View evidence <span aria-hidden="true">→</span></a>
+            {discussionOpen && <a href="#reader-discussion" aria-label={'Read or comment on '+id}>
+              <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z M7 9h10 M7 13h6"/>
+              </svg>
+              Read or comment
+            </a>}
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section id="how-it-works" tabindex="-1" aria-labelledby="og-guide">
+      <div class="guide-head">
+        <h2 id="og-guide">How to submit an Origins Candidate Proposal (OCP)</h2>
+        {discussionOpen && <button type="button" id="propose" data-propose aria-haspopup="dialog" aria-describedby="posting">Submit an OCP <span aria-hidden="true">→</span></button>}
+      </div>
+      <ol class="instructions">
+        <li><h3>Explain your idea</h3><p>Describe the trigger and how it could lead to the loss of insulin-producing cells.</p></li>
+        <li><h3>Show the evidence</h3><p>Cite evidence for and against your idea. Say what finding would rule it out.</p></li>
+        <li><h3>Review and publish</h3><p id="posting">Preview your draft, then sign in with GitHub. Your post is public. You choose whether to share a copy here.</p></li>
+      </ol>
+      <div class="guidance">
+        {discussionOpen && <AssistantDraft/>}
+        <details>
+          <summary>How proposals are reviewed</summary>
+          <p>You can verify your ORCID iD for credit. Include the sharing line to request review on OpenIslet. We assign a permanent number such as <code>OCP-0001</code> when we import your proposal. A maintainer reviews each copy and every edit. Approved copies appear on the proposal board. Adding a candidate with an <code>ORIGINS</code> number is a separate decision.</p>
+        </details>
+        <details>
+          <summary>Where comments appear</summary>
+          <p>Anyone can read your post on GitHub immediately. You choose whether to offer a copy for OpenIslet. A maintainer reviews every copy, reply and edit before it appears here.</p>
+          <p>You can also share a candidate comment on its linked paper. Replies follow the opening comment’s destinations. To discuss a specific step, open its evidence first.</p>
+        </details>
+        <a href="/submit">Propose an Islet-1 change <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="privacy"><strong>Do not post personal medical records, CGM data, lab results, or identifiable patient information.</strong> Nothing on this page is medical advice.</p>
+    </section>
+  </div>
+</div>
+<style>
+  .origin-intro {overflow:hidden;background:#011322;color:white}
+  .origin-intro .container {position:relative}
+  .intro-copy {position:relative;width:64%;padding:clamp(1.4rem,2.4vw,2.2rem) 0}
+  /* Frame the artwork to the right of the original poster's lettering. */
+  .fingerprint {
+    position:absolute;inset:0 2.5% 0 auto;width:34%;overflow:hidden;pointer-events:none;
+    mask-image:linear-gradient(to right,transparent,#000 21%,#000 90%,transparent)
+  }
+  .fingerprint :global(img) {position:absolute;right:0;width:200%;max-width:none;top:50%;height:auto;transform:translateY(-50%)}
+  h1 {font-size:clamp(2.55rem,4.2vw,3.6rem);letter-spacing:-.043em;font-weight:600;line-height:1.05;color:white}
+  h1 span {color:#9df2db}
+  .question {font-size:clamp(1.26rem,1.8vw,1.54rem);letter-spacing:-.018em;line-height:1.3;margin-top:.64rem;font-weight:500;text-wrap:balance}
+  .mission {color:#d1e0ec;max-width:66ch;line-height:1.49;font-size:1.05rem;margin-top:.46rem;text-wrap:pretty}
+  .intro-actions,.metadata,.guide-head,.guidance {display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.45rem}
+  .intro-actions {margin-top:1.24rem}
+  .intro-actions .btn {background:#9df2db;gap:.6rem;color:#042431;font-weight:600}
+  .intro-actions .btn:hover {background:#c3ffef}
+  .intro-actions a,.candidate-actions a,.guidance a,#propose {
+    display:inline-flex;align-items:center;gap:.44rem;min-height:2.65rem;
+    font-size:.96rem;font-weight:500;color:var(--accent-dk);text-decoration:none
+  }
+  .intro-actions a {color:white}
+  .origin-intro :focus-visible {outline:3px solid white;outline-offset:4px}
+  .origins-directory a:hover,#propose:hover,.guidance summary:hover {text-decoration:underline;text-underline-offset:.18em}
+  .origin-intro span[aria-hidden],.candidate-actions span,#propose span {font-size:1.23em}
+  .origins-directory :is(h1,h2,section)[tabindex="-1"]:focus {outline:none}
+  .catalogue {padding-top:1.55rem}
+  .catalogue h2,#how-it-works #og-guide {font-size:clamp(1.34rem,1.8vw,1.58rem);font-weight:600;line-height:1.25;letter-spacing:-.027em;text-wrap:balance}
+  .catalogue ul {list-style:none;padding:0;margin:.95rem 0 0;border-top:1px solid var(--og-rule)}
+  .candidate {
+    display:grid;grid-template-columns:minmax(6.5rem,10rem) minmax(0,1fr) max-content;
+    align-items:center;gap:1.56rem;padding:1.28rem 0;border-bottom:1px solid var(--og-rule)
+  }
+  .candidate img {width:100%;height:auto}
+  .metadata {gap:.4rem 1.04rem}
+  .metadata .og-id,.metadata .og-state {font-size:.84rem;letter-spacing:0}
+  .metadata .og-state::before {width:.51rem;height:.51rem;box-shadow:0 0 0 2px #ffe4b6}
+  .record h3 {font-size:clamp(1.16rem,1.53vw,1.34rem);font-weight:600;letter-spacing:-.019em;line-height:1.32;margin:.3rem 0}
+  .record h3 a {color:var(--ink);text-decoration:none}
+  .record h3 a:hover {color:var(--accent-dk)}
+  .record p,.instructions p {font-size:.97rem;line-height:1.5;color:var(--body);text-wrap:pretty}
+  .record p a {margin-left:.25em;white-space:nowrap;text-underline-offset:.17em}
+  .candidate-actions {border-left:1px solid var(--line);padding:0 1.3rem 0 2rem;display:flex;flex-direction:column;align-items:start}
+  .candidate-actions a {font-size:1rem}
+  .candidate-actions a:first-child {font-weight:600}
+  #how-it-works {padding:1.2rem 0 1.75rem;margin:0;border:0}
+  .guide-head {justify-content:space-between}
+  #propose {border:0;padding:0;background:none;cursor:pointer;font-weight:600}
+  .instructions {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;counter-reset:order;gap:2rem;margin:.95rem 0 0;padding:0}
+  .instructions li {position:relative;padding-left:2.52rem;counter-increment:order}
+  .instructions li::before {
+    content:counter(order);position:absolute;left:0;top:0;display:grid;place-items:center;
+    width:1.82rem;height:1.82rem;border-radius:50%;background:var(--tint);color:var(--accent-dk);font:600 .94rem var(--mono)
+  }
+  .instructions h3 {font-size:1.06rem;font-weight:600;line-height:1.6;letter-spacing:-.01em}
+  .instructions p {margin-top:.22rem}
+  .guidance {margin-top:.96rem;align-items:start;gap:0 1.8rem}
+  .guidance :global(details.ocp-assistant),.guidance details {margin:0;min-width:0}
+  .guidance :global(.ocp-assistant summary),.guidance summary,.guidance a {
+    color:var(--accent-dk);cursor:pointer;font-weight:500;font-size:.92rem;line-height:1.5;padding:.56rem 0;min-height:2.65rem
+  }
+  .guidance :global(details[open]) {flex-basis:100%}
+  .guidance p {max-width:76ch;color:var(--body);font-size:.98rem;line-height:1.55;margin-bottom:.7rem}
+  #how-it-works p.privacy {padding-top:.85rem;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted);max-width:none;margin-top:.5rem;line-height:1.55;text-wrap:pretty}
+  .privacy strong {font-weight:500}
+  @media(max-width:66rem) {
+    .intro-copy {width:66%}
+    .fingerprint {right:0;width:34%}
+    .candidate {grid-template-columns:7.2rem 1fr max-content;gap:1.1rem}
+    .candidate-actions {padding:0 0 0 1.25rem}
+    .instructions {gap:1.2rem}
+    .instructions li {padding-left:2.25rem}
+  }
+  @media(max-width:52rem) {
+    .intro-copy {width:69%}
+    .fingerprint {right:-4rem;width:45%;mask-image:linear-gradient(to right,transparent 12%,#000 51%)}
+    .candidate {grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:start;position:relative;padding:1rem 0 .6rem}
+    .record {grid-row:1;grid-column:1/-1}
+    .metadata {min-height:2.35rem;padding-right:6.2rem}
+    .candidate img {width:6rem;position:absolute;top:1rem;right:0}
+    .candidate-actions {grid-column:1/-1;flex-flow:row wrap;gap:.1rem 1.5rem;padding:0;border:0}
+    .instructions {grid-template-columns:1fr;gap:1rem;margin-top:.65rem}
+    .instructions li {padding-left:2.45rem}
+    .instructions p {margin-top:.1rem}
+    .guide-head {gap:0}
+    .guidance {gap:0 1rem}
+  }
+  @media(max-width:39rem) {
+    .intro-copy {width:auto;padding:1.28rem 0 1.1rem}
+    .fingerprint {height:12.25rem;width:11.8rem;right:-2.4rem;top:-.72rem;mask-image:radial-gradient(ellipse 55% 48% at 62% 32%,#000 17%,transparent 100%)}
+    .question {max-width:69%;font-size:1.18rem;margin-top:.55rem}
+    .mission {font-size:.98rem;margin-top:.72rem}
+    .intro-actions {gap:.1rem 1rem;margin-top:1rem}
+    .intro-actions a,.intro-actions .btn,.candidate-actions a {font-size:.9rem}
+    .intro-actions .btn {padding-inline:.75rem;gap:.4rem}
+    .catalogue {padding-top:1.15rem}
+    .catalogue ul {margin-top:.7rem}
+    .candidate {padding-top:.64rem}
+    .candidate img {top:.75rem}
+    .metadata {gap:.2rem .85rem}
+    .metadata .og-id,.metadata .og-state {font-size:.76rem}
+    .candidate-actions {gap:.1rem 1.05rem}
+    .record p,.instructions p {font-size:.95rem}
+    #how-it-works {padding-top:1rem}
+    .guidance {display:block}
+  }
+  @media(max-width:23.5rem) {
+    .fingerprint {right:-3.6rem}
+    .metadata {padding-right:4.75rem}
+    .candidate img {width:4.5rem}
+    .intro-actions {column-gap:.65rem}
+    .intro-actions .btn svg {display:none}
+    .candidate-actions {column-gap:.8rem}
+  }
+</style>

@@ -46,12 +46,12 @@
 .og-revisions li div {color:var(--body);margin-top:.6rem}
 .og-revisions a {font-weight:500;display:inline-flex;align-items:center;min-height:2.75rem;text-underline-offset:.2rem}
 .og-tools {gap:.18rem 1.45rem}
-.og-tools a,.og-tools button,.og-detail-head button,.og-mode,.og-guide-grid :is(a,button) {display:inline-flex;padding:0;min-height:2.75rem;align-items:center;gap:.5rem;background:none;cursor:pointer;color:var(--accent);font:500 .975rem/1.35 var(--sans);border:0;text-decoration:underline;text-underline-offset:.22em}
+.og-tools a,.og-tools button,.og-detail-head button,.og-mode {display:inline-flex;padding:0;min-height:2.75rem;align-items:center;gap:.5rem;background:none;cursor:pointer;color:var(--accent);font:500 .975rem/1.35 var(--sans);border:0;text-decoration:underline;text-underline-offset:.22em}
 .og-tools button,.og-detail-head button,.og-mode {text-decoration:none}
 .og-row {gap:.3rem 1rem;justify-content:space-between;margin:1.55rem 0 1.15rem;padding-top:1.7rem;border-top:1px solid var(--og-rule)}
 .og-row > div {max-width:calc(100% - 12rem)}
-.og-row h3,#deciding-test h3,#how-it-works h2 {text-wrap:balance;max-width:64ch}
-.og-row h3,#deciding-test h3,#history h3,#how-it-works h2 {font-size:clamp(1.4rem,1.85vw,1.8rem);letter-spacing:-.023em;font-weight:600;line-height:1.22}
+.og-row h3,#deciding-test h3 {text-wrap:balance;max-width:64ch}
+.og-row h3,#deciding-test h3,#history h3 {font-size:clamp(1.4rem,1.85vw,1.8rem);letter-spacing:-.023em;font-weight:600;line-height:1.22}
 .og-chain {background:white;position:relative;border:1px solid var(--og-rule);border-radius:.85rem;overflow:clip}
 .og-step {--tone:var(--og-quiet);--soft:#eff3f6;--edge:#bdcbd4;min-width:0}
 .og-step[data-tone=supported] {--tone:#00654b;--soft:#e4f7ed;--edge:#79b79d}
@@ -77,7 +77,7 @@
 .og-ref:hover,.og-comment:hover {text-decoration:underline;text-underline-offset:.19em}
 .og-range {display:inline-block;min-width:6.5rem;color:var(--og-quiet);font:500 .88rem/1.4 var(--mono);margin-right:.7rem}
 .og-reading .og-point-title {font-size:.93rem;font-weight:500;color:var(--og-quiet)}
-.og-finding p,#deciding-test p,#history p,.og-guide-grid p {color:var(--body);line-height:1.55;text-wrap:pretty}
+.og-finding p,#deciding-test p,#history p {color:var(--body);line-height:1.55;text-wrap:pretty}
 .og-source-list {display:flex;align-items:baseline;flex-wrap:wrap;list-style:none;padding:0;margin-top:.52rem;gap:.38rem 1.15rem;font:500 .88rem/1.48 var(--sans)}
 .og-source-list a,.og-notes a,.og-plan {color:var(--accent-dk);text-decoration:underline;text-underline-offset:.19em;text-decoration-color:#a3b3e8}
 .og-source-list a:hover,.og-notes a:hover,.og-plan:hover {text-decoration-color:currentColor}
@@ -118,29 +118,21 @@
 .og-fold {display:block;margin-block:.6rem .3rem}
 .og-issue:hover,.og-fold:hover {text-decoration-thickness:2px}
 .og-detail {max-width:82rem;margin-inline:auto;width:100%}
-.og-tools a:hover,.og-guide-grid :is(a,button):hover {text-decoration-thickness:2px}
-#deciding-test,#history,#how-it-works {padding-top:2.2rem;margin-top:2.3rem;border-top:1px solid var(--og-rule)}
-#deciding-test > p,#how-it-works > p {max-width:73ch;margin-top:.7rem}
+.og-tools a:hover {text-decoration-thickness:2px}
+#deciding-test,#history {padding-top:2.2rem;margin-top:2.3rem;border-top:1px solid var(--og-rule)}
+#deciding-test > p {max-width:73ch;margin-top:.7rem}
 .og-rules {display:grid;gap:1.15rem;margin-top:1.3rem;padding:0;list-style:none}
 .og-rules > li {display:flex;align-items:start;gap:.95rem;overflow-wrap:anywhere}
 .og-check-number {display:grid;place-items:center;background:var(--tint);color:var(--accent-dk);flex:none;width:1.9rem;aspect-ratio:1;border-radius:50%;font:600 .95rem/1 var(--mono)}
-#deciding-test .og-stop,.og-privacy {border-left:3px solid var(--og-rule);padding-left:1rem;margin-top:1.3rem}
+#deciding-test .og-stop {border-left:3px solid var(--og-rule);padding-left:1rem;margin-top:1.3rem}
 .og-stop strong {display:block;font-weight:600;color:var(--ink);margin-bottom:.22rem}
-.og-rules h4,.og-guide-grid h3 {font-weight:600;line-height:1.35;font-size:1.1rem;margin:.09rem 0 .33rem}
+.og-rules h4 {font-weight:600;line-height:1.35;font-size:1.1rem;margin:.09rem 0 .33rem}
 .og-rules p {max-width:72ch}
 .og-estimate {display:block;color:var(--og-quiet);font-size:.9rem;margin-top:.28rem;line-height:1.5}
 .og-plan {display:inline-block;font-weight:500;margin-top:.95rem}
 #history.og-empty {display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem 1rem;padding-top:1rem;margin-top:1.5rem}
 #history.og-empty h3 {font-size:1rem;letter-spacing:0}
 #history.og-empty p {font-size:.95rem}
-#how-it-works {margin-top:1rem}
-#how-it-works > p {color:var(--body);line-height:1.6;text-wrap:pretty}
-.og-guide-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.35rem;margin-top:1.5rem}
-.og-guide-grid > div {min-width:0}
-.og-guide-grid p {margin-bottom:.55rem}
-.og-guide-grid :is(a,button) {text-align:left}
-.og-guide-grid .og-more p {font-size:.95rem}
-.og-guide-grid .og-tools button:hover {text-decoration:underline}
 .og-discussion {max-width:62rem;margin-inline:auto}
 @media(max-width:43rem) {
   .og-findings {border-top:1px solid var(--line)}
@@ -152,7 +144,7 @@
 }
 @media(max-width:54rem) {
   .og-draft {margin-left:0}
-  .og-overview,.og-guide-grid {grid-template-columns:1fr;gap:1.35rem}
+  .og-overview {grid-template-columns:1fr;gap:1.35rem}
   .og-context {padding:0;border:0}
   .og-row > div {max-width:100%}
   .og-detail {padding:1rem 1.4rem 1.6rem;border-inline-start:4px solid var(--accent)}

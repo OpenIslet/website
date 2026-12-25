@@ -13,7 +13,7 @@ import StepComparison from '../components/origins/StepComparison.astro';
 import StepSummary from '../components/origins/StepSummary.astro';
 import Claims from '../components/origins/Claims.astro';
 import EvidenceNotes from '../components/origins/EvidenceNotes.astro';
-import AssistantDraft from '../components/origins/AssistantDraft.astro';
+import Directory from '../components/origins/Directory.astro';
 import Proposal from '../components/origins/Proposal.astro';
 import '../styles/origins.css';
 import '../styles/origins-claims.css';
@@ -31,6 +31,7 @@ export function getStaticPaths() {
 if (indexable && originsPreview) throw new Error('T1D Origins has unapproved preview content.');
 validateOrigins(candidates, originsPreview);
 const candidate = candidates[0];
+const question = 'Could a cell’s response to a virus change the insulin message?';
 // The middle-allowed assessment is the initial HTML, including before JS runs.
 // Each assessment travels with the impact ranking from the same ballot set.
 const primary=optionalRound?.manifest.candidateId===candidate.id?optionalRound:null;
@@ -51,25 +52,27 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
 ---
 <Layout title="T1D Origins" current="/t1d-origins" description={originsIntro} noindex={originsPreview}>
   <div class="origins">
+    <Directory id={candidate.id} question={question} status={candidate.status} paperHref={paper.href} preview={originsPreview}/>
     <div class="container og-page">
       <article id={candidate.id} aria-labelledby="og-candidate-name">
         <header class="banner or-header">
           <div class="or-bar">
             <p class="eyebrow og-visually-hidden">OpenIslet</p>
-            <h1 class="h1">T1D Origins</h1>
+            <h1 class="h1"><a href="#candidates" aria-label="T1D Origins – all candidates"><span aria-hidden="true">←</span> T1D Origins</a></h1>
             <span class="og-id">{candidate.id}</span>
             <span class="og-state" title={candidate.status}>Open hypothesis</span>
             {originsPreview && <span class="og-draft">Preview</span>}
             <nav aria-label="T1D Origins" class="or-tools">
-              <a href="#background" aria-controls="background" aria-expanded="false">Scientific background</a>
+              <a href="#background" aria-controls="background" aria-expanded="false"><span class="or-long">Scientific background</span><span class="or-short">Background</span></a>
               <a href="#deciding-test">Proposed tests</a>
               <a href="#papers">Papers</a>
-              {discussionOpen && <a class="og-nav-proposals" href="/t1d-origins/proposals">Proposals</a>}
+              {discussionOpen && <a class="or-comment-link" href="#reader-discussion">Comments<span class="og-visually-hidden" id="rd-jump-detail">Reviewed before publication</span></a>}
+              {discussionOpen && <a class="or-evidence-link" href={'#'+candidate.id}>View evidence <span aria-hidden="true">→</span></a>}
               {discussionOpen ? <details class="or-contribute">
                 <summary>Contribute</summary>
                 <div>
                   <a class="og-nav-guide" href="#how-it-works">How to contribute</a>
-                  <a href="#reader-discussion">Reader comments <span id="rd-jump-detail">Reviewed before publication</span></a>
+                  <a href="/t1d-origins/proposals">Browse proposals</a>
                   <button type="button" data-discuss-step="ORIGINS-001 · Suggested change" aria-describedby="og-public">Suggest a change</button>
                   <button type="button" data-propose aria-haspopup="dialog" aria-describedby="og-public">Submit an OCP</button>
                   <p id="og-public">You post on GitHub. Anyone can read it immediately.</p>
@@ -78,7 +81,7 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
             </nav>
           </div>
           <div class="or-lead">
-            <h2 id="og-candidate-name">Could a cell’s response to a virus change the insulin message?</h2>
+            <h2 id="og-candidate-name">{question}</h2>
             <p>Two studies found the same six gaps in copies of insulin RNA. Did they form inside living cells?</p>
             <img class="or-rna" src="/origins/rna.webp" width="970" height="323" alt=""/>
           </div>
@@ -272,37 +275,6 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
           </section>
         </div>
       </article>
-      <section id="how-it-works" aria-labelledby="og-guide">
-        <h2 id="og-guide">How to contribute</h2>
-        <p>Anyone can read your post on GitHub immediately. You choose whether to offer a copy for OpenIslet. A maintainer reviews every copy before it appears here.</p>
-        <div class="og-guide-grid">
-          <div>
-            <h3>Discuss this candidate</h3>
-            <p>Share evidence, ask a question or report an issue. Choose a step above to link your comment to it. You can post from this page with GitHub sign-in or go directly to GitHub.</p>
-            {discussionOpen && <div class="og-tools">
-              <button type="button" data-discuss-step="ORIGINS-001 · Suggested change">Suggest a change <span aria-hidden="true">→</span></button>
-              <a href="#reader-discussion">Reader comments</a>
-            </div>}
-            <details class="og-more"><summary>Where comments appear</summary>
-              <p>Choose this candidate and its linked paper to offer a copy for both pages. You can also choose the paper alone. Replies follow the opening comment’s destinations.</p>
-            </details>
-          </div>
-          <div>
-            <h3 id="propose">Propose a new candidate</h3>
-            <p>An Origins Candidate Proposal (OCP) puts forward a different explanation. Preview your draft, sign in with GitHub and optionally verify your ORCID iD for credit.</p>
-            {discussionOpen && <div class="og-tools">
-              <button type="button" data-propose aria-haspopup="dialog">Submit an OCP <span aria-hidden="true">→</span></button>
-              <a href="/t1d-origins/proposals">Browse proposals</a>
-            </div>}
-            <details class="og-more"><summary>How proposals are reviewed</summary>
-              <p>Include the sharing line to request review on OpenIslet. We assign a permanent number such as <code>OCP-0001</code> when we import your proposal for review. Approved copies appear on the proposal board. Adding a candidate to the ledger with an <code>ORIGINS</code> number is a separate decision.</p>
-            </details>
-            {discussionOpen && <AssistantDraft />}
-          </div>
-        </div>
-        <p class="og-privacy"><strong>Do not post personal medical records, CGM data, lab results, or identifiable patient information.</strong> Nothing on this page is medical advice.</p>
-        <div class="og-tools"><a href="/submit">Propose an Islet-1 change instead <span aria-hidden="true">→</span></a></div>
-      </section>
       {discussionOpen && <div class="og-discussion"><Discussion paper={paper} surface="ORIGINS-001"/></div>}
     </div>
     {discussionOpen && <Proposal/>}

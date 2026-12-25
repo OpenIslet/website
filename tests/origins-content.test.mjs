@@ -70,11 +70,15 @@ async function isolatedPage({ live = false, open = true, preview = true, candida
       // Exercise the editorial components and their real discussion flags in isolation too.
       builder.onLoad({filter:/\/components\/origins\/[^/]+\.astro$/,namespace:'file'},
         ({path})=>({contents:compile(readFileSync(path,'utf8'))}));
+      // Keep the directory and its actions, replacing only the asset pipeline.
+      builder.onResolve({filter:/^astro:assets$|t1d-origins\.png$/},({path})=>({path,namespace:'fixture'}));
       builder.onResolve({filter:/\.astro$|\.css$|\/data\/research$/},({path})=>{
-        if (/\/(?:Claims|Finding|ImpactRank|EvidenceNotes|Inline|StepSummary|StepReview|StepComparison|ReviewSwitch|MiddleCounts|ChoiceCheck|OverallReview|DirectionLine|ReviewDetails)\.astro$/.test(path)) return;
+        if (/\/(?:Directory|Claims|Finding|ImpactRank|EvidenceNotes|Inline|StepSummary|StepReview|StepComparison|ReviewSwitch|MiddleCounts|ChoiceCheck|OverallReview|DirectionLine|ReviewDetails)\.astro$/.test(path)) return;
         return {path, namespace:'fixture'};
       });
       builder.onLoad({filter:/.*/,namespace:'fixture'},({path})=>{
+        if (path==='astro:assets') return {contents:'export {default as Image} from "./fixture-image.astro";'};
+        if (path.endsWith('.png')) return {contents:'export default {}'};
         if (path.endsWith('.css')) return {contents:''};
         if (path.endsWith('/research')) return {contents:'export const papers=[{id:"OI-RES-003",href:"/research/demo"}]'};
         if (path.endsWith('/PageBanner.astro')) return {contents:compile(read('src/components/PageBanner.astro'))};
@@ -135,11 +139,30 @@ test('readers can trace a change to the suggestion, its contributors and the pro
   assert.ok(html.includes('data-revision-source href="'+revision.href+'" rel="noopener noreferrer nofollow"'));
 });
 
+test('the Origins directory links the registered candidate, its own discussion and the proposal editor',async()=>{
+  const html=await (await isolatedPage({live:true,preview:false})).render();
+  const page=parse(html);
+  const rows=all(page,'.origins-directory .candidate');
+  assert.equal(rows.length,1);
+  assert.equal(all(rows[0],'a[href="#ORIGINS-001"]').length,2);
+  assert.equal(all(rows[0],'a[href="#reader-discussion"]').length,1);
+  assert.equal(all(rows[0],'a[href="/research/demo#post-publication-stress-test-update"]').length,1);
+  assert.equal(all(page,'.origins-directory article').length,0);
+  assert.equal(all(page,'article[id="ORIGINS-001"]').length,1);
+  assert.equal(all(page,'.origin-intro [data-propose][aria-haspopup="dialog"]').length,1);
+  assert.equal(all(page,'#how-it-works [data-propose][aria-describedby="posting"]').length,1);
+  assert.equal(all(page,'.instructions li').length,3);
+  assert.equal(all(page,'.origins-directory a[href="/t1d-origins/proposals"]').length,1);
+  const closed=parse(await (await isolatedPage({open:false})).render());
+  assert.equal(all(closed,'.candidate a[href="#reader-discussion"]').length,0);
+  assert.equal(all(closed,'.candidate a[href="#ORIGINS-001"]').length,2);
+});
+
 test('both actions share a public GitHub notice in the site banner and disappear when closed',async()=>{
   const html=await (await isolatedPage()).render();
   const hero=html.match(/<header class="banner[\s\S]*?<\/header>/)[0];
   assert.match(hero,/class="eyebrow\b[^"]*">OpenIslet<\/p>/);
-  assert.match(hero,/<h1 class="h1\b[^"]*">T1D Origins<\/h1>/);
+  assert.match(hero,/<h1 class="h1"><a href="#candidates"[^>]*>.*T1D Origins<\/a><\/h1>/);
   for (const trigger of ['data-discuss-step="ORIGINS-001 · Suggested change"', 'data-propose']) {
     const button=(hero.match(/<button\b[^>]*>/g)??[]).find(tag=>tag.includes(trigger));
     assert.match(button,/aria-describedby="og-public"/);
@@ -153,7 +176,7 @@ test('both actions share a public GitHub notice in the site banner and disappear
   assert.deepEqual(html.match(/OCP-\d+/g),['OCP-0001']);
   assert.match(html,/sharing line to request review on OpenIslet/);
   assert.match(html,/Approved copies appear on the proposal board/);
-  assert.match(html,/Adding a candidate [^<]+<code>ORIGINS<\/code> number is a separate decision/);
+  assert.match(html,/Adding a candidate [^<]+<code\b[^>]*>ORIGINS<\/code> number is a separate decision/);
   assert.match(html,/class="og-nav-guide" href="#how-it-works"/);
   assert.doesNotMatch(read('src/styles/origins.css'), /\.og-nav-guide[^{]*\{[^}]*display:\s*none/);
   assert.doesNotMatch(await (await isolatedPage({open:false})).render(),/data-propose|data-discuss-step|\/t1d-origins\/proposals/);
