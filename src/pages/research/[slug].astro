@@ -1,4 +1,5 @@
 ---
+import CreditListing from '../../components/credit/Listing.astro';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import film003 from '../../data/research003.json';
@@ -200,6 +201,7 @@ const articleBody = evidence ? body.replace(labelPattern, '') : body;
         </div>
         <div class="prose" set:html={articleBody} />
         {discussionOpen && <Discussion paper={p} />}
+          {import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true' && <CreditListing scope="edition" article={p.id} version={p.date}/>}
         <section id="cite" class="cite on-dark">
           <h2 class="h2">Cite this paper</h2>
           {p.doi ? <a href={'https://doi.org/' + p.doi}>Zenodo DOI · {p.doi}</a> : <p>Zenodo DOI pending. This citation identifies the draft by its article ID.</p>}

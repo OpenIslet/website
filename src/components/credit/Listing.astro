@@ -1,0 +1,24 @@
+---
+import {queueApi} from '../../data/site';
+import '../../styles/research-credit.css';
+interface Props{scope:'directory'|'history'|'edition';article?:string;version?:string}
+const {scope,article,version}=Astro.props;
+---
+<div class="rc" data-credits={scope} data-url={queueApi} data-article={article} data-version={version}>
+  {scope==='directory' && <details id="manage" class="rc-manage">
+    <summary>My research credit</summary>
+    <p class="rc-small">Review your comments, replies and proposals. Change the way we recognise your work or approve an acknowledgement for a particular edition.</p>
+    <div data-inbox></div>
+  </details>}
+  <div id={scope==='directory'?'work-list':undefined} data-list>
+    {scope==='directory' && <div class="rc-head">
+      <h3 class="h3" data-label>Research and T1D Origins</h3>
+      <label hidden>Find a contribution<input type="search" placeholder="Name, role, candidate or reference" data-lookup autocomplete="off"/></label>
+    </div>}
+    <div data-items aria-live="polite"></div>
+  </div>
+</div>
+<script>
+ import {setupListing} from '../../scripts/credit/listing';
+ for(const root of document.querySelectorAll<HTMLElement>('[data-credits]'))setupListing(root);
+</script>

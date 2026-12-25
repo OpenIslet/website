@@ -1,5 +1,6 @@
 // A scheduled, authoritative read replaces a public webhook endpoint. Only
 // complete snapshots of one pinned discussion can change local state.
+import {creditSchema,matchReceipt,confirmSnapshot} from './research-credit';
 import {sha256Hex} from '../core/queue/crypto';
 import {aiConsent, creditDigest, creditMatches, setCredit, setAIConsent, shortTitle, binding, cancelEdits, discussionURL, mapping, normalizeGitHubLines, OCP_BOARD, PAUSED, pinState, pinTarget, type Mapping} from './github-store';
 import {SyncProblem, type Remote, type RemoteComment, type Target} from './github-types';
@@ -267,7 +268,7 @@ function receive(sql:SqlStorage, t:Target, c:RemoteComment, parsed:Parsed, now:n
 }
 
 export async function syncPaper(storage:Storage,t:Target,remote:Remote,mods:number[],clock:()=>number,
-  creditExpiry?:(url:string,digest:string)=>Promise<number>) {
+  creditExpiry?:(url:string,digest:string)=>Promise<number>,withCredit=false) {
   const {sql}=storage, target=binding(t);
   if (pinState(sql,t)==='conflict') return 'pin_conflict';
   storage.transactionSync(()=>expireNotes(sql,clock()));
@@ -276,6 +277,7 @@ export async function syncPaper(storage:Storage,t:Target,remote:Remote,mods:numb
   catch (error) {
     throw new SyncProblem(error instanceof SyncProblem ? error.code : 'unconfirmed');
   }
+  const keys=new Map<string,string>();
   const snapshot=new Map<string,RemoteComment>();
   const wanted=new Map<string,Parsed>();
   const problems=new Map<string,OfferIssue>();
@@ -286,6 +288,7 @@ export async function syncPaper(storage:Storage,t:Target,remote:Remote,mods:numb
     const parsed=await parse(c,t,code=>problems.set(c.id,code));
     if (parsed?.credit && creditExpiry) parsed.credit.expires=await creditExpiry(c.url,parsed.credit.digest);
     if(parsed) wanted.set(c.id,parsed);
+    if(parsed && withCredit)keys.set(c.id,parsed.credit?.digest??await creditDigest(t,c.authorId,c.login,c.parent,c.url,c.body));
   }
   for(const c of rows) if(c.parent && snapshot.get(c.parent)?.parent!==null) throw new Error('Invalid discussion parent');
   const now=clock();
@@ -294,6 +297,10 @@ export async function syncPaper(storage:Storage,t:Target,remote:Remote,mods:numb
     if (pinState(sql,t)==='conflict') throw new SyncProblem('pin_conflict');
     pinTarget(sql,t);
     expireNotes(sql,now);
+    if(withCredit){
+      creditSchema(sql);
+      sql.exec('DELETE FROM research_snapshot WHERE paper=?',t.paper);
+    }
     beginIssueCheck(sql,t.paper);
     for(const m of sql.exec<Mapping>('SELECT * FROM discussion_github WHERE target=? AND note=canonical AND native=1 AND remote IS NOT NULL',target).toArray()) {
       const src=snapshot.get(m.remote!);
@@ -327,8 +334,15 @@ export async function syncPaper(storage:Storage,t:Target,remote:Remote,mods:numb
       const data=wanted.get(c.id);
       if (data && mods.length) receive(sql,t,c,data,now,mods,code=>problems.set(c.id,code));
       else if (data && !current(sql,c.id)) problems.set(c.id,'review');
+
+      if(withCredit&&data)confirmSnapshot(sql,t.paper,c.id,c.authorId,c.login,c.url,data.body,data.title,data.fingerprint);
       const problem=problems.get(c.id);
       if (problem) recordIssue(sql,t.paper,c.authorId,c.url,problem,now);
+    }
+    // Match after checking the entire snapshot. A reply can precede its parent in the provider response.
+    if(withCredit)for(const c of rows){
+      const key=keys.get(c.id);
+      if(key)matchReceipt(sql,key,c.id,c.authorId,now);
     }
   });
 }

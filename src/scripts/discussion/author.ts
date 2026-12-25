@@ -23,6 +23,7 @@ export function mentionNotice(text:string):string {
 }
 
 interface Contribution {
+  recognition?:import('../credit/choices').Choice;
   paper:string;
   text:string;
   parent?:string;
@@ -59,6 +60,7 @@ export async function postAsAuthor(api:string, args:Contribution):Promise<string
       b=>b.toString(16).padStart(2,'0')).join('');
     const result=await request<{url?:string;alreadyPosted?:boolean}>(api,'post',{
       paper,text,parent,expectedLogin,orcid,confirmed:true,requestId,
+      ...(args.recognition?{recognition:args.recognition}:{}),
     });
     if (!githubLink(result?.url,true) || result.url.split('#')[0]!==target.split('#')[0])
       throw new AuthorPostError(uncertain,true);

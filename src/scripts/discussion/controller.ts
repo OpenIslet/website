@@ -1,5 +1,6 @@
+import {showCredit,selectedCredit} from '../credit/choices';
 import {discussionTarget} from './handoff';
-import { action, el, githubLink, link, type User, type Entry, type Article, type View } from './display';
+import { action, el, githubLink, link, type User, type Entry, type Article, type View, type Kind } from './display';
 import { connect, consumeAuthorReturn, request, RequestError, resumeKey, notifyOtherTabs, sessionChannel, type ReturnView } from './account';
 import { authorText, composer } from './composer';
 import { AuthorPostError, availableAuthor, mentionNotice, postAsAuthor } from './author';
@@ -273,6 +274,7 @@ export function startDiscussion(root:HTMLElement) {
     if (!active) manual=false;
     if (active && user && !reviewedLogin) reviewedLogin=user.login;
     const switched=ready && needsConfirmation();
+    showCredit('rd-recognition',ready && !manual && !switched && editor.consent.checked,user?.login);
     const hold=uncertain && !checked.checked;
     get('author-warning').hidden=!uncertain;
     const source=get<HTMLAnchorElement>('author-target');
@@ -401,6 +403,8 @@ export function startDiscussion(root:HTMLElement) {
       focus(authorError);
       return;
     }
+    let privateChoice;
+    try { privateChoice=selectedCredit('rd-recognition',offered,user.login); } catch {return;}
     await once(publish,async()=>{
       rendered=undefined;
       publish.disabled=true;
@@ -411,7 +415,8 @@ export function startDiscussion(root:HTMLElement) {
       message(authorMessage,'Posting on GitHub…');
       let url:string;
       try {
-        url=await postAsAuthor(api,data);
+        url=await postAsAuthor(api,{...data,...privateChoice});
+        showCredit('rd-recognition',false);
       } catch (e) {
         const known=e instanceof AuthorPostError;
         if (known && !e.ambiguous) pending.mark(false);
@@ -790,7 +795,7 @@ export function startDiscussion(root:HTMLElement) {
     get('delete').onclick=()=>{dialog.close(); onRemove();};
     dialog.showModal();
   }
-  function write(parent?:Entry,section?:string,preset?:'issue') {
+  function write(parent?:Entry,section?:string,preset?:Kind) {
     const saved=editor.restore();
     if (board && !parent && !saved?.parent) return;
     const differentTarget=saved && (parent?.id && saved.parent!==parent.id ||
@@ -1002,8 +1007,14 @@ export function startDiscussion(root:HTMLElement) {
       if (operation) return;
       button.disabled=true;
       try {
+        // Directory actions must expose the discussion surface, including any load error.
+        const fromDirectory=button.dataset.startContribution!==undefined;
+        if(fromDirectory) window.dispatchEvent(new Event('oi-start-contribution'));
         await start();
-        if (loaded) write(undefined,button.dataset.discussStep,button.dataset.discussKind==='issue'?'issue':undefined);
+        if(fromDirectory && location.hash!=='#reader-discussion') return;
+        const kind=button.dataset.discussKind;
+        const preset=kind==='issue'||kind==='finding'||kind==='verification'||kind==='correction'||kind==='question'?kind:undefined;
+        if (loaded) write(undefined,button.dataset.discussStep||undefined,preset);
         else focus(problem);
       } finally {button.disabled=false;}
     };

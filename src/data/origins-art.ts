@@ -1,0 +1,23 @@
+// Art is common to every reader. No personal badge or contributor data belongs here.
+export const originsArt = [
+  { id:'contributor', badge:'Contributor', title:'The first trace',
+    alt:'A vermilion dot at the edge of teal fingerprint ridges on warm paper.',
+    criterion:'You gave the team a specific lead that they followed, or shared something that made a check possible.',
+    example:'You pointed to an overlooked dataset and the team used it to check a claim.',
+    story:'A single mark interrupts the ridges. It records the first person who spotted something worth following.' },
+  { id:'signal', badge:'Signal', title:'Two strands',
+    alt:'Two pale paths cross on a field of blue. A red dot marks one strand of the helix.',
+    criterion:'Your analysis, replication or challenge helped clarify a finding. The candidate can stay the same.',
+    example:'You repeated a comparison and showed which part held up when you changed how you counted.',
+    story:'Two waves weave a helix. The first observation now has a second strand of evidence to test it against.' },
+  { id:'shield', badge:'Shield', title:'The safeguard',
+    alt:'Fine violet lines form a woven shield enclosing the same red dot.',
+    criterion:'Your work led to a published correction or a safeguard that changed how readers should interpret the evidence.',
+    example:'You identified overlapping samples. The revised evidence now counts them once.',
+    story:'Hundreds of crossing curves protect the original observation. A correction can preserve a finding while narrowing what we claim.' },
+  { id:'catalyst', badge:'Catalyst', title:'A change of course',
+    alt:'A branching black network grows from a red dot on a golden field.',
+    criterion:'Your work led to a published decision that changed a central conclusion or the direction of the investigation.',
+    example:'A decisive test you proposed led the team to rule out one explanation and pursue another.',
+    story:'From the same small mark, a branching network grows. Each new direction can be traced back to its source.' },
+] as const;

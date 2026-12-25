@@ -22,6 +22,7 @@ import type { Identity, SubmitContext } from './core/queue/types';
 import { type BundleStore, R2Store } from './core/store';
 import { type OAuthStack, createOAuthStack, handleAuthorize, handleCallback, signedOut, smallSignInBody } from './connector-oauth';
 import { PAGE_HEADERS, messagePage } from './oauth-pages';
+import {creditReader} from './discussion/credit-reader';
 import { type DiscussionEnv, handleDiscussion, PREFIX as DISCUSSION_PREFIX } from './discussion/http';
 import { callerOf, handleApi } from './queue-http';
 import { limitsFor } from './queue-limits';
@@ -238,7 +239,7 @@ async function serveMcp(incoming: Request, env: Env, ctx: ExecutionContext, iden
   const stageOrigins = originsDraftReady(env) &&
     trustedOrigin(request,env) && request.headers.get('host')?.toLowerCase()===new URL(request.url).host
     ? (draft:OriginsDraft)=>stageOriginsDraft(env,request,draft) : undefined;
-  const handler = createMcpHandler(() => createConnectorServer({ store: storeFor(env), config, submit, stageOrigins }), {
+  const handler = createMcpHandler(() => createConnectorServer({ store: storeFor(env), config, submit, stageOrigins, readCredits:creditReader(env,request) }), {
     route: '/mcp',
     allowedHostnames: allowedHostnames(env),
   });

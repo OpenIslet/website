@@ -1,5 +1,6 @@
 // Explicit user-to-server access for one confirmed GitHub comment. The reader
 // installation, IIP bot and website moderation paths cannot post through this code.
+import {creditSchema,postCredit,receipt} from './research-credit';
 import { hmacHex } from '../core/queue/crypto';
 import type { GitHubClient } from '../core/queue/github';
 import { DEFAULTS, readQueueSettings, type QueueSettings } from '../core/queue/settings';
@@ -142,7 +143,7 @@ function validate(actor:Actor|null,body:Json):Result|undefined {
   if (body.expectedLogin!==actor.login) return authorChanged();
   if (body.confirmed!==true || typeof body.requestId!=='string' || !/^[a-f0-9]{64}$/.test(body.requestId) ||
       typeof body.paper!=='string' || typeof body.text!=='string' || !clean(body.text,20200,true) ||
-      body.text.length>20200 || Object.keys(body).some(k=>!['paper','text','parent','expectedLogin','confirmed','requestId','orcid'].includes(k)))
+      body.text.length>20200 || Object.keys(body).some(k=>!['paper','text','parent','expectedLogin','confirmed','requestId','orcid','recognition'].includes(k)))
     return invalid();
   // Never add an identifier to the preview or let selected credit silently
   // change between preview and posting. A source URL alone is not a byline.
@@ -238,6 +239,9 @@ export class AuthorPosts {
     if (!s) return postingDisabled();
     const actor=this.actor(session,this.now()), error=validate(actor,body);
     if (error || !actor) return error??reconnect();
+    const prefs=body.recognition===undefined?undefined:postCredit(body.recognition,String(body.text));
+    if(body.recognition!==undefined && (!prefs||this.env.DISCUSSION_CREDITS!=='true'||this.env.DISCUSSION_CREDIT_WRITE!=='true'))
+      return fail(400,'credit_invalid','Review the credit choices or leave them off. Nothing has been posted.');
     const d=destination(sql,this.env,body,this.now());
     if (!d) return unavailable();
     const request=await hmacHex(s.signingKey!,JSON.stringify(['author-request',actor.id,body.requestId]));
@@ -290,10 +294,15 @@ export class AuthorPosts {
       }
       attempted=true;
       const url=await write(this.fetcher,g,d,outbound);
+      const key=prefs?await creditDigest(d.target,actor.id,actor.login,d.parent??null,url,outbound):undefined;
       const proof=body.orcid ? await hmacHex(s.signingKey!,'author-credit:'+
         await creditDigest(d.target,actor.id,actor.login,d.parent??null,url,outbound)) : undefined;
       storage.transactionSync(()=>{
         const saved=sql.exec('UPDATE discussion_author_receipts SET url=? WHERE request=? RETURNING request',url,request).toArray();
+        if(saved.length && prefs && key){
+          creditSchema(sql);
+          receipt(sql,key,actor.id,prefs,this.now());
+        }
         if (saved.length && proof) sql.exec('INSERT INTO discussion_author_credit(request,proof) VALUES(?,?)',request,proof);
       });
       return ok(url);

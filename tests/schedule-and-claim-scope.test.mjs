@@ -59,7 +59,11 @@ test('The same scoped comparison serves both routes', () => problemScope(read('s
 test('Every connector tool appears on Start and in the guide with its version semantics', () => {
   const guide = read('connector/README.md');
   const names = tools.map(t => t.name).sort();
-  assert.equal(new Set(names).size, 22);
+  assert.equal(new Set(names).size, 23);
+  assert.equal(names.length, 23);
+  assert.ok(names.includes('get_research_contributions'));
+  assert.match(read('connector/src/discussion/research-credit.ts'),/version:slug\.optional\(\)/);
+  for (const body of [start, guide]) assert.match(body,/get_research_contributions.{0,30}version.{0,30}filters/);
   const rows = start.split('const tools:')[1].split('\n];')[0];
   assert.deepEqual([...rows.matchAll(/\[\s*'([a-z_]+)',/g)].map(m => m[1]).sort(), names);
   assert.deepEqual([...guide.matchAll(/^\| `([a-z_]+)` \|/gm)].map(m => m[1]).filter(x => names.includes(x)).sort(), names);
@@ -67,7 +71,7 @@ test('Every connector tool appears on Start and in the guide with its version se
   assert.equal(versioned.length, 13);
   for (const tool of versioned) assert.match(tool.body, /serve\(version,/, tool.name);
   assert.match(tools.find(t => t.name === 'get_contributions').body, /serve\(undefined,[\s\S]*getContributions/);
-  const noVersion = tools.filter(t => !versioned.includes(t) && t.name !== 'get_contributions');
+  const noVersion = tools.filter(t => !versioned.includes(t) && !['get_contributions','get_research_contributions'].includes(t.name));
   assert.equal(noVersion.length, 8);
   for (const body of [start, guide]) {
     assert.match(body, /13 tools select a data bundle/);
@@ -121,6 +125,9 @@ test('Rendered comparison, chart, table and generated specification retain scope
   for (const endpoint of ['23.5–32.8', '34.5–44.8']) assert.ok(html.split(endpoint).length >= 3);
   assert.doesNotMatch(html, /24(?:\.0)?–31|open script receipts/i);
   const page = text(read('dist/start/index.html'));
-  for (const tool of tools) assert.ok(page.includes(tool.name));
+  const directory = read('dist/contributions/index.html').includes('data-credits="directory"');
+  if (process.env.PUBLIC_RESEARCH_CREDITS !== undefined) assert.equal(directory, process.env.PUBLIC_RESEARCH_CREDITS === 'true');
+  for (const tool of tools) assert.equal(page.includes(tool.name),
+    tool.name !== 'get_research_contributions' || directory, tool.name);
   for (const count of ['10 design families', '12 options', '6 options']) assert.ok(page.includes(count));
 });

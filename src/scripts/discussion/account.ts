@@ -20,7 +20,7 @@ export async function request<T>(api:string, route:string, body?:object):Promise
   const timeout = window.setTimeout(()=>timer.abort(), 24000);
   try {
     const response = await fetch(api+'/api/discussion/'+route,{
-      method: body ? 'POST':'GET', mode:'cors', credentials:/^(counts|bridge)\?/.test(route)?'omit':'include', cache:'no-store',
+      method: body ? 'POST':'GET', mode:'cors', credentials:/^(counts|bridge|credit-list)\?/.test(route)?'omit':'include', cache:'no-store',
       referrerPolicy:'strict-origin', redirect:'error', signal:timer.signal,
       ...(body ? {headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {}),
     });

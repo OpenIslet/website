@@ -1,4 +1,5 @@
 ---
+import '../../styles/research-credit.css';
 import { queueApi } from '../../data/site';
 import { papers, type Paper } from '../../data/research';
 import { kinds } from '../../scripts/discussion/display';
@@ -49,6 +50,7 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
       <nav aria-label={board ? 'Reviewed proposals' : 'Reader comments'}>
         <button id="rd-public" aria-current="true">{board ? 'All proposals' : 'All threads'}</button>
         <button id="rd-mine" hidden>My notes</button>
+        {import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true' && <a href="/contributions#manage" class="rc-go">My research credit</a>}
         <button id="rd-review" hidden>Review queue</button>
       </nav>
       <div class="rd-session">
@@ -142,6 +144,7 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
       <p class="rd-context" id="rd-preview-context"></p>
       <p id="rd-preview-destination" class="rd-fine" hidden></p>
       <div id="rd-example"></div>
+      <p class="rd-hint"><a href="/contributions#origins-policy" target="_blank" rel="noopener">How research credit works ↗</a> You can read this without leaving your draft.</p>
       <div id="rd-credit">
         <h4 class="h4" id="rd-credit-title">Finish on GitHub</h4>
         <p id="rd-public-warning"><strong>Anyone can read your comment immediately on GitHub.</strong> GitHub may notify followers and people you mention.</p>
@@ -164,6 +167,7 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
         <label class="rd-check"><input type="checkbox" id="rd-consent" autocomplete="off" aria-describedby="rd-preview-destination" /><span><strong>Offer a copy to OpenIslet for review (optional)</strong>
             <span class="rd-fine rd-explainer">I have permission to share it on <span id="rd-publication"></span> under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer nofollow" target="_blank">CC BY 4.0</a> with my GitHub name.</span>
           </span></label>
+        {import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true' && <div id="rd-recognition" hidden></div>}
         <div id="rd-ai-option" hidden></div>
         <template id="rd-ai-template">
           <label class="rd-check">
@@ -252,6 +256,7 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
     </div>
     <details class="rd-help rd-policy">
       <summary>How review and credit work</summary>
+      <p>A useful lead or an independent check can count as a research contribution. You can start here without filing a separate proposal. <a href="/contributions#credit">How credit works</a></p>
       <p>We review contributions for relevance, privacy and respectful language. While one maintainer runs the queue, they may also review responses in their threads and publish their own contributions. We label contributions they approve themselves. We welcome disagreements and negative results. The “Result checked by OpenIslet” label requires a separate scientific check.</p>
       <p id="rd-review-policy" hidden></p>
       <p>{board ? 'Each thread opens with a proposal. Publishing a copy here leaves the candidate ledger unchanged.' : 'Each thread opens with a research note. Each contribution has its own link, credits its author and stays separate from the paper.'} Responses follow in publication order. Send proposed changes to the Islet-1 blueprint through the <a href="/submit">IIP form</a>.</p>

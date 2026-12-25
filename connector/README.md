@@ -19,7 +19,7 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 
 `npm run export` reads the blueprint repository at `../../OpenIslet` (or `OPENISLET_REPO`) and writes nothing there. A plain clone of the public repository already is the export, so it is checked and copied as it is, without its `.git` folder and Python caches. Exporting it again would change its manifest, and the website's numbers would stop matching it. The full working repository is exported with its own allowlist instead (`export_public_bundle()`). Either way the result is verified before `npm run bundle` uses it.
 
-## The twenty-two tools
+## The tools
 
 | Tool | What it does |
 | --- | --- |
@@ -39,6 +39,7 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 | `search_repo_docs` | Bounded BM25 full-text search across OpenIslet-authored Markdown, protocol/crosswalk JSON, FASTA constructs, and optionally scripts |
 | `search_in_file` | Exhaustive exact literal substring search across every line of one allowlisted OpenIslet-authored public file, with 1-based line numbers, chunk indices, and pinned citations |
 | `read_repo_file` | Bounded section or RFC 6901 JSON Pointer reader (`<= 24 KiB` per chunk) for any OpenIslet-authored public file, with chunk-pinned citation URLs |
+| `get_research_contributions` | Read research and T1D Origins credit that the contributor has approved for assistant sharing. Available when the research credit service is enabled |
 | `get_contributions` | Who has contributed, and what each IIP changed, in words. No scores or rankings |
 | `list_open_submissions` | Live list of IIPs currently submitted and waiting in the public review queue (sanitized metadata only — never raw issue bodies) |
 | `get_submission_status` | Where a submission is. Public, so no sign-in |
@@ -46,7 +47,7 @@ npm run mock-github   # a stand-in for GitHub, to try the submission queue (see 
 | `check_draft` | A dry run of the submission checks. It posts nothing |
 | `submit_proposal` | Sends an IIP to the public queue. Signed in with GitHub, it opens the public issue at once; not signed in, it saves the checked files for a day and returns a link to the web form with them filled in. When `SUBMISSIONS_OPEN` is `false`, it runs the same checks and reports that submissions are closed |
 
-13 tools select a data bundle using `version` (`draft`, `latest` or a locked name such as `islet-1.0`). This includes `get_prelab_checks`, which reports checks unavailable if the selected bundle lacks them. There is no fixed-snapshot fallback. For `get_contributions`, version only filters the list. Eight tools take no version argument. The list includes list_versions, list_open_submissions, get_submission_status, get_review_prompt, check_draft, submit_proposal, get_origins_proposal_template and prepare_origins_proposal. Every answer starts with a plain-English summary, ends with the version it came from, and comes with `structuredContent` for programs. Three prompts (`draft_a_proposal`, `blind_review`, `submit_my_proposal`) and six resources (the blueprint, the Idea Graveyard, versions, the review template, open questions and each study) are published too.
+13 tools select a data bundle using `version` (`draft`, `latest` or a locked name such as `islet-1.0`). This includes `get_prelab_checks`, which reports checks unavailable if the selected bundle lacks them. There is no fixed-snapshot fallback. For `get_contributions`, version only filters the list. For `get_research_contributions`, `version` filters the published revision that adopted the work. Eight tools take no version argument. The list includes list_versions, list_open_submissions, get_submission_status, get_review_prompt, check_draft, submit_proposal, get_origins_proposal_template and prepare_origins_proposal. Every answer starts with a plain-English summary, ends with the version it came from, and comes with `structuredContent` for programs. Three prompts (`draft_a_proposal`, `blind_review`, `submit_my_proposal`) and six resources (the blueprint, the Idea Graveyard, versions, the review template, open questions and each study) are published too.
 
 ## Reading T1D Origins
 

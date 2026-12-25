@@ -402,15 +402,17 @@ describe('Round-2 MCP bundle & tool regressions (R2-MCP-01..12, R2-GY-02)', () =
     }
   });
 
-  it('R2-MCP-11 & R2-SURF-07: syncs mcp_tool_schemas.json with [CLAIM] review template, 22 tools, canonical design enum docs, and connector README', () => {
+  it('R2-MCP-11 & R2-SURF-07: syncs mcp_tool_schemas.json with [CLAIM] review template, 23 tools, canonical design enum docs, and connector README', () => {
     const schemasPath = path.resolve(connectorRoot, '..', 'mcp_tool_schemas.json');
     const schemas = JSON.parse(fs.readFileSync(schemasPath, 'utf8')) as {
       tools: Array<{ name: string; inputSchema: { properties?: Record<string, { description?: string; enum?: string[] }> } }>;
       gatekeeper_blind_review_prompt_template: string;
       stage1_lab_desk_and_layer_simulation_extension_schemas: { note: string };
     };
-    expect(schemas.tools).toHaveLength(22);
-    expect(schemas.stage1_lab_desk_and_layer_simulation_extension_schemas.note).toContain('its 22 tools');
+    expect(schemas.tools).toHaveLength(23);
+    const credit = schemas.tools.find(t=>t.name==='get_research_contributions');
+    expect(Object.keys(credit!.inputSchema.properties!).sort()).toEqual(['article','candidate','claim','contribution','page','person','program','version']);
+    expect(schemas.stage1_lab_desk_and_layer_simulation_extension_schemas.note).toContain('its 23 tools');
     expect(schemas.gatekeeper_blind_review_prompt_template).toContain('[CLAIM]');
     expect(schemas.gatekeeper_blind_review_prompt_template).toContain('# Review:');
 
@@ -426,7 +428,8 @@ describe('Round-2 MCP bundle & tool regressions (R2-MCP-01..12, R2-GY-02)', () =
     }
 
     const readme = fs.readFileSync(path.join(connectorRoot, 'README.md'), 'utf8');
-    expect(readme).toContain('## The twenty-two tools');
+    expect(readme).toContain('## The tools');
+    expect(readme).toContain('`get_research_contributions`');
     expect(readme).toContain('`search_in_file`');
     expect(readme).toContain('`get_prelab_checks`');
   });

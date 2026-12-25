@@ -293,6 +293,10 @@ export function entryCard(note:Entry, ctx:Context):HTMLElement {
   if (note.reason && view==='mine') card.append(el('p','rd-reason','Review team · '+note.reason));
   if (note.openerWithdrawn && note.status==='pending') card.append(el('p','rd-reason','The author of the opening note has since withdrawn it. This response can still be published.'));
   const buttons=el('div','rd-actions');
+  if(document.getElementById?.('rd-recognition') && (view==='mine'||user?.moderator) && note.githubOrigin && !note.withdrawn){
+    const review=user?.moderator&&view!=='mine';
+    buttons.append(link(review?'Review contribution':'My research credit','/contributions#manage-'+(review?'review':'mine')+'-'+note.id));
+  }
   const decide=(d:Decision,cls?:string)=>action(decisions[d][0],()=>confirmDecision(note,d,ctx),cls);
   if (view!=='public' && note.parent && !note.openerWithdrawn && (view==='review'||note.status==='pending')) {
     const opener=link('Read opening note ↗',path+'#note-'+note.parent,true);

@@ -162,6 +162,10 @@ const topics = [
                 <p>Comments, replies and Origins Candidate Proposals are public on GitHub. Anyone can read them immediately. GitHub shows your account name and may notify followers and people you mention.</p>
                 <p>Leave personal information, medical records and identifying details out of your text and links. Others can copy public posts.</p>
               </li>
+              {import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true' && <li><strong>Research credit</strong>
+                <p>When a shared post leads to a review, we can keep a contribution record linked to the account, original post and revision. You choose whether to display a credit, link the post, include the credit in AI assistant results, or receive a follow-up here. These choices stay off GitHub. When posting directly, we keep an unmatched choice for up to a day. We keep the record while the contribution is active. After withdrawal of the source, we clear blocked records on a scheduled check after 30 days. We keep a short history of decisions for up to a year.</p>
+                <p>Review each proposed publication acknowledgement before inclusion. Change your choices in <a href="/contributions#manage">My research credit</a>. This affects future use and current listings. Archived publications, downloaded copies, the original GitHub comment and data already retrieved by others may remain available.</p>
+              </li>}
               <li><strong>Posting under your GitHub name</strong>
                 <p>You can copy your draft and post it yourself on GitHub. If posting from this site is available, you can authorise OpenIslet to post for you in the selected GitHub discussion. Signing in alone publishes nothing. This posting step uses no AI.</p>
                 <p>Check your account, the destination and the exact text. Only choose <strong>Post publicly on GitHub</strong> when you’re ready for anyone to read it. To edit or delete your post, go to GitHub.</p>

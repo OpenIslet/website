@@ -1,4 +1,5 @@
 ---
+import CreditListing from '../components/credit/Listing.astro';
 import Layout from '../layouts/Layout.astro';
 import { discussionOpen, indexable, showOrigins } from '../data/site';
 import { publications } from '../data/origins-publications';
@@ -73,6 +74,7 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
                 <summary>Contribute</summary>
                 <div>
                   <a class="og-nav-guide" href="#how-it-works">How to contribute</a>
+                  <a href="#contribute">Share evidence or a check</a>
                   <a href="/t1d-origins/proposals">Browse proposals</a>
                   <button type="button" data-discuss-step="ORIGINS-001 · Suggested change" aria-describedby="og-public">Suggest a change</button>
                   <button type="button" data-propose aria-haspopup="dialog" aria-describedby="og-public">Submit an OCP</button>
@@ -266,6 +268,7 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
           <a href={academicPaper}>Academic preprint <span aria-hidden="true">↗</span></a>
           <section id="history" class:list={{'og-empty':!candidate.revisions?.length}} aria-labelledby="og-history">
             <h3 id="og-history">Revision history</h3>
+            {import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true' && <a href="/contributions#origins-credit">T1D Origins contributors →</a>}
             {candidate.revisions?.length ? <ol class="og-revisions">{candidate.revisions.map(rev=><li data-origin-revision>
               <time datetime={rev.date}>{rev.date}</time>
               <h4>{rev.label}</h4>
@@ -273,6 +276,7 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
               <div>Contributed by <span data-revision-credit>{rev.contributors.join(', ')}</span></div>
               <a data-revision-source href={rev.href} rel="noopener noreferrer nofollow">View suggestion</a>
             </li>)}</ol> : <p>No revisions to this candidate yet.</p>}
+          {import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true' && <CreditListing scope="history"/>}
           </section>
         </div>
       </article>

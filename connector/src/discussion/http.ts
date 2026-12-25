@@ -7,6 +7,11 @@ import { readCapped } from '../queue-http';
 import type { BridgeEnv } from './github-types';
 import type { PanelEnv } from './panel-providers';
 export interface DiscussionEnv extends QueueEnv, BridgeEnv, PanelEnv {
+  DISCUSSION_CREDITS?:string;
+  DISCUSSION_CREDIT_WRITE?:string;
+  DISCUSSION_CREDIT_PUBLIC?:string;
+  DISCUSSION_CREDIT_MCP?:string;
+  DISCUSSION_FOUNDER_IDS?:string;
   DISCUSSION_AUTHOR_OPEN?: string;
   DISCUSSION_AUTHOR_CLIENT_ID?: string;
   DISCUSSION_AUTHOR_CLIENT_SECRET?: string;
@@ -32,13 +37,17 @@ export const COOKIE = '__Secure-oi-discussion';
 export const PREFIX = '/api/discussion/';
 
 const reads = new Map([
+  ['credit-list',['scope','candidate','article','claim','contribution','version','program','person','page']],
+  ['credit-export',['paper','version','format','page']],
+  ['credit-inbox',['view','page','note']],
   ['bridge', ['paper']], ['counts', ['paper', 'surface']],
   ['session', []], ['notes', ['paper', 'cursor', 'surface']], ['thread', ['paper', 'id', 'surface']],
   ['mine', ['paper', 'cursor', 'surface']], ['review', ['paper', 'cursor']],
 ]);
 const writes = new Map([
+  ['credit-edit',['expectedLogin','action']],
   ['review-mode', ['mode','generation']],
-  ['post', ['paper','text','parent','expectedLogin','confirmed','requestId','orcid']],
+  ['post', ['paper','text','parent','expectedLogin','confirmed','requestId','orcid','recognition']],
   ['login', ['remember', 'bindingHash','author']], ['finish', ['code', 'state', 'binding']],
   ['logout', []], ['orcid', ['bindingHash']], ['verify', ['code', 'state', 'binding']], ['unlink', []],
   ['withdraw', ['id', 'revision']], ['moderate', ['id', 'action', 'reason', 'revision']],
@@ -119,7 +128,7 @@ export async function handleDiscussion(request: Request, env: DiscussionEnv): Pr
         return fail(415, 'json_required', 'Use a JSON request.');
       }
       // A public GitHub post may contain 20,200 escaped UTF-16 code units.
-      const bytes = await readCapped(request, route==='post'?128*1024:4096);
+      const bytes = await readCapped(request, route==='post'?128*1024:route==='credit-edit'?12*1024:4096);
       if (!bytes) return fail(413, 'too_large', 'This request is too large.');
       try {
         body = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: false }).decode(bytes));
@@ -130,12 +139,14 @@ export async function handleDiscussion(request: Request, env: DiscussionEnv): Pr
     }
     for (const [key, value] of Object.entries(body)) {
       if (!fields.includes(key)) return invalid();
-      if (key === 'generation' && route==='review-mode') {
+      if ((key==='action'&&route==='credit-edit')||(key==='recognition'&&route==='post')) {
+        if(!value||typeof value!=='object'||Array.isArray(value))return invalid();
+      } else if (key === 'generation' && route==='review-mode') {
         if (typeof value!=='number' || !Number.isSafeInteger(value) || value<0) return invalid();
       } else if (typeof value !== 'string' && typeof value !== 'boolean') return invalid();
     }
     // The article header reads public totals only, regardless of sign-in.
-    const token = route === 'counts' || route === 'bridge' ? '' : sessionToken(request);
+    const token = route === 'credit-list' || route === 'counts' || route === 'bridge' ? '' : sessionToken(request);
     if (token === null) return fail(400, 'ambiguous_session', 'Clear discussion cookies and sign in again.');
     const call: DiscussionRequest = {
       route, body,

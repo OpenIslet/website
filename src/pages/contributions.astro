@@ -1,10 +1,8 @@
 ---
+import CreditListing from '../components/credit/Listing.astro';
+const credits=import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true';
 import Layout from '../layouts/Layout.astro';
-import CellField from '../components/CellField.astro';
-import Decides from '../components/credit/Decides.astro';
-import Community from '../components/goal/How3.astro';
-import Named from '../components/credit/Named.astro';
-import Grows from '../components/credit/Grows.astro';
+import Prints from '../components/credit/Prints.astro';
 import { contributors, outcomes, outcomeKinds, quietOutcomes, showExamples, standingOf, standingsShown, type Standing } from '../data/contributions';
 import { BADGE_TIER_ORDER, TIERS, badge } from '../data/badgeArt';
 import {
@@ -14,7 +12,7 @@ import {
   readmeEmbedMarkdown,
   showBadges,
 } from '../data/badges';
-import { issuesUrl, longDate, social, startHref } from '../data/site';
+import { issuesUrl, longDate, social, startHref, showOrigins, discussionOpen } from '../data/site';
 import { draft, planned } from '../data/versions';
 
 const kindLabel = { person: 'Person', lab: 'AI lab' };
@@ -37,77 +35,47 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
 
 <Layout
   title="Contributions"
-  description="Who has helped improve the OpenIslet blueprint, what each of their IIPs changed, and how credit works."
+  description="Explore the people, proposals and research behind OpenIslet, and find out how to contribute to Islet-1 and T1D Origins."
   current="contributions"
   share="contributions"
 >
   <header class="top on-dark">
-    <div class="top__bg" aria-hidden="true"><CellField seed={21} count={46} /></div>
     <div class="container top__inner">
       <div class="intro-text">
-      <p class="top__eyebrow">Contributions</p>
-      <h1>Who has helped, and what they did</h1>
-      <p class="top__lead">Every proposal has a public record. See who suggested a change, how it was reviewed and what happened to it.</p>
-
-      <nav class="board-links" aria-label="Find a contribution or take part">
-        <a href="#board" class="btn btn--light">Browse contributions ↓</a>
-        <a href="#take-part">How to contribute</a>
-        <a href="#credit">How credit works</a>
-      </nav>
+        <h1>Contributions</h1>
+        <p class="top__lead">Meet the people who question the evidence, test ideas and help shape OpenIslet’s research.</p>
+        <nav class="board-links" aria-label="Contributions">
+          <a class="btn" href="#take-part">How to contribute <span aria-hidden="true">↓</span></a>
+          {credits && <a href="#manage">My research credit</a>}
+          <a href="#credit">How credit works</a>
+          {showBadges && <a href="#gallery">View badges</a>}
+        </nav>
       </div>
-      <div class="community" aria-hidden="true"><Community /></div>
+      <img class="weave" width="1400" height="667" src="/credits/collaboration-1400.webp" srcset="/credits/collaboration-820.webp 820w, /credits/collaboration-1400.webp 1400w" sizes="(max-width: 650px) 430px, 50vw" fetchpriority="high" alt=""/>
     </div>
   </header>
-
-  <section class="boardsec" id="board">
-    <div class="container">
-
-      <h2 class="h2 boardsec__h">Contribution history</h2>
-      <p class="lead boardsec__lead">
-        Open a name to see their proposals and the decisions behind them.
-      </p>
-
-      {
-        showExamples && (
-          <p class="sample"><strong>Example rows.</strong> Rows marked Example show how the board will look once people start contributing. They are not real contributions.</p>
-        )
-      }
-
-      {
-        showBadges && (
-          <details class="badge-legend">
-            <summary>How credit and badges work</summary>
-            <p>
-              Each contribution is credited to the version it joins. The open draft began on {longDate(draft.opens)}.
-              The Islet-1.0 release is planned for {longDate(planned[0].lock)}.
-              <a href="#credit">Read the credit policy</a>
-            </p>
-            <p>
-              Every credited community contributor earns the green Islet-1 Contributor crest. Project founders are excluded.
-              The badge beside each name reflects that person’s strongest verified contribution.
-              <a href="#badge-criteria">See the criteria for each badge</a>
-            </p>
-            <ul class="badge-key" role="list">
-              {BADGE_TIER_ORDER.map((tier) => (
-                <li>
-                  <span aria-hidden="true">
-                    <Fragment set:html={badge({ tier, size: 88, lod: 'hi', uid: `legend-${tier}-` })} />
-                  </span>
-                  {TIERS[tier].name}
-                </li>
-              ))}
-            </ul>
-          </details>
-        )
-      }
-
-      <form class="filters" role="search">
+  <section class="boardsec" id="board" aria-labelledby="people-heading">
+    <div class:list={['container','hub',{'with-prints':showBadges}]}>
+    <div class="directory">
+      <h2 class="h2 boardsec__h" id="people-heading">Contributors</h2>
+      <nav class="areas" id="contribution-areas" aria-label="Browse by project">
+        <a href="#board" aria-current="true">All work</a>
+        <a href="#islet-1" id="islet-1">Islet-1</a>
+        {showOrigins && <a href="#origins-credit" id="origins-credit">T1D Origins</a>}
+        <a href="#research-credit" id="research-credit">Research</a>
+      </nav>
+      {credits && <CreditListing scope="directory"/>}
+      <div id="history">
+      {credits && <h3 class="h3">Islet-1</h3>}
+      <p id="scope-label">Open a name to see each contribution and the decision behind it.</p>
+      {showExamples && <p class="sample">Rows marked Example are fictional.</p>}
+      <form id="filters" class="filters" role="search">
         <label class="filters__search">
           <span>Search</span>
-          <input id="q" type="search" placeholder="Name, proposal title or IIP number" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+          <input id="q" type="search" placeholder="Name, title or IIP number" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search" />
         </label>
         <label>
-          <span>Who</span>
+          <span>Contributor</span>
           <select id="kind">
             <option value="all">Everyone</option>
             <option value="person">People</option>
@@ -173,6 +141,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                       </span>
                     </span>
                     <span class="crow__did">
+                      <span class="programme">Islet-1</span>
                       {c.did.filter((d) => !quiet.has(d.key)).map((d) => (
                         <span>
                           {d.label}
@@ -180,7 +149,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                         </span>
                       ))}
                     </span>
-                    <span class="crow__n"><span data-matched></span><b>{c.contributions.length}</b> {c.contributions.length === 1 ? 'contribution' : 'contributions'}</span>
+                    <span class="crow__n"><span data-matched></span><b>{c.contributions.length}</b> {c.contributions.length === 1 ? 'IIP' : 'IIPs'}</span>
                     <span class="crow__date">{shortDate(c.last)}</span>
                     {
                       showBadges && (
@@ -191,7 +160,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                                 <Fragment set:html={badge({ tier: profile.tier, size: 68, lod: 'hi', uid: `row-${safeUid(c.handle)}` })} />
                               </span>
                               <span class="badge-tile__meta">
-                                <span class="badge-tile__stage">Stage 0</span>
+                                <span class="badge-tile__stage">Islet-1 · Stage 0</span>
                                 <strong class="badge-tile__name">{TIERS[profile.tier].name}</strong>
                                 <span class="badge-tile__count">{profile.creditedCount} credited</span>
                               </span>
@@ -267,7 +236,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                                           <Fragment set:html={badge({ tier: iipBadge, size: 40, lod: 'hi', uid: `iip-${safeUid(x.id)}` })} />
                                         </span>
                                         <span class="badge-tile__meta badge-tile__meta--sm">
-                                          <span class="badge-tile__stage">Stage 0</span>
+                                          <span class="badge-tile__stage">Islet-1 · Stage 0</span>
                                           <strong class="badge-tile__name">{TIERS[iipBadge].name}</strong>
                                         </span>
                                       </span>
@@ -304,7 +273,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                               <p class="citem__summary">{x.summary}</p>
                               {o && (
                                 <p class="citem__outcome">
-                                  <strong>{outcomes[o.kind].why}:</strong> {o.note}
+                                  <strong>{outcomes[o.kind].why}</strong> · {o.note}
                                   {o.with?.length ? ` Credited together with ${o.with.join(', ')}.` : ''}
                                   {/* A real record's number is its issue in the public queue (IIP-0042 is issue 42); an example's is not. */}
                                   {o.same_as &&
@@ -328,13 +297,13 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                               {/* With more than one IIP, each shows its own models, so one IIP's tools are never read as another's. */}
                               {c.contributions.length > 1 && x.models.length > 0 && (
                                 <p class="crow__models">
-                                  <span>AI models used, as reported by the contributor:</span>
+                                  <span>AI models reported by the contributor</span>
                                   {x.models.map((m) => <span class="mono-chip">{m}</span>)}
                                 </p>
                               )}
                               {x.follow_ups?.length ? (
                                 <div class="citem__later">
-                                  <strong>Since then:</strong>
+                                  <strong>Since then</strong>
                                   <ul>
                                     {x.follow_ups.map((f) => (
                                       <li>
@@ -352,7 +321,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                     </ul>
                     {c.contributions.length === 1 && (
                       <p class="crow__models">
-                        <span>AI models used, as reported by the contributor:</span>
+                        <span>AI models reported by the contributor</span>
                         {c.models.map((m) => <span class="mono-chip">{m}</span>)}
                       </p>
                     )}
@@ -394,6 +363,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                       )
                     }
                     <div class="crow__links">
+                      <a class="textlink" href={'#'+c.handle}>Link to this profile</a>
                       {!c.example && c.handle && <a class="textlink" href={`https://github.com/${c.handle}`} rel="noopener">@{c.handle} on GitHub →</a>}
                       {c.contributions.length > 3 && <a class="textlink" href="#q">Back to search ↑</a>}
                     </div>
@@ -404,69 +374,100 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
           })
         }
       </ol>
-      <p class="empty" id="empty" hidden>No contributors match. Clear the search or the filters.</p>
-    </div>
-  </section>
-
-  <section class="invitation on-dark" id="take-part" aria-label="How to contribute">
-    <div class="container">
-      <div class="invite">
-        <article class="invite__card">
-          <p class="invite__k">Anyone can contribute</p>
-          <h2>You don’t need a lab or a degree</h2>
-          <p>
-            Paste the OpenIslet starter pack into any AI chat (or connect it over MCP), and ask it to stress-test the blueprint or to find a way to improve it. Then send in what it finds, as an Islet Improvement Proposal (IIP).
-            Every IIP is checked in the open, and if it improves the plan, you are credited by name.
-          </p>
-          <a class="btn btn--light btn--lg" href={`${startHref}#step-1`}>Start here</a>
-        </article>
-        <article class="invite__card invite__card--lab">
-          <p class="invite__k">AI labs are especially welcome</p>
-          <h2>Point your best models at a problem that matters</h2>
-          <p>
-            A lot of effort goes into AI benchmarks. Far less goes into asking whether AI can solve a real problem that matters.
-            A cure for type 1 diabetes is one.
-          </p>
-          <p>
-            If your lab has models more capable than anything public, point them at the blueprint, privately and on your own computers,
-            and share only what they find. We never see your model, prompts or keys, and you choose how the model is named, even
-            “Unreleased model”. Check the public preview before sharing; we publish every decision and credit accepted improvements to the blueprint.
-          </p>
-          <a class="btn btn--outline-light btn--lg" href={`${startHref}?path=lab#step-1`}>The AI lab guide</a>
-        </article>
+      <p class="empty" id="empty" hidden>No contributors match. Try a different name or clear the filters.</p>
       </div>
+      {showOrigins && <section class="new-work" id="origins-work" aria-labelledby="new-origins">
+        <h3 id="new-origins">How a lead becomes a contribution</h3>
+        <p>A reader can spot a missing comparison, check a finding or propose a new explanation. A useful lead can earn credit even if the conclusion stays the same.</p>
+        {!credits && <p class="record-status">No T1D Origins credits have been published here yet. {discussionOpen ? "You can read the discussion on the candidate page." : "The evidence on the candidate page is open to everyone."}</p>}
+        <div class="inline-links"><a href={discussionOpen?'/t1d-origins#contribute':'/t1d-origins'}>Contribute to T1D Origins →</a><a href="#origins-policy">How we recognise your work</a></div>
+      </section>}
+      <section class="new-work" id="paper-work" aria-labelledby="new-paper">
+        <h3 id="new-paper">Research contributions</h3>
+        <p>A question or a new analysis can change how we read a paper. Share it on the paper itself. If the same work informs a candidate too, it can be linked to both.</p>
+        {!credits && <p class="record-status">No paper credits have been published in this directory yet. Reader comments appear on the papers.</p>}
+        <div class="inline-links"><a href="/research">Browse research papers →</a><a href="#origins-policy">How we recognise your work</a></div>
+      </section>
+    </div>
+    {showBadges && <aside class="gallery" id="gallery" aria-labelledby="art-heading">
+      <h2 id="art-heading">Badge gallery</h2>
+      {showOrigins && <div class="gallery-menu" id="art-menu" role="group" aria-label="Badge collection">
+        <button type="button" aria-pressed="true" data-series="origins">T1D Origins</button>
+        <button type="button" aria-pressed="false" data-series="islet">Islet-1</button>
+      </div>}
+      {showOrigins && <Prints/>}
+      <div id="islet-badges">
+        <ul class="badge-key" role="list">
+          {BADGE_TIER_ORDER.map((tier) => (
+            <li><a href="#badge-criteria">
+              <span aria-hidden="true"><Fragment set:html={badge({ tier, size: 88, lod: 'hi', uid: `legend-${tier}-` })} /></span>
+              {tier==='contributor'?'Contributor':TIERS[tier].name}
+            </a></li>
+          ))}
+        </ul>
+        <p>The three cells fill with colour as a contribution changes the blueprint. Every credited community member earns the green crest.</p>
+      </div>
+      <a class="gallery-cta" id="gallery-cta" href={showOrigins?'#origins-policy':'#badge-criteria'}>How badges are earned →</a>
+    </aside>}
     </div>
   </section>
-
+  <section class="invitation" id="take-part" aria-labelledby="routes">
+    <div class="container">
+      <h2 class="h2" id="routes">How to contribute</h2>
+      <div class="path-grid">
+        {showOrigins && <section>
+          <h3>Test an explanation</h3>
+          <p>Share evidence for or against a T1D Origins candidate, or propose a different explanation.</p>
+          <a href={discussionOpen?'/t1d-origins#contribute':'/t1d-origins'}>Explore T1D Origins →</a>
+        </section>}
+        <section>
+          <h3>Respond to a paper</h3>
+          <p>Ask a question, report a correction or share your own analysis in the reader comments.</p>
+          <a href="/research">Find a paper →</a>
+        </section>
+        <section>
+          <h3>Improve Islet-1</h3>
+          <p>Suggest a change to the cell replacement blueprint with an Islet Improvement Proposal (IIP).</p>
+          <a href="/submit">Submit an IIP →</a>
+        </section>
+      </div>
+      <div class="inline-links tools"><span>Working with an AI assistant?</span><a href={`${startHref}#step-1`}>Start here</a><a href={`${startHref}?path=lab#step-1`}>Guide for AI labs</a></div>
+    </div>
+  </section>
   <section class="credit" id="credit">
     <div class="container">
-      <p class="eyebrow">Credit</p>
-      <h2 class="h2 credit__h">How credit works</h2>
-      <p class="lead credit__lead">
-        Your name appears alongside the changes your proposal made. There are no points or leaderboards.
-      </p>
-
-      <div class="hows">
-        <article class="how">
-          <div class="how__pic"><Decides /></div>
-          <h3>A person decides</h3>
-          <p>Each week a person reviews the IIPs, with AI helping, and writes down what each one did and why.</p>
-        </article>
-        <article class="how">
-          <div class="how__pic"><Named /></div>
-          <h3>Your name goes in the version</h3>
-          <p>
-            If your IIP improved the blueprint, the changelog credits you, and so does the next locked version, the one labs test and cite.
-            Accepted, credited contributions are shared on <a href={social.x.url} rel="noopener">{social.x.handle}</a> too, whether they came from a person or an AI lab.
-          </p>
-        </article>
-        <article class="how">
-          <div class="how__pic"><Grows /></div>
-          <h3>Credit keeps growing</h3>
-          <p>When a later IIP builds on yours, or a lab tests it, that is added to your record.</p>
-        </article>
-      </div>
-
+      <h2 class="h2">How credit works</h2>
+      <p class="lead credit__lead">We record who did what and where the work helped. A finding that challenges an idea counts just as much as one that supports it.</p>
+      {showOrigins && <div class="recognition" id="origins-policy">
+        <div>
+          <h3>T1D Origins and research</h3>
+          <p>You can start with a comment. A reviewer can follow up a lead without asking you to submit it again. Publishing a comment, checking its results and using it in a new version are separate decisions.</p>
+          <p>We record who raised the question, who tested it and what changed. If a later check reveals how much the original lead mattered, we can revisit the credit.</p>
+          {showBadges && <details class="four-rules">
+            <summary>What earns each Origins badge?</summary>
+            <dl>
+              <dt>Contributor</dt><dd>Your lead prompted a documented check or made one possible.</dd>
+              <dt>Signal</dt><dd>Your work clarified a finding, even if the conclusion stayed the same.</dd>
+              <dt>Shield</dt><dd>Your work led to a published correction or safeguard that changed how the evidence is interpreted.</dd>
+              <dt>Catalyst</dt><dd>Your work led to a published change in a central conclusion or the direction of the investigation.</dd>
+            </dl>
+            <p>We recognise your strongest contribution in each project. Repeating an idea does not raise its level. Founders are excluded from community badges.</p>
+          </details>}
+          {showBadges && <p><a href="#origins-badges">Explore the four Origins badges ↑</a></p>}
+        </div>
+        {credits && <p>Already shared a note? Sign in with the same GitHub account you used to post it, then open <a href="#manage">My research credit</a>. Choose how we can credit you or withdraw permission. You can use your original post.</p>}
+      </div>}
+      <details class="policy-extra" id="publication-credit">
+        <summary>How would my name appear in a paper?</summary>
+        <p>For project papers and preprints with multiple contributors we use the group name <strong>OpenIslet Contributors</strong>. The “Contributions and acknowledgements” section explains who did what. You can choose how you are named or decline a listing. We ask you to approve your exact line and where it will appear, including any Zenodo record.</p>
+        <p>We consider authorship separately when preparing a journal submission. A badge does not confer authorship. Your original GitHub post remains public under your GitHub account.</p>
+      </details>
+      <details class="policy-extra">
+        <summary>What if a result is only partly reproduced?</summary>
+        <p>We can acknowledge the comparison you made and say which parts we checked. A useful question may still deserve credit even when some counts differ. A whole comment needs a separate scientific review before we mark its result as checked.</p>
+      </details>
+      <h3 class="islet-heading">Islet-1 and the blueprint</h3>
+      <p class="credit-note">A person reviews each IIP and explains the decision. The open draft began on {longDate(draft.opens)}. The Islet-1.0 release is planned for {longDate(planned[0].lock)}. Credited changes appear in the version they helped shape and may be shared on <a href={social.x.url} rel="noopener">{social.x.handle}</a>.</p>
       <div class="outs">
         <div class="outs__group">
           <h3>Named in the next version</h3>
@@ -499,9 +500,9 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
       {
         showBadges && (
           <div class="criteria" id="badge-criteria">
-            <h3>How Stage 0 badges are awarded</h3>
+            <h3>How Islet-1 Stage 0 badges are awarded</h3>
             <p class="criteria__lead">
-              Community contributors earn a badge for their strongest verified contribution. Founders are excluded. Ten <strong>Signal</strong> contributions still earn <strong>Signal</strong>. A single proposal must meet the criteria for <strong>Shield</strong> or <strong>Catalyst</strong>. Uncredited outcomes (<em>Kept for later</em>, <em>Not taken up</em>, <em>Already covered</em>, <em>Needs work</em>) never earn a badge.
+              Community contributors earn a badge for their strongest verified contribution. Project founders are excluded. Ten <strong>Signal</strong> contributions still earn <strong>Signal</strong>. A single proposal must meet the criteria for <strong>Shield</strong> or <strong>Catalyst</strong>. Uncredited outcomes (<em>Kept for later</em>, <em>Not taken up</em>, <em>Already covered</em>, <em>Needs work</em>) never earn a badge.
             </p>
             <div class="criteria__list">
               <div class="criteria__card criteria__card--contributor">
@@ -528,7 +529,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
                 </span>
                 <dl class="criteria__body">
                   <dt>Shield <span class="mono">2 cells painted</span></dt>
-                  <dd>Substantive change to a blueprint protocol, quantitative parameter, or safety check; a critical flaw catch exposing a real weakness in an active blueprint component; or an independently verified shift of <strong>&lt; 3 percentage points</strong> in the audited computational odds in either direction.</dd>
+                  <dd>Substantive change to a blueprint protocol, quantitative parameter, or safety check, a critical flaw found in an active blueprint component, or an independently verified shift of <strong>&lt; 3 percentage points</strong> in the audited computational odds in either direction.</dd>
                 </dl>
               </div>
               <div class="criteria__card criteria__card--catalyst">
@@ -558,15 +559,6 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
     </div>
   </section>
 
-  <section class="cta on-dark">
-    <div class="container cta__inner">
-      <div>
-        <h2>Your AI could be next on this board</h2>
-        <p>Give it the starter pack in a few minutes, and ask it to look for a weak spot.</p>
-      </div>
-      <a class="btn btn--light btn--lg" href={`${startHref}#step-1`}>Start here</a>
-    </div>
-  </section>
 </Layout>
 
 <script>
@@ -686,6 +678,8 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
 </script>
 
 <script>
+  import { setupHub } from '../scripts/contribution-hub';
+  setupHub();
   import { copyWithFlash } from '../scripts/group';
 
   const statusTimers = new WeakMap<HTMLElement, number>();
@@ -722,134 +716,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
 </script>
 
 <style>
-  .top {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: var(--ink);
-    color: var(--dark-text);
-  }
-  .top__bg {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
-  .top__bg::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(11, 27, 38, 0.72) 0%, rgba(11, 27, 38, 0.94) 100%);
-  }
-  .top__inner {
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  }
-  .top__eyebrow {
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--accent-lt);
-  }
-  .top h1 {
-    margin-top: 0.75rem;
-    max-width: 52rem;
-    font-size: clamp(2.125rem, 4.6vw, 3.5rem);
-    line-height: 1.05;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    color: #fff;
-    text-wrap: balance;
-  }
-  .top__lead {
-    margin-top: 1.125rem;
-    max-width: 40rem;
-    font-size: 1.1875rem;
-    color: var(--dark-soft);
-  }
-
-  /* Two plain columns under a rule, with the buttons straight after the words. */
-  .invite {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
-    gap: 2.5rem 3rem;
-    margin-top: 2.5rem;
-  }
-  .invite__card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.875rem;
-    padding-top: 1.25rem;
-    border-top: 3px solid rgba(255, 255, 255, 0.3);
-  }
-  .invite__card--lab {
-    border-top-color: var(--accent-lt);
-  }
-  .invite__k {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--accent-lt);
-  }
-  .invite__card h2 {
-    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
-    line-height: 1.2;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: #fff;
-    text-wrap: balance;
-  }
-  .invite__card p:not(.invite__k) {
-    font-size: 1.0625rem;
-    color: var(--dark-soft);
-    text-wrap: pretty;
-  }
-  .invite__card .btn {
-    margin-top: 0.5rem;
-  }
-
-  /* board */
-  .boardsec {
-    padding-block: clamp(3rem, 6vw, 5rem);
-  }
-  .boardsec__h {
-    margin-top: 0.75rem;
-  }
-  .boardsec__lead {
-    margin-top: 0.875rem;
-    max-width: 44rem;
-  }
-  .sample {
-    margin-top: 1.5rem;
-    padding-left: 1rem;
-    border-left: 3px solid var(--threat);
-    font-size: 0.9375rem;
-    color: var(--body);
-  }
-  .badge-legend p {
-    max-width: 74ch;
-    margin-top: 0.65rem;
-    font-size: 0.9375rem;
-    color: var(--body);
-    text-wrap: pretty;
-  }
-  .badge-key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
-    margin: 1rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .badge-key li {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    font-weight: 500;
-  }
-  .badge-key :global(svg) {
-    display: block;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.375rem;
-  }
+  /* The original proposal profile and share controls. */
   .crow__links {
     display: flex;
     flex-wrap: wrap;
@@ -1263,66 +1130,6 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
   details[open] > .crow__sum .crow__chev {
     transform: rotate(180deg);
   }
-  @container board (width < 62rem) {
-    .crow__sum--badged {
-      grid-template-columns: minmax(0, 1fr) auto 1rem;
-      grid-template-areas: 'who badge chev' 'did did did' 'n date date';
-    }
-    .crow__sum--badged .crow__who {
-      grid-area: who;
-    }
-    .crow__sum--badged .crow__badge {
-      grid-area: badge;
-    }
-    .crow__sum--badged .crow__did {
-      grid-area: did;
-      flex-flow: row wrap;
-      gap: 0.125rem 1rem;
-    }
-    .crow__sum--badged .crow__chev {
-      grid-area: chev;
-    }
-    .crow__sum--badged .crow__n {
-      grid-area: n;
-    }
-    .crow__sum--badged .crow__date {
-      grid-area: date;
-    }
-  }
-  @container board (width < 50rem) {
-    .crow__sum {
-      grid-template-columns: minmax(0, 1fr) auto 1rem;
-      grid-template-areas: 'who who chev' 'did did did' 'n date date';
-    }
-    .crow__sum--badged {
-      grid-template-columns: minmax(0, 1fr) auto 1rem;
-      grid-template-areas: 'who who chev' 'badge badge badge' 'did did did' 'n date date';
-    }
-    .crow__sum--badged .crow__badge {
-      justify-content: flex-start;
-    }
-    .crow__sum--badged .crow__badge:empty {
-      display: none;
-    }
-    .crow__who {
-      grid-area: who;
-    }
-    .crow__did {
-      grid-area: did;
-      flex-flow: row wrap;
-      gap: 0.125rem 1rem;
-    }
-    .crow__chev {
-      grid-area: chev;
-    }
-    .crow__n {
-      grid-area: n;
-    }
-    .crow__date {
-      grid-area: date;
-    }
-  }
-
   .crow__body {
     padding: 0.25rem 0 1.25rem;
   }
@@ -1470,43 +1277,6 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
     max-width: 46rem;
   }
   /* Three in a row, or one under another: never two and one. */
-  .hows {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
-    margin-top: 2rem;
-  }
-  @media (max-width: 52em) {
-    .hows {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  .how {
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-  }
-  .how__pic {
-    padding: 0.75rem;
-    border-radius: 0.75rem;
-    background: var(--ink);
-  }
-  .how__pic :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .how h3 {
-    margin-top: 0.25rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .how p {
-    font-size: 1rem;
-    color: var(--body);
-    text-wrap: pretty;
-  }
   .outs {
     display: grid;
     gap: 1.5rem;
@@ -1595,87 +1365,130 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
     text-wrap: pretty;
   }
 
-  .cta {
-    background: var(--ink);
-    padding-block: clamp(2.5rem, 5vw, 4rem);
+  .top{background:#061b2b;color:#fff;overflow:hidden}
+  .top__inner{position:relative;isolation:isolate}
+  .intro-text{padding-block:clamp(2.2rem,3.35vw,3.65rem);position:relative;width:fit-content}
+  .top h1{font-size:clamp(2.42rem,4.1vw,3.85rem);font-weight:600;line-height:1.05;letter-spacing:-.045em;color:white}
+  .top__lead{font-size:clamp(1.04rem,1.4vw,1.23rem);line-height:1.5;color:#e0edf3;max-width:min(41vw,29em);margin-top:.85rem;text-wrap:pretty}
+  .weave{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:57%;height:auto;z-index:-1;mask-image:linear-gradient(to right,transparent,#000 22%,#000 96%,transparent)}
+  .board-links,.inline-links{display:flex;align-items:center;gap:.55rem 1.45rem;flex-wrap:wrap;font-weight:600}
+  .board-links{margin-top:1.5rem;font-size:1rem}
+  .board-links a{color:#fff;text-underline-offset:.22em;text-decoration-thickness:1px}
+  .board-links .btn{background:#9df2db;color:#062532;gap:.72rem;padding:.68rem 1.1rem;text-decoration:none}
+  .board-links .btn:hover{background:#d2fff1}
+  .boardsec{padding-block:clamp(1.85rem,2.8vw,3rem) 3.2rem;background:white}
+  .directory{container:directory / inline-size;min-width:0}
+  .hub.with-prints{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,31%);gap:clamp(1.35rem,3.2vw,3.4rem)}
+  .hub [hidden]{display:none!important}
+  .hub :is(h2,.h2){font-size:clamp(1.6rem,2.2vw,2.18rem);font-weight:600;letter-spacing:-.035em;line-height:1.17}
+  .areas,.gallery-menu{display:flex;gap:0 1.45rem;margin-top:.68rem;align-items:center;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .areas a,.gallery-menu button{border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:.58rem .02rem;font-weight:600;font-size:1rem;color:var(--muted);background:none;text-decoration:none;cursor:pointer;line-height:1.5}
+  .areas a:hover,.gallery-menu button:hover{color:var(--ink);border-color:#a7b7eb}
+  .areas a[aria-current],.gallery-menu button[aria-pressed=true]{border-color:#2942d5;color:#1a319d}
+  .areas a,.gallery,.new-work,.recognition,#board{scroll-margin-top:5.6rem}
+  #scope-label{color:var(--body);line-height:1.5;margin-top:1.2rem}
+  .gallery{border-left:1px solid var(--line);padding-left:clamp(1.5rem,2.7vw,2.75rem);align-self:start;min-width:0}
+  .gallery-menu{margin-bottom:1.45rem}
+  .badge-key{display:grid;grid-template-columns:1fr 1fr;gap:.66rem .94rem;list-style:none;margin:0;padding:0}
+  .badge-key a{display:grid;gap:.44rem;text-decoration:none;font-weight:600;font-size:.98rem;color:var(--ink);padding-bottom:.44rem}
+  .badge-key a:hover{text-decoration:underline}
+  .badge-key :global(svg){width:100%;height:auto;display:block;border-radius:4px}
+  #islet-badges p,.gallery-cta{font-size:.98rem;line-height:1.52;margin-top:.85rem}
+  #islet-badges p{color:var(--body)}
+  .gallery-cta{display:block;font-weight:600;text-underline-offset:.2em}
+  .filters{grid-template-columns:minmax(0,1.75fr) minmax(0,.84fr) minmax(0,1.12fr) minmax(0,1fr);margin-top:1.08rem}
+  .filters select,.filters input{min-width:0;font-size:.955rem}
+  .filter-meta,.matches{display:flex;align-items:center;gap:.25rem 1rem;flex-wrap:wrap}
+  .filter-meta{justify-content:space-between;margin-top:1.1rem}
+  .count{margin:0}
+  #reset-filters{border:0;background:none;color:#1636bc;font-weight:600;cursor:pointer;padding:.28rem .35rem}
+  #reset-filters:hover{text-decoration:underline}
+  .board{container:board / inline-size}
+  .programme{color:var(--ink);font-weight:600}
+  .crow__sum{grid-template-columns:minmax(0,1.18fr) minmax(0,1fr) auto 1rem;grid-template-areas:'who did n chev' 'who did date chev';gap:.1rem .9rem}
+  .crow__sum--badged{grid-template-columns:minmax(0,1.24fr) minmax(0,1fr) auto 10.45rem 1rem;grid-template-areas:'who did n badge chev' 'who did date badge chev'}
+  .crow__who{grid-area:who;overflow-wrap:anywhere}
+  .crow__did{grid-area:did;font-size:.89rem}
+  .crow__n{grid-area:n;align-self:end}
+  .crow__date{grid-area:date;align-self:start}
+  .crow__chev{grid-area:chev}
+  .crow__badge{grid-area:badge}
+  .crow__badge .badge-tile{padding:.44rem;gap:.55rem;width:100%;min-width:0}
+  .crow__badge .badge-tile__art :global(svg){width:3.1rem;height:3.1rem}
+  .crow__badge .badge-tile__stage{font-size:.66rem;letter-spacing:0}
+  .crow__badge .badge-tile__name{font-size:.99rem}
+  .crow__badge .badge-tile__count{font-size:.82rem}
+  .crow__details[open] .crow__chev{transform:rotate(180deg)}
+  .new-work{padding-block:1.6rem;max-width:62ch}
+  .new-work h3,.path-grid h3,.recognition h3,.islet-heading{font-size:1.38rem;line-height:1.3;letter-spacing:-.02em;font-weight:600}
+  .new-work p,.recognition p,.path-grid p,.policy-extra p,.credit-note{color:var(--body);margin-top:.74rem;line-height:1.63;text-wrap:pretty}
+  .new-work .record-status{margin-block:1.45rem;padding:.85rem 1.15rem;background:#f3f7f9;border-left:3px solid #7695a5}
+  .inline-links a,.path-grid a,.recognition a{font-weight:600;text-underline-offset:.18em}
+  .invitation{background:#f1f6f7;padding-block:clamp(2.5rem,4vw,4rem);border-top:1px solid var(--line)}
+  .path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:2rem;margin-top:1.95rem}
+  .path-grid section{display:flex;flex-direction:column;padding-top:1.08rem;border-top:2px solid #237e72}
+  .path-grid p{margin-bottom:1rem;max-width:39ch}
+  .path-grid a{margin-top:auto}
+  .tools{margin-top:2rem;color:var(--body);font-size:.96rem}
+  .recognition{display:grid;grid-template-columns:1fr 1.35fr;gap:clamp(1.7rem,4vw,4.4rem);margin-block:2rem 2.4rem;align-items:start}
+  .four-rules{margin-top:1rem}
+  .four-rules summary{font-weight:600;cursor:pointer}
+  .four-rules dt{font-weight:600;margin-top:.94rem}
+  .four-rules dd{margin:.12rem 0 0;color:var(--body);line-height:1.55}
+  .policy-extra{padding-block:1rem;border-top:1px solid var(--line)}
+  .policy-extra summary{font-weight:600;cursor:pointer;font-size:1.12rem}
+  .policy-extra p,.credit-note{max-width:84ch}
+  .islet-heading{margin-top:2.4rem}
+  .criteria,.criteria__list{scroll-margin-top:4rem}
+  @container board (width < 47rem){
+    .crow__sum{grid-template-columns:minmax(0,1fr) auto 1rem;gap:.35rem .7rem;grid-template-areas:'who who chev' 'did did did' 'n date date'}
+    .crow__sum--badged{grid-template-areas:'who badge chev' 'did did did' 'n date date'}
+    .crow__did{flex-flow:row wrap;gap:.12rem .85rem}
+    .crow__badge:empty{display:none}
   }
-  .cta__inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem 3rem;
+  @container board (width < 29rem){
+    .crow__sum--badged{grid-template-areas:'who who chev' 'badge badge badge' 'did did did' 'n date date'}
+    .crow__badge{justify-content:flex-start}
+    .crow__badge .badge-tile{width:auto}
+    .crow__badge .badge-tile__meta{display:flex;flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:.26rem .6rem}
+    .crow__badge .badge-tile__stage{display:none}
+    .crow__badge .badge-tile__art :global(svg){width:2.22rem;height:2.22rem}
   }
-  .cta h2 {
-    font-size: clamp(1.5rem, 3vw, 2.125rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: #fff;
+  @container directory (width < 45rem){
+    .filters{grid-template-columns:1fr 1fr}
+    .filters label:first-child{grid-column:auto}
   }
-  .cta p {
-    margin-top: 0.5rem;
-    font-size: 1.0625rem;
-    color: var(--dark-soft);
+  @media (max-width:63rem){
+    .hub.with-prints{grid-template-columns:1fr;gap:2.3rem}
+    .gallery{border:0;padding:0}
+    .badge-key{grid-template-columns:repeat(4,1fr)}
+    .top__lead{max-width:min(51vw,29rem)}
+    .weave{width:60%;right:-12%}
+    .board-links{gap:.6rem 1.05rem}
   }
-  .top {container:boardhero/inline-size;}
-  .top__inner {display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,28%);align-items:center;gap:2.5rem;padding-block:clamp(2rem,3.6vw,3rem);}
-  .community :global(svg) {display:block;width:100%;height:auto;}
-  .top h1 {max-width:24ch;text-wrap:balance;}
-  .top__eyebrow {color:var(--accent-lt);}
-  .board-links {display:flex;align-items:center;gap:.4rem 1.5rem;flex-wrap:wrap;margin-top:1.5rem;}
-  .board-links a {display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500;}
-  .board-links a:not(.btn) {color:var(--link-on-dark);text-underline-offset:.2rem;}
-  .boardsec {container:board/inline-size;padding-top:2.5rem;}
-  .board {container:board / inline-size;}
-  .crow__sum {margin-inline:0;}
-  .crow__details[open]>.crow__sum {background:white;border-bottom:1px solid var(--line);}
-  .crow__body,.citem,.crow__sum>*,.criteria__body {min-width:0;overflow-wrap:anywhere;}
-  .criteria__body {margin:0;}
-  .filter-meta {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:2.75rem;margin-top:.65rem;}
-  .filter-meta .count {margin:0;}
-  #reset-filters {color:var(--accent);background:none;border:none;text-decoration:underline;text-underline-offset:.2rem;cursor:pointer;min-height:2.75rem;}
-  .invitation {background:var(--ink);color:var(--dark-text);padding-block:clamp(2.5rem,5vw,4rem);}
-  .invite {margin-top:0;}
-  @container boardhero (width < 48rem) {
-    .top__inner {display:block;}
-    .community {display:none;}
-    .top__lead {font-size:1.075rem;}
-    .board-links {column-gap:1.15rem;margin-top:1rem;}
-    .board-links a {font-size:.96rem;}
+  @media (max-width:57rem){
+    .path-grid{grid-template-columns:1fr;gap:1.25rem}
+    .path-grid p{max-width:65ch;margin:.48rem 0 .7rem}
   }
-  @container board (width < 27rem) {
-    .crow__sum,.crow__sum--badged {padding:.9rem .3rem;column-gap:.6rem;}
-    .filters {grid-template-columns:repeat(2,minmax(0,1fr));}
-    .filters label:first-child,.filters label:last-child {grid-column:1/-1;}
+  @media (max-width:45rem){
+    .weave{top:-1.3rem;transform:none;right:-6%;width:112%;max-width:none;mask-image:linear-gradient(to bottom,#000 0%,#000 32%,transparent 68%)}
+    .intro-text{padding-block:clamp(7.8rem,29vw,12.4rem) 1.9rem}
+    .top__lead{max-width:32em}
+    .recognition{grid-template-columns:1fr}
+    .areas,.gallery-menu{gap:.5rem 1.08rem}
+    .areas a,.gallery-menu button{font-size:.92rem}
+    .board-links{font-size:.94rem}
+    .board-links .btn{padding:.63rem .82rem}
+    .badge-key{grid-template-columns:1fr 1fr}
+    .filters select,.filters input{font-size:1rem}
+  }
+  @media (max-width:28rem){
+    .areas{gap:0;justify-content:space-between}
+    .areas a{font-size:.89rem}
+    .board-links .btn{flex:1 0 100%;justify-content:center}
+    .board-links{justify-content:center}
+    .filters{gap:.7rem}
+    .filters :is(input,select){padding-left:.54rem}
   }
 
-  .citem__meta a {display:inline-flex;align-items:center;min-height:2rem;}
-  @media (pointer:coarse) {.citem__meta a,.citem a.chip {min-height:2.75rem;}}
-
-  .boardsec__h {margin-top:0;font-size:clamp(1.6rem,3vw,2rem);}
-  .boardsec__lead {font-size:1.04rem;margin-top:.45rem;}
-  .badge-legend {margin-top:.5rem;}
-  .badge-legend summary {width:fit-content;cursor:pointer;color:var(--accent);font-weight:500;padding:.65rem 0;}
-  .badge-legend summary:hover {text-decoration:underline;text-underline-offset:.22em;}
-  .badge-legend[open] {border-bottom:1px solid var(--line);padding-bottom:1rem;}
-  .filters {margin-top:1rem;}
-  .matches {color:var(--muted);font-size:.935rem;}
-  .matches .count {font-size:inherit;}
-  .board {margin-top:.35rem;}
-  .crow__sum {padding-block:1.1rem;}
-  .top h1 {max-width:none;}
-  .top__lead {max-width:55ch;line-height:1.5;text-wrap:pretty;}
-  .board-links {margin-top:1.1rem;}
-  @container boardhero (width < 48rem) {
-    .board-links .btn {min-height:2.75rem;padding-inline:1rem;}
-    .board-links a {font-size:.915rem;}
-     .board-links {display:grid;grid-template-columns:max-content max-content;gap:.25rem 1rem;}
-    .board-links .btn {grid-column:1/-1;justify-self:start;}
-    .top__inner {padding-block:1.65rem 1.25rem;}
-    .top__lead {margin-top:.85rem;}
-  }
-  @container board (width < 48rem) {
-    .boardsec>.container {padding-top:0;}
-    .filters {margin-top:.55rem;}
-  }
 </style>

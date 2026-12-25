@@ -16,7 +16,8 @@ try {
     import { defaultConfig } from './src/core/answer';
     import { FsStore } from './src/node/fs-store';
     const [a,b] = InMemoryTransport.createLinkedPair();
-    const server = createConnectorServer({store:new FsStore(process.cwd()+'/bundle'),config:defaultConfig});
+    const server = createConnectorServer({store:new FsStore(process.cwd()+'/bundle'),config:defaultConfig,
+      readCredits:async()=>{throw new Error("Schema listing only")}});
     await server.connect(b);
     const client = new Client({name:'local-schema-export',version:'1.0.0'});
     await client.connect(a);

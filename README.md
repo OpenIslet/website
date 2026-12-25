@@ -62,6 +62,12 @@ CI_REQUIRE_DIST=1 npm test
 
 Use `npm run build:discussion-staging` to check the non-indexable preview in `dist-staging`. It points to the staging connector. For the joint release after approval, set `PUBLIC_DISCUSSION_OPEN=true` for both the build and `npm run check:live`. The connector has separate switches for website discussion and read-only GitHub imports. Authors post comments on GitHub. OpenIslet displays only contributions explicitly offered and approved for publication.
 
+### Research credit in production
+
+For a joint public release export `PUBLIC_DISCUSSION_OPEN=true`, `PUBLIC_ORIGINS_MCP=true` and `PUBLIC_RESEARCH_CREDITS=true` before the live build and checks. Keep these switches off for a closed preview. Enable the connector first. `DISCUSSION_CREDITS` attaches credit to the confirmed GitHub revision. `DISCUSSION_CREDIT_WRITE` permits decisions and preferences. `DISCUSSION_CREDIT_PUBLIC` enables the public directory. `DISCUSSION_CREDIT_MCP` exposes the read-only tool for people who opt into both the directory and assistant use. All four connector switches take the string `true`. Preserve the existing GitHub targets, moderator list and owner. Exclude any additional founders with `DISCUSSION_FOUNDER_IDS` (comma-separated numeric GitHub IDs).
+
+If decisions need to pause, turn off `DISCUSSION_CREDIT_WRITE` and keep the master switch on so contributors can still withdraw. Disable the two public switches to suspend listings. Recheck all four GitHub topics, the signed-out directory, My research credit and MCP after a change. Never treat an old public comment as permission to list a credit.
+
 ## Find your way around
 
 | Page | Start here |

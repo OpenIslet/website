@@ -383,6 +383,7 @@ export function initEvidence() {
   document.addEventListener('click',event=>{
     if (contribute?.open && event.target instanceof Node && !contribute.contains(event.target)) contribute.open=false;
   });
+  window.addEventListener('oi-start-contribution',()=>go('reader-discussion'));
   window.addEventListener('oi-open-profile',()=>go('reader-discussion'),{capture:true});
   window.addEventListener('hashchange',()=>locate());
   locate(true);

@@ -24,8 +24,17 @@ const expect = (ok, what) => {
 const text = (r) => r.content.map((c) => c.text).join('\n');
 
 const { tools } = await client.listTools();
-expect(tools.length === 22, `lists 22 tools (${tools.map((t) => t.name).join(', ')})`);
+const research = tools.find(t=>t.name==='get_research_contributions');
+const expectResearch=process.env.PUBLIC_RESEARCH_CREDITS==='true';
+const baseTools=tools.filter(t=>t!==research);
+expect(new Set(baseTools.map(t=>t.name)).size===22 && baseTools.length===22 && (!expectResearch || !!research), `lists ${tools.length} tools (${tools.map((t) => t.name).join(', ')})`);
 
+if(research){
+  expect(research.annotations?.readOnlyHint===true,'Research credit is read-only');
+  const page=await client.callTool({name:research.name,arguments:{candidate:'ORIGINS-001',page:1}});
+  expect(!page.isError && Array.isArray(page.structuredContent?.items) &&
+    page.structuredContent.scope==='Public, contributor-approved assistant listing only','Research credit serves the permitted assistant view');
+}
 let r = await client.callTool({ name: 'get_blueprint_overview', arguments: {} });
 const read = path => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'));
 const localMeta = read('../bundle/islet-1-draft/meta.json');

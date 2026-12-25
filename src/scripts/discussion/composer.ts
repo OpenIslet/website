@@ -217,7 +217,7 @@ export function composer(paper:string, surface?:string) {
     } catch { /* Text input still works without storage. */ }
     return undefined;
   }
-  function open(saved?:Draft, thread?:Entry, focus?:string, preset?:'issue') {
+  function open(saved?:Draft, thread?:Entry, focus?:string, preset?:Kind) {
     form.reset();
     key=saved?.key||crypto.randomUUID();
     parent=saved?.parent||thread?.id;

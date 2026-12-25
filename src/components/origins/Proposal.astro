@@ -1,5 +1,6 @@
 ---
 import AssistantDraft from './AssistantDraft.astro';
+import '../../styles/research-credit.css';
 import { queueApi } from '../../data/site';
 import '../../styles/origins-proposal.css';
 
@@ -95,6 +96,7 @@ const fields = [
             <button class="op-link" id="op-edit" type="button">Back to editing</button>
           </div>
           <div class="op-preview" id="op-example"></div>
+          <p class="op-hint"><a href="/contributions#origins-policy" target="_blank" rel="noopener">How research credit works ↗</a> Your draft stays in this tab.</p>
           <div id="op-confirm">
             <h3 id="op-permission">Post on GitHub</h3>
             <p id="op-public"><strong>Anyone can read your post immediately.</strong> GitHub shows your name and may notify followers. Omit personal details.</p>
@@ -121,6 +123,7 @@ const fields = [
                 </span>
               </span>
             </label>
+        {import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true' && <div id="op-recognition" hidden></div>}
             <p id="op-offer" class="op-hint" tabindex="-1" aria-live="polite"></p>
             <p class="op-hint">Eligible offers get an OCP number. A moderator reviews every copy and edit before it appears on the <a href="/t1d-origins/proposals" target="_blank" rel="noopener noreferrer">proposal board</a>. Adding a candidate is a separate decision.</p>
             <details id="op-raw" open>

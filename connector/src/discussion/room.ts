@@ -1,3 +1,4 @@
+import {creditSchema,creditAction,expireCredit} from './research-credit';
 import {type SimulatedPanel, comparison, modeStatus, screenOne, setMode} from './automation';
 // A single SQLite Durable Object serialises decisions about a note, session or
 // OAuth state. No network call runs inside a transaction. No queue KV, MCP grant
@@ -24,7 +25,7 @@ const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 const REMEMBER = 7 * DAY;
 const HEX = /^[0-9a-f]{64}$/;
-const readOnly = new Set(['session', 'bridge', 'counts', 'mine', 'notes', 'review', 'thread']);
+const readOnly = new Set(['credit-export','credit-inbox','credit-list','credit-lookup','session', 'bridge', 'counts', 'mine', 'notes', 'review', 'thread']);
 
 type PendingCheck = { target: Target; id: string; revision: string; reviewer: number };
 type Reply = Result & { cookie?: string };
@@ -186,6 +187,7 @@ export class DiscussionRoom {
       storage.sql.exec('DELETE FROM discussion_grants WHERE expires <= ?', now);
       this.authors.expire(now);
       expireNotes(storage.sql, now);
+      if(this.env.DISCUSSION_CREDITS==='true'){creditSchema(storage.sql);expireCredit(storage.sql,now);}
       // Rehearsal databases may have an older inbox. Let its deadlines
       // run out without creating that inbox or importing it on the board.
       if (storage.sql.exec("SELECT 1 FROM sqlite_master WHERE type='table' AND name='origins_proposals'").toArray().length)
@@ -217,7 +219,7 @@ export class DiscussionRoom {
         count=rows.length;
         if (count>500) throw new SyncProblem('too_large');
         return rows;
-      }},moderatorIds(this.env),()=>this.now(),(url,digest)=>this.authors.creditExpiry(url,digest));
+      }},moderatorIds(this.env),()=>this.now(),(url,digest)=>this.authors.creditExpiry(url,digest),this.env.DISCUSSION_CREDITS==='true');
       recordHealth(storage.sql,topic,this.now(),problem??null,count);
       if (problem) console.warn('Research discussion sync stopped',topic.paper,problem);
       else if (count!==undefined) await this.screenNewOffers(topic,remote);
@@ -279,6 +281,10 @@ export class DiscussionRoom {
     const actor = this.actor(session, now);
     const limit = requestLimit(sql, caller, actor, route, now);
     if (limit) return limit;
+    if(route.startsWith('credit-')){
+      expireNotes(sql,now);
+      return creditAction(sql,this.env,this.targets(),now,actor,route,body);
+    }
     if (route === 'post') return {post:true};
     if (route === 'session') return sessionReply(actor, sql, now,this.authors.flags(session,actor,now));
     if (route === 'review-mode') return setMode(sql,this.panelEnv(),actor,body,now);
@@ -471,7 +477,7 @@ export class DiscussionRoom {
       if (this.env.DISCUSSION_OPEN !== 'true' || !s.signingKey) return send(unavailable());
       const call = await request.json() as DiscussionRequest;
       route = call.route;
-      if (!discussionOperation(route)) return send(fail(404, 'not_found', 'This discussion address does not exist.'));
+      if (route!=='credit-lookup' && !discussionOperation(route)) return send(fail(404, 'not_found', 'This discussion address does not exist.'));
       const { storage } = this.state;
       const scheduled=await storage.getAlarm();
       const next=this.now()+(this.targets().length ? MINUTE : DAY);

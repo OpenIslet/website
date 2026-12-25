@@ -1,0 +1,49 @@
+.rc{--ink:#102a39;--line:#c4d3dc;--link:#2334c3;color:var(--ink);font:inherit;min-width:0;overflow-wrap:anywhere;text-align:left}
+.rc [hidden],.rc[hidden]{display:none!important}
+.rc a,.rc-go{color:#1c31b0;text-underline-offset:.2em;text-decoration:underline;font-weight:560}
+.rc a+a{margin-left:1rem}
+.rc-go{font-size:.94rem;padding:.65rem}
+.rc p{margin:.4rem 0;line-height:1.55}
+.rc .rc-small,.rc-small{display:block;color:#466072;line-height:1.5;font-size:.94rem}
+.rc summary{display:flex;align-items:center;gap:.85rem;list-style:none;cursor:pointer;font-weight:640;line-height:1.35}
+.rc summary::-webkit-details-marker{display:none}
+.rc summary:after{content:"+";font-weight:450;margin-left:auto;color:var(--link);font-size:1.35rem;flex:none}
+.rc details[open]>summary:after{content:"−"}
+.rc :is(summary,button,a,input,textarea,select):focus-visible,.rc-go:focus-visible{outline:3px solid #2941c9;outline-offset:3px}
+.rc .rc-manage,.rc-choice{margin:1rem 0 1.4rem;background:#eff6f8;padding:1rem 1.25rem;border-left:3px solid #007866;scroll-margin-top:7rem}
+.rc .rc-manage>summary{color:#123d50;font-size:1.08rem}
+.rc .rc-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem;padding:.8rem 0}
+.rc-head label{font-size:.93rem;color:#425969}
+.rc .rc-person,.rc-work{border-top:1px solid var(--line);margin:0}
+.rc [data-items]{padding-bottom:1.5rem}
+.rc [data-items]:empty{display:none}
+.rc-person>summary{padding:1rem .2rem}
+.rc-person img{border-radius:.35rem;flex:none}
+.rc-person>summary>span:first-of-type{flex:1 1 12rem}
+.rc-person>summary>span.rc-type{font-size:.94rem;background:#e1f2ef;color:#00594c;padding:.3rem .65rem;border-radius:.3rem}
+.rc-person .rc-small{font-weight:400}
+.rc article,.rc .rc-proof,.rc-review,.rc-record{padding:1rem 1.15rem;margin:0 0 1rem;background:#f6f8fa;border:1px solid var(--line);border-radius:.4rem}
+.rc .rc-record{margin:1rem 0;background:white}
+.rc .rc-role{font-weight:600;font-size:1.1rem}
+.rc footer,.rc-tabs{display:flex;align-items:center;gap:.8em;flex-wrap:wrap;padding:.65rem 0;font-size:.93rem}
+.rc footer a+a{margin:0}
+.rc footer time{margin-left:auto;color:#466072}
+.rc .rc-ref{font-family:ui-monospace,monospace;font-size:.85rem;font-weight:500;color:#336069}
+.rc input:not([type=checkbox]),.rc select,.rc textarea{margin-top:.25rem;display:block;max-width:100%;padding:.55rem .65rem;width:100%;border:1px solid #899fac;background:white;color:var(--ink);font:inherit;border-radius:.35rem}
+.rc input[type=search]{min-width:min(16rem,100%)}
+.rc textarea{resize:vertical;min-height:5em}
+.rc .rc-fields{display:grid;gap:.7rem;padding:.7rem 0;grid-template-columns:minmax(0,1fr)}
+.rc label{line-height:1.5;font-weight:540}
+.rc label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:.7rem;cursor:pointer}
+.rc label input[type=checkbox]{accent-color:var(--link);width:1.15rem;height:1.15rem;flex:none;margin:.24rem 0 0}
+.rc-choice{font-size:1rem}
+.rc-choice summary,.rc-fold summary{font-size:1rem;padding:.5rem 0;color:var(--link)}
+.rc-work{margin-top:.65rem;padding-top:.8rem}
+.rc-work>summary{padding:.6rem 0}
+.rc-work[aria-busy=true] button{pointer-events:none;opacity:.6}
+.rc .rc-action{padding:.52rem .82rem;display:inline-block;background:white;color:var(--link);font-weight:600;line-height:1.4;font-size:.98rem;border:1px solid #a6bbdc;border-radius:.32rem;margin:.35rem .35rem .35rem 0;cursor:pointer}
+.rc .rc-action[aria-pressed=true],.rc .rc-main{background:var(--link);color:#fff;border-color:var(--link)}
+.rc .rc-action:hover{box-shadow:0 0 0 1px var(--link)}
+.rc .rc-proof{background:#ecf7f4}
+.rc .rc-proof blockquote{margin:1rem 0;font-size:1.1rem}
+@media(max-width:38rem){.rc .rc-manage,.rc .rc-record,.rc-choice,.rc .rc-proof,.rc .rc-review{padding:.72rem}.rc .rc-person>summary{display:grid;grid-template-columns:auto 1fr auto;gap:.5rem}.rc-person img{width:46px;height:46px;grid-row:span 2}.rc-person .rc-type{grid-column:2;width:fit-content}.rc-person>summary:after{grid-row:1;grid-column:3}.rc .rc-head{align-items:stretch;flex-direction:column}.rc .rc-tabs{gap:.1rem}.rc input:not([type=checkbox]),.rc select{font-size:1rem}}

@@ -1,3 +1,4 @@
+import {showCredit,selectedCredit} from '../credit/choices';
 import { connect, consumeAuthorReturn, draftsPrefix, notifyOtherTabs, request, sessionChannel } from '../discussion/account';
 import { action, content, el, link, validLink, type User } from '../discussion/display';
 import { discussionTarget, prepareComment } from '../discussion/handoff';
@@ -328,6 +329,7 @@ export function startProposals(dialog:HTMLDialogElement) {
     get('example').replaceChildren();
     try {
       const offer=!!target && consent.checked;
+      showCredit('op-recognition',offer && authorized(),username());
       const text=prepareProposal(preview,offer,chosenCredit());
       const body=text.slice(text.indexOf('\n\n')+2);
       const extras=text.split('\n').filter(s=>s.startsWith('ORCID iD · ') || s.startsWith('/openislet '));
@@ -535,6 +537,8 @@ export function startProposals(dialog:HTMLDialogElement) {
     if (busy || checking || document.hidden || pending || !target || !preview || !expectedLogin || reviewedLogin!==expectedLogin || !authorized() || post.disabled) return;
     const selected=chosenCredit();
     const offered=consent.checked;
+    let privateChoice;
+    try {privateChoice=selectedCredit('op-recognition',offered,expectedLogin);} catch {return;}
     const text=prepareProposal(preview,offered,selected);
     // Authorise exactly the visible preview, never a stale or edited field.
     if (text!==transfer.value) {
@@ -549,7 +553,8 @@ export function startProposals(dialog:HTMLDialogElement) {
     sharingReset(false);
     notice('Posting to GitHub as @'+expectedLogin+'…');
     try {
-      const link=await postAsAuthor(api,{paper:'OCP-BOARD',text,target:pinned,expectedLogin,...(selected?{orcid:selected}:{})});
+      const link=await postAsAuthor(api,{paper:'OCP-BOARD',text,target:pinned,expectedLogin,...privateChoice,...(selected?{orcid:selected}:{})});
+      showCredit('op-recognition',false);
       markPending(false);
       finishAuthorSession();
       markLinked(false);
