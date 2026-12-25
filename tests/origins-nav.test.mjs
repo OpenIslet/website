@@ -48,6 +48,12 @@ test('rendered Origins and Just diagnosed pages expose correct menu landmarks, a
     const primary = html.match(/<nav[^>]*aria-label="Primary"[^>]*>([\s\S]*?)<\/nav>/)[1];
     const directory = html.match(/<nav[^>]*id="page-directory"[^>]*>([\s\S]*?)<\/nav>/)[1];
     const footer = html.match(/<nav[^>]*aria-label="Footer"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    const shortcuts = [...primary.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(shortcuts.slice(-2), ['/research', visible ? '/t1d-origins' : '/just-diagnosed']);
+    for (const secondary of ['/checks', '/future']) {
+      assert.ok(!shortcuts.includes(secondary));
+      assert.equal(directory.split('href="' + secondary + '"').length - 1, 1);
+    }
     assert.equal(primary.includes('href="/t1d-origins"'), visible);
     assert.equal(primary.includes('href="/just-diagnosed"'), !visible);
     assert.equal(primary.includes('aria-current="page"'), href === (visible ? '/t1d-origins' : '/just-diagnosed'));

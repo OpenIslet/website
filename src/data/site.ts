@@ -71,7 +71,7 @@ export const menuSections = [
   ] },
   { title: 'The science', icon: 'cell', links: [
     { href: '/blueprint', label: 'Blueprint', hint: 'Explore the Islet-1 designs' },
-    { href: '/checks', label: 'Check-0', hint: 'Pre-lab testing for biology' },
+    { href: '/checks', label: 'Checks', hint: 'Check-0 pre-lab testing' },
     { href: '/therapeutics', label: 'Therapeutics', hint: 'Proposed protein tools' },
     ...(showOrigins ? [{ href: '/t1d-origins', label: 'T1D Origins', hint: 'What could trigger type 1 diabetes?' }] : []),
   ] },

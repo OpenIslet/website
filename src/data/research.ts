@@ -8,6 +8,7 @@ type Publication = {
   paperTitle: string;
   status: string;
   summary: string;
+  indexSummary?: string;
   sourceCredit?: { leadIn: string; label: string; href: string; note?: string };
   tags: string[];
   shows: string;
@@ -44,6 +45,7 @@ export const papers = Object.entries(sources).map(([path, content]) => {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !/^OI-RES-\d+$/.test(p.id)
       || ids.has(p.id) || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== p.date
       || ![p.title,p.paperTitle,p.status,p.summary,p.shows,p.limits].every(s => typeof s === 'string' && s.trim())
+      || (p.indexSummary !== undefined && (typeof p.indexSummary !== 'string' || !p.indexSummary.trim()))
       || !Array.isArray(p.tags) || !p.tags.length || !p.tags.every(t => typeof t === 'string')
       || (p.doi && !/^10\.5281\/zenodo\.\d+$/.test(p.doi))) {
     throw new Error('Invalid or duplicate research metadata in ' + slug);
@@ -69,7 +71,9 @@ export const papers = Object.entries(sources).map(([path, content]) => {
     const clock = minutes + ':' + String(Math.floor(q.seconds % 60)).padStart(2, '0');
     return { ...q, clock, target: '#' + heading.slug };
   });
-  return { ...p, questions, slug, href, content };
+  // The follow-up has a narrated film with open captions instead of a separate caption track.
+  const hasFilm = !!p.video || (p.id === 'OI-RES-002' && !!p.artwork);
+  return { ...p, questions, slug, href, content, hasFilm };
 }).sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
 
 export type Paper = typeof papers[number];

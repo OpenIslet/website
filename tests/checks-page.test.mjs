@@ -18,10 +18,11 @@ const built = 'dist/checks/index.html';
 const verify = { skip: !existsSync(file(built)) && !process.env.CI_REQUIRE_DIST };
 const strip = (s) => s.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
 
-test('Checks is in the primary navigation and browser audits, with the original URL', verify, () => {
+test('Checks is in Explore and browser audits, with the original URL', verify, () => {
   const page = read(built);
   assert.ok(AUDIT_ROUTES.includes('/checks'));
-  assert.match(page, /<a class="nav__link" href="\/checks" aria-current="page"[^>]*>\s*Checks\s*<\/a>/);
+  const directory = page.match(/<nav[^>]*id="page-directory"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.match(directory, /<a href="\/checks" aria-current="page"[^>]*>\s*<span[^>]*>Checks<\/span>/);
   assert.match(page, /<a href="\/checks"[^>]*>Check-0<\/a>/);
   assert.equal(strip(page.match(/<h1\b[^>]*>.*?<\/h1>/s)[0]), 'Check-0 — Pre-lab testing for biology');
   assert.ok(read('dist/sitemap.xml').includes('/checks</loc>'));

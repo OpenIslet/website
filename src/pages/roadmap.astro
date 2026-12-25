@@ -23,10 +23,20 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
   current="roadmap"
   share="roadmap"
 >
-  <PageBanner label="Roadmap" title="The path to patients" seed={34}>
+  <PageBanner label="Roadmap" title="The path to patients" seed={34} compact>
     We’re at Stage 0, designing a possible treatment for type 1 diabetes.
-    {laterStages} show what researchers could test next. A human trial would depend on safety checks and approval.
-    <WayArt slot="art" id="partner" />
+    {laterStages} outline the next steps. A human trial would require safety checks and approval.
+    <div class="timeline" slot="aside">
+      <div class="timeline-art" aria-hidden="true"><WayArt id="partner" /></div>
+      <a class="btn btn--light future-link" href="/future">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="14" r="8.5" />
+          <path d="M12 5.5V2m-3 0h6m3 6 2-2m-8 8 3-4" />
+        </svg>
+        <span>See how we could shorten the timeline</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
   </PageBanner>
 
   <nav class="container" id="stage-map" aria-label="Jump to a stage">
@@ -131,6 +141,21 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
 </Layout>
 
 <style>
+  .timeline { display:grid; justify-items:center; gap:.85rem; }
+  .timeline-art { width:min(100%,17rem); }
+  .timeline-art :global(svg) { display:block; width:100%; height:auto; }
+  .future-link {
+    gap:.65rem; padding:.65rem 1rem; min-height:2.9rem; line-height:1.3;
+    background:var(--tint); color:var(--accent-dk); text-align:center; text-wrap:balance;
+  }
+  .future-link svg { flex:none; }
+  .future-link .arrow { font-size:1.35rem; line-height:1; }
+  .future-link:hover { background:var(--white); }
+  @container banner (width < 59rem) {
+    .timeline { justify-items:start; }
+    .timeline-art { display:none; }
+    .future-link { font-size:.95rem; }
+  }
   #stage-map, .stage, .after { scroll-margin-top: 1.25rem; }
   .path {
     display: grid;

@@ -2,6 +2,7 @@
 id: "OI-RES-002"
 date: "2026-12-20"
 title: "Could a virus change what the immune system sees?"
+indexSummary: "After a day of virus exposure, one human islet sample showed about 3.5 times the control rate of gaps in insulin RNA copies."
 paperTitle: "Recurring gaps in insulin RNA copies and their overlap with gaps in ribosomal protein messages in human islet studies of coxsackievirus B3 and B4"
 sourceCredit: {"leadIn":"This work stems from Anthropic’s","label":"Claude Conjecture #26","href":"https://conjectures.claude.com/genome-gazing/26","note":"It builds on our first study, OI-RES-001."}
 status: "Exploratory preprint"

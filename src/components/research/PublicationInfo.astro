@@ -1,8 +1,8 @@
 ---
 import { longDate } from '../../data/site';
 import type { Paper } from '../../data/research';
-interface Props { paper: Paper; article?: boolean }
-const { paper: p, article = false } = Astro.props;
+interface Props { paper: Paper }
+const { paper: p } = Astro.props;
 const credit = p.sourceCredit;
 ---
 <div class="publication-info row">
@@ -12,14 +12,13 @@ const credit = p.sourceCredit;
   {p.doi ? <a class="doi" href={'https://doi.org/' + p.doi}>Zenodo · {p.doi}</a> : <span class="doi">Zenodo DOI pending</span>}
 </div>
 <slot />
-{credit && <p class="source-credit">{credit.leadIn} <a href={credit.href} rel="noreferrer" referrerpolicy="no-referrer">{credit.label}</a>{p.id==='OI-RES-002' ? <> and follows <a href="https://doi.org/10.5281/zenodo.25407666" rel="noreferrer">our first preprint</a>.</> : <>.{article && credit.note && ' ' + credit.note}</>}</p>}
+{credit && <p class="source-credit">{credit.leadIn} <a href={credit.href} rel="noreferrer" referrerpolicy="no-referrer">{credit.label}</a>{p.id==='OI-RES-002' ? <> and follows <a href="https://doi.org/10.5281/zenodo.25407666" rel="noreferrer">our first preprint</a>.</> : <>.{credit.note && ' ' + credit.note}</>}</p>}
 <style>
-  .source-credit { margin-block:-.35rem; color:var(--body); font-size:1rem; line-height:1.5; text-wrap:pretty; }
+  .source-credit { color:var(--muted); font-size:.94rem; line-height:1.45; text-wrap:pretty; }
   .source-credit a { display:inline-block; max-width:100%; color:var(--accent-dk); font-weight:600; text-decoration:underline; text-underline-offset:.15em; overflow-wrap:anywhere; }
   .source-credit a:hover { color:var(--accent); text-decoration-thickness:.12em; }
-  .publication-info { font-size:.9rem; color:var(--muted); gap:.55rem .9rem; }
+  .publication-info { font-size:.89rem; color:var(--muted); gap:.3rem .85rem; }
   .mono { color:var(--accent-dk); font-weight:600; }
-  .status,.doi { border-radius:2rem; padding:.21rem .68rem; font-size:.825rem; font-weight:500; }
-  .status { background:var(--tint); color:var(--accent-dk); }
-  .doi { border:1px solid var(--line-strong); overflow-wrap:anywhere; }
+  .status { font-weight:500; }
+  .doi { overflow-wrap:anywhere; text-underline-offset:.18em; }
 </style>

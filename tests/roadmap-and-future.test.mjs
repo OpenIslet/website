@@ -27,6 +27,16 @@ test('All seven stages are reachable from Home and the published roadmap', { ski
   assert.match(roadmap, /roadmap-v3\.jpg/);
 });
 
+test('The Roadmap banner offers a timeline button and The future stays active in Explore', { skip }, () => {
+  const banner = read('dist/roadmap/index.html').split('<main id="main">')[1].split('</header>')[0];
+  const timelineLink = banner.match(/<a [^>]*href="\/future"[^>]*>[\s\S]*?<\/a>/g);
+  assert.equal(timelineLink?.length, 1);
+  assert.match(timelineLink[0], /class="btn /);
+  assert.match(timelineLink[0], /See how we could shorten the timeline/);
+  const directory = read('dist/future/index.html').match(/<nav[^>]*id="page-directory"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.match(directory, /<a href="\/future" aria-current="page"[^>]*>\s*<span[^>]*>The future<\/span>/);
+});
+
 test('The launch film links to the original transcript and the transcript links to current plans', { skip }, () => {
   for (const path of ['dist/index.html', 'dist/about/index.html']) {
     const page = read(path);

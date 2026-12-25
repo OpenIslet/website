@@ -3,6 +3,7 @@ id: "OI-RES-001"
 date: "2026-12-19"
 doi: "10.5281/zenodo.25407666"
 title: "Why are there gaps in copies of insulin RNA?"
+indexSummary: "Six of 16 predicted protein fragments spanned an RNA join. Whether beta cells display these fragments remains open."
 paperTitle: "Recurrent UU/UA-Flanked Coding Deletions in Human Preproinsulin cDNA Reads from Coxsackievirus B3-Exposed Primary Pancreatic Islets: An Exploratory Re-Analysis Under Islet-GAZE"
 sourceCredit: {"leadIn": "This work stems from Anthropic’s", "label": "Claude Conjecture 26", "href": "https://conjectures.claude.com/genome-gazing/26", "note": "The finding in lung cells led us to ask whether similar joins appear in copies of insulin RNA."}
 status: "Exploratory preprint"

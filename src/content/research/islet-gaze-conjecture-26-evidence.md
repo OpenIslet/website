@@ -2,6 +2,7 @@
 id: "OI-RES-003"
 date: "2026-12-22"
 title: "Could an infection change the insulin message?"
+indexSummary: "Two studies found the same six gaps in insulin RNA copies. The copies cannot tell us when the gaps formed."
 paperTitle: "What six gaps in insulin RNA copies could mean for type 1 diabetes"
 sourceCredit: {"leadIn":"Claude and Anthropic scientists proposed the original idea in","label":"Claude Conjecture 26","href":"https://conjectures.claude.com/genome-gazing/26","note":"Their work in human lung cells led us to insulin."}
 status: "Exploratory preprint"
