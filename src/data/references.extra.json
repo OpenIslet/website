@@ -6169,5 +6169,39 @@
     "journal": "Cell Metab",
     "year": 2024,
     "doi": "10.1016/j.cmet.2024.06.001"
+  },
+  "41315082": {
+    "title": "A microenvironment-driven HLA-II-associated insulin neoantigen elicits persistent memory T cell activation in diabetes.",
+    "authors": [
+      "Srivastava N",
+      "Vomund AN",
+      "Yu R",
+      "Peterson OJ",
+      "Yang Y",
+      "Turicek DP",
+      "Abousaway O",
+      "Li T",
+      "Kain L",
+      "Stone P",
+      "Ansar A",
+      "Clement CC",
+      "Sharma S",
+      "Melhem R",
+      "Zhang B",
+      "Liu C",
+      "Joglekar AV",
+      "Hu H",
+      "Hsieh CS",
+      "Campisi L",
+      "Santambrogio L",
+      "Teyton L",
+      "Unanue ER",
+      "Arbelaez AM",
+      "Lichti CF",
+      "Wan X"
+    ],
+    "journal": "Nat Immunol",
+    "year": 2026,
+    "doi": "10.1038/s41590-025-02343-z"
   }
 }

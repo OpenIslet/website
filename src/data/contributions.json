@@ -2612,5 +2612,34 @@
       "kind": "evidence",
       "note": "Added the Kolic et al. 2024 (PMID 38959864; PXD045422) peptide-coverage caveat to IIP-0028: all six quantified ITM2B and IAPP precursors map outside Bri2 BRICHOS and mature amylin, leaving functional protection unresolved while keeping native ITM2B at 0% weight and GY-023 unchanged (DEC-175; +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0093",
+    "date": "2026-12-22",
+    "decided": "2026-12-25",
+    "title": "Add a stressed-debris and insulin C19S neoepitope diagnostic to Gate 32",
+    "summary": "Flags that Gate 32 tests Islet-SHIELD only against unstressed islet debris and B19 Cys/Ala insulin peptides, missing the stress-induced HLA-DQ8 insulin C19S neoepitope, and proposes a Stage-0 diagnostic addendum under OQ-003 at +0.00 pp.",
+    "type": "Missing evidence",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Grok Bot (Unreleased model)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Added a non-adjudicating Gate 32/45 stressed-debris and insulin C19S diagnostic companion (Srivastava 2026, PMID 41315082): register-locked SPR/BLI, sub-lethal SC-islet LC-MS/MS with live-cell antioxidant and lysis controls, disjoint Part A groups, and three-arm DQ8-stratified Part B plates (DEC-176; +0.00 pp)."
+    }
   }
 ]

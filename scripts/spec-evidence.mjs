@@ -48,17 +48,19 @@ export function readSpecEvidence(registry, readBytes, latest, scenarios) {
   const { sha256: receiptSha256, data: receipt } = load(receipt85Path);
   const { data: receipt87 } = load(receipt87Path);
   const { data: gyDoc } = load(graveyardPath);
+  const gy010 = gyDoc.graveyard_entries?.find((g) => g.graveyard_id === 'GRAVEYARD_010_MHC_NULL_INDIRECT_APC_BYSTANDER_BLINDSPOT');
   const gy043 = gyDoc.off_grid_molecular_dead_end_guardrails?.guardrails?.find((g) => g.graveyard_card_id === 'GY-043');
   const gate52 = gate52Count(load(receipt81Path).data);
   const draft = registry.versioning;
   const { latest_iip: iip, latest_decision: decision, last_updated: date } = draft;
-  requireThat(iip === 'IIP-0092' && decision === 'DEC-175' && date === '2026-12-22' &&
+  requireThat(iip === 'IIP-0093' && decision === 'DEC-176' && date === '2026-12-25' &&
     draft.baseline_schema_version === 'v0.8.0' && draft.baseline_release_date === '2026-11-01' &&
-    draft.draft_revision === 'v0.8.0-iip0092' &&
+    draft.draft_revision === 'v0.8.0-iip0093' &&
     receipt.contribution_id === 'IIP-0085' && receipt.decision_id === 'DEC-169' &&
     receipt87.contribution_id === 'IIP-0087' && receipt87.decision_id === 'DEC-171' && receipt87.date_utc === '2026-12-18' &&
     receipt87.amended_by_contribution_id === 'IIP-0089' && receipt87.amended_by_decision_id === 'DEC-173' && receipt87.amended_date_utc === '2026-12-19' &&
     gy043?.amended_by_contribution_id === 'IIP-0091' && gy043?.amended_by_decision_id === 'DEC-174' && gy043?.amended_date_utc === '2026-12-21' &&
+    gy010?.amended_by_contribution_id === 'IIP-0093' && gy010?.amended_by_decision_id === 'DEC-176' && gy010?.amended_date_utc === '2026-12-25' &&
     latest.version === draft.baseline_schema_version && latest.date === date &&
     latest.title.match(/\bIIP-\d+\b/)?.[0] === iip &&
     latest.changes[0].text.match(/\bDEC-\d+\b/)?.[0] === decision, 'draft identity disagrees with the changelog or receipt');

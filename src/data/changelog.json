@@ -1,6 +1,27 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2026-12-25",
+    "title": "Add stressed-debris and insulin C19S diagnostic companion to Gate 32 (IIP-0093)",
+    "summary": "Adds a standalone, non-adjudicating stressed-debris and insulin B19 C19S neoepitope diagnostic companion to Gate 32 and Gate 45 citing Srivastava et al. 2026 (PMID 41315082), repairing five draft assay and contract flaws while keeping all designs, frozen verifiers, Gate 36 bridge, and live odds unchanged (+0.00 pp).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Added a standalone Gate 32/45 stressed-debris and insulin C19S diagnostic companion (DEC-176) pairing register-locked HLA-DQ8 InsB12-20 native/C19S SPR/BLI with sub-lethal SC-islet LC-MS/MS (live-cell antioxidant and ex-vivo oxidation controls) before PBMC expansion."
+      },
+      {
+        "kind": "changed",
+        "text": "Kept optional Register-1 and C19S Part A groups strictly outside Gate 45 off-target guards so C19S cross-blockade is never penalized, required a stressed pan-class-II ceiling and HLA-DQ8 stratification in Part B, and kept murine hybridomas out of human DQ8 proof."
+      },
+      {
+        "kind": "changed",
+        "text": "Amended GY-010, OQ-003, Gate 32, Gate 45, and the specification with Srivastava et al. 2026 (PMID 41315082, epub Nov 2025) while keeping all Open and Reference designs, frozen owning-gate checks, Gate 36 bridge, and live computational odds unchanged (+0.00 pp)."
+      }
+    ],
+    "contribution": "IIP-0093"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-22",
     "title": "Add Kolic 2024 Bri2 and amylin peptide-coverage caveat (IIP-0092)",
     "summary": "Adds a verified proteomics measurement caveat to the IIP-0028 evidence record showing that Kolic et al. 2024's lower ITM2B/IAPP signal ratio in stem cell-derived islets reflects cytoplasmic-tail Bri2 and flanking pro-amylin fragments rather than active BRICHOS or mature amylin, leaving native ITM2B at 0% weight and all designs, gates and odds unchanged (+0.00 pp).",

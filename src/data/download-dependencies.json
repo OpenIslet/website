@@ -20,11 +20,19 @@
     "license": "CC-BY-4.0"
   },
   {
+    "path": "data/extracted/iip0093_gate32_stressed_debris_c19s_diagnostic_verification_v0.9.0.json",
+    "license": "CC-BY-4.0"
+  },
+  {
     "path": "data/protocols/iip0067_po2_excursion_cadence_side_contract_v0.9.0.json",
     "license": "CC-BY-4.0"
   },
   {
     "path": "data/protocols/iip0068_gate32_parta_stratified_and_gate36_bridge_side_contract_v0.9.0.json",
+    "license": "CC-BY-4.0"
+  },
+  {
+    "path": "data/protocols/iip0093_gate32_stressed_debris_c19s_diagnostic_side_contract_v0.9.0.json",
     "license": "CC-BY-4.0"
   },
   {
@@ -124,6 +132,10 @@
     "license": "Apache-2.0"
   },
   {
+    "path": "scripts/verify_iip0093_gate32_stressed_debris_c19s_diagnostic.py",
+    "license": "Apache-2.0"
+  },
+  {
     "path": "scripts/wetlab_contract.py",
     "license": "Apache-2.0"
   },
@@ -137,6 +149,10 @@
   },
   {
     "path": "tests/test_iip0077_cd47_phagocytosis_waiver_governance.py",
+    "license": "Apache-2.0"
+  },
+  {
+    "path": "tests/test_iip0093_gate32_stressed_debris_c19s_diagnostic.py",
     "license": "Apache-2.0"
   }
 ]

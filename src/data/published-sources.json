@@ -1,9 +1,9 @@
 {
-  "generation": "gen-7ecf7661c0eaecc2",
+  "generation": "gen-7238217ae1da8dd8",
   "blueprintRelease": "v0.8.0",
-  "total": 1074,
-  "shippedInR2": 423,
-  "readable": 275,
+  "total": 1078,
+  "shippedInR2": 427,
+  "readable": 278,
   "entries": [
     {
       "path": "README.md",
