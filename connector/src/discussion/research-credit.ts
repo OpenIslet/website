@@ -26,7 +26,7 @@ export type Choice=z.infer<typeof choice>;
 const anyChoice=(v:Choice)=>v.profile||v.history||v.paper||v.follow;
 export function postCredit(input:unknown,text:string) {
   const res=choice.safeParse(input);
-  return res.success && anyChoice(res.data) && /(?:^|\n)\/openislet share CC-BY-4\.0(?: ORIGINS-001)?(?: AI)?\s*$/.test(text.replace(/\r/g,'')) ? res.data:undefined;
+  return res.success && /(?:^|\n)\/openislet share CC-BY-4\.0(?: ORIGINS-001)?(?: AI)?\s*$/.test(text.replace(/\r/g,'')) ? res.data:undefined;
 }
 const candidate=z.literal('ORIGINS-001');
 const references=new Set(claimIndex.flatMap(c=>[c.id,...[...c.for,...c.against,...c.notes].map(k=>'E'+k.slice(0,-1)+(k.endsWith('L')?'a':'b'))]));
@@ -65,7 +65,7 @@ export const publicQuery=z.strictObject({candidate:candidate.optional(),article:
  program:z.enum(['origins','research']).optional(),page:z.coerce.number().int().min(1).max(10000).optional()});
 type Decision=z.infer<typeof decision>;
 type Proof={id:string;title:string;wording:string;edition:z.infer<typeof edition>;status:'offered'|'approved'|'declined'|'edit'|'released';reason?:string;issued:number;answered?:number;released?:number};
-type Work={choice?:Choice;decision?:Decision;pending?:Decision;editor?:number;proposer?:number;dispute?:string;conflict?:number;reason?:string;revisit?:string;related?:string;message?:string;proofs:Proof[];date?:number};
+type Work={directoryDefault?:boolean;choice?:Choice;decision?:Decision;pending?:Decision;editor?:number;proposer?:number;dispute?:string;conflict?:number;reason?:string;revisit?:string;related?:string;message?:string;proofs:Proof[];date?:number};
 type Row={id:number;person:string;note:string;revision:string;author:number;part:string;created:number;changed:number;generation:number;doc:string;blocked:number};
 type Source={id:string;revision:string;author:number;login:string;paper:string;title:string;parent:string|null;url:string;target:string;published:number|null;created:number;status:string;ocp:string|null};
 const ok=(body:Record<string,unknown>):Result=>({status:200,body});
@@ -91,6 +91,18 @@ export function creditSchema(sql:SqlStorage) {
     id INTEGER PRIMARY KEY AUTOINCREMENT,work INTEGER NOT NULL, generation INTEGER NOT NULL,at INTEGER NOT NULL,
     actor INTEGER NOT NULL,kind TEXT NOT NULL,tier TEXT,UNIQUE(work,generation))`);
  sql.exec('CREATE TABLE IF NOT EXISTS research_receipt(digest TEXT PRIMARY KEY,owner INTEGER NOT NULL,expires INTEGER NOT NULL,choice TEXT NOT NULL)');
+ // Earlier editors could record an award before the author chose any options.
+ // Only consider an unambiguous editorial nomination and review. Never infer a
+ // choice, re-list a withdrawal, or expose a partial or expired audit history.
+ // Retain this distinction when old events expire. No contributor settings change.
+ sql.exec(`UPDATE research_work SET doc=json_set(doc,'$.directoryDefault',json('true'))
+   WHERE blocked=0 AND part='main' AND generation=1
+   AND json_type(doc,'$.directoryDefault') IS NULL AND json_type(doc,'$.choice') IS NULL
+   AND json_type(doc,'$.decision.candidate')='text'
+   AND EXISTS (SELECT 1 FROM research_event e WHERE e.work=research_work.id
+     AND e.generation=0 AND e.kind='requested' AND e.actor!=research_work.author)
+   AND EXISTS (SELECT 1 FROM research_event e WHERE e.work=research_work.id
+     AND e.generation=1 AND e.kind='review' AND e.actor!=research_work.author)`);
  // Old source revisions cannot spring back to life on re-offer or after an edit.
  sql.exec(`CREATE TRIGGER IF NOT EXISTS research_retract AFTER UPDATE OF status ON discussion_notes
    WHEN NEW.status IN ('declined','withdrawn') BEGIN
@@ -123,8 +135,10 @@ const sourceQuery=`SELECT n.id,g.revision,n.author,n.login,n.paper,n.parent,n.ti
  AND NOT EXISTS(SELECT 1 FROM discussion_github e JOIN discussion_notes x ON e.note=x.id WHERE e.canonical=root.id AND e.note!=root.id AND x.status='pending')))`;
 function create(sql:SqlStorage,s:Source,part:string,actor:number,now:number,c?:Choice) {
  const [row]=sql.exec<Row>(`INSERT INTO research_work (note,revision,part,person,author,created,changed,doc) VALUES (?,?,?,?,?,?,?,?)
-  ON CONFLICT(note,revision,part) DO NOTHING RETURNING *`,s.id,s.revision,part,person(sql,s.author),s.author,now,now,JSON.stringify({proofs:[],choice:c})).toArray();
- if (row) sql.exec('INSERT INTO research_event(work,generation,at,actor,kind) VALUES(?,0,?,?,?)',row.id,now,actor,c?'opt-in':'requested');
+  ON CONFLICT(note,revision,part) DO NOTHING RETURNING *`,s.id,s.revision,part,person(sql,s.author),s.author,now,now,JSON.stringify({
+    proofs:[],choice:c,directoryDefault:!c && part==='main' && actor!==s.author
+  })).toArray();
+ if (row) sql.exec('INSERT INTO research_event(work,generation,at,actor,kind) VALUES(?,0,?,?,?)',row.id,now,actor,c?(anyChoice(c)?'opt-in':'withdraw-credit'):'requested');
  return row??sql.exec<Row>('SELECT * FROM research_work WHERE note=? AND revision=? AND part=?',s.id,s.revision,part).toArray()[0];
 }
 // The canonical note remains readable when a proposed edit is declined.
@@ -168,13 +182,25 @@ const unique=(s:Source,d:Work)=> d.choice?.identity==='handle';
 const inDispute=(w:Work)=>!!w.dispute;
 type Scope='directory'|'assistant'|'history'|'edition';
 function visible(env:DiscussionEnv,scope:Scope,d:Work,s:Source){
- if(s.status!=='published'||!d.choice||!d.decision||inDispute(d))return false;
+ if(s.status!=='published'||!d.decision||inDispute(d))return false;
+ // An editorial badge on a public GitHub post carries no other permissions.
+ if(!d.choice)return scope==='directory' && d.directoryDefault===true && !!d.decision.candidate && community(env,s);
  if(scope==='edition')return d.choice.paper;
  if(d.choice.identity==='anon')return false;
  return scope==='history'?d.choice.history:scope==='assistant'?d.choice.profile&&d.choice.assistant:d.choice.profile;
 }
 function project(env:DiscussionEnv,s:Source,r:Row,d:Work,scope:Scope) {
- const a=d.decision!,c=d.choice!,profile=scope!=='history',source=profile&&unique(s,d)&&c.source;
+ // The default listing uses the public post's title and byline. The assessment,
+ // private contact options and any publication wording stay out of this projection.
+ if(!d.choice){
+   if(scope!=='directory')throw Error('Directory only');
+   const award=d.decision!;
+   return {contribution:ref(r.id),name:'@'+s.login,person:r.person,role:s.title,
+     article:award.article,candidate:award.candidate,claim:award.claim,programme:'origins',
+     badge:award.tier,discussion:anchor(s),source:s.url,ocp:s.ocp??undefined,
+     decisionDate:new Date(d.date!).toISOString().slice(0,10)};
+ }
+ const a=d.decision!,c=d.choice,profile=scope!=='history',source=profile&&unique(s,d)&&c.source;
  return {contribution:ref(r.id),name:label(d,s),role:a.role,article:a.article,candidate:a.candidate,claim:a.claim,
    ...(a.use?{adoption:a.use}:{}),
    ...(profile?{person:unique(s,d)?r.person:undefined,programme:a.candidate?'origins':'research',
@@ -200,7 +226,7 @@ export function lookup(sql:SqlStorage,env:DiscussionEnv,targets:Target[],now:num
  if(scope==='edition'&&(!q.version||!q.article||Object.keys(q).some(k=>!['version','article','page'].includes(k))))return invalid();
  for(const row of sql.exec<Row>('SELECT * FROM research_work WHERE blocked=0 ORDER BY id DESC')){
   const d=doc(row);
-  if(!d.decision||!d.choice||inDispute(d))continue;
+  if(!d.decision||inDispute(d))continue;
   const s=workSource(ctx,row); if(!s||!visible(env,scope,d,s))continue;
   if(scope==='edition'){
     for(const proof of d.proofs){
@@ -243,7 +269,7 @@ function creditView(sql:SqlStorage,r:Row,s:Source|undefined,user:Actor){
  return {ref:ref(r.id),generation:r.generation,part:r.part,created:r.created,
    active:!!s,decision:d.decision,pending:d.pending,reason:d.reason,revisit:d.revisit,dispute:d.dispute,
    related:d.related,date:d.date,awards,mine,mayConfirm:!!d.pending&&d.proposer!==user.id&&!mine,
-   ...(mine?{choice:d.choice,message:d.message}:{}),
+   ...(mine?{choice:d.choice,message:d.message,directoryDefault:!!d.directoryDefault && !d.choice && (!d.decision||!!d.decision.candidate)}:{}),
    ...(mine||d.choice?.paper?{proofs:d.proofs}:{}),
    ...(!mine && s && d.decision?{canInvite:!!d.choice?.paper,canFollow:!!d.choice?.follow,
      proofName:d.choice?.paper?label(d,s):undefined}:{}),
@@ -303,6 +329,7 @@ function update(sql:SqlStorage,env:DiscussionEnv,targets:Target[],now:number,use
    if(!mine)return denied();
    if(!s&&!withdraw)return stale();
    if(JSON.stringify(d.choice)!==JSON.stringify(cmd.choice))d.proofs=[];
+   d.directoryDefault=false;
    d.choice=withdraw?undefined:cmd.choice;
    if(!cmd.choice.follow)delete d.message;
    return commit(sql,r,d,user,now,withdraw?'withdraw-credit':'preferences');

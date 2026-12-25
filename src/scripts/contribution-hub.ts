@@ -32,7 +32,7 @@ export function setupHub() {
       show('work-list',!islet && !profile);
       const directory=get('work-list');
       if(directory){
-        directory.dataset.filter=origins?'origins':research?'research':'all';
+        directory.dataset.filter=islet?'islet':origins?'origins':research?'research':'all';
         directory.dispatchEvent(new Event('filter'));
       }
       show('origins-work',origins);

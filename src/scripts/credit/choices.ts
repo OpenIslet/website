@@ -15,10 +15,11 @@ function check(label:string,active:boolean){
  const row=node('label'),box=node('input');box.type='checkbox';box.autocomplete='off';box.checked=active;
  row.append(box,node('span',label));return {row,box};
 }
+export const standard:Choice={...off,profile:true,source:true};
 export function choices(el:HTMLElement,login:string,prior?:Choice){
  const wrapper=node('div','','rc rc-choice');
- const main=check('Recognise my work if it contributes to the research',!!prior);
- const privacy=node('p','Optional. Includes a public profile, source link, revision credit and AI assistant listing. Editors may follow up here and invite you to approve a credit line for a specific publication.','rc-small');
+ const main=check('Recognise my work if it contributes to the research',!!prior && (prior.profile||prior.history||prior.paper||prior.follow));
+ const privacy=node('p','An awarded Origins badge appears with your public GitHub post on Contributions. Choose other uses separately below.','rc-small');
  const d=node('details'),summary=node('summary','Customise my credit'),details=node('div','','rc-fields');
  d.append(summary,details);
  const label=node('label','Credit me as'),identity=node('select');
@@ -29,10 +30,10 @@ export function choices(el:HTMLElement,login:string,prior?:Choice){
  const name=node('input');name.type='text';name.autocomplete='off';name.maxLength=70;name.placeholder='Name to display';name.value=prior?.name??'';name.setAttribute('aria-label','Name to display');
  const profile=check('List my contribution and any badge on OpenIslet',prior?.profile??true);
  const source=check('Link my profile entry to the public GitHub post',prior?.source??true);
- const ai=check('Include my public credit in the OpenIslet connector (MCP)',prior?.assistant??true);
- const history=check('Include me in the candidate’s revision history',prior?.history??true);
- const paper=check('Invite me to approve the exact wording for each paper, preprint or Zenodo record',prior?.paper??true);
- const follow=check('Allow project follow-up in My research credit',prior?.follow??true);
+ const ai=check('Include my public credit in the OpenIslet connector (MCP)',prior?.assistant??false);
+ const history=check('Include me in the candidate’s revision history',prior?.history??false);
+ const paper=check('Invite me to approve the exact wording for each paper, preprint or Zenodo record',prior?.paper??false);
+ const follow=check('Allow project follow-up in My research credit',prior?.follow??false);
  const alert=node('p','','rc-small');
  details.append(label,name,profile.row,source.row,ai.row,history.row,paper.row,follow.row,
   node('p','The original GitHub post and any shared copy still show your GitHub account. Choosing a name here cannot anonymise that post.','rc-small'));
@@ -50,7 +51,12 @@ export function choices(el:HTMLElement,login:string,prior?:Choice){
    const on=[profile,source,ai,history,paper,follow].filter(v=>!v.row.hidden&&v.box.checked);
    state.hidden=!main.box.checked;
    state.textContent=on.length?(on.length===6?'All options for ':'Custom credit for ')+(anon?'an unnamed acknowledgement':name.hidden?'@'+login:name.value.trim()||'your chosen name')+' · '+on.length+' of 6 options.':'No credit options selected.';
-   privacy.hidden=main.box.checked&&on.length<6;
+   const standardDisplay=identity.value==='handle'&&profile.box.checked&&source.box.checked&&on.length===2;
+   if(standardDisplay)state.textContent='Public badge and GitHub link for @'+login;
+   privacy.textContent=!main.box.checked?'Your post stays public. This contribution will be left off the directory.':
+     anon?'Your name will stay off the directory. You can review any proposed acknowledgement.':
+     profile.box.checked?'An awarded badge appears on Contributions. You can choose other uses separately.':
+     'This contribution will stay off the directory.';
    alert.textContent='';
  }
  wrapper.onchange=refresh;name.oninput=refresh;refresh();
@@ -73,13 +79,17 @@ export function showCredit(id:string,active:boolean,login?:string){
  const owner=widgets.get(root);
  if(!active||!login||owner?.login!==login){widgets.delete(root);root.replaceChildren()}
  root.hidden=!active||!login;
- if(active&&login&&!widgets.has(root))widgets.set(root,{login,read:choices(root,login)});
+ if(active&&login&&!widgets.has(root))widgets.set(root,{login,read:choices(root,login,standard)});
 }
 export function selectedCredit(id:string,enabled:boolean,login:string){
  const element=document.getElementById(id);
  if(!enabled||!element||element.hidden)return {};
  const widget=widgets.get(element);
  if(!widget||widget.login!==login)return {};
- const recognition=widget.read();
- return recognition?{recognition}:{};
+ const recognition=widget.read()??off;
+ // A standard editorial listing is not author consent. Don't create a record
+ // for each comment. Send a private receipt only for a deliberate preference.
+ if(recognition.identity==='handle'&&recognition.profile&&recognition.source&&!recognition.assistant&&
+    !recognition.history&&!recognition.paper&&!recognition.follow)return {};
+ return {recognition};
 }

@@ -367,3 +367,40 @@ test('changelog fails closed when src/data/versions.ts cannot be parsed unless o
   assert.match(result.stderr,/Could not parse the open-draft opening date/);
   assert.equal(result.after,result.before);
 });
+
+test('the board counts two distinct Origins awards beside IIPs and drops them when inactive', async () => {
+  const astro = await readFile(join(root, 'src/pages/contributions.astro'), 'utf8');
+  const script = astro.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const iip = {dataset: {outcome: 'evidence', itemSearch: 'first iip'}};
+  const awards = ['CON-000017','CON-000018'].map(textContent => ({textContent}));
+  let attached = true;
+  const section = {querySelectorAll: () => awards};
+  const row = {
+    dataset:{name:'user', who:'user', kind:'person', iipAccount:'user'},
+    querySelector: s => s === '.rc-iip-work' && attached ? section : null,
+    querySelectorAll: s => s === '.citem' ? [iip] : [],
+  };
+  const control = value => ({value,addEventListener() {}});
+  const events = {};
+  const els = {q:control(''),kind:control('all'),outcome:control('all'),sort:control('recent'),
+    count:{},empty:{},'item-count':{},rows:{appendChild(){},addEventListener(k,fn){events[k]=fn}}};
+  const document = {getElementById:id=>els[id],querySelectorAll:()=>[row]};
+  vm.runInNewContext((await transform(script, {loader:'ts',format:'iife'})).code,
+    {document,window:{addEventListener(){}},location:{hash:''}});
+  const update=()=>{events['credit-update']();return els['item-count'].textContent.trim()};
+  assert.equal(update(),'· 3 contributions');
+  assert.equal(els.count.textContent,'1 contributor');
+  els.q.value = 'con-000018';
+  assert.equal(update(),'· 1 contribution');
+  assert.deepEqual(awards.map(a=>a.hidden),[true,false]);
+  assert.equal(iip.hidden,true);
+  els.q.value = '';
+  els.outcome.value = 'evidence';
+  assert.equal(update(),'· 1 contribution');
+  assert.equal(section.hidden,true);
+  els.outcome.value = 'all';
+  assert.equal(update(),'· 3 contributions');
+  attached = false;
+  assert.equal(update(),'· 1 contribution');
+  assert.equal(iip.hidden,false);
+});

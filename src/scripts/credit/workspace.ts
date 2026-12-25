@@ -1,10 +1,10 @@
-import {node,link,choices,off,type Choice} from './choices';
+import {node,link,choices,off,standard,type Choice} from './choices';
 import {request,sessionChannel} from '../discussion/account';
-import {results,data,type Decision} from './listing';
+import {results,data,badgeMark,type Decision} from './listing';
 
 type Edition={paper:string;version:string;format:string};
 type Proof={id:string;title:string;edition:Edition;wording:string;status:string;reason?:string};
-type RecordView={ref:string;generation:number;part:string;choice?:Choice;decision?:Decision;pending?:Decision;proofs?:Proof[];message?:string;
+type RecordView={ref:string;generation:number;part:string;directoryDefault?:boolean;choice?:Choice;decision?:Decision;pending?:Decision;proofs?:Proof[];message?:string;
  reason?:string;revisit?:string;related?:string;dispute?:string;active:boolean;canInvite:boolean;canFollow:boolean;mayConfirm:boolean;proofName?:string;
  awards:{kind:string;at:number;tier?:string}[]};
 type Item={note:string;revision:string;status:string;title:string;login:string;source:string;url:string;mine:boolean;canReview:boolean;records:RecordView[];
@@ -43,6 +43,7 @@ function valid(container:HTMLElement){
 const tierName:Record<string,string>={Contributor:'Contributor · lead pursued',Signal:'Signal · useful check',Shield:'Shield · published correction',Catalyst:'Catalyst · change in direction',Research:'Research only · paper credit'};
 function decisionCard(d:Decision,pending=false){
  const card=node('section','','rc-review');
+ if(!pending&&d.candidate) card.append(badgeMark(d.tier,52));
  card.append(node('strong',(pending?'Second review needed · ':'')+tierName[d.tier]),
    node('p',d.role),node('p',results[d.outcome]+' · '+data[d.reuse],'rc-small'),node('p',d.check),
    node('p','Limits — '+d.limits),node('p',[d.article,d.candidate,d.claim].filter(Boolean).join(' · '),'rc-ref'));
@@ -121,7 +122,7 @@ function record(row:HTMLElement,item:Item,r:RecordView,account:string,send:Send)
  if(!r.active)row.append(node('p','This revision is unavailable. Its credit is hidden.'));
  if(item.mine){
    if(r.active){
-    const preferences=node('div'),read=choices(preferences,account,r.choice);
+    const preferences=node('div'),read=choices(preferences,account,r.choice??(r.directoryDefault?standard:undefined));
     row.append(preferences,node('p','Changing your choices resets publication approvals. We can change the website, but distributed copies and archived releases may remain available.','rc-small'),
      button('Save my choices',()=>{try{send('choose',{choice:read()??off})}catch{/* field is focused */}},true));
     if(!r.dispute){
@@ -129,7 +130,7 @@ function record(row:HTMLElement,item:Item,r:RecordView,account:string,send:Send)
       appeal.append(fieldset(reason),button('Ask for review',()=>{if(valid(appeal))send('challenge',{reason:reason.value})}));row.append(appeal);
     }
    }
-   if(r.choice)row.append(button('Turn off all recognition',()=>send('choose',{choice:off})));
+   if(r.choice||r.directoryDefault)row.append(button('Turn off all recognition',()=>send('choose',{choice:off})));
  }
  for(const p of r.proofs??[]){
    const proof=node('section','','rc-proof');

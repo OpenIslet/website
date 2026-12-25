@@ -66,7 +66,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
       </nav>
       {credits && <CreditListing scope="directory"/>}
       <div id="history">
-      {credits && <h3 class="h3">Islet-1</h3>}
+      {credits && <h3 class="h3" id="iip-heading">Islet-1</h3>}
       <p id="scope-label">Open a name to see each contribution and the decision behind it.</p>
       {showExamples && <p class="sample">Rows marked Example are fictional.</p>}
       <form id="filters" class="filters" role="search">
@@ -113,6 +113,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
               <li
                 class={`crow${c.example ? ' crow--example' : ''}`}
                 data-name={c.handle}
+                data-iip-account={credits && !c.example && !c.founding && c.verified.github ? c.handle.toLowerCase() : undefined}
                 data-kind={c.kind}
                 data-last={c.last ?? ''}
                 data-outcomes={c.did.map((d) => d.key).join(' ')}
@@ -451,11 +452,11 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
               <dt>Shield</dt><dd>Your work led to a published correction or safeguard that changed how the evidence is interpreted.</dd>
               <dt>Catalyst</dt><dd>Your work led to a published change in a central conclusion or the direction of the investigation.</dd>
             </dl>
-            <p>We recognise your strongest contribution in each project. Repeating an idea does not raise its level. Founders are excluded from community badges.</p>
+            <p>Open your profile to see each contribution. The T1D Origins badge shows your highest level and how many times you earned it. Repeating an idea does not raise its level. Founders are excluded from community badges.</p>
           </details>}
           {showBadges && <p><a href="#origins-badges">Explore the four Origins badges ↑</a></p>}
         </div>
-        {credits && <p>Already shared a note? Sign in with the same GitHub account you used to post it, then open <a href="#manage">My research credit</a>. Choose how we can credit you or withdraw permission. You can use your original post.</p>}
+        {credits && <p>Already shared a note? Sign in with the same GitHub account you used to post it, then open <a href="#manage">My research credit</a>. Origins badges appear here with your public GitHub handle and post by default. You can change how you’re credited or hide the listing. Publication credit and sharing with AI assistants are separate choices.</p>}
       </div>}
       <details class="policy-extra" id="publication-credit">
         <summary>How would my name appear in a paper?</summary>
@@ -577,6 +578,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
     apply();
     q.focus();
   });
+  let priorOrder: HTMLElement[] = [];
   function apply() {
     if (resetFilters) resetFilters.hidden=!q.value && kind.value==='all' && outcome.value==='all' && sort.selectedIndex===0;
     const text = q.value.trim().toLowerCase().replace(/^@/,'').replace(/^(?:iip[ -]?)?(\d{1,4})$/,(_,n)=>'iip-'+n.padStart(4,'0'));
@@ -599,10 +601,15 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
         if (keep) visibleItems++;
       });
 
-      const showRow = okKind && visibleItems > 0;
+      const origins = r.dataset.iipAccount ? r.querySelector<HTMLElement>('.rc-iip-work') : null;
+      const awards = origins ? Array.from(origins.querySelectorAll<HTMLElement>('article')) : [];
+      const matchingAwards = awards.filter(a => outcome.value === 'all' && (!text || matchesWho || a.textContent?.toLowerCase().includes(text)));
+      for (const award of awards) award.hidden = !matchingAwards.includes(award);
+      if (origins) origins.hidden = !matchingAwards.length;
+      const showRow = okKind && (visibleItems > 0 || matchingAwards.length > 0);
       r.hidden = !showRow;
       if (showRow) shown.push(r);
-      total += visibleItems;
+      total += visibleItems + (okKind ? matchingAwards.length : 0);
       if (itemCount) {
         // The profile and its badges cover the full record. Show how many proposals match.
         const matched = r.querySelector<HTMLElement>('[data-matched]');
@@ -625,9 +632,13 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
 
     // No ranking: newest first, or by name.
     shown.sort((a, b) =>
-      sort.value === 'name' ? (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '') : (b.dataset.last ?? '').localeCompare(a.dataset.last ?? ''),
+      sort.value === 'name' ? (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '') : (b.dataset.awardDate ?? b.dataset.last ?? '').localeCompare(a.dataset.awardDate ?? a.dataset.last ?? ''),
     );
-    shown.forEach((r) => list.appendChild(r));
+    // Keep focus on the open profile when a routine refresh leaves the order unchanged.
+    if (shown.length !== priorOrder.length || shown.some((r, i) => priorOrder[i] !== r)) {
+      shown.forEach((r) => list.appendChild(r));
+      priorOrder = shown;
+    }
 
     count.textContent = `${shown.length} ${shown.length === 1 ? 'contributor' : 'contributors'}`;
     if (itemCount) itemCount.textContent = ' · '+total+' '+(total===1?'contribution':'contributions');
@@ -638,6 +649,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
   // Enter filters in place instead of reloading the page. Here, not in an onsubmit attribute, which the page's security policy blocks.
   q.form?.addEventListener('submit', (e) => e.preventDefault());
   // On a phone, the Search key closes the keyboard so the results can be seen.
+  list.addEventListener('credit-update',apply);
   q.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') q.blur();
   });
@@ -1216,6 +1228,7 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
     font-size: 0.875rem;
     color: var(--muted);
   }
+  .crow__body, .citem__summary, .citem__outcome { overflow-wrap: anywhere; }
   .citem__summary {
     margin-top: 0.5rem;
     font-size: 1rem;
@@ -1455,8 +1468,12 @@ const safeUid = (value: string) => `${value.toLowerCase().replace(/[^a-z0-9]+/g,
     .crow__badge .badge-tile__art :global(svg){width:2.22rem;height:2.22rem}
   }
   @container directory (width < 45rem){
-    .filters{grid-template-columns:1fr 1fr}
+    .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .filters label{min-width:0}
     .filters label:first-child{grid-column:auto}
+  }
+  @container directory (width < 21rem){
+    .filters{grid-template-columns:minmax(0,1fr)}
   }
   @media (max-width:63rem){
     .hub.with-prints{grid-template-columns:1fr;gap:2.3rem}

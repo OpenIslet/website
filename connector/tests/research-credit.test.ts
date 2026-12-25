@@ -153,7 +153,7 @@ describe('Consent remains attached to actual work',()=>{
    await b.poll();const note=await b.publish(b.editor,reply);
    const nomination=await b.edit(b.editor,{op:'open',...note});
    const first=await b.edit(b.editor,{op:'review',...nomination,decision:lead});
-   expect((await b.directory()).items.length).toBe(1);
+   expect((await b.directory()).items).toMatchObject([{name:'@test-visitor',source:reply.url},{name:'@test-reader'}]);
    const named=await b.edit(visitor,{op:'choose',...first,choice:{...preferences,identity:'name',name:'A. Reader',source:false}});
    const extra=await b.edit(b.editor,{op:'open',...note,part:'followup'});
    expect(extra.ref).not.toBe(named.ref);
@@ -188,5 +188,74 @@ describe('Consent remains attached to actual work',()=>{
    b.app.env.DISCUSSION_FOUNDER_IDS='101';
    expect((await b.directory()).items[0].badge).toBeUndefined();
    b.app.close();
+ });
+});
+
+describe('Public recognition of reviewed GitHub work',()=>{
+ const hidden={...preferences,profile:false,assistant:false,source:false,history:false,paper:false,follow:false};
+ const signal={...lead,tier:'Signal',outcome:'partial',check:'Private assessment',limits:'Private details'};
+ it('lists two distinct public awards once each, including earlier editor decisions, with no private or assistant fields',async()=>{
+   const b=await sandbox();
+   try{
+     const who=await b.login('researcher'),editor=await b.login('moderator');
+     const first=b.add(paper,'researcher',sample),second=b.add(paper,'researcher','## New evidence\n\nAn independent check.'+grant);
+     await b.poll();
+     const get=async()=> (await b.read('credit-list?scope=directory')).items;
+     for (const [i,post] of [first,second].entries()){
+       const note=await b.publish(editor,post);
+       const award=await b.edit(editor,{op:'open',...note});
+       expect(await get()).toHaveLength(i);
+       await b.edit(editor,{op:'review',...award,decision:{...signal,claim:i?'2.15':'2.12'}});
+     }
+     // The previous version stored no default policy. Simulate its records.
+     b.app.sql.exec("UPDATE research_work SET doc=json_remove(doc,'$.directoryDefault')");
+     const list=await get();
+     expect(list).toHaveLength(2);
+     expect(new Set(list.map((item:any)=>item.person)).size).toBe(1);
+     expect(list).toMatchObject([{name:'@test-reader',badge:'Signal',role:'New evidence',claim:'2.15'},
+       {badge:'Signal',name:'@test-reader',claim:'2.12',source:first.url}]);
+     expect(JSON.stringify(list)).not.toMatch(/Private|choice|actor|generation|assistant|limits|checked|suggested comparing/i);
+     expect((await b.read('credit-list?scope=history')).items).toEqual([]);
+     expect((await b.read('credit-list?scope=edition&article=OI-RES-003&version=v1')).items).toEqual([]);
+     expect((await b.read('credit-inbox',who)).items[0].records[0]).toMatchObject({directoryDefault:true});
+     expect((await b.read('credit-inbox',who)).items[0].records[0].choice).toBeUndefined();
+     const w=await makeWorld({DISCUSSION_OPEN:'true'});
+     Object.assign(w.env,{DISCUSSION:b.app.env.DISCUSSION,DISCUSSION_CREDITS:'true',DISCUSSION_CREDIT_PUBLIC:'true',DISCUSSION_CREDIT_MCP:'true'});
+     installWorld(w);
+     try{expect((await callTool(w,tool,{candidate:'ORIGINS-001'})).result?.structuredContent?.items).toEqual([])}
+     finally{restore()}
+     b.app.env.DISCUSSION_FOUNDER_IDS='101';expect(await get()).toEqual([]);
+     b.app.env.DISCUSSION_FOUNDER_IDS='';
+     first.hidden=true;await b.poll();expect(await get()).toHaveLength(1);
+     second.body=second.body.replace('independent','updated');await b.poll();expect(await get()).toEqual([]);
+   }finally{b.app.close()}
+ });
+ it('respects an explicit stop through re-review and expiry, including an old withdrawal',async()=>{
+   const b=await sandbox();
+   try{
+     const who=await b.login('researcher'),editor=await b.login('moderator');
+     const row=b.add(paper,'researcher',sample);await b.poll();
+     const rec=await b.edit(editor,{op:'open',...await b.publish(editor,row)});
+     const approved=await b.edit(editor,{op:'review',...rec,decision:signal});
+     expect((await b.read('credit-list')).items).toHaveLength(1);
+     const next=await b.edit(who,{op:'choose',...approved,choice:hidden});
+     b.app.sql.exec("UPDATE research_work SET doc=json_remove(doc,'$.directoryDefault')");
+     await b.edit(editor,{op:'review',...next,decision:signal});
+     expect((await b.read('credit-list')).items).toEqual([]);
+     await b.poll(366*86400000);
+     expect((await b.read('credit-list')).items).toEqual([]);
+   }finally{b.app.close()}
+ });
+ it('preserves a private choice made before the post is reviewed',async()=>{
+   const b=await sandbox();
+   try{
+     const who=await b.login('researcher',true),editor=await b.login('moderator');
+     await b.read('post',who,{requestId:nonce(),paper,confirmed:true,expectedLogin:'test-reader',recognition:hidden,text:sample});
+     await b.poll();
+     await b.publish(editor,b.remote.get(paper)![0]);
+     const rec=(await b.read('credit-inbox?view=review',editor)).items[0].records[0];
+     await b.edit(editor,{op:'review',ref:rec.ref,generation:rec.generation,decision:signal});
+     expect((await b.read('credit-list')).items).toEqual([]);
+   }finally{b.app.close()}
  });
 });
