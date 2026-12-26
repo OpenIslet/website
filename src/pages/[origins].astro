@@ -2,6 +2,8 @@
 import CreditListing from '../components/credit/Listing.astro';
 import Layout from '../layouts/Layout.astro';
 import { discussionOpen, indexable, showOrigins } from '../data/site';
+import { v2 } from '../data/origins-papers/series';
+import { updates, sourceFor } from '../data/origins-v2';
 import { publications } from '../data/origins-publications';
 import { academicPaper, candidates, originsIntro, originsPreview, validateOrigins } from '../data/origins';
 import { papers } from '../data/research';
@@ -22,6 +24,7 @@ import '../styles/origins-claims.css';
 import '../styles/origins-step-summary.css';
 import '../styles/origins-step-review.css';
 import '../styles/origins-reader.css';
+import '../styles/origins-v2.css';
 
 export function getStaticPaths() {
   if (!showOrigins && discussionOpen) {
@@ -85,7 +88,9 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
           </div>
           <div class="or-lead">
             <h2 id="og-candidate-name">{question}</h2>
-            <p>Two studies found the same six gaps in copies of insulin RNA. Did they form inside living cells?</p>
+            <p>Six gaps recur in insulin RNA copies. Did they form inside living beta cells?{' '}
+              <a class="ov-report" href={v2.home}>Read the v2 paper <span aria-hidden="true">→</span></a>
+            </p>
             <img class="or-rna" src="/origins/rna.webp" width="970" height="323" alt=""/>
           </div>
           <details class="or-background" id="background">
@@ -100,7 +105,7 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
             <div>
               <h3>The hypothesis</h3>
               <p>Could a cell’s defence against a virus change the instructions for making insulin? If a beta cell reads the altered message, it might make an unfamiliar protein fragment. The immune system might then attack the cell.</p>
-              <p class="og-key">Two studies show the <a href={paper.href+'#comparing-whole-samples'}>same six gaps in copies of insulin RNA</a>. Were those gaps already there inside living cells?</p>
+              <p class="og-key">Two studies found the <a href={paper.href+'#comparing-whole-samples'}>same six gaps in copies of insulin RNA</a>. Some controls contained them too. The <a href={v2.pinned+'#mechanism'}>illustrated mechanism</a> shows how a gap could change what a beta cell makes.</p>
               <div class="og-more">
                 <p><Inline text={candidate.summary}/></p>
                 <p>{candidate.confidence}</p>
@@ -112,8 +117,9 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
             <aside class="og-context" aria-label="OpenIslet papers">
               <h3>OpenIslet research</h3>
               <ul>
+                <li><a href={v2.home}>What the six steps show <span>v2 · 27 Dec 2026</span></a></li>
                 <li><a href={paper.href}>{candidate.paperTitle}</a></li>
-                <li><a href={academicPaper}>Academic preprint <span>v2.6</span></a></li>
+                <li><a href={academicPaper}>Earlier preprint <span>revision 2.6</span></a></li>
                 <li><a href={paper.href+'#post-publication-stress-test-update'}>Evidence update <span>23 Dec 2026</span></a></li>
               </ul>
               <details class="og-more">
@@ -176,14 +182,29 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
                   </div>
                   <h4 id={stepId(i)+'-title'} tabindex="-1">{step.shortQuestion}</h4>
                 </div>
-                <p class="or-answer">{step.answer}</p>
+                <p class="or-answer">{updates[i].lead}</p>
+                <details class="ov-report-step" data-update-step={i+1}>
+                  <summary>
+                    <span class="ov-version">v2</span>
+                    <span>{updates[i].lead}</span>
+                    <span class="og-visually-hidden">Evidence and limits for step {i+1}</span>
+                  </summary>
+                  <div class="ov-text">
+                    <p><strong>What the studies show</strong> {updates[i].evidence}</p>
+                    <p><strong>Limits</strong> {updates[i].limit}</p>
+                    <p><strong>Open question</strong> {updates[i].question}</p>
+                    <nav aria-label={'Sources in the v2 paper for step '+(i+1)}>
+                      {updates[i].sections.map(sourceFor).map(ref=><a href={ref.href}>{ref.label} →</a>)}
+                    </nav>
+                  </div>
+                </details>
                 <div class="or-details">
                   <details class="or-full">
-                    <summary>Full summary</summary>
+                    <summary>Earlier evidence</summary>
                     <StepSummary step={step}/>
                   </details>
                   <a href={'#'+stepId(i)+'-methods'}>Methods</a>
-                  <a href="/t1d-origins#deciding-test">Proposed tests</a>
+                  <a href="/t1d-origins#deciding-test"><span class="ov-proposed">Proposed tests</span><span class="ov-tests">Tests</span></a>
                   {round && <button type="button" data-ai-toggle aria-controls={candidate.id+'-claim-'+(i+1)+'-review'} aria-expanded="false" hidden>Step reviews</button>}
                 </div>
                 {round&&<StepReview paired={paired} number={i+1} round={round}/>}
@@ -239,7 +260,7 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
         <section id="deciding-test" aria-labelledby="og-test-heading">
           <div class="or-test-intro">
             <h3 id="og-test-heading">{candidate.testHeading}</h3>
-            <p>Two proposed checks · 2–4 weeks of lab work · No results reported</p>
+            <p>Two initial checks · <a href={v2.pinned+'#tests'}>What would resolve each step →</a></p>
           </div>
           <div class="or-plan">
             <ol class="og-rules" role="list">
@@ -255,19 +276,22 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
             <div class="og-stop">
               <h4>When we would stop</h4>
               <p><Inline text={candidate.stop}/></p>
-              <a class="og-plan" href={paper.href+'#post-publication-stress-test-update'}>Read the checks and stopping rule <span aria-hidden="true">→</span></a>
+              <p>Each gap needs its own check. If an RNA join is confirmed but its predicted fragment is missing, the RNA finding still stands.</p>
+              <a class="og-plan" href={paper.href+'#post-publication-stress-test-update'}>Original checks and stopping rule <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </section>
         <div class="or-references">
           <details class="og-biblio og-more" id="papers">
             <summary>OpenIslet papers and data</summary>
-            <p class="og-source-note">The three exploratory papers and the academic preprint draw on overlapping data. The <a href={paper.href+'#post-publication-stress-test-update'}>later evidence update</a> explains which conclusions changed.</p>
+            <p class="og-source-note">The <a href={v2.home}>v2 paper</a> brings together the earlier reports and new analyses. Some samples appear in several reports. See the <a href={v2.supplement}>technical supplement</a> for the comparisons and the <a href={paper.href+'#post-publication-stress-test-update'}>23 December update</a> for the earlier checks.</p>
             <ul class="og-source-list">{publications.map(ref=><li><a href={ref.href} rel="noopener noreferrer">{ref.label}</a></li>)}</ul>
           </details>
-          <a href={academicPaper}>Academic preprint <span aria-hidden="true">↗</span></a>
-          <section id="history" class:list={{'og-empty':!candidate.revisions?.length}} aria-labelledby="og-history">
+          <a href={v2.home}>Academic paper · v2 <span aria-hidden="true">→</span></a>
+          <section id="history" class="ov-history" aria-labelledby="og-history">
             <h3 id="og-history">Revision history</h3>
+            <p><time datetime={v2.date}>27 December 2026</time> · <a href={v2.pinned+'#summary'}>Evidence update · v2</a></p>
+            <p>The update adds comparisons within islet samples, checks of ribosome positions and a closer look at proposed protein fragments. <a href={v2.pinned+'#genetics'}>Two reader contributions</a> prompted checks of a marker in insulin RNA and the gaps shared across samples.</p>
             {import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true' && <a href="/contributions#origins-credit">T1D Origins contributors →</a>}
             {candidate.revisions?.length ? <ol class="og-revisions">{candidate.revisions.map(rev=><li data-origin-revision>
               <time datetime={rev.date}>{rev.date}</time>
@@ -275,7 +299,7 @@ const stepId=(i:number)=>candidate.id+'-step-'+(i+1);
               <p data-revision-reason>{rev.reason}</p>
               <div>Contributed by <span data-revision-credit>{rev.contributors.join(', ')}</span></div>
               <a data-revision-source href={rev.href} rel="noopener noreferrer nofollow">View suggestion</a>
-            </li>)}</ol> : <p>No revisions to this candidate yet.</p>}
+            </li>)}</ol> : null}
           {import.meta.env?.PUBLIC_RESEARCH_CREDITS==='true' && <CreditListing scope="history"/>}
           </section>
         </div>

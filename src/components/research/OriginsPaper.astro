@@ -1,0 +1,93 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { editions, latest, type v2 } from '../../data/origins-papers/series';
+import { longDate, discussionOpen, showOrigins } from '../../data/site';
+import { papers } from '../../data/research';
+import Discussion from './Discussion.astro';
+import '../../styles/origins-paper.css';
+interface Props { record: typeof v2; pinned?: boolean }
+const {record: study,pinned = false} = Astro.props;
+const [title,subtitle] = study.title.split(': ');
+const {chapters,scope} = study.paper;
+const current = latest.pinned===study.pinned;
+// Editions of one candidate share its existing discussion and credit record.
+const linked = papers.find(p => p.id === 'OI-RES-003');
+if (discussionOpen && !linked) throw Error('Missing paper linked to ORIGINS-001');
+const nav = chapters.map(({id,label})=>({id,label}));
+---
+<Layout title={study.title + ' · ORIGINS-001 ' + study.version} description={study.summary} canonicalPath={current && pinned ? study.home : undefined}>
+  <Fragment slot="research-head">
+    <meta name="citation_title" content={study.title} />
+    <meta name="citation_author" content="OpenIslet Contributors" />
+    <meta name="citation_publication_date" content={study.date.replaceAll('-','/')} />
+    <meta name="citation_pdf_url" content={new URL(study.pdf,Astro.site).href} />
+    {study.doi && <meta name="citation_doi" content={study.doi} />}
+  </Fragment>
+  <div class="oi-paper" id="paper">
+    <div class="trail">
+      <a href="/research">← Research</a>
+      <details id="versions">
+        <summary>Paper versions <span>· {study.version}</span></summary>
+        <nav aria-label="Paper versions">
+          {editions.map(edition=><a href={edition.href} aria-current={edition.href===study.pinned?'page':undefined}>
+            <strong>{edition.label}</strong>
+            <small>{longDate(edition.date)}{edition.href===latest.pinned ? ' · Latest' : ''}</small></a>)}
+        </nav>
+      </details>
+    </div>
+    <header>
+      <div class="kicker"><span>ORIGINS-001</span><span>{study.version}</span><span>Preprint</span><time datetime={study.date}>{longDate(study.date)}</time></div>
+      <h1>{title}: <span>{subtitle}</span></h1>
+      <p class="byline"><strong>OpenIslet Contributors</strong><a href="mailto:hello@openislet.org">hello@openislet.org</a></p>
+      <p class="scope">{scope}</p>
+      <nav aria-label="Paper resources" class="downloads">
+        <a href={study.pdf} download>Download PDF <span aria-hidden="true">↓</span></a>
+        <a href={study.supplement}>Technical supplement</a>
+        <a href={study.archive} download>Data and calculations (.zip)</a>
+        {discussionOpen && <a href="#reader-discussion">Reader comments</a>}
+        {study.doi && <a href={'https://doi.org/'+study.doi}>DOI {study.doi}</a>}
+      </nav>
+    </header>
+    <details class="compact"><summary>In this paper</summary>
+      <nav aria-label="Contents on small screens">{nav.map(item=><a href={'#'+item.id}>{item.label}</a>)}</nav>
+    </details>
+    <div class="reader">
+      <aside><nav aria-label="In this paper">
+        <h2>In this paper</h2>
+        {nav.map(item=><a href={'#'+item.id}>{item.label}</a>)}
+      </nav></aside>
+      <article class="text">
+        {chapters.map(section=><section id={section.id} aria-labelledby={section.id+'-title'}>
+          <h2 id={section.id+'-title'}>{section.heading}</h2>
+          <Fragment set:html={section.html} />
+        </section>)}
+        <div class="foot">
+          {showOrigins && <a href="/t1d-origins#ORIGINS-001">Evidence by step →</a>}
+          <a href="#paper">Back to top ↑</a>
+        </div>
+      </article>
+    </div>
+  </div>
+  {discussionOpen && linked && <div class="container origins-discuss">
+    <Discussion paper={linked} surface="ORIGINS-001" />
+  </div>}
+  <script>
+    const menu = document.querySelector<HTMLDetailsElement>('details#versions');
+    if (menu) {
+      const show = () => { if (location.hash === '#versions') menu.open = true; };
+      show();
+      window.addEventListener('hashchange', show);
+      document.addEventListener('click', e => { if(e.target instanceof Node && !menu.contains(e.target)) menu.open=false; });
+      document.addEventListener('keydown', e => {
+        if (menu.open && e.key === 'Escape') {
+          menu.open = false;
+          menu.querySelector('summary')?.focus();
+        }
+      });
+    }
+    document.querySelectorAll('.oi-paper .compact a').forEach(link => {
+      link.addEventListener('click',()=>link.closest('details')?.removeAttribute('open'));
+    });
+  </script>
+</Layout>
+

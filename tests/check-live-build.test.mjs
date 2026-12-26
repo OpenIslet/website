@@ -145,6 +145,10 @@ function makeFixtureCopy({ open = true, synthetic = true } = {}) {
     ? discussion('OI-RES-003', true) + '<a href="/t1d-origins/proposals">Proposals</a>' + proposal
     : ''));
   if (open) writeWithDir(join(dir, 'dist', boardPage), discussion('OCP-BOARD') + proposal);
+  for (const route of ['research/origins-001', 'research/origins-001/v2']) {
+    writeWithDir(join(dir, 'dist', route, 'index.html'), '<h1>ORIGINS-001</h1>' +
+      (open ? discussion('OI-RES-003', true) : ''));
+  }
 
   const relCopy = { ...release, source_ceg_sha256: syntheticSha };
   writeFileSync(join(dir, 'src', 'data', 'release.json'), JSON.stringify(relCopy, null, 2));
@@ -310,6 +314,20 @@ describe('discussion release contract', () => {
     assert.match(runCheck(open, 'false').stderr, /unexpected discussion or proposal controls/);
     writeWithDir(join(dir, 'dist', originsPage), '<button data-propose>Propose</button>');
     assert.match(runCheck(dir, 'false').stderr, /unexpected discussion or proposal controls/);
+  });
+
+  it('keeps the synthesis and its fixed edition on the existing candidate discussion', t => {
+    const dir = fixture(t);
+    for (const route of ['research/origins-001', 'research/origins-001/v2']) {
+      const path = join(dir, 'dist', route, 'index.html');
+      const original = readFileSync(path, 'utf8');
+      for (const invalid of [discussion('OI-RES-003'), discussion('OI-RES-002', true)]) {
+        writeFileSync(path, invalid);
+        assert.ok(runCheck(dir).stderr.includes(route + '/index.html needs reader comments'));
+      }
+      writeFileSync(path, original);
+    }
+    assert.equal(runCheck(dir).status,0);
   });
 
   it('checks every generated paper against its connector mapping in both directions', t => {

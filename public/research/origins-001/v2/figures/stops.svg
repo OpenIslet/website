@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 174" width="984" height="348" role="img"><title>Stop-position analysis</title>
+<rect x="0" y="0" width="492" height="174" fill="#fcfaf5" stroke="none" stroke-width="0.65"/>
+<text font-family="Charter,Georgia,serif" font-size="11" font-weight="700" x="13" y="19" fill="#a64725">a</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="28" y="19" fill="#142c3d">Prediction on the altered message</text>
+<ellipse cx="137.5" cy="56" rx="28" ry="17" fill="#e2ded2" stroke="#445c68" stroke-width="0.65"/>
+<rect x="55" y="49" width="33" height="14" fill="#c7ddea" stroke="#445c68" stroke-width="0.6"/>
+<rect x="88" y="49" width="33" height="14" fill="#c7ddea" stroke="#445c68" stroke-width="0.6"/>
+<rect x="121" y="49" width="33" height="14" fill="#df8057" stroke="#445c68" stroke-width="0.6"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="700" x="128.8006" y="58.7" fill="#142c3d">Stop</text>
+<rect x="154" y="49" width="33" height="14" fill="#ffffff" stroke="#445c68" stroke-width="0.6"/>
+<rect x="187" y="49" width="33" height="14" fill="#ffffff" stroke="#445c68" stroke-width="0.6"/>
+<path d="M90 47 L90 65" fill="none" stroke="#a64725" stroke-width="2"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="400" x="13" y="59" fill="#445c68">RNA</text>
+<path d="M39 56 L51 56" fill="none" stroke="#445c68" stroke-width="0.95"/>
+<path d="M51 56 L46.114341018612194 58.3000731113564 L46.114341018612194 53.6999268886436 Z" fill="#445c68" stroke="none" stroke-width="0.8"/>
+<ellipse cx="170.5" cy="95" rx="28" ry="17" fill="#e2ded2" stroke="#445c68" stroke-width="0.65"/>
+<rect x="55" y="88" width="33" height="14" fill="#c7ddea" stroke="#445c68" stroke-width="0.6"/>
+<rect x="88" y="88" width="33" height="14" fill="#c7ddea" stroke="#445c68" stroke-width="0.6"/>
+<rect x="121" y="88" width="33" height="14" fill="#ffffff" stroke="#445c68" stroke-width="0.6"/>
+<rect x="154" y="88" width="33" height="14" fill="#df8057" stroke="#445c68" stroke-width="0.6"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="700" x="161.8006" y="97.7" fill="#142c3d">Stop</text>
+<rect x="187" y="88" width="33" height="14" fill="#ffffff" stroke="#445c68" stroke-width="0.6"/>
+<path d="M90 86 L90 104" fill="none" stroke="#a64725" stroke-width="2"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="400" x="13" y="98" fill="#445c68">RNA</text>
+<path d="M39 95 L51 95" fill="none" stroke="#445c68" stroke-width="0.95"/>
+<path d="M51 95 L46.114341018612194 97.3000731113564 L46.114341018612194 92.6999268886436 Z" fill="#445c68" stroke="none" stroke-width="0.8"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="700" x="95.9221" y="34" fill="#445c68">First</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="700" x="132.64" y="34" fill="#445c68">+1</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="700" x="165.64" y="34" fill="#445c68">+2</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="400" x="14" y="126" fill="#445c68">Oval = ribosome. Stop sits at the A site.</text>
+<path d="M237 13 L237 131" fill="none" stroke="#d1d8d7" stroke-width="0.65"/>
+<text font-family="Charter,Georgia,serif" font-size="11" font-weight="700" x="248" y="19" fill="#a64725">b</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="263" y="19" fill="#142c3d">Observed layouts</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.6" font-weight="700" x="354.8829" y="36" fill="#445c68">First predicted stop</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="700" x="253" y="54" fill="#445c68">A site</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="338.9" y="54" fill="#445c68">+1</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="388.9" y="54" fill="#445c68">+2</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="420.15325" y="54" fill="#445c68">Later / none</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9.2" font-weight="700" x="255" y="75" fill="#142c3d">+1</text>
+<rect x="320" y="62" width="48" height="20" fill="#174564" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="338.0" y="75" fill="#ffffff">25</text>
+<rect x="370" y="62" width="48" height="20" fill="#f4e7db" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="400" x="391.0" y="75" fill="#142c3d">2</text>
+<rect x="420" y="62" width="48" height="20" fill="#e7eae7" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="400" x="435.0" y="75" fill="#142c3d">111</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9.2" font-weight="700" x="255" y="97" fill="#142c3d">+2</text>
+<rect x="320" y="84" width="48" height="20" fill="#f4e7db" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="400" x="341.0" y="97" fill="#142c3d">0</text>
+<rect x="370" y="84" width="48" height="20" fill="#174564" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="388.0" y="97" fill="#ffffff">22</text>
+<rect x="420" y="84" width="48" height="20" fill="#e7eae7" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="400" x="435.0" y="97" fill="#142c3d">111</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="700" x="253" y="126" fill="#174564">25 + 22 = 47 agreements among 49</text>
+<path d="M14 140 L478 140" fill="none" stroke="#d1d8d7" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="14" y="160" fill="#a64725">1,142</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="400" x="46" y="160" fill="#445c68">eligible</text>
+<path d="M105 157 L125 157" fill="none" stroke="#445c68" stroke-width="0.95"/>
+<path d="M125 157 L120.1143410186122 159.3000731113564 L120.1143410186122 154.6999268886436 Z" fill="#445c68" stroke="none" stroke-width="0.8"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="138" y="160" fill="#a64725">271</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="400" x="164" y="160" fill="#445c68">downstream</text>
+<path d="M229 157 L249 157" fill="none" stroke="#445c68" stroke-width="0.95"/>
+<path d="M249 157 L244.1143410186122 159.3000731113564 L244.1143410186122 154.6999268886436 Z" fill="#445c68" stroke="none" stroke-width="0.8"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="262" y="160" fill="#a64725">49</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="400" x="281" y="160" fill="#445c68">near a stop</text>
+<path d="M353 157 L373 157" fill="none" stroke="#445c68" stroke-width="0.95"/>
+<path d="M373 157 L368.1143410186122 159.3000731113564 L368.1143410186122 154.6999268886436 Z" fill="#445c68" stroke="none" stroke-width="0.8"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="386" y="160" fill="#a64725">47</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="400" x="407" y="160" fill="#445c68">agree</text>
+</svg>

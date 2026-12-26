@@ -25,6 +25,7 @@ const locator=manifest.candidateId+' · Overall assessment · '+manifest.roundId
   </div>
   <details class="or-reasoning">
     <summary>Overall review details</summary>
+    <p class="ov-when">The overall assessment predates the v2 evidence update.</p>
     {paired&&<ReviewSwitch optional={optional} target={base}/>}
     {checked?<Fragment>
     <p class="od-question"><strong>{optional?'Six reviews judged the question unresolved. Four leaned slightly against.':'All ten reviews leaned slightly against. Five needed a tie-break.'}</strong>

@@ -1,6 +1,7 @@
 // The list of pages for search engines. It is built from the same list as the navigation, so a new page cannot be forgotten.
 import type { APIRoute } from 'astro';
 import { discussionOpen, showOrigins, contact, navItems, release, startHref } from '../data/site';
+import { latest } from '../data/origins-papers/series';
 import { papers } from '../data/research';
 import changelog from '../data/changelog.json';
 
@@ -9,7 +10,8 @@ export const GET: APIRoute = ({ site }) => {
   const lastmod = changelog[0]?.date ?? release.date;
   const paths = ['/', '/facts', startHref, '/submit', '/ceg', '/blueprint/reference', '/launch-film-transcript', ...navItems.map((i) => i.href).filter((h) => !h.includes('#')), contact.href];
   const dates = new Map(papers.map(p => [p.href, p.date]));
-  if (papers.length) dates.set('/research', papers[0].date);
+  dates.set('/research', [latest.date, ...papers.map(p => p.date)].sort().at(-1)!);
+  for (const entry of [latest.home, latest.supplement]) { paths.push(entry); dates.set(entry, latest.date); }
   if (discussionOpen && showOrigins) paths.push('/t1d-origins/proposals');
   paths.push(...papers.map(p => p.href));
   const urls = [...new Set(paths)].map((p) => `  <url><loc>${origin}${p}</loc><lastmod>${dates.get(p) ?? lastmod}</lastmod></url>`).join('\n');

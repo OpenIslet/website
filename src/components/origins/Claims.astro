@@ -1,4 +1,5 @@
 ---
+import { noteFor, sourceFor } from '../../data/origins-v2';
 import { claims, type Claim } from '../../data/origins-claims';
 import { claimNotes, claimNoteParts } from '../../data/origins-summaries';
 import { activeImpact } from '../../data/origins-repro-active';
@@ -23,10 +24,11 @@ const impact=impactView?.steps.find(step=>step.question==='step-'+number);
 const index=(items:ImpactRow[]=[])=>new Map(items.map((row,order)=>[row.id,{row,order,total:items.length}] as const));
 const ranked=index(impact?.claims);
 const rows=[...numbered,whole].map(c=>({
-  c, wide:c===whole, hasComparison:c.for.length>0 || c.against.length>0,
+  c, update:noteFor(c.id), wide:c===whole, hasComparison:c.for.length>0 || c.against.length>0,
   rank:ranked.get(c.id), findings:index(impact?.findings[c.id]),
 }));
 ---
+<p class="ov-key"><span class="ov-version">v2</span> marks claims with an update. Counts{impact?' and ranks':''} cover the earlier evidence.</p>
 <div class="oc-register" id={'ORIGINS-001-register-'+number} data-impact={impact?.question}>
   {impact && <div class="oi-guide">
     <div>
@@ -56,11 +58,11 @@ const rows=[...numbered,whole].map(c=>({
     {impact && <span class="oi-heading" aria-hidden="true">AI impact</span>}
     <span class="oc-tally" aria-hidden="true"><span>For</span><span>Against</span><span>Notes</span></span>
   </div>
-  {rows.map(({c,wide,hasComparison,rank,findings})=><details class="oc-claim" id={idOf(c.id)} data-claim={c.id} data-scope={wide?'step':'claim'} data-impact-order={rank?.order}>
+  {rows.map(({c,update,wide,hasComparison,rank,findings})=><details class="oc-claim" id={idOf(c.id)} data-claim={c.id} data-scope={wide?'step':'claim'} data-impact-order={rank?.order}>
     <summary class="oc-grid">
       <span class="oc-main">
         <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 3 5 5-5 5"/></svg>
-        <span class="oc-number">{wide?'Step '+c.id:c.id}</span>
+        <span class="oc-number">{wide?'Step '+c.id:c.id}{update && <span class="ov-tag" aria-label="v2 update">v2</span>}</span>
         <span class="oc-statement">{c.claim}</span>
       </span>
       {rank && <ImpactRank row={rank.row} total={rank.total}/>}
@@ -76,6 +78,11 @@ const rows=[...numbered,whole].map(c=>({
       </span>}
     </summary>
     <div class="oc-body">
+      {update && <aside class="ov-finding" data-update-claim={c.id} aria-label={'Evidence update for claim '+c.id}>
+        <div><strong>v2 evidence update</strong> <time datetime="2026-12-27">27 Dec 2026</time></div>
+        <p>{update.text}</p>
+        <a href={sourceFor(update.section).href}>Read the analysis →</a>
+      </aside>}
       {c.id==='2.23' && <span hidden id="ORIGINS-001-claim-6-6"></span>}
       <div class="oc-actions">
         <span>{wide?(hasComparison?'Evidence for the whole step':'Notes for the whole step'):'Claim '+c.id}</span>

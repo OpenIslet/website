@@ -81,6 +81,9 @@ const requiredApiPages = new Map([
   ...CALLBACKS.map(path => [path.slice(1) + '/index.html', ['result']]),
 ]);
 const originsPath = 't1d-origins/index.html';
+// The synthesis and its permanent edition use the existing candidate thread.
+const editions = new Set(['research/origins-001/index.html', 'research/origins-001/v2/index.html']);
+for (const path of editions) requiredApiPages.set(path, discussionOpen ? ['reader-discussion'] : []);
 const boardHref = '/t1d-origins/proposals';
 const boardPath = boardHref.slice(1) + '/index.html';
 if (showOrigins) requiredApiPages.set(originsPath, discussionOpen ? ['reader-discussion', 'op-dialog'] : []);
@@ -162,6 +165,7 @@ function checkApiPage(path, html) {
   }
   const isPaper = /^research\/[^/]+\/index\.html$/.test(path);
   const isOrigins = path === originsPath;
+  const onCandidate = isOrigins || editions.has(path);
   const isBoard = path === boardPath;
   const targets = requiredApiPages.get(path) ?? [];
   if (!targets.length && !isPaper && !isOrigins && !/data-api|reader-discussion|op-dialog|data-propose/i.test(html)) return;
@@ -187,13 +191,13 @@ function checkApiPage(path, html) {
   const dialogs = findId('op-dialog');
   const links = tags.some(tag => /^<a\s/i.test(tag) && /\shref\s*=\s*["']?#reader-discussion["'\s>]/i.test(tag));
   const propose = tags.some(tag => /^<button\s/i.test(tag) && /\sdata-propose(?=[\s=>])/i.test(tag));
-  if (discussionOpen && (isPaper || isOrigins || isBoard)) {
-    const paper = isBoard ? 'OCP-BOARD' : isOrigins ? 'OI-RES-003' : paperIds.get(path);
+  if (discussionOpen && (isPaper || onCandidate || isBoard)) {
+    const paper = isBoard ? 'OCP-BOARD' : onCandidate ? 'OI-RES-003' : paperIds.get(path);
     const section = comments[0] ?? '';
     if (!paper) problems.push(path + ' has no matching connector discussion registry entry.');
     if (comments.length !== 1 || !/^<section\s/.test(section) || !links ||
         !section.includes(' data-paper="' + paper + '"') ||
-        (isOrigins ? !section.includes(' data-surface="ORIGINS-001"') : /\sdata-surface\b/.test(section))) {
+        (onCandidate ? !section.includes(' data-surface="ORIGINS-001"') : /\sdata-surface\b/.test(section))) {
       problems.push(path + ' needs reader comments linked to the correct paper and surface.');
     }
     const hasProposal = dialogs.length === 1 && /^<dialog\s/.test(dialogs[0]) && propose;

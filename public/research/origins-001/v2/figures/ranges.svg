@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 185" width="984" height="370" role="img"><title>Selection bounds</title>
+<rect x="0" y="0" width="492" height="185" fill="#fcfaf5" stroke="none" stroke-width="0.65"/>
+<text font-family="Charter,Georgia,serif" font-size="11" font-weight="700" x="13" y="19" fill="#a64725">a</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="28" y="19" fill="#142c3d">Excess in the high-signal group</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="700" x="346.15229999999997" y="19" fill="#445c68">Minimum</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="700" x="404.0674" y="19" fill="#445c68">Mean</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="700" x="435.1603" y="19" fill="#445c68">Maximum</text>
+<path d="M110.0 32 L110.0 145" fill="none" stroke="#445c68" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="400" x="107.51" y="158" fill="#445c68">0</text>
+<path d="M159.0 32 L159.0 145" fill="none" stroke="#d1d8d7" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="400" x="156.51" y="158" fill="#445c68">5</text>
+<path d="M208.0 32 L208.0 145" fill="none" stroke="#d1d8d7" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="400" x="203.02" y="158" fill="#445c68">10</text>
+<path d="M257.0 32 L257.0 145" fill="none" stroke="#d1d8d7" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="400" x="252.02" y="158" fill="#445c68">15</text>
+<path d="M306.0 32 L306.0 145" fill="none" stroke="#d1d8d7" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="400" x="301.02" y="158" fill="#445c68">20</text>
+<path d="M355.0 32 L355.0 145" fill="none" stroke="#d1d8d7" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="400" x="350.02" y="158" fill="#445c68">25</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="13" y="48" fill="#142c3d">A</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="700" x="28" y="48" fill="#316488">Six gaps</text>
+<path d="M225.8783783783784 45 L282.1621621621622 45" fill="none" stroke="#316488" stroke-width="2"/>
+<path d="M225.8783783783784 41 L225.8783783783784 49" fill="none" stroke="#316488" stroke-width="1.2"/>
+<path d="M282.1621621621622 41 L282.1621621621622 49" fill="none" stroke="#316488" stroke-width="1.2"/>
+<ellipse cx="265.2107923513096" cy="45" rx="2.8" ry="2.8" fill="#316488" stroke="#ffffff" stroke-width="0.55"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="400" x="358.4864" y="48" fill="#142c3d">11.82</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="700" x="401.2488" y="48" fill="#142c3d">15.84</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="400" x="449.4864" y="48" fill="#142c3d">17.57</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="13" y="72" fill="#142c3d">A</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="700" x="28" y="72" fill="#a64725">Four gaps</text>
+<path d="M172.90540540540542 69 L206.01351351351352 69" fill="none" stroke="#a64725" stroke-width="2"/>
+<path d="M172.90540540540542 65 L172.90540540540542 73" fill="none" stroke="#a64725" stroke-width="1.2"/>
+<path d="M206.01351351351352 65 L206.01351351351352 73" fill="none" stroke="#a64725" stroke-width="1.2"/>
+<ellipse cx="198.40643965643966" cy="69" rx="2.8" ry="2.8" fill="#a64725" stroke="#ffffff" stroke-width="0.55"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="400" x="363.7664" y="72" fill="#142c3d">6.42</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="700" x="406.5288" y="72" fill="#142c3d">9.02</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="400" x="454.7664" y="72" fill="#142c3d">9.80</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="13" y="107" fill="#142c3d">B</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="700" x="28" y="107" fill="#316488">Six gaps</text>
+<path d="M264.1573033707865 104 L319.21348314606746 104" fill="none" stroke="#316488" stroke-width="2"/>
+<path d="M264.1573033707865 100 L264.1573033707865 108" fill="none" stroke="#316488" stroke-width="1.2"/>
+<path d="M319.21348314606746 100 L319.21348314606746 108" fill="none" stroke="#316488" stroke-width="1.2"/>
+<ellipse cx="314.98959633791094" cy="104" rx="2.8" ry="2.8" fill="#316488" stroke="#ffffff" stroke-width="0.55"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="400" x="358.4864" y="107" fill="#142c3d">15.73</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="700" x="401.2488" y="107" fill="#142c3d">20.92</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="400" x="449.4864" y="107" fill="#142c3d">21.35</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="13" y="131" fill="#142c3d">B</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.7" font-weight="700" x="28" y="131" fill="#a64725">Four gaps</text>
+<path d="M187.07865168539325 128 L242.13483146067415 128" fill="none" stroke="#a64725" stroke-width="2"/>
+<path d="M187.07865168539325 124 L187.07865168539325 132" fill="none" stroke="#a64725" stroke-width="1.2"/>
+<path d="M242.13483146067415 124 L242.13483146067415 132" fill="none" stroke="#a64725" stroke-width="1.2"/>
+<ellipse cx="237.91094465251768" cy="128" rx="2.8" ry="2.8" fill="#a64725" stroke="#ffffff" stroke-width="0.55"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="400" x="363.7664" y="131" fill="#142c3d">7.87</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="700" x="401.2488" y="131" fill="#142c3d">13.05</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="400" x="449.4864" y="131" fill="#142c3d">13.48</text>
+<path d="M12 86 L478 86" fill="none" stroke="#d1d8d7" stroke-width="0.6"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="400" x="160.5085" y="174" fill="#445c68">High minus low (percentage points)</text>
+</svg>

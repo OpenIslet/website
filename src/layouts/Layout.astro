@@ -19,6 +19,7 @@ interface Props {
   current?: string;
   /** Keeps one page out of search results even when the site is public (the 404 page). */
   noindex?: boolean;
+  canonicalPath?: string;
   /** This page's own share picture (see pageShareImages). Without it, the page uses the site's share picture. */
   share?: keyof typeof pageShareImages;
 }
@@ -28,7 +29,7 @@ const fullTitle = title === 'OpenIslet' ? 'OpenIslet' : `${title} · OpenIslet`;
 const hidden = noindex || !indexable;
 // The canonical address has no trailing slash, except for the home page.
 const path = Astro.url.pathname.replace(/(.)\/$/, '$1');
-const canonical = new URL(path, Astro.site).href;
+const canonical = new URL(Astro.props.canonicalPath ?? path, Astro.site).href;
 const isCallback = path === '/submit/finish' || path === '/submit/orcid';
 const image = new URL(card.src, Astro.site).href;
 // Search engines read the site's name and logo from the home page.
@@ -83,6 +84,7 @@ const siteSchema = {
     <title>{fullTitle}</title>
     <!-- Movement that starts by itself stops after five seconds (WCAG 2.2.2). Visitors who ask for reduced motion never see it. -->
     <script is:inline>setTimeout(function () { document.documentElement.classList.add('still'); }, 5000);</script>
+    <slot name="research-head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

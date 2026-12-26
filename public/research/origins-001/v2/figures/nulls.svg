@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 169" width="984" height="338" role="img"><title>Matched comparisons</title>
+<rect x="0" y="0" width="492" height="169" fill="#fcfaf5" stroke="none" stroke-width="0.65"/>
+<text font-family="Charter,Georgia,serif" font-size="11" font-weight="700" x="13" y="19" fill="#a64725">a</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="28" y="19" fill="#142c3d">Expected agreements under three matching rules</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="419.2925" y="19" fill="#445c68">Free to vary</text>
+<path d="M136.0 42 L136.0 132" fill="none" stroke="#d1d8d7" stroke-width="0.6"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="400" x="131.14" y="145" fill="#445c68">25</text>
+<path d="M191.5 42 L191.5 132" fill="none" stroke="#d1d8d7" stroke-width="0.6"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="400" x="186.64" y="145" fill="#445c68">30</text>
+<path d="M247.0 42 L247.0 132" fill="none" stroke="#d1d8d7" stroke-width="0.6"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="400" x="242.14" y="145" fill="#445c68">35</text>
+<path d="M302.5 42 L302.5 132" fill="none" stroke="#d1d8d7" stroke-width="0.6"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="400" x="297.64" y="145" fill="#445c68">40</text>
+<path d="M358.0 42 L358.0 132" fill="none" stroke="#d1d8d7" stroke-width="0.6"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="400" x="353.14" y="145" fill="#445c68">45</text>
+<path d="M413.5 42 L413.5 132" fill="none" stroke="#d1d8d7" stroke-width="0.6"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.1" font-weight="400" x="408.64" y="145" fill="#445c68">50</text>
+<ellipse cx="16" cy="32" rx="2.9" ry="2.9" fill="#174564" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.2" font-weight="400" x="24" y="35" fill="#174564">49 near-stop layouts</text>
+<ellipse cx="139" cy="32" rx="2.9" ry="2.9" fill="#167670" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.2" font-weight="400" x="147" y="35" fill="#167670">271 downstream layouts</text>
+<path d="M286 27 L286 37" fill="none" stroke="#a64725" stroke-width="1.2" stroke-dasharray="3 2"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.2" font-weight="400" x="294" y="35" fill="#a64725">47 observed in both groups</text>
+<path d="M380.2 42 L380.2 132" fill="none" stroke="#a64725" stroke-width="1" stroke-dasharray="3 2"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.6" font-weight="700" x="13" y="58" fill="#142c3d">Run, length and phase</text>
+<path d="M291.4 50 L380.2 50" fill="none" stroke="#174564" stroke-width="1"/>
+<ellipse cx="291.4" cy="50" rx="3" ry="3" fill="#174564" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.35" font-weight="700" x="275.38" y="52.7" fill="#174564">39</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="446.8" y="52.8" fill="#174564">16</text>
+<path d="M185.71574675324678 62 L380.2 62" fill="none" stroke="#167670" stroke-width="1"/>
+<ellipse cx="185.71574675324678" cy="62" rx="3" ry="3" fill="#167670" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.35" font-weight="700" x="157.17909675324677" y="64.7" fill="#167670">29.48</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="441.7" y="64.8" fill="#167670">146</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.6" font-weight="700" x="13" y="88" fill="#142c3d">Add frame change</text>
+<path d="M346.9 80 L380.2 80" fill="none" stroke="#174564" stroke-width="1"/>
+<ellipse cx="346.9" cy="80" rx="3" ry="3" fill="#174564" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.35" font-weight="700" x="330.88" y="82.7" fill="#174564">44</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="451.9" y="82.8" fill="#174564">6</text>
+<path d="M276.97 92 L380.2 92" fill="none" stroke="#167670" stroke-width="1"/>
+<ellipse cx="276.97" cy="92" rx="3" ry="3" fill="#167670" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.35" font-weight="700" x="253.44335000000004" y="94.7" fill="#167670">37.7</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="446.8" y="94.8" fill="#167670">49</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.6" font-weight="700" x="13" y="118" fill="#142c3d">Add adjacent bases</text>
+<path d="M358.0 110 L380.2 110" fill="none" stroke="#174564" stroke-width="1"/>
+<ellipse cx="358.0" cy="110" rx="3" ry="3" fill="#174564" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.35" font-weight="700" x="341.98" y="112.7" fill="#174564">45</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="451.9" y="112.8" fill="#174564">4</text>
+<path d="M341.35 122 L380.2 122" fill="none" stroke="#167670" stroke-width="1"/>
+<ellipse cx="341.35" cy="122" rx="3" ry="3" fill="#167670" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.35" font-weight="700" x="317.82335" y="124.7" fill="#167670">43.5</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="700" x="446.8" y="124.8" fill="#167670">12</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="400" x="207.3542" y="159" fill="#445c68">Expected agreements (count)</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 201" width="984" height="402" role="img"><title>Insulin positions</title>
+<rect x="0" y="0" width="492" height="201" fill="#fcfaf5" stroke="none" stroke-width="0.65"/>
+<text font-family="Charter,Georgia,serif" font-size="11" font-weight="700" x="14" y="20" fill="#a64725">a</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="29" y="20" fill="#142c3d">Positions on the insulin message</text>
+<rect x="64" y="47" width="238" height="11" fill="#c7ddea" stroke="#445c68" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="400" x="46.842999999999996" y="56" fill="#445c68">5′</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.5" font-weight="400" x="309" y="56" fill="#445c68">3′</text>
+<path d="M86.24 43.0 L86.24 177" fill="none" stroke="#d1d8d7" stroke-width="0.7" stroke-dasharray="3 2"/>
+<path d="M86.24 43.0 L86.24 61" fill="none" stroke="#316488" stroke-width="1.2"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="700" x="78.67999999999999" y="40.0" fill="#174564">298</text>
+<path d="M155.26 43.0 L155.26 177" fill="none" stroke="#d1d8d7" stroke-width="0.7" stroke-dasharray="3 2"/>
+<path d="M155.26 43.0 L155.26 61" fill="none" stroke="#316488" stroke-width="1.2"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="700" x="147.7" y="40.0" fill="#174564">332</text>
+<path d="M187.74 43.0 L187.74 177" fill="none" stroke="#d1d8d7" stroke-width="0.7" stroke-dasharray="3 2"/>
+<path d="M187.74 43.0 L187.74 61" fill="none" stroke="#a64725" stroke-width="1.2"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="700" x="180.18" y="40.0" fill="#a64725">348</text>
+<path d="M256.76 32.2 L256.76 177" fill="none" stroke="#d1d8d7" stroke-width="0.7" stroke-dasharray="3 2"/>
+<path d="M256.76 32.2 L256.76 61" fill="none" stroke="#a64725" stroke-width="1.2"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="700" x="249.2" y="29.2" fill="#a64725">382</text>
+<path d="M275.03 43.0 L275.03 177" fill="none" stroke="#d1d8d7" stroke-width="0.7" stroke-dasharray="3 2"/>
+<path d="M275.03 43.0 L275.03 61" fill="none" stroke="#a64725" stroke-width="1.2"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="700" x="267.46999999999997" y="40.0" fill="#a64725">391</text>
+<text font-family="Charter,Georgia,serif" font-size="11" font-weight="700" x="338" y="20" fill="#a64725">b</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="353" y="20" fill="#142c3d">Six observed gaps</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.8" font-weight="700" x="341" y="44" fill="#445c68">Missing bases</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="400" x="14" y="79" fill="#142c3d">298 → 348</text>
+<path d="M64 76 L302 76" fill="none" stroke="#c7ddea" stroke-width="3.8"/>
+<rect x="86.24" y="73" width="101.50000000000001" height="6" fill="#f2dfab" stroke="#a64725" stroke-width="0.6"/>
+<path d="M86.24 71 L86.24 81" fill="none" stroke="#a64725" stroke-width="1"/>
+<path d="M187.74 71 L187.74 81" fill="none" stroke="#a64725" stroke-width="1"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="341.2" y="79" fill="#174564">50</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.25" font-weight="400" x="366" y="79" fill="#445c68">Unambiguous</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="400" x="14" y="96" fill="#142c3d">298 → 382</text>
+<path d="M64 93 L302 93" fill="none" stroke="#c7ddea" stroke-width="3.8"/>
+<rect x="86.24" y="90" width="170.51999999999998" height="6" fill="#f2dfab" stroke="#a64725" stroke-width="0.6"/>
+<path d="M86.24 88 L86.24 98" fill="none" stroke="#a64725" stroke-width="1"/>
+<path d="M256.76 88 L256.76 98" fill="none" stroke="#a64725" stroke-width="1"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="341.2" y="96" fill="#174564">84</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.25" font-weight="400" x="366" y="96" fill="#445c68">Unambiguous</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="400" x="14" y="113" fill="#142c3d">298 → 391</text>
+<path d="M64 110 L302 110" fill="none" stroke="#c7ddea" stroke-width="3.8"/>
+<rect x="86.24" y="107" width="188.78999999999996" height="6" fill="#f2dfab" stroke="#a64725" stroke-width="0.6" stroke-dasharray="3 2"/>
+<path d="M86.24 105 L86.24 115" fill="none" stroke="#a64725" stroke-width="1"/>
+<path d="M275.03 105 L275.03 115" fill="none" stroke="#a64725" stroke-width="1"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="341.2" y="113" fill="#174564">93</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.25" font-weight="400" x="366" y="113" fill="#a64725">Shared boundary</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="400" x="14" y="135" fill="#142c3d">332 → 348</text>
+<path d="M64 132 L302 132" fill="none" stroke="#c7ddea" stroke-width="3.8"/>
+<rect x="155.26" y="129" width="32.48000000000002" height="6" fill="#f2dfab" stroke="#a64725" stroke-width="0.6"/>
+<path d="M155.26 127 L155.26 137" fill="none" stroke="#a64725" stroke-width="1"/>
+<path d="M187.74 127 L187.74 137" fill="none" stroke="#a64725" stroke-width="1"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="341.2" y="135" fill="#174564">16</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.25" font-weight="400" x="366" y="135" fill="#445c68">Unambiguous</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="400" x="14" y="152" fill="#142c3d">332 → 382</text>
+<path d="M64 149 L302 149" fill="none" stroke="#c7ddea" stroke-width="3.8"/>
+<rect x="155.26" y="146" width="101.5" height="6" fill="#f2dfab" stroke="#a64725" stroke-width="0.6"/>
+<path d="M155.26 144 L155.26 154" fill="none" stroke="#a64725" stroke-width="1"/>
+<path d="M256.76 144 L256.76 154" fill="none" stroke="#a64725" stroke-width="1"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="341.2" y="152" fill="#174564">50</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.25" font-weight="400" x="366" y="152" fill="#445c68">Unambiguous</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.4" font-weight="400" x="14" y="169" fill="#142c3d">332 → 391</text>
+<path d="M64 166 L302 166" fill="none" stroke="#c7ddea" stroke-width="3.8"/>
+<rect x="155.26" y="163" width="119.76999999999998" height="6" fill="#f2dfab" stroke="#a64725" stroke-width="0.6" stroke-dasharray="3 2"/>
+<path d="M155.26 161 L155.26 171" fill="none" stroke="#a64725" stroke-width="1"/>
+<path d="M275.03 161 L275.03 171" fill="none" stroke="#a64725" stroke-width="1"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="9" font-weight="700" x="341.2" y="169" fill="#174564">59</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.25" font-weight="400" x="366" y="169" fill="#a64725">Shared boundary</text>
+<path d="M14 118 L477 118" fill="none" stroke="#d1d8d7" stroke-width="0.55"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.3" font-weight="400" x="14" y="189" fill="#445c68">The map is drawn to scale within the displayed interval. Dashed boxes mark the ambiguous calls.</text>
+</svg>

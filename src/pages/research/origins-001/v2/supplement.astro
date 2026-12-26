@@ -1,0 +1,39 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import { v2 } from '../../../../data/origins-papers/series';
+import { Content as Supplement } from '../../../../data/origins-papers/v2/supplement.md';
+import '../../../../styles/origins-paper.css';
+---
+<Layout title="Technical supplement · ORIGINS-001 v2" description="Sources, sample comparisons and reproducible calculations for the six-step assessment of RNase L and insulin RNA.">
+  <div class="oi-paper extra">
+    <nav class="trail" aria-label="Paper resources">
+      <a href={v2.pinned}>← ORIGINS-001 v2</a>
+      <a href={v2.archive} download>Data and calculations (.zip) ↓</a>
+    </nav>
+    <article class="text"><Supplement /></article>
+    <div class="foot"><a href={v2.pinned}>← Return to the paper</a><a href={v2.pdf}>Read the PDF</a></div>
+  </div>
+  <script>
+    document.querySelectorAll<HTMLTableElement>('.oi-paper.extra table').forEach(table => {
+      const wrap=document.createElement('div');
+      wrap.className='supplement-table';
+      const hint=document.createElement('p');
+      hint.className='table-hint';
+      hint.innerText='Scroll sideways for the remaining columns.';
+      const name=table.querySelector('th')?.textContent || 'Supplementary table';
+      table.before(hint,wrap);
+      wrap.append(table);
+      wrap.role='region';
+      wrap.setAttribute('aria-label',name+' table');
+      const check=()=> {
+        const over=wrap.scrollWidth>wrap.clientWidth+1;
+        hint.hidden=!over;
+        if (over) wrap.tabIndex=0;
+        else wrap.removeAttribute('tabindex');
+      };
+      new ResizeObserver(check).observe(wrap);
+      check();
+    });
+  </script>
+</Layout>
+

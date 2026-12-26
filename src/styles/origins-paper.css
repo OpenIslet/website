@@ -1,0 +1,121 @@
+.oi-paper {
+  --journal: 'Charter', 'Bitstream Charter', Georgia, 'Times New Roman', serif;
+  color:var(--ink); max-width:70rem; width:calc(100% - 3rem); margin:0 auto;
+  padding:1.35rem 0 4rem; overflow-wrap:anywhere;
+}
+.oi-paper a {text-underline-offset:.18em;text-decoration-thickness:1px}
+.oi-paper .trail,.oi-paper .foot,.oi-paper .downloads,.oi-paper .kicker,.oi-paper .byline {
+  display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1.35rem;
+}
+.oi-paper .trail,.oi-paper .foot {justify-content:space-between;font-size:.97rem;font-weight:500}
+.oi-paper .trail {padding:0 0 1rem;border-bottom:1px solid var(--line)}
+.oi-paper .trail a,.oi-paper summary,.oi-paper .foot a {display:inline-block;padding-block:.6rem}
+.oi-paper #versions {position:relative;max-width:100%;scroll-margin-top:8rem}
+.oi-paper summary {display:list-item;cursor:pointer;color:var(--accent);font-weight:600}
+.oi-paper summary span {color:var(--muted);font-weight:400}
+.oi-paper #versions nav {position:absolute;right:0;z-index:5;min-width:min(22rem,calc(100vw - 3rem));background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px #18384a14;padding:.25rem .9rem}
+.oi-paper #versions a {display:block;font-weight:400;line-height:1.45;text-decoration:none}
+.oi-paper #versions a+a {border-top:1px solid var(--line)}
+.oi-paper #versions a:hover strong,.oi-paper #versions a:focus-visible strong {text-decoration:underline}
+.oi-paper #versions small {color:var(--muted);display:block;font-size:.9rem}
+.oi-paper header {padding:1.65rem 0 1rem;border-bottom:1px solid var(--line)}
+.oi-paper .kicker {color:var(--muted);gap:.5rem .8rem;font-size:.96rem;line-height:1.1}
+.oi-paper .kicker span:first-child {color:#164f68;font-weight:600;letter-spacing:.055em}
+.oi-paper .kicker span:nth-child(2) {font-weight:600}
+.oi-paper .kicker time,.oi-paper .kicker span:nth-child(3) {border-left:1px solid #b8c7cd;padding-left:.85rem}
+.oi-paper h1 {font:600 clamp(2rem,3.1vw,2.68rem)/1.12 var(--journal);letter-spacing:-.025em;text-wrap:balance;max-width:66rem;margin:.9rem 0}
+.oi-paper h1 span {font-size:.79em;font-weight:400;line-height:1.16;display:block;margin-top:.34rem;letter-spacing:-.014em}
+.oi-paper .byline {margin:1rem 0;gap:.1rem 1rem;line-height:1.55;font-size:1rem}
+.oi-paper .byline a {font-size:.96rem}
+.oi-paper .scope {max-width:55rem;font:italic 1.11rem/1.45 var(--journal);color:#344d5b;margin:1.2rem 0 1rem;padding-left:1rem;border-left:3px solid #3c6c85}
+.oi-paper .downloads {font-size:.98rem;gap:.2rem 1.4rem;font-weight:500}
+.oi-paper .downloads a {display:inline-flex;min-height:2.65rem;align-items:center}
+.oi-paper .downloads a:first-child {background:#183e54;color:#fff;padding:.53rem 1rem;border-radius:.25rem;text-decoration:none;gap:.6rem}
+.oi-paper .downloads a:first-child:hover {background:#0a2737}
+.oi-paper .reader {display:grid;grid-template-columns:13rem minmax(0,46rem);gap:clamp(2rem,5vw,5rem);align-items:start;padding-top:2rem}
+.oi-paper aside {position:sticky;top:6.2rem;max-height:calc(100vh - 7.5rem);overflow:auto;padding-bottom:1.25rem}
+.oi-paper aside h2 {font-weight:600;font-size:1.03rem;margin-bottom:.55rem}
+.oi-paper aside a,.oi-paper .compact a {display:block;text-decoration:none;padding:.38rem .2rem .38rem 0;color:#375060;line-height:1.32;font-size:.96rem}
+.oi-paper aside a:hover,.oi-paper .compact a:hover {color:var(--accent);text-decoration:underline}
+.oi-paper .compact {display:none}
+.oi-paper .text {min-width:0;font:1.125rem/1.58 var(--journal);color:#162d39}
+.oi-paper .text p {margin:.8em 0}
+.oi-paper .text >section {scroll-margin-top:6.7rem}
+.oi-paper .text section+section {border-top:1px solid var(--line);margin-top:2rem;padding-top:1.75rem}
+.oi-paper .text h2,.oi-paper .text h3 {font-family:var(--journal);font-weight:600;letter-spacing:-.016em;line-height:1.17;text-wrap:pretty;color:var(--ink);margin:0 0 .6rem}
+.oi-paper .text h2 {font-size:1.75rem}
+.oi-paper .text h3 {font-size:1.34rem;margin-top:1.55rem}
+.oi-paper .text .lead {font-style:italic;color:#385362}
+.oi-paper .text .note {padding-left:.9rem;border-left:2px solid #447d96}
+.oi-paper .text .cite,.oi-paper .text .refs {font-variant-numeric:lining-nums}
+.oi-paper .text .cite {font-size:.86em;white-space:nowrap}
+.oi-paper .text .cite a {text-decoration:none}
+.oi-paper .text .cite a:hover {text-decoration:underline}
+.oi-paper .text :target {scroll-margin-block-start:6.7rem}
+.oi-paper .text li:target {background:#fff3c8}
+.oi-paper .text .findings {background:#f1f6f8;border:1px solid #afc6d0;padding:1.2rem 1.45rem;margin:1.6rem 0}
+.oi-paper .text .findings h3 {color:#164563;font-size:1.44rem;margin:0}
+.oi-paper .text .sub {margin:.18rem 0 .8rem;padding-bottom:.7rem;border-bottom:1px solid #c3d5de;font:italic 1rem/1.35 var(--journal);color:#405965}
+.oi-paper .text :is(ul,ol) {padding-left:1.24rem;line-height:1.46;margin:.5rem 0 0}
+.oi-paper .text li {padding-left:.17rem;margin-bottom:.58rem}
+.oi-paper .text li::marker {color:#245b79}
+.oi-paper .text li:last-child {margin-bottom:0}
+.oi-paper .text .refs {font-size:1rem;list-style:decimal;padding-left:1.7rem}
+.oi-paper .text .refs a {color:#1e4c6c;text-decoration-color:#a7bcc7}
+.oi-paper .text figure {margin:1.75rem 0 1.35rem}
+.oi-paper .graphic {display:block;cursor:zoom-in}
+.oi-paper .graphic img {width:100%;height:auto;display:block}
+.oi-paper .text figcaption,.oi-paper .text .legend {font:1rem/1.44 var(--journal);margin:.65rem 0 0;color:#344b59}
+.oi-paper .wide,.oi-paper.extra table {max-width:100%;overflow-x:auto;display:block}
+.oi-paper .text table {border-top:1.5px solid #59737f;border-collapse:collapse;font:1rem/1.43 'IBM Plex Sans',sans-serif;margin:1rem 0 .25rem;width:100%;font-variant-numeric:tabular-nums}
+.oi-paper .text :is(th,td) {padding:.6rem .63rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.oi-paper .text th[scope=row] {font-weight:400}
+.oi-paper .text tr:first-child th {background:#edf3f6}
+.oi-paper .text .formula {text-align:center;white-space:pre-wrap;font-style:italic;margin:1.3rem 0}
+.oi-paper .foot {font-family:'IBM Plex Sans',sans-serif;border-top:1px solid var(--line);margin-top:2rem;padding-top:.7rem}
+.oi-paper.extra {max-width:54rem}
+.oi-paper.extra .text {padding-top:1.2rem}
+.oi-paper.extra .text h2 {margin:1.8rem 0 .9rem;padding-top:1rem;border-top:1px solid var(--line)}
+.oi-paper.extra table {overflow-wrap:normal}
+.oi-paper.extra :is(td,th) {min-width:7.5rem}
+.oi-paper.extra table a {overflow-wrap:break-word}
+@media (max-width:53rem) {
+  .oi-paper {max-width:44rem;width:calc(100% - 2.2rem);padding-top:.45rem}
+  .oi-paper .reader {display:block;padding-top:1.3rem}
+  .oi-paper aside {display:none}
+  .oi-paper .compact {display:block;border-bottom:1px solid var(--line);padding:.22rem 0}
+  .oi-paper .compact nav {padding-bottom:.65rem}
+  .oi-paper .compact a {padding-block:.6rem}
+  .oi-paper header {padding-top:1.2rem}
+  .oi-paper .text {font-size:1.08rem}
+  .oi-paper .text .findings {padding:.95rem 1rem}
+  .oi-paper .trail {gap:.1rem .7rem;padding-bottom:.4rem}
+  .oi-paper .kicker {font-size:.88rem;gap:.48rem .51rem}
+  .oi-paper .kicker time,.oi-paper .kicker span:nth-child(3) {padding-left:.54rem}
+  .oi-paper .downloads {column-gap:.94rem;font-size:.93rem}
+  .oi-paper .text :is(th,td) {font-size:.93rem;padding:.44rem}
+}
+@media (max-width:29rem) {
+  .oi-paper h1 {font-size:1.85rem}
+  .oi-paper .text h2 {font-size:1.52rem}
+  .oi-paper .trail, .oi-paper summary {font-size:.9rem}
+  .oi-paper #versions nav {min-width:calc(100vw - 2.2rem)}
+  .oi-paper .downloads a:first-child {padding-inline:.75rem}
+  .oi-paper .text .wide table {min-width:27rem;overflow-wrap:normal}
+}
+@media print {
+  .oi-paper :is(aside,.compact,.trail,.foot,.downloads){display:none}
+  .oi-paper .reader{display:block}
+  .oi-paper .text{font-size:11pt}
+  .oi-paper .text figure,.oi-paper .findings{break-inside:avoid}
+}
+
+
+.origins-discuss {max-width:70rem;margin-bottom:3.5rem}
+.oi-paper .supplement-table {overflow-x:auto;max-width:100%}
+.oi-paper.extra .supplement-table table {display:table;max-width:none;margin-top:.3rem}
+.oi-paper .table-hint {font: .9rem/1.4 'IBM Plex Sans',sans-serif;color:var(--muted)}
+@media (max-width:42rem) {
+  .oi-paper .graphic::after {content:'Open figure at full size ↗';display:block;font:500 .88rem/1.4 'IBM Plex Sans',sans-serif;margin-top:.5rem}
+}
+@media print { .origins-discuss,.oi-paper .table-hint,.oi-paper .graphic::after {display:none} }

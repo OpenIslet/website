@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 118" width="984" height="236" role="img"><title>Chromogranin A comparison</title>
+<rect x="0" y="0" width="492" height="118" fill="#fcfaf5" stroke="none" stroke-width="0.65"/>
+<text font-family="Charter,Georgia,serif" font-size="11" font-weight="700" x="13" y="18" fill="#a64725">a</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="28" y="18" fill="#142c3d">Backbone positions explained</text>
+<text font-family="Charter,Georgia,serif" font-size="11" font-weight="700" x="302" y="18" fill="#a64725">b</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="317" y="18" fill="#142c3d">Parent mass error</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.6" font-weight="700" x="13" y="46" fill="#142c3d">Disputed scan</text>
+<rect x="90" y="35" width="160" height="7" fill="#316488" stroke="none" stroke-width="0.65"/>
+<rect x="218" y="35" width="32" height="7" fill="#167670" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="7.5" font-weight="700" x="231.75" y="41" fill="#ffffff">2</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8" font-weight="700" x="255" y="41" fill="#174564">10/10</text>
+<rect x="90" y="45" width="128" height="7" fill="#f2dfab" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8" font-weight="700" x="223" y="51" fill="#445c68">8/10</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="317" y="46" fill="#174564">+0.486 ppm</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.6" font-weight="700" x="13" y="77" fill="#142c3d">Repeat scan</text>
+<rect x="90" y="66" width="160" height="7" fill="#316488" stroke="none" stroke-width="0.65"/>
+<rect x="202" y="66" width="48" height="7" fill="#167670" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="7.5" font-weight="700" x="223.75" y="72" fill="#ffffff">3</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8" font-weight="700" x="255" y="72" fill="#174564">10/10</text>
+<rect x="90" y="76" width="128" height="7" fill="#f2dfab" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8" font-weight="700" x="223" y="82" fill="#445c68">8/10</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="10" font-weight="700" x="317" y="77" fill="#174564">+0.586 ppm</text>
+<path d="M288 9 L288 95" fill="none" stroke="#d1d8d7" stroke-width="0.8"/>
+<rect x="13" y="99" width="9" height="6" fill="#316488" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.15" font-weight="400" x="26" y="105" fill="#445c68">Ordinary (teal = exclusive)</text>
+<rect x="152" y="99" width="9" height="6" fill="#f2dfab" stroke="none" stroke-width="0.65"/>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.15" font-weight="400" x="165" y="105" fill="#445c68">Best other coverage</text>
+<text font-family="Plex,IBM Plex Sans,Arial,sans-serif" font-size="8.15" font-weight="400" x="302" y="105" fill="#445c68">One acquisition, two spectra</text>
+</svg>

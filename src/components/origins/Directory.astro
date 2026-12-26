@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import artwork from '../../assets/origins/t1d-origins.png';
+import { v2 } from '../../data/origins-papers/series';
 import { discussionOpen } from '../../data/site';
 import AssistantDraft from './AssistantDraft.astro';
 
@@ -50,8 +51,8 @@ const { id, question, status, paperHref, preview } = Astro.props;
               {preview && <span class="og-draft">Preview</span>}
             </div>
             <h3><a href={'#'+id}>{question}</a></h3>
-            <p>Two studies found the same six gaps in copies of insulin RNA. Could sample preparation explain them?
-              <a href={paperHref+'#post-publication-stress-test-update'}>Evidence update</a>
+            <p>The same six gaps recur in copies of insulin RNA. When did they form?
+              <a href={v2.home}>Read the v2 paper</a> · <a href={paperHref+'#post-publication-stress-test-update'}>Earlier update</a>
             </p>
           </div>
           <div class="candidate-actions">
