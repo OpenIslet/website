@@ -163,7 +163,7 @@ export const claimNotes: Record<string, ClaimNote> = {
     refs: [{"label": "E1.1a", "href": "#ORIGINS-001-finding-1-1a"}, {"label": "E1.6a", "href": "#ORIGINS-001-finding-1-6a"}, {"label": "E1.7a", "href": "#ORIGINS-001-finding-1-7a"}],
   },
   '1.2': {
-    text: "E1.2a summarises the same donor and comparisons detailed in E1.12a and E1.14a. The 75-gene and 81-gene panels overlap. Both time points share a control without a stated time. The two lanes in E1.2b also come from a single donor, HPAP059.",
+    text: "E1.2a summarises the same donor and comparisons detailed in E1.12a and E1.14a. The 75-gene and 81-gene panels overlap. Both time points share a control without a stated time. The two lanes in E1.2b also come from a single donor, two-lane preparation A.",
     refs: [{"label": "E1.2a", "href": "#ORIGINS-001-finding-1-2a"}, {"label": "E1.12a", "href": "#ORIGINS-001-finding-1-12a"}, {"label": "E1.14a", "href": "#ORIGINS-001-finding-1-14a"}, {"label": "E1.2b", "href": "#ORIGINS-001-finding-1-2b"}],
   },
   '1.3': {
@@ -199,7 +199,7 @@ export const claimNotes: Record<string, ClaimNote> = {
     refs: [],
   },
   '2.2': {
-    text: "E2.2a summarises E2.22a–E2.24a and E2.27a. E2.27a–E2.29a use the same 48-hour B3 pair from Donor 4. Times refer to study labels. The 24-hour and 48-hour B3 estimates use the same water control. E2.24a and E2.26a use the same B4 samples. E2.32a compares two active treatments in one B3 donor. Background insulin gaps outside the target set also increased. A broader change in the sample (E2.28b) could explain part of the increase.",
+    text: "E2.2a summarises E2.22a–E2.24a and E2.27a. E2.27a–E2.29a use the same 48-hour B3 pair from donor A. Times refer to study labels. The 24-hour and 48-hour B3 estimates use the same water control. E2.24a and E2.26a use the same B4 samples. E2.32a compares two active treatments in one B3 donor. Background insulin gaps outside the target set also increased. A broader change in the sample (E2.28b) could explain part of the increase.",
     refs: [{"label": "broader change in the sample (E2.28b)", "href": "#ORIGINS-001-finding-2-28b"}],
   },
   '2.3': {
@@ -223,11 +223,11 @@ export const claimNotes: Record<string, ClaimNote> = {
     refs: [],
   },
   '2.9': {
-    text: "E2.34a–E2.36b analyse the same four donors. The pooled counts, donor breakdown and matching check address the same association. Donor 4 contributed most of the observations.",
+    text: "E2.34a–E2.36b analyse the same four donors. The pooled counts, donor breakdown and matching check address the same association. donor A contributed most of the observations.",
     refs: [],
   },
   '2.10': {
-    text: "E2.37a–b cover 24 hours and E2.38a–b cover 48 hours in B3 Donor 4. The narrower comparisons match droplets on other insulin gaps. The ranges show how results change across possible matches. See the Step 2 methods for matching on host RNA alone.",
+    text: "E2.37a–b cover 24 hours and E2.38a–b cover 48 hours in B3 donor A. The narrower comparisons match droplets on other insulin gaps. The ranges show how results change across possible matches. See the Step 2 methods for matching on host RNA alone.",
     refs: [{"label": "Step 2 methods", "href": "#ORIGINS-001-step-2-methods-3"}],
   },
   '2.11': {
@@ -247,7 +247,7 @@ export const claimNotes: Record<string, ClaimNote> = {
     refs: [{"label": "30,713", "href": "#ORIGINS-001-finding-2-54a"}, {"label": "24,478", "href": "#ORIGINS-001-finding-2-55a"}],
   },
   '2.15': {
-    text: "The stricter comparison in E2.58a uses a subset of the mixed sample in E2.57a. Both refer to B3 Donor 1 (SRR30167886). E6.2b also discusses this sample. The position 400 check used separate B4 samples.",
+    text: "The stricter comparison in E2.58a uses a subset of the mixed sample in E2.57a. Both refer to B3 donor D (SRR30167886). E6.2b also discusses this sample. The position 400 check used separate B4 samples.",
     refs: [{"label": "E2.58a", "href": "#ORIGINS-001-finding-2-58a"}, {"label": "E2.57a", "href": "#ORIGINS-001-finding-2-57a"}, {"label": "position 400 check", "href": "#ORIGINS-001-finding-2-59a"}],
   },
   '2.16': {

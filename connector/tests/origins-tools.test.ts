@@ -331,7 +331,7 @@ describe('read-only evidence in the Origins proposal template',()=>{
     }
     expect([noFor,noAgainst,many]).toEqual([true,true,true]);
     expect(visited.size).toBe(claims.length);
-    expect(seen.size).toBe(314);
+    expect(seen.size).toBe(334);
     expect(w.kv.writeCount+w.oauthKv.writeCount).toBe(0);
     expect(w.github.issues).toHaveLength(0);
   });

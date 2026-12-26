@@ -19,10 +19,10 @@ export type OptionalDisplayRelease = RoundRelease & (
 const approvedRelease: OptionalDisplayRelease | null = {
   "mode": "pooled-with-impact",
   "release_authorized": true,
-  "evidenceVersion": "reconciled-20261224-v3",
-  "evidenceSha256": "3438e5f38cf27cd370dff2463c81500b95e0db9a291ce05dac39511b7c6d5b9c",
-  "roundSha256": "222bedb62d7688b223a1cc10f8664be78f2ead90de35215754ca56ff6a2db555",
-  "impactSha256": "184ad96cfce641e2a52154d47e2423f6241458fbb6770151201e03b2986bd05f",
+  "evidenceVersion": "oi001-20261227-r4",
+  "evidenceSha256": "f01b469585969bc780faec82b3a91d46d3c197a4705b50a9966852f5cc18b8ee",
+  "roundSha256": "7a0856e919052c6005cfcf972179ede35152596ccd3d19ce295dcaf7bcc5ed0d",
+  "impactSha256": "e2b83d45690e3ba7cf6bbb95f3319ef2e139c7635ff4ff128aa6ad91bf676d76",
   roundJson, impactBytes,
 };
 

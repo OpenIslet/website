@@ -12,7 +12,7 @@ const optional=round.manifest.version==='origins-optional-middle-v1';
 const {manifest}=round;
 const result=round.questions.find(q=>q.id==='overall')!;
 const base=manifest.candidateId+'-overall';
-const checked=round.roundSha256===(optional?'222bedb62d7688b223a1cc10f8664be78f2ead90de35215754ca56ff6a2db555':'97f28ac827764f11911f3954a76a06795a292eab911d34112612534b77281f24');
+const checked=round.roundSha256===(optional?'7a0856e919052c6005cfcf972179ede35152596ccd3d19ce295dcaf7bcc5ed0d':'0cbb660ad54b761dfa2717e9b6b409a16c1cff9a3600077b71b1c3bb562798cd');
 const locator=manifest.candidateId+' · Overall assessment · '+manifest.roundId;
 ---
 <section class="od-overall" id={base} tabindex="-1" aria-labelledby={base+'-title'}>
@@ -25,14 +25,13 @@ const locator=manifest.candidateId+' · Overall assessment · '+manifest.roundId
   </div>
   <details class="or-reasoning">
     <summary>Overall review details</summary>
-    <p class="ov-when">The overall assessment predates the v2 evidence update.</p>
     {paired&&<ReviewSwitch optional={optional} target={base}/>}
     {checked?<Fragment>
-    <p class="od-question"><strong>{optional?'Six reviews judged the question unresolved. Four leaned slightly against.':'All ten reviews leaned slightly against. Five needed a tie-break.'}</strong>
-      The reviewers judged T-cell recognition separately.</p>
+    <p class="od-question"><strong>{optional?'Eight reviews judged the question unresolved. Two leaned slightly against.':'All ten reviews leaned slightly against. Five needed a tie-break.'}</strong>
+      This question asks what beta cells display on their surface. Step 6 asks whether immune cells recognise it.</p>
     <details class="od-scope"><summary>Evidence behind this assessment</summary>
-      <p class="od-question">In two islet studies, the same six gaps appeared more often in insulin RNA copies after viral exposure. The clearest increases came from one donor per study. Similar gaps can appear after cells are broken open. No search confirmed a peptide spanning a join. The exposed beta-cell study sampled at six hours and could have missed rare peptides.{' '}
-      <span class="od-links">{['2.2a','2.2b','2.1b','5.1b','5.9a','5.9b'].map(id=><a href={'#ORIGINS-001-finding-'+id.replace('.','-')}>E{id}</a>)}</span>
+      <p class="od-question">Two islet studies found the same six gaps in copies of insulin RNA. The data leave open when the gaps formed. The strongest evidence that ribosomes read across a join comes from lung cells. No search confirmed that human beta cells display a peptide from a rejoined insulin message. The six-hour study could have missed rare peptides.{' '}
+      <span class="od-links">{['2.2a','2.2b','2.82b','4.21a','5.1b','5.9a','5.9b'].map(id=><a href={'#ORIGINS-001-finding-'+id.replace('.','-')}>E{id}</a>)}</span>
       </p>
     </details>
     <details class="od-scope"><summary>Exact question and scope</summary>

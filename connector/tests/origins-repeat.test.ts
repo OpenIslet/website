@@ -63,9 +63,9 @@ describe('Read-only Origins review rounds',()=>{
     const actual=await actualModule();
     // The real published pair is pinned. This mocked gate starts empty.
     expect(actual.selectDisplay(source,null)).toBeNull();
-    expect(actual.activeRound?.roundSha256).toBe('97f28ac827764f11911f3954a76a06795a292eab911d34112612534b77281f24');
+    expect(actual.activeRound?.roundSha256).toBe('0cbb660ad54b761dfa2717e9b6b409a16c1cff9a3600077b71b1c3bb562798cd');
     expect(actual.activeImpact?.roundSha256).toBe(actual.activeRound?.roundSha256);
-    expect(actual.activeImpactSha256).toBe('2ff212abd49d0f7145c19b0cee1ebd6a1f200eade8bd783b419541efa28f7a66');
+    expect(actual.activeImpactSha256).toBe('88e6beb2c4a64c8d6b0b54efc8c9fd67428ef1e269ae66ea011479648cd4caa2');
     expect(await read({})).toEqual(unavailable);
     for(const impact of [{step:2},{claim:'2.1'},{claim:'2'}]) expect(await read({impact})).toEqual(unavailable);
     expect(await read({question:'overall',model:'model-A',run:2})).toEqual(unavailable);
@@ -168,7 +168,8 @@ describe('Read-only Origins review rounds',()=>{
     });
     expect(overview.questions).toHaveLength(7);
     expect(overview.questions[6].scope).toContain('Step 6 (22)');
-    expect(overview.questions[6].scope).toContain('264 findings');
+    expect(overview.questions[6].scope).toContain('Read all 334 findings');
+    expect(overview.questions[6].scope).toContain('282 findings');
     expect(overview.step_agreement).toEqual({step_count:6,same_direction:5,same_mark:4});
     expect(overview.questions[1]).toMatchObject({
       question:'step-2',middle:[1,-1],labels:['Slightly for','Slightly against'],agreement:'opposed',

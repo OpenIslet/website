@@ -114,6 +114,8 @@ const suggestion = /^https:\/\/github\.com\/[a-zA-Z0-9-]+\/[a-zA-Z0-9_.-]+\/disc
 function validSource({label,href}:Source) {
   if (!visibleText(label) || !visibleText(href) || /[\\\s<>"]/.test(href)) return false;
   if (/^\/research\/[a-z0-9-]+(?:#[a-z0-9-]+)?$/.test(href)) return true;
+  // Frozen v2 findings cite the permanent edition, including its section IDs.
+  if (/^https:\/\/openislet\.org\/research\/origins-001\/v2#(?:rnase-l|droplets|genetics|sites|timing|decoding|immune)$/.test(href)) return true;
   // Only the cited SQUINT dataset snapshot is in scope on this host.
   if (href==='https://huggingface.co/datasets/sergeilkp/squint-toga2/tree/b8fc82e9c9582ddede15e9fa80d1e77f42f36478') return true;
   if (!href.startsWith('https://')) return false;
@@ -141,7 +143,7 @@ export function validateOrigins(entries: readonly Candidate[] = candidates, prev
       const error = () => new Error('Check the evidence and sources for step ' + (index + 1));
       if (step.step!==index+1 || ![step.label, step.name, step.status, step.question, step.answer,
           step.summary, step.shortQuestion, step.review, step.basis, step.gap, step.reuse].every(visibleText) ||
-          step.points.length!==[5,6,5,4,3,4][index] || step.methods.length!==[4,5,4,4,3,3][index]) throw error();
+          step.points.length!==[5,6,5,4,3,4][index] || step.methods.length!==[4,6,4,5,3,3][index]) throw error();
       const ids=new Set<number>();
       for (const pair of step.points) {
         if (!Number.isSafeInteger(pair.point) || pair.point<1 || pair.point>step.points.length ||
@@ -159,7 +161,7 @@ export function validateOrigins(entries: readonly Candidate[] = candidates, prev
             !part.items.every(visibleText)) throw error();
       }
     }
-    if (publications.length!==9 || !publications.every(validSource)) throw new Error('Check Origins publications.');
+    if (publications.length!==10 || !publications.every(validSource)) throw new Error('Check Origins publications.');
     if (candidate.revisions === undefined) continue;
     if (!Array.isArray(candidate.revisions)) throw new Error(candidate.id + ' needs a revision list.');
     candidate.revisions.forEach((revision: Revision, i: number) => {

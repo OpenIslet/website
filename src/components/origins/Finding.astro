@@ -14,7 +14,7 @@ if (originsTarget(locator)!==item.anchor || locator.length>160) throw Error('Che
 ---
 <div class="og-finding" data-impact-order={rank?.order}>
   <div class="og-point" id={item.anchor} data-position={item.position} tabindex="-1">
-    <span id={item.original} class="oc-alias" aria-hidden="true"></span>
+    {item.original!==item.anchor && <span id={item.original} class="oc-alias" aria-hidden="true"></span>}
     {previousPointAnchors[item.ref] && <span id={previousPointAnchors[item.ref]} aria-hidden="true" hidden></span>}
     <span class="og-ref-fallback">{label}</span>
     <button class="og-ref" type="button" data-copy={item.anchor} hidden

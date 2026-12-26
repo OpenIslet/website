@@ -279,9 +279,9 @@ export const findingsByStep: Topic[][] = [
         },
         {
           point: 20, position: "For",
-          left: "All six gaps appeared again in one sample from a separate study of the related virus B4. Some reads from this donor (control-12) also appeared under ICRH135 in another archive.",
+          left: "All six gaps appeared again in one sample from a separate study of the related virus B4. Some reads from this donor (paired preparation A) also appeared under companion series B in another archive.",
           kind: "Limitation",
-          right: "The longest gap also appeared in two of the three B4 controls. One control (ICRH135) shares reads with the control-12 mock sample. The gap alone cannot identify exposure.",
+          right: "The longest gap also appeared in two of the three B4 controls. One control (companion series B) shares reads with the paired preparation A mock sample. The gap alone cannot identify exposure.",
           refs: [1, 3], rightRefs: [1, 3],
           leftRefs: [1, 3]
         },
@@ -309,21 +309,21 @@ export const findingsByStep: Topic[][] = [
         },
         {
           point: 23, position: "For",
-          left: "Across the six insulin gaps, the B3 sample from Donor 4 at 24 hours had 4.19 times the rate in the 48-hour water control.",
+          left: "Across the six insulin gaps, the B3 sample from donor A at 24 hours had 4.19 times the rate in the 48-hour water control.",
           kind: "Limitation",
           right: "The exposed sample was labelled 24 hours and the water control 48 hours. Time could account for part of the difference.",
           refs: [2]
         },
         {
           point: 24, position: "For",
-          left: "Across the six insulin gaps, the B4 sample from Donor 12 at 24 hours had 3.34 times the rate in the mock control.",
+          left: "Across the six insulin gaps, the B4 sample from donor C at 24 hours had 3.34 times the rate in the mock control.",
           kind: "Uncertainty",
           right: "The B4 control time is unknown. The two studies counted readable insulin RNA differently, so these ratios cannot tell us which virus had the larger effect.",
           refs: [2]
         },
         {
           point: 25, position: "Context",
-          left: "The first report’s 4.84-fold increase concerns gaps across many genes in Donor 4’s beta cells after 24 hours of B3 exposure, compared with water at 48 hours.",
+          left: "The first report’s 4.84-fold increase concerns gaps across many genes in donor A’s beta cells after 24 hours of B3 exposure, compared with water at 48 hours.",
           kind: "Limitation",
           right: "The 4.19-fold increase concerns six insulin gaps in the whole islet samples from the same donor. The two counts use different sets of cells and different denominators.",
           refs: [0, 2]
@@ -344,23 +344,23 @@ export const findingsByStep: Topic[][] = [
       rows: [
         {
           point: 27, position: "For",
-          left: "In B3 Donor 4, the whole-islet rate for the six gaps was 1.93 times the rate with water when both samples carried the 48-hour label.",
+          left: "In B3 donor A, the whole-islet rate for the six gaps was 1.93 times the rate with water when both samples carried the 48-hour label.",
           kind: "Limitation",
           right: "This removes the difference in recorded time. It still gives only one comparison in one donor.",
           refs: [0, 2]
         },
         {
           point: 28, position: "For",
-          left: "At 48 hours in B3 Donor 4, restricting the count to the four gaps with clear boundaries gave 2.47 times the water rate.",
+          left: "At 48 hours in B3 donor A, restricting the count to the four gaps with clear boundaries gave 2.47 times the water rate.",
           kind: "Limitation",
-          right: "At 48 hours in B3 Donor 4, background insulin gaps outside the target class also rose to 1.58 times the water rate (149 vs 127 labels, adjusted for readable positions on the left). The background and target counts use different sets of positions. A broader change in the sample could contribute to the increase.",
+          right: "At 48 hours in B3 donor A, background insulin gaps outside the target class also rose to 1.58 times the water rate (149 vs 127 labels, adjusted for readable positions on the left). The background and target counts use different sets of positions. A broader change in the sample could contribute to the increase.",
           refs: [0, 1, 3], leftRefs: [0, 1], rightRefs: [0, 1, 3]
         },
         {
           point: 29, position: "For",
-          left: "For B3 Donor 4 at 48 hours, sampling the same number of read pairs from each sample would give an estimated 8.63 gap labels per 100 beta-cell droplets after exposure and 4.28 with water.",
+          left: "For B3 donor A at 48 hours, sampling the same number of read pairs from each sample would give an estimated 8.63 gap labels per 100 beta-cell droplets after exposure and 4.28 with water.",
           kind: "Limitation",
-          right: "At 48 hours in B3 Donor 4, 33 of 1,182 exposed beta-cell droplets (2.79%) and 40 of 1,118 with water (3.58%) contained a gap. At equal reading depth, the expected shares were 2.79% and 2.77%. Just 14 exposed droplets held 83 of the 102 observed labels.",
+          right: "At 48 hours in B3 donor A, 33 of 1,182 exposed beta-cell droplets (2.79%) and 40 of 1,118 with water (3.58%) contained a gap. At equal reading depth, the expected shares were 2.79% and 2.77%. Just 14 exposed droplets held 83 of the 102 observed labels.",
           refs: [0, 1]
         },
       ]
@@ -371,23 +371,23 @@ export const findingsByStep: Topic[][] = [
       rows: [
         {
           point: 30, position: "For",
-          left: "Across genes in Donor 4’s beta cells, 24 hours of B3 exposure gave 18 gaps in 771,778 tags versus four in 829,355 with water, a rate ratio of 4.84. At 48 hours, 13 gaps in 939,028 tags gave 2.87 times the water rate (nominal one-sided p = 0.0433).",
+          left: "Across genes in donor A’s beta cells, 24 hours of B3 exposure gave 18 gaps in 771,778 tags versus four in 829,355 with water, a rate ratio of 4.84. At 48 hours, 13 gaps in 939,028 tags gave 2.87 times the water rate (nominal one-sided p = 0.0433).",
           kind: "Limitation",
           right: "Both comparisons used the same 48-hour water sample and included beta cells regardless of viral signal. Only the 48-hour B3 comparison matched the control time.",
           refs: [0, 1]
         },
         {
           point: 31, position: "For",
-          left: "In Donor 4’s beta cells, the gap rate across genes after 24 hours of B3 exposure was 6.73 times the rate after 48 hours with the virus mimic poly(I:C). Using just the first 220 MiB of each file gave 4.70 times the rate.",
+          left: "In donor A’s beta cells, the gap rate across genes after 24 hours of B3 exposure was 6.73 times the rate after 48 hours with the virus mimic poly(I:C). Using just the first 220 MiB of each file gave 4.70 times the rate.",
           kind: "Limitation",
           right: "The treatments lasted different lengths of time (24 versus 48 hours). The first comparison used unequal portions of the files (320 and 280 MiB) and reused the exposed cells from the water comparison. The mimic sample contributed only two gaps in 576,905 tags.",
           refs: [0, 1, 4]
         },
         {
           point: 32, position: "For",
-          left: "In Donor 4, the follow-up found 208 insulin gap labels after 24 hours of B3 exposure and three after 48 hours with the virus mimic poly(I:C). Adjusting for readable RNA gave a rate ratio of 20.39.",
+          left: "In donor A, the follow-up found 208 insulin gap labels after 24 hours of B3 exposure and three after 48 hours with the virus mimic poly(I:C). Adjusting for readable RNA gave a rate ratio of 20.39.",
           kind: "Limitation",
-          right: "In Donor 4, the count used the first 75 million read pairs after 24 hours of B3 exposure and 25 million after 48 hours with the mimic. It reuses the B3 sample SRR30167874 and depends on three labels in the mimic sample. Both treatments were active. This comparison cannot tell us whether cells with more viral material had more gaps.",
+          right: "In donor A, the count used the first 75 million read pairs after 24 hours of B3 exposure and 25 million after 48 hours with the mimic. It reuses the B3 sample SRR30167874 and depends on three labels in the mimic sample. Both treatments were active. This comparison cannot tell us whether cells with more viral material had more gaps.",
           refs: [2, 3, 4, 5], leftRefs: [2, 3, 4], rightRefs: [2, 3, 4, 5]
         },
         {
@@ -405,35 +405,35 @@ export const findingsByStep: Topic[][] = [
       rows: [
         {
           point: 34, position: "For",
-          left: "Among B3-exposed beta cells with at least 100 panel tags, those with at least three viral or reporter tags had 20 target gaps in 191,626 tags. Those with none had five in 1,042,462 tags, giving a rate ratio of 21.76. Donor 4 contributed 16 of the 20 target gaps in the strong-signal group.",
+          left: "Among B3-exposed beta cells with at least 100 panel tags, those with at least three viral or reporter tags had 20 target gaps in 191,626 tags. Those with none had five in 1,042,462 tags, giving a rate ratio of 21.76. donor A contributed 16 of the 20 target gaps in the strong-signal group.",
           kind: "Limitation",
           right: "Cells with one or two marker tags were excluded. Other coding gaps also rose, by 3.44 times overall and 6.79 times in Donors 1–3. This comparison within exposed samples cannot estimate diabetes risk.",
           refs: [0, 1]
         },
         {
           point: 35, position: "For",
-          left: "Three of four B3 donors had higher target gap rates in beta cells with a strong viral signal. The counts were two versus none in Donor 1, two versus one in Donor 3 and 16 versus four in Donor 4.",
+          left: "Three of four B3 donors had higher target gap rates in beta cells with a strong viral signal. The counts were two versus none in donor D, two versus one in donor E and 16 versus four in donor A.",
           kind: "Uncertainty",
-          right: "Donor 2 had no target gaps in either group. Other coding gaps were 17.35 times as frequent in the strong-signal group.",
+          right: "donor B had no target gaps in either group. Other coding gaps were 17.35 times as frequent in the strong-signal group.",
           refs: [0]
         },
         {
           point: 36, position: "For",
           left: "A separate check matched cells by sequencing run, marker class and exact number of panel tags, without the 100-tag minimum. Weighted target counts were nine versus one at equal depth.",
           kind: "Limitation",
-          right: "Donor 4 supplied all ten weighted observations and 200 of 202 effective cells per group.",
+          right: "donor A supplied all ten weighted observations and 200 of 202 effective cells per group.",
           refs: [0]
         },
         {
           point: 37, position: "For",
-          left: "At 24 hours, 43 of 233 strong-signal droplets in B3 Donor 4 contained at least one of the six insulin gaps, compared with 12 of 995 low-signal droplets. The share was 15.30 times as high.",
+          left: "At 24 hours, 43 of 233 strong-signal droplets in B3 donor A contained at least one of the six insulin gaps, compared with 12 of 995 low-signal droplets. The share was 15.30 times as high.",
           kind: "Limitation",
           right: "At 24 hours, matching on other insulin gaps left two to seven extra positive droplets on the strong-signal side among 151 pairs. Excluding droplets with at least 500 viral tags left 91 pairs and a range from three fewer to two more.",
           refs: [3, 4, 5], leftRefs: [3, 4], rightRefs: [3, 4, 5]
         },
         {
           point: 38, position: "For",
-          left: "At 48 hours, 20 of 194 strong-signal droplets in B3 Donor 4 contained at least one of the six insulin gaps, compared with 10 of 718 low-signal droplets. The share was 7.40 times as high.",
+          left: "At 48 hours, 20 of 194 strong-signal droplets in B3 donor A contained at least one of the six insulin gaps, compared with 10 of 718 low-signal droplets. The share was 7.40 times as high.",
           kind: "Counterevidence",
           right: "At 48 hours, matching on other insulin gaps left zero to four extra positive droplets on the strong-signal side among 143 pairs. Excluding droplets with at least 500 viral tags left 89 pairs and a range from one fewer to three more.",
           refs: [2, 3, 5], leftRefs: [2, 3], rightRefs: [2, 3, 5]
@@ -509,30 +509,30 @@ export const findingsByStep: Topic[][] = [
         },
         {
           point: 46, position: "For",
-          left: "Separate laboratories reported the clearest increases in insulin gaps in one sample per study, donor 4 in B3 and control-12 in B4. We cannot establish whether any donors contributed to both studies.",
+          left: "Separate laboratories reported the clearest increases in insulin gaps in one sample per study, donor A in B3 and paired preparation A in B4. We cannot establish whether any donors contributed to both studies.",
           kind: "Uncertainty",
-          right: "In the two B4 archives, 3,866 insulin reads from exposed ICRH134 matched exposed control-10 in the regions checked. We could not establish whether their unexposed samples were independent.",
+          right: "In the two B4 archives, 3,866 insulin reads from exposed companion series A matched exposed paired preparation B in the regions checked. We could not establish whether their unexposed samples were independent.",
           refs: [2, 3, 6, 7, 8, 10], leftRefs: [2, 3, 6, 7, 10], rightRefs: [3, 7, 8]
         },
         {
           point: 47, position: "Against",
-          left: "In B4 control-10, readings set aside for a separate check showed no clear increase in insulin gaps. There were 5 matches in 3,000,698 readable starts after exposure and 4 in 2,295,678 control starts. The rate ratio was 0.96 (Poisson 95% CI 0.21–4.82). This interval assumes independent counts and excludes variation between samples or donors. See Data and methods for the full and equal-depth comparisons.",
+          left: "In B4 paired preparation B, readings set aside for a separate check showed no clear increase in insulin gaps. There were 5 matches in 3,000,698 readable starts after exposure and 4 in 2,295,678 control starts. The rate ratio was 0.96 (Poisson 95% CI 0.21–4.82). This interval assumes independent counts and excludes variation between samples or donors. See Data and methods for the full and equal-depth comparisons.",
           kind: "Limitation",
-          right: "In the first 40 million pairs from exposed control-10, the viral signal was 22.55 reads per million pairs, compared with about 688 for control-12 at 24 hours. That limits the comparison.",
+          right: "In the first 40 million pairs from exposed paired preparation B, the viral signal was 22.55 reads per million pairs, compared with about 688 for paired preparation A at 24 hours. That limits the comparison.",
           refs: [3, 7]
         },
         {
           point: 48, position: "Context",
-          left: "In the B4 sample labelled HPAP059, the first sequencing lane showed a strong viral signal, with 92,989 B4 reads in the 60 million records checked.",
+          left: "In the B4 sample labelled two-lane preparation A, the first sequencing lane showed a strong viral signal, with 92,989 B4 reads in the 60 million records checked.",
           kind: "Limitation",
           right: "Neither first lane showed any of the six insulin gaps. In each first lane, the internal audit found one gap elsewhere in insulin with the expected letters at both ends. Insulin coverage was sparse in the second lanes. We found one possible 298–391 gap with an uncertain boundary in 149,867 readable starts after exposure and none in 432,888 control starts. Neither group showed any of the four unambiguous gaps.",
           refs: [3, 8]
         },
         {
           point: 49, position: "Context",
-          left: "A second B4 archive, GSE335464, includes samples labelled ICRH134 and ICRH135.",
+          left: "A second B4 archive, GSE335464, includes samples labelled companion series A and companion series B.",
           kind: "Limitation",
-          right: "In the regions checked, 4,581 control and 4,597 exposed insulin reads from ICRH135 matched the corresponding control-12 samples. Neither ICRH135 nor exposed ICRH134 adds an independent donor. The extra checks found no clear increase in another B4 donor.",
+          right: "In the regions checked, 4,581 control and 4,597 exposed insulin reads from companion series B matched the corresponding paired preparation A samples. Neither companion series B nor exposed companion series A adds an independent donor. The extra checks found no clear increase in another B4 donor.",
           refs: [3, 7, 8], leftRefs: [3, 8], rightRefs: [3, 7, 8]
         },
       ]
@@ -609,7 +609,7 @@ export const findingsByStep: Topic[][] = [
         },
         {
           point: 57, position: "Context",
-          left: "One library combined samples from B3 Donor 1 given water, a virus mimic or B3 (GSE274264, SRR30167886). This donor supplied 10 of the 12 exposed labels in the three-donor comparison. TA accounted for 49.64% of readings without a gap but appeared on 56 of 69 tags with the 59-letter gap (81.2%) and 68 of 130 with the 93-letter gap (52.3%).",
+          left: "One library combined samples from B3 donor D given water, a virus mimic or B3 (GSE274264, SRR30167886). This donor supplied 10 of the 12 exposed labels in the three-donor comparison. TA accounted for 49.64% of readings without a gap but appeared on 56 of 69 tags with the 59-letter gap (81.2%) and 68 of 130 with the 93-letter gap (52.3%).",
           kind: "Limitation",
           right: "A repeated letter makes the exact boundaries of both gaps ambiguous. The copies cannot tell us whether this difference arose in the cells or during preparation.",
           refs: [2, 4, 5], leftRefs: [2, 4, 5], rightRefs: [2]
@@ -1201,7 +1201,7 @@ export const findingsByStep: Topic[][] = [
         },
         {
           point: 6, position: "Context",
-          left: "The predicted fragment QPFQHLLPL from the insulin join 298→348 shares its last six of nine amino acids with the first nine amino acids of INS-DRiP.",
+          left: "The predicted fragment fragment A from the insulin join 298→348 shares its last six of nine amino acids with the first nine amino acids of INS-DRiP.",
           kind: "Uncertainty",
           right: "The first three amino acids differ. The sequence match alone cannot tell us whether the same T cell would recognise both fragments.",
           refs: [0, 2, 4, 5, 6, 8], leftRefs: [0, 2, 5, 6, 8], rightRefs: [0, 4, 5]

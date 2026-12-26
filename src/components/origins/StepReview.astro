@@ -5,6 +5,7 @@ import type { ActivatedRound as OptionalRound } from '../../data/origins-optiona
 type ActivatedRound=RequiredRound|OptionalRound;
 import DirectionLine from './DirectionLine.astro';
 import ReviewDetails from './ReviewDetails.astro';
+import ReviewDate from './ReviewDate.astro';
 import ReviewSwitch from './ReviewSwitch.astro';
 interface Props { round:ActivatedRound; number:number; paired?:boolean }
 const {round,number,paired}=Astro.props;
@@ -19,7 +20,7 @@ const locator=manifest.candidateId+' · Claim '+number+' · AI judgement · '+ma
     <h5 id={base+'-title'}>Pooled AI judgement · Step {number}</h5>
     <a href="#step-assessments">Compare all six steps</a>
   </div>
-  <p class="ov-when">This review covers the evidence available on <time datetime={manifest.frozenAt.slice(0,10)}>{new Date(manifest.frozenAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</time>. It excludes the v2 updates.</p>
+  <ReviewDate manifest={manifest}/>
   {paired&&<ReviewSwitch optional={optional} target={base}/>}
   <div class="od-results">
     <div class="od-evaluated"><p>{result.text}</p>

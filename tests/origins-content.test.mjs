@@ -14,6 +14,7 @@ import { parse, TEXT_NODE } from 'ultrahtml';
 import { querySelectorAll as all } from 'ultrahtml/selector';
 import { claims } from '../src/data/origins-claims.ts';
 import { findingsByStep, counter } from '../src/data/origins-findings.ts';
+import { additions, withQualification } from '../src/data/origins-v2-findings.ts';
 import { claimIndex } from '../src/data/origins-claim-index.ts';
 import { summaries, claimNotes } from '../src/data/origins-summaries.ts';
 import { originsTarget } from '../src/data/origins-reference.ts';
@@ -214,9 +215,9 @@ test('every step distinguishes the observation from a challenge or open question
   const html=await (await isolatedPage({preview:false})).render();
   for(const doc of reviewPanels(parse(html))){
     assert.equal(all(doc,'details.oc-claim').length,61);
-    assert.equal(all(doc,'.og-finding').length,314);
+    assert.equal(all(doc,'.og-finding').length,334);
     assert.equal(all(doc,'[data-discuss-kind="issue"]').length,6);
-    assert.equal(all(doc,'.og-exact').length,51);
+    assert.equal(all(doc,'.og-exact').length,79);
     assert.equal(all(doc,'.og-weigh').length,6);
     assert.equal(all(doc,'[data-wording]').length,6);
   }
@@ -256,7 +257,7 @@ test('each original observation has one claim, its original text and sources, an
     const add=(point,letter,record)=>{
       const key=step.step+'.'+point+letter;
       assert.ok(!records.has(key),key);
-      records.set(key,record);
+      records.set(key,withQualification(key,record));
     };
     for(const p of step.points){
       add(p.point,'L',p.left);
@@ -281,17 +282,26 @@ test('each original observation has one claim, its original text and sources, an
         add(row.point,'R',{...shared,text:row.right,position:counter(row.kind,row.position),sources:right.map(sourceAt)});
       }
     }
+    for(const [key,record] of Object.entries(additions)){
+      if(!key.startsWith(step.step+'.'))continue;
+      assert.ok(!records.has(key));
+      assert.ok(record.full && record.text && record.sources.length===2);
+      assert.equal(record.sources.at(-1).href,'https://doi.org/10.5281/zenodo.25668704');
+      records.set(key,record);
+    }
     // The record number follows the original source even when its claim moves to another step.
     const rows=claims.flatMap(allFindings).filter(row=>row.key.startsWith(step.step+'.'));
-    assert.equal(rows.length,[36,152,30,40,32,24][i]);
-    assert.equal(rows.flatMap(r=>r.sources).length,[110,333,94,116,115,110][i]);
+    assert.equal(rows.length,[38,161,32,44,35,24][i]);
+    assert.equal(rows.flatMap(r=>r.sources).length,[118,353,100,128,125,114][i]);
     const primary=rows.filter(row=>Number(row.key.slice(2,-1))<=step.points.length);
     assert.equal(primary.length,[10,12,10,8,6,8][i]);
-    assert.equal(primary.flatMap(r=>r.sources).length,[56,61,38,43,49,63][i]);
+    assert.equal(primary.flatMap(r=>r.sources).length,[56,61,38,43,49,67][i]);
     assert.equal(primary.filter(r=>r.full).length,[10,12,8,8,6,7][i]);
   }
-  assert.equal(records.size,314);
-  assert.deepEqual(kinds.map(kind=>claims.flatMap(c=>c[kind]).length),[88,37,189]);
+  assert.equal(Object.keys(additions).length,20);
+  assert.equal([...records.keys()].filter(k=>!Object.hasOwn(additions,k)).length,314);
+  assert.equal(records.size,334);
+  assert.deepEqual(kinds.map(kind=>claims.flatMap(c=>c[kind]).length),[93,37,204]);
   const ids=new Set(claims.map(c=>c.id));
   assert.equal(ids.size,61);
   assert.deepEqual(claims.map(c=>c.id),claimIndex.map(c=>c.id));
@@ -313,7 +323,7 @@ test('each original observation has one claim, its original text and sources, an
         assert.equal(position,kind==='for'?'For':kind==='against'?'Against':note,key);
         assert.equal(ref,key.slice(0,-1)+(key.endsWith('L')?'a':'b'));
         assert.equal(anchor,'ORIGINS-001-finding-'+ref.replace('.','-'));
-        assert.equal(original,originsTarget('ORIGINS-001 · '+key.slice(0,-1)+' '+previous+' · Original heading'));
+        assert.equal(original,Object.hasOwn(additions,key)?anchor:originsTarget('ORIGINS-001 · '+key.slice(0,-1)+' '+previous+' · Original heading'));
         for(const source of record.sources) {
           assert.match(source.href,/^(?:https:\/\/[^\s]+|\/research\/[a-z0-9-]+(?:#[a-z0-9-]+)?)$/);
         }
@@ -484,7 +494,7 @@ function checkReferenceLinks(doc,open){
   const ids=all(doc,'[id]').map(node=>node.attributes.id).filter(id=>id.startsWith('ORIGINS-001-'));
   assert.equal(new Set(ids).size,ids.length,'Repeated candidate anchor');
   const points=all(doc,'.og-point');
-  assert.equal(points.length,314);
+  assert.equal(points.length,334);
   const byId=new Map(points.map(point=>[point.attributes.id,point]));
   const groups=new Map(all(doc,'details.oc-claim').map(el=>[el.attributes.id,el]));
   for(const c of claims){
@@ -503,7 +513,8 @@ function checkReferenceLinks(doc,open){
       assert.ok(point,f.anchor);
       assert.equal(point.attributes.tabindex,'-1');
       assert.equal(point.attributes['data-position'],f.position);
-      assert.equal(one(point,'span.oc-alias').attributes.id,f.original);
+      if (Object.hasOwn(additions,f.key)) assert.equal(all(point,'span.oc-alias').length,0);
+      else assert.equal(one(point,'span.oc-alias').attributes.id,f.original);
       assert.equal(one(point,'button[data-copy]').attributes['data-copy'],f.anchor);
       assert.equal(all(point,'button[data-discuss-step]').length,open?1:0);
       if (open) {
@@ -576,7 +587,7 @@ function checkHumanEvidence(doc,round=null){
   const sections=all(panel,'.og-step');
   assert.equal(sections.length,6);
   assert.equal(all(panel,'.oc-claim').length,61);
-  assert.equal(all(panel,'.og-finding').length,314);
+  assert.equal(all(panel,'.og-finding').length,334);
   for (const [i,step] of sections.entries()) {
     const {paragraphs,context}=summaries[i], id='ORIGINS-001-step-'+(i+1);
     assert.equal(one(step,'.og-detail-head [data-copy]').attributes['data-copy'],id);
@@ -675,7 +686,7 @@ test('the page withholds every assessment for unapproved, incomplete and stale r
       const html=await (await isolatedPage(args)).render();
       assert.doesNotMatch(html,/template data-review-panel|class="orr-switch"|synthetic-1/);
       const doc=parse(html);
-      assert.equal(all(doc,'.og-finding').length,314);
+      assert.equal(all(doc,'.og-finding').length,334);
       if(primary){
         // If the default fails validation, never silently replace it with the directional round.
         assert.doesNotMatch(html,/data-review-round|synthetic-middle|Synthetic finding|od-judgements|data-ai-toggle|step-assessments/);
@@ -683,7 +694,7 @@ test('the page withholds every assessment for unapproved, incomplete and stale r
         // An invalid alternate cannot hide an intact primary or supply stale rankings.
         assert.equal(one(doc,'#step-assessments').attributes['data-review-round'],'synthetic-middle');
         assert.equal(all(doc,'.od-run').length,70);
-        assert.equal(all(doc,'[data-impact-id]').length,369);
+        assert.equal(all(doc,'[data-impact-id]').length,389);
       }
     }
   }
@@ -711,9 +722,9 @@ test('repeat assessment plots use model medians, spread of all runs and a separa
   assert.equal(all(doc,'[data-impact-sort="impact"]').length,6);
   const ranks=all(doc,'[data-impact-id]').map(el=>el.attributes['data-impact-id']);
   const expected=claims.flatMap(c=>[...(c.id.includes('.')?[c.id]:[]),...[...c.for,...c.against,...c.notes].map(f=>'E'+f.ref)]);
-  assert.equal(ranks.length,369);
+  assert.equal(ranks.length,389);
   assert.deepEqual(ranks.sort(),expected.sort());
-  assert.equal(all(doc,'.og-finding').length,314);
+  assert.equal(all(doc,'.og-finding').length,334);
   assert.doesNotMatch(text(overview),/\b(?:D1|D2|balanced|no lean)\b/i);
   assert.doesNotMatch(html,/<b>Escaped reviewer text/);
   assert.ok(text(overview).includes('full range'));

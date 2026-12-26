@@ -1,0 +1,10 @@
+---
+interface Props { manifest:{frozenAt:string;evidenceSha256:string} }
+const {manifest}=Astro.props;
+// Match the local date of the paper. The full UTC timestamp stays in the review record.
+const date=new Date(manifest.frozenAt).toLocaleDateString('en-GB',{
+  day:'numeric',month:'short',year:'numeric',timeZone:'Australia/Perth'
+});
+const includesV2=manifest.evidenceSha256==='f01b469585969bc780faec82b3a91d46d3c197a4705b50a9966852f5cc18b8ee';
+---
+<p class="ov-when">Evidence as of <time datetime={manifest.frozenAt}>{date}</time>{includesV2&&' · Includes v2 findings'}</p>

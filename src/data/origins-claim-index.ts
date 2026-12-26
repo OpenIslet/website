@@ -1,4 +1,4 @@
-// Ordered editorial groupings. Keys reference the immutable v6 source ledger.
+// Ordered editorial groupings. Existing keys retain their original source numbers.
 export const claimIndex: {id:string;claim:string;for:string[];against:string[];notes:string[];related:string[]}[] = [
   {
     "id": "1",
@@ -63,12 +63,14 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "claim": "Disabling RNase L reduces the gap pattern in the cell lines studied.",
     "for": [
       "1.3L",
-      "1.8L"
+      "1.8L",
+      "1.19L"
     ],
     "against": [],
     "notes": [
       "1.9L",
-      "1.9R"
+      "1.9R",
+      "1.19R"
     ],
     "related": []
   },
@@ -163,7 +165,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "3.10L",
       "3.10R",
       "4.15L",
-      "4.15R"
+      "4.15R",
+      "2.82L",
+      "2.82R"
     ],
     "related": [
       "2.1",
@@ -288,11 +292,13 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     ],
     "against": [],
     "notes": [
-      "2.4R"
+      "2.4R",
+      "2.77L"
     ],
     "related": [
       "1.7",
-      "2.17"
+      "2.17",
+      "2.11"
     ]
   },
   {
@@ -325,7 +331,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "id": "2.7",
     "claim": "Some gaps found in lung cells also occur in cell-free samples.",
     "for": [
-      "2.1R"
+      "2.1R",
+      "2.78L"
     ],
     "against": [],
     "notes": [
@@ -333,7 +340,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     ],
     "related": [
       "2.1",
-      "2.22"
+      "2.22",
+      "4.2"
     ]
   },
   {
@@ -399,7 +407,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "2.39L",
       "2.40L",
       "2.41L",
-      "2.42L"
+      "2.42L",
+      "2.79L"
     ],
     "against": [
       "2.39R"
@@ -407,11 +416,13 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "notes": [
       "2.40R",
       "2.41R",
-      "2.42R"
+      "2.42R",
+      "2.79R"
     ],
     "related": [
       "2.10",
-      "2.12"
+      "2.12",
+      "2.4"
     ]
   },
   {
@@ -435,7 +446,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "2.46R",
       "2.49R",
       "2.43L",
-      "2.43R"
+      "2.43R",
+      "2.80L",
+      "2.80R"
     ],
     "related": [
       "2.2",
@@ -478,7 +491,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "id": "2.15",
     "claim": "One RNA variant was more common with the 59-letter gap than with the 93-letter gap in one sample.",
     "for": [
-      "2.57L"
+      "2.57L",
+      "2.81L"
     ],
     "against": [],
     "notes": [
@@ -491,7 +505,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "2.59R"
     ],
     "related": [
-      "2.5"
+      "2.5",
+      "1.7"
     ]
   },
   {
@@ -628,7 +643,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "3.15L",
       "3.15R",
       "3.1R",
-      "3.12R"
+      "3.12R",
+      "3.16L",
+      "3.16R"
     ],
     "related": [
       "3.1",
@@ -744,7 +761,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "3.14L"
     ],
     "related": [
-      "3.3"
+      "3.3",
+      "4.5"
     ]
   },
   {
@@ -763,7 +781,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "4.17L",
       "4.17R",
       "4.18L",
-      "4.18R"
+      "4.18R",
+      "4.22R"
     ],
     "related": [
       "4.1",
@@ -802,7 +821,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "for": [
       "4.1L",
       "4.10L",
-      "4.11L"
+      "4.11L",
+      "4.21L"
     ],
     "against": [
       "4.1R",
@@ -811,10 +831,12 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
     "notes": [
       "4.10R",
       "4.12L",
-      "4.12R"
+      "4.12R",
+      "4.21R"
     ],
     "related": [
-      "4.1"
+      "4.1",
+      "2.7"
     ]
   },
   {
@@ -851,10 +873,12 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "4.19R"
     ],
     "notes": [
-      "4.19L"
+      "4.19L",
+      "4.22L"
     ],
     "related": [
-      "4.6"
+      "4.6",
+      "3.7"
     ]
   },
   {
@@ -944,7 +968,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "5.3L",
       "5.7R",
       "5.8R",
-      "5.9R"
+      "5.9R",
+      "5.17L",
+      "5.17R"
     ],
     "related": [
       "5.1",
@@ -967,7 +993,8 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "5.10L",
       "5.10R",
       "5.11L",
-      "5.11R"
+      "5.11R",
+      "5.18L"
     ],
     "related": [
       "5.4",
@@ -1011,7 +1038,9 @@ export const claimIndex: {id:string;claim:string;for:string[];against:string[];n
       "6.2",
       "6.3",
       "6.4",
-      "6.5"
+      "6.5",
+      "2.15",
+      "5.4"
     ]
   },
   {

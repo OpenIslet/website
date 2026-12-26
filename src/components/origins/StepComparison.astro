@@ -5,6 +5,7 @@ type ActivatedRound=RequiredRound|OptionalRound;
 import ChoiceCheck from './ChoiceCheck.astro';
 import OverallReview from './OverallReview.astro';
 import DirectionLine from './DirectionLine.astro';
+import ReviewDate from './ReviewDate.astro';
 import ReviewSwitch from './ReviewSwitch.astro';
 interface Props { title:string; names:string[]; round:ActivatedRound; paired?:boolean }
 const {title,names,round,paired}=Astro.props;
@@ -18,13 +19,13 @@ const unresolved=centre.filter(r=>'middleReason' in r&&r.middleReason==='unresol
 const sameRating=steps.filter(q=>q.agreement==='exact').length;
 ---
 <details open id="step-assessments" class="od-all" data-review-round={round.manifest.roundId}>
-  <summary>Earlier AI judgements <span data-current-rating></span></summary>
+  <summary>AI judgements <span data-current-rating></span></summary>
   <div class="od-compare">
     <div class="od-heading">
       <h4 tabindex="-1">AI judgements</h4>
       <span>{models.length} models · {repeats} blind reviews each</span>
     </div>
-    <p class="ov-when">Reviewed <time datetime={round.manifest.frozenAt.slice(0,10)}>{new Date(round.manifest.frozenAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}</time> · Excludes v2 updates</p>
+    <ReviewDate manifest={round.manifest}/>
     {paired&&<ReviewSwitch optional={optional} target="step-assessments"/>}
     {paired&&optional&&<noscript><p class="od-meta">You are reading Middle allowed. Enable JavaScript to switch to Direction required.</p></noscript>}
     <div class="od-legend">

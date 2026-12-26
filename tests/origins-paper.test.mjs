@@ -59,7 +59,7 @@ test('the disclosure, byline and correspondence address agree on the two article
   }
 });
 
-test('six unscored updates and their source links travel with both review panels',built,()=>{
+test('six editorial summaries and their source links travel with both review panels',built,()=>{
   const page=html('t1d-origins'), chapters=new Set(all(one(html(pinned),'#paper'),'article section').map(el=>el.attributes.id));
   const panels=all(page,'[data-review-panel]');
   assert.equal(panels.length,2);
@@ -100,19 +100,33 @@ test('the v2 claim notes are separate from the numbered evidence, totals and rat
       }
     }
     for(const selector of ['.oc-side .ov-finding','.oc-notes .ov-finding','.ov-finding .oi-rank','.ov-finding [data-mark]']) assert.equal(all(panel,selector).length,0);
-    assert.equal(all(panel,'.og-finding').length,314);
+    assert.equal(all(panel,'.og-finding').length,334);
   }
 });
 
-test('the original review date and v2 exclusions appear on both review modes',built,()=>{
+test('both modes show the v2 review, the six medians and the separately judged overall result',built,()=>{
   const page=html('t1d-origins');
   for(const [key,round] of [['optional',optionalRound],['required',activeRound]]){
     const panel=one(page,'[data-review-panel="'+key+'"]');
     const header=all(one(panel,'#step-assessments'),'.ov-when')[0];
-    assert.match(text(header),/Excludes v2 updates/);
+    const middle=key==='optional';
+    assert.equal(round.manifest.roundId,'oi001-v2-'+(middle?'d3':'d2')+'i-20261227');
+    assert.match(text(header),/27 Dec 2026 · Includes v2 findings/);
+    assert.doesNotMatch(text(panel),/excludes (?:the )?v2|predates the v2|earlier AI judgements|cover the earlier evidence/i);
+    const results=round.questions;
+    assert.deepEqual(results.map(q=>q.middle),middle
+      ? [[1],[0],[1,0],[2,1],[0,-1],[0],[0]]
+      : [[1],[-1],[1],[2,1],[-1],[-1],[-1]]);
+    const overall=one(panel,'#ORIGINS-001-overall');
+    const votes=results.at(-1).models.flatMap(m=>m.runs);
+    assert.equal(votes.length,10);
+    assert.equal(votes.filter(v=>v.mark===-1).length,middle?2:10);
+    assert.equal(votes.filter(v=>v.middleReason==='unresolved').length,middle?8:0);
+    assert.equal(votes.filter(v=>v.forcedChoice).length,middle?0:5);
+    assert.match(text(overall),middle?/Eight reviews judged the question unresolved. Two leaned slightly against./:/All ten reviews leaned slightly against. Five needed a tie-break./);
     const dates=all(panel,'.ov-when time');
     assert.equal(dates.length,7);
-    for(const el of dates)assert.equal(el.attributes.datetime,round.manifest.frozenAt.slice(0,10));
+    for(const el of dates)assert.equal(el.attributes.datetime,round.manifest.frozenAt);
     assert.equal(one(panel,'#step-assessments').attributes['data-review-round'],round.manifest.roundId);
   }
 });

@@ -36,7 +36,7 @@ export const updates:readonly Update[]=[
     sections:['droplets','genetics','timing'],
     observations:{
       '2.4':{section:'droplets',text:'In one broader comparison, the six gaps increased by 16.70 percentage points and other insulin gaps with related ends increased by 16.65 points. The rise was not specific to the six.'},
-      '2.7':{section:'timing',text:'Two of the same RPL28 gap boundaries appeared in RNA read directly from lung cells and in a separate study of cell extracts. This leaves open the possibility that some joins formed after cells broke open.'},
+      '2.7':{section:'timing',text:'Three pairs of RPL28 gap boundaries matched between lung cells and cell extracts. The paper describes two in the main text and a third in the supplement. This leaves open the possibility that some joins formed after cells broke open.'},
       '2.11':{section:'droplets',text:'Across the allowed matches in two selected samples, the smallest excesses were 35 positive droplets in 296 pairs and 14 in 89. The association was less consistent at other times. These pairs come from within samples.'},
       '2.12':{section:'genetics',text:'A reader asked how often donors shared gap sites. Across seven donors, the difference narrowed when the comparison accounted for how many distinct sites each sample was likely to reveal. The original averages remain unconfirmed.'},
       '2.13':{section:'sites',text:'Twenty sites outside insulin matched between islet RNA copies and RNA read directly in lung cells. Matching positions across tissues cannot date an insulin join in a beta cell.'},

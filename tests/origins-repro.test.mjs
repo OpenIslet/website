@@ -191,11 +191,11 @@ function sampleEvidence(){
 
 test('only an approved canonical result with independently supplied byte digests is active',()=>{
   for (const [round, impact, impactHash, roundPin, impactPin] of [
-    [activeRound,activeImpact,activeImpactSha256,'97f28ac827764f11911f3954a76a06795a292eab911d34112612534b77281f24','2ff212abd49d0f7145c19b0cee1ebd6a1f200eade8bd783b419541efa28f7a66'],
-    [optionalRound,optionalImpact,optionalImpactSha256,'222bedb62d7688b223a1cc10f8664be78f2ead90de35215754ca56ff6a2db555','184ad96cfce641e2a52154d47e2423f6241458fbb6770151201e03b2986bd05f']
+    [activeRound,activeImpact,activeImpactSha256,'0cbb660ad54b761dfa2717e9b6b409a16c1cff9a3600077b71b1c3bb562798cd','88e6beb2c4a64c8d6b0b54efc8c9fd67428ef1e269ae66ea011479648cd4caa2'],
+    [optionalRound,optionalImpact,optionalImpactSha256,'7a0856e919052c6005cfcf972179ede35152596ccd3d19ce295dcaf7bcc5ed0d','e2b83d45690e3ba7cf6bbb95f3319ef2e139c7635ff4ff128aa6ad91bf676d76']
   ]) {
     assert.equal(round?.roundSha256,roundPin);
-    assert.equal(round.manifest.evidenceSha256,'3438e5f38cf27cd370dff2463c81500b95e0db9a291ce05dac39511b7c6d5b9c');
+    assert.equal(round.manifest.evidenceSha256,'f01b469585969bc780faec82b3a91d46d3c197a4705b50a9966852f5cc18b8ee');
     assert.equal(impact?.roundSha256,roundPin);
     assert.equal(impactHash,impactPin);
     assert.equal(impact.steps.length,6);

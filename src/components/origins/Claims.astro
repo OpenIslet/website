@@ -28,7 +28,7 @@ const rows=[...numbered,whole].map(c=>({
   rank:ranked.get(c.id), findings:index(impact?.findings[c.id]),
 }));
 ---
-<p class="ov-key"><span class="ov-version">v2</span> marks claims with an update. Counts{impact?' and ranks':''} cover the earlier evidence.</p>
+<p class="ov-key"><span class="ov-version">v2</span> marks updated claims. Counts{impact?' and ranks':''} include the new findings.</p>
 <div class="oc-register" id={'ORIGINS-001-register-'+number} data-impact={impact?.question}>
   {impact && <div class="oi-guide">
     <div>
