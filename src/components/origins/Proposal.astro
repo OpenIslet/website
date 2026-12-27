@@ -43,7 +43,7 @@ const fields = [
           </div>
           <p class="op-caution" id="op-edit-hold" hidden>GitHub may already have received a proposal. Editing or loading a link won’t clear the warning. Preview to check the discussion.</p>
           <p class="op-caution" id="op-linked-origin" hidden>This draft came from a link. Anyone can create one. Check every field and source, and post only your own work.</p>
-          <p class="op-hint">Preview first. Sign in with GitHub to post.{orcid && ' Verifying your ORCID iD is optional.'}</p>
+          <p class="op-hint">You can draft without signing in. Choose “Preview proposal” for GitHub sign-in and posting options.{orcid && ' Verifying your ORCID iD is optional.'}</p>
           <p class="op-privacy"><strong>Anyone can read your proposal immediately on GitHub.</strong> GitHub may notify followers. <strong>Do not post personal medical records, CGM data, lab results, or identifiable patient information.</strong> Nothing on this page is medical advice.</p>
           <AssistantDraft />
           {fields.map(({ key,label,limit,rows,hint }) => <>
@@ -80,9 +80,10 @@ const fields = [
             </div>
           </>)}
           <div class="op-actions">
-            <button class="btn btn--primary" type="submit" id="op-preview">Preview proposal</button>
+            <button class="btn btn--primary" type="submit" aria-describedby="op-next" id="op-preview">Preview proposal</button>
             <button class="op-link" type="button" id="op-discard">Discard draft</button>
           </div>
+          <p id="op-next" class="op-hint">Next, check your text and authorise GitHub. Only “Post publicly on GitHub” publishes your proposal.</p>
           <div class="op-actions" id="op-discard-choice" hidden>
             <p>Delete this draft from this tab?</p>
             <button class="btn btn--quiet" type="button" id="op-keep">Keep writing</button>
@@ -92,13 +93,13 @@ const fields = [
 
         <section id="op-preview-panel" hidden aria-label="Review your proposal">
           <div class="op-topline">
-            <p><strong>Your GitHub post</strong></p>
+            <p><strong>Your GitHub post</strong> · <button type="button" class="op-link" id="op-jump">Go to sign-in and posting ↓</button></p>
             <button class="op-link" id="op-edit" type="button">Back to editing</button>
           </div>
           <div class="op-preview" id="op-example"></div>
           <p class="op-hint"><a href="/contributions#origins-policy" target="_blank" rel="noopener">How research credit works ↗</a> Awarded Origins badges appear on Contributions with your public GitHub handle by default. Your draft stays in this tab.</p>
           <div id="op-confirm">
-            <h3 id="op-permission">Post on GitHub</h3>
+            <h3 tabindex="-1" id="op-permission">Post on GitHub</h3>
             <p id="op-public"><strong>Anyone can read your post immediately.</strong> GitHub shows your name and may notify followers. Omit personal details.</p>
             <p id="op-session-status" class="op-hint" role="status" hidden></p>
             <div id="op-identity" class="op-identity">

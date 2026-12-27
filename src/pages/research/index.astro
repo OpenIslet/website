@@ -2,7 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { latest } from '../../data/origins-papers/series';
 import { papers } from '../../data/research';
-import { longDate, showOrigins } from '../../data/site';
+import { longDate, showOrigins, discussionOpen } from '../../data/site';
 
 const description = 'OpenIslet research on type 1 diabetes, with papers, films and links to the underlying evidence.';
 const conjecture = papers.find(p => p.tags.includes('Islet-GAZE'))?.sourceCredit;
@@ -48,6 +48,7 @@ const coverFrames: Record<string, string> = {
             <div class="files"><a href={latest.pdf} download aria-label="Download ORIGINS-001 v2 as a PDF">
               <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" /></svg>PDF
             </a><a href={latest.supplement}>Supplement</a></div>
+            {discussionOpen && <a class="note-link" href={latest.home+'#reader-discussion'} aria-label="Reader comments → ORIGINS-001">Reader comments →</a>}
             <a class="doi" href={'https://doi.org/' + latest.doi}>DOI {latest.doi}</a>
           </div>
         </article>
@@ -79,6 +80,7 @@ const coverFrames: Record<string, string> = {
                   Film
                 </a>}
               </div>
+              {discussionOpen && <a class="note-link" href={p.href+'#reader-discussion'} aria-label={'Reader comments → '+p.id}>Reader comments →</a>}
               {p.doi ? <a class="doi" href={'https://doi.org/' + p.doi}>DOI {p.doi}</a> : <span class="doi">DOI pending</span>}
             </div>
           </article>
@@ -97,6 +99,7 @@ const coverFrames: Record<string, string> = {
   header { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem 1.1rem; margin-bottom:1.25rem; }
   h1 { font-size:clamp(2rem,3.3vw,2.55rem); }
   .kind { font-size:.85rem; color:var(--muted); }
+  .note-link {display:inline-flex;align-items:center;font-weight:500;min-height:2.75rem}
   .synthesis .files { flex-wrap:wrap; }
   .count { font-size:1rem; color:var(--muted); }
   a { text-underline-offset:.2em; }

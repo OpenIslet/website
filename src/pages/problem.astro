@@ -1,61 +1,205 @@
 ---
-import Layout from '../layouts/Layout.astro';
 import PageBanner from '../components/PageBanner.astro';
-import Puzzle from '../components/art/Puzzle.astro';
 import ProblemSection from '../components/ProblemSection.astro';
-
+import Questions from '../components/problem/Questions.astro';
+import Layout from '../layouts/Layout.astro';
+import Onset from '../components/problem/Onset.astro';
+import Plate from '../components/problem/Plate.astro';
+import { discussionOpen, showOrigins } from '../data/site';
+import '../styles/problem.css';
 const archive = 'https://doi.org/10.5281/zenodo.25001410';
 const priorArt = 'https://www.epo.org/en/legal/guidelines-epc/2026/g_iv_1.html';
 const licensing = 'https://www.wipo.int/en/web/wipo-magazine/articles/ip-and-business-launching-a-new-product-freedom-to-operate-34956';
+const niddk='https://www.niddk.nih.gov/health-information/diabetes/overview/';
+const pm=(id:number)=>'https://pubmed.ncbi.nlm.nih.gov/'+id+'/';
+const views = [
+  {id:'release',tab:'Making insulin',plate:'insulin-release',title:'How does a beta cell work?',
+   description:'When blood glucose rises after a meal, beta cells release insulin into nearby blood vessels. Insulin helps cells around the body take up glucose.',
+   question:'Can replacement cells sense glucose and release the right amount of insulin as it changes?',
+   cite:'Insulin secretion',href:'https://pmc.ncbi.nlm.nih.gov/articles/mid/EMS76872/',caption:'Glucose enters the cell. Insulin leaves in response.'},
+  {id:'attack',tab:'Immune attack',plate:'recognition',title:'Why target a beta cell?',
+   description:'Cells display tiny pieces of proteins on their surface. Some T cells recognise a piece on a beta cell and can destroy the cell. Why this response starts is still unclear.',
+   question:'Could the event that starts the attack be different from what keeps it going?',
+   cite:'Human T cell study',href:pm(22245737),caption:'HLA class I is a protein that holds the fragment on the cell surface. Contact enlarged.'},
+  {id:'replacement',tab:'Cell replacement',plate:'protection',title:'How could new cells survive?',
+   description:'The original immune attack can return. Cells from another person also face rejection as foreign. A physical barrier could keep immune cells away, but it can also restrict oxygen.',
+   question:'Can new cells stay protected, get enough oxygen and release insulin without lifelong immune suppression?',
+   cite:'Islet engineering review',href:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9531713/',caption:'One proposed barrier. Oxygen and glucose must get in, and insulin must get out.'}
+] as const;
+const trial = [{treatment:'Teplizumab',n:44,months:48.4},{treatment:'Placebo',n:32,months:24.4}];
 ---
-<Layout title="The problem" current="problem" description="Why replacing insulin-making cells is only part of the challenge, how patents can complicate the work and why OpenIslet publishes its blueprint on Zenodo.">
-  <PageBanner mobileArt label="The problem" title="Why is a cure so hard?" seed={13}>
-    A cure for type 1 diabetes may depend on discoveries from many teams.
-    What happens if those teams can’t use each other’s work?
-    <Puzzle slot="art" />
-    <Fragment slot="actions">
-      <a class="btn btn--light" href="#patents">Why patents matter ↓</a>
-      <a href="#zenodo">Why Zenodo?</a>
-    </Fragment>
-  </PageBanner>
-  <ProblemSection standalone />
-  <article class="container story">
-    <section id="patents" aria-labelledby="patent-title">
-      <h2 class="h2" id="patent-title">When different teams hold the patents</h2>
+<Layout title="The problem" current="problem" description="Why the immune system attacks beta cells, what replacement cells would face and how studying both questions could help researchers target type 1 diabetes.">
+ <div class="problem-banner">
+   <PageBanner label="The problem" title="Why is type 1 diabetes so hard to cure?" compact seed={27}>
+     The immune system attacks the beta cells that make insulin. Understanding what starts the attack and what keeps it going could reveal what to target, when to intervene and who might benefit. Could that knowledge also help researchers design replacement cells that survive the same attack?
+     <nav slot="aside" aria-label="On this page">
+       <a href="#hurdles">Four hurdles <span aria-hidden="true">↓</span></a>
+       <a href="#evidence">Human studies <span aria-hidden="true">↓</span></a>
+       <a href="#biology">A closer look <span aria-hidden="true">↓</span></a>
+     </nav>
+   </PageBanner>
+ </div>
+ <div class="oi-problem">
+  <Questions />
+  <aside class="twins" aria-labelledby="case-title">
+    <div class="container">
       <div>
-        <p>Suppose one lab finds a way to grow the cells and another finds a way to protect them. A hospital could read both papers and still need <a href={licensing}>licences from several patent holders</a> to bring the two discoveries together.</p>
-        <p>Negotiations take time and royalties can add up. There’s a funding question too. Who pays for the testing when no single company can own the result?</p>
-        <p>That’s why we publish two sets of designs. Our <a href="/blueprint">open designs</a> explore alternatives that more teams could use. Our <a href="/blueprint/reference">reference designs</a> may include patented parts.</p>
+        <p class="kicker">Hurdle 3 · Evidence from identical twins</p>
+        <h2 id="case-title">What if the donor is an identical twin?</h2>
       </div>
-    </section>
-    <section id="zenodo" aria-labelledby="archive-title">
-      <h2 class="h2" id="archive-title">Why we publish on Zenodo</h2>
       <div>
-        <p>We want universities, public hospitals and companies to be able to build on the same work. The blueprint keeps changing, so we archive releases on Zenodo. Anyone can point to a specific version and see what we shared and when.</p>
-        <p>That date matters. If someone later tries to patent the same idea, a patent examiner can look at what we’ve already published. A detailed public description can count as <a href={priorArt}>prior art</a> and help show that the idea wasn’t new.</p>
-        <p>Publishing doesn’t cancel existing patents. Whether a team can use a particular design still depends on the patent claims that apply in its country.</p>
-        <a class="textlink" href={archive}>View the OpenIslet archive on Zenodo ↗</a>
+        <p>In one study, type 1 diabetes returned in three people who had received pancreas tissue from their identical twins. All three transplants failed. The recipients had little or no immune suppression.</p>
+        <p>A genetic match alone couldn’t protect those cells. The cases don’t tell us how often the attack returns today.</p>
+        <a href={pm(2642862)}>Pancreas transplant study, 1989 ↗</a>
       </div>
-    </section>
-  </article>
+    </div>
+  </aside>
+  <Onset />
+  <section id="evidence" class="container studies" aria-labelledby="study-title">
+    <h2 id="study-title">What has worked in people?</h2>
+    <p>These independent studies tested different treatments in different people. OpenIslet’s designs have yet to reach the lab.</p>
+    <div class="trials">
+      <article>
+        <h3>Can treatment delay diagnosis?</h3>
+        <p>A randomised trial followed 76 relatives of people with type 1 diabetes. They already showed signs of the immune attack.</p>
+        <figure class="chart" aria-labelledby="duration">
+          <figcaption id="duration">Median time to clinical diagnosis</figcaption>
+          {trial.map(t=><div class="duration">
+            <span>{t.treatment} <small>({t.n})</small></span><strong>{t.months} months</strong>
+            <div aria-hidden="true"><span style={'width:'+t.months/60*100+'%'}></span></div>
+          </div>)}
+          <div class="ruler" aria-hidden="true">{[0,12,24,36,48,60].map(n=><span>{n}</span>)}</div>
+        </figure>
+        <p>Teplizumab delayed clinical diagnosis in this group. Whether it could prevent symptoms altogether remains open.</p>
+        <a href={pm(31180194)}>Teplizumab trial, 2019 ↗</a>
+      </article>
+      <article>
+        <h3>Can new cells make enough insulin?</h3>
+        <p>In an early trial, 12 adults received a full dose of islet cells made from stem cells. All took medicines to suppress their immune system.</p>
+        <figure class="chart" aria-labelledby="outcome">
+          <figcaption id="outcome">Insulin use one year after transplant</figcaption>
+          <div class="outcome" aria-hidden="true">{Array.from({length:12},(_,i)=><span class:list={[{filled:i<10}]} />)}</div>
+          <div class="key"><span><strong>10</strong> off insulin treatment</span><span><strong>2</strong> still using insulin</span></div>
+        </figure>
+        <p>The cells supplied enough insulin for ten people at one year. The trial can’t tell us if this would last without immune suppression.</p>
+        <a href={pm(40544428)}>Zimislecel trial, 2025 ↗</a>
+      </article>
+    </div>
+    <details class="detail">
+      <summary>How to read these results</summary>
+      <div>
+        <p>The first study randomly assigned 44 people to teplizumab and 32 to a placebo. Median time is the estimated point by which half the group would have received a clinical diagnosis. The difference between medians cannot predict the delay for an individual. <a href={pm(26404926)}>Stages before symptoms ↗</a></p>
+        <p>The second study was a small, uncontrolled interim analysis. The two half-dose participants are outside the 12 shown. Across all 14 participants, serious events included low white blood cell counts. Two deaths were reported. A one-year result cannot establish a lasting cure or show which risks came from the cells, the medicines or other illnesses.</p>
+      </div>
+    </details>
+  </section>
+  <section class="connection" id="aim" aria-labelledby="meet-title">
+    <div class="container">
+      <h2 id="meet-title">How the hurdles shape Islet-1</h2>
+      <p class="example">A barrier that keeps immune cells out can also slow the flow of oxygen. The same cells need to clear the first three hurdles together. A different way of delivering those cells could help with the fourth.</p>
+      <ProblemSection designNotes />
+      <p class="extra">The four hurdles guide the design. <a href="/#gates">Five separate checks</a> also cover early immune reactions, cell stress and safety. Islet-1 is a computer design awaiting lab tests.</p>
+      <div class="join">
+        <a class="btn btn--primary" href="/blueprint#four-hurdles">Compare the designs <span aria-hidden="true">→</span></a>
+        {showOrigins&&discussionOpen&&<a href="/start/feedback">Comment on research →</a>}
+      </div>
+    </div>
+  </section>
+  <section class="container access" aria-labelledby="access-title">
+    <h2 id="access-title">Who could build on the work?</h2>
+    <details id="patents" class="detail">
+      <summary>Why patents matter</summary>
+      <div>
+        <p>Growing the cells and protecting them might depend on discoveries from different labs. A team combining them may need <a href={licensing}>licences from several patent holders</a>.</p>
+        <p>The <a href="/blueprint">open designs</a> explore alternatives that more teams might use. The <a href="/blueprint/reference">reference designs</a> may include patented parts.</p>
+      </div>
+    </details>
+    <details id="zenodo" class="detail">
+      <summary>Why OpenIslet publishes on Zenodo</summary>
+      <div>
+        <p>A <a href={archive}>dated public archive</a> lets anyone check what each version contained. A detailed disclosure can also count as <a href={priorArt}>prior art</a>.</p>
+        <p>Existing patents still apply. Permission to use a design depends on the patent claims in the country concerned.</p>
+      </div>
+    </details>
+  </section>
+  <section id="biology" aria-labelledby="biology-title">
+    <div class="container explorer">
+      <div class="plate-bar">
+        <h2 id="biology-title">A closer look</h2>
+        <div id="plate-choices">
+          {views.map((v,i)=><a href={'#'+v.id} id={'tab-'+v.id}><span aria-hidden="true">0{i+1}</span>{v.tab}</a>)}
+        </div>
+      </div>
+      {views.map((v,i)=>
+        <div id={v.id} class="observation">
+          <figure>
+            <Plate plate={v.plate} />
+            <figcaption>{v.caption}</figcaption>
+          </figure>
+          <div class="finding">
+            <h3>{v.title}</h3>
+            <p>{v.description}</p>
+            <div class="ask">
+              <p class="kicker">Open question</p>
+              <p>{v.question}</p>
+            </div>
+            <div class="more">
+              <a href={v.href}>{v.cite} ↗</a>
+              {i===1&&<a href={pm(22213807)}>Human tissue study ↗</a>}
+              {i===2&&<a href={niddk+'insulin-medicines-treatments/pancreatic-islet-transplantation'}>Donor rejection ↗</a>}
+            </div>
+          </div>
+        </div>
+      )}
+      <p class="scale">Illustrations are simplified and do not show relative sizes or cell counts.</p>
+    </div>
+  </section>
+ </div>
+ <script>
+   const picker = document.getElementById('plate-choices');
+   const biology = document.getElementById('biology');
+   if (picker && biology) {
+     const tabs = Array.from(picker.querySelectorAll('a'));
+     const figures = Array.from(biology.querySelectorAll<HTMLElement>('.observation'));
+     const select = (index:number) => {
+       tabs.forEach((tab,i) => {
+         tab.setAttribute('aria-selected',String(i===index));
+         tab.tabIndex=i===index?0:-1;
+         figures[i].hidden = i!==index;
+       });
+     };
+     const fromUrl = () => {
+       const fragment = location.hash.slice(1);
+       const linked = figures.findIndex(el=>el.id===fragment);
+       if (linked>=0) {
+         select(linked);
+         requestAnimationFrame(()=>biology.scrollIntoView({block:'start',behavior:'instant'}));
+       } else if(fragment==='patents'||fragment==='zenodo') {
+         const detail=document.getElementById(fragment);
+         if(detail instanceof HTMLDetailsElement)detail.open=true;
+       }
+     };
+     picker.setAttribute('role','tablist');
+     picker.setAttribute('aria-label','Explore beta cell biology');
+     tabs.forEach((tab,i)=>{
+       const panel=figures[i];
+       tab.setAttribute('role','tab');tab.setAttribute('aria-controls',panel.id);
+       panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id);panel.tabIndex=0;
+       tab.addEventListener('click',e=>{
+         if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
+         e.preventDefault();select(i);
+         history.replaceState(history.state,'',location.pathname+location.search+'#'+panel.id);
+       });
+       tab.addEventListener('keydown',e=>{
+         const dest=({ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1} as Record<string,number>)[e.key];
+         if(dest===undefined && e.key!==' ')return;
+         e.preventDefault();
+         tabs[dest??i].focus();tabs[dest??i].click();
+       });
+     });
+     select(0);fromUrl();
+     addEventListener('hashchange',fromUrl);
+     addEventListener('load',fromUrl,{once:true});
+   }
+ </script>
 </Layout>
-
-<style>
-  .story {max-width:72rem; padding-bottom:1.5rem;}
-  .story section {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,2fr);
-    gap:clamp(2rem,5vw,5rem);
-    padding-block:clamp(2.25rem,4.25vw,4rem);
-  }
-  .story section + section {border-top:1px solid var(--line);}
-  h2 {font-size:clamp(1.65rem,2.6vw,2.15rem);}
-  .story p {font-size:clamp(1.06rem,1.4vw,1.16rem); color:var(--body); line-height:1.65;text-wrap:pretty;}
-  .story p + p {margin-top:1em;}
-  .story a {text-underline-offset:.18em;}
-  .story .textlink {margin-top:.65rem; min-height:2.75rem;}
-  @media(max-width:53rem){
-    .story {max-width:44rem;}
-    .story section {grid-template-columns:1fr;gap:1rem;}
-  }
-</style>

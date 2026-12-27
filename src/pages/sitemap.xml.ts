@@ -12,7 +12,7 @@ export const GET: APIRoute = ({ site }) => {
   const dates = new Map(papers.map(p => [p.href, p.date]));
   dates.set('/research', [latest.date, ...papers.map(p => p.date)].sort().at(-1)!);
   for (const entry of [latest.home, latest.supplement]) { paths.push(entry); dates.set(entry, latest.date); }
-  if (discussionOpen && showOrigins) paths.push('/t1d-origins/proposals');
+  if (discussionOpen && showOrigins) paths.push('/t1d-origins/proposals', '/start/ocp', '/start/feedback');
   paths.push(...papers.map(p => p.href));
   const urls = [...new Set(paths)].map((p) => `  <url><loc>${origin}${p}</loc><lastmod>${dates.get(p) ?? lastmod}</lastmod></url>`).join('\n');
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;

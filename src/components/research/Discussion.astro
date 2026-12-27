@@ -268,5 +268,16 @@ const orcid = import.meta.env.PUBLIC_ORCID_VERIFY === 'true';
 <script>
   import { startDiscussion } from '../../scripts/discussion/controller';
   const discussion = document.querySelector<HTMLElement>('#reader-discussion[data-paper]');
-  if (discussion) startDiscussion(discussion);
+  if (discussion) {
+    startDiscussion(discussion);
+    // A long article can still be laying out when the browser targets its comments.
+    if (location.pathname.startsWith('/research/') && location.hash === '#reader-discussion') {
+      const align = () => {
+        if (location.hash === '#reader-discussion' && discussion.getBoundingClientRect().top > innerHeight / 2)
+          discussion.scrollIntoView({block:'start',behavior:'instant'});
+      };
+      if (document.readyState === 'complete') align();
+      else window.addEventListener('load', align, {once:true});
+    }
+  }
 </script>

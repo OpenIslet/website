@@ -1,0 +1,159 @@
+---
+import ResearchChoice from '../../components/guide/ResearchChoice.astro';
+import Layout from '../../layouts/Layout.astro';
+import CopyBox from '../../components/CopyBox.astro';
+import { Image } from 'astro:assets';
+import artwork from '../../assets/origins/t1d-origins.png';
+import AssistantMark from '../../components/guide/AssistantMark.astro';
+import { clients, checkedOn } from '../../data/connect';
+import { discussionOpen, showOrigins, mcpEndpoint, longDate } from '../../data/site';
+export function getStaticPaths() {
+  return discussionOpen && showOrigins ? [{ params:{track:'ocp'} },{ params:{track:'feedback'} }] : [];
+}
+const feedback = Astro.params.track === 'feedback';
+const enabled = import.meta.env.PUBLIC_ORIGINS_MCP==='true';
+const prompt = 'Help me draft an Origins Candidate Proposal (OCP) for T1D Origins. Use get_origins_proposal_template. Ask about my idea first. Explain the proposed cause in plain English. Number the claims and cite evidence for and against each one. Flag gaps and reused data. Include a test and a result that would rule the idea out. Show me the draft. Ask before using prepare_origins_proposal to create a review link. Leave posting to me.';
+---
+<Layout title={feedback ? "Choose a research item" : "Start an OCP · T1D Origins"} description={feedback ? "Comment on a research paper or an existing T1D Origins candidate." : "Propose a testable explanation for the onset of type 1 diabetes. Draft it yourself or with an AI assistant, then review it before posting on GitHub."} current="start">
+  {feedback ? <ResearchChoice /> : (
+  <div class="ocp-start">
+    <header>
+      <div class="container banner">
+        <Image src={artwork} alt="" width={1100} format="webp" quality={85} loading="eager" />
+        <div>
+          <a href="/start" class="back">← All ways to contribute</a>
+          <p class="chapter">T1D Origins</p>
+          <h1>Propose a cause of T1D</h1>
+          <p class="intro">An Origins Candidate Proposal (OCP) explains what might start the immune attack on insulin-producing cells and how to test that idea.</p>
+          <div class="buttons">
+            <a class="btn" href="/t1d-origins#propose">Open the OCP form <span aria-hidden="true">→</span></a>
+            {enabled && <a class="assist" href="#connect">Draft with an AI assistant <span aria-hidden="true">↓</span></a>}
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="container guide-body">
+      <section aria-labelledby="write-title">
+        <h2 id="write-title">What to include</h2>
+        <ol class="stages">
+          <li><h3>Explain your idea</h3><p>Give it a title and a plain-English summary. Describe what happens in order, including where you’re unsure.</p></li>
+          <li><h3>Show the evidence</h3><p>Include the strongest findings for and against. Add one to four public links or DOIs.</p></li>
+          <li><h3>Describe a test</h3><p>What would you expect to see if your idea were right? What result would rule it out?</p></li>
+        </ol>
+      </section>
+      <section class="check" aria-labelledby="post-title">
+        <h2 id="post-title">How to post your proposal</h2>
+        <ol>
+          <li>Fill in all five fields, then choose <strong>Preview proposal</strong>. You can write and preview without an account.</li>
+          <li>Choose <strong>Continue with GitHub</strong>. If you’re signed in, you may see <strong>Allow posting with GitHub</strong>. Return to your preview and check the account.</li>
+          <li>To request an OCP number and review, tick <strong>Offer a copy to OpenIslet for review</strong> after signing in. Leaving it unticked keeps the post on GitHub only.</li>
+          <li>Choose <strong>Post publicly on GitHub</strong>. Your post is public immediately. A maintainer checks offered copies before they appear on the <a href="/t1d-origins/proposals">proposal board</a>.</li>
+        </ol>
+        <p>Keep personal medical information private. ORCID is optional. Listing a new candidate is a separate decision.</p>
+        <noscript><p>Turn on JavaScript to use the proposal form and sign in.</p></noscript>
+      </section>
+      {enabled && <section id="connect" tabindex="-1" aria-labelledby="connect-title">
+        <p class="chapter">T1D Origins · Optional</p>
+        <h2 id="connect-title">Draft an OCP with your AI assistant</h2>
+        <p>Already connected to OpenIslet? <a href="#ocp-prompt">Skip to the OCP prompt ↓</a></p>
+        <div class="setup">
+          <h3>1. Connect to OpenIslet</h3>
+          <p>Copy the address, then select your assistant for setup instructions. The same MCP connection works for both proposals.</p>
+          <CopyBox label="OpenIslet MCP address" text={mcpEndpoint} />
+          <div class="clients">
+            {clients.map((c) => (
+              <details name="ocp-client">
+                <summary><AssistantMark id={c.id} uid={'setup-'+c.id} />{c.label}</summary>
+                <div class="directions">
+                  <p>{c.blurb}</p>
+                  {c.caution && <p>{c.caution}</p>}
+                  <ol>{c.steps.map(s=><li>{s}</li>)}</ol>
+                  {c.oneClick && <a href={c.oneClick.href}>{c.oneClick.label}</a>}
+                  {c.snippets?.map(s=><CopyBox label={s.label} hint={s.hint} text={s.text} />)}
+                  {c.note && <p>{c.note}</p>}
+                  {c.guide && <a href={c.guide.href} target="_blank" rel="noopener">{c.guide.label} ↗</a>}
+                  {c.alt && <details>
+                    <summary>{c.alt.title}</summary>
+                    <ol>{c.alt.steps.map(s=><li>{s}</li>)}</ol>
+                    {c.alt.snippets?.map(s=><CopyBox label={s.label} hint={s.hint} text={s.text} />)}
+                    {c.alt.note && <p>{c.alt.note}</p>}
+                    {c.alt.guide && <a href={c.alt.guide.href} target="_blank" rel="noopener">{c.alt.guide.label} ↗</a>}
+                  </details>}
+                </div>
+              </details>
+            ))}
+          </div>
+          <small>Setup instructions last checked {longDate(checkedOn)}. If your assistant can’t connect, you can still use the <a href="/t1d-origins#propose">OCP form</a>.</small>
+        </div>
+        <section class="setup" id="ocp-prompt" tabindex="-1">
+          <h3>2. Start a new chat and paste this</h3>
+          <CopyBox label="OCP prompt" text={prompt} />
+        </section>
+        <section class="setup">
+          <h3>3. Review the draft yourself</h3>
+          <p>Anyone with the review link can read your draft for 30 minutes. Open it to check the prefilled form, then choose <strong>Preview proposal</strong>. Only you can post it.</p>
+          <p>If you started a draft in another tab, return there to keep writing. Check which draft you want before replacing anything.</p>
+          <a href="#post-title">See the GitHub posting steps ↑</a>
+        </section>
+      </section>}
+      <div class="foot">
+        <a class="btn btn--primary" href="/t1d-origins#propose">Open the OCP form →</a>
+        <a href="/t1d-origins#reader-discussion">Discuss an existing candidate →</a>
+        <a href="/start?guide=iip#iip-guide">Improve Islet-1 instead →</a>
+      </div>
+    </div>
+  </div>)}
+</Layout>
+<style>
+  .ocp-start {background:white;--sea:#076a5c;overflow-wrap:anywhere}
+  .container {max-width:69rem}
+  header {background:#051925;color:#fff;overflow:hidden}
+  .banner {position:relative;isolation:isolate;padding-block:1.2rem 2.1rem}
+  .banner :global(img) {position:absolute;width:48rem;max-width:none;height:auto;right:-1rem;top:50%;transform:translateY(-50%);opacity:.84;z-index:-1;mask-image:linear-gradient(90deg,transparent 49%,#000 65%)}
+  .back,.assist {color:#cbd8ff;min-height:2.75rem;display:inline-flex;align-items:center;text-underline-offset:.24rem;gap:.38rem;font-weight:500}
+  .chapter {color:#84e8d5;font:500 .95rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em;margin:1.15rem 0 .45rem}
+  h1 {font-size:clamp(2.05rem,3.55vw,3rem);letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+  .intro {max-width:38rem;font-size:1.15rem;margin-top:.75rem;line-height:1.5;color:#e0eaf1}
+  .buttons,.foot {display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.45rem;margin-top:1.35rem}
+  .buttons .btn {background:#82dfce;color:#082632;gap:.7rem}
+  .buttons .btn:hover {background:#b5f2e6}
+  .back:hover,.assist:hover {color:#fff}
+  .guide-body {padding-block:2.1rem 3.6rem}
+  h2 {font-size:clamp(1.5rem,2.3vw,1.9rem);letter-spacing:-.023em;line-height:1.18;margin-bottom:.9rem}
+  .stages {list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.85rem}
+  .stages li {border-top:2px solid #70bbad;padding-top:1rem;margin:0}
+  h3 {font-size:1.16rem;font-weight:600;line-height:1.3;color:var(--ink)}
+  .guide-body p,.guide-body li {color:var(--body);line-height:1.55;font-size:1.05rem}
+  h3+p {margin-top:.45rem}
+  .check {padding:1.65rem clamp(1rem,2.9vw,2rem);background:#edf6f5;margin-block:2rem;border-radius:.8rem}
+  .check ol,.directions ol {padding-left:1.25rem;margin:.8rem 0}
+  li+li {margin-top:.62rem}
+  .check li::marker,.directions li::marker {font-weight:600;color:var(--sea)}
+  .check strong {color:var(--ink)}
+  .check p {font-size:.97rem;color:#3f5b60}
+  #connect,#ocp-prompt,#post-title {scroll-margin-top:6.5rem}
+  #connect {max-width:50rem;margin:2.65rem 0}
+  #connect .chapter {color:var(--sea)}
+  .setup {margin-top:1.7rem}
+  .setup h3 {font-size:1.3rem}
+  .setup :global(.copybox) {margin-block:.8rem 1rem}
+  .setup p {margin-bottom:.8rem}
+  .clients {margin:1rem 0 .65rem;border-top:1px solid var(--line-strong)}
+  .clients>details {border-bottom:1px solid var(--line-strong)}
+  summary {padding:.82rem 0;color:var(--accent-dk);font-weight:600;cursor:pointer;min-height:2.9rem}
+  summary :global(.amark) {width:1.25rem;height:1.25rem;margin-inline:.4rem .6rem;vertical-align:middle}
+  .directions {padding:.35rem .25rem 1.3rem}
+  small {font-size:.96rem;color:var(--muted)}
+  .foot {padding-top:1.35rem;border-top:1px solid var(--line);font-weight:500}
+  .foot a {min-height:2.75rem;display:inline-flex;align-items:center}
+  @media(max-width:63rem){.banner :global(img){right:-7rem;opacity:.32}}
+  @media(max-width:45rem){
+    .banner {padding-block:.65rem 1.45rem}
+    .intro {font-size:1.04rem}
+    .banner :global(img) {opacity:.16;right:-9rem}
+    .guide-body {padding-block:1.55rem 2.35rem}
+    .stages {grid-template-columns:1fr;gap:.95rem}
+    .stages li {padding-top:.7rem}
+    .check {margin:1.3rem 0}
+  }
+</style>

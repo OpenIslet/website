@@ -399,3 +399,6 @@
 .rd-additions code {display:block;font-size:.94em;white-space:pre-wrap}
 #rd-author-warning:focus {outline:2px solid var(--ink);outline-offset:2px}
 #rd-author-error a {color:inherit}
+
+/* Skip the long scroll through a full paper on direct links to its discussion. */
+html:has(#reader-discussion:target) { scroll-behavior:auto; }

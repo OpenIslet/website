@@ -520,6 +520,11 @@ export function startProposals(dialog:HTMLDialogElement) {
     notice('Posting as @'+reviewedLogin+'. Sharing is off. Check your text and choices before posting.');
     get('account').focus();
   };
+  get('jump').onclick=()=>{
+    const target=get('permission');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  };
   login.onclick=()=>signIn('login');
   if (orcid) verify.onclick=()=>signIn('orcid');
   checked.onchange=()=>{

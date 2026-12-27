@@ -61,7 +61,7 @@ function browser(blocked=false,{origin=api,connector=api,authUrl}={}) {
 const sha256=text=>createHash('sha256').update(text).digest('hex');
 const resume='openislet.discussion.return';
 const draftKey='openislet.discussion.draft.example';
-const cases=[[paper,'preview'],[portal,'preview'],[board,'profile'],[board+'/','mine']];
+const cases=[[paper,'preview'],['/research/origins-001','preview'],['/research/origins-001/v2','preview'],['/research/origins-001/v2/','preview'],[portal,'preview'],[board,'profile'],[board+'/','mine']];
 
 const staging='https://staging.openislet.org';
 const stagingApi='https://mcp-staging.openislet.org';

@@ -1,0 +1,92 @@
+---
+interface Props {plate: 'human-islet' | 'insulin-release' | 'recognition' | 'protection'}
+const {plate}=Astro.props;
+const hero=plate==='human-islet';
+const alt={
+  'human-islet':'A pancreatic islet. A small blood vessel runs between the cells. A teal immune T cell touches one of the blue beta cells at the edge.',
+  'insulin-release':'Glucose reaches a beta cell from the blood. The cell releases insulin from stored granules into the bloodstream.',
+  'recognition':'A T cell receptor meets a small protein fragment held on the beta cell’s surface. The contact is enlarged.',
+  'protection':'A proposed barrier around replacement cells separates them from a T cell. Oxygen must still get in and insulin must get out.'
+};
+---
+<div class:list={['plate',{hero}]}>
+  <img src={'/problem/'+plate+'.webp'} alt={alt[plate]} width="720" height="500"
+       loading={hero||plate==='insulin-release'?'eager':'lazy'} fetchpriority={hero?'high':'low'} />
+  <svg viewBox="0 0 720 500" role="presentation" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    {plate==='human-islet' && <>
+      <g class="blue">
+        <text x="15" y="84">Beta cell</text>
+        <path d="M16 99H147L226 179" /><circle cx="226" cy="179" r="5"/>
+      </g>
+      <g class="sea">
+        <text x="699" y="44" text-anchor="end">T cell</text>
+        <path d="M698 57H615L568 110" /><circle cx="568" cy="110" r="5"/>
+      </g>
+      <g class="red">
+        <text x="15" y="478">Blood vessel</text>
+        <path d="M16 441H108L90 337" /><circle cx="90" cy="337" r="5"/>
+      </g>
+      <g>
+        <text x="694" y="477" text-anchor="end">Islet</text>
+        <path d="M693 440H569L475 377" />
+        <path d="M419 425Q482 392 521 335"/>
+      </g>
+    </>}
+    {plate==='insulin-release' && <>
+      <g class="red"><text x="35" y="38">Blood vessel</text><path d="M245 30H287L309 97"/><circle cx="309" cy="97" r="5"/></g>
+      <g class="gold"><text x="229" y="189" text-anchor="end">Glucose</text>
+        <path d="M266 141V214M257 203L266 214L275 203" class="arrow"/></g>
+      <g class="blue">
+        <text x="508" y="192">Insulin</text>
+
+        <path d="M454 185L481 141M470 144L481 141L484 153" class="arrow"/>
+        <text x="30" y="419">Beta cell</text><path d="M30 433H172L254 365"/><circle cx="254" cy="365" r="5"/>
+      </g>
+      <g><text x="685" y="451" text-anchor="end">Nucleus</text><path d="M685 414H532L373 320"/><circle cx="373" cy="320" r="5"/></g>
+    </>}
+    {plate==='recognition' && <>
+      <g class="blue"><text x="40" y="64">Beta cell</text><path d="M41 79H157L190 161"/><circle cx="190" cy="161" r="5"/></g>
+      <g class="sea"><text x="680" y="64" text-anchor="end">T cell</text><path d="M680 79H569L528 172"/><circle cx="528" cy="172" r="5"/>
+        <text x="682" y="476" text-anchor="end">T cell receptor</text><path d="M681 434H434L378 311"/><circle cx="378" cy="311" r="5"/></g>
+      <g class="gold">
+        <text x="32" y="476">Protein fragment</text>
+        <path d="M32 434H288L348 315" /><circle cx="348" cy="315" r="5"/>
+      </g>
+    </>}
+    {plate==='protection' && <>
+      <g class="sea"><text x="188" y="43">T cell</text><path d="M187 55H242L242 99"/><circle cx="242" cy="99" r="5"/>
+        <text x="139" y="199">Oxygen</text>
+        <path class="arrow" d="M140 211H252M242 202L252 211L242 220"/>
+      </g>
+      <g class="blue">
+        <text x="137" y="376">Insulin</text>
+        <path d="M287 337H156M167 328L156 337L167 346" class="arrow"/>
+        <text x="688" y="477" text-anchor="end">New cells</text>
+        <path d="M688 436H597L515 340"/><circle cx="515" cy="340" r="5"/>
+      </g>
+      <g><text x="688" y="50" text-anchor="end">Barrier</text><path d="M688 64H583L529 122"/><circle cx="529" cy="122" r="5"/></g>
+    </>}
+  </svg>
+</div>
+<style>
+  .plate {width:100%;position:relative;aspect-ratio:720/500;container-type:inline-size;--ink-plate:#253f54}
+  img,svg {display:block;width:100%;height:auto}
+  svg {position:absolute;inset:0;overflow:visible}
+  .blue {--ink-plate:#223997}
+  .sea {--ink-plate:#005766}
+  .red {--ink-plate:#8a3941}
+  .gold {--ink-plate:#874201}
+  path {stroke:var(--ink-plate);stroke-width:1.95;paint-order:stroke}
+  .arrow {stroke-width:3.6}
+  circle,text {fill:var(--ink-plate);stroke:#fff;stroke-width:2.4}
+  text {font:600 23px var(--sans);letter-spacing:-.013em;paint-order:stroke;stroke-width:7}
+  @container (max-width: 540px) {
+    text {font-size:27px}
+    path {stroke-width:2.65}
+    .arrow {stroke-width:4.5}
+  }
+  @container (max-width: 410px) {
+    text {font-size:31px}
+    path {stroke-width:3}
+  }
+</style>

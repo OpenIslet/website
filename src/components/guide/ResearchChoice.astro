@@ -1,0 +1,78 @@
+---
+import { papers } from '../../data/research';
+import { latest } from '../../data/origins-papers/series';
+import { candidates } from '../../data/origins';
+import { longDate } from '../../data/site';
+const articles = [
+  {id:'ORIGINS-001 · '+latest.version, href:latest.home, title:latest.title,date:latest.date},
+  ...papers.map(({id,href,title,date})=>({id,href,title,date}))
+];
+---
+<div class="feedback">
+  <div class="container">
+    <a href="/start">← All ways to contribute</a>
+    <h1>Choose a research item</h1>
+    <p class="lead">Share a finding, suggest a check or ask a question. Choose a paper or a candidate to see its comments, then select <strong>Start a thread</strong> or reply.</p>
+    <section aria-labelledby="papers-title">
+      <div class="head">
+        <h2 id="papers-title">Research papers</h2>
+        <a href="#candidates-title">Candidates ↓</a>
+      </div>
+      <ul>
+        {articles.map(p=><li>
+          <a class="item" href={p.href+'#reader-discussion'}>
+            <span class="tag">{p.id}<time datetime={p.date}>{longDate(p.date)}</time></span>
+            <span class="name">{p.title}</span>
+            <span class="action">Read or comment <span aria-hidden="true">→</span></span>
+          </a>
+        </li>)}
+      </ul>
+    </section>
+    <section aria-labelledby="candidates-title">
+      <h2 id="candidates-title">T1D Origins candidates</h2>
+      <ul>
+        {candidates.map(c=><li>
+          <a class="item" href="/t1d-origins#reader-discussion">
+            <span class="tag">{c.id}</span>
+            <span class="name">{c.id==='ORIGINS-001'? 'Could a cell’s response to a virus change the insulin message?' : c.title}</span>
+            <span class="action">Read or comment <span aria-hidden="true">→</span></span>
+          </a>
+        </li>)}
+      </ul>
+      <p class="shared">The ORIGINS-001 candidate, its {latest.version} paper and OI-RES-003 share one discussion. Mention the paper or evidence step you mean.</p>
+    </section>
+    <p class="notice"><strong>Before posting</strong> &nbsp; You can read without signing in. Posts are public on GitHub immediately. OpenIslet reviews comments before showing them here. Keep personal medical information private.</p>
+    <a href="/start/ocp">Have a different explanation for T1D? Propose a candidate →</a>
+  </div>
+</div>
+<style>
+.feedback {background:white;padding-block:1.1rem 2.6rem}
+.container {max-width:72rem}
+a {display:inline-flex;align-items:center;min-height:2.75rem;font-weight:500;text-underline-offset:.22em}
+h1 {font-size:clamp(2rem,4vw,3.1rem);letter-spacing:-.03em;margin:.7rem 0}
+.lead {color:var(--body);max-width:72ch;font-size:1.15rem}
+h2 {font-size:1.47rem;margin:1.95rem 0 .68rem;scroll-margin-top:6rem}
+.head {display:flex;align-items:center;gap:0 1rem;flex-wrap:wrap;justify-content:space-between;margin:1.45rem 0 .58rem}
+.head h2 {margin:0}
+.head a{font-size:.96rem}
+ul {list-style:none;padding:0;border-top:2px solid var(--ink-2)}
+li {border-bottom:1px solid var(--line-strong)}
+.item {display:grid;grid-template-columns:11.7rem 1fr auto;width:100%;padding:.86rem .55rem;gap:1.2rem;text-decoration:none}
+.item:hover,.item:focus-visible {background:var(--paper)}
+.tag {font:500 .94rem/1.45 var(--mono);color:var(--accent-dk)}
+time {display:block;font:400 .95rem/1.5 var(--sans);color:var(--muted)}
+.name {color:var(--ink);font-size:1.16rem;font-weight:600;line-height:1.35;text-wrap:pretty}
+.action {font-weight:600}
+.item:hover .action {text-decoration:underline}
+.notice,.shared {color:var(--body);font-size:1rem;margin-top:.7rem}
+.notice {padding:.95rem 1.15rem;background:var(--paper);margin:1.5rem 0 .25rem}
+@media(max-width:47rem){
+  .item {grid-template-columns:1fr;gap:.35rem;padding:.85rem .15rem}
+  .tag {display:flex;align-items:baseline;gap:.25rem 1rem;flex-wrap:wrap}
+  time {font-size:.9rem}
+  .lead {font-size:1.04rem}
+  .head {margin-top:1.1rem}
+  .head h2 {font-size:1.22rem}
+  .head a {font-size:.9rem}
+}
+</style>

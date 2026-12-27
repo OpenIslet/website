@@ -85,7 +85,9 @@ function takeOrigin(state:string) {
   if (!current(grant?.until,Date.now()) || typeof grant.binding!=='string' ||
       !/^[a-f0-9]{64}$/.test(grant.binding) || typeof grant.path!=='string') throw new Error(storageFailure);
   const origins=/^\/t1d-origins(?:\/proposals)?\/?$/.test(grant.path);
-  if (!origins && !/^\/research\/[a-z0-9-]+\/?$/.test(grant.path)) throw new Error(storageFailure);
+  // The published v2 edition has an extra path segment. Keep other return paths unchanged.
+  const edition = /^\/research\/origins-001\/v2\/?$/.test(grant.path);
+  if (!origins && !edition && !/^\/research\/[a-z0-9-]+\/?$/.test(grant.path)) throw new Error(storageFailure);
   if (raw!==null && (!tab || tab.until!==grant.until ||
       !['preview','profile','mine','proposal','posting'].includes(tab.view) || (tab.view==='proposal' && !origins)))
     throw new Error(storageFailure);

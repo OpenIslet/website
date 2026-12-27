@@ -1,0 +1,106 @@
+---
+import Plate from './Plate.astro';
+import { showOrigins } from '../../data/site';
+// Same order as RouteExplorer. These are design requirements, not the five laboratory tests.
+const hurdles = [
+  { name:'Control blood sugar', art:'sugar',
+    alt:'A beta cell senses glucose, shown in gold, and releases insulin, shown in blue, into a blood vessel.',
+    text:'New cells need to release insulin as blood sugar rises and slow down quickly as it falls. Too much insulin can drive blood sugar dangerously low.' },
+  { name:'Avoid donor rejection', art:'rejection',
+    alt:'Antibodies bind to unfamiliar markers on a donor cell. This is one way a transplant can be rejected.',
+    text:'The body can recognise donor cells as foreign. Anti-rejection drugs help, but taking them for life increases the risk of serious infection.' },
+  { name:'Survive the original immune attack', art:'autoimmunity',
+    alt:'A T cell recognises a protein fragment on a beta cell, even if the cell is genetically matched.',
+    text:'Immune cells may recognise the replacement cells simply because they are beta cells. Even a perfect donor match can leave them at risk.' },
+  { name:'Get enough oxygen', art:'oxygen',
+    alt:'Oxygen travels from a blood vessel to replacement cells. The cells furthest from the vessel are hardest to reach.',
+    text:'New blood vessels take time to grow. Cells deep inside a transplant can run short of oxygen and die before a blood supply reaches them.' }
+];
+---
+<div class="questions container">
+  <section aria-labelledby="causes-title" id="causes">
+    <p class="kicker">T1D Origins</p>
+    <h2 id="causes-title">Why these cells?</h2>
+    <figure>
+      <Plate plate="human-islet" />
+      <figcaption>An islet is a cluster of cells in the pancreas. Other cells in the same islet can survive as beta cells are lost. <a href="https://pubmed.ncbi.nlm.nih.gov/25605478/">Human tissue study ↗</a></figcaption>
+    </figure>
+    <dl>
+      <div><dt>What starts the attack?</dt> <dd>Genes affect risk, yet even identical twins can have different outcomes.</dd></div>
+      <div><dt>What do immune cells recognise?</dt> <dd>A T cell can recognise a tiny protein fragment on a beta cell. Which fragments matter first?</dd></div>
+      <div><dt>What keeps it going?</dt> <dd>The first trigger may be long gone. The immune system can still remember the target.</dd></div>
+    </dl>
+    <p class="review">Review · <a href="https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2025.1734431/full" title="The perfect storm — how genetic predisposition and viral triggers may interact in type 1 diabetes">Veronese-Paniagua &amp; Millman, 2025 ↗</a></p>
+    <a class="next" href={showOrigins ? '/t1d-origins' : '#origins'}>{showOrigins ? 'Explore T1D Origins →' : 'See how the disease develops ↓'}</a>
+  </section>
+  <section aria-labelledby="hurdles-title" id="hurdles">
+    <p class="kicker">Islet-1</p>
+    <h2 id="hurdles-title">Four hurdles for replacement cells</h2>
+    <ol role="list">
+      {hurdles.map((h,i)=><li id={'hurdle-'+(i+1)}>
+        <img src={'/problem/'+h.art+'.webp'} width="240" height="160" alt={h.alt} />
+        <div>
+          <h3><span aria-hidden="true">0{i+1}</span>{h.name}</h3>
+          <p>{h.text}</p>
+        </div>
+      </li>)}
+    </ol>
+    <a class="next" href="#aim">How the hurdles shape Islet-1 ↓</a>
+  </section>
+</div>
+<style>
+  .questions {display:grid;grid-template-columns:minmax(0, .91fr) minmax(0,1.09fr);padding-block:clamp(1.75rem,3vw,2.7rem) 2rem;--space:clamp(1.6rem,3.65vw,3.4rem)}
+  .questions section{display:flex;flex-direction:column;min-width:0}
+  #causes{padding-right:var(--space)}
+  #hurdles{padding-left:var(--space);border-left:1px solid var(--line)}
+  #causes .kicker{color:var(--sea)}
+  section .kicker{font-size:1rem;letter-spacing:.055em}
+  .questions h2{font-size:clamp(1.6rem,2.36vw,2.2rem);margin:.52rem 0 .9rem;line-height:1.18}
+  figure{max-width:31rem;margin:0 auto .93rem}
+  figure> :global(.plate){width:min(100%,24rem);margin:0 auto .5rem}
+  figcaption{font-size:1rem;color:var(--body);text-wrap:pretty}
+  figcaption a{white-space:nowrap}
+  dl{font-size:1.05rem;line-height:1.42;margin:0 0 .9rem;padding:0;border-top:1px solid var(--line)}
+  dl div{margin:.69rem 0 0}
+  dd,dt{display:inline;margin:0}
+  dd{color:var(--body)}
+  dt{font-weight:600}
+  ol{display:grid;grid-template-rows:repeat(4,auto);flex:1;margin:.36rem 0 .9rem;list-style:none;padding:0}
+  li{display:grid;grid-template-columns:clamp(6.6rem,9.75vw,9rem) 1fr;align-items:center;gap:clamp(.9rem,1.55vw,1.48rem);padding:1rem 0;border-top:1px solid var(--line);scroll-margin-top:5.5rem}
+  li:last-child{border-bottom:1px solid var(--line)}
+  img{width:100%;height:auto}
+  .questions h3{display:flex;align-items:baseline;gap:.66rem;font-size:clamp(1.18rem,1.5vw,1.38rem);letter-spacing:-.013em;line-height:1.23;text-wrap:pretty}
+  h3 span{font:500 .89em var(--mono);color:var(--accent-dk)}
+  li p{font-size:1.06rem;line-height:1.4;margin-top:.38rem}
+  .questions .review{font-size:.97rem;color:var(--muted);line-height:1.42;margin-bottom:.62rem}
+  .questions a.next{display:flex;align-items:center;align-self:flex-start;min-height:2.75rem;margin-top:auto;font-size:1.07rem;font-weight:600;text-underline-offset:.25rem}
+  @media(max-width:68rem){
+    .questions{--space:1.65rem;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+    li{grid-template-columns:6rem 1fr;gap:.8rem}
+    dl,li p,figcaption{font-size:1rem}
+    .questions a.next{font-size:1rem}
+    .questions h3{gap:.5rem}
+  }
+  @media(max-width:54rem){
+    .questions{display:block;max-width:38rem;padding-block:1.62rem .95rem}
+    #causes{padding-right:0}
+    #hurdles{padding-left:0;border-left:none;border-top:1px solid var(--line-strong);margin-top:1.25rem;padding-top:1.6rem}
+    .questions h2{font-size:1.85rem;margin:.35rem 0 .86rem}
+    .questions .kicker{font-size:.91rem}
+    figure{margin:0 0 1rem;max-width:none}
+    figure> :global(.plate){width:min(100%,21rem)}
+    dl{margin:0 0 .64rem}
+    dl div{margin-top:.8rem}
+    ol{margin:.3rem 0 .5rem}
+    li{grid-template-columns:min(24vw,8rem) 1fr;gap:1rem;padding:1.1rem 0}
+    .questions h3{font-size:1.2rem}
+    li p{line-height:1.45}
+  }
+  @media(max-width:30rem){
+    li,li>div{display:block}
+    img{float:right;width:min(29%,6.2rem);margin:.12rem 0 .4rem .8rem}
+    li{display:flow-root}
+    .questions h3{display:block}
+    h3 span{margin-right:.5rem}
+  }
+</style>

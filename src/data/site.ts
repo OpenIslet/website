@@ -66,11 +66,11 @@ export const showOrigins = !indexable || !originsPreview;
 export const menuSections = [
   { title: 'The project', icon: 'dawn', links: [
     { href: '/about', label: 'About', hint: 'Why OpenIslet started' },
-    { href: '/problem', label: 'The problem', hint: 'The biology and the patents' },
+    { href: '/problem', label: 'The problem', hint: 'What starts the attack and what a cure needs' },
     { href: '/just-diagnosed', label: 'Just diagnosed?', hint: 'What helped one family' },
   ] },
   { title: 'The science', icon: 'cell', links: [
-    { href: '/blueprint', label: 'Blueprint', hint: 'Explore the Islet-1 designs' },
+    { href: '/blueprint', label: 'Islet-1', hint: 'Explore the replacement cell blueprint' },
     { href: '/checks', label: 'Checks', hint: 'Check-0 pre-lab testing' },
     { href: '/therapeutics', label: 'Therapeutics', hint: 'Proposed protein tools' },
     ...(showOrigins ? [{ href: '/t1d-origins', label: 'T1D Origins', hint: 'What could trigger type 1 diabetes?' }] : []),
@@ -80,12 +80,12 @@ export const menuSections = [
     { href: '/ceg', label: 'Evidence graph', hint: 'See how studies fit together' },
     { href: '/ceg/library.html', label: 'Research library', hint: 'Find papers and their sources' },
     { href: '/idea-graveyard', label: 'Idea Graveyard', hint: 'Ideas ruled out or flagged as risky' },
-    { href: '/contributions', label: 'Contributions', hint: 'Who changed what and why' },
+    { href: '/contributions', label: 'Contributions', hint: 'Contributors, proposals and research credit' },
   ] },
   { title: 'Next steps', icon: 'route', links: [
     { href: '/roadmap', label: 'Roadmap', hint: 'Steps towards a first human trial' },
     { href: '/future', label: 'The future', hint: 'Where we could save time' },
-    { href: startHref, label: 'Start here', hint: 'Help improve a design' },
+    { href: startHref, label: 'Start here', hint: 'Choose how to contribute' },
   ] },
 ];
 

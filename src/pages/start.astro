@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { pack } from './openislet-starter-pack.md.ts';
 import { stamp } from '../data/projectFacts';
 import Layout from '../layouts/Layout.astro';
+import StartChoice from '../components/guide/StartChoice.astro';
+import { discussionOpen, showOrigins } from '../data/site';
 import CellField from '../components/CellField.astro';
 import CopyBox from '../components/CopyBox.astro';
 import Mock from '../components/guide/Mock.astro';
@@ -109,15 +111,37 @@ const tools: [string, string, string][] = [
 
 <Layout
   title="Start here"
-  description="A step-by-step guide to helping: give your AI the blueprint, explore it, save your idea as an Islet Improvement Proposal (IIP), get a blind second opinion, submit it and get credit."
+  description={showOrigins && discussionOpen ? "Improve the Islet-1 blueprint, propose an explanation for type 1 diabetes, or discuss a paper or candidate." : "How to write and submit an Islet Improvement Proposal."}
   current="start"
   share="start"
 >
+  {showOrigins && discussionOpen && <StartChoice />}
+  <div id="iip-guide" tabindex="-1">
+  <script is:inline>
+    // Decide before the guide paints. Existing step, reference, paste, lab and MCP links skip the choice.
+    (() => {
+      const choice = document.getElementById('start-choice');
+      if (!choice) return;
+      const guide = document.getElementById('iip-guide');
+      const pick = () => {
+        const q = new URLSearchParams(location.search);
+        const anchor = location.hash.slice(1);
+        const iip = q.get('guide') === 'iip' || ['paste','mcp'].includes(q.get('route')) ||
+          ['ai','lab'].includes(q.get('path')) || /^(iip-guide|step-[1-6](-title)?|reference|ready-prompts|what-is-mcp(-h)?|s4-draft)$/.test(anchor);
+        choice.hidden = iip;
+        guide.hidden = !iip;
+      };
+      pick();
+      addEventListener('hashchange',pick);
+      addEventListener('popstate',pick);
+      addEventListener('pageshow',pick);
+    })();
+  </script>
   <header class="top on-dark">
     <div class="top__bg" aria-hidden="true"><CellField seed={5} count={44} /></div>
     <div class="container top__inner">
       <div class="brief">
-      <p class="top__eyebrow">Start here</p>
+      {showOrigins && discussionOpen ? <a class="top__eyebrow" href="/start">← All ways to contribute</a> : <p class="top__eyebrow">Start here</p>}
       <h1 tabindex="-1">Help improve the blueprint in six steps</h1>
       <p class="top__lead">Your AI assistant guides you through the blueprint, a proposed change and a second opinion. Each step shows what to copy and paste. You can pause and come back later.</p>
       <p class="resume" id="resume" hidden><span class="resume__k" id="resume-k">Your place</span> <a id="resume-link" href="#step-1">Continue with step 1</a> <button type="button" class="resume__reset" id="resume-reset">Start again</button></p>
@@ -208,7 +232,7 @@ const tools: [string, string, string][] = [
         leadPaste="The starter pack summarises the blueprint and links to the full sources. Your AI reads it, then leads you through helping, so you don’t need any science."
       >
         <div class="routeblock" data-route-only="mcp">
-        {import.meta.env.PUBLIC_ORIGINS_MCP==='true' && <p>Working on <a href="/t1d-origins#propose">T1D Origins</a>? Use this same connection. Once connected, ask your assistant for the Origins Candidate Proposal template. You’ll review the draft and decide whether to publish it.</p>}
+        {showOrigins && discussionOpen && import.meta.env.PUBLIC_ORIGINS_MCP==='true' && <p>Working on T1D Origins? The connection is the same. <a href="/start/ocp#connect">Switch to the OCP instructions and prompt →</a></p>}
         <details class="help-details" id="what-is-mcp">
           <summary id="what-is-mcp-h">What is MCP?</summary>
           <div class="whatsmcp">
@@ -876,6 +900,7 @@ const tools: [string, string, string][] = [
       </section>
     </div>
   </div>
+  </div>
 </Layout>
 
 <script>
@@ -893,9 +918,10 @@ const tools: [string, string, string][] = [
     document.querySelectorAll<HTMLDetailsElement>('.cpanel__screens').forEach((panel) => (panel.open = false));
   }
 
-  // Keep only the two public choices when a reader changes their guide.
+  // Keep the IIP route and the two public choices when a reader changes their guide.
   function saveChoices() {
     const choices = new URLSearchParams();
+    if (document.getElementById('start-choice')) choices.set('guide', 'iip');
     if (guide?.dataset.route === 'mcp') choices.set('route', 'mcp');
     if (guide?.dataset.path === 'lab') choices.set('path', 'lab');
     const query = choices.toString();
@@ -937,7 +963,7 @@ const tools: [string, string, string][] = [
   const retryPack = 'Could not verify the starter pack for this page. Refresh the page and try again.';
   const packIsFresh = () => Date.now() - loadedAt < 300_000;
   function loadPack(): Promise<void> {
-    if (packText && packIsFresh()) return Promise.resolve();
+    if (document.getElementById('iip-guide')?.hidden || (packText && packIsFresh())) return Promise.resolve();
     packText = null;
     packLoading ??= fetch(packButtons[0]?.dataset.href ?? '/openislet-starter-pack.md', { cache: 'no-store' })
       .then(response => verifiedPack(response, packButtons[0]?.dataset.packSha256))
@@ -1096,7 +1122,7 @@ const tools: [string, string, string][] = [
     save([]);
     paint();
     // the button has just gone, so put the keyboard back at the top of the page
-    document.querySelector<HTMLElement>('h1')?.focus();
+    document.querySelector<HTMLElement>('#iip-guide h1')?.focus();
   });
   paint();
   // The first step has a different name on each route, so the link to it is painted again when the route changes.
@@ -1158,6 +1184,8 @@ const tools: [string, string, string][] = [
 </script>
 
 <style>
+  #iip-guide {scroll-margin-top:5.5rem}
+  .top a.top__eyebrow {color:#c9d3ff;display:inline-flex;align-items:center;min-height:2.75rem}
   .top {
     position: relative;
     isolation: isolate;

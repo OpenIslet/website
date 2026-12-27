@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { release, heroPhoto, repo, startHref, social, contact, showOrigins } from '../data/site';
+import { release, heroPhoto, repo, startHref, social, contact, showOrigins, discussionOpen } from '../data/site';
 ---
 
 <footer class="footer on-dark">
@@ -30,7 +30,7 @@ import { release, heroPhoto, repo, startHref, social, contact, showOrigins } fro
         </div>
         <div>
           <h2>Research</h2>
-          <a href="/blueprint">Blueprint</a>
+          <a href="/blueprint">Islet-1</a>
           <a href="/checks">Check-0</a>
           <a href="/therapeutics">Therapeutics</a>
           <a href="/research">Research papers</a>
@@ -49,6 +49,8 @@ import { release, heroPhoto, repo, startHref, social, contact, showOrigins } fro
           <h2>Get involved</h2>
           <a href={startHref}>Start here</a>
           <a href="/submit">Submit an IIP</a>
+          {showOrigins && discussionOpen && <a href="/t1d-origins#propose">Submit an OCP</a>}
+          {showOrigins && discussionOpen && <a href="/start/feedback">Comment on research</a>}
           <a href={repo.url} rel="noopener">GitHub</a>
           <a href={contact.href}>Contact</a>
         </div>
