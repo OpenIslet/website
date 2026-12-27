@@ -1,7 +1,7 @@
 <section id="origins" aria-labelledby="onset-title">
   <div class="container">
     <h2 id="onset-title">The attack can begin long before symptoms</h2>
-    <p class="lead">If an infection helps trigger the attack in some people, it could be over by the time a blood test shows signs of autoimmunity. A treatment aimed at the trigger might then come too late.</p>
+    <p class="lead">If an infection helps trigger the attack in some people, it may have cleared by the time the first immune markers appear. Treatment aimed at the trigger could then come too late. The timing varies from person to person.</p>
     <ol aria-label="One possible course of type 1 diabetes. The time between stages varies.">
       <li>
         <svg viewBox="0 0 90 60" fill="none" aria-hidden="true">
@@ -23,8 +23,8 @@
           )}
         </svg>
         <p class="label">Stage 1</p>
-        <h3>Immune signs appear</h3>
-        <p>Blood tests find two or more markers of the attack, called islet autoantibodies. Glucose is still normal.</p>
+        <h3>Glucose is still normal</h3>
+        <p>Blood tests can show signs of an immune attack without revealing what triggered it.</p>
       </li>
       {[2,3].map(stage=>
         <li>
@@ -39,8 +39,10 @@
         </li>
       )}
     </ol>
-    <div class="note"><p>Timing varies. The markers show how far the disease has progressed, but can’t identify the trigger.</p>
-      <span><a href="https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes">Risk factors ↗</a> &nbsp; <a href="https://pubmed.ncbi.nlm.nih.gov/26404926/">Disease stages ↗</a></span></div>
+    <div class="note">
+      <a href="https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes">Risk factors ↗</a>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/26404926/">Disease stages ↗</a>
+    </div>
   </div>
 </section>
 <style>
@@ -59,7 +61,7 @@
   li:first-child .label{color:var(--sea)}
   section li h3{font-size:1.26rem;letter-spacing:-.015em;line-height:1.3;min-height:1.3em}
   li h3+p{font-size:1rem;margin-top:.48rem}
-  .note{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1rem;justify-content:space-between;border-top:1px solid var(--line);padding-top:.85rem;font-size:1rem}
+  .note{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1rem;border-top:1px solid var(--line);padding-top:.85rem;font-size:1rem}
   .note a{min-height:2.75rem;display:inline-flex;align-items:center}
   @media(max-width:62rem){
     ol{grid-template-columns:1fr;gap:0;margin:1.5rem 0 .6rem}
@@ -70,7 +72,6 @@
     li::after{top:.22rem}
     li .label{margin:0 0 .2rem}
     li h3+p{margin-top:.25rem}
-    .note{display:block}
   }
   @media(max-width:31rem){li{padding-left:5rem}li svg{left:1.15rem;width:3rem}section li h3{font-size:1.09rem}}
 </style>

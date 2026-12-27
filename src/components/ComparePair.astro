@@ -1,0 +1,69 @@
+---
+import { openNotes, referenceNotes } from '../data/designNotes';
+interface Props {reference?:boolean}
+const {reference=false} = Astro.props;
+const records=reference?referenceNotes:openNotes;
+const keys=Object.keys(records);
+const chapters=reference?'designs':'open-designs';
+---
+<section class="pair" aria-labelledby="pair-title" data-pair data-chapter={chapters} hidden>
+  <h2 id="pair-title">Where would the cells come from?</h2>
+  <div class="pair__choices">
+    {[0,1].map(i=>(
+      <div class="pair__design">
+        <select aria-label={i===0?'First design to compare':'Second design to compare'}>
+          {keys.map((id,j)=><option value={id} selected={i===j}>{records[id].name}</option>)}
+        </select>
+        {keys.map((id,j)=>(
+          <figure data-choice={id} hidden={i!==j}>
+            <img src={'/blueprint-art/'+records[id].origin+'.webp'} alt="" width="720" height="360" />
+            <figcaption>{records[id].source}</figcaption>
+          </figure>
+        ))}
+      </div>
+    ))}
+  </div>
+  {([['Aim','aim'],['Open question','question'],['How it’s used','scope']] as const).map(([label,key])=>(
+    <div class="pair__row"><h3>{label}</h3>
+      {[0,1].map(i=><div>{keys.map((id,j)=><p data-choice={id} hidden={i!==j}>{records[id][key]}</p>)}</div>)}
+    </div>
+  ))}
+  <div class="pair__row"><h3>Read more</h3>
+    {[0,1].map(i=><div>
+      {keys.map((id,j)=><span data-choice={id} hidden={i!==j}>
+        <a href={'?design='+id+'#drawing'} aria-label={'Drawing for '+records[id].name}>Drawing</a>
+        <a href={'?design='+id+'#'+records[id].spec} aria-label={'Specification for '+records[id].name}>Specification</a>
+      </span>)}
+    </div>)}
+  </div>
+  <p class="pair__question"><strong>Both designs still need lab tests.</strong> Can the cells release insulin when needed and stop in time?</p>
+  <div role="status" class="sr-only" data-announcement></div>
+</section>
+
+<style>
+  .pair {max-width:68rem;margin:0 auto 1.7rem;}
+  h2 {font-size:clamp(1.4rem,2.15vw,1.92rem);line-height:1.14;font-weight:600;letter-spacing:-.027em;margin:0 0 1.12rem;text-wrap:balance;}
+  .pair__choices,.pair__row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line-strong);}
+  .pair__choices {background:#f3f7ff;border-block:1px solid #bed0ef;}
+  .pair__design {padding:.84rem 1rem 1.07rem;text-align:center;}
+  .pair__design+.pair__design,.pair__row>div+div {border-left:1px solid var(--line-strong);}
+  select {cursor:pointer;max-width:100%;width:13.5rem;font:600 1.1rem var(--sans);color:var(--accent-dk);background:white var(--select-arrow) right .86rem center no-repeat;padding:.4rem 2rem .4rem .9rem;border:1px solid #adbfdb;appearance:none;border-radius:.4rem;min-height:2.8rem;}
+  figure img {display:block;width:min(78%,14.5rem);height:auto;margin:.65rem auto .5rem;}
+  figcaption {font-weight:500;font-size:1.15rem;line-height:1.25;max-width:32ch;margin:auto;text-wrap:balance;}
+  .pair__row {position:relative;align-items:stretch;}
+  h3 {position:absolute;left:0;top:0;padding-top:1rem;font-size:1rem;line-height:1.4;font-weight:600;}
+  .pair__row>div {padding:1rem 1.3rem;font-size:1rem;line-height:1.4;color:var(--body);}
+  .pair__row>div:first-of-type {padding-left:10.4rem;}
+  .pair__row a {font-weight:500;display:inline-block;margin-right:1rem;text-underline-offset:.2em;}
+  .pair__question {padding:1rem 0;color:var(--body);}
+  .pair__question strong {color:var(--ink);}
+  @media(max-width:55em){
+    .pair__row h3 {position:static;grid-column:1/-1;padding:.55rem .6rem .08rem;font-size:.93rem;}
+    .pair__row>div,.pair__row>div:first-of-type {padding:.36rem .65rem .76rem; font-size:.96rem;}
+    .pair__row a {padding:.5rem 0;min-height:2.65rem;margin-right:.65rem;}
+    .pair__design {padding:.7rem .46rem;}
+    .pair__choices select {font-size:1rem;padding-left:.64rem;padding-right:1.75rem;background-position:right .55rem center;}
+    figure img {width:100%;}
+    figcaption{font-size:.985rem;}
+  }
+</style>

@@ -22,8 +22,8 @@ const captions = [
 <section class="section--lg section--white tests" id="gates">
   <div class="container">
     <p class="eyebrow">Five tests</p>
-    <h2 class="h2 head">Five tests a proposed cell replacement needs to pass</h2>
-    <p class="lead head__lead">These five checks compare proposed designs on paper—separate from the four-hurdle odds model and the five evidence layers. Fail one and the graft fails.</p>
+    <h2 class="h2 head">What would the cells need to do?</h2>
+    <p class="lead head__lead">A design needs to pass all five tests. We compare designs on paper, with six columns because test 2 has two parts. We assess the four hurdles and the five layers of evidence separately.</p>
 
     {/* With scripts on, the five tests share one space: a row of tabs, and one test showing at a time. Nothing is removed:
         without scripts every test shows, one under the other. */}
@@ -52,6 +52,7 @@ const captions = [
                 <p class="test__code">Test {g.n} of 5 · {g.short}</p>
                 <h3 class="test__name">{g.name}</h3>
                 <p class="test__ask">{g.ask}</p>
+                <details class="test-notes"><summary>Read the scientific detail</summary>
                 {g.explain.map((p) => <p class="test__p">{p}</p>)}
                 {g.parts && (
                   <div class="test__parts">
@@ -66,8 +67,8 @@ const captions = [
                     ))}
                   </div>
                 )}
+                </details>
               </div>
-
               <figure class="test__visual">
                 <div class="panel">
                   <CellField seed={30 + i} count={16} />
@@ -110,6 +111,7 @@ const captions = [
   const step = document.querySelector<HTMLElement>('[data-tests-step]');
   if (tablist && list && step) {
     const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const chapter = list.closest<HTMLDetailsElement>('[data-test-chapter]');
     const panels = Array.from(list.querySelectorAll<HTMLElement>('[data-panel]'));
     const names = tabs.map((t) => t.querySelector('.tab__t')?.lastChild?.textContent?.trim() ?? '');
     const [prev, next] = Array.from(step.querySelectorAll<HTMLButtonElement>('[data-step]'));
@@ -139,18 +141,23 @@ const captions = [
       if (!next.hidden) next.querySelector('[data-step-label]')!.textContent = `Test ${at + 2}: ${names[at + 1]}`;
       if (pos) pos.textContent = `${at + 1} of ${tabs.length}`;
       if (opts.focus) tabs[at].focus();
+      window.dispatchEvent(new CustomEvent('home:test',{detail:at}));
       if (opts.scroll) tablist!.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
 
-    tabs.forEach((t, i) => t.addEventListener('click', () => show(i)));
+    function visit(i:number,opts:{focus?:boolean;scroll?:boolean}={}) {
+      show(i,opts);
+      history.replaceState(history.state,'','#test-'+(at+1));
+    }
+    tabs.forEach((t, i) => t.addEventListener('click', () => visit(i)));
     tablist.addEventListener('keydown', (e) => {
       const move = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (move === undefined) return;
       e.preventDefault();
-      show(move, { focus: true });
+      visit(move, { focus: true });
     });
-    prev.addEventListener('click', () => show(at - 1, { scroll: true }));
-    next.addEventListener('click', () => show(at + 1, { scroll: true }));
+    prev.addEventListener('click', () => visit(at - 1, { scroll: true }));
+    next.addEventListener('click', () => visit(at + 1, { scroll: true }));
 
     // A link to one test (the rings in the picture at the top of the page, or /#test-3 from anywhere) opens that test.
     function fromHash(scroll: boolean) {
@@ -158,9 +165,20 @@ const captions = [
       if (!m) return false;
       const i = Number(m[1]) - 1;
       if (i < 0 || i >= tabs.length) return false;
+      if(chapter) chapter.open=true;
       show(i, { scroll });
       return true;
     }
+    document.querySelectorAll<HTMLAnchorElement>('.hero__art .reading').forEach((link,i)=>{
+      link.addEventListener('click',e=>{
+        if (!chapter || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        e.preventDefault();
+        chapter.open=true;
+        if(location.hash!==link.hash) history.pushState(null,'',link.hash);
+        show(i,{scroll:true});
+        tabs[i].focus({preventScroll:true});
+      });
+    });
     if (!fromHash(true)) show(0);
     window.addEventListener('hashchange', () => fromHash(true));
   }

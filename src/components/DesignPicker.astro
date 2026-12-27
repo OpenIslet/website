@@ -3,6 +3,7 @@ interface Props { reference?: boolean }
 const {reference=false} = Astro.props;
 ---
 <button type="button" class="picker" aria-controls="design-options" aria-expanded="false" hidden>
+  <span class="find-label">Find a design</span>
   <span class="verb">Change design</span>
   <span class="choice-label"></span>
   <svg viewBox="0 0 16 16" fill="none" width="16" height="16" aria-hidden="true">

@@ -1,6 +1,7 @@
 ---
 import BlueprintCellBody from './BlueprintCellBody.astro';
 import Pin from './PlatePin.astro';
+import {openNotes} from '../data/designNotes';
 import type { OpenDesignId } from '../data/openTrack';
 
 interface Props {
@@ -48,6 +49,14 @@ const graftDetails = fold
     ? [['Primary route', 'Pre-vascularized passive sheet'], ['Anti-scarring', 'Linear polymer brush']]
     : [['Cluster diameter', 'Up to 65 µm'], ['Anti-scarring', 'Linear polymer brush']];
 const specId = `spec-${id}`;
+const note = openNotes[id];
+const annotations = [
+  {name:'Cell markers', detail:fold ? 'These cells would keep the person’s own tissue markers. This could avoid donor mismatch, but the original immune attack could still return.' :
+    future ? 'The proposed cells would lack two sets of donor markers that the immune system can recognise.' :
+    id==='open-m' ? 'The donor line would be chosen to match the recipient’s tissue type.' : 'The donor cells would keep one matched marker called HLA-C.',dest:specId},
+  {name:'Blood supply', detail:fold ? 'A fold of tissue in the abdomen, called the omentum, has blood vessels that could supply oxygen to the cells.' : 'Blood vessels outside the implant would need to supply oxygen to the cells inside.', dest:fold?'spec-omentum':'spec-niche'},
+  {name:fold?'Graft layer':future?'Porous sheet':'Pouch wall',detail:fold ? 'The graft is the layer of replacement cells. A thin layer would keep the cells close to the blood supply.' : 'The tiny openings would let oxygen and nutrients reach the cells. The coating is intended to limit scarring.',dest:fold?'spec-omentum':'spec-zwit'},
+];
 const granules = [[230,144],[240,130],[231,127],[242,146],[225,151],[250,136]];
 const upperClusters = [92,144,196,248,300];
 const lowerClusters = [115,167,219,271];
@@ -61,6 +70,10 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
         <h3 id={`${id}-drawing-title`}>{code} <span>blueprint</span></h3>
         <span class="print-role">{role}</span>
       </header>
+      <div class="plate-modes" role="group" aria-label="Drawing view" hidden>
+        <button type="button" aria-pressed="true">Cell</button>
+        <button type="button" aria-pressed="false">Graft</button>
+      </div>
       <div class="print-views">
         <section class="print-view" aria-label="Cell cutaway">
           <h4>Cell <span>cutaway</span></h4>
@@ -73,7 +86,7 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
             <BlueprintCellBody x={194} y={111} scale={0.56} />
             {granules.map(([cx,cy]) => <circle cx={cx} cy={cy} r="3.2" fill="#dae2ff" stroke="#899dfa" stroke-width=".9" />)}
             {safetySwitch && <g class="cell-switch" aria-hidden="true">
-              <rect x="146" y="150" width="96" height="17" rx="8.5" />
+              <rect x="143" y="150" width="102" height="17" rx="8.5" />
               <text x="194" y="162.5" text-anchor="middle">{safetySwitch}</text>
             </g>}
             <g fill="none" stroke="#9ee7ca" stroke-width="2" aria-hidden="true">
@@ -92,17 +105,14 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
             </g>
             <Pin x={303} y={32} path={future ? 'M291 32h-32l-26 4' : 'M291 32h-35l-32-11'} note={1} design={id} label={cell.heading} spec={specId} solid />
             <g class="figure-label" aria-hidden="true">
-              <text x="324" y="30">{cell.marker[0]}<tspan x="324" dy="18">{cell.marker[1]}</tspan></text>
-              <path class="leader" d="M242 158h66" />
+              <text x="321" y="30">{cell.marker[0]}<tspan x="321" dy="20">{cell.marker[1]}</tspan></text>
+              <path class="leader" d="M245 158h62" />
               <text x="317" y="153">Safety<tspan x="317" dy="18">switch</tspan></text>
               <text x="45" y="179" text-anchor="middle">Islet cluster</text>
               <text x="194" y="213" text-anchor="middle">One beta cell</text>
             </g>
           </svg>
-          <p class="figure-key"><strong>{cell.heading}.</strong> {cell.feature} <a class="figure-spec" href={`#${specId}`} data-spec={specId}>Read in specification →</a></p>
-          <dl class="detail-strip" aria-label="Cell specification">
-            {cell.details.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
-          </dl>
+
         </section>
 
         <section class="print-view" aria-label="Graft cross-section">
@@ -120,7 +130,7 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
               <path d="M77 141c66 9 129 11 189 4" fill="none" stroke="#8e631f" stroke-width="3.2" stroke-dasharray="1 6" stroke-linecap="round" />
               <Pin x={61} y={32} path="M74 32h32l22 38" note={2} design={id} label="Omental tissue" spec="spec-omentum" solid />
               <text class="figure-label" x="84" y="24">Folded omental tissue</text>
-              <Pin x={236} y={202} path="M223 202h-27l-26-57" note={3} design={id} label="Safe-harbor edits and graft layer" spec="spec-osh12" solid />
+              <Pin x={236} y={202} path="M223 202h-27l-26-57" note={3} design={id} label="Thin graft layer" spec="spec-omentum" solid />
               <text class="figure-label" x="256" y="207">Thin graft layer</text>
             </> : <>
               <g class="vessels">
@@ -144,14 +154,7 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
               <text class="figure-label" x="205" y="208">{future ? 'Open pores in sheet' : 'Open pores in wall'}</text>
             </>}
           </svg>
-          <p class="figure-key">
-            {fold ? <><strong>Omental fold.</strong> The thin graft touches the inner omental surface near its blood vessels. <a class="figure-spec" href="#spec-omentum" data-spec="spec-omentum">Read Route 4 spec →</a></>
-              : future ? <><strong>Pre-vascularized passive sheet.</strong> Host vessels approach the porous drug-free linear polymer-brush sheet (R2-Open) beside staggered islet clusters. <a class="figure-spec" href="#spec-zwit" data-spec="spec-zwit">Read polymer-brush spec →</a></>
-              : <><strong>Removable pouch.</strong> Blood vessels approach the porous drug-free linear polymer-brush wall (R3P-Open) beside staggered islet clusters. <a class="figure-spec" href="#spec-zwit" data-spec="spec-zwit">Read polymer-brush spec →</a></>}
-          </p>
-          <dl class="detail-strip" aria-label="Graft specification">
-            {graftDetails.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
-          </dl>
+
         </section>
       </div>
       <footer class="title-block">
@@ -161,7 +164,39 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
       </footer>
     </div>
   </div>
+
+  <figcaption class="figure-notes">
+    <h4>What the drawing shows</h4>
+    {annotations.map((a,i)=>
+      <details open={i===0} name={'plate-key-'+id}>
+        <summary><span>{i+1}</span>{a.name}</summary>
+        <p>{a.detail}</p>
+        <a href={'#'+a.dest} data-spec={a.dest}>Read the specification →</a>
+      </details>
+    )}
+    <div class="note-link"><a href="#open-designs">Compare {note.name} with another design&nbsp;→</a></div>
+  </figcaption>
+  <details class="engineering-data">
+    <summary>Cell and graft specifications</summary>
+    <div class="engineering-data__grid">
+      <div><p class="figure-key"><strong>{cell.heading}.</strong> {cell.feature} <a class="figure-spec" href={`#${specId}`} data-spec={specId}>Read in specification →</a>
+            {fold && <a class="figure-spec" href="#spec-osh12" data-spec="spec-osh12">Safety switch sites →</a>}</p>
+          <dl class="detail-strip" aria-label="Cell specification">
+            {cell.details.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl></div>
+      <div><p class="figure-key">
+            {fold ? <><strong>Omental fold.</strong> The thin graft touches the inner omental surface near its blood vessels. <a class="figure-spec" href="#spec-omentum" data-spec="spec-omentum">Read Route 4 spec →</a></>
+              : future ? <><strong>Pre-vascularized passive sheet.</strong> Host vessels approach the porous drug-free linear polymer-brush sheet (R2-Open) beside staggered islet clusters. <a class="figure-spec" href="#spec-zwit" data-spec="spec-zwit">Read polymer-brush spec →</a></>
+              : <><strong>Removable pouch.</strong> Blood vessels approach the porous drug-free linear polymer-brush wall (R3P-Open) beside staggered islet clusters. <a class="figure-spec" href="#spec-zwit" data-spec="spec-zwit">Read polymer-brush spec →</a></>}
+          </p>
+          <dl class="detail-strip" aria-label="Graft specification">
+            {graftDetails.map(([label,value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl></div>
+    </div>
+  </details>
 </figure>
+
+
 
 <style>
   .engineering { margin: 0; }
@@ -187,11 +222,11 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
   .print-view h4 { margin: 0; color: #fff; font: 600 clamp(.86rem,1.2vw,1.05rem)/1.3 var(--mono); text-transform: uppercase; letter-spacing: .06em; }
   .print-view h4 span { color: #d6deff; font-weight: 400; }
   .schematic { display: block; width: 100%; height: auto; margin: .5rem 0 .2rem; }
-  .figure-label { fill: #f3f5ff; font: 15px 'IBM Plex Sans', sans-serif; }
+  .figure-label { fill: #f3f5ff; font: 16.5px 'IBM Plex Sans', sans-serif; }
   .leader { fill: none; stroke: #cbd5ff; stroke-width: 1.2; }
   .construction { fill: none; stroke: #c3cfff; stroke-opacity: .54; stroke-dasharray: 4 5; stroke-width: 1.2; }
   .cell-switch rect { fill: #273286; stroke: #f7d68b; stroke-width: 1.25; }
-  .cell-switch text { fill: #ffebc1; font: 11px var(--mono); }
+  .cell-switch text { fill: #ffebc1; font: 12px var(--mono); }
   .selection { stroke: #ffcf66; fill: none; stroke-width: 1.6; }
   .tissue { fill: #a9b7f5; fill-opacity: .28; stroke: #e9eeff; stroke-width: 2; }
   .texture { fill: none; stroke: #c9d3ff; stroke-width: 1.25; stroke-dasharray: 4 5; }
@@ -201,8 +236,8 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
   .dimension text { fill: #e9eeff; stroke: none; font: 13px var(--mono); }
   .figure-key { margin: 0 0 .7rem; color: #dfe6ff; font-size: .9rem; line-height: 1.42; max-width: 57ch; }
   .figure-key strong { color: white; }
-  .figure-spec { color: #ffdb92; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
-  .figure-spec:hover { color: #fff; }
+  .figure-spec { display:inline-block; font-weight:600; text-decoration:underline; text-underline-offset:2px; margin-right:.6rem; }
+  .engineering-data .figure-key a:hover { color: var(--accent-dk); }
   .detail-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; margin: auto 0 0; border: 1px solid #b4c2ffa1; background: #131f784c; }
   .detail-strip div { padding: .32rem .6rem; }
   .detail-strip div + div { border-left: 1px solid #b4c2ff91; }
@@ -226,5 +261,54 @@ const wallSegments = [55,84,113,142,171,200,229,258,287,316];
     .title-block span { padding: 0 .36rem; }
     .title-block span:first-child { padding-left: 0; }
     .figure-key { font-size: .87rem; }
+  }
+
+  .engineering {display:grid;grid-template-columns:minmax(0,2.7fr) minmax(17rem,1fr);gap:.8rem 1.45rem;align-items:start;}
+  .plate {box-shadow:none;border-radius:.55rem;padding:.65rem;}
+  .plate__rim {padding:1rem;}
+  .print-head h3 {font-size:1.55rem;}
+  .print-view {padding-right:.6rem;}
+  .print-view + .print-view {padding-left:.6rem;}
+  .figure-notes h4 {font-size:1.28rem;font-weight:600;line-height:1.2;letter-spacing:-.02em;margin:.32rem 0 1rem;}
+  .figure-notes details {border-top:1px solid var(--line-strong);}
+  .figure-notes summary,.engineering-data summary {font-size:1rem;display:flex;align-items:center;gap:.75rem;list-style:none;font-weight:600;cursor:pointer;min-height:3.15rem;}
+  .figure-notes summary::-webkit-details-marker,.engineering-data summary::-webkit-details-marker {display:none;}
+  .figure-notes summary::after,.engineering-data summary::after {content:'';background:var(--select-arrow) center no-repeat;width:1.2rem;height:1.1rem;margin-left:auto;}
+  .figure-notes details[open] summary::after,.engineering-data[open] summary::after {transform:rotate(180deg);}
+  .figure-notes summary span {color:var(--ink);background:#ffca61;border-radius:50%;width:1.42rem;height:1.42rem;display:grid;place-items:center;font-size:.91rem;}
+  .figure-notes summary:hover,.engineering-data summary:hover {color:var(--accent);}
+  .figure-notes p {margin:0 0 .4rem 2.17rem;font-size:.97rem;line-height:1.47;color:var(--body);text-wrap:pretty;}
+  .figure-notes a {font-weight:500;font-size:.95rem;text-underline-offset:.18em;}
+  .figure-notes details a {display:inline-block;margin:0 0 1.1rem 2.17rem;}
+  .note-link {text-wrap:pretty;border-top:1px solid var(--line-strong);padding-top:.95rem;}
+  .engineering-data {grid-column:1/-1;border-block:1px solid var(--line);}
+  .engineering-data__grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-bottom:1rem;}
+  .engineering-data .figure-key,.engineering-data .figure-key strong,.detail-strip dd {color:var(--ink);}
+  .engineering-data .figure-key a {color:var(--accent);}
+  .detail-strip {background:var(--paper);border-color:var(--line);}
+  .detail-strip dt {color:var(--body);}
+  .plate-modes {display:none;}
+  @media(max-width:66em){
+    .engineering {grid-template-columns:minmax(0,1fr);}
+    .figure-notes h4 {margin-bottom:.64rem;}
+    .figure-notes p {max-width:64ch;}
+  }
+  @media screen and (max-width:48em) {
+    .figure-label {font-size:17.6px;}
+    .figure-label text:nth-last-child(-n+2) {font-size:16.5px;}
+    .dimension text {font-size:15px;}
+    .plate-modes {display:flex;gap:.25rem;padding:.16rem;border-radius:.4rem;border:1px solid #b8c5ff;margin-top:.55rem;}
+    .plate-modes button {flex:1;min-height:2.5rem;font-weight:500;font-size:1rem;border:0;background:none;color:white;cursor:pointer;border-radius:.27rem;}
+    .plate-modes button[aria-pressed=true] {background:white;color:#111e67;}
+    .plate-modes button:focus-visible {outline-color:#ffd681;}
+    .engineering[data-show=cell] .print-view:nth-child(2),.engineering[data-show=graft] .print-view:first-child {display:none;}
+    .engineering .print-view {padding:0;border:0;}
+    .engineering .print-views {margin:.55rem 0;}
+    .engineering .plate {padding:.4rem;}
+    .plate__rim {padding:.55rem;}
+    .print-head h3 {font-size:1.18rem;}
+    .print-role {font-size:.7rem;max-width:6rem;line-height:1.25;}
+    .figure-notes h4 {font-size:1.18rem;}
+    .engineering-data__grid {grid-template-columns:1fr;}
   }
 </style>

@@ -1,6 +1,9 @@
 ---
 import PageBanner from '../components/PageBanner.astro';
 import BlueprintArt from '../components/art/Blueprint.astro';
+import ComparePair from '../components/ComparePair.astro';
+import {openNotes,referenceNotes} from '../data/designNotes';
+import '../styles/blueprint-reader.css';
 import FileFinder from '../components/FileFinder.astro';
 import ReferenceComparison from '../components/Designs.astro';
 import DesignPicker from '../components/DesignPicker.astro';
@@ -60,6 +63,10 @@ const groups = [
 ];
 
 const reference = Astro.props.reference === true;
+const notes = reference ? referenceNotes : openNotes;
+const compareId = reference?'designs':'open-designs';
+const oddsId = reference?'odds':'open-odds';
+const editsId = reference?'edits':'open-edits';
 ---
 
 <Layout
@@ -68,34 +75,37 @@ const reference = Astro.props.reference === true;
   current="blueprint"
   share={reference ? 'blueprint' : 'widerAccess'}
 >
-  <PageBanner label="Stage 0" title="The Islet-1 blueprint" seed={24}>
-    <Fragment slot="label"><a href="/checks">Stage 0</a> · Computer designs awaiting lab tests</Fragment>
-    We aim to replace insulin-producing cells in type 1 diabetes without lifelong anti-rejection drugs. <a href="/facts">Current figures and sources →</a>
-    <BlueprintArt slot="art" />
-    <div class="trackswitch" slot="actions">
-        <nav class="trackbar" aria-label="Blueprint design families">
-          <a id="tab-track-open" class="trackbar__btn" href="/blueprint" aria-current={!reference ? 'page' : undefined}>
-            <span class="trackbar__title">Open designs</span>
-            <span class="trackbar__sub">Aiming to be patent-free</span>
-          </a>
-          <a id="tab-track-main" class="trackbar__btn" href="/blueprint/reference" aria-current={reference ? 'page' : undefined}>
-            <span class="trackbar__title">Reference designs</span>
-            <span class="trackbar__sub">May use patented parts</span>
-          </a>
-        </nav>
-    </div>
-  </PageBanner>
+
+  <div id="islet-reader" class="blueprint-reader" data-family={reference?'reference':'open'}>
+    <PageBanner label="Stage 0" title="The Islet-1 blueprint" compact mobileArt seed={24}>
+      <Fragment slot="label"><a href="/checks">Stage 0</a> · Computer designs awaiting lab tests</Fragment>
+      We aim to replace insulin-producing cells in type 1 diabetes without lifelong anti-rejection drugs. <a href="/facts">Current figures and sources →</a>
+      <BlueprintArt slot="art" />
+      <div class="trackswitch" slot="actions">
+          <nav class="trackbar" aria-label="Blueprint design families">
+            <a id="tab-track-open" class="trackbar__btn" href="/blueprint" aria-current={!reference ? 'page' : undefined}>
+              <span class="trackbar__title">Open designs</span>
+              <span class="trackbar__sub">Aiming to be patent-free</span>
+            </a>
+            <a id="tab-track-main" class="trackbar__btn" href="/blueprint/reference" aria-current={reference ? 'page' : undefined}>
+              <span class="trackbar__title">Reference designs</span>
+              <span class="trackbar__sub">May use patented parts</span>
+            </a>
+          </nav>
+      </div>
+    </PageBanner>
 
   <nav class="subnav chapter-container" aria-label="Blueprint sections">
     <div class="container subnav__inner">
       <ChapterMenu />
       <ul class="subnav__links" id="page-chapters" data-sidescroll>
-        <li><a href="#drawing">Drawings</a></li>
         <li><a href="#spec">Specification</a></li>
-        <li><a href={reference ? '#designs' : '#open-designs'}>Compare</a></li>
-        <li><a href={reference ? '#odds' : '#open-odds'}>Odds</a></li>
-        <li><a href={reference ? '#edits' : '#open-edits'}>Edit by edit</a></li>
-        <li><a href="#changelog">Changelog</a></li>
+        <li><a href="#drawing">Drawing</a></li>
+        <li><a href={'#'+compareId}>Compare</a></li>
+        <li><a href="#evidence">Evidence</a></li>
+        <li><a href={'#'+oddsId}>Model estimates</a></li>
+        <li><a href={'#'+editsId}>Gene edits</a></li>
+        <li><a href="#changelog">History</a></li>
         <li><a href="#data">Downloads</a></li>
       </ul>
       {reference ? (
@@ -106,6 +116,7 @@ const reference = Astro.props.reference === true;
           <button type="button" data-scen="Y" data-purpose="Removable drug-free pouch" aria-pressed="false">Design Y</button>
           <button type="button" data-scen="D1" data-purpose="Patient-derived cells" aria-pressed="false">Design D</button>
           <button type="button" data-scen="Z" data-purpose="Endoderm stem cells" aria-pressed="false">Design Z</button>
+          <a class="design-c" href="/blueprint?design=open-c#open-c">Design C · See the earlier Open-C drawing →</a>
         </DesignPicker>
       ) : (
         <OpenDesignPicker />
@@ -113,14 +124,17 @@ const reference = Astro.props.reference === true;
     </div>
   </nav>
 
+  <BlueprintSpecDrawer activeTrack={reference ? 'reference' : 'open'} />
+
   {reference ? (
   <div id="panel-track-main" role="group" aria-labelledby="tab-track-main" data-track-panel="main">
   <!-- Drawing -->
   <section class="drawing" id="drawing">
     <div class="container">
-      <h2 class="h2">Reference design drawings</h2>
-      <p class="drawing__lead">Some reference designs may include patented parts. <a href="/blueprint">Open designs</a> aim to be patent-free, pending patent-counsel review.</p>
+      <h2 class="sr-only">Reference design drawings</h2>
+
       <div class="drawing__fig"><BlueprintFigure design="A" /></div>
+      <p class="drawing__lead">Some reference designs may include patented parts. <a href="/blueprint">Open designs</a> aim to be patent-free, pending patent-counsel review.</p>
       <div class="explain">
         <div class="explain__item">
           <h3>What the drawings show</h3>
@@ -134,13 +148,11 @@ const reference = Astro.props.reference === true;
     </div>
   </section>
 
-  <!-- Unified Blueprint Specification Drawer (visible natively on /blueprint/reference) -->
-  <BlueprintSpecDrawer activeTrack="reference" />
-
   <!-- Reference design table and comparison -->
   <section class="designs" id="designs">
     <div class="container">
-      <p class="eyebrow">Compare</p>
+      <ComparePair reference />
+      <p class="eyebrow">Detailed comparison</p>
       <h2 class="h2">Compare the reference designs</h2>
       <p class="lead designs__lead">Choose a design in the menu to see its table. A, B and X are the three original designs. Y, D and Z (Arm Z-EnSC) are research concepts. The dots show the intended role of each edit or setting across five tests. Test 2 has two parts. Lab results are still needed.</p>
       <a href="#reference-comparison" class="textlink">Compare the illustrations and scores for A, B and X ↓</a>
@@ -298,9 +310,10 @@ const reference = Astro.props.reference === true;
   <!-- Drawing -->
   <section class="drawing" id="drawing">
     <div class="container">
-      <h2 class="h2">Open design drawings</h2>
-      <p class="drawing__lead">Explore seven proposals. Five count towards the primary estimate. Design C is a reference design and Open-M is a regional alternative.</p>
+      <h2 class="sr-only">Open design drawings</h2>
+
       <div class="drawing__fig"><WiderAccessFigure /></div>
+      <p class="drawing__lead">Explore seven proposals. Five count towards the primary estimate. Design C is a reference design and Open-M is a regional alternative.</p>
       <div class="explain">
         <div class="explain__item">
           <h3>What the drawings show</h3>
@@ -314,13 +327,14 @@ const reference = Astro.props.reference === true;
     </div>
   </section>
 
-  <!-- Unified Blueprint Specification Drawer (visible natively on /blueprint) -->
-  <BlueprintSpecDrawer activeTrack="open" />
-
   <!-- The homepage comparison link lands here, before any individual table. -->
   <section class="designs" id="open-designs">
     <div class="container">
-      <OpenDesignComparison />
+      <ComparePair />
+      <details class="supplement" id="all-open-designs">
+        <summary>All seven cell sources, design summaries and licensing notes</summary>
+        <OpenDesignComparison />
+      </details>
       <h2 class="h2" id="open-table" tabindex="-1">How to read the design table</h2>
       <p class="lead designs__lead">Each row shows one edit or delivery setting. The dots show its intended role in the five tests. Test 2 has two parts. Lab results are still needed.</p>
 
@@ -444,6 +458,43 @@ const reference = Astro.props.reference === true;
   </div>
   )}
 
+
+  <section id="evidence" class="bp-evidence container">
+    <h2>What would have to be true?</h2>
+    {Object.entries(notes).map(([id,n],i)=>
+      <div data-evidence={id} data-rationale={n.spec} hidden={i!==0}>
+        <div class="evidence-figure">
+          <img src={'/blueprint-art/'+n.origin+'.webp'} alt="" width="720" height="360" />
+          <p>{n.source}</p>
+        </div>
+        <div class="evidence-caption">
+          <span>{n.name} · {n.scope}</span>
+          <h3>{n.question}</h3>
+          <p>Design aim — {n.aim}</p>
+          <a href={'#'+n.spec}>Read the design rationale →</a>
+        </div>
+      </div>)}
+    <div class="evidence-index">
+      <div>
+        <h3>Studies in people</h3>
+        <p>Other groups have studied cell replacement in people. Their findings can inform Islet-1. These designs still await lab testing.</p>
+        <a href="/problem">See the human studies →</a>
+      </div>
+      <div>
+        <h3>What we checked</h3>
+        <p>Follow a finding back to the paper it came from. Look at the experimental setting and where the comparison breaks down.</p>
+        <a href="/ceg">Explore the evidence graph →</a>
+        <a href="#references">Blueprint references →</a>
+      </div>
+      <div>
+        <h3>What remains open</h3>
+        <p>What could rule out the design? Review the known risks and see what the model assumes about each hurdle.</p>
+        <a href="#spec-risks">Known risks →</a>
+        <a href={'#'+oddsId}>Model estimates →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Changelog -->
   <section class="changelog" id="changelog">
     <div class="container">
@@ -453,6 +504,11 @@ const reference = Astro.props.reference === true;
 
       <VersionsPlan />
 
+      <div class="history-search" hidden>
+        <label>Find a change<input type="search" placeholder="Search by version, topic or contributor" /></label>
+        <span role="status"></span>
+        <button type="button" class="btn btn--quiet">Clear search</button>
+      </div>
       <div class="clwrap">
         <div>
           {changelog.length === 0 && (
@@ -643,16 +699,23 @@ npm run build</pre>
       </details>
     </div>
   </section>
+  <div class="container reader-end">
+    <a class="textlink" href="#spec">Blueprint specification ↑</a>
+    <a class="textlink" href="/start?guide=iip#iip-guide">Suggest an improvement →</a>
+  </div>
+  </div>
 </Layout>
 
 <script>
   import { wireGroup } from '../scripts/group';
-  import { revealInRow } from '../scripts/sidescroll';
+  import '../scripts/plate-controls';
+  import '../scripts/compare-pair';
+  import { setupReader } from '../scripts/blueprint-reader';
 
   // Reference designs switcher (/blueprint/reference)
   const figures = Array.from(document.querySelectorAll<HTMLElement>('[data-bpfig]'));
   if (document.querySelector('button[data-scen]')) {
-    wireGroup({
+    const selectReference = wireGroup({
       key: 'scen',
       buttons: 'button[data-scen]',
       panels: 'div[data-scen]',
@@ -661,6 +724,22 @@ npm run build</pre>
         window.dispatchEvent(new CustomEvent('openislet:reference-design-select', { detail: { id } }));
       },
     });
+    const buttons=[...document.querySelectorAll<HTMLButtonElement>('button[data-scen]')];
+    const sync=()=>{
+      const key=new URL(location.href).searchParams.get('design')?.toUpperCase();
+      const id=key==='D'?'D1':key;
+      selectReference(buttons.some(b=>b.dataset.scen===id) && id ? id : 'A');
+    };
+    for(const button of buttons) button.addEventListener('click',()=>{
+      const url=new URL(location.href);
+      url.searchParams.set('design',button.dataset.scen!);
+      if(button.dataset.readDesign) url.hash=button.dataset.readDesign;
+      if(url.href!==location.href) history.pushState(null,'',url);
+      if(button.dataset.readDesign) window.dispatchEvent(new Event('blueprint:reveal'));
+    });
+    sync();
+    window.addEventListener('popstate', sync);
+    window.addEventListener('blueprint:selection',sync);
   }
 
   // Open designs switcher (/blueprint) synced bidirectionally with WiderAccessFigure plates
@@ -690,95 +769,6 @@ npm run build</pre>
     setBar();
     new ResizeObserver(setBar).observe(subnav);
   }
-
-  // The section links show where you are on this long page. On a phone the row scrolls to keep that link in view.
-  const sectionLinks = [...document.querySelectorAll<HTMLAnchorElement>('.subnav__links a[href^="#"]')];
-  const sections = sectionLinks.map((a) => document.getElementById(a.hash.slice(1))).filter((s): s is HTMLElement => !!s);
-  const linkRow = document.querySelector<HTMLElement>('.subnav__links');
-  let marked = '';
-  function markSection() {
-    const line = (subnav?.getBoundingClientRect().height ?? 56) + 48;
-    let here = '';
-    for (const s of sections) if (s.getBoundingClientRect().top <= line) here = s.id;
-    if (here === marked) return;
-    marked = here;
-    sectionLinks.forEach((a) => {
-      const on = a.hash === `#${here}`;
-      if (on) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
-      if (on && linkRow) revealInRow(linkRow, a);
-    });
-  }
-  let queued = false;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        queued = false;
-        markSection();
-      });
-    },
-    { passive: true },
-  );
-  markSection();
-
-  // Numbered parts and specification links open their section inside the shared specification drawer.
-  const spec = document.getElementById('spec') as HTMLDetailsElement | null;
-  function openTo(id: string) {
-    if (!spec) return;
-    spec.open = true;
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.scrollIntoView({ block: 'start' });
-    el.classList.add('flash');
-    window.setTimeout(() => el.classList.remove('flash'), 1600);
-  }
-  document.querySelectorAll<HTMLElement>('[data-spec]').forEach((el) => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      const id = el.dataset.spec ?? '';
-      if (!id) return;
-      if (location.hash !== `#${id}`) history.pushState(null, '', `#${id}`);
-      openTo(id);
-    });
-  });
-  document.querySelectorAll<HTMLAnchorElement>('a[href="#spec"]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      if (!spec) return;
-      e.preventDefault();
-      spec.open = true;
-      if (location.hash !== '#spec') history.pushState(null, '', '#spec');
-      spec.scrollIntoView({ block: 'start' });
-    });
-  });
-  function fromHash() {
-    const id = location.hash.slice(1);
-    if (['reference-comparison', 'ot-swaps-h', 'open80-research'].includes(id)) {
-      const comparison = document.getElementById(id);
-      if (comparison instanceof HTMLDetailsElement) comparison.open = true;
-    }
-    if (!spec) return;
-    if (id && document.getElementById(id)?.closest('#spec')) openTo(id);
-    else if (id === 'spec') spec.open = true;
-  }
-  window.addEventListener('hashchange', fromHash);
-  fromHash();
-
-  // Print or save as PDF: open the paper first.
-  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
-  let openedForPrint = false;
-  window.addEventListener('beforeprint', () => {
-    if (spec && !spec.open) {
-      openedForPrint = true;
-      spec.open = true;
-    }
-  });
-  window.addEventListener('afterprint', () => {
-    if (spec && openedForPrint) spec.open = false;
-    openedForPrint = false;
-  });
 
   // Route legacy ?track=... links and track-exclusive bare hashes cleanly without ever hijacking shared #spec* anchors.
   // #odds stays on /blueprint (Open-first, scrolling to #open-odds) while /blueprint/reference#odds stays on Reference.
@@ -818,7 +808,8 @@ npm run build</pre>
       return;
     }
     const wantReference = track === 'main' || (track !== 'open' && REF_ONLY_HASHES.has(rawHash));
-    const wantOpen = track === 'open' || (track !== 'main' && OPEN_ONLY_HASHES.has(rawHash));
+    const drawingKey = [...OPEN_ONLY_HASHES].some(key=>rawHash.startsWith(key+'-'));
+    const wantOpen = track === 'open' || (track !== 'main' && (OPEN_ONLY_HASHES.has(rawHash) || drawingKey));
     if (!onReference && wantReference) {
       url.pathname = '/blueprint/reference';
       url.searchParams.delete('track');
@@ -835,37 +826,18 @@ npm run build</pre>
   }
   restoreFamilyLink();
   window.addEventListener('hashchange', restoreFamilyLink);
+  setupReader();
 </script>
 
 <style>
   .assets__what { overflow-wrap: anywhere; }
-  .trackswitch {width:min(100%,29rem);container:family / inline-size;}
-  .trackbar {
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:.3rem;
-    padding:.25rem;
-    background:var(--dark-panel);
-    border:1px solid #728394;
-    border-radius:.74rem;
-  }
+  .trackbar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid;}
   .trackbar .trackbar__btn {
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    justify-content:center;
-    border-radius:.52rem;
-    text-decoration:none;
-    padding:.52rem .85rem;
-    min-width:0;
-    gap:.15rem;
-    color:white;
+    display:flex;flex-direction:column;align-items:flex-start;
+    justify-content:center;text-decoration:none;min-width:0;
   }
-  .trackbar__btn:hover {background:var(--ink);}
-  .trackbar .trackbar__btn[aria-current='page'] {background:var(--dark-text);color:var(--ink);}
   .trackbar__title {font-weight:600;line-height:1.25;}
-  .trackbar__sub {font-size:.83rem;font-weight:400;color:var(--dark-soft);line-height:1.35;}
-  .trackbar__btn[aria-current='page'] .trackbar__sub {color:var(--body);}
+  .trackbar__sub {font-weight:400;line-height:1.35;}
   .explain {
     margin-top: 1.5rem;
     display: grid;
@@ -1580,11 +1552,5 @@ npm run build</pre>
   @container chapters (width < 30rem) {
     .subnav__inner :global(.contents-trigger [data-current]) {display:none;}
   }
-  @container family (width < 24rem) {
-    .trackbar .trackbar__btn {padding:.5rem .4rem;}
-    .trackbar__title {font-size:1rem;}
-    .trackbar__sub {font-size:.83rem;line-height:1.3;}
-  }
-  @container family (width < 18rem) {.trackbar {grid-template-columns:minmax(0,1fr);}}
   @media (max-height:27rem) {.subnav {position:relative;}}
 </style>

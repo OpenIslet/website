@@ -1,0 +1,139 @@
+/* Chapter panels change height in one frame. Native fragment jumps must finish
+   before the next panel opens, including during Back and Forward. */
+html:has(#islet-reader) {scroll-behavior:auto;}
+#islet-reader {background:white;min-height:65vh;}
+/* Keep the engineering plate and title in view without pushing the document below the fold. */
+#islet-reader .banner .banner__inner {padding-block:1.3rem;grid-template-columns:minmax(0,1fr) minmax(14rem,29%);}
+#islet-reader .banner h1 {font-size:clamp(2rem,3.2vw,2.82rem);line-height:1.08;letter-spacing:-.034em;margin-top:.45rem;}
+#islet-reader .banner .eyebrow {font-size:.98rem;line-height:1.4;letter-spacing:0;}
+#islet-reader .banner .lead {font-size:1.055rem;line-height:1.45;margin-top:.65rem;max-width:73ch;}
+#islet-reader .banner .lead a {display:inline-block;}
+#islet-reader .banner .art {max-width:21.5rem;}
+#islet-reader .banner .actions {margin-top:.95rem;}
+#islet-reader .trackswitch {width:min(100%,27.5rem);}
+#islet-reader .trackswitch .trackbar {border-color:#8495a8;background:#132b3b;padding:.21rem;gap:.22rem;border-radius:.56rem;}
+#islet-reader .trackswitch .trackbar__btn {color:white;padding:.44rem .9rem;gap:.11rem;border-radius:.36rem;}
+#islet-reader .trackswitch .trackbar__btn:hover {background:#243f53;}
+#islet-reader .trackswitch .trackbar__btn[aria-current=page] {background:var(--dark-text);color:var(--ink);}
+#islet-reader .trackswitch .trackbar__sub {color:var(--dark-soft);font-size:.835rem;}
+#islet-reader .trackswitch .trackbar__btn[aria-current=page] .trackbar__sub {color:var(--body);}
+@container banner (width < 52rem) {
+  #islet-reader .banner .banner__inner:not(.split) {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26%);gap:0 .36rem;padding-block:1.05rem;}
+  #islet-reader .banner .banner__inner>div:first-child {display:contents;}
+  #islet-reader .banner .art {display:block;grid-column:2;grid-row:1/3;}
+  #islet-reader .banner .lead, #islet-reader .banner .actions {grid-column:1/-1;}
+  #islet-reader .banner h1 {font-size:clamp(1.6rem,5vw,2.25rem);margin-top:.4rem;line-height:1.1;}
+  #islet-reader .banner .lead {font-size:1rem;}
+}
+@container banner (width < 36rem) {
+  #islet-reader .banner .eyebrow {grid-column:1/-1;font-size:.855rem;}
+  #islet-reader .banner .banner__inner:not(.split) {grid-template-columns:minmax(0,1fr) 29%;}
+  #islet-reader .banner .art {grid-row:2;margin-top:.3rem;}
+  #islet-reader .banner h1 {font-size:clamp(1.52rem,6.8vw,1.92rem);text-wrap:wrap;}
+  #islet-reader .banner .lead {margin-top:.5rem;line-height:1.4;font-size:.96rem;}
+  #islet-reader .banner .actions {margin-top:.76rem;}
+  #islet-reader .trackswitch .trackbar__btn {padding:.36rem .24rem;align-items:center;text-align:center;}
+  #islet-reader .trackswitch .trackbar__title {font-size:.93rem;}
+  #islet-reader .trackswitch .trackbar__sub {font-size:.76rem;}
+}
+@container banner (width < 23rem) {
+  #islet-reader .trackswitch .trackbar__title {font-size:.86rem;}
+  #islet-reader .trackswitch .trackbar__sub {font-size:.72rem;}
+}
+#islet-reader .subnav .subnav__inner {column-gap:.8rem;flex-wrap:nowrap;}
+#islet-reader .subnav__links a {min-height:3.45rem;padding-inline:.77rem;font-size:.98rem;}
+#islet-reader .subnav__links a[aria-current] {font-weight:600;}
+#islet-reader .picker {font-size:1rem;min-height:2.65rem;border:1px solid var(--line-strong);border-radius:.38rem;background:white;padding-inline:.75rem;gap:.5rem;}
+#islet-reader .picker[aria-expanded=true] {border-color:var(--accent);}
+#islet-reader .picker .verb {font-size:.9rem;}
+#islet-reader .picker .find-label {display:none;}
+#islet-reader[data-reading="spec"] .picker .find-label {display:inline;}
+#islet-reader[data-reading="spec"] .picker :is(.verb,.choice-label) {display:none;}
+.design-c {font-weight:500;font-size:.92rem;padding:.95rem .85rem;text-underline-offset:.17em;border-top:1px solid var(--line);}
+#islet-reader .designs, #islet-reader .changelog, #islet-reader .data, #islet-reader .edits, #islet-reader .odds, #islet-reader .ot-section,.bp-evidence {padding-block:1.68rem 2.1rem;border-top:0;}
+#islet-reader .h2 {font-size:clamp(1.45rem,2.45vw,2rem);letter-spacing:-.026em;line-height:1.15;}
+#islet-reader .lead {font-size:1.055rem;line-height:1.5;max-width:73ch;}
+#islet-reader .drawing {padding-block:1.35rem;}
+#islet-reader .drawing .drawing__fig {margin:0;}
+#islet-reader .drawing__lead {margin:.95rem 0;font-size:.97rem;}
+#islet-reader .chooser,#islet-reader .supplement {margin-block:1.1rem; border-block:1px solid var(--line);}
+#islet-reader :is(.chooser,.supplement)>summary {cursor:pointer;color:var(--accent);font-weight:600;padding:.81rem 0;}
+#islet-reader .explorer .concept {border:0;background:#f1f5f7;border-radius:.45rem;padding:1rem;gap:1.5rem;}
+#islet-reader .explorer .concept-art {border-radius:.32rem;}
+#islet-reader #open-table {margin-top:2rem;}
+#islet-reader .specsec {padding-block:0 1.75rem;}
+#islet-reader #evidence {scroll-margin-top:var(--bar,3.6rem);}
+#islet-reader :is(.specdoc,.paper) [id] {scroll-margin-top:calc(var(--bar,3.6rem) + .9rem);}
+@media screen {
+  #islet-reader .paper .outside-chapter {display:none;}
+}
+.bp-evidence h2 {font-size:clamp(1.5rem,2.15vw,2rem);font-weight:600;letter-spacing:-.025em;}
+.bp-evidence [data-evidence] {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:1.6rem;padding:1.4rem;margin-block:1rem 1.65rem;background:#f2f6fb;border-block:1px solid var(--line);}
+.evidence-figure {text-align:center;font-size:.94rem;color:var(--body);}
+.evidence-figure img {width:min(100%,17.5rem);height:auto;display:block;margin:0 auto .48rem;}
+.evidence-caption span {font:500 .9rem/1.4 var(--mono);color:#00616c;}
+.evidence-caption h3 {font-size:clamp(1.2rem,2.2vw,1.75rem);line-height:1.22;max-width:34ch;letter-spacing:-.015em;font-weight:600;margin:.66rem 0;text-wrap:balance;}
+.evidence-index {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.65rem;}
+.evidence-index h3 {font-size:1.2rem; font-weight:600;margin:0 0 .6rem;}
+.evidence-index p,.evidence-caption p {color:var(--body);max-width:49ch;line-height:1.52;}
+.bp-evidence a {display:inline-block;margin:.82rem .9rem 0 0;text-underline-offset:.18em;font-weight:500;}
+.history-search {display:flex;flex-wrap:wrap;align-items:flex-end;gap:.75rem 1rem;margin-top:1.3rem;}
+.history-search label {flex:0 1 27rem;font-weight:600;}
+.history-search input {display:block;width:100%;border:1px solid #889aa9;background:white;color:var(--ink);border-radius:.38rem;padding:.62rem .75rem;font:400 1rem var(--sans);min-height:2.8rem;margin-top:.3rem;}
+.history-search [role=status]{padding-block:.7rem;color:var(--muted);}
+.reader-end {display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.45rem 1.7rem;border-top:1px solid var(--line);}
+.reader-end p {color:var(--body);font-size:.97rem;max-width:68ch;}
+.reader-end a {text-underline-offset:.2em;}
+@media(max-width:70em){
+  #islet-reader .subnav__links a {padding-inline:.56rem;}
+  #islet-reader .picker {margin-block:.3rem;}
+  #islet-reader .subnav__inner .contents-trigger {max-width:24rem;}
+}
+@media(max-width:54em) {
+  #islet-reader .toc {max-height:none;overflow:visible;}
+  .evidence-index {grid-template-columns:1fr;gap:1.2rem;}
+  .evidence-index>div {border-bottom:1px solid var(--line);padding-bottom:.9rem;}
+  .evidence-index p {max-width:66ch;}
+  .reader-end {flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:40em){
+  #islet-reader .drawing {padding-top:.9rem;}
+  #islet-reader .picker {font-size:.96rem;gap:.4rem;}
+  #islet-reader .subnav .subnav__inner {column-gap:.55rem;}
+  #islet-reader .subnav .subnav__inner .contents-trigger {min-height:2.65rem;border:1px solid var(--line-strong);border-radius:.4rem;padding-inline:.6rem;gap:.5rem;}
+  #islet-reader .subnav .subnav__inner .contents-trigger svg {margin-left:auto;}
+  #islet-reader .contents-trigger [data-current] {display:inline-block !important; font-size:.9rem;padding-left:.5rem;}
+  #islet-reader .contents-trigger span:first-child {position:absolute;clip-path:inset(50%);}
+  #islet-reader .contents-trigger [data-current] {border-left:0;padding-left:0;}
+  #islet-reader .explorer .concept {gap:.9rem;padding:.75rem;}
+  #islet-reader .bp-evidence [data-evidence] {grid-template-columns:1fr;gap:.8rem;padding:1rem;}
+  #islet-reader .drawing .explain {margin-top:.95rem;}
+  .evidence-figure img {max-width:12rem;}
+}
+@media(max-width:23.5em) {
+  #islet-reader .subnav .subnav__inner .contents-trigger {padding-inline:.42rem;}
+  #islet-reader .subnav .subnav__inner .picker {padding-inline:.5rem;}
+}
+@media print {
+  #islet-reader .banner, #islet-reader .reader-end, #islet-reader .bp-evidence {display:none;}
+  #islet-reader .specsec[hidden] {display:block!important;}
+  #islet-reader .toc {max-height:none;}
+}
+
+/* The same chapter links drive desktop contents and the phone picker. */
+#islet-reader .toc__selection {display:none;}
+#islet-reader .spec-turn {display:grid;grid-column:2;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:.35rem;padding-top:.65rem;border-top:1px solid var(--line-strong);}
+#islet-reader .spec-turn a {display:flex;align-items:center;min-height:2.75rem;font-size:.96rem;font-weight:500;text-underline-offset:.2em;}
+#islet-reader .spec-turn a:nth-child(2) {grid-column:2;justify-self:center;}
+#islet-reader .spec-turn a[rel=next] {grid-column:3;justify-self:end;}
+@media(max-width:62em) {
+  #islet-reader .spec-turn {grid-column:1;}
+  #islet-reader .toc {max-height:none;overflow:visible;padding:0;min-width:0;}
+  #islet-reader .toc__selection:not([hidden]) {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.65rem;font-size:.96rem;font-weight:500;color:var(--body);}
+  #islet-reader .toc__selection:not([hidden]) + ol, #islet-reader .toc__k:has(+ .toc__selection:not([hidden])) {display:none;}
+  #islet-reader .toc__selection select {width:100%;min-width:0;min-height:2.8rem;font:500 1rem/1.35 var(--sans);border:1px solid var(--line-strong);color:var(--accent-dk);border-radius:.4rem;appearance:none;padding:.5rem 2rem .5rem .65rem;background:white var(--select-arrow) right .75rem center no-repeat;text-overflow:ellipsis;}
+}
+@media(max-width:40em) {
+  #islet-reader .spec-turn a {font-size:.865rem;}
+}
+@media print {#islet-reader .spec-turn {display:none;}}

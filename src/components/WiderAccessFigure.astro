@@ -35,11 +35,7 @@ const designs = [
 ---
 <WiderAccessSymbols />
 <div class="explorer" data-access-plates>
-  <nav class="selector" aria-label="Choose an open design">
-    {designs.map((d) => (
-      <a href={`#${d.id}`} id={`tab-${d.id}`} data-plate-tab={d.id}><strong>{d.code}</strong><span>{d.source}</span></a>
-    ))}
-  </nav>
+
   {designs.map((d) => {
     if (d.concept) return (
       <section id={d.id} data-plate aria-label={d.code}>
@@ -76,6 +72,14 @@ const designs = [
       </section>
     );
   })}
+  <details class="chooser">
+    <summary>Browse all seven designs</summary>
+  <nav class="selector" aria-label="Choose an open design">
+    {designs.map((d) => (
+      <a href={`#${d.id}`} id={`tab-${d.id}`} data-plate-tab={d.id}><strong>{d.code}</strong><span>{d.source}</span></a>
+    ))}
+  </nav>
+  </details>
 </div>
 <script>
   const LEGACY_PREFIX: [string, string][] = [
@@ -153,11 +157,15 @@ const designs = [
     }
     function activate(i: number) {
       choose(panels[i].id, panels[i].id);
+      if (!nav.contains(document.activeElement) || !tabs[i].matches(':focus-visible')) {
+        panels[i].scrollIntoView({block:'start'});
+      }
     }
     document.querySelectorAll<HTMLButtonElement>('button[data-open-scen]').forEach(button => {
       button.addEventListener('click', () => {
         const hash = location.hash.slice(1);
-        choose(button.dataset.openScen!, designFor(resolveTargetId(hash)) ? 'drawing' : hash);
+        choose(button.dataset.openScen!, button.dataset.readDesign ?? (designFor(resolveTargetId(hash)) ? 'drawing' : hash));
+        if(button.dataset.readDesign) window.dispatchEvent(new Event('blueprint:reveal'));
       });
     });
     document.querySelectorAll<HTMLAnchorElement>('a[data-view-design]').forEach(link => {
@@ -165,6 +173,7 @@ const designs = [
         if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         choose(link.dataset.viewDesign!, link.hash);
+        window.dispatchEvent(new Event('blueprint:reveal'));
         const table = document.getElementById('open-table');
         table?.focus({ preventScroll: true });
         table?.scrollIntoView({ block: 'start' });
@@ -190,6 +199,7 @@ const designs = [
     sync();
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
+    window.addEventListener('blueprint:selection',sync);
   }
 </script>
 <style>

@@ -62,6 +62,20 @@ try {
   await page.setViewport({ width: 1440, height: 960, deviceScaleFactor: 2 });
   await page.goto(`http://127.0.0.1:${port}/blueprint`, { waitUntil: 'networkidle0' });
   await page.addStyleTag({ content: '.subnav { position: static !important; }' });
+  // Select each chapter through its navigation before capturing its content.
+  async function chapter(id) {
+    if (await page.$('#islet-reader[data-reading="' + id + '"]')) return;
+    await page.click('#page-chapters a[href="#' + id + '"]');
+    await page.waitForSelector('#islet-reader[data-reading="' + id + '"]');
+  }
+  async function closeSpec() {
+    await chapter('spec');
+    if (await page.$('#spec[open]')) await page.click('#spec > summary');
+    await page.waitForSelector('#spec:not([open])');
+  }
+
+  await chapter('drawing');
+  await page.click('[data-access-plates] .chooser > summary');
   // Each open design has an engineering sheet and a smaller concept view immediately below.
   const openTabs = await page.$$('[data-access-plates] nav a');
   if (openTabs.length === 0) throw new Error('Missing [data-access-plates] nav a tabs on /blueprint');
@@ -85,6 +99,9 @@ try {
     ['13b_open_odds_sum', '.ot-sum'],
     ['13_open_odds', '#open-odds'],
   ]) {
+    if (sel === '#open-designs' || sel === '#open-edits') await chapter(sel.slice(1));
+    if (sel === '#spec') await closeSpec();
+    if (sel === '.ot-hurdles') await chapter('open-odds');
     // The earlier hurdle evidence is collapsed on first view. Restore the default after its screenshot.
     if (sel === '.ot-hurdles') await page.click('#hurdle-evidence > summary');
     const el = await page.$(sel);
@@ -95,6 +112,7 @@ try {
     console.log(`${name}.png  ${Math.round(box.width)}x${Math.round(box.height)}px`);
     if (sel === '.ot-hurdles') await page.click('#hurdle-evidence > summary');
   }
+  await closeSpec();
   const openSpecSummary = await page.$('#spec > summary');
   if (!openSpecSummary) throw new Error('Missing #spec > summary on /blueprint');
   await openSpecSummary.click();
@@ -125,6 +143,10 @@ try {
   ];
 
   for (const [name, sel] of targets) {
+    if (['#designs', '#changelog', '#data'].includes(sel)) await chapter(sel.slice(1));
+    if (sel === '.odds__cards') await chapter('odds');
+    if (sel === '.niche') await chapter('edits');
+    if (sel === '#spec') await closeSpec();
     const el = await page.$(sel);
     if (!el) throw new Error(`Missing required /blueprint/reference selector "${sel}" (${name})`);
     const file = path.join(out, `${name}.png`);

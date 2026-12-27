@@ -36,17 +36,17 @@ const rings = [103, 130, 157, 184, 211].map((r, i) => {
 
     <div class="container hero__inner">
       <div class="hero__copy">
-        <p class="hero__eyebrow">Project Islet-1 <a href="/roadmap">Stage 0 · Computer design</a></p>
+        <p class="hero__eyebrow">Project Islet-1 <a href="/roadmap">Stage 0 · Awaiting lab tests</a></p>
         <h1 id="home-heading">Help develop an open blueprint for a type&nbsp;1 diabetes cure</h1>
         <p class="hero__lead">
-          We’re using AI to design replacement cells that could free people from insulin injections and lifelong anti-rejection drugs. Anyone can help test the ideas.
+          We’re using AI to design replacement cells that could free people from insulin injections and lifelong anti-rejection drugs. Anyone can help test these ideas.
         </p>
         <div class="hero__cta">
           <a class="btn btn--light" href={startHref}>Start here</a>
           <a class="textlink textlink--dark" href="/blueprint">See the blueprint →</a>
           <a class="textlink textlink--dark filmlink" aria-haspopup="dialog" href={film.large} data-film-open>
             <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M8 6.5v7l5.5-3.5z" fill="currentColor"></path></svg>
-            <span>Watch the <span class="long-label">launch </span>film ({film.minutes} min)</span>
+            <span>Watch <span class="long-label">the launch </span>film <span class="long-label">({film.minutes} min)</span></span>
           </a>
         </div>
       </div>
@@ -55,7 +55,7 @@ const rings = [103, 130, 157, 184, 211].map((r, i) => {
         <div class="diagram">
           <svg viewBox="0 0 460 460" aria-hidden="true" focusable="false">
             {rings.map(({ r }, i) => (
-              <circle class="orbit" data-ring={i} cx="230" cy="230" r={r} fill="none"
+              <circle class:list={["orbit",{selected:i===0}]} data-ring={i} cx="230" cy="230" r={r} fill="none"
                 stroke="var(--accent-lt)" stroke-width="1.4" stroke-dasharray="3 5" stroke-opacity=".54"/>
             ))}
             {rings.map(({r},i) => (
@@ -82,17 +82,17 @@ const rings = [103, 130, 157, 184, 211].map((r, i) => {
           </g>
           </svg>
           {rings.map(({ x, y }, i) => (
-            <a class="test-point" data-test={i} href={`#test-${gates[i].n}`}
+            <a class="test-point" data-test={i} aria-current={i===0?"true":undefined} aria-controls="current-test" href={`#test-${gates[i].n}`}
               aria-label={`Test ${gates[i].n} · ${gates[i].short}`}
               style={`left:${x/4.6}%;top:${y/4.6}%`}>
               <span>{gates[i].n}</span>
             </a>
           ))}
         </div>
-        <figcaption>
-          <span class="hint">Select a number to explore the five tests.</span>
+        <figcaption id="current-test" aria-live="polite" aria-atomic="true">
+          <span class="hint">Select a number to explore the five tests</span>
           {gates.map((gate,i) => (
-            <a class="reading" href={`#test-${gate.n}`} hidden={i>0}>
+            <a class="reading" aria-controls="gates" href={`#test-${gate.n}`} hidden={i>0}>
               <strong>{gate.short} <span aria-hidden="true">→</span></strong>
               <span>{questions[i]}</span>
             </a>
@@ -116,10 +116,12 @@ const rings = [103, 130, 157, 184, 211].map((r, i) => {
       });
     };
     points.forEach((a,i)=>{
-      a.addEventListener('pointerenter', e=>{if(e.pointerType==='mouse') select(i)});
       a.addEventListener('focus',()=>select(i));
-      // Keep all five controls as direct links, including for keyboard users.
-      a.addEventListener('click',()=>select(i));
+      a.addEventListener('click',e=>{
+        if(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+        e.preventDefault();
+        select(i);
+      });
       a.addEventListener('keydown', e=>{
         if(e.key.startsWith('Arrow')){
           e.preventDefault();
@@ -129,11 +131,28 @@ const rings = [103, 130, 157, 184, 211].map((r, i) => {
       });
     });
     cluster.querySelectorAll<SVGCircleElement>('[data-hit]').forEach((ring, i) => {
-      ring.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse') select(i)});
       ring.addEventListener('click',()=>points[i].click());
     });
+    function matchTest() {
+      const number=location.hash.match(/^#test-([1-5])$/);
+      if (number) select(Number(number[1])-1);
+    }
     select(0);
+    matchTest();
+    window.addEventListener('hashchange',matchTest);
+    window.addEventListener('home:test',e=>select((e as CustomEvent<number>).detail));
   }
+
+  // Incoming links and browser history can name any part of a collapsed chapter.
+  function revealHomeChapter() {
+    const target=document.getElementById(location.hash.slice(1));
+    const row=target?.closest<HTMLDetailsElement>('.guide-row');
+    if (!target || !row) return;
+    row.open=true;
+    if (!target.matches('[data-panel]')) requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+  }
+  revealHomeChapter();
+  window.addEventListener('hashchange',revealHomeChapter);
 </script>
 <style>
   .hero {
@@ -168,81 +187,91 @@ const rings = [103, 130, 157, 184, 211].map((r, i) => {
     opacity: 0.95;
     filter: hue-rotate(-14deg) saturate(1.2) brightness(1.2);
   }
+
   .hero {container:home/inline-size;}
   .hero__inner {
-    display:grid;
-    grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);
-    align-items:center;
-    gap:2rem;
-    padding-block:clamp(2.5rem,4.6vw,4.5rem);
+    display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
+    align-items:center; gap:1.5rem; padding-block:1.35rem 1.75rem;
   }
   .hero__eyebrow {
-    display:flex;align-items:center;flex-wrap:wrap;gap:0 .9rem;
-    color:var(--accent-lt);font-weight:500;
+    display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .85rem;
+    color:var(--link-on-dark);font-weight:500;font-size:1rem;
   }
   .hero__eyebrow a {
-    display:inline-flex;align-items:center;gap:.9rem;min-height:2.25rem;
-    font-size:.94rem;font-weight:400;color:var(--dark-soft);text-decoration:none;
+    border-left:1px solid #627482;padding-left:.85rem;
+    font-size:.95rem;font-weight:400;color:var(--dark-text);text-decoration:none;
   }
-  .hero__eyebrow a::before {content:"";width:1px;height:1em;background:var(--dark-line);}
   .hero__eyebrow a:hover,.filmlink:hover {text-decoration:underline;text-underline-offset:.2em;}
   h1 {
-    margin-block:1rem 1.4rem;
-    font-size:clamp(2.5rem,4.36vw,3.95rem);line-height:1.055;
-    font-weight:600;letter-spacing:-.035em;color:white;text-wrap:balance;
+    margin-block:1.05rem 1.24rem;max-width:21ch;
+    font-size:clamp(2.4rem,4.04vw,3.62rem);line-height:1.075;
+    font-weight:600;letter-spacing:-.034em;color:white;text-wrap:balance;
   }
   .hero__lead {
-    max-width:34rem;font-size:clamp(1.1rem,1.46vw,1.25rem);line-height:1.54;
-    color:var(--dark-soft);text-wrap:pretty;
+    max-width:35rem;font-size:clamp(1.08rem,1.42vw,1.23rem);line-height:1.51;
+    color:var(--dark-text);text-wrap:pretty;
   }
-  .hero__cta {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;margin-top:1.7rem;}
-  .filmlink {gap:.5rem;}
+  .hero__cta {display:flex;flex-wrap:wrap;align-items:center;gap:.15rem 1.25rem;margin-top:1.65rem;}
+  .hero__cta .textlink {font-size:1rem; min-height:2.75rem;display:inline-flex;align-items:center;}
+  .hero__cta .btn {min-height:3.1rem;padding-inline:1.65rem;}
+  .filmlink {gap:.48rem;}
   .hero__art {text-align:center;}
-  .diagram {position:relative;width:min(100%,26.5rem);margin-inline:auto;aspect-ratio:1;}
+  .diagram {position:relative;width:min(96%,27rem);margin-inline:auto;aspect-ratio:1;}
   .diagram svg {display:block;width:100%;height:100%;}
-  .orbit.selected {stroke-opacity:.97;stroke-width:2;stroke-dasharray:none;}
+  [data-hit] {cursor:pointer;}
+  .orbit {stroke:var(--accent-lt);stroke-opacity:.57;transition:stroke-opacity .2s ease;}
+  .orbit.selected {stroke-opacity:1;stroke-width:2;stroke-dasharray:none;}
   .test-point {
     position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);
-    width:2.85rem;height:2.85rem;border-radius:50%;text-decoration:none;
+    width:2.94rem;height:2.94rem;border-radius:50%;text-decoration:none;
   }
   .test-point span {
-    display:grid;place-items:center;width:2rem;height:2rem;
-    background:var(--ink);color:var(--dark-text);border:1.5px solid var(--accent-lt);border-radius:50%;
-    font-weight:600;
+    display:grid;place-items:center;width:2.25rem;height:2.25rem;
+    background:#07182e;color:#fff;border:1.5px solid #bacbff;border-radius:50%;
+    font-weight:600;font-size:1.08rem;transition:background .18s,color .18s,box-shadow .22s;
   }
-  .test-point:is([aria-current],:hover,:focus-visible) span {color:var(--ink);background:var(--link-on-dark);border-color:white;}
-  figcaption {margin:.25rem auto 0;max-width:24rem;}
-  .hint {color:var(--dark-soft);font-size:.94rem;}
-  .reading {display:block;color:var(--dark-text);text-decoration:none;text-wrap:balance;min-height:5em;}
-  .reading strong {display:block;margin:.45rem 0 .12rem;color:var(--link-on-dark);font-size:1.08rem;font-weight:600;}
+  .test-point:is([aria-current],:hover,:focus-visible) span {
+    color:var(--ink);background:#d5dfff;border-color:white;box-shadow:0 0 0 3px #728fff6b,0 0 20px #446cff;
+  }
+  figcaption {margin:.4rem auto 0;max-width:32rem;line-height:1.35;}
+  .hint {color:var(--dark-soft);font-size:.9rem;}
+  .reading {display:block;color:#eff4ff;text-decoration:none;text-wrap:balance;min-height:4.75rem;}
+  .reading strong {display:block;margin:.32rem 0 .24rem;color:var(--link-on-dark);font-size:1.28rem;font-weight:600;}
   .reading:hover strong {text-decoration:underline;text-underline-offset:.2em;}
-  @container home (width < 55rem) {
-    .hero__inner {grid-template-columns:1fr;max-width:40rem;gap:1.25rem;padding-block:2rem;}
-    h1 {font-size:clamp(2rem,7.8vw,3.5rem);margin-block:.75rem 1rem;}
-    .diagram {width:min(95%,19.5rem);}
-    .hero__cta {margin-top:1.2rem;}
-    .hero__bg::after {background:linear-gradient(180deg,#0b1b26ed 25%,#0b1b26a6 78%,#0b1b26);}
-    .hero__lead {font-size:1.09rem;}
-    .test-point span {width:1.875rem;height:1.875rem;}
+  @container home (width < 72rem) {
+    .long-label {display:none;}
+    .hero__cta {column-gap:1rem;}
   }
-  @container home (width < 27rem) {
-    .hero__inner {padding-block:1.35rem 1.5rem;gap:.6rem;}
-    .hero__cta {column-gap:.875rem;}
-    .hero__cta .btn {min-height:2.95rem;padding-inline:1.15rem;}
-    .filmlink {font-size:.94rem;}
-    .hero__eyebrow,.hero__eyebrow a {font-size:.875rem;gap:.6rem;}
-    .diagram {width:min(95%,17rem);}
+  @container home (width < 55rem) {
+    .hero__inner {grid-template-columns:1fr;max-width:44rem;gap:1rem;padding-block:1.6rem 1.22rem;}
+    h1 {font-size:clamp(2rem,7.7vw,3rem);max-width:24ch;margin-block:.7rem .9rem;}
+    .diagram {width:min(100%,20rem);}
+    .hero__cta {margin-top:1rem;}
+    .hero__bg::after {background:linear-gradient(180deg,#0b1b26ed 25%,#0b1b26a6 78%,#0b1b26);}
+    .hero__lead {font-size:1.1rem;}
+    .test-point span {width:2rem;height:2rem;font-size:1rem;}
+  }
+  @container home (width < 30rem) {
+    .hero__inner {gap:.75rem;padding-block:1.2rem 1rem;}
+    .hero__eyebrow,.hero__eyebrow a {font-size:.865rem;gap:.63rem;}
+    .hero__eyebrow a {padding-left:.63rem;}
+    .hero__lead {font-size:1rem;line-height:1.44;}
+    .hero__cta {justify-content:space-between;gap:.3rem;}
+    .hero__cta .btn {min-height:2.75rem;padding-inline:1.04rem;font-size:.975rem;}
+    .hero__cta .textlink {font-size:.935rem;}
+    .filmlink {gap:.35rem;}
+    .diagram {width:min(96%,17.5rem);}
+    .reading {min-height:4.4rem;}
+    .reading strong {font-size:1.12rem;}
+    .hint {font-size:.855rem;}
+    .test-point span {width:1.88rem;height:1.88rem;}
   }
   @container home (width < 24rem) {
-    .hero__cta .textlink {font-size:.955rem;}
-  }
-
-  [data-hit] {cursor:pointer;}
-  @container home (width < 29rem) {
-    .long-label {display:none;}
-    .hero__lead {line-height:1.48;}
-  }
-  @container home (width < 22rem) {
-    .filmlink {font-size:.885rem;gap:.3rem;}
+    .hero__cta .btn {width:100%;}
+    .hero__cta .textlink {padding-inline:.1rem;}
+    h1 {font-size:clamp(1.66rem,8.1vw,1.94rem);}
+    .hero__eyebrow,.hero__eyebrow a {font-size:.8rem;gap:.49rem;}
+    .hero__eyebrow a {padding-left:.49rem;}
+    .diagram {width:min(95%,16rem);}
   }
 </style>

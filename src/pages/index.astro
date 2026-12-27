@@ -1,10 +1,13 @@
 ---
+import { Image } from 'astro:assets';
+import fingerprint from '../assets/origins/t1d-origins.png';
+import BlueprintArt from '../components/art/Blueprint.astro';
 import Layout from '../layouts/Layout.astro';
 import IsletIntro from '../components/IsletIntro.astro';
 import ProblemSection from '../components/ProblemSection.astro';
 import FiveTests from '../components/FiveTests.astro';
 import BuildLayers from '../components/BuildLayers.astro';
-import BlueprintArt from '../components/art/Blueprint.astro';
+import '../styles/home-reader.css';
 import GoalSection from '../components/GoalSection.astro';
 import Doors from '../components/Doors.astro';
 import LatestIips from '../components/LatestIips.astro';
@@ -47,24 +50,69 @@ const pillars = [
   <FilmIntro auto />
 
   <IsletIntro />
-  <Doors />
 
-  <GoalSection />
-  <ProblemSection />
+  <div data-home-reader>
+    <nav class="programmes container" aria-label="OpenIslet research programmes">
+      <a href="/blueprint">
+        <span aria-hidden="true" class="programme-mark blueprint-mark"><BlueprintArt /></span>
+        <span><strong>Islet-1</strong>How could we replace the cells that make insulin?</span>
+      </a>
+      <a href="/t1d-origins">
+        <span aria-hidden="true" class="programme-mark origins-mark">
+          <Image src={fingerprint} alt="" width={384} height={216} format="webp" quality={90} />
+        </span>
+        <span><strong>T1D Origins</strong>Why does the immune system attack them?</span>
+      </a>
+    </nav>
+    <Doors />
+    <section class="reader-index" aria-labelledby="home-guide">
+      <div class="container guide-lead">
+        <div>
+          <h2 id="home-guide">Inside the research</h2>
+          <p>We’re investigating what starts the immune attack and how to protect replacement cells from it.</p>
+        </div>
+        <a class="textlink" href="/research">Read the papers →</a>
+      </div>
 
-  {/* The invitation comes as soon as a visitor knows what the cure is, with the newest changes above it as proof of life. */}
-  <LatestIips />
-  <section id="help" class="container home-help">
-    <div>
-      <span id="help-ai"></span><span id="help-lab"></span>
-      <h2 class="h2">Help improve a design</h2>
-      <p>Give the blueprint to your AI, investigate one question, then ask a fresh chat to review what you found.</p>
-    </div>
-    <a class="btn btn--primary" href="/start?guide=iip#iip-guide">Follow the six steps →</a>
-  </section>
+      <details class="guide-row">
+        <summary><img src="/problem/recognition.webp" alt="" width="144" height="100" loading="lazy" />
+          <span><strong>Why replacing cells is difficult</strong>Compare today’s approaches with the ideas behind Islet-1.</span>
+        </summary>
+        <ProblemSection />
+      </details>
 
-  <!-- How it works -->
-  <section class="pillars" id="how">
+      <details class="guide-row" data-test-chapter>
+        <summary><img src="/problem/insulin-release.webp" alt="" width="144" height="100" loading="lazy" />
+          <span><strong>The five design tests</strong>Explore how the cells would need to respond, survive and stay safe.</span>
+        </summary>
+        <FiveTests />
+      </details>
+
+      <details class="guide-row">
+        <summary><img src="/problem/oxygen.webp" alt="" width="144" height="100" loading="lazy" />
+          <span><strong>Where could the cells come from?</strong>Compare a person’s own cells with cells from a shared bank.</span>
+        </summary>
+        <section class="container cell-sources" id="designs">
+          <div>
+            <img src="/blueprint-art/own.webp" alt="" width="720" height="360" loading="lazy" />
+            <h3>Open-S</h3>
+            <p>Starting with the person’s own cells could avoid a donor mismatch. The original immune attack could still return.</p>
+          </div>
+          <div>
+            <img src="/blueprint-art/bank.webp" alt="" width="720" height="360" loading="lazy" />
+            <h3>Open-N, Open-R and Open-Z</h3>
+            <p>A screened volunteer’s stem cells could supply a bank for many people. The challenge is protecting these cells from rejection.</p>
+          </div>
+          <p>Both approaches aim to avoid deceased donor organs and lifelong anti-rejection drugs. The Primary Open Pathway allows a short course of these drugs. The Zero-Drug Foundation assumes none. Design C (formerly Open-C) is a reference design because it needs a licence. All these proposals await lab tests.</p>
+          <a class="textlink" href="/blueprint#open-designs">Compare open designs →</a>
+        </section>
+      </details>
+
+      <details class="guide-row">
+        <summary><img src="/problem/protection.webp" alt="" width="144" height="100" loading="lazy" />
+          <span><strong>How we check an idea</strong>Trace the evidence, see the computer checks and find out why some ideas were ruled out.</span>
+        </summary>
+          <section class="pillars" id="how">
     <div class="container">
       <p class="eyebrow">Open research</p>
       <h2 class="h2 head">How OpenIslet works</h2>
@@ -89,29 +137,38 @@ const pillars = [
     </div>
   </section>
 
-  <FiveTests />
-  <section class="open-intro section--dark on-dark" id="designs">
-    <div class="container">
-      <div>
-        <p class="eyebrow">The Islet-1 blueprint</p>
-        <h2 class="h2">The open designs</h2>
-        <p class="lead">Where could replacement cells come from — with <strong>zero deceased organ donors</strong> and <strong>no lifelong anti-rejection drugs</strong>? <span class="nobr">Open-S</span> would use a person’s own cells; <span class="nobr">Open-N</span>, <span class="nobr">Open-R</span> and <span class="nobr">Open-Z</span> scale from a single screened volunteer stem-cell bank. Explore the <strong>Primary Open Pathway</strong> and <strong>Zero-Drug Foundation</strong> (licence-dependent <span class="nobr">Design C</span> (formerly <span class="nobr">Open-C</span>) sits in Reference designs). All designs still need lab testing.</p>
-        <a class="btn btn--light" href="/blueprint#open-designs">Compare open designs →</a>
-      </div>
-      <div class="open-intro__drawing"><BlueprintArt /></div>
+
+      </details>
+
+      <details class="guide-row">
+        <summary><img src="/problem/human-islet.webp" alt="" width="144" height="100" loading="lazy" />
+          <span><strong>From computer design to a clinical trial</strong>See where the project stands and what a lab would have to test next.</span>
+        </summary>
+        <GoalSection />
+      </details>
+    </section>
+  <LatestIips />
+  <section id="help" class="container home-help">
+    <div>
+      <span id="help-ai"></span><span id="help-lab"></span>
+      <h2 class="h2">Help improve a design</h2>
+      <p><a href="/start#step-1">Start with any AI chat</a>. Investigate one question, then ask a fresh chat to review what you found.</p>
     </div>
+    <a class="btn btn--primary" href="/start?guide=iip#iip-guide">Follow the six steps →</a>
   </section>
 
   <section class="closing">
     <div class="container closing__row">
-      <h2 class="closing__h">Help improve the blueprint</h2>
+      <h2 class="closing__h">Have an idea or a question?</h2>
       <div class="closing__cta">
         <a class="btn btn--primary btn--lg" href={startHref}>Start here</a>
         <a class="textlink" href="/contributions">See who has contributed →</a>
       </div>
     </div>
   </section>
+  </div>
 </Layout>
+
 
 <style>
   .home-help {
@@ -120,21 +177,6 @@ const pillars = [
     border-bottom:1px solid var(--line-strong);
   }
   .home-help p {margin-top:.6rem;max-width:58ch;color:var(--body);text-wrap:pretty;}
-  .open-intro .container {
-    display: grid;
-    grid-template-columns: minmax(0, 40rem) minmax(0, 25rem);
-    justify-content: space-between;
-    align-items: center;
-    gap: 2.5rem;
-    padding-block: clamp(2.5rem, 5vw, 4rem);
-  }
-  .open-intro h2 { margin: .6rem 0 1rem; color: white; }
-  .open-intro .lead { text-wrap: pretty; }
-  .open-intro .btn { margin-top: 1.5rem; }
-  @media (max-width: 52em) {
-    .open-intro .container { grid-template-columns: minmax(0, 1fr); }
-    .open-intro__drawing { display: none; }
-  }
   .closing {
     padding-block: clamp(2.5rem, 5vw, 3.5rem);
     background: var(--tint);
