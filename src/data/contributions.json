@@ -2641,5 +2641,34 @@
       "badge": "signal",
       "note": "Added a non-adjudicating Gate 32/45 stressed-debris and insulin C19S diagnostic companion (Srivastava 2026, PMID 41315082): register-locked SPR/BLI, sub-lethal SC-islet LC-MS/MS with live-cell antioxidant and lysis controls, disjoint Part A groups, and three-arm DQ8-stratified Part B plates (DEC-176; +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0094",
+    "date": "2026-12-28",
+    "decided": "2026-12-29",
+    "title": "Gate 52 adjudicates only the pooled NK roster mean, leaving its CMV anti-masking rule unenforced",
+    "summary": "Shows that Gate 52 applies its 15% NK-lysis ceiling only to the pooled donor average, letting an honestly reported CMV-serostatus subgroup exceed the bound at 26.35% (n = 6) or 91.32% (n = 20) while clearing the gate, and proposes per-stratum adjudication.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Added symmetric <=15% CMV+ and CMV- NK-lysis mean bounds across resting and primed arms (revisable pre-lab choice), raised CMV floors to >=3 and >=1/3 of donors, added per-stratum U95 watch warnings with bimodal caveats, and mirrored checks into master gate topology (DEC-177; +0.00 pp)."
+    }
   }
 ]

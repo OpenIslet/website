@@ -53,13 +53,13 @@ export function readSpecEvidence(registry, readBytes, latest, scenarios) {
   const gate52 = gate52Count(load(receipt81Path).data);
   const draft = registry.versioning;
   const { latest_iip: iip, latest_decision: decision, last_updated: date } = draft;
-  requireThat(iip === 'IIP-0093' && decision === 'DEC-176' && date === '2026-12-25' &&
+  requireThat(iip === 'IIP-0094' && decision === 'DEC-177' && date === '2026-12-29' &&
     draft.baseline_schema_version === 'v0.8.0' && draft.baseline_release_date === '2026-11-01' &&
-    draft.draft_revision === 'v0.8.0-iip0093' &&
+    draft.draft_revision === 'v0.8.0-iip0094' &&
     receipt.contribution_id === 'IIP-0085' && receipt.decision_id === 'DEC-169' &&
     receipt87.contribution_id === 'IIP-0087' && receipt87.decision_id === 'DEC-171' && receipt87.date_utc === '2026-12-18' &&
     receipt87.amended_by_contribution_id === 'IIP-0089' && receipt87.amended_by_decision_id === 'DEC-173' && receipt87.amended_date_utc === '2026-12-19' &&
-    gy043?.amended_by_contribution_id === 'IIP-0091' && gy043?.amended_by_decision_id === 'DEC-174' && gy043?.amended_date_utc === '2026-12-21' &&
+    gy043?.amended_by_contribution_id === 'IIP-0094' && gy043?.amended_by_decision_id === 'DEC-177' && gy043?.amended_date_utc === '2026-12-29' &&
     gy010?.amended_by_contribution_id === 'IIP-0093' && gy010?.amended_by_decision_id === 'DEC-176' && gy010?.amended_date_utc === '2026-12-25' &&
     latest.version === draft.baseline_schema_version && latest.date === date &&
     latest.title.match(/\bIIP-\d+\b/)?.[0] === iip &&
