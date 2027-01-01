@@ -28,12 +28,29 @@ test('ORIGINS-000 has its own title, identifier, version and discoverable addres
   assert.ok(read('/llms.txt').includes(theory.home));
   one(doc('/research'),'main a[href="'+theory.home+'"]');
   const shown=existsSync(path('/t1d-origins/index.html'));
-  assert.equal(theory.guide, '/t1d-origins/origins-000');
+  assert.equal(theory.mirror, '/t1d-origins/origins-000');
+  assert.equal(theory.guide, theory.mirror+'/guide');
+  assert.equal(existsSync(path(theory.mirror+'/index.html')),shown);
+  assert.equal(read('/sitemap.xml').includes(theory.mirror+'</loc>'),false);
   assert.equal(existsSync(path(theory.guide+'/index.html')),shown);
   assert.equal(read('/sitemap.xml').includes(theory.guide+'</loc>'),shown);
   if (shown) {
     const origin=doc('/t1d-origins');
-    assert.equal(one(origin,'#theory-title a').href,theory.guide);
+    assert.equal(one(origin,'#theory-title a').href,theory.mirror);
+    one(origin,'.theory-links a[href="'+theory.mirror+'"]');
+    one(origin,'.theory-links a[href="'+theory.guide+'"]');
+    const mirror=doc(theory.mirror);
+    assert.equal(one(mirror,'link[rel="canonical"]').href,'https://openislet.org'+theory.home);
+    assert.equal(one(mirror,'a.nav__link[href="/t1d-origins"]')['aria-current'],'location');
+    assert.equal(one(mirror,'meta[name="citation_doi"]').content,theory.doi);
+    for(const view of [mirror, entry]) {
+      one(view,'.reading-modes a[href="'+theory.guide+'"]');
+      one(view,'article #abstract');
+      one(view,'article #references');
+    }
+    const article=url=>read(url+'/index.html').match(/<article class="text"[^>]*>([\s\S]*?)<\/article>/)?.[1];
+    assert.ok(article(theory.home)?.includes('ref-150'));
+    assert.equal(article(theory.mirror),article(theory.home));
     const guide=doc(theory.guide);
     assert.equal(one(guide,'a.nav__link[href="/t1d-origins"]')['aria-current'],'location');
     assert.equal(one(guide,'link[rel="canonical"]').href,'https://openislet.org'+theory.guide);
@@ -52,9 +69,26 @@ test('ORIGINS-000 has its own title, identifier, version and discoverable addres
   one(doc('/research'),'#origins-paper a[href="/research/origins-001"]');
   one(doc('/research'),'#theory-paper a[href="/research/origins-000"]');
 });
-for (const url of [theory.home, theory.guide]) {
+test('all ORIGINS-000 entry points use one feedback destination, separate from ORIGINS-001',built,()=>{
+  assert.equal(theory.feedback,theory.home+'#feedback');
+  const target='a[href="'+theory.feedback+'"]';
+  one(doc('/research'),'main '+target);
+  one(doc(theory.home),'.downloads '+target);
+  one(doc(theory.home),'#feedback a[href="mailto:hello@openislet.org?subject=ORIGINS-000%20v0.6"]');
+  if (existsSync(path('/t1d-origins/index.html'))) {
+    one(doc('/t1d-origins'),'.theory-links '+target);
+    one(doc(theory.mirror),'.downloads '+target);
+    one(doc(theory.guide),'.actions '+target);
+    for (const url of [theory.home,theory.mirror,theory.guide]) {
+      for (const sel of ['#reader-discussion','[data-paper]','[data-surface]','a[href$="#reader-discussion"]']) {
+        assert.equal(matches(doc(url),sel).length,0,url+' '+sel);
+      }
+    }
+  }
+});
+for (const url of [theory.home, theory.mirror, theory.guide]) {
   test(url+' exposes eight questions and eleven findings with stable IDs',built,()=>{
-    if (url===theory.guide && !existsSync(path('/t1d-origins/index.html'))) return;
+    if (url!==theory.home && !existsSync(path('/t1d-origins/index.html'))) return;
     const page=doc(url);
     assert.equal(links.length,8);
     assert.equal(findings.length,11);

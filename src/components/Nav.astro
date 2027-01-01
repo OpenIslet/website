@@ -5,7 +5,7 @@ import { menuSections, navItems, showOrigins, contact, repo, startHref, social }
 
 interface Props { current?: string }
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const activePath = path === theory.guide ? '/t1d-origins'
+const activePath = path === theory.mirror || path === theory.guide ? '/t1d-origins'
   : path.startsWith('/research/') ? '/research'
   : path === '/blueprint/reference' ? '/blueprint' : path;
 const shortcuts = ['/about','/problem','/blueprint','/roadmap','/contributions','/research',showOrigins ? '/t1d-origins' : '/just-diagnosed'].map(href => {
