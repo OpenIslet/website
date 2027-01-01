@@ -1,6 +1,27 @@
 [
   {
     "version": "v0.8.0",
+    "date": "2027-01-01",
+    "title": "Enforce per-donor orthogonal NK positive controls in Gate 52 (IIP-0095)",
+    "summary": "Closes Gate 52's plate-average effector control loophole on cloak-free Open-N and identity-held Arm-Z-Open-EP by requiring every enrolled NK donor to reach >=30% lysis against an allowlisted orthogonal target (K562 or cytokine-primed bare class-I-null control), failing closed on inactive donors, and mirroring the checks into the master gate verifier (live odds unchanged at +0.00 pp).",
+    "changes": [
+      {
+        "kind": "added",
+        "text": "Required per-donor NK effector competence controls (>=30.0% lysis for every enrolled donor, DEC-178) keyed 1:1 to the NK roster from the same aliquot at matched E:T ratio, stopping inactive or degraded donors from diluting graft lysis."
+      },
+      {
+        "kind": "added",
+        "text": "Added an orthogonal target allowlist (K562 or cytokine-primed bare class-I-null control, never the test graft), enforced hard fail on any sub-floor donor or >0.15 pp scalar mismatch while holding missing fields, and expanded Gate 52's suite to 154 checks."
+      },
+      {
+        "kind": "fixed",
+        "text": "Mirrored per-donor minimum lysis, verified donor count, competence flag, target allowlist, and 0.15 pp-tolerant scalar bounds into the master Stage-0 gate check, updated GY-043 and OQ-021, and kept all designs and live odds unchanged (+0.00 pp)."
+      }
+    ],
+    "contribution": "IIP-0095"
+  },
+  {
+    "version": "v0.8.0",
     "date": "2026-12-29",
     "title": "Enforce per-stratum CMV NK-lysis bounds and donor balance in Gate 52 (IIP-0094)",
     "summary": "Closes the Gate 52 cross-stratum masking loophole on cloak-free Open-N and identity-held Arm-Z-Open-EP by enforcing <=15% NK-lysis means separately on both CMV+ and CMV- donor subgroups across resting and primed arms, requiring at least three donors and one-third of the roster in each subgroup, and mirroring the rules into the master gate check (live odds unchanged at +0.00 pp).",

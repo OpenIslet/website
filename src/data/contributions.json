@@ -2670,5 +2670,34 @@
       "badge": "signal",
       "note": "Added symmetric <=15% CMV+ and CMV- NK-lysis mean bounds across resting and primed arms (revisable pre-lab choice), raised CMV floors to >=3 and >=1/3 of donors, added per-stratum U95 watch warnings with bimodal caveats, and mirrored checks into master gate topology (DEC-177; +0.00 pp)."
     }
+  },
+  {
+    "id": "IIP-0095",
+    "date": "2027-01-01",
+    "decided": "2027-01-01",
+    "title": "Gate 52's NK effector competence control is a plate-level scalar, not per-donor",
+    "summary": "Shows that Gate 52 checks natural killer cell activity only as one plate average rather than per donor, letting dead or weak donor cells dilute graft killing so a failing lot can pass, and proposes per-donor checks against a separate control target.",
+    "type": "Problem found",
+    "status": "merged",
+    "version": "v0.8.0",
+    "contributor": {
+      "handle": "frafra013",
+      "kind": "person",
+      "github": "frafra013",
+      "name": "giufra",
+      "x": "koolay1899",
+      "verified": {
+        "github": true,
+        "orcid": false
+      }
+    },
+    "models": [
+      "Claude Opus 5 (Anthropic)"
+    ],
+    "outcome": {
+      "kind": "changed_blueprint",
+      "badge": "signal",
+      "note": "Required per-donor NK positive controls (>=30% lysis per enrolled donor) against an allowlisted orthogonal target (K562 or cytokine-primed bare class-I-null control), enforced hard fail on inactive donors or scalar mismatch, and mirrored all checks into master gate topology (DEC-178; +0.00 pp)."
+    }
   }
 ]
