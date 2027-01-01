@@ -3,7 +3,7 @@ const home = '/research/origins-000';
 const version = 'v0.6';
 const edition = home + '/' + version;
 export const theory = {
-  home, version, date: '2027-01-01',
+  home, guide: '/t1d-origins/origins-000', version, date: '2027-01-01',
   title: 'A Living Mechanistic Theory of Human Type 1 Diabetes',
   subtitle: 'What Triggers and Sustains Selective Beta-Cell Autoimmunity?',
   author: 'OpenIslet Contributors',

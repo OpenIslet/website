@@ -26,37 +26,59 @@ test('ORIGINS-000 has its own title, identifier, version and discoverable addres
   assert.equal(one(entry,'link[rel="canonical"]').href,'https://openislet.org'+theory.home);
   assert.ok(read('/sitemap.xml').includes(theory.home+'</loc><lastmod>'+theory.date));
   assert.ok(read('/llms.txt').includes(theory.home));
-  for(const url of ['/research','/t1d-origins']){
-    if(url==='/t1d-origins' && !existsSync(path(url+'/index.html'))) continue;
-    one(doc(url),'main a[href="'+theory.home+'"]');
+  one(doc('/research'),'main a[href="'+theory.home+'"]');
+  const shown=existsSync(path('/t1d-origins/index.html'));
+  assert.equal(theory.guide, '/t1d-origins/origins-000');
+  assert.equal(existsSync(path(theory.guide+'/index.html')),shown);
+  assert.equal(read('/sitemap.xml').includes(theory.guide+'</loc>'),shown);
+  if (shown) {
+    const origin=doc('/t1d-origins');
+    assert.equal(one(origin,'#theory-title a').href,theory.guide);
+    const guide=doc(theory.guide);
+    assert.equal(one(guide,'a.nav__link[href="/t1d-origins"]')['aria-current'],'location');
+    assert.equal(one(guide,'link[rel="canonical"]').href,'https://openislet.org'+theory.guide);
+    assert.equal(one(guide,'nav[aria-label="T1D Origins"] a').href,'/t1d-origins');
+    assert.equal(one(guide,'.actions .btn').href,theory.home);
+    one(guide,'.actions a[href="'+theory.pdf+'"]');
+    one(guide,'.actions a[href="'+theory.zip+'"]');
+    one(guide,'.anatomy image[href="/problem/human-islet.webp"]');
+    one(guide,'.map image[href="'+theory.figure+'"]');
+    one(guide,'#prediction');
+    one(guide,'#cite');
+    for (const selector of ['meta[name="citation_doi"]','.oi-paper','#abstract']) {
+      assert.equal(matches(guide,selector).length,0,selector);
+    }
   }
   one(doc('/research'),'#origins-paper a[href="/research/origins-001"]');
   one(doc('/research'),'#theory-paper a[href="/research/origins-000"]');
 });
-test('ORIGINS-000 exposes eight questions about the mechanism and eleven findings with stable IDs',built,()=>{
-  const page=doc(theory.home);
-  assert.equal(links.length,8);
-  assert.equal(findings.length,11);
-  for (let i=1;i<=8;i++) {
-    one(page,'details#M0'+i+' summary');
-    one(page,'rect[data-frame="M0'+i+'"]');
-    const step=links[i-1];
-    one(page,'.step-links a[href="#'+step.id+'"]');
-    one(page,'.map a[href="#'+step.id+'"]');
-    one(page,'a[href="#'+step.id+'"] rect[data-frame="'+step.id+'"]');
-    one(page,'#'+step.id+' a[href="#finding-'+step.finding+'"]');
-    one(page,'#finding-'+step.finding+' a[href="#'+step.id+'"]');
-    one(page,'#'+step.id+' a[href="'+theory.pdf+'#page='+step.page+'"]');
-  }
-  one(page,'button[data-prev]');
-  one(page,'button[data-next]');
-  for (let i=1;i<=11;i++) one(page,'details#finding-'+i+' summary');
-  one(page,'#finding-2 a[href="/research/origins-001"]');
-  for(const a of matches(page,'main a[href^="#"]')){
-    const href=a.attributes.href;
-    one(page,'[id="'+href.slice(1)+'"]');
-  }
-});
+for (const url of [theory.home, theory.guide]) {
+  test(url+' exposes eight questions and eleven findings with stable IDs',built,()=>{
+    if (url===theory.guide && !existsSync(path('/t1d-origins/index.html'))) return;
+    const page=doc(url);
+    assert.equal(links.length,8);
+    assert.equal(findings.length,11);
+    for (let i=1;i<=8;i++) {
+      one(page,'details#M0'+i+' summary');
+      one(page,'rect[data-frame="M0'+i+'"]');
+      const step=links[i-1];
+      one(page,'.step-links a[href="#'+step.id+'"]');
+      one(page,'.map a[href="#'+step.id+'"]');
+      one(page,'a[href="#'+step.id+'"] rect[data-frame="'+step.id+'"]');
+      one(page,'#'+step.id+' a[href="#finding-'+step.finding+'"]');
+      one(page,'#finding-'+step.finding+' a[href="#'+step.id+'"]');
+      one(page,'#'+step.id+' a[href="'+theory.pdf+'#page='+step.page+'"]');
+    }
+    one(page,'button[data-prev]');
+    one(page,'button[data-next]');
+    for (let i=1;i<=11;i++) one(page,'details#finding-'+i+' summary');
+    one(page,'#finding-2 a[href="/research/origins-001"]');
+    for(const a of matches(page,'main a[href^="#"]')){
+      const href=a.attributes.href;
+      one(page,'[id="'+href.slice(1)+'"]');
+    }
+  });
+}
 test('ORIGINS-000 v0.6 article, diagram and supplement retain their accepted bytes',built,()=>{
   const page=doc(theory.home);
   for(const [url,hash] of [

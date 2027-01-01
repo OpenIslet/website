@@ -1,0 +1,310 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import guideScript from '../../scripts/origins/theory-guide.js?url&no-inline';
+import { longDate, showOrigins, contact } from '../../data/site';
+import { theory as paper } from '../../data/origins-papers/theory';
+import { links, findings } from '../../data/origins-papers/theory-guide';
+import { v2 } from '../../data/origins-papers/series';
+
+// The interactive guide belongs to T1D Origins. The paper and its citation metadata stay in Research.
+export function getStaticPaths() {
+  return showOrigins ? [{ params: { origins: 't1d-origins' } }] : [];
+}
+
+const doi = 'https://doi.org/' + paper.doi;
+const cite = paper.author + ' (2027). ' + paper.title + ': ' + paper.subtitle + ' (ORIGINS-000 ' + paper.version + ') [Preprint]. Zenodo. ' + doi;
+---
+<Layout title={'ORIGINS-000 · Explore the eight steps'} current="/t1d-origins" description={paper.summary}>
+  <article class="theory">
+    <header class="container lead">
+      <div class="lead-copy">
+        <nav aria-label="T1D Origins">
+          <a href="/t1d-origins">T1D Origins</a><span aria-hidden="true">/</span>
+          <span class="id">ORIGINS-000 · {paper.version}</span>
+        </nav>
+        <h1>{paper.title}</h1>
+        <p class="subtitle">{paper.subtitle}</p>
+        <p class="by">{paper.author} <span>·</span> <time datetime={paper.date}>{longDate(paper.date)}</time></p>
+        <p class="status">Preprint · Not peer reviewed</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={paper.home}>Read the paper</a>
+          <a class="download" href={paper.pdf} aria-label="Read the PDF, 37 pages">PDF <span>37 pages</span></a>
+          <a class="download" href={paper.zip} aria-label="Download the supplement ZIP" download>
+            <svg viewBox="0 0 20 20" width="19" height="19" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" /></svg>
+            Supplement <span>ZIP</span>
+          </a>
+        </div>
+        <a class="doi" href={doi}>DOI {paper.doi}</a>
+      </div>
+      <figure class="anatomy">
+        <svg viewBox="0 0 540 313" aria-hidden="true" width="540" height="313">
+          <image href="/problem/human-islet.webp" x="46" y="5" width="447" height="310"/>
+          <g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke="#283ca8" d="M14 49h88l80 52"/>
+            <path stroke="#086172" d="M527 32h-71l-63 38"/>
+            <path stroke="#98424d" d="M14 266h90l-11-48"/>
+            <path stroke="#284454" d="M526 275h-92l-87-59"/>
+          </g>
+          <g stroke="white" stroke-width="2">
+            <circle fill="#283ca8" cx="182" cy="101" r="4"/>
+            <circle fill="#086172" cx="393" cy="70" r="4"/>
+            <circle fill="#98424d" cx="93" cy="218" r="4"/>
+            <circle fill="#284454" cx="347" cy="216" r="4"/>
+          </g>
+          <g font-size="17" font-weight="600">
+            <text x="14" y="39" fill="#283ca8">Beta cell</text>
+            <text x="527" y="23" text-anchor="end" fill="#086172">T cell</text>
+            <text x="14" y="287" fill="#943b47">Blood vessel</text>
+            <text x="526" y="296" text-anchor="end" fill="#284454">Islet</text>
+          </g>
+        </svg>
+        <figcaption>An islet is a cluster of cells in the pancreas. Its beta cells make insulin.</figcaption>
+      </figure>
+    </header>
+    <nav class="jump" aria-label="On this page">
+      <div class="container">
+        <a href="#mechanism">8 steps</a>
+        <a href="#findings">11 findings</a>
+        <a href="#prediction">The prediction</a>
+        <a href="#cite">Cite</a>
+      </div>
+    </nav>
+    <div class="container">
+      <section class="reading" id="mechanism" aria-labelledby="mechanism-title">
+        <div class="explore">
+          <h2 id="mechanism-title">How could the attack begin?</h2>
+          <p>Some T cells can recognise beta cells even in people without diabetes. We propose two ways this recognition could turn into injury. <strong>What beta cells show the immune system could change, or the brakes on T cells could weaken.</strong> We don’t yet know which happens first, and both could happen together.</p>
+          <p>Once injury begins, inflammation could change what surviving beta cells display. That might keep the attack going long after the first trigger has gone.</p>
+          <div class="walk" id="steps">
+            <nav class="step-links" aria-label="Explore the eight steps" hidden>
+              {links.map(({id,title},i) => (
+                <a href={'#'+id} aria-label={'Step '+(i+1)+' of 8. '+title} title={title}>{i+1}</a>
+              ))}
+            </nav>
+            <div class="steps" aria-live="polite">
+              {links.map(({id,title,idea,test,page,finding}) => (
+                <details id={id} open>
+                  <summary><span class="id">{id}</span>{title}</summary>
+                  <div class="answer">
+                    <h3><span class="id">{id}</span>{title}</h3>
+                    <p>{idea}</p>
+                    <p class="test">{test}</p>
+                    <div class="sources">
+                      <a href={'#finding-'+finding}>Finding {finding} · {findings[finding-1][0]}&nbsp;↓</a>
+                      <a href={paper.pdf+'#page='+page}>Paper, p. {page} ↗</a>
+                    </div>
+                    {id==='M03' && <a href={v2.home}>Read the separate ORIGINS-001 study →</a>}
+                  </div>
+                </details>
+              ))}
+            </div>
+            <div class="turn" hidden>
+              <button type="button" data-prev>← Back</button>
+              <span data-position></span>
+              <button type="button" data-next>Next step →</button>
+            </div>
+          </div>
+        </div>
+        <figure class="map">
+          <p class="hint">Choose a part of the diagram to explore it. Some steps may overlap or follow different paths.</p>
+          <svg viewBox="0 0 492 474" width="492" height="474" role="group" aria-labelledby="mech-art">
+              <title id="mech-art">Two possible routes to selective beta-cell injury, a possible feedback loop, and insulin supply falling below demand</title>
+              <image href={paper.figure} width="492" height="474"/>
+              {links.map(({frame,id,title},i)=>{
+                const [x,y,width,height]=frame.split(',').map(Number);
+                return <a href={'#'+id} aria-label={'Step '+(i+1)+'. '+title}>
+                  <title>{title}</title>
+                  <rect data-frame={id} x={x} y={y} width={width} height={height} rx="4"/>
+                </a>;
+              })}
+          </svg>
+          <figcaption><a href={paper.figure}>Enlarge diagram ↗</a> <a href={paper.pdf+'#page=4'}>Read page 4 →</a></figcaption>
+        </figure>
+      </section>
+      <section class="results" id="findings" aria-labelledby="findings-title">
+        <div class="intro">
+          <h2 id="findings-title">Summary of OpenIslet’s findings</h2>
+          <p>Ten analyses of human data and one separate study of insulin RNA. Each finding addresses a different part of the theory.</p>
+          <a href={paper.pdf+'#page=2'}>See the numbers in Box 1 →</a>
+        </div>
+        <div class="rows">
+          {findings.map(([heading,body],i)=>(
+            <details id={'finding-'+(i+1)}>
+              <summary><span class="num">{String(i+1).padStart(2,'0')}</span>{heading}</summary>
+              <div class="answer"><p>{body}</p>
+                {i===1 && <a href={v2.home}>Read ORIGINS-001 →</a>}
+                {links.filter(link=>link.finding===i+1).map(link=>
+                  <a href={'#'+link.id}>↑ Back to step {Number(link.id.slice(1))} · {link.title}</a>
+                )}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+    <section class="prediction" id="prediction" aria-labelledby="predict-title">
+      <div class="container">
+        <div>
+          <p class="label">Central prediction</p>
+          <h2 id="predict-title">What would change our minds?</h2>
+        </div>
+        <div>
+          <p>If changes on the surface of beta cells help sustain the attack, measuring them should improve predictions of future insulin loss beyond what we can learn from immune activity and insulin production alone.</p>
+          <p>If predictions don’t improve, that weakens the idea. Even a better forecast could reflect hidden inflammation. To show a feedback loop, we’d need evidence that a change in what beta cells display can itself alter how T cells respond.</p>
+          <a href={paper.pdf+'#page=37'}>See what would challenge each link →</a>
+        </div>
+      </div>
+    </section>
+    <footer class="container credits" id="cite">
+      <div>
+        <h2>Cite this version</h2>
+        <p class="citation">{cite}</p>
+        <div class="tools"><button type="button" hidden data-copy>Copy citation</button><a href={doi}>View on Zenodo ↗</a></div>
+        <span role="status"></span>
+      </div>
+      <div>
+        <h2>Help improve the theory</h2>
+        <p>Each edition records what we think and why. If you have evidence that strengthens or challenges a link, include its number and the source in <a href={'mailto:'+contact.email+'?subject=ORIGINS-000%20v0.6'}>a note to OpenIslet</a>.</p>
+        <p>The <a href={paper.zip} download>supplement</a> includes the data tables, corrections and source licences. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> covers OpenIslet’s original work. Third-party material keeps its own terms.</p>
+        <a href="/t1d-origins">Explore T1D Origins →</a>
+      </div>
+    </footer>
+  </article>
+</Layout>
+<script is:inline type="module" src={guideScript}></script>
+<style>
+  .theory {background:white;--teal:#006575;--rhythm:clamp(1.7rem,3.2vw,3rem);font-size:1.04rem}
+  a {text-underline-offset:.19em}
+  p {color:var(--body);line-height:1.54;text-wrap:pretty}
+  p strong {font-weight:500;color:var(--ink)}
+  .lead,.reading,.results,.credits,.prediction .container {display:grid;align-items:center;gap:clamp(1.75rem,4vw,4rem);padding-block:var(--rhythm);grid-template-columns:1.35fr 1fr}
+  .lead nav,.actions,.jump .container,.tools {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+  .lead nav,.id,.num,.label {font:500 .9rem/1.4 var(--mono);color:var(--accent-dk)}
+  .lead nav a {font:500 .98rem var(--sans)}
+  h1,h2 {letter-spacing:-.033em;font-weight:600;line-height:1.1;text-wrap:balance}
+  h1 {color:var(--ink);font-size:clamp(2.05rem,3.55vw,3.2rem);margin:.7rem 0}
+  h2 {font-size:clamp(1.58rem,2.45vw,2.12rem);margin-bottom:.85rem}
+  .subtitle {text-wrap:balance;font-weight:500;color:var(--teal);line-height:1.3;font-size:clamp(1.13rem,1.58vw,1.35rem)}
+  .by {margin-top:1.1rem;font-weight:500;color:var(--ink);font-size:1rem}
+  .by span {padding:0 .22rem}
+  .status,.doi,figcaption {font-size:.95rem;color:var(--muted)}
+  .doi {display:inline-block;overflow-wrap:anywhere}
+  .actions {gap:.45rem 1.4rem;margin:1.1rem 0 .65rem}
+  .actions a {gap:.55rem;display:inline-flex;align-items:center;font-size:1rem;font-weight:600;min-height:2.95rem;text-decoration:none}
+  .actions span {font-size:.885rem;font-weight:400}
+  .download svg {stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .download:hover,.jump a:hover {text-decoration:underline}
+  figure svg {display:block;width:100%;height:auto;overflow:hidden}
+  .anatomy figcaption {margin:.25rem auto 0;max-width:45ch;text-align:center;text-wrap:balance}
+  .jump {border-block:1px solid var(--line);background:#f4f8fa}
+  .jump .container {gap:0 clamp(1.25rem,3.4vw,3rem)}
+  .jump a {font-size:1rem;display:inline-flex;align-items:center;text-decoration:none;min-height:3.15rem;font-weight:600}
+  .reading {grid-template-columns:1fr 1.15fr;align-items:start}
+  .explore>p,.intro>p,.credits p,.prediction p:not(.label) {margin-bottom:.85rem}
+  .map {align-self:start;position:sticky;top:1rem}
+  .map .hint {margin-bottom:.75rem;font-size:.98rem;color:var(--muted)}
+  .map rect {cursor:pointer;fill:#4156d6;fill-opacity:.05;stroke-width:1.4;stroke:#3043c9;opacity:0;pointer-events:all}
+  .map a:hover rect {opacity:.65}
+  .map a:focus-visible rect {opacity:1;stroke-width:2;stroke:#006575}
+  .map rect.active {opacity:1}
+  .map figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.45rem;padding:.8rem .1rem 0}
+  .map a,.intro a,.credits a,.prediction a {font-weight:500}
+  .walk {margin-top:1.3rem}
+  .step-links:not([hidden]) {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-bottom:1px solid var(--line)}
+  .step-links a {display:grid;place-items:center;min-height:44px;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+  .step-links a:hover {background:#eff3fd}
+  .step-links a[aria-current] {color:var(--accent-dk);border-color:var(--accent);background:#eef1ff}
+  .turn:not([hidden]) {display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:.65rem}
+  .turn button {background:none;border:0;padding:.45rem 0;min-width:4rem;text-align:left}
+  .turn button:enabled:hover {text-decoration:underline}
+  .turn button:disabled {color:var(--muted);opacity:.55;cursor:default}
+  .turn span {font-size:.92rem;color:var(--muted)}
+  .walk:not(.guided) h3 {display:none}
+  .guided .steps details {border:0}
+  .guided .steps summary {display:none}
+  .guided .answer {padding:1rem 0}
+  .guided h3 {display:flex;align-items:baseline;gap:.65rem;margin:0 0 .55rem;line-height:1.23;font-size:1.3rem}
+  .sources {display:flex;flex-wrap:wrap;gap:0 1.25rem}
+  .steps .answer a,.results .answer a {font-weight:500;font-size:.96rem;text-wrap:pretty}
+  details {border-top:1px solid var(--line)}
+  details:last-child {border-bottom:1px solid var(--line)}
+  summary {display:flex;align-items:center;min-height:3.1rem;cursor:pointer;gap:.95rem;padding:.63rem .25rem .63rem 0;line-height:1.3;font-size:1.065rem;font-weight:600;list-style:none}
+  summary::-webkit-details-marker {display:none}
+  summary::after {content:'';flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+  details[open] summary,summary:hover {color:var(--accent-dk)}
+  details[open] summary::after {transform:translateY(2px) rotate(225deg);border-color:var(--accent-dk)}
+  .id,.num {flex:none;font-size:.9rem}
+  .num {color:var(--teal)}
+  .answer {padding:0 1.35rem 1.1rem 2.6rem;font-size:1rem}
+  .answer .test,.answer a {display:block;margin-top:.6rem}
+  .test {color:var(--teal);font-weight:500}
+  .results,.prediction .container,.credits {align-items:start;grid-template-columns:.83fr 1.5fr}
+  .results {border-top:1px solid var(--line)}
+  .results .answer {padding-left:2.1rem}
+  .prediction {background:#0e2a3c;color:white}
+  .prediction p {color:#e2f1f8}
+  .prediction a {color:#bfd5ff}
+  .prediction .label {color:#91e1d4;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.8rem}
+  .credits {grid-template-columns:1fr 1fr;font-size:1rem}
+  .credits h2 {font-size:1.42rem}
+  .citation {overflow-wrap:anywhere}
+  button {background:white;border:1px solid var(--line-strong);color:var(--accent-dk);font-size:.98rem;font-weight:500;border-radius:6px;padding:.52em .85em;cursor:pointer;min-height:44px}
+  .tools {gap:1.4rem}
+  button:hover {background:#f5f8fb}
+  [role=status] {color:var(--teal);font-size:.98rem}
+  [id] {scroll-margin-top:1rem}
+  @media (max-width:68rem) {
+    .lead {grid-template-columns:1.5fr 1fr}
+    .reading {grid-template-columns:1fr 1fr;gap:1.6rem}
+    .map {align-self:start;position:sticky;top:1.25rem}
+    .actions {gap:.35rem .95rem}
+  }
+  @media (max-width:53rem) {
+    .lead,.reading,.results,.prediction .container,.credits {grid-template-columns:minmax(0,1fr);gap:1.35rem}
+    .anatomy {max-width:27rem;margin-inline:auto}
+    .anatomy svg {max-width:23rem;margin:auto}
+    .map {position:static;max-width:42rem;margin-inline:auto}
+    .guided .steps {min-height:17.5rem}
+    .prediction .container {gap:.2rem}
+    .credits {gap:2rem}
+    .reading {gap:1.6rem}
+  }
+  @media (max-width:34rem) {
+    .theory {font-size:1rem}
+    .lead {padding:1.2rem var(--gutter);gap:.8rem}
+    h1 {font-size:clamp(1.8rem,7.6vw,2.1rem);margin:.6rem 0}
+    .subtitle {font-size:1.1rem}
+    .by {font-size:.94rem;margin-top:.75rem}
+    .actions {margin:.85rem 0 .45rem;gap:.18rem .85rem}
+    .actions .btn {padding-inline:.82rem}
+    .actions a {font-size:.96rem;min-height:2.8rem;gap:.35rem}
+    .actions span {display:none}
+    .anatomy {max-width:22rem}
+    .anatomy figcaption {font-size:.88rem;line-height:1.35}
+    .jump .container {gap:0 .55rem;justify-content:space-between}
+    .jump a {font-size:clamp(.82rem,3.85vw,.96rem);min-height:2.9rem}
+    summary {font-size:1rem;gap:.72rem}
+    .answer,.results .answer {padding-left:0;padding-right:.4rem}
+  }
+  @media (max-width:68rem) {
+    .anatomy text {font-size:21px}
+  }
+  @media (max-width:29rem) {
+    .actions .download svg {display:none}
+    .actions a {font-size:.92rem}
+    .actions .btn {padding-inline:.72rem}
+    .actions {column-gap:.68rem}
+    .anatomy text {font-size:22px}
+  }
+  @media (max-width:25rem) {
+    .by span {padding:0 .04rem}
+  }
+  @media print {
+    summary::after,.tools,.jump,.step-links:not([hidden]),.turn:not([hidden]),.map .hint {display:none}
+    .reading,.results,.lead {display:block}
+    details::details-content {content-visibility:visible}
+    .anatomy {display:none}
+    .map {position:static;break-inside:avoid}
+    .map rect {display:none}
+  }
+</style>

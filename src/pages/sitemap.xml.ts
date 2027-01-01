@@ -13,7 +13,11 @@ export const GET: APIRoute = ({ site }) => {
   const dates = new Map(papers.map(p => [p.href, p.date]));
   paths.push(theory.home);
   dates.set(theory.home, theory.date);
-  if (showOrigins) dates.set('/t1d-origins', [lastmod, theory.date].sort().at(-1)!);
+  if (showOrigins) {
+    dates.set('/t1d-origins', [lastmod, theory.date].sort().at(-1)!);
+    paths.push(theory.guide);
+    dates.set(theory.guide, theory.date);
+  }
   dates.set('/research', [theory.date, latest.date, ...papers.map(p => p.date)].sort().at(-1)!);
   for (const entry of [latest.home, latest.supplement]) { paths.push(entry); dates.set(entry, latest.date); }
   if (discussionOpen && showOrigins) paths.push('/t1d-origins/proposals', '/start/ocp', '/start/feedback');
