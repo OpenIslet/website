@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="384" viewBox="0 0 492 192"><title>Joint genetic estimates with 95% intervals</title>
+<rect x="0" y="0" width="492" height="192" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="12" y="15" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.5" fill="#b64216" text-anchor="start">a</text>
+<text x="27" y="15" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">Childhood body mass index</text>
+<text x="412" y="15" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.1" fill="#456074" text-anchor="end">Estimate  [95% interval]</text>
+<text x="478" y="15" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.4" fill="#456074" text-anchor="end">q</text>
+<path d="M123.85714285714286 22L123.85714285714286 73" fill="none" stroke="#456074" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="123.85714285714286" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">0</text>
+<path d="M177.57142857142858 22L177.57142857142858 73" fill="none" stroke="#bbcbd2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="177.57142857142858" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">0.2</text>
+<path d="M231.2857142857143 22L231.2857142857143 73" fill="none" stroke="#bbcbd2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="231.2857142857143" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">0.4</text>
+<path d="M285.0 22L285.0 73" fill="none" stroke="#bbcbd2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="285.0" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">0.6</text>
+<text x="17" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="9" fill="#142e41" text-anchor="start">Inshaw</text>
+<path d="M116.93337142857142 32L264.85177142857145 32" fill="none" stroke="#205f87" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M116.93337142857142 29.2L116.93337142857142 34.8" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M264.85177142857145 29.2L264.85177142857145 34.8" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="190.89257142857144" cy="32" r="3.1" fill="#205f87" stroke="#ffffff" stroke-width="0.55"/>
+<text x="412" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.250  [−0.026, 0.525]</text>
+<text x="478" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.8" fill="#205f87" text-anchor="end">0.1701</text>
+<text x="17" y="51" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="9" fill="#142e41" text-anchor="start">McGrail</text>
+<path d="M166.61371428571428 48L258.7337142857143 48" fill="none" stroke="#205f87" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M166.61371428571428 45.2L166.61371428571428 50.8" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M258.7337142857143 45.2L258.7337142857143 50.8" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="212.67371428571428" cy="48" r="3.1" fill="#205f87" stroke="#ffffff" stroke-width="0.55"/>
+<text x="412" y="51" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.331  [0.159, 0.502]</text>
+<text x="478" y="51" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.8" fill="#205f87" text-anchor="end">0.0071</text>
+<text x="17" y="67" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="9" fill="#142e41" text-anchor="start">Crouch</text>
+<path d="M159.2215542857143 64L258.60587428571426 64" fill="none" stroke="#205f87" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M159.2215542857143 61.2L159.2215542857143 66.8" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M258.60587428571426 61.2L258.60587428571426 66.8" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="208.91371428571426" cy="64" r="3.1" fill="#205f87" stroke="#ffffff" stroke-width="0.55"/>
+<text x="412" y="67" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.317  [0.132, 0.502]</text>
+<text x="478" y="67" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.8" fill="#205f87" text-anchor="end">0.0120</text>
+<text x="12" y="104" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.5" fill="#b64216" text-anchor="start">b</text>
+<text x="27" y="104" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">Lower insulin sensitivity</text>
+<text x="412" y="104" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.1" fill="#456074" text-anchor="end">Estimate  [95% interval]</text>
+<text x="478" y="104" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.4" fill="#456074" text-anchor="end">q</text>
+<path d="M125.92307692307692 111L125.92307692307692 162" fill="none" stroke="#456074" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="125.92307692307692" y="173" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">0</text>
+<path d="M198.23076923076923 111L198.23076923076923 162" fill="none" stroke="#bbcbd2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="198.23076923076923" y="173" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">0.5</text>
+<path d="M270.53846153846155 111L270.53846153846155 162" fill="none" stroke="#bbcbd2" stroke-width="0.75" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="270.53846153846155" y="173" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">1</text>
+<text x="17" y="124" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="9" fill="#142e41" text-anchor="start">Inshaw</text>
+<path d="M121.22886153846153 121L264.93606153846156 121" fill="none" stroke="#06776e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M121.22886153846153 118.2L121.22886153846153 123.8" fill="none" stroke="#06776e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M264.93606153846156 118.2L264.93606153846156 123.8" fill="none" stroke="#06776e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="193.08246153846153" cy="121" r="3.1" fill="#06776e" stroke="#ffffff" stroke-width="0.55"/>
+<text x="412" y="124" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.464  [−0.032, 0.961]</text>
+<text x="478" y="124" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.8" fill="#06776e" text-anchor="end">0.1588</text>
+<text x="17" y="140" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="9" fill="#142e41" text-anchor="start">McGrail</text>
+<path d="M142.7036676923077 137L235.33387076923077 137" fill="none" stroke="#06776e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M142.7036676923077 134.2L142.7036676923077 139.8" fill="none" stroke="#06776e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M235.33387076923077 134.2L235.33387076923077 139.8" fill="none" stroke="#06776e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="189.01876923076924" cy="137" r="3.1" fill="#06776e" stroke="#ffffff" stroke-width="0.55"/>
+<text x="412" y="140" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.436  [0.116, 0.757]</text>
+<text x="478" y="140" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.8" fill="#06776e" text-anchor="end">0.0370</text>
+<text x="17" y="156" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="9" fill="#142e41" text-anchor="start">Crouch</text>
+<path d="M157.0686030769231 153L252.98678153846154 153" fill="none" stroke="#06776e" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M157.0686030769231 150.2L157.0686030769231 155.8" fill="none" stroke="#06776e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M252.98678153846154 150.2L252.98678153846154 155.8" fill="none" stroke="#06776e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="205.0276923076923" cy="153" r="3.1" fill="#06776e" stroke="#ffffff" stroke-width="0.55"/>
+<text x="412" y="156" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.547  [0.215, 0.879]</text>
+<text x="478" y="156" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.8" fill="#06776e" text-anchor="end">0.0138</text>
+<path d="M13 90L479 90" fill="none" stroke="#bbcbd2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="246" y="184" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.5" fill="#456074" text-anchor="middle">Difference in log odds of T1D per source unit</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="384" viewBox="0 0 492 192"><title>Clinical landmarks in one possible course of T1D</title>
+<rect x="0" y="0" width="492" height="192" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="12" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.5" fill="#b64216" text-anchor="start">a</text>
+<text x="27" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">Clinical landmarks</text>
+<text x="479" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.6" fill="#456074" text-anchor="end">One possible course</text>
+<text x="47" y="69" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.2" fill="#142e41" text-anchor="middle">At risk</text>
+<text x="47" y="99" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.4" fill="#456074" text-anchor="middle">Negative test</text>
+<text x="135" y="69" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.2" fill="#142e41" text-anchor="middle">First detection</text>
+<text x="135" y="99" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.4" fill="#456074" text-anchor="middle">One antibody</text>
+<text x="237" y="69" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.2" fill="#142e41" text-anchor="middle">Stage 1</text>
+<text x="237" y="99" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.4" fill="#456074" text-anchor="middle">Normal glucose</text>
+<text x="338" y="69" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.2" fill="#142e41" text-anchor="middle">Stage 2</text>
+<text x="338" y="99" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.4" fill="#456074" text-anchor="middle">Dysglycaemia</text>
+<text x="440" y="69" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.2" fill="#142e41" text-anchor="middle">Stage 3</text>
+<text x="440" y="99" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.4" fill="#456074" text-anchor="middle">Diabetes criteria</text>
+<g transform="translate(47 40)">
+<path d="M0 -10C-2 -5 -7 0 -7 4A7 7 0 0 0 7 4C7 0 2 -5 0 -10Z" fill="#dfeef6" stroke="#205f87" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-4 3Q-4 6 -2 7" fill="none" stroke="#205f87" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+</g>
+<g transform="translate(135 40) rotate(15)">
+<path d="M-4 -5L0 0L4 -5M0 0V6" fill="none" stroke="#205f87" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M-4 -5l-1 -1.5M4 -5l1 -1.5" fill="none" stroke="#b64216" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+</g>
+<path d="M208 54L266 54" fill="none" stroke="#456074" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M208 25L208 54" fill="none" stroke="#456074" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="209" y="42" width="56" height="8" rx="0" fill="#dfeef6" stroke="none" stroke-width="0.7"/>
+<path d="M212 46Q222 47 229 44T246 44T263 46" fill="none" stroke="#06776e" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M309 54L367 54" fill="none" stroke="#456074" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M309 25L309 54" fill="none" stroke="#456074" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="310" y="42" width="56" height="8" rx="0" fill="#dfeef6" stroke="none" stroke-width="0.7"/>
+<path d="M313 46Q323 47 330 36T347 36T364 38" fill="none" stroke="#b64216" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M411 54L469 54" fill="none" stroke="#456074" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M411 25L411 54" fill="none" stroke="#456074" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="412" y="42" width="56" height="8" rx="0" fill="#dfeef6" stroke="none" stroke-width="0.7"/>
+<path d="M415 46Q425 47 432 32T449 32T466 34" fill="none" stroke="#b64216" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M24 80L470 80" fill="none" stroke="#205f87" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path transform="translate(475 80) rotate(0)" d="M-4 -2.72L0 0L-4 2.72Z" fill="#205f87"/>
+<circle cx="47" cy="80" r="3.2" fill="#ffffff" stroke="#205f87" stroke-width="1.2"/>
+<circle cx="135" cy="80" r="3.2" fill="#ffffff" stroke="#205f87" stroke-width="1.2"/>
+<circle cx="237" cy="80" r="3.2" fill="#ffffff" stroke="#205f87" stroke-width="1.2"/>
+<circle cx="338" cy="80" r="3.2" fill="#ffffff" stroke="#205f87" stroke-width="1.2"/>
+<circle cx="440" cy="80" r="3.2" fill="#ffffff" stroke="#205f87" stroke-width="1.2"/>
+<path d="M207 104v5H368v-5" fill="none" stroke="#456074" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="287" y="120" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#205f87" text-anchor="middle">Stages 1–2 · ≥2 confirmed islet autoantibodies</text>
+<path d="M12 129L480 129" fill="none" stroke="#bbcbd2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="12" y="146" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.5" fill="#b64216" text-anchor="start">b</text>
+<text x="27" y="146" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">Unknown timing</text>
+<text x="27" y="163" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">First sustained change in beta-cell function</text>
+<path d="M218 160L474 160" fill="none" stroke="#456074" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<rect x="333" y="152" width="21" height="14" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="343" y="163" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#b64216" text-anchor="middle">?</text>
+<text x="27" y="179" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">First destructive immune response</text>
+<path d="M218 176L474 176" fill="none" stroke="#456074" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<rect x="333" y="168" width="21" height="14" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="343" y="179" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="11" fill="#b64216" text-anchor="middle">?</text>
+</svg>

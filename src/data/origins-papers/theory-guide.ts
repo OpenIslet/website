@@ -1,5 +1,5 @@
-// Plain-language reading guide to ORIGINS-000 v0.6, the mechanism diagram, Box 1 and the mechanism register.
-// Hit areas follow the panels in Figure 1 (492 × 474). Page numbers refer to
+// Plain-language reading guide to the proposed mechanism and Box 1 in ORIGINS-000 v0.6.
+// Hit areas follow the panels in the diagram on page 4 (492 × 474). Page numbers refer to
 // the versioned PDF. Finding numbers follow Box 1, not the supplement's IDs.
 export const links = [
   {
@@ -8,7 +8,7 @@ export const links = [
     test: 'Does a particular genetic difference act while the immune system develops, inside the pancreas, or both?',
   },
   {
-    id: 'M02', title: 'A change in the beta cell', frame: '1,46,244,122', page: 5, finding: 3,
+    id: 'M02', title: 'A change in the beta cell', frame: '1,46,244,122', page: 6, finding: 3,
     idea: 'Cells display tiny pieces of proteins on their surface. During inflammation, a beta cell could display more of a familiar piece, making it easier for a T cell to recognise. A viral infection is one possible trigger.',
     test: 'Does that change happen before the first injury? A change seen afterwards could be a response to damage.',
   },

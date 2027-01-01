@@ -68,3 +68,34 @@ test('ORIGINS-000 v0.6 article, diagram and supplement retain their accepted byt
     assert.equal(createHash('sha256').update(readFileSync(path(url))).digest('hex'),hash);
   }
 });
+
+test('The living theory uses the journal reader and keeps the complete published article',built,()=>{
+  const page=doc(theory.home);
+  const article=JSON.parse(readFileSync(new URL('../src/data/origins-papers/v0.6/article.json',import.meta.url),'utf8'));
+  for(const selector of ['.oi-paper .kicker','h1 span','.oi-paper .byline',
+    '.downloads a[download][href="'+theory.pdf+'"]','aside nav',
+    '.compact nav','article #abstract','#prediction','#findings','#diagram','#steps','#cite']){
+    one(page,selector);
+  }
+  const contents=nav=>matches(page,nav+' a').map(el=>el.attributes.href);
+  assert.deepEqual(contents('aside'),contents('.compact'));
+  for(const {id} of article.chapters){
+    one(page,'article section#'+id);
+    assert.ok(contents('aside').includes('#'+id));
+  }
+  assert.equal(matches(page,'#abstract > p').length,4);
+  assert.equal(matches(page,'#findings .result').length,11);
+  assert.equal(matches(page,'article.text figure').length,13);
+  for(const img of matches(page,'figure img')){
+    const {src,alt}=img.attributes;
+    assert.ok(alt && src.startsWith(theory.home+'/'+theory.version+'/') && existsSync(path(src)),src);
+  }
+  const refs=matches(page,'.refs a');
+  assert.equal(refs.length,150);
+  const cited=new Set(matches(page,'.cite a').map(el=>el.attributes.href));
+  for(let n=1;n<=150;n++){
+    assert.ok(cited.has('#ref-'+n));
+    assert.match(refs[n-1].attributes.href,/^https:\/\//);
+  }
+  assert.deepEqual(matches(page,'#supplement tbody').map(body=>matches(body,'tr').length),[11,31,7,8,8]);
+});

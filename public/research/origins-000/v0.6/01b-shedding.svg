@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="238" viewBox="0 0 492 119"><title>Published TEDDY stool contrasts</title>
+<rect x="0" y="0" width="492" height="119" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="11" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.5" fill="#b64216" text-anchor="start">a</text>
+<text x="26" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">Any detection</text>
+<text x="201" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.5" fill="#b64216" text-anchor="start">b</text>
+<text x="216" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">Timing and type of detection</text>
+<path d="M190 9L190 109" fill="none" stroke="#bbcbd2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="15" y="39" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.6" fill="#456074" text-anchor="start">IA cases</text>
+<text x="176" y="39" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.4" fill="#142e41" text-anchor="end">140 / 383</text>
+<rect x="15" y="44" width="114" height="10" rx="0" fill="#dde6eb" stroke="none" stroke-width="0.7"/>
+<rect x="15" y="44" width="41.6710182767624" height="10" rx="0" fill="#205f87" stroke="none" stroke-width="0.7"/>
+<text x="176" y="53" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.2" fill="#142e41" text-anchor="end">36.6%</text>
+<text x="15" y="77" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.6" fill="#456074" text-anchor="start">Controls</text>
+<text x="176" y="77" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.4" fill="#142e41" text-anchor="end">142 / 383</text>
+<rect x="15" y="82" width="114" height="10" rx="0" fill="#dde6eb" stroke="none" stroke-width="0.7"/>
+<rect x="15" y="82" width="42.26631853785901" height="10" rx="0" fill="#06776e" stroke="none" stroke-width="0.7"/>
+<text x="176" y="91" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.2" fill="#142e41" text-anchor="end">37.1%</text>
+<text x="95" y="108" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.4" fill="#456074" text-anchor="middle">Proportion ever positive</text>
+<path d="M349.0 25L349.0 88" fill="none" stroke="#456074" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="349.0" y="98" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.1" fill="#456074" text-anchor="middle">1</text>
+<path d="M391.0 25L391.0 88" fill="none" stroke="#bbcbd2" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="391.0" y="98" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.1" fill="#456074" text-anchor="middle">2</text>
+<path d="M433.0 25L433.0 88" fill="none" stroke="#bbcbd2" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="433.0" y="98" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.1" fill="#456074" text-anchor="middle">4</text>
+<path d="M457.56842503028855 25L457.56842503028855 88" fill="none" stroke="#bbcbd2" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="457.56842503028855" y="98" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.1" fill="#456074" text-anchor="middle">6</text>
+<text x="204" y="41" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.1" fill="#142e41" text-anchor="start">Consecutive vs no consec.</text>
+<text x="204" y="52" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.3" fill="#456074" text-anchor="start">3.05  [1.64, 5.69]</text>
+<path d="M378.9752242234211 42L454.354003406338 42" fill="none" stroke="#205f87" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M378.9752242234211 39L378.9752242234211 45" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M454.354003406338 39L454.354003406338 45" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="416.569988192372" cy="42" r="3.35" fill="#205f87" stroke="#ffffff" stroke-width="0.6"/>
+<text x="204" y="73" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.1" fill="#142e41" text-anchor="start">Prolonged same type vs neg.</text>
+<text x="204" y="84" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.3" fill="#456074" text-anchor="start">2.50  [1.19, 5.26]</text>
+<path d="M359.54038608839517 74L449.59263757973827 74" fill="none" stroke="#205f87" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M359.54038608839517 71L359.54038608839517 77" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M449.59263757973827 71L449.59263757973827 77" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="404.5209799852692" cy="74" r="3.35" fill="#205f87" stroke="#ffffff" stroke-width="0.6"/>
+<text x="400" y="111" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.4" fill="#456074" text-anchor="middle">Odds ratio for IA (log scale)</text>
+</svg>

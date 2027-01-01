@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="234" viewBox="0 0 492 117"><title>Adverse event reports and treated participants have different denominators</title>
+<rect x="0" y="0" width="492" height="117" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="14" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">Reporting odds in the FDA database</text>
+<text x="477" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.6" fill="#456074" text-anchor="end">Log scale · 1 means equal reporting odds</text>
+<path d="M239.0 41L239.0 103" fill="none" stroke="#456074" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="239.0" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">1</text>
+<path d="M270.01288155677804 41L270.01288155677804 103" fill="none" stroke="#bbcbd2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="270.01288155677804" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">3</text>
+<path d="M304.0 41L304.0 103" fill="none" stroke="#bbcbd2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="304.0" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">10</text>
+<path d="M335.01288155677804 41L335.01288155677804 103" fill="none" stroke="#bbcbd2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="335.01288155677804" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">30</text>
+<path d="M369.0 41L369.0 103" fill="none" stroke="#bbcbd2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="369.0" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8" fill="#456074" text-anchor="middle">100</text>
+<text x="15" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#456074" text-anchor="start">Suspect treatment</text>
+<text x="225" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#456074" text-anchor="end">Reports with event / total</text>
+<text x="477" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.4" fill="#456074" text-anchor="end">Reporting odds ratio [95% interval]</text>
+<path d="M14 42L477 42" fill="none" stroke="#bbcbd2" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="15" y="55" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">CTLA-4 plus PD-1 or PD-L1</text>
+<text x="225" y="55" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9" fill="#142e41" text-anchor="end">531 / 30,105</text>
+<path d="M352.9031272699775 52L357.9840934163218 52" fill="none" stroke="#06776e" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M352.9031272699775 48.7L352.9031272699775 55.3" fill="none" stroke="#06776e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M357.9840934163218 48.7L357.9840934163218 55.3" fill="none" stroke="#06776e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="355.4416445183654" cy="52" r="2.4" fill="#06776e" stroke="#ffffff" stroke-width="0.5"/>
+<text x="477" y="55" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.1" fill="#142e41" text-anchor="end">61.86  [56.54, 67.69]</text>
+<path d="M14 64L477 64" fill="none" stroke="#bbcbd2" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="15" y="77" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">PD-1 alone</text>
+<text x="225" y="77" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9" fill="#142e41" text-anchor="end">1,280 / 129,268</text>
+<path d="M341.4022214289334 74L344.9248739495819 74" fill="none" stroke="#06776e" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M341.4022214289334 70.7L341.4022214289334 77.3" fill="none" stroke="#06776e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M344.9248739495819 70.7L344.9248739495819 77.3" fill="none" stroke="#06776e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="343.16211447247326" cy="74" r="2.4" fill="#06776e" stroke="#ffffff" stroke-width="0.5"/>
+<text x="477" y="77" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.1" fill="#142e41" text-anchor="end">40.04  [37.62, 42.62]</text>
+<path d="M14 86L477 86" fill="none" stroke="#bbcbd2" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="15" y="99" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">PD-L1 alone</text>
+<text x="225" y="99" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9" fill="#142e41" text-anchor="end">245 / 43,450</text>
+<path d="M317.75753603595683 96L324.9979728063106 96" fill="none" stroke="#06776e" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M317.75753603595683 92.7L317.75753603595683 99.3" fill="none" stroke="#06776e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M324.9979728063106 92.7L324.9979728063106 99.3" fill="none" stroke="#06776e" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="321.38141721893874" cy="96" r="2.4" fill="#06776e" stroke="#ffffff" stroke-width="0.5"/>
+<text x="477" y="99" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.1" fill="#142e41" text-anchor="end">18.51  [16.28, 21.04]</text>
+</svg>

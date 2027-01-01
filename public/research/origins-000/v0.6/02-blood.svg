@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="298" viewBox="0 0 492 149"><title>Matched blood series before antibody detection</title>
+<rect x="0" y="0" width="492" height="149" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="12" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.5" fill="#b64216" text-anchor="start">a</text>
+<text x="27" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">From inventory records to eligible visits</text>
+<text x="15" y="41" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#205f87" text-anchor="start">2,406</text>
+<text x="62" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.8" fill="#142e41" text-anchor="start">mixed inventory records</text>
+<text x="62" y="46" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.8" fill="#142e41" text-anchor="start">across ten public series</text>
+<path d="M161 37L203 37" fill="none" stroke="#456074" stroke-width="1.05" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path transform="translate(207 37) rotate(0)" d="M-4 -2.72L0 0L-4 2.72Z" fill="#456074"/>
+<text x="219" y="41" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="15" fill="#06776e" text-anchor="start">98</text>
+<text x="246" y="41" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="9" fill="#142e41" text-anchor="start">visits in two matched messenger RNA series</text>
+<path d="M13 53L479 53" fill="none" stroke="#bbcbd2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="12" y="70" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10.5" fill="#b64216" text-anchor="start">b</text>
+<text x="27" y="70" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">Child-level tests</text>
+<text x="478" y="70" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.1" fill="#456074" text-anchor="end">Type I interferon score</text>
+<text x="217" y="87" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#456074" text-anchor="end">Visits</text>
+<text x="275" y="87" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#456074" text-anchor="end">Pairs</text>
+<text x="360" y="87" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#456074" text-anchor="end">Outcomes tested</text>
+<text x="416" y="87" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#456074" text-anchor="end">p</text>
+<text x="476" y="87" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#456074" text-anchor="end">q</text>
+<text x="15" y="87" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.5" fill="#456074" text-anchor="start">Cohort and assay</text>
+<path d="M14 93L478 93" fill="none" stroke="#bbcbd2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="15" y="105" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="start">DIPP  ·  Illumina</text>
+<text x="217" y="105" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">43</text>
+<text x="275" y="105" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9" fill="#205f87" text-anchor="end">6</text>
+<text x="360" y="105" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">10</text>
+<text x="416" y="105" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.714</text>
+<text x="476" y="105" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.798</text>
+<path d="M14 110L478 110" fill="none" stroke="#bbcbd2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="15" y="122" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="start">DIPP  ·  Affymetrix</text>
+<text x="217" y="122" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">same 43</text>
+<text x="275" y="122" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9" fill="#205f87" text-anchor="end">6</text>
+<text x="360" y="122" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">10</text>
+<text x="416" y="122" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.597</text>
+<text x="476" y="122" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.765</text>
+<path d="M14 127L478 127" fill="none" stroke="#bbcbd2" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="15" y="139" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="start">TRIGR  ·  CD4 T cells</text>
+<text x="217" y="139" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">55</text>
+<text x="275" y="139" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9" fill="#205f87" text-anchor="end">11</text>
+<text x="360" y="139" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">11</text>
+<text x="416" y="139" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.348</text>
+<text x="476" y="139" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.9" fill="#142e41" text-anchor="end">0.776</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="382" viewBox="0 0 492 191"><title>Entry and primary endpoints in eight selected trials</title>
+<rect x="0" y="0" width="492" height="191" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="12" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#142e41" text-anchor="start">Trial entry and outcomes</text>
+<circle cx="303" cy="14" r="3.6" fill="#ffffff" stroke="#205f87" stroke-width="1.1"/>
+<text x="311" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.5" fill="#142e41" text-anchor="start">Entry</text>
+<rect x="354" y="10.4" width="7.2" height="7.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<text x="368" y="17" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.5" fill="#142e41" text-anchor="start">Primary endpoint</text>
+<text x="110" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">No required</text>
+<text x="110" y="45" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">AAb+</text>
+<path d="M110 52L110 180" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="163" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#b64216" text-anchor="middle">First</text>
+<text x="163" y="45" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#b64216" text-anchor="middle">antibody</text>
+<path d="M163 52L163 180" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="222" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">Multiple</text>
+<text x="222" y="45" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">antibodies</text>
+<path d="M222 52L222 180" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="285" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">Abnormal</text>
+<text x="285" y="45" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">glucose</text>
+<path d="M285 52L285 180" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="355" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">Diabetes</text>
+<text x="355" y="45" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">diagnosis</text>
+<path d="M355 52L355 180" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="439" y="35" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">After diagnosis</text>
+<text x="439" y="45" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#456074" text-anchor="middle">C-peptide</text>
+<path d="M439 52L439 180" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<rect x="140" y="52" width="46" height="92" rx="0" fill="#faeadd" stroke="none" stroke-width="0.7"/>
+<text x="163" y="94" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7.7" fill="#b64216" text-anchor="middle">No primary</text>
+<text x="163" y="104" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7.9" fill="#b64216" text-anchor="middle">endpoint</text>
+<text x="163" y="114" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7.9" fill="#b64216" text-anchor="middle">here</text>
+<text x="13" y="63" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">POInT</text>
+<path d="M110 60L222 60" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="110" cy="60" r="3.3" fill="#fcfaf5" stroke="#205f87" stroke-width="1.3"/>
+<rect x="218.9" y="56.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<path d="M226 60L355 60" fill="none" stroke="#b64216" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<rect x="351.9" y="56.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<rect x="282.5" y="55" width="12" height="10" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="288.5" y="62.8" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8" fill="#b64216" text-anchor="middle">or</text>
+<text x="13" y="78" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">TRIGR</text>
+<path d="M110 75L355 75" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="110" cy="75" r="3.3" fill="#fcfaf5" stroke="#205f87" stroke-width="1.3"/>
+<rect x="351.9" y="71.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<text x="13" y="93" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">ENDIT</text>
+<path d="M193 90L355 90" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="193" cy="90" r="3.3" fill="#fcfaf5" stroke="#205f87" stroke-width="1.3"/>
+<rect x="351.9" y="86.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<text x="13" y="108" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">DPT-1 oral</text>
+<path d="M222 105L355 105" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="222" cy="105" r="3.3" fill="#fcfaf5" stroke="#205f87" stroke-width="1.3"/>
+<rect x="351.9" y="101.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<text x="13" y="123" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">TN07</text>
+<path d="M222 120L355 120" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="222" cy="120" r="3.3" fill="#fcfaf5" stroke="#205f87" stroke-width="1.3"/>
+<rect x="351.9" y="116.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<text x="13" y="138" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.7" fill="#142e41" text-anchor="start">TN18</text>
+<path d="M222 135L285 135" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="222" cy="135" r="3.3" fill="#fcfaf5" stroke="#205f87" stroke-width="1.3"/>
+<rect x="281.9" y="131.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<path d="M289 135L355 135" fill="none" stroke="#b64216" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<rect x="351.9" y="131.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<rect x="314.0" y="130" width="12" height="10" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="320.0" y="137.8" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8" fill="#b64216" text-anchor="middle">or</text>
+<path d="M12 147L479 147" fill="none" stroke="#bbcbd2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="13" y="162" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.7" fill="#142e41" text-anchor="start">TN10</text>
+<path d="M285 159L355 159" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="285" cy="159" r="3.3" fill="#fcfaf5" stroke="#205f87" stroke-width="1.3"/>
+<rect x="351.9" y="155.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<text x="13" y="177" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.7" fill="#142e41" text-anchor="start">PROTECT</text>
+<path d="M355 174L439 174" fill="none" stroke="#205f87" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="355" cy="174" r="3.3" fill="#fcfaf5" stroke="#205f87" stroke-width="1.3"/>
+<rect x="435.9" y="170.9" width="6.2" height="6.2" rx="0" fill="#b64216" stroke="none" stroke-width="0.7"/>
+<text x="246" y="186" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.1" fill="#456074" text-anchor="middle">ENDIT required islet-cell antibodies. DPT-1 oral also required insulin autoantibodies.</text>
+</svg>

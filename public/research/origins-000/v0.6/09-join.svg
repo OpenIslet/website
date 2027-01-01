@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="340" viewBox="0 0 492 170"><title>A reported gap can arise at different times</title>
+<rect x="0" y="0" width="492" height="170" rx="0" fill="#fcfaf5" stroke="none" stroke-width="0.7"/>
+<text x="12" y="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="9.1" fill="#142e41" text-anchor="start">Possible origin</text>
+<text x="168" y="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.9" fill="#142e41" text-anchor="middle">Cellular RNA</text>
+<text x="259" y="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.9" fill="#142e41" text-anchor="middle">Extracted RNA</text>
+<text x="353" y="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.9" fill="#142e41" text-anchor="middle">DNA copy</text>
+<text x="445" y="16" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.9" fill="#142e41" text-anchor="middle">Called read</text>
+<path d="M12 23L480 23" fill="none" stroke="#bbcbd2" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M122 24L122 150" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M213 24L213 150" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M305 24L305 150" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<path d="M402 24L402 150" fill="none" stroke="#bbcbd2" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="12" y="36" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.65" fill="#142e41" text-anchor="start">Join in a living cell</text>
+<text x="12" y="47" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.2" fill="#456074" text-anchor="start">Before extraction</text>
+<path d="M144 34 h24" fill="none" stroke="#06776e" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M168 34 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="168" cy="34" r="2.2" fill="#b64216" stroke="none" stroke-width="1"/>
+<text x="168" y="49" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Joined</text>
+<path d="M235 34 h24" fill="none" stroke="#06776e" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M259 34 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="259" cy="34" r="2.2" fill="#b64216" stroke="none" stroke-width="1"/>
+<text x="259" y="49" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Joined</text>
+<path d="M329 34 h24" fill="none" stroke="#205f87" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M353 34 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="353" cy="34" r="2.2" fill="#b64216" stroke="none" stroke-width="1"/>
+<path d="M329 38 h24" fill="none" stroke="#205f87" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M353 38 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="353" cy="38" r="2.2" fill="#b64216" stroke="none" stroke-width="1"/>
+<path d="M331 34L331 38" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M336 34L336 38" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M341 34L341 38" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M346 34L346 38" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M351 34L351 38" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M356 34L356 38" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M361 34L361 38" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M366 34L366 38" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M371 34L371 38" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="353" y="49" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Joined</text>
+<path d="M418 36h19m16 0h19" fill="none" stroke="#142e41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M437 36L453 36" fill="none" stroke="#b64216" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="445" y="49" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#b64216" text-anchor="middle">Gap</text>
+<path d="M12 55L480 55" fill="none" stroke="#bbcbd2" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="12" y="68" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.65" fill="#142e41" text-anchor="start">Join after disruption</text>
+<text x="12" y="79" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.2" fill="#456074" text-anchor="start">Possible RTCB activity</text>
+<path d="M136 66 h24" fill="none" stroke="#06776e" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M160 66 h16" fill="none" stroke="#b64216" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M176 66 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="168" y="81" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Middle present</text>
+<path d="M235 66 h24" fill="none" stroke="#06776e" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M259 66 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="259" cy="66" r="2.2" fill="#b64216" stroke="none" stroke-width="1"/>
+<text x="259" y="81" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Joined</text>
+<path d="M329 66 h24" fill="none" stroke="#205f87" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M353 66 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="353" cy="66" r="2.2" fill="#b64216" stroke="none" stroke-width="1"/>
+<path d="M329 70 h24" fill="none" stroke="#205f87" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M353 70 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="353" cy="70" r="2.2" fill="#b64216" stroke="none" stroke-width="1"/>
+<path d="M331 66L331 70" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M336 66L336 70" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M341 66L341 70" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M346 66L346 70" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M351 66L351 70" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M356 66L356 70" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M361 66L361 70" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M366 66L366 70" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M371 66L371 70" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="353" y="81" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Joined</text>
+<path d="M418 68h19m16 0h19" fill="none" stroke="#142e41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M437 68L453 68" fill="none" stroke="#b64216" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="445" y="81" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#b64216" text-anchor="middle">Gap</text>
+<path d="M12 87L480 87" fill="none" stroke="#bbcbd2" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="12" y="100" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.65" fill="#142e41" text-anchor="start">Skip during copying</text>
+<text x="12" y="111" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.2" fill="#456074" text-anchor="start">RNA stays intact</text>
+<path d="M136 98 h24" fill="none" stroke="#06776e" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M160 98 h16" fill="none" stroke="#b64216" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M176 98 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="168" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Middle present</text>
+<path d="M227 98 h24" fill="none" stroke="#06776e" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M251 98 h16" fill="none" stroke="#b64216" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M267 98 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="259" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Middle present</text>
+<path d="M329 98 h24" fill="none" stroke="#205f87" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M353 98 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="353" cy="98" r="2.2" fill="#b64216" stroke="none" stroke-width="1"/>
+<path d="M329 102 h24" fill="none" stroke="#205f87" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M353 102 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="353" cy="102" r="2.2" fill="#b64216" stroke="none" stroke-width="1"/>
+<path d="M331 98L331 102" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M336 98L336 102" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M341 98L341 102" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M346 98L346 102" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M351 98L351 102" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M356 98L356 102" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M361 98L361 102" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M366 98L366 102" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M371 98L371 102" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="353" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Joined</text>
+<path d="M418 100h19m16 0h19" fill="none" stroke="#142e41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M437 100L453 100" fill="none" stroke="#b64216" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="445" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#b64216" text-anchor="middle">Gap</text>
+<path d="M12 119L480 119" fill="none" stroke="#bbcbd2" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="12" y="132" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.65" fill="#142e41" text-anchor="start">Read or mapping error</text>
+<text x="12" y="143" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.2" fill="#456074" text-anchor="start">Pore skip or alignment</text>
+<path d="M136 130 h24" fill="none" stroke="#06776e" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M160 130 h16" fill="none" stroke="#b64216" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M176 130 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="168" y="145" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Middle present</text>
+<path d="M227 130 h24" fill="none" stroke="#06776e" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M251 130 h16" fill="none" stroke="#b64216" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M267 130 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="259" y="145" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Middle present</text>
+<path d="M321 130 h24" fill="none" stroke="#205f87" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M345 130 h16" fill="none" stroke="#b64216" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M361 130 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M321 134 h24" fill="none" stroke="#205f87" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M345 134 h16" fill="none" stroke="#b64216" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M361 134 h24" fill="none" stroke="#142e41" stroke-width="2.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M331 130L331 134" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M336 130L336 134" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M341 130L341 134" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M346 130L346 134" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M351 130L351 134" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M356 130L356 134" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M361 130L361 134" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M366 130L366 134" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M371 130L371 134" fill="none" stroke="#205f87" stroke-width="0.65" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="353" y="145" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.0" fill="#456074" text-anchor="middle">Middle present</text>
+<path d="M418 132h19m16 0h19" fill="none" stroke="#142e41" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M437 132L453 132" fill="none" stroke="#b64216" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="445" y="145" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="8.2" fill="#b64216" text-anchor="middle">Gap</text>
+<path d="M12 151L480 151" fill="none" stroke="#bbcbd2" stroke-width="0.55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="12" y="164" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="8.25" fill="#456074" text-anchor="start">The orange segment is missing at a join (dot). Direct RNA reading bypasses the DNA copy.</text>
+</svg>
