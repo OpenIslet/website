@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import artwork from '../../assets/origins/t1d-origins.png';
+import { theory } from '../../data/origins-papers/theory';
 import { v2 } from '../../data/origins-papers/series';
 import { discussionOpen } from '../../data/site';
 import AssistantDraft from './AssistantDraft.astro';
@@ -39,6 +40,14 @@ const { id, question, status, paperHref, preview } = Astro.props;
     </div>
   </header>
   <div class="container">
+    <aside class="overview" aria-labelledby="theory-title">
+      <img src="/problem/human-islet.webp" alt="" width="134" height="93" />
+      <div>
+        <span class="og-id">ORIGINS-000 · {theory.version}</span>
+        <h2 id="theory-title"><a href={theory.home}>{theory.title} <span aria-hidden="true">→</span></a></h2>
+        <p>Explore eight steps that could link inherited risk to the loss of insulin production.</p>
+      </div>
+    </aside>
     <section aria-labelledby="candidates" class="catalogue">
       <h2 id="candidates" tabindex="-1">Origin candidates</h2>
       <ul role="list">
@@ -142,6 +151,17 @@ const { id, question, status, paperHref, preview } = Astro.props;
   .origins-directory a:hover,#propose:hover,.guidance summary:hover {text-decoration:underline;text-underline-offset:.18em}
   .origin-intro span[aria-hidden],.candidate-actions span,#propose span {font-size:1.23em}
   .origins-directory :is(h1,h2,section)[tabindex="-1"]:focus {outline:none}
+  .overview {display:flex;gap:clamp(.8rem,2.7vw,2.6rem);align-items:center;border-bottom:1px solid var(--og-rule);padding-block:1.35rem}
+  .overview img {width:clamp(5rem,15vw,10rem);height:auto}
+  .overview h2 {font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.23;margin:.34rem 0;font-weight:600;letter-spacing:-.02em}
+  .overview a {text-decoration:none;color:var(--ink)}
+  .overview a span {color:var(--accent)}
+  .overview a:is(:hover,:focus-visible) {color:var(--accent);text-decoration:underline}
+  .overview p {color:var(--body);text-wrap:pretty}
+  @media (max-width:36rem) {
+    .overview {display:block;padding-block:1.05rem}
+    .overview img {float:right;margin:0 0 .35rem .65rem}
+  }
   .catalogue {padding-top:1.55rem}
   .catalogue h2,#how-it-works #og-guide {font-size:clamp(1.34rem,1.8vw,1.58rem);font-weight:600;line-height:1.25;letter-spacing:-.027em;text-wrap:balance}
   .catalogue ul {list-style:none;padding:0;margin:.95rem 0 0;border-top:1px solid var(--og-rule)}

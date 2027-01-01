@@ -81,6 +81,9 @@ const requiredApiPages = new Map([
   ...CALLBACKS.map(path => [path.slice(1) + '/index.html', ['result']]),
 ]);
 const originsPath = 't1d-origins/index.html';
+// The living theory takes correspondence directly. It has no connector thread.
+const theoryPath = 'research/origins-000/index.html';
+requiredApiPages.set(theoryPath, []);
 // The synthesis and its permanent edition use the existing candidate thread.
 const editions = new Set(['research/origins-001/index.html', 'research/origins-001/v2/index.html']);
 for (const path of editions) requiredApiPages.set(path, discussionOpen ? ['reader-discussion'] : []);
@@ -144,7 +147,7 @@ if (discussionOpen) {
     for (const { id, slug } of papers) {
       const path = 'research/' + slug + '/index.html';
       if (typeof slug !== 'string' || !/^[a-z0-9-]+$/.test(slug) || typeof id !== 'string' ||
-          !/^OI-RES-\d+$/.test(id) || paperIds.has(path) || seen.has(id)) throw new Error();
+          !/^OI-RES-\d+$/.test(id) || path === theoryPath || paperIds.has(path) || seen.has(id)) throw new Error();
       seen.add(id);
       paperIds.set(path, id);
       requiredApiPages.set(path, ['reader-discussion']);
@@ -191,7 +194,15 @@ function checkApiPage(path, html) {
   const dialogs = findId('op-dialog');
   const links = tags.some(tag => /^<a\s/i.test(tag) && /\shref\s*=\s*["']?#reader-discussion["'\s>]/i.test(tag));
   const propose = tags.some(tag => /^<button\s/i.test(tag) && /\sdata-propose(?=[\s=>])/i.test(tag));
-  if (discussionOpen && (isPaper || onCandidate || isBoard)) {
+  if (path === theoryPath) {
+    const mail = tags.filter(tag => /^<a\s/i.test(tag) &&
+      tag.includes(' href="mailto:hello@openislet.org?subject=ORIGINS-000%20v0.6"'));
+    if (mail.length !== 1) problems.push(path + ' needs the ORIGINS-000 correspondence link.');
+    if (comments.length || dialogs.length || links || propose ||
+        tags.some(tag => /\sdata-(?:paper|surface)\b|#reader-discussion/i.test(tag))) {
+      problems.push(path + ' must keep correspondence separate from other papers and proposals.');
+    }
+  } else if (discussionOpen && (isPaper || onCandidate || isBoard)) {
     const paper = isBoard ? 'OCP-BOARD' : onCandidate ? 'OI-RES-003' : paperIds.get(path);
     const section = comments[0] ?? '';
     if (!paper) problems.push(path + ' has no matching connector discussion registry entry.');

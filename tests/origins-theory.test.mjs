@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { parse } from 'ultrahtml';
+import { querySelectorAll } from 'ultrahtml/selector';
+import { theory } from '../src/data/origins-papers/theory.ts';
+import { links, findings } from '../src/data/origins-papers/theory-guide.ts';
+
+const path = (url) => new URL('../dist'+url, import.meta.url);
+const built = {skip:!process.env.CI_REQUIRE_DIST && !existsSync(path('/index.html'))};
+const read = (url) => readFileSync(path(url),'utf8');
+const doc = (url) => parse(read(url+'/index.html'));
+const matches = (view, s) => querySelectorAll(view,s);
+const one = (view,s) => {
+  const nodes=matches(view,s);
+  assert.equal(nodes.length,1,s);
+  return nodes[0].attributes;
+};
+test('ORIGINS-000 has its own title, identifier, version and discoverable address',built,()=>{
+  const entry=doc(theory.home);
+  assert.equal(one(entry,'meta[name="citation_doi"]').content,'10.5281/zenodo.25862079');
+  assert.equal(one(entry,'meta[name="citation_title"]').content,theory.title);
+  assert.equal(one(entry,'meta[name="citation_author"]').content,theory.author);
+  assert.equal(one(entry,'meta[name="citation_pdf_url"]').content,'https://openislet.org'+theory.pdf);
+  assert.equal(one(entry,'link[rel="canonical"]').href,'https://openislet.org'+theory.home);
+  assert.ok(read('/sitemap.xml').includes(theory.home+'</loc><lastmod>'+theory.date));
+  assert.ok(read('/llms.txt').includes(theory.home));
+  for(const url of ['/research','/t1d-origins']){
+    if(url==='/t1d-origins' && !existsSync(path(url+'/index.html'))) continue;
+    one(doc(url),'main a[href="'+theory.home+'"]');
+  }
+  one(doc('/research'),'#origins-paper a[href="/research/origins-001"]');
+  one(doc('/research'),'#theory-paper a[href="/research/origins-000"]');
+});
+test('ORIGINS-000 exposes eight questions about the mechanism and eleven findings with stable IDs',built,()=>{
+  const page=doc(theory.home);
+  assert.equal(links.length,8);
+  assert.equal(findings.length,11);
+  for (let i=1;i<=8;i++) {
+    one(page,'details#M0'+i+' summary');
+    one(page,'rect[data-frame="M0'+i+'"]');
+    const step=links[i-1];
+    one(page,'.step-links a[href="#'+step.id+'"]');
+    one(page,'.map a[href="#'+step.id+'"]');
+    one(page,'a[href="#'+step.id+'"] rect[data-frame="'+step.id+'"]');
+    one(page,'#'+step.id+' a[href="#finding-'+step.finding+'"]');
+    one(page,'#finding-'+step.finding+' a[href="#'+step.id+'"]');
+    one(page,'#'+step.id+' a[href="'+theory.pdf+'#page='+step.page+'"]');
+  }
+  one(page,'button[data-prev]');
+  one(page,'button[data-next]');
+  for (let i=1;i<=11;i++) one(page,'details#finding-'+i+' summary');
+  one(page,'#finding-2 a[href="/research/origins-001"]');
+  for(const a of matches(page,'main a[href^="#"]')){
+    const href=a.attributes.href;
+    one(page,'[id="'+href.slice(1)+'"]');
+  }
+});
+test('ORIGINS-000 v0.6 article, diagram and supplement retain their accepted bytes',built,()=>{
+  const page=doc(theory.home);
+  for(const [url,hash] of [
+    [theory.pdf,'80772be2ea7decdcc18fb690a2ea32c74eb1c9f645980e11e77c70c4a65faeb2'],
+    [theory.zip,'e77de8e1a9153a3e78e9035c55042cd23f2049390aebfefcc4bf68c94b7f8945'],
+    [theory.figure,'3ab96a869ee9420f2ac45b1893cf12555bb5b382efa102af55005176f4f83e73'],
+  ]) {
+    assert.ok(matches(page,'main a[href="'+url+'"]').length>0);
+    assert.equal(createHash('sha256').update(readFileSync(path(url))).digest('hex'),hash);
+  }
+});

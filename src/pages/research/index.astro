@@ -1,4 +1,5 @@
 ---
+import { theory } from '../../data/origins-papers/theory';
 import Layout from '../../layouts/Layout.astro';
 import { latest } from '../../data/origins-papers/series';
 import { papers } from '../../data/research';
@@ -19,13 +20,34 @@ const coverFrames: Record<string, string> = {
     <div class="container">
       <header>
         <h1 class="h1">Research</h1>
-        <p class="count">{papers.length + 1} preprints</p>
+        <p class="count">{papers.length + 2} preprints</p>
         {showOrigins && <a class="origins" href="/t1d-origins#ORIGINS-001">Evidence by step <span aria-hidden="true">→</span></a>}
       </header>
       <section aria-label="Papers, newest first">
         <div class="columns" aria-hidden="true">
           <span>Published</span><span>Paper</span><span>Resources</span>
         </div>
+        <article class="synthesis" aria-labelledby="theory-paper">
+          <div class="record"><time datetime={theory.date}>{longDate(theory.date)}</time>
+            <span class="mono">ORIGINS-000 · {theory.version}</span><span class="kind">Living theory</span>
+          </div>
+          <div class="study">
+            <h2 id="theory-paper"><a href={theory.home}>
+              <svg class="thumbnail" viewBox="0 0 104 78" width="104" height="78" aria-hidden="true">
+                <rect width="104" height="78" fill="#edf3f6"/>
+                <image href="/problem/human-islet.webp" width="104" height="78"/>
+              </svg>
+              {theory.title} <span aria-hidden="true">→</span>
+            </a></h2>
+            <p>{theory.summary}</p>
+          </div>
+          <div class="resources">
+            <div class="files"><a href={theory.pdf} download aria-label="Download ORIGINS-000 v0.6 as a PDF">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" /></svg>PDF
+            </a><a href={theory.zip} download aria-label="Download ORIGINS-000 v0.6 supplement as a ZIP">Supplement</a></div>
+            <a class="doi" href={'https://doi.org/' + theory.doi}>DOI {theory.doi}</a>
+          </div>
+        </article>
         <article class="synthesis" aria-labelledby="origins-paper">
           <div class="record"><time datetime={latest.date}>{longDate(latest.date)}</time>
             <span class="mono">ORIGINS-001 · {latest.version}</span><span class="kind">Research synthesis</span>

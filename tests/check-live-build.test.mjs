@@ -145,6 +145,8 @@ function makeFixtureCopy({ open = true, synthetic = true } = {}) {
     ? discussion('OI-RES-003', true) + '<a href="/t1d-origins/proposals">Proposals</a>' + proposal
     : ''));
   if (open) writeWithDir(join(dir, 'dist', boardPage), discussion('OCP-BOARD') + proposal);
+  writeWithDir(join(dir, 'dist', 'research/origins-000/index.html'),
+    '<a href="mailto:hello@openislet.org?subject=ORIGINS-000%20v0.6">Contact</a>');
   for (const route of ['research/origins-001', 'research/origins-001/v2']) {
     writeWithDir(join(dir, 'dist', route, 'index.html'), '<h1>ORIGINS-001</h1>' +
       (open ? discussion('OI-RES-003', true) : ''));
@@ -314,6 +316,27 @@ describe('discussion release contract', () => {
     assert.match(runCheck(open, 'false').stderr, /unexpected discussion or proposal controls/);
     writeWithDir(join(dir, 'dist', originsPage), '<button data-propose>Propose</button>');
     assert.match(runCheck(dir, 'false').stderr, /unexpected discussion or proposal controls/);
+  });
+
+  it('requires the theory contact and rejects a borrowed discussion, control or registry entry', t => {
+    const dir = fixture(t);
+    const path = join(dir, 'dist', 'research/origins-000/index.html');
+    const html = readFileSync(path, 'utf8');
+    writeFileSync(path, html.replace('ORIGINS-000', 'ORIGINS-001'));
+    assert.match(runCheck(dir).stderr, /needs the ORIGINS-000 correspondence link/);
+    for (const extra of [discussion('OI-RES-003', true), '<button data-propose>Propose</button>',
+      '<a href="/research/origins-001#reader-discussion">Comment</a>']) {
+      writeFileSync(path, html + extra);
+      assert.match(runCheck(dir).stderr, /must keep correspondence separate/);
+    }
+    writeFileSync(path, html);
+    const file = join(dir, registry);
+    const papers = JSON.parse(readFileSync(file, 'utf8'));
+    writeFileSync(file, JSON.stringify([...papers, {id:'OI-RES-004', slug:'origins-000', sections:[]}]));
+    assert.match(runCheck(dir).stderr, /invalid discussion registry/);
+    writeFileSync(file, JSON.stringify(papers));
+    rmSync(path);
+    assert.match(runCheck(dir).stderr, /Missing required page research\/origins-000/);
   });
 
   it('keeps the synthesis and its fixed edition on the existing candidate discussion', t => {
