@@ -1,0 +1,26 @@
+---
+interface Props {
+  stage: string;
+  thumbnail?: boolean;
+}
+
+const { stage, thumbnail = false } = Astro.props;
+const plates: Record<string, [string, string]> = {
+  '0': ['blueprint', 'A researcher compares a published cell diagram with a computer model.'],
+  '1': ['dish', 'A gloved hand holds a pipette over cells in a dish.'],
+  '2': ['oxygen', 'A coral blood vessel curves around blue cells. Teal pairs represent oxygen near the edge of the cluster.'],
+  '3': ['mouse', 'A laboratory mouse, the proposed animal model for the safety studies.'],
+  '4': ['batches', 'A rack of cell bank vials beside a sheet for recording batch checks.'],
+  '5': ['trial', 'A clinician talking with a potential trial participant.'],
+  '6': ['match', 'A person beside a DNA double helix, representing the idea of matching a design to their genes.'],
+};
+const [name, description] = plates[stage];
+---
+<img
+  src={`/roadmap-art/${name}${thumbnail ? '-small' : ''}.webp`}
+  alt={thumbnail ? '' : description}
+  width={thumbnail ? 162 : 648}
+  height={thumbnail ? 108 : 432}
+  loading={thumbnail ? 'eager' : 'lazy'}
+  decoding="async"
+/>

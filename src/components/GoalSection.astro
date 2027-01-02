@@ -1,30 +1,25 @@
 ---
 import Define from './Define.astro';
 import GoalRoute from './goal/GoalRoute.astro';
-import How1 from './goal/How1.astro';
-import How2 from './goal/How2.astro';
-import How3 from './goal/How3.astro';
-import IconOpen from './goal/IconOpen.astro';
-import IconSafe from './goal/IconSafe.astro';
-import IconLiving from './goal/IconLiving.astro';
+import ResearchArt from './ResearchArt.astro';
 import { cadence } from '../data/versions';
 
 // How the goal gets reached. These describe the plan, not results: nothing here claims a lab result.
 const how = [
   {
-    Visual: How1,
+    plate: 'papers' as const,
     k: 'AI',
     t: 'AI reads, designs and checks',
     d: 'AI helps us read published studies, compare designs and trace findings back to their sources far faster than one small team could alone. Always check the original paper before relying on a summary.',
   },
   {
-    Visual: How2,
+    plate: 'robot' as const,
     k: 'Robotics',
     t: 'Robotic labs can run the tests',
     d: 'Robotic labs could run tests day and night, giving researchers more time to work out what the results mean.',
   },
   {
-    Visual: How3,
+    plate: 'people' as const,
     k: 'Everyone',
     t: 'Everyone brings what they know',
     d: 'People who live with type 1 diabetes, scientists, doctors, engineers and AI labs all add what they know. Proposals and decisions are published openly, and accepted improvements are credited to your GitHub account.',
@@ -34,19 +29,19 @@ const how = [
 // Three commitments that go with the goal. The roadmap shows Stage 0 in full and the later stages as an outline for partners or open-source adopters.
 const pledges = [
   {
-    Icon: IconOpen,
+    plate: 'open' as const,
     k: 'Open to everyone',
     t: 'Take it, build on it, adapt it',
     d: 'The documents and data use CC BY 4.0 and the code uses Apache 2.0. Making a treatment may need separate permissions.',
   },
   {
-    Icon: IconSafe,
+    plate: 'safety' as const,
     k: 'Safety',
     t: 'Keep every safety check',
     d: 'The team would need safety evidence and approval from a regulator before the first trial in people.',
   },
   // The wording is written once, in src/data/versions.ts, and shared with the Blueprint, Roadmap and Start pages and the connector.
-  { Icon: IconLiving, k: cadence.kicker, t: cadence.title, d: cadence.short, href: '/blueprint#versions', link: 'See the version plan →' },
+  { plate: 'versions' as const, k: cadence.kicker, t: cadence.title, d: cadence.short, href: '/blueprint#versions', link: 'See the version plan →' },
 ];
 ---
 
@@ -74,10 +69,10 @@ const pledges = [
   <div class="container">
     <ul class="how">
       {
-        how.map(({ Visual, k, t, d }) => (
+        how.map(({ plate, k, t, d }) => (
           <li class="how__item">
-            <div class="vis"><Visual /></div>
-            <span class="chip chip--ink">{k}</span>
+            <div class="vis"><ResearchArt name={plate} /></div>
+            <span class="chip">{k}</span>
             <h3>{t}</h3>
             <p>{d}</p>
           </li>
@@ -87,9 +82,9 @@ const pledges = [
 
     <ul class="pledges">
       {
-        pledges.map(({ Icon, k, t, d, href, link }) => (
+        pledges.map(({ plate, k, t, d, href, link }) => (
           <li class="pledge">
-            <div class="pledge__icon"><Icon /></div>
+            <div class="pledge__icon"><ResearchArt name={plate} /></div>
             <div>
               <p class="pledge__k">{k}</p>
               <h3>{t}</h3>
@@ -105,15 +100,13 @@ const pledges = [
 
 <style>
   .goal {
-    background: var(--tint);
-    border-bottom: 1px solid #cfd8ff;
-    padding-block: clamp(2.5rem, 4vw, 4rem);
+    padding-block: 1.4rem;
   }
   .goal__top {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 2.5rem 4rem;
+    gap: 1.5rem 3rem;
   }
   .goal__copy {
     flex: 1 1 24rem;
@@ -143,23 +136,21 @@ const pledges = [
     flex: 1.45 1 34rem;
     min-width: 0;
     margin: 0;
-    padding: 1.25rem 1.25rem 1rem;
-    background: var(--ink-2);
-    border-radius: 1rem;
-    box-shadow: var(--shadow);
+    padding-block: 1rem;
+    border-block: 1px solid var(--line);
   }
   .goal__route figcaption {
     font-weight: 600;
     font-size: 1.125rem;
-    color: white;
+    color: var(--ink);
     margin: 0 .5rem .85rem;
   }
 
-  /* Three across, then one, so the row is never uneven. The picture is the only panel; the words stand on the page. */
+  /* The three illustrations share a baseline on wide screens. */
   .how {
     list-style: none;
     padding: 0;
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    margin: 2rem 0 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem 2rem;
@@ -178,16 +169,17 @@ const pledges = [
     align-self: flex-start;
   }
   .vis {
-    margin-bottom: 0.75rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.5rem;
-    background: var(--ink-2);
+    width: min(100%, 18.5rem);
+    margin: 0 auto .7rem;
   }
-  .vis :global(svg) {
-    display: block;
-    width: 100%;
-    max-height: 8rem;
-    height: auto;
+  @media (min-width: 34em) and (max-width: 56em) {
+    .how__item {
+      display: grid;
+      grid-template-columns: 33% minmax(0,1fr);
+      gap: .45rem 1.25rem;
+      justify-items: start;
+    }
+    .vis {grid-row: 1 / span 3; align-self: center;}
   }
   .how h3 {
     font-size: 1.25rem;
@@ -201,75 +193,44 @@ const pledges = [
     text-wrap: pretty;
   }
 
-  /* The three commitments: one dark band with three columns and fine dividers, so the section is not a pile of boxes. */
   .pledges {
     list-style: none;
-    padding: 0;
-    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 1.5rem 0 0;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--line);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    background: var(--ink);
-    border-radius: 0.75rem;
+    gap: 1.25rem 2rem;
   }
   .pledge {
     display: flex;
-    flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
-    padding: 1.75rem;
-  }
-  .pledge + .pledge {
-    border-left: 1px solid var(--dark-line);
+    gap: .95rem;
   }
   @media (max-width: 60em) {
-    .pledges {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .pledge {
-      flex-direction: row;
-      gap: 1.25rem;
-      padding: 1.5rem;
-    }
-    .pledge + .pledge {
-      border-left: none;
-      border-top: 1px solid var(--dark-line);
-    }
-  }
-  @media (max-width: 30em) {
-    .pledge {
-      flex-direction: column;
-    }
+    .pledges {grid-template-columns: minmax(0, 1fr);}
   }
   .pledge__icon {
     flex: none;
-    width: 4.5rem;
-    height: 4.5rem;
-    padding: 0.625rem;
-    border-radius: 0.75rem;
-    background: var(--ink-2);
-  }
-  .pledge__icon :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
+    width: clamp(3.1rem, 5.2vw, 4.5rem);
   }
   .pledge__k {
     font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--accent-lt);
+    color: var(--accent-dk);
   }
   .pledge h3 {
     margin-top: 0.25rem;
-    font-size: 1.375rem;
+    font-size: 1.2rem;
     font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.015em;
-    color: #fff;
+    color: var(--ink);
   }
   .pledge__d {
     margin-top: 0.625rem;
     font-size: 1rem;
-    color: var(--dark-soft);
+    color: var(--body);
     text-wrap: pretty;
   }
   .pledge__link {
@@ -279,11 +240,15 @@ const pledges = [
     margin-top: 0.25rem;
     font-size: 0.9375rem;
     font-weight: 600;
-    color: var(--accent-lt);
+    color: var(--accent-dk);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
   .pledge__link:hover {
-    color: #fff;
+    color: var(--ink);
+  }
+
+  @media (max-width: 32em) {
+    .vis {width: min(100%, 16.75rem); margin-bottom: .4rem;}
   }
 </style>

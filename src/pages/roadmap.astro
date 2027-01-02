@@ -4,17 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import { cadence } from '../data/versions';
 import { stages, afterBlueprint, laterStages } from '../data/roadmap';
 import { startHref, contact } from '../data/site';
-import StageIcon from '../components/roadmap/StageIcon.astro';
-import StageArt0 from '../components/roadmap/StageArt0.astro';
-import StageArt1 from '../components/roadmap/StageArt1.astro';
-import StageArt2 from '../components/roadmap/StageArt2.astro';
-import StageArt3 from '../components/roadmap/StageArt3.astro';
-import StageArt4 from '../components/roadmap/StageArt4.astro';
-import StageArt5 from '../components/roadmap/StageArt5.astro';
-import StageArt6 from '../components/roadmap/StageArt6.astro';
-import WayArt from '../components/roadmap/WayArt.astro';
-
-const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, StageArt5, StageArt6];
+import StageArt from '../components/roadmap/StageArt.astro';
 ---
 
 <Layout
@@ -25,9 +15,9 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
 >
   <PageBanner label="Roadmap" title="The path to patients" seed={34} compact>
     We’re at Stage 0, designing a possible treatment for type 1 diabetes.
-    {laterStages} outline the next steps. A human trial would require safety checks and approval.
+    <span class="stage-range">{laterStages}</span> outline the next steps. A human trial would require safety checks and approval.
     <div class="timeline" slot="aside">
-      <div class="timeline-art" aria-hidden="true"><WayArt id="partner" /></div>
+      <img class="timeline-art" src="/roadmap-art/handoff.webp" alt="" width="960" height="320" loading="lazy" />
       <a class="btn btn--light future-link" href="/future">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="14" r="8.5" />
@@ -39,46 +29,53 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
     </div>
   </PageBanner>
 
-  <nav class="container" id="stage-map" aria-label="Jump to a stage">
-    <ol class="path" start="0">
-      {stages.map((s) => (
-        <li>
-          <a class="step" href={`#stage-${s.id}`} aria-current={s.state === 'Now' ? 'step' : undefined}>
-            <span class="step__number"><span class="sr-only">Stage </span>{s.id}</span>
-            {s.state === 'Now' && <span class="step__now">Here now</span>}
-            <span class="step__icon"><StageIcon id={s.id} /></span>
-            <span class="step__name">{s.short}</span>
-          </a>
-        </li>
-      ))}
-    </ol>
-  </nav>
+  <div class="roadmap">
+    <nav class="container" id="stage-map" aria-label="Jump to a stage">
+      <ol class="path" start="0">
+        {stages.map((s) => (
+          <li>
+            <a class="step" href={`#stage-${s.id}`} aria-current={s.state === 'Now' ? 'step' : undefined}>
+              <span class="step__art"><StageArt stage={s.id} thumbnail /></span>
+              <span class="step__marker">
+                <span class="step__number"><span class="sr-only">Stage </span>{s.id}</span>
+              </span>
+              <span class="step__name">{s.short}</span>
+              {s.state === 'Now' && <span class="step__now">Here now</span>}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
 
-  <div class="container stages">
-    {stages.map((s) => {
-      const Art = illustrations[Number(s.id)];
-      const now = s.state === 'Now';
-      return (
-        <article class:list={['stage', { 'stage--now': now }]} id={`stage-${s.id}`} aria-labelledby={`stage-${s.id}-h`}>
-          <div class="stage__art"><Art /></div>
-          <div class="stage__main">
-            <header>
-              <p class="stage__number">Stage {s.id}{now && ' · We are here'}</p>
-              <h2 id={`stage-${s.id}-h`}><span class="sr-only">Stage {s.id}. </span>{s.name}</h2>
-            </header>
-            <p class="stage__summary">{s.summary} {s.why}</p>
+    <div class="container stages">
+      {stages.map((s) => {
+        const now = s.state === 'Now';
+        return (
+          <article class:list={['stage', { 'stage--now': now }]} id={`stage-${s.id}`} aria-labelledby={`stage-${s.id}-h`}>
+            <div class="stage__art"><StageArt stage={s.id} /></div>
+            <div class="stage__main">
+              <header>
+                <p class="stage__number">Stage {s.id}{now && ' · We are here'}</p>
+                <h2 id={`stage-${s.id}-h`}><span class="sr-only">Stage {s.id}. </span>{s.name}</h2>
+              </header>
+              <p class="stage__summary">{s.summary} {s.why}</p>
+              {now && (
+                <>
+                  <p class="stage__status">{s.gate}</p>
+                  <div class="links">
+                    <a class="textlink" href="/blueprint">Read the blueprint →</a>
+                    <a class="textlink" href="/checks">Explore the pre-lab checks →</a>
+                  </div>
+                </>
+              )}
+            </div>
             {now && (
-              <>
-                <p class="stage__status">{s.gate}</p>
+              <div class="stage__review">
                 <dl class="decisions">
                   <div><dt>Before lab testing</dt><dd>{s.pass}</dd></div>
                   <div><dt>When we stop</dt><dd>{s.stop}</dd></div>
                   <div><dt>What’s unknown</dt><dd>{s.unknown}</dd></div>
                 </dl>
-                <div class="links">
-                  <a class="textlink" href="/blueprint">Read the blueprint →</a>
-                  <a class="textlink" href="/checks">Explore the pre-lab checks →</a>
-                </div>
                 <details>
                   <summary>How we review the blueprint</summary>
                   <ol>{s.points?.map((point) => <li>{point}</li>)}</ol>
@@ -93,17 +90,17 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
                     <a class="textlink" href="#stage-0">↑ Back to Stage 0</a>
                   </div>
                 </details>
-              </>
+              </div>
             )}
-          </div>
-          <a class="back" href="#stage-map" aria-label="Back to the stage map" title="Back to the stage map">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 11l7-7 7 7M12 4v16" />
-            </svg>
-          </a>
-        </article>
-      );
-    })}
+            <a class="back" href="#stage-map" aria-label="Back to the stage map" title="Back to the stage map">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 11l7-7 7 7M12 4v16" />
+              </svg>
+            </a>
+          </article>
+        );
+      })}
+    </div>
   </div>
 
   <section class="after section--white" id="after-blueprint" aria-labelledby="after-h">
@@ -141,9 +138,14 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
 </Layout>
 
 <style>
-  .timeline { display:grid; justify-items:center; gap:.85rem; }
-  .timeline-art { width:min(100%,17rem); }
-  .timeline-art :global(svg) { display:block; width:100%; height:auto; }
+  .stage-range { white-space: nowrap; }
+  .timeline { display:grid; justify-items:center; gap:.5rem; }
+  .timeline-art {
+    display: block;
+    width: min(100%, 24rem);
+    height: auto;
+    mask-image: linear-gradient(to right, transparent 2%, black 11%, black 89%, transparent 98%);
+  }
   .future-link {
     gap:.65rem; padding:.65rem 1rem; min-height:2.9rem; line-height:1.3;
     background:var(--tint); color:var(--accent-dk); text-align:center; text-wrap:balance;
@@ -157,83 +159,98 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
     .future-link { font-size:.95rem; }
   }
   #stage-map, .stage, .after { scroll-margin-top: 1.25rem; }
+  .roadmap { background: var(--white); }
   .path {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    margin-block: clamp(1.25rem, 3vw, 2.5rem);
-    padding: 0;
+    padding: 1.25rem 0;
     list-style: none;
   }
   .step {
-    position: relative;
     display: grid;
-    grid-template-columns: auto 1fr;
-    grid-template-rows: 2.25rem 1fr;
-    align-items: center;
-    gap: .75rem .55rem;
+    justify-items: center;
+    align-content: start;
+    gap: .45rem;
     height: 100%;
-    padding-right: 1rem;
     color: var(--ink);
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.23;
     text-decoration: none;
   }
-  .step::before {
+  .step__art { width: 4.875rem; }
+  .step__art :global(img), .stage__art :global(img) { display: block; width: 100%; height: auto; }
+  .step__marker {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+  li:not(:last-child) .step__marker::before {
     content: '';
     position: absolute;
+    left: 50%;
+    width: 100%;
+    border-top: 2px dotted var(--accent-lt);
     z-index: -1;
-    top: calc(1.125rem - 1px);
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--line-strong);
   }
-  .path li:last-child .step::before { display: none; }
   .step__number {
     display: grid;
     place-items: center;
-    grid-column: 1 / -1;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2rem;
+    height: 2rem;
     background: var(--white);
-    border: 2px solid var(--line-strong);
+    border: 1.5px solid var(--accent-lt);
     border-radius: 50%;
-    font-size: 1.0625rem;
+    color: var(--accent-dk);
+    font-size: 1rem;
   }
-  [aria-current="step"] .step__number { background: var(--threat); border-color: var(--threat); }
+  [aria-current="step"] .step__number { background: var(--accent-dk); border-color: var(--accent-dk); color: white; }
   .step__now {
-    position: absolute;
-    left: 2.25rem;
-    top: .5rem;
-    padding-inline: .5rem;
-    background: var(--paper);
-    color: var(--warn);
+    margin-top: -.35rem;
+    color: var(--accent-dk);
     font-size: .875rem;
+    white-space: nowrap;
   }
-  .step__icon { color: var(--accent); line-height: 0; }
-  .step__name { font-size: .975rem; max-width: 13ch; text-wrap: balance; }
+  .step__name { font-size: 1rem; max-width: 7.7em; text-align: center; text-wrap: pretty; hyphens: none; }
+  [aria-current="step"] .step__name, .step:is(:hover, :focus-visible) .step__name { color: var(--accent-dk); }
   .step:is(:hover, :focus-visible) .step__name {
-    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: .2em;
   }
-  .step:is(:hover, :focus-visible) .step__number { border-color: var(--accent); }
-
-  @media (max-width: 65em) {
-    .path { grid-template-columns: 1fr; }
-    .step {
-      display: flex;
-      min-height: 3rem;
-      padding: .4rem 0;
-      gap: .8rem;
-    }
-    .step::before { inset: 50% auto auto .94rem; width: 2px; height: 100%; }
-    .step__number { flex: none; width: 2rem; height: 2rem; font-size: 1rem; }
-    .step__now { position: static; order: 1; margin-left: auto; padding: 0; }
-    .step__name { font-size: 1rem; max-width: none; }
+  .step:is(:hover, :focus-visible) .step__number { background: var(--accent); border-color: var(--accent); color: white; }
+  @media (46em <= width < 59em) {
+    .step__name { font-size: .875rem; }
+    .step__art { width: 4.25rem; }
   }
-  @media (max-width: 22em) {
-    .step__icon { display: none; }
+  @media (width < 46em) {
+    .path { grid-template-columns: 1fr; padding-block: .8rem; }
+    .step {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 3rem;
+      padding-block: .3rem;
+      gap: .85rem;
+    }
+    .step__marker { display: contents; }
+    li:not(:last-child) .step__marker::before {
+      inset: 50% auto auto calc(1rem - 1px);
+      height: 100%;
+      width: 0;
+      border-top: none;
+      border-left: 2px dotted var(--accent-lt);
+      z-index: auto;
+    }
+    .step__number { order: -1; z-index: 1; flex: none; }
+    .step__now { margin: 0 0 0 auto; }
+    .step__art { width: 3.4rem; flex: none; }
+    .step__name { max-width: none; text-align: left; }
+  }
+  @media (max-width: 23em) {
+    .step { gap: .6rem; }
+    .step__art { width: 2.8rem; }
   }
 
   .stage {
@@ -242,18 +259,14 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
     align-items: center;
     column-gap: clamp(1.25rem, 4vw, 3.75rem);
     border-top: 1px solid var(--line);
-    padding-block: clamp(1.75rem, 3.25vw, 2.75rem);
+    padding-block: clamp(1.35rem, 2.5vw, 2rem);
   }
-  .stage--now { border-top: 3px solid var(--threat); align-items: start; }
-  .stage__art {
-    padding: .75rem;
-    background: var(--ink-2);
-    border-radius: .875rem;
-  }
-  .stage__art :global(svg) { display: block; width: 100%; height: auto; }
+  .stage--now { border-top: 2px solid var(--accent); }
+  .stage__art { width: 100%; max-width: 16rem; justify-self: center; }
+  .stage--now .stage__art { max-width: 20rem; }
   .stage__main { max-width: 48rem; }
   .stage__number { color: var(--muted); font-size: .9375rem; font-weight: 600; }
-  .stage--now .stage__number { color: var(--warn); }
+  .stage--now .stage__number { color: var(--accent-dk); }
   .stage h2 {
     margin-top: .35rem;
     font-size: clamp(1.5rem, 2.5vw, 2rem);
@@ -269,19 +282,22 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
     text-wrap: pretty;
   }
   .stage__status { font-weight: 500; color: var(--ink); }
-  .decisions { margin-block: 1.125rem .5rem; }
-  .decisions div {
+  .stage__review { grid-column: 1 / -1; }
+  .decisions {
     display: grid;
-    grid-template-columns: 10rem 1fr;
-    gap: .25rem 1rem;
-    padding-block: .8rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem clamp(1.25rem, 4vw, 3.75rem);
+    padding-block: 1.25rem;
+    margin-top: 1.25rem;
     border-top: 1px solid var(--line);
   }
+  .decisions dd { margin-top: .3rem; }
   .decisions dt { font-weight: 600; }
   .decisions dd, .way p, details { color: var(--body); text-wrap: pretty; }
   .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: center; }
-  .stage .links { margin-bottom: .75rem; }
+  .stage__main .links { margin-top: .6rem; }
   .back {
+    grid-area: 1 / 3;
     align-self: start;
     display: grid;
     place-items: center;
@@ -305,19 +321,16 @@ const illustrations = [StageArt0, StageArt1, StageArt2, StageArt3, StageArt4, St
   summary::-webkit-details-marker { display: none; }
   summary::after { content: '+'; margin-left: auto; color: var(--accent); font-size: 1.3rem; }
   details[open] summary::after { content: '−'; }
-  details p, details li { margin-bottom: .875rem; }
+  details p, details li { max-width: 78ch; margin-bottom: .875rem; }
   details li::marker { color: var(--accent); font-weight: 600; }
-  @media (max-width: 54em) {
-    .decisions div { grid-template-columns: 1fr; }
-  }
   @media (max-width: 42em) {
     .stage { grid-template-columns: minmax(0, 1fr) auto; gap: 1rem .5rem; }
     .stage__main { display: contents; }
     .stage header { grid-area: 1 / 1; }
     .back { grid-area: 1 / 2; }
     .stage__art, .stage__main > :not(header) { grid-column: 1 / -1; margin: 0; }
-    .stage__art :global(svg) { max-width: 15.5rem; margin-inline: auto; }
-    .stage__main details + details { margin-top: -1rem; }
+    .stage .stage__art { max-width: 13.5rem; }
+    .decisions { grid-template-columns: 1fr; margin-top: 0; }
   }
 
   .after, .fit { padding-block: clamp(2.25rem, 5vw, 4rem); }

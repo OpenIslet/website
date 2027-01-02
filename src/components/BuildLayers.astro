@@ -1,10 +1,6 @@
 ---
 // How the blueprint was built, so far: five layers of checks, each looking at the design from a different angle.
-import Layer1 from './layers/Layer1.astro';
-import Layer2 from './layers/Layer2.astro';
-import Layer3 from './layers/Layer3.astro';
-import Layer4 from './layers/Layer4.astro';
-import Layer5 from './layers/Layer5.astro';
+import ResearchArt from './ResearchArt.astro';
 import { release } from '../data/site';
 
 const n = (v: number | null | undefined) => typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString('en-US') : 'unavailable';
@@ -18,31 +14,31 @@ const word = (v: number | null | undefined) =>
 // Plain-English summaries for the five layers; deeper technical detail lives on /blueprint#spec and /ceg.
 const layers = [
   {
-    Visual: Layer1,
+    plate: 'studies' as const,
     name: 'Read the evidence',
     tag: 'The studies',
     text: `The Context–Evidence Graph connects ${n(c.cegRecords)} records to ${n(c.cegEndpoints)} outcome records. A separate ranking uses ${n(c.findings)} findings from ${n(c.studies)} study records to score ${n(c.designs)} combinations. The Idea Graveyard explains why we ruled out or flagged particular ideas.`,
   },
   {
-    Visual: Layer2,
+    plate: 'sequence' as const,
     name: 'Check the DNA',
     tag: 'Sequence and grammar',
     text: `We checked the ${word(c.constructs)} donor DNA sequences letter by letter, scanning both strands for stray RNA-splicing sites and repeated DNA alongside Stage-0 test comparators while keeping the reference sequences untouched.`,
   },
   {
-    Visual: Layer3,
+    plate: 'protein' as const,
     name: 'Check the proteins',
     tag: 'AlphaFold and 3D structures',
     text: `Of ${n(c.experimentalStructures)} experimental structures, five show both partners for three protein pairs. Three provide partial comparisons and seven support other checks, including two on complement. For the fourth pair, SERPINB9 and granzyme B, we compared ${word(c.predictedStructures)} separate AlphaFold models. The engineered proteins still need lab tests.`,
   },
   {
-    Visual: Layer4,
+    plate: 'simulation' as const,
     name: 'Simulate the graft and the body',
     tag: 'Computer models',
     text: 'Models follow oxygen, 3D cluster spacing and peroxide barriers inside the graft for 14 days, alongside a 140 µm chemical-free backup sheet, and track blood sugar and hormones for 24 hours.',
   },
   {
-    Visual: Layer5,
+    plate: 'patient' as const,
     name: 'Match it to the patient',
     tag: 'Patient compiler',
     text: `A program turns a person’s DNA results into a list of edits. So far it has only been run on ${n(c.virtualPatients)} made-up patients from five ancestries, and lab results will be added as they arrive.`,
@@ -64,7 +60,7 @@ const layers = [
         <li class="layer">
           <div class="layer__art">
             <div class="layer__badge">Layer {i + 1}</div>
-            <l.Visual />
+            <ResearchArt name={l.plate} />
           </div>
           <div class="layer__text">
             <h4>{l.name}</h4>
@@ -86,7 +82,9 @@ const layers = [
 
 <style>
   .built {
-    margin-top: clamp(3rem, 6vw, 5rem);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
   }
   .built__h {
     margin-top: 0.75rem;
@@ -108,12 +106,11 @@ const layers = [
   .layers {
     list-style: none;
     padding: 0;
-    margin: 2.5rem 0 0;
+    margin: 1.4rem 0 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 3rem 0;
   }
-  /* The picture is the only panel; the words stand on the page under it. */
   .layer {
     position: relative;
     display: flex;
@@ -132,19 +129,17 @@ const layers = [
   }
   .layer__art {
     position: relative;
-    padding: 1rem 1rem 0.5rem;
-    background: var(--ink-2);
-    border-radius: 0.75rem;
+    min-width: 0;
   }
-  .layer__art :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
+  .layer__art :global(img) {
+    max-width: 15.5rem;
+    aspect-ratio: 276 / 146;
   }
   .layer__badge {
-    font-size: 0.8125rem;
+    margin-bottom: .5rem;
+    font-size: .9rem;
     font-weight: 600;
-    color: var(--accent-lt);
+    color: var(--accent-dk);
   }
   .layer__text {
     display: flex;
@@ -210,14 +205,14 @@ const layers = [
       gap: 0 2rem;
     }
     .layer__art {
-      flex: 0 0 min(24rem, 46%);
+      flex: 0 0 min(16rem, 36%);
     }
     .layer__text {
       padding-top: 0;
     }
     /* the arrow to the next layer sits under the middle of the picture */
     .layer:not(:last-child)::after {
-      left: min(12rem, 23%);
+      left: min(8rem, 18%);
     }
   }
 
@@ -234,7 +229,7 @@ const layers = [
       content: '→';
       position: absolute;
       left: calc(100% + 0.375rem);
-      top: 50%;
+      top: calc(50% + .9rem);
       width: 1.75rem;
       transform: translateY(-50%);
       font-size: 1.75rem;

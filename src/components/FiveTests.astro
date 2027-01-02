@@ -1,22 +1,50 @@
 ---
-import CellField from './CellField.astro';
-import RingsBadge from './RingsBadge.astro';
+import ResearchArt from './ResearchArt.astro';
 import Test1 from './tests/Test1.astro';
-import Test2 from './tests/Test2.astro';
-import Test3 from './tests/Test3.astro';
-import Test4 from './tests/Test4.astro';
-import Test5 from './tests/Test5.astro';
 import { gates } from '../data/gates';
 
-const visuals = [Test1, Test2, Test3, Test4, Test5];
-const when = ['Right after the graft', 'Weeks to years', 'First hours', 'Whenever inflammation appears', 'First 3 days, then for life'];
-const captions = [
-  'A healthy response, drawn to show the idea. It is not measured data.',
-  'Simple scenes, not to scale. Top: donor cells whose ID flags are removed. Bottom: the patient’s own immune cells restarting the attack. Drawn to show the idea, not measured data.',
-  'Amber shapes are immune cells and blood clotting. The blue signals are meant to protect the cells. Drawn to show the idea, not measured data.',
-  'The shield and the “back off” signal are designed to switch on only when inflammation appears. Drawn to show the idea, not measured data.',
-  'Proposed safety switch: AP1903 is designed to trigger cell death (unproven across all graft cells and distinct from physical retrieval). Drawn to show the idea, not measured data.',
-];
+// Key the artwork to the test number so that the two parts of Test 2 always
+// travel together. Full explanations and evidence stay with the test text.
+const figures = {
+  1: {
+    when: 'Right after the graft',
+    kind: 'Target response',
+    views: [],
+  },
+  2: {
+    when: 'Weeks to years',
+    kind: 'Two possible attacks',
+    views: [
+      { art: 'donor', title: '2A · Donor rejection', detail: 'T cells and antibodies can recognise markers on donor cells.' },
+      { art: 'debris', title: '2B · Autoimmunity', detail: 'Immune cells can pick up fragments from the graft and restart the attack on beta cells.' },
+    ],
+  },
+  3: {
+    when: 'First hours',
+    kind: 'Early risks',
+    views: [
+      { art: 'killer', title: 'Natural killer cells', detail: 'These cells can attack when identity markers are missing.' },
+      { art: 'phagocyte', title: 'Macrophages', detail: 'They can engulf cells they don’t recognise.' },
+      { art: 'clot', title: 'Blood clotting', detail: 'Blood contact can trigger clotting and inflammation.' },
+    ],
+  },
+  4: {
+    when: 'During inflammation',
+    kind: 'Reference Design A',
+    views: [
+      { art: 'inside', title: 'Inside the beta cell', detail: 'SERPINB9 could block a toxin called granzyme B.' },
+      { art: 'surface', title: 'On the cell surface', detail: 'PD-L1 could signal a T cell to back off.' },
+    ],
+  },
+  5: {
+    when: 'First 3 days and beyond',
+    kind: 'Design proposals',
+    views: [
+      { art: 'supply', title: 'Early oxygen supply', detail: 'Small clusters (120 µm or less), vessel fragments and a temporary oxygen source could help cells survive the first 3 days.' },
+      { art: 'switch', title: 'Long-term safety switch', detail: 'In Design A, the drug AP1903 is meant to trigger cell death. We still need to test whether it works in every cell. Removing the graft is a separate step.' },
+    ],
+  },
+} as const;
 ---
 
 <section class="section--lg section--white tests" id="gates">
@@ -40,8 +68,8 @@ const captions = [
 
     <div class="tests__list" data-tests>
       {
-        gates.map((g, i) => {
-          const Visual = visuals[i];
+        gates.map((g) => {
+          const figure = figures[g.n as keyof typeof figures];
           return (
             <div class="test" id={`test-${g.n}`} data-panel={g.n}>
               <div class="test__rail">
@@ -70,26 +98,24 @@ const captions = [
                 </details>
               </div>
               <figure class="test__visual">
-                <div class="panel">
-                  <CellField seed={30 + i} count={16} />
-                  <div class="panel__bar">
-                    <span class="panel__when">{when[i]}</span>
-                    <RingsBadge active={g.n} size={44} label={`Ring ${g.n} of 5`} />
+                <figcaption>
+                  <strong>{figure.when}</strong>
+                  <span>{figure.kind}</span>
+                </figcaption>
+                {g.n === 1 ? <Test1 /> : (
+                  <div class:list={['views', { 'views--three': figure.views.length === 3 }]}>
+                    {figure.views.map(({ art, title, detail }) => (
+                      <div class="view">
+                        <ResearchArt name={art} />
+                        <div>
+                          <h4>{title}</h4>
+                          <p>{detail}</p>
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                  <div class="panel__art"><Visual /></div>
-                </div>
-                {g.n === 5 ? (
-                  <figcaption>
-                    <ol class="legend">
-                      <li><span>1</span> Small clusters, 120 µm or less</li>
-                      <li><span>2</span> Pre-built blood-vessel fragments</li>
-                      <li><span>3</span> Oxygen-releasing layer</li>
-                    </ol>
-                    {captions[4]}
-                  </figcaption>
-                ) : (
-                  <figcaption>{captions[i]}</figcaption>
                 )}
+                <p class="drawing-note">Illustration only · No measured data</p>
               </figure>
             </div>
           );
@@ -268,28 +294,16 @@ const captions = [
     }
   }
 
-  /* One test at a time: no rail, no number column (the tab carries the number), and a short fade as it changes. */
+  /* The tab carries the number. Show each diagram at full contrast immediately. */
   .tests__list.is-tabs {
     margin-top: 1.75rem;
     display: block;
   }
   .tests__list.is-tabs .test {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
-    animation: test-in 0.22s ease-out;
   }
   .tests__list.is-tabs .test__rail {
     display: none;
-  }
-  @keyframes test-in {
-    from {
-      opacity: 0;
-      transform: translateX(0.75rem);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tests__list.is-tabs .test {
-      animation: none;
-    }
   }
   .tests__step {
     margin-top: 2rem;
@@ -401,67 +415,59 @@ const captions = [
   }
 
   .test__visual {
+    container-type: inline-size;
     margin: 0;
     min-width: 0;
   }
-  .panel {
-    position: relative;
-    overflow: hidden;
-    border-radius: 1rem;
-    background: var(--ink-2);
-    padding: 1rem 1.25rem 1.25rem;
-    isolation: isolate;
-  }
-  .panel :global(.cellfield) {
-    z-index: -1;
-    opacity: 0.55;
-  }
-  .panel__bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .panel__when {
-    font-size: 0.875rem;
-    font-weight: 600;
-    color: var(--accent-lt);
-  }
-  .panel__art :global(svg) {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
   .test__visual figcaption {
-    margin-top: 0.75rem;
-    font-size: 0.875rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .2rem 1rem;
+    align-items: baseline;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: .6rem;
     color: var(--muted);
+    font-size: .925rem;
+    line-height: 1.4;
+  }
+  .test__visual figcaption strong {color: var(--accent-dk); font-weight: 600;}
+  .views {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 1.25rem;
+    padding-top: .85rem;
+  }
+  .views--three {grid-template-columns: repeat(3, minmax(0,1fr));}
+  .view :global(img) {max-width: 19.5rem; margin-bottom: .7rem;}
+  .views--three :global(img) {max-width: 10rem;}
+  .view h4 {font-size: 1.025rem; font-weight: 600; line-height: 1.25; text-wrap: balance;}
+  .view p {
+    margin-top: .35rem;
+    line-height: 1.4;
+    font-size: .935rem;
+    color: var(--body);
     text-wrap: pretty;
   }
-  .legend {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 0.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    color: var(--body);
+  .drawing-note {
+    font-size: .875rem;
+    color: var(--muted);
+    padding-top: .8rem;
   }
-  .legend li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+  @container (max-width: 32rem) {
+    .views--three {grid-template-columns: 1fr; gap: .85rem;}
+    .views--three .view {
+      display: grid;
+      grid-template-columns: 27% 1fr;
+      gap: 1rem;
+      align-items: center;
+    }
+    .views--three :global(img) {margin-bottom: 0; max-width: 6.5rem;}
   }
-  .legend span {
-    display: inline-grid;
-    place-items: center;
-    width: 1.375rem;
-    height: 1.375rem;
-    border-radius: 50%;
-    background: var(--ink);
-    color: #fff;
-    font-size: 0.8125rem;
-    font-weight: 600;
+  @container (max-width: 27rem) {
+    .views:not(.views--three) {grid-template-columns: 1fr;}
+    .view p {margin-top: .2rem;}
+    .views:not(.views--three) :global(img) {max-width: 13.5rem; margin-bottom: .125rem;}
   }
 
   @media (max-width: 62em) {
@@ -488,6 +494,7 @@ const captions = [
   }
   @media (max-width: 62em) {
     .tests__list.is-tabs .test {
+      row-gap: .5rem;
       grid-template-columns: minmax(0, 1fr);
     }
     .tests__list.is-tabs .test__text,
@@ -501,5 +508,14 @@ const captions = [
     .tests__pos {
       display: none;
     }
+  }
+
+  @media (max-width: 32em) {
+    .tests__list.is-tabs .test {row-gap: .2rem;}
+    .test__ask {margin-top: .625rem; line-height: 1.4;}
+    .test .test-notes summary {padding-block: .65rem; min-height: 2.75rem;}
+    .test__visual figcaption {padding-bottom: .375rem;}
+    .views {padding-top: .55rem; row-gap: .875rem;}
+    .drawing-note {padding-top: .55rem;}
   }
 </style>

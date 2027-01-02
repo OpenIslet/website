@@ -1,29 +1,85 @@
 ---
-// Test 1: a healthy insulin response. A drawn illustration, not measured data.
+/* The vertical guides are shared across both traces. Typeset the labels in
+   HTML so that they can reflow independently of the diagram on small screens. */
 ---
+<div class="response" role="img" aria-label="Illustration of the target response. As blood sugar rises, insulin release should rise in a burst and then settle to a steady supply. It should stop within about three minutes of blood sugar falling.">
+  <div class="traces" aria-hidden="true">
+    <div class="sugar label">
+      <svg viewBox="0 0 36 26" width="36" height="26" fill="#ffdc9b" stroke="#974915" stroke-width="1.5">
+        <path d="M1 11l4-7h8l4 7-4 7H5Z M19 16l4-7h8l4 7-4 7h-8Z" />
+      </svg>
+      Blood sugar
+    </div>
+    <div class="plot">
+      <div class="events"><span>Rises</span><span>Falls</span></div>
+      <svg viewBox="0 0 400 65" preserveAspectRatio="none">
+        <defs>
+          <pattern id="sugar-wash" patternUnits="userSpaceOnUse" width="5" height="5">
+            <rect width="5" height="5" fill="#fff5e3" />
+            <path d="M0 5L5 0" stroke="#e9b361" stroke-width=".9" />
+          </pattern>
+        </defs>
+        <path d="M2 62H68C91 62 91 14 115 14H261C284 14 284 62 310 62H398" stroke="#9c510e" fill="url(#sugar-wash)" />
+      </svg>
+    </div>
+    <div class="insulin label">
+      <svg viewBox="0 0 36 26" width="36" height="26" fill="#405fba" stroke="#223886">
+        {[[5,17],[11,12],[16,17],[22,11],[26,5],[32,9]].map(([cx,cy]) => <circle {cx} {cy} r="2.7" />)}
+      </svg>
+      Insulin release
+    </div>
+    <div class="plot">
+      <div class="events events--insulin"><span>Burst</span><span>Steady</span><span>Stop</span></div>
+      <svg viewBox="0 0 400 65" preserveAspectRatio="none">
+        <defs>
+          <pattern id="insulin-wash" patternUnits="userSpaceOnUse" width="5" height="5">
+            <rect width="5" height="5" fill="#e7edff" />
+            <circle cx="2" cy="2" r=".9" fill="#637cd0" />
+          </pattern>
+        </defs>
+        <path d="M2 62H85C96 62 98 5 111 5C127 5 129 32 163 32H279C294 32 294 62 318 62H398" stroke="#273f99" fill="url(#insulin-wash)" />
+      </svg>
+    </div>
+  </div>
+  <p aria-hidden="true">The goal is to stop insulin release within about 3 minutes of blood sugar falling.</p>
+</div>
 
-<svg viewBox="0 0 520 380" role="img" aria-label="Two lines on a shared timeline. Blood sugar rises, then falls. Insulin released by the cells rises in a quick burst, settles to a steady level, and stops within about three minutes of sugar falling.">
-  <g font-family="IBM Plex Sans, sans-serif">
-    <g stroke="#8ea0ff" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 5">
-      <line x1="152" y1="46" x2="152" y2="326"></line>
-      <line x1="360" y1="46" x2="360" y2="326"></line>
-    </g>
-
-    <text x="24" y="40" fill="#e6edf2" font-size="18" font-weight="600">Blood sugar</text>
-    <text x="164" y="40" fill="#a6b6c2" font-size="16">rises</text>
-    <text x="372" y="40" fill="#a6b6c2" font-size="16">falls</text>
-    <path d="M28 132 H118 C140 132 140 80 168 80 H336 C364 80 364 132 392 132 H492" fill="none" stroke="#e6edf2" stroke-width="3.5" stroke-linecap="round"></path>
-
-    <text x="24" y="204" fill="#e6edf2" font-size="18" font-weight="600">Insulin released</text>
-    <path d="M128 322 C140 322 142 236 160 236 C174 236 180 270 206 270 H338 C350 270 352 322 374 322 Z" fill="#8ea0ff" fill-opacity="0.2"></path>
-    <path d="M28 322 H128 C140 322 142 236 160 236 C174 236 180 270 206 270 H338 C350 270 352 322 374 322 H492" fill="none" stroke="#8ea0ff" stroke-width="3.5" stroke-linecap="round"></path>
-
-    <text x="150" y="228" fill="#a6b6c2" font-size="16" text-anchor="end">quick burst</text>
-    <text x="272" y="262" fill="#a6b6c2" font-size="16" text-anchor="middle">steady supply</text>
-
-    <g stroke="#f2a93b" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M338 340 v8 h36 v-8"></path>
-    </g>
-    <text x="356" y="370" fill="#f2a93b" font-size="17" font-weight="600" text-anchor="middle">stops in about 3 minutes</text>
-  </g>
-</svg>
+<style>
+  .traces {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    row-gap: .85rem;
+    padding: .85rem 0;
+    line-height: 1.18;
+    font-size: .94rem;
+  }
+  .label {font-weight: 600; align-self: center;}
+  .label svg {display: block; margin-bottom: .3rem;}
+  .sugar {color: #874408;}
+  .insulin {color: #263c8e;}
+  .plot {position: relative; border-bottom: 1px solid var(--line);}
+  .plot svg {display: block; width: 100%; height: clamp(2.9rem, 9cqi, 4rem);}
+  .plot svg > path {stroke-linecap: round; stroke-width: 2.4; vector-effect: non-scaling-stroke;}
+  .plot::before, .plot::after {
+    position: absolute;
+    top: 1.45rem;
+    bottom: 0;
+    content: '';
+    border-left: 1px dashed #677c90;
+  }
+  .plot::before {left: 23%;}
+  .plot::after {left: 71%;}
+  .events {position: relative; height: 1.55rem; color: var(--body); font-size: .89rem;}
+  .events span {position: absolute; transform: translateX(-50%);}
+  .events span:first-child {left: 23%;}
+  .events span:last-child {left: 71%;}
+  .events--insulin span:first-child {left: 28%;}
+  .events--insulin span:nth-child(2) {left: 53%;}
+  .events--insulin span:last-child {left: 80%;}
+  p {font-size: .95rem; line-height: 1.4; color: var(--body); text-wrap: pretty;}
+  @container (max-width: 23rem) {
+    .traces {grid-template-columns: 4rem minmax(0, 1fr); column-gap: .45rem;}
+    .events--insulin span:first-child {left: 22%;}
+    .events--insulin span:last-child {left: 84%;}
+  }
+</style>

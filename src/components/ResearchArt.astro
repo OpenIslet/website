@@ -1,0 +1,57 @@
+---
+// Static art for the expandable homepage chapters. The dimensions reserve space
+// before a chapter opens. An empty alt leaves the adjacent link or title in charge.
+const plates = {
+  culture: [800, 304, 'A culture dish with one cluster of lab-grown islet cells enlarged.'],
+  contact: [800, 304, 'An immune cell meets markers on the same cluster of replacement cells.'],
+  medication: [936, 328, 'Medication acts on immune cells throughout the body, including those near the graft.'],
+  local: [936, 328, 'A close-up shows a proposed signal on the surface of the replacement cells.'],
+  scarring: [936, 328, 'Oxygen from a blood vessel has to cross scar tissue and a device wall to reach the cells.'],
+  diffusion: [936, 328, 'Oxygen from a nearby vessel moves between small clusters of cells.'],
+  inflammation: [936, 328, 'Orange signals travel from an immune cell towards a beta cell.'],
+  response: [936, 328, 'The same signals could trigger defences inside the beta cell and on its surface.'],
+  'one-design': [936, 328, 'One source of replacement cells faces three different immune profiles.'],
+  options: [936, 328, 'Different cell sources could be considered for those same three profiles.'],
+  donor: [720, 378, 'A T cell and Y-shaped antibodies face markers on a donor cell.'],
+  debris: [720, 378, 'An immune cell picks up fragments from the graft and shows a fragment to a T cell.'],
+  killer: [450, 390, 'Granules inside a natural killer cell.'],
+  phagocyte: [450, 390, 'A macrophage reaches around cell fragments.'],
+  clot: [450, 390, 'Red blood cells caught in a mesh of fibres.'],
+  inside: [720, 378, 'A magnified view shows how a protective protein could bind a toxin inside a beta cell.'],
+  surface: [720, 378, 'A close-up shows a proposed signal at the contact between a beta cell and a T cell.'],
+  supply: [720, 378, 'Two rows of islet clusters and blood vessel fragments sit on either side of an oxygen-releasing layer.'],
+  switch: [720, 378, 'The intended effect of activating the switch is for the cell to break into fragments.'],
+  source: [648, 343, ''],
+  archive: [648, 343, ''],
+  weigh: [648, 343, ''],
+  credit: [648, 343, ''],
+  studies: [624, 330, 'A published study linked to a network of evidence.'],
+  sequence: [624, 330, 'A magnified section of a DNA double helix.'],
+  protein: [624, 312, 'An illustrative ribbon drawing of two protein shapes.'],
+  simulation: [624, 330, 'A computer model of oxygen moving from a blood vessel towards islet cells.'],
+  patient: [624, 312, 'A virtual patient paired with a proposed design.'],
+  papers: [800, 400, 'Research papers beside a computer model.'],
+  robot: [800, 400, 'A laboratory robot over a plate of samples.'],
+  people: [800, 400, 'Three people reviewing a design together.'],
+  open: [264, 240, ''],
+  safety: [264, 240, ''],
+  versions: [264, 240, ''],
+} as const;
+
+interface Props {
+  name: keyof typeof plates;
+}
+const { name } = Astro.props;
+const [width, height, alt] = plates[name];
+---
+<img src={`/research-art/${name}.webp`} {width} {height} {alt} loading="lazy" decoding="async" />
+
+<style>
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+  }
+</style>
