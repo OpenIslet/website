@@ -1,18 +1,20 @@
 ---
 import { papers } from '../../data/research';
 import { latest } from '../../data/origins-papers/series';
+import { theory } from '../../data/origins-papers/theory';
 import { candidates } from '../../data/origins';
 import { longDate } from '../../data/site';
 const articles = [
-  {id:'ORIGINS-001 · '+latest.version, href:latest.home, title:latest.title,date:latest.date},
-  ...papers.map(({id,href,title,date})=>({id,href,title,date}))
+  { id: 'ORIGINS-000 · ' + theory.version, href: theory.feedback, title: theory.title, date: theory.date, action: 'Send feedback' },
+  { id: 'ORIGINS-001 · ' + latest.version, href: latest.home + '#reader-discussion', title: latest.title, date: latest.date, action: 'Read or comment' },
+  ...papers.map(({ id, href, title, date }) => ({ id, href: href + '#reader-discussion', title, date, action: 'Read or comment' }))
 ];
 ---
 <div class="feedback">
   <div class="container">
     <a href="/start">← All ways to contribute</a>
     <h1>Choose a research item</h1>
-    <p class="lead">Share a finding, suggest a check or ask a question. Choose a paper or a candidate to see its comments, then select <strong>Start a thread</strong> or reply.</p>
+    <p class="lead">Share a finding, suggest a check or ask a question. For ORIGINS-000, send feedback by email. For other papers and candidates, select <strong>Start a thread</strong> or reply to a comment.</p>
     <section aria-labelledby="papers-title">
       <div class="head">
         <h2 id="papers-title">Research papers</h2>
@@ -20,10 +22,10 @@ const articles = [
       </div>
       <ul>
         {articles.map(p=><li>
-          <a class="item" href={p.href+'#reader-discussion'}>
+          <a class="item" href={p.href}>
             <span class="tag">{p.id}<time datetime={p.date}>{longDate(p.date)}</time></span>
             <span class="name">{p.title}</span>
-            <span class="action">Read or comment <span aria-hidden="true">→</span></span>
+            <span class="action">{p.action} <span aria-hidden="true">→</span></span>
           </a>
         </li>)}
       </ul>
@@ -41,7 +43,7 @@ const articles = [
       </ul>
       <p class="shared">The ORIGINS-001 candidate, its {latest.version} paper and OI-RES-003 share one discussion. Mention the paper or evidence step you mean.</p>
     </section>
-    <p class="notice"><strong>Before posting</strong> &nbsp; You can read without signing in. Posts are public on GitHub immediately. OpenIslet reviews comments before showing them here. Keep personal medical information private.</p>
+    <p class="notice"><strong>Before posting on GitHub</strong> &nbsp; You can read without signing in. Posts are public on GitHub immediately. OpenIslet reviews comments before showing them here. Keep personal medical information private.</p>
     <a href="/start/ocp">Have a different explanation for T1D? Propose a candidate →</a>
   </div>
 </div>

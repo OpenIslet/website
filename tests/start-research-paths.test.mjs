@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import { parse, renderSync } from 'ultrahtml';
+import { querySelectorAll } from 'ultrahtml/selector';
+import { theory } from '../src/data/origins-papers/theory.ts';
 
 const file = path => new URL('../' + path, import.meta.url);
 const read = path => readFileSync(file(path), 'utf8');
@@ -61,7 +64,22 @@ test('Start and the dedicated Origins paths follow the availability of public di
     assert.ok(ocp.includes(label) && origins.includes(label),label);
 });
 
-test('Each research item leads straight to one reader discussion on its own page', built, () => {
+test('The feedback chooser lists every paper in research order with the same feedback destination', built, () => {
+  if (!existsSync(file('dist/start/feedback/index.html'))) return;
+  const rows = querySelectorAll(parse(page('/start/feedback')), 'section[aria-labelledby="papers-title"] a.item');
+  const actions = querySelectorAll(parse(page('/research')), 'article a.note-link');
+  const destinations = rows.map(row => row.attributes.href);
+  assert.deepEqual(destinations, actions.map(a => a.attributes.href));
+  assert.equal(destinations[0], theory.feedback);
+  assert.equal(new Set(destinations).size, destinations.length);
+  const first = renderSync(rows[0]);
+  assert.ok(first.includes('ORIGINS-000 · ' + theory.version));
+  assert.ok(first.includes(theory.title));
+  assert.ok(first.includes('Send feedback'));
+  assert.equal(querySelectorAll(rows[0], 'time')[0].attributes.datetime, theory.date);
+});
+
+test('Each item with public comments leads straight to one reader discussion on its own page', built, () => {
   if (!existsSync(file('dist/start/feedback/index.html'))) return;
   const picker = page('/start/feedback');
   const paths = [...picker.matchAll(/href="(\/[^"#]+)#reader-discussion"/g)].map(m => m[1]);
